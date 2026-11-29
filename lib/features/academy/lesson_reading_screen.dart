@@ -12,7 +12,6 @@ import '../../core/academy/lesson_summary_bridge.dart';
 import 'lesson_attachments_screen.dart';
 import 'audio_lesson_screen.dart';
 import 'lesson_video_panel.dart';
-import 'curriculum_learning_path_screen.dart';
 import '../../core/knowledge/knowledge_studio.dart';
 import '../knowledge/knowledge_studio_screen.dart';
 import '../../core/learning/lesson_progress.dart';
@@ -672,84 +671,6 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
                         child: const Text('تسجيل إكمال الدراسة بإقرار صريح'))
                   ]));
   }
-}
-
-class LearningRoomScreen extends StatefulWidget {
-  const LearningRoomScreen({super.key, required this.store});
-  final LocalStore store;
-  @override
-  State<LearningRoomScreen> createState() => _LearningRoomScreenState();
-}
-
-class _LearningRoomScreenState extends State<LearningRoomScreen> {
-  String query = '';
-  @override
-  Widget build(BuildContext context) => Scaffold(
-      appBar:
-          AppBar(title: const Text('قاعة قراءة الدروس والملاحظات'), actions: [
-        IconButton(
-          tooltip: 'مساري التعليمي والمتطلبات السابقة',
-          icon: const Icon(Icons.route_outlined),
-          onPressed: () => Navigator.push<void>(
-              context,
-              MaterialPageRoute(
-                  builder: (_) =>
-                      CurriculumLearningPathScreen(store: widget.store))),
-        )
-      ]),
-      body: ValueListenableBuilder<int>(
-          valueListenable: widget.store.revision,
-          builder: (context, revision, _) {
-            try {
-              final nodes =
-                  widget.store.readRecords(AcademyCurriculum.nodesKey);
-              final issues = AcademyCurriculum.validateNodes(nodes);
-              if (issues.isNotEmpty) throw FormatException(issues.first);
-              final visible =
-                  AcademyCurriculum.filter(nodes, type: 'lesson', query: query);
-              return Column(children: [
-                Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: TextField(
-                        decoration: const InputDecoration(
-                            labelText: 'ابحث في الدروس المنشورة',
-                            prefixIcon: Icon(Icons.search)),
-                        onChanged: (v) => setState(() => query = v))),
-                const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Text(
-                        'دروس الاستوديو المنشورة محلياً. القارئ يحفظ موضع التوقف والملاحظات؛ مشغلات الفيديو والصوت ليست ضمن هذه الشاشة.')),
-                Expanded(
-                    child: visible.isEmpty
-                        ? const Center(
-                            child: Text(
-                                'لا توجد دروس منشورة مطابقة. انشر المحتوى من استوديو الأكاديمية أولاً.'))
-                        : HorizonListView.children(
-                            children: visible
-                                .map((n) => HorizonPanel(
-                                    padding: EdgeInsets.zero,
-                                    child: HorizonListRow(
-                                        title: Text(n['title']),
-                                        subtitle: Text(n['outcome'] ?? ''),
-                                        leading: const Icon(
-                                            Icons.auto_stories_outlined),
-                                        trailing:
-                                            const Icon(Icons.chevron_left),
-                                        onTap: () => Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (_) =>
-                                                    LessonReadingScreen(
-                                                      store: widget.store,
-                                                      lessonId: n['id'],
-                                                    ))))))
-                                .toList()))
-              ]);
-            } catch (e) {
-              return Center(
-                  child: Text('تعذر قراءة المنهج دون تغيير البيانات: $e'));
-            }
-          }));
 }
 
 class _ReadingNoteDialog extends StatefulWidget {
