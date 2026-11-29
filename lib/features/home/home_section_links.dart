@@ -1,0 +1,74 @@
+/// Menu entries whose function already exists as a dedicated screen elsewhere
+/// in the application.
+///
+/// Before V6.206 these entries fell through to the generic records template
+/// (a titled list with an "add" button), so for example "Settings → Appearance"
+/// did not open the real appearance editor. Found by the V6.206 functional
+/// sweep that opened all 134 sub-systems in the browser.
+///
+/// Only exact functional matches are listed. Entries that have no real
+/// implementation yet (AI conversations, community, profile security, …) keep
+/// the generic template rather than pointing at an unrelated screen.
+enum LinkedScreen {
+  /// Appearance and colours editor (`AppearanceScreen`).
+  appearance,
+
+  /// Library → storage management tab.
+  libraryStorage,
+
+  /// Study workspace, opening its backup export dialog.
+  workspaceBackup,
+
+  /// Study workspace, opening its restore (import) dialog.
+  workspaceRestore,
+
+  /// Study workspace, opening cloud synchronisation.
+  workspaceSync,
+
+  /// Notification centre, notifications tab.
+  notifications,
+
+  /// Notification centre, delivery channels tab.
+  notificationChannels,
+
+  /// Study planner.
+  studyPlanner,
+
+  /// Activity log (home module `section_01_item_06`).
+  activityLog,
+}
+
+abstract final class HomeSectionLinks {
+  /// Library tab index of "إدارة التخزين" (seventh library entry).
+  static const libraryStorageTab = 6;
+
+  /// Notification centre tab indices.
+  static const notificationsTab = 0, channelsTab = 2;
+
+  static const byChild = <String, LinkedScreen>{
+    // التنبيهات: قنوات الإرسال، البريد، واتساب
+    'section_09_item_05': LinkedScreen.notificationChannels,
+    'section_09_item_06': LinkedScreen.notificationChannels,
+    'section_09_item_07': LinkedScreen.notificationChannels,
+    // المساعد الذكي: خطة المذاكرة
+    'section_10_item_05': LinkedScreen.studyPlanner,
+    // الإنجازات: سجل التعلم
+    'section_11_item_07': LinkedScreen.activityLog,
+    // الإعدادات
+    'section_15_item_01': LinkedScreen.appearance, // المظهر
+    'section_15_item_03': LinkedScreen.appearance, // إمكانية الوصول
+    'section_15_item_04': LinkedScreen.libraryStorage, // التخزين
+    'section_15_item_05': LinkedScreen.workspaceSync, // المزامنة
+    'section_15_item_06': LinkedScreen.workspaceBackup, // النسخ الاحتياطي
+    'section_15_item_07': LinkedScreen.workspaceRestore, // الاستعادة
+    'section_15_item_08': LinkedScreen.notifications, // الإشعارات
+  };
+
+  static LinkedScreen? forChild(Object? childId) => byChild[childId];
+
+  /// Tab to open in the notification centre for a notifications-section entry.
+  static int notificationTabFor(Object? childId) =>
+      forChild(childId) == LinkedScreen.notificationChannels
+          ? channelsTab
+          : notificationsTab;
+}

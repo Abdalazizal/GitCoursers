@@ -10,6 +10,7 @@ import '../../core/home/home_focus.dart';
 import '../../core/home/home_alerts.dart';
 import '../../core/home/home_theme_backup.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import '../../core/cloud/cloud_backup_service.dart';
 import '../../core/cloud/sync_merge.dart';
 import '../../core/cloud/sync_audit.dart';
@@ -32,7 +33,13 @@ class CloudSyncScreen extends StatefulWidget {
 class _CloudSyncScreenState extends State<CloudSyncScreen> {
   bool busy = false;
   String status = 'المزامنة اختيارية ولا تُرفع بياناتك تلقائياً.';
-  final service = CloudBackupService();
+  // Lazy: CloudBackupService reads FirebaseAuth/FirebaseFirestore instances,
+  // which throw when the cloud is not configured. Created eagerly, the whole
+  // screen failed to build (a grey error box) in local mode.
+  late final service = CloudBackupService();
+
+  /// False when Firebase is not initialised (local mode or missing config).
+  bool get cloudReady => Firebase.apps.isNotEmpty;
   late final String? openedAccount;
 
   @override
@@ -354,6 +361,12 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
       body: HorizonListView.children(
           padding: const EdgeInsets.all(20),
           children: [
+            if (!cloudReady)
+              const HorizonListRow(
+                  leading: Icon(Icons.cloud_off_outlined),
+                  title: Text('النسخ السحابي غير متاح الآن'),
+                  subtitle: Text(
+                      'خدمة الحسابات غير مهيأة أو التطبيق في الوضع المحلي. بياناتك المحلية لم تتأثر؛ استخدم النسخة الاحتياطية المحلية من قائمة البيانات.')),
             const HorizonListRow(
                 leading: Icon(Icons.security),
                 title: Text('نسخة مرتبطة بحسابك'),
@@ -361,12 +374,12 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
                     'يتطلب Firebase مهيأً وحساباً موثق البريد وقواعد Firestore آمنة. لا يوجد رفع تلقائي. تُعرض التعارضات قبل الاستعادة.')),
             const SizedBox(height: 12),
             FilledButton.icon(
-                onPressed: busy ? null : upload,
+                onPressed: busy || !cloudReady ? null : upload,
                 icon: const Icon(Icons.cloud_upload),
                 label: const Text('رفع نسخة سحابية الآن')),
             const SizedBox(height: 12),
             OutlinedButton.icon(
-                onPressed: busy ? null : download,
+                onPressed: busy || !cloudReady ? null : download,
                 icon: const Icon(Icons.cloud_download),
                 label: const Text('استعراض واستعادة نسخة سحابية')),
             const SizedBox(height: 20),

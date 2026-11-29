@@ -35,6 +35,7 @@ import '../../core/learning/study_plan.dart';
 import '../../core/learning/dashboard_focus.dart';
 import '../../core/learning/assessment_engine.dart';
 import 'home_module_screen.dart';
+import 'home_section_links.dart';
 import 'navigation/home_route_keys.dart';
 import 'navigation/home_navigation_policy.dart';
 import 'navigation/home_catalog_cache.dart';
@@ -65,6 +66,7 @@ import 'learner_dashboard_screen.dart';
 import '../workspace/assessment_insights_screen.dart';
 import '../learning/learning_graph_screen.dart';
 import '../workspace/study_workspace.dart';
+import '../workspace/study_planner_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
@@ -360,6 +362,34 @@ class _HomeScreenState extends State<HomeScreen> {
     _activateSection(direct[index]);
   }
 
+  /// A dedicated screen that already implements this menu entry, if any
+  /// (see [HomeSectionLinks]); null keeps the generic records template.
+  Widget? _linkedScreen(Map<String, dynamic> child) =>
+      switch (HomeSectionLinks.forChild(child['id'])) {
+        LinkedScreen.appearance =>
+          AppearanceScreen(appearance: widget.appearance),
+        LinkedScreen.libraryStorage => LibraryStudioScreen(
+            store: widget.store,
+            initialTab: HomeSectionLinks.libraryStorageTab),
+        LinkedScreen.workspaceBackup => StudyWorkspace(
+            store: widget.store, startAction: WorkspaceStartAction.backup),
+        LinkedScreen.workspaceRestore => StudyWorkspace(
+            store: widget.store, startAction: WorkspaceStartAction.restore),
+        LinkedScreen.workspaceSync => StudyWorkspace(
+            store: widget.store, startAction: WorkspaceStartAction.cloudSync),
+        LinkedScreen.notifications => NotificationCenter(store: widget.store),
+        LinkedScreen.notificationChannels => NotificationCenter(
+            store: widget.store, initialTab: HomeSectionLinks.channelsTab),
+        LinkedScreen.studyPlanner => StudyPlannerScreen(store: widget.store),
+        LinkedScreen.activityLog => HomeModuleScreen(
+            store: widget.store,
+            appearance: widget.appearance,
+            moduleId: 'section_01_item_06',
+            title: child['title'].toString(),
+            onSearch: () => _showGlobalSearch(_lastSections)),
+        null => null,
+      };
+
   Future<void> _openChild(
       Map<String, dynamic> section, Map<String, dynamic> child) async {
     if (_openingChild || !mounted) return;
@@ -427,7 +457,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                       : child['id'] == 'section_03_item_07'
                                                           ? LearningHallScreen(store: widget.store)
                                                           : section['id'] == 'section_09'
-                                                              ? NotificationCenter(store: widget.store)
+                                                              ? NotificationCenter(store: widget.store, initialTab: HomeSectionLinks.notificationTabFor(child['id']))
                                                               : section['id'] == 'section_02' && academyIndex != null && academyIndex >= 1 && academyIndex <= 11
                                                                   ? CurriculumStudioScreen(store: widget.store, initialTab: academyIndex - 1, canEdit: _mayEditCatalog)
                                                                   : section['id'] == 'section_05' &&
@@ -470,7 +500,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                                           ? LibraryStudioScreen(store: widget.store, initialTab: academyIndex - 1)
                                                                                           : section['id'] == 'section_08' && academyIndex != null && academyIndex >= 1 && academyIndex <= 10
                                                                                               ? AcademicCalendarScreen(store: widget.store, initialTab: academyIndex - 1)
-                                                                                              : SectionContentScreen(store: widget.store, sectionId: section['id'].toString(), childId: child['id'].toString(), title: child['title'].toString(), sectionKind: child['kind']?.toString(), accentColor: CatalogVisuals.color(child['color']) ?? CatalogVisuals.color(section['color']))));
+                                                                                              : _linkedScreen(child) ?? SectionContentScreen(store: widget.store, sectionId: section['id'].toString(), childId: child['id'].toString(), title: child['title'].toString(), sectionKind: child['kind']?.toString(), accentColor: CatalogVisuals.color(child['color']) ?? CatalogVisuals.color(section['color']))));
       // Route is installed: subsequent navigation from that page is allowed.
       // The initial frame still guards against a duplicate double click.
       WidgetsBinding.instance

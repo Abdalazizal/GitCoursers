@@ -10,8 +10,12 @@ import '../../core/calendar/academic_calendar.dart';
 import '../../core/calendar/calendar_reminder_rules.dart';
 
 class NotificationCenter extends StatefulWidget {
-  const NotificationCenter({super.key, required this.store});
+  const NotificationCenter(
+      {super.key, required this.store, this.initialTab = 0});
   final LocalStore store;
+
+  /// 0 notifications, 1 drafts, 2 delivery channels.
+  final int initialTab;
   @override
   State<NotificationCenter> createState() => _NotificationCenterState();
 }
@@ -212,6 +216,7 @@ class _NotificationCenterState extends State<NotificationCenter> {
         .toList();
     return DefaultTabController(
         length: 3,
+        initialIndex: widget.initialTab.clamp(0, 2).toInt(),
         child: Scaffold(
             appBar: AppBar(
                 title: const Text('مركز التنبيهات والرسائل'),

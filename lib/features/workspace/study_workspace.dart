@@ -64,9 +64,14 @@ import '../../core/learning/learning_graph.dart';
 import '../../core/learning/lesson_progress.dart';
 
 /// Local-first knowledge studio. All records are stored on the current device.
+/// Action to run as soon as the workspace opens (used by the Settings menu
+/// entries for backup, restore and synchronisation).
+enum WorkspaceStartAction { backup, restore, cloudSync }
+
 class StudyWorkspace extends StatefulWidget {
-  const StudyWorkspace({super.key, required this.store});
+  const StudyWorkspace({super.key, required this.store, this.startAction});
   final LocalStore store;
+  final WorkspaceStartAction? startAction;
   @override
   State<StudyWorkspace> createState() => _StudyWorkspaceState();
 }
@@ -135,6 +140,25 @@ const _collections = <_Collection>[
 ];
 
 class _StudyWorkspaceState extends State<StudyWorkspace> {
+  @override
+  void initState() {
+    super.initState();
+    final action = widget.startAction;
+    if (action == null) return;
+    // After the first frame so dialogs and routes have a context to use.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      switch (action) {
+        case WorkspaceStartAction.backup:
+          _backup();
+        case WorkspaceStartAction.restore:
+          _restore();
+        case WorkspaceStartAction.cloudSync:
+          _openCloudSync();
+      }
+    });
+  }
+
   late final Map<String, List<Map<String, dynamic>>> data = {
     for (final c in _collections) c.key: _safeRead(c.key),
   };

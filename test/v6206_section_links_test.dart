@@ -1,0 +1,78 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_horizons_academy/features/home/home_section_links.dart';
+
+/// V6.206 functional sweep: menu entries whose function exists elsewhere must
+/// open that screen, not the generic records template. Each link is pinned to
+/// the menu data by id AND title so a reordered menu cannot mis-link silently.
+void main() {
+  final seed =
+      jsonDecode(File('assets/data/sections_seed.json').readAsStringSync())
+          as Map<String, dynamic>;
+  final titles = <String, String>{
+    for (final section in seed['sections'] as List)
+      for (final child in (section as Map)['children'] as List)
+        (child as Map)['id'] as String: child['title'] as String,
+  };
+
+  test('every linked entry exists in the menu with the expected title', () {
+    const expected = {
+      'section_09_item_05': 'قنوات الإرسال',
+      'section_09_item_06': 'البريد',
+      'section_09_item_07': 'واتساب',
+      'section_10_item_05': 'خطة المذاكرة',
+      'section_11_item_07': 'سجل التعلم',
+      'section_15_item_01': 'المظهر',
+      'section_15_item_03': 'إمكانية الوصول',
+      'section_15_item_04': 'التخزين',
+      'section_15_item_05': 'المزامنة',
+      'section_15_item_06': 'النسخ الاحتياطي',
+      'section_15_item_07': 'الاستعادة',
+      'section_15_item_08': 'الإشعارات',
+    };
+    expect(HomeSectionLinks.byChild.keys.toSet(), expected.keys.toSet());
+    for (final entry in expected.entries) {
+      expect(titles[entry.key], entry.value, reason: entry.key);
+    }
+  });
+
+  test('settings entries open their real screens', () {
+    expect(HomeSectionLinks.forChild('section_15_item_01'),
+        LinkedScreen.appearance);
+    expect(HomeSectionLinks.forChild('section_15_item_04'),
+        LinkedScreen.libraryStorage);
+    expect(HomeSectionLinks.forChild('section_15_item_05'),
+        LinkedScreen.workspaceSync);
+    expect(HomeSectionLinks.forChild('section_15_item_06'),
+        LinkedScreen.workspaceBackup);
+    expect(HomeSectionLinks.forChild('section_15_item_07'),
+        LinkedScreen.workspaceRestore);
+    expect(HomeSectionLinks.forChild('section_15_item_08'),
+        LinkedScreen.notifications);
+  });
+
+  test('library storage tab matches the library menu order', () {
+    expect(titles['section_07_item_0${HomeSectionLinks.libraryStorageTab + 1}'],
+        'إدارة التخزين');
+  });
+
+  test('channel entries open the channels tab; others the notifications tab',
+      () {
+    expect(HomeSectionLinks.notificationTabFor('section_09_item_06'),
+        HomeSectionLinks.channelsTab);
+    expect(HomeSectionLinks.notificationTabFor('section_09_item_01'),
+        HomeSectionLinks.notificationsTab);
+  });
+
+  test('entries without a real implementation keep the generic template', () {
+    for (final id in [
+      'section_10_item_01',
+      'section_12_item_01',
+      'section_14_item_04'
+    ]) {
+      expect(HomeSectionLinks.forChild(id), isNull, reason: id);
+    }
+  });
+}

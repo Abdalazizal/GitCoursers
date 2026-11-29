@@ -114,22 +114,12 @@ class PremiumTodaySummary extends StatelessWidget {
                   7, (index) => monday.add(Duration(days: index)));
               return Wrap(spacing: 6, runSpacing: 6, children: [
                 for (final d in days)
-                  Tooltip(
-                    message: '${d.year}/${d.month}/${d.day}',
-                    child: ChoiceChip(
-                        label: Text('${_dayLabel(d.weekday)} ${d.day}'),
-                        selected: DateUtils.isSameDay(d, date),
-                        onSelected: (_) => onSelectDate(d),
-                        selectedColor: Colors.white,
-                        labelStyle: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            color: DateUtils.isSameDay(d, date)
-                                ? colors.primary
-                                : Colors.white),
-                        backgroundColor: Colors.white.withValues(alpha: .14),
-                        side: BorderSide(
-                            color: Colors.white.withValues(alpha: .35))),
-                  ),
+                  _DayPill(
+                      label: '${_dayLabel(d.weekday)} ${d.day}',
+                      fullDate: '${d.year}/${d.month}/${d.day}',
+                      selected: DateUtils.isSameDay(d, date),
+                      accent: colors.primary,
+                      onTap: () => onSelectDate(d)),
               ]);
             }),
             const SizedBox(height: 14),
@@ -219,4 +209,66 @@ class PremiumTodaySummary extends StatelessWidget {
             Text(title,
                 style: const TextStyle(color: Colors.white, fontSize: 12)),
           ]));
+}
+
+/// One day in the week strip of the day-plan hero.
+///
+/// Built from Material + InkWell rather than ChoiceChip: in the browser
+/// renderer the chip's ink-painted translucent fill came out opaque white, so
+/// six of the seven day labels were white-on-white (found in the V6.206
+/// functional sweep). A Material colour renders the same translucent fill as
+/// the date bar above it, on every platform.
+class _DayPill extends StatelessWidget {
+  const _DayPill(
+      {required this.label,
+      required this.fullDate,
+      required this.selected,
+      required this.accent,
+      required this.onTap});
+  final String label, fullDate;
+  final bool selected;
+  final Color accent;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final shape = RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(13),
+        side: BorderSide(color: Colors.white.withValues(alpha: .35)));
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: '$label — $fullDate',
+      excludeSemantics: true,
+      child: Tooltip(
+        message: fullDate,
+        child: Material(
+          color: selected ? Colors.white : Colors.white.withValues(alpha: .14),
+          shape: shape,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            customBorder: shape,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 40),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (selected) ...[
+                    Icon(Icons.check_rounded, size: 18, color: accent),
+                    const SizedBox(width: 6),
+                  ],
+                  Text(label,
+                      style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: selected ? accent : Colors.white)),
+                ]),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
