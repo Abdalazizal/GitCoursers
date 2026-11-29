@@ -1,4 +1,6 @@
 rules_version = '2';
+// V6.206: every create requires `resource == null` so an existing object can
+// never be overwritten through a create (verified on the Storage emulator).
 service firebase.storage {
   match /b/{bucket}/o {
     // Verified owner only. Uploads are create-only, MIME and size bounded;
@@ -20,7 +22,7 @@ service firebase.storage {
           request.resource.metadata.sha256.matches('^[a-f0-9]{64}$');
       }
       allow read: if owner();
-      allow create: if owner() && supported();
+      allow create: if resource == null && owner() && supported();
       allow update: if false;
       allow delete: if owner();
     }
@@ -48,7 +50,7 @@ service firebase.storage {
           request.resource.metadata.ownerUid == uid &&
           request.resource.metadata.sha256 == row.sha256;
       }
-      allow create: if member() && reserved();
+      allow create: if resource == null && member() && reserved();
       allow get: if member();
       allow list, update, delete: if false;
     }
@@ -81,7 +83,7 @@ service firebase.storage {
         return row.status == 'ready' && row.ownerUid == uid &&
           row.institutionId == institutionId;
       }
-      allow create: if member() && reserved();
+      allow create: if resource == null && member() && reserved();
       allow get: if member() && ready();
       allow list, update, delete: if false;
     }
@@ -117,7 +119,7 @@ service firebase.storage {
           parent.recordId == lessonId && parent.status == 'published' &&
           request.auth.token.role in ['teacher','admin'];
       }
-      allow create: if member() && request.auth.token.role in ['teacher','admin'] &&
+      allow create: if resource == null && member() && request.auth.token.role in ['teacher','admin'] &&
         authorizedCreate();
       allow get: if member() && authorizedGet();
       allow list, update, delete: if false;
@@ -144,7 +146,7 @@ service firebase.storage {
           request.resource.metadata.ownerUid == request.auth.uid &&
           request.resource.metadata.sha256 == row.sha256;
       }
-      allow create: if eligible() && reserved();
+      allow create: if resource == null && eligible() && reserved();
       allow get, list, update, delete: if false;
     }
     match /{path=**} { allow read, write: if false; }
