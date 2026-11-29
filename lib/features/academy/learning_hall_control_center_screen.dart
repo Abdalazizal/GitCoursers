@@ -8,6 +8,7 @@ import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
 import 'learning_hall_community_screen.dart';
 import 'learning_hall_insights_screen.dart';
+import 'learning_hall_retention_screen.dart';
 
 /// Governed staff control room for learning-hall licensing and experience.
 /// Teacher proposals require a DIFFERENT admin; client cannot self-publish.
@@ -201,6 +202,29 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
         }
       });
 
+  /// Retention runs for the verified institution of an admin account only;
+  /// the server checks the same again.
+  Future<void> _openRetention() async {
+    try {
+      await _auth();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('$e'.replaceFirst('Bad state: ', ''))));
+      }
+      return;
+    }
+    if (!mounted) return;
+    if (_role != 'admin') {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('إدارة الاحتفاظ متاحة لمسؤول المؤسسة فقط')));
+      return;
+    }
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) =>
+            LearningHallRetentionScreen(institutionId: _institution)));
+  }
+
   @override
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
@@ -208,6 +232,10 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
           appBar: AppBar(
               title: const Text('مركز التحكم المؤسسي بقاعة التعلم'),
               actions: [
+                IconButton(
+                    tooltip: 'احتفاظ اليوميات الخاصة (للمسؤول)',
+                    onPressed: _busy ? null : _openRetention,
+                    icon: const Icon(Icons.auto_delete_outlined)),
                 IconButton(
                     tooltip: 'تحديث البيانات',
                     onPressed: _busy ? null : _load,
