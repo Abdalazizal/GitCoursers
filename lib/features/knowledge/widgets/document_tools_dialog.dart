@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import 'document_batch_replace_dialog.dart';
 import 'knowledge_editor_design.dart';
 import 'package:flutter/material.dart';
@@ -241,6 +243,9 @@ class _DocumentToolsDialogState extends State<DocumentToolsDialog> {
                   Text('مخطط العناوين',
                       style: Theme.of(context).textTheme.titleMedium),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       decoration: const InputDecoration(
                           labelText: 'بحث في العناوين',
                           prefixIcon: Icon(Icons.search)),

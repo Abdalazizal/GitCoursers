@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -138,6 +139,10 @@ class _BundleCycleState
                                           'يعرض تاريخ دورة الحزمة الموحدة بحسب التقارير فقط. لا يثبت وجود النسخ الحالية. لا تدخل كلمات المرور هنا.'))),
                               institutionField(),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: project,
                                   enabled: !busy,
                                   decoration: const InputDecoration(
@@ -179,6 +184,10 @@ class _BundleCycleState
                                       warning: t.count('failed') > 0)
                                 ]),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     key: ValueKey(generation),
                                     decoration: const InputDecoration(
                                         labelText:

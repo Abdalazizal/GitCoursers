@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'foundation_award_approval_screen.dart';
 import 'dart:async';
@@ -324,6 +326,9 @@ class _SecurityState extends State<FoundationRecognitionSecurityScreen> {
               const Text('تغير الحساب؛ أعد فتح الشاشة.')
             else ...[
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _institution,
                   enabled: !_busy,
                   decoration: const InputDecoration(labelText: 'معرف المؤسسة'),
@@ -353,12 +358,20 @@ class _SecurityState extends State<FoundationRecognitionSecurityScreen> {
                                   subtitle: const Text(
                                       'الرموز الصادرة سابقًا تحتفظ بصلاحيتها ما لم تُبطل.')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: _limit,
                                   enabled: !_busy,
                                   keyboardType: TextInputType.number,
                                   decoration: const InputDecoration(
                                       labelText: 'الحصة اليومية (1–100)')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: _hours,
                                   enabled: !_busy,
                                   keyboardType: TextInputType.number,
@@ -379,6 +392,10 @@ class _SecurityState extends State<FoundationRecognitionSecurityScreen> {
                                       const Text('حفظ السياسة كمراجعة جديدة')),
                               const Divider(),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: _historyRevision,
                                   enabled: !_busy,
                                   keyboardType: TextInputType.number,
@@ -404,6 +421,9 @@ class _SecurityState extends State<FoundationRecognitionSecurityScreen> {
               const Text(
                   'الإلغاء لا يغير نقاط الخبرة أو الدرجات الرسمية. يتطلب طلبًا موثقًا وموافقة مدير منصة آخر.'),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _student,
                   enabled: !_busy,
                   decoration:

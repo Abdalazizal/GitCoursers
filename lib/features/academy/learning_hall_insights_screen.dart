@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -170,6 +171,7 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
         child: Scaffold(
             appBar: AppBar(title: const Text('تحليلات قاعة التعلم'), actions: [
               IconButton(
+                  tooltip: 'تحديث',
                   onPressed: _busy ? null : _refresh,
                   icon: const Icon(Icons.refresh)),
             ]),
@@ -185,11 +187,17 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
                   'قراءة خاصة وغير رسمية. يجب إدخال بصمة الوسيط SHA-256 المعتمدة؛ لا تُستنتج من رابط الفيديو.'),
               const SizedBox(height: 12),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _cohortId,
                   decoration: const InputDecoration(
                       labelText: 'معرف الشعبة', border: OutlineInputBorder())),
               const SizedBox(height: 8),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _lessonId,
                   decoration: const InputDecoration(
                       labelText: 'معرف الدرس', border: OutlineInputBorder())),

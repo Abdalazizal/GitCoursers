@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../../core/administration/recovery_bundle/bundle_report_reconciliation.dart';
 
@@ -65,6 +67,9 @@ class _ReconciliationState extends State<BundleReconciliationPanel> {
                             shown = 20;
                           })),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       decoration:
                           const InputDecoration(labelText: 'بحث بمعرف الدورة'),
                       onChanged: (v) => setState(() {

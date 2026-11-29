@@ -335,6 +335,7 @@ class _TableState extends State<DocumentTableWorkspace> {
                           ])),
                   Row(children: [
                     IconButton(
+                        tooltip: 'الصفحة السابقة',
                         onPressed: current == 0
                             ? null
                             : () => setState(() => page = current - 1),
@@ -343,6 +344,7 @@ class _TableState extends State<DocumentTableWorkspace> {
                         child: Text('${current + 1} / $pages',
                             textAlign: TextAlign.center)),
                     IconButton(
+                        tooltip: 'الصفحة التالية',
                         onPressed: current + 1 >= pages
                             ? null
                             : () => setState(() => page = current + 1),

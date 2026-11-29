@@ -1,7 +1,8 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import '../../../core/export/safe_csv.dart';
 import '../../../app/widgets/horizon_motion_list.dart';
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:printing/printing.dart';
 import '../../../core/calendar/academic_cloud_sync.dart';
 import 'package:file_picker/file_picker.dart';
@@ -246,6 +247,9 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
             ]),
             const SizedBox(height: 14),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 onChanged: (v) => setState(() => query = v),
                 decoration: InputDecoration(
                     hintText: 'ابحث عن موعد أو محاضرة أو اختبار',
@@ -682,8 +686,8 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                           IconButton(
                               tooltip: 'حذف',
                               onPressed: () => _delete(e),
-                              icon: const Icon(Icons.delete_outline,
-                                  color: Colors.red)),
+                              icon: Icon(Icons.delete_outline,
+                                  color: Theme.of(context).colorScheme.error)),
                           IconButton(
                               tooltip: 'إنجاز',
                               onPressed: () => _status(e, 'done'),
@@ -1168,7 +1172,9 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                                     labelText: 'الملاحظات والتفاصيل')),
                             if (error != null)
                               Text(error!,
-                                  style: const TextStyle(color: Colors.red)),
+                                  style: TextStyle(
+                                      color:
+                                          Theme.of(context).colorScheme.error)),
                           ]))),
                   actions: [
                     TextButton(

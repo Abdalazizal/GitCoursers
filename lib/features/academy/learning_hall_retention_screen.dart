@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 
@@ -169,6 +171,9 @@ class _LearningHallRetentionScreenState
             'المعاينة لا تحذف شيئًا. التنفيذ يتطلب معرف اعتماد مستقل يتحقق منه الخادم.'),
         const SizedBox(height: 12),
         TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             controller: _limit,
             keyboardType: TextInputType.number,
             decoration: const InputDecoration(
@@ -188,6 +193,9 @@ class _LearningHallRetentionScreenState
           const SizedBox(height: 12),
           _summary('نتيجة المعاينة', _dryRun!),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: _approval,
               decoration: const InputDecoration(
                   labelText: 'معرف الاعتماد المستقل للتنفيذ')),

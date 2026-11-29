@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../core/administration/backup_grants/policy_restore_registry.dart';
 import 'foundation_design.dart';
@@ -107,6 +109,10 @@ class _HistoryState extends FoundationInstitutionAdminState<
                                     icon: Icons.verified_outlined)
                               ]),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   decoration: const InputDecoration(
                                       labelText:
                                           'بحث بالمعرف أو النسخة أو السبب المتاح'),

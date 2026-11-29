@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:math';
 
 import 'academy_exam_desk_screen.dart';
@@ -154,12 +156,18 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                           child:
                               Column(mainAxisSize: MainAxisSize.min, children: [
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: prompt,
                             maxLines: 2,
                             decoration: const InputDecoration(
                                 labelText: 'نص السؤال *')),
                         const SizedBox(height: 8),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: subject,
                             decoration: const InputDecoration(
                                 labelText: 'المادة أو المجال')),
@@ -186,6 +194,10 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                           Padding(
                               padding: const EdgeInsets.symmetric(vertical: 4),
                               child: TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: options[i],
                                   decoration: InputDecoration(
                                       labelText: 'الاختيار ${i + 1} *',
@@ -215,6 +227,9 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                             onChanged: (v) =>
                                 update(() => difficulty = v ?? 0)),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: explanation,
                             maxLines: 2,
                             decoration: const InputDecoration(

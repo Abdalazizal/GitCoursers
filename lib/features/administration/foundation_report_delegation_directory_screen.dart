@@ -73,6 +73,7 @@ class _DirectoryState extends FoundationInstitutionAdminState<
       child: Scaffold(
           appBar: AppBar(title: const Text('دليل التفويضات'), actions: [
             IconButton(
+                tooltip: 'تحديث',
                 onPressed: busy ? null : () => load(),
                 icon: const Icon(Icons.refresh))
           ]),

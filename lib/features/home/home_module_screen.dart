@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'widgets/studio_remote_media_player.dart';
 import 'widgets/studio_cloud_metric_tile.dart';
 import 'dart:math' as math;
@@ -606,6 +607,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         builder: (ctx) => AlertDialog(
                 title: const Text('تجزئة المهمة بالثواني'),
                 content: TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: controller,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
@@ -2664,6 +2668,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         ]),
         const SizedBox(height: 10),
         TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             controller: _todaySearchController,
             onChanged: (value) => setState(() => _todaySearch = value),
             decoration: const InputDecoration(
@@ -3403,6 +3410,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
               _writeSettings({...preferences, 'showActivity': v})),
       if (show) ...[
         TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             decoration: const InputDecoration(
                 labelText: 'بحث في سجل النشاط', prefixIcon: Icon(Icons.search)),
             onChanged: (v) => setState(() => activitySearch = v)),
@@ -4412,6 +4422,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                       : 'أوقات مخصصة؛ اضغط للتحرير'),
                   onTap: () => _editStudyException(entry.key),
                   trailing: IconButton(
+                      tooltip: 'حذف الاستثناء',
                       icon: const Icon(Icons.delete_outline),
                       onPressed: () {
                         final exceptions =
@@ -4774,6 +4785,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                 'اليوم ${rule['weekday'] == 0 ? 'الكل' : rule['weekday']} • ${rule['from']}–${rule['to']} دقيقة • ${rule['context']}'),
             onTap: () => _addShortcutRule(existing: rule),
             trailing: IconButton(
+                tooltip: 'حذف القاعدة',
                 icon: const Icon(Icons.delete_outline),
                 onPressed: () {
                   final next = HomeShortcutAdvanced.rules(
@@ -4796,6 +4808,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                 entry.value.map((id) => shortcutNames[id] ?? id).join(' ← ')),
             onTap: () => _runShortcutWorkflow(entry.key, entry.value),
             trailing: IconButton(
+                tooltip: 'حذف سير العمل',
                 icon: const Icon(Icons.delete_outline),
                 onPressed: () {
                   final next = HomeShortcutAdvanced.workflows(

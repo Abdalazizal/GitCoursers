@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import 'document_conflict_detail.dart';
 import 'knowledge_account_fence.dart';
 import 'package:flutter/material.dart';
@@ -55,6 +57,9 @@ class _DocumentSyncPreviewState extends State<DocumentSyncPreview> {
                       if (index.items.isNotEmpty) ...[
                         const SizedBox(height: 12),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             decoration: const InputDecoration(
                                 labelText:
                                     'بحث في التعارضات بالعنوان أو المجلد',

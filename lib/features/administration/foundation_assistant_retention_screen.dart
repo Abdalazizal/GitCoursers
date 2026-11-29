@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -138,6 +140,9 @@ class _RetentionState extends State<FoundationAssistantRetentionScreen> {
                           child: Text(
                               'يحمي النظام آخر 90 يومًا. التنظيف يدوي بعد المعاينة، ويقتصر على عدادات الطلبات؛ لا يحذف الدروس أو الدرجات.'))),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: _institution,
                       enabled: !_busy,
                       onChanged: (_) => setState(() => _preview = null),

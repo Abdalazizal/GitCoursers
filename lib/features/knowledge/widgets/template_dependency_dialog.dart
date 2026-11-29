@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/template_field_rules.dart';
 import 'knowledge_editor_design.dart';
@@ -40,6 +42,9 @@ class _DependencyState extends State<TemplateDependencyDialog> {
                     style:
                         TextStyle(color: Theme.of(context).colorScheme.error)),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   decoration: const InputDecoration(
                       labelText: 'بحث عن حقل', prefixIcon: Icon(Icons.search)),
                   onChanged: (v) => setState(() => query = v)),

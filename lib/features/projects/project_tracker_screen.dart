@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'dart:convert';
@@ -555,6 +556,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                       decoration: const InputDecoration(
                           labelText: 'مرجع الملف أو الرابط')),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.long)
+                      ],
                       controller: note,
                       maxLines: 2,
                       decoration:
@@ -609,6 +613,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                 content: SizedBox(
                     width: 480,
                     child: TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: text,
                         maxLines: 6,
                         decoration: const InputDecoration(
@@ -651,17 +658,26 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                 content: SingleChildScrollView(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: reviewer,
                       decoration:
                           const InputDecoration(labelText: 'معرّف المشرف')),
                   for (final c in criteria)
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: scoreCtl[c['id']],
                         keyboardType: TextInputType.number,
                         decoration: InputDecoration(
                             labelText:
                                 '${c['name']} (الوزن ${c['weight']}%) من 0 إلى 100')),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.long)
+                      ],
                       controller: comment,
                       maxLines: 3,
                       decoration:
@@ -709,6 +725,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                     title: const Text('إضافة عضو للفريق'),
                     content: Column(mainAxisSize: MainAxisSize.min, children: [
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: id,
                           decoration:
                               const InputDecoration(labelText: 'معرّف العضو')),
@@ -760,6 +779,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                 title: const Text('مرحلة جديدة'),
                 content: Column(mainAxisSize: MainAxisSize.min, children: [
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: id,
                       decoration:
                           const InputDecoration(labelText: 'معرّف المرحلة')),
@@ -768,6 +790,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                       maxLength: 120,
                       decoration: const InputDecoration(labelText: 'العنوان')),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: due,
                       decoration: const InputDecoration(
                           labelText: 'الموعد YYYY-MM-DD')),
@@ -813,11 +838,17 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                         child:
                             Column(mainAxisSize: MainAxisSize.min, children: [
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: reviewer,
                           decoration: const InputDecoration(
                               labelText: 'معرّفك كمراجع')),
                       for (final c in criteria)
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: scoreCtl[c['id']],
                             keyboardType: TextInputType.number,
                             decoration: InputDecoration(
@@ -1341,6 +1372,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                           onSelected: (_) => setState(() => mode = 3)),
                     ]),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         decoration: const InputDecoration(
                             prefixIcon: Icon(Icons.search),
                             labelText: 'ابحث عن مشروع'),

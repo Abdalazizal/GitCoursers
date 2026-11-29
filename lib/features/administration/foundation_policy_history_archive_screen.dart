@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/administration/recovery_bundle/policy_history_archive_report.dart';
@@ -97,6 +98,10 @@ class _ArchiveState extends FoundationInstitutionAdminState<
                                           'يشمل 13 قسمًا محددًا، ولا يشمل الحسابات أو أسرارها أو التفويضات. تقرير محلي غير موقع؛ لا يثبت سلامة الملفات الآن. الاستعادة على محاكي معزول فقط.'))),
                               institutionField(),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: project,
                                   enabled: !busy,
                                   onChanged: (_) => setState(clearData),
@@ -142,12 +147,14 @@ class _ArchiveState extends FoundationInstitutionAdminState<
                                     title: const Text('بصمة الأرشيف'),
                                     subtitle: SelectableText(r.fingerprint),
                                     trailing: IconButton(
+                                        tooltip: 'نسخ البصمة',
                                         onPressed: () => copy(r.fingerprint),
                                         icon: const Icon(Icons.copy))),
                                 ListTile(
                                     title: const Text('بصمة التقرير'),
                                     subtitle: SelectableText(r.planDigest),
                                     trailing: IconButton(
+                                        tooltip: 'نسخ ملخص الخطة',
                                         onPressed: () => copy(r.planDigest),
                                         icon: const Icon(Icons.copy))),
                                 ListTile(

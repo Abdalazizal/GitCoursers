@@ -1,3 +1,4 @@
+import '../../../app/text_limits.dart';
 import '../../../core/knowledge/editor/document_table_analysis.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -189,6 +190,7 @@ class _State extends State<DocumentTableBatchDialog> {
                               })),
                     Row(children: [
                       IconButton(
+                          tooltip: 'الصفحة السابقة',
                           onPressed: current == 0
                               ? null
                               : () => setState(() => page = current - 1),
@@ -197,6 +199,7 @@ class _State extends State<DocumentTableBatchDialog> {
                           child: Text('${current + 1} / $pages',
                               textAlign: TextAlign.center)),
                       IconButton(
+                          tooltip: 'الصفحة التالية',
                           onPressed: current + 1 >= pages
                               ? null
                               : () => setState(() => page = current + 1),
@@ -326,6 +329,9 @@ class _TransferState extends State<DocumentTableTransferDialog> {
                         icon: const Icon(Icons.paste),
                         label: const Text('لصق من الحافظة')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: input,
                         maxLines: 5,
                         onChanged: (_) => setState(() {

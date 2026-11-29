@@ -165,11 +165,13 @@ class _MonitorState extends State<SyncRunMonitorCard> {
                     child: Text('لا توجد نتائج مطابقة.')),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 IconButton(
+                    tooltip: 'الصفحة السابقة',
                     onPressed:
                         p == 0 ? null : () => setState(() => page = p - 1),
                     icon: const Icon(Icons.chevron_right)),
                 Text('${p + 1} / $pages'),
                 IconButton(
+                    tooltip: 'الصفحة التالية',
                     onPressed: p + 1 >= pages
                         ? null
                         : () => setState(() => page = p + 1),

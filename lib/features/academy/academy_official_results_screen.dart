@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_official_results_cloud.dart';
@@ -201,18 +203,30 @@ class _AcademyOfficialResultsScreenState
                                   'اعتماد النتيجة يتطلب معلّمًا/محررًا ثم مسؤولًا آخر. '
                                   'السجلات المحلية ليست إثباتًا رسميًا.'),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: recordId,
                                   readOnly: row != null,
                                   decoration: const InputDecoration(
                                       labelText:
                                           'معرّف النتيجة (حروف لاتينية/أرقام/_)')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: studentUid,
                                   readOnly: row != null,
                                   decoration: const InputDecoration(
                                       labelText:
                                           'معرّف الطالب UID في Firebase')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: disciplineId,
                                   readOnly: row != null,
                                   decoration: const InputDecoration(
@@ -224,16 +238,28 @@ class _AcademyOfficialResultsScreenState
                                       'لإدخال درجة، حدد القسم والشعبة والمقرر المسجل فيه الطالب. '
                                       'يتحقق الخادم من التسجيل عند الحفظ والاعتماد.')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: departmentId,
                                   readOnly: courseContext.isNotEmpty,
                                   decoration: const InputDecoration(
                                       labelText: 'القسم التعليمي')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: cohortId,
                                   readOnly: courseContext.isNotEmpty,
                                   decoration: const InputDecoration(
                                       labelText: 'الشعبة')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: trackId,
                                   readOnly: courseContext.isNotEmpty,
                                   decoration: const InputDecoration(
@@ -271,6 +297,10 @@ class _AcademyOfficialResultsScreenState
                                         : null),
                               if (mode != 'revoke') ...[
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: reference,
                                     readOnly: row != null,
                                     decoration: const InputDecoration(
@@ -278,6 +308,10 @@ class _AcademyOfficialResultsScreenState
                                             'مرجع الاختبار أو وثيقة التقييم الأصلية')),
                                 if (kind == 'assessment') ...[
                                   TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: score,
                                       keyboardType: TextInputType.number,
                                       decoration: const InputDecoration(
@@ -298,6 +332,10 @@ class _AcademyOfficialResultsScreenState
                                           update(() => result = v!)),
                                 ] else
                                   TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: completedAt,
                                       decoration: const InputDecoration(
                                           labelText:
@@ -305,6 +343,10 @@ class _AcademyOfficialResultsScreenState
                               ],
                               if (mode != 'initial')
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.long)
+                                    ],
                                     controller: reason,
                                     maxLines: 2,
                                     decoration: const InputDecoration(
@@ -445,6 +487,9 @@ class _AcademyOfficialResultsScreenState
           Row(children: [
             Expanded(
                 child: TextField(
+                    inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                     controller: _find,
                     decoration: const InputDecoration(
                         labelText: 'فتح نتيجة بمعرّفها'))),

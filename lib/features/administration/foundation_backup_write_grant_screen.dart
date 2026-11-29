@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'foundation_design.dart';
 import 'foundation_backup_grant_directory_screen.dart';
@@ -128,6 +130,9 @@ class _GrantState
                       icon: const Icon(Icons.list_alt),
                       label: const Text('دليل تفويضات المؤسسة')),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: target,
                       enabled: !busy,
                       onChanged: (_) => setState(clearData),

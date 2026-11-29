@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import 'knowledge_editor_design.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/portable_templates/template_pack.dart';
@@ -54,6 +56,9 @@ class _ImportState extends State<TemplatePackImportDialog> {
                   Text(
                       '${plan.added} قالبًا سيضاف • ${plan.next.length} من 300 بعد الاعتماد'),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       decoration:
                           const InputDecoration(labelText: 'بحث في القوالب'),
                       onChanged: (v) => setState(() {

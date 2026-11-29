@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -464,6 +466,7 @@ class _AcademyCloudGovernanceScreenState
 
   Widget _programDate(TextEditingController controller, String label) {
     return TextField(
+        inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
         controller: controller,
         decoration: InputDecoration(
           labelText: '$label (YYYY-MM-DD)',
@@ -535,6 +538,9 @@ class _AcademyCloudGovernanceScreenState
                           icon: const Icon(Icons.add_circle_outline),
                           label: const Text('سجل جديد'))),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: _id,
                       onChanged: (_) => setState(() {}),
                       decoration: const InputDecoration(
@@ -563,10 +569,16 @@ class _AcademyCloudGovernanceScreenState
                                 _kind = v!;
                               })),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: _title,
                       decoration: const InputDecoration(labelText: 'الاسم')),
                   if (_kind != 'field')
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _parent,
                         onSubmitted: (_) => setState(() {}),
                         decoration: InputDecoration(
@@ -627,6 +639,9 @@ class _AcademyCloudGovernanceScreenState
                         }),
                   if (_kind == 'discipline') ...[
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _department,
                         decoration: const InputDecoration(
                             labelText:
@@ -667,6 +682,9 @@ class _AcademyCloudGovernanceScreenState
                         }),
                   ],
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.long)
+                      ],
                       controller: _description,
                       maxLines: 2,
                       decoration: const InputDecoration(labelText: 'الوصف')),
@@ -690,17 +708,26 @@ class _AcademyCloudGovernanceScreenState
                         decoration:
                             const InputDecoration(labelText: 'رسالة القسم')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: _objectives,
                         maxLines: 4,
                         decoration: const InputDecoration(
                             labelText:
                                 'الأهداف التعليمية (حتى 12؛ هدف في كل سطر)')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _capacity,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
                             labelText: 'الطاقة الاستيعابية التخطيطية')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _reviewMonths,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
@@ -720,10 +747,16 @@ class _AcademyCloudGovernanceScreenState
                             ? null
                             : (v) => setState(() => _language = v ?? 'ar')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _departmentColor,
                         decoration: const InputDecoration(
                             labelText: 'لون هوية القسم (#RRGGBB)')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: _keywords,
                         maxLines: 2,
                         decoration: const InputDecoration(
@@ -739,12 +772,18 @@ class _AcademyCloudGovernanceScreenState
                         decoration: const InputDecoration(
                             labelText: 'متطلبات الدخول إلى المسار')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: _outcomes,
                         maxLines: 4,
                         decoration: const InputDecoration(
                             labelText:
                                 'مخرجات التعلم (سطر لكل مخرج، 12 حد أقصى)')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _hours,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
@@ -788,6 +827,9 @@ class _AcademyCloudGovernanceScreenState
                     const Text(
                         'لفتح طلبات الالتحاق في البوابة يجب تحديد سعة مقاعد صحيحة واعتماد البرنامج. إذا كانت له طلبات نشطة فلن يسمح الخادم بإلغاء نشره عبر تحرير مسودة جديدة.'),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: _programInstructors,
                         maxLines: 2,
                         decoration: const InputDecoration(
@@ -810,11 +852,17 @@ class _AcademyCloudGovernanceScreenState
                     _programDate(_programEnd, 'نهاية البرنامج'),
                     _programDate(_programDeadline, 'آخر موعد لطلب الالتحاق'),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _programSeats,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
                             labelText: 'المقاعد المخططة (اختياري، 1–100000)')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _programPercent,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
@@ -845,12 +893,18 @@ class _AcademyCloudGovernanceScreenState
                         decoration: const InputDecoration(
                             labelText: 'متطلبات الالتحاق المعرفية')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: _courseOutcomes,
                         maxLines: 4,
                         decoration: const InputDecoration(
                             labelText:
                                 'مخرجات التعلم (مخرج في كل سطر، حتى 12)')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: _courseInstructors,
                         maxLines: 2,
                         decoration: const InputDecoration(
@@ -886,6 +940,9 @@ class _AcademyCloudGovernanceScreenState
                             : (v) => setState(
                                 () => _courseMode = v ?? 'self_paced')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _coursePercent,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
@@ -894,6 +951,9 @@ class _AcademyCloudGovernanceScreenState
                     const Text(
                         'الخطة: سطر لكل وحدة بتنسيق «unit_1 | عنوان الوحدة | مخرج الوحدة | 3601». المدة تُحفظ بالثواني دون تقريب؛ 100 وحدة و864000 ثانية إجمالًا كحد أقصى.'),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: _courseOutline,
                         minLines: 4,
                         maxLines: 10,
@@ -921,6 +981,9 @@ class _AcademyCloudGovernanceScreenState
                           label: const Text(
                               'مكتبة مرفقات هذا الدرس: رفع ومراجعة ونشر')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _lessonUnit,
                         decoration: const InputDecoration(
                             labelText:
@@ -957,18 +1020,27 @@ class _AcademyCloudGovernanceScreenState
                           ]);
                         }),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _lessonSequence,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
                             labelText:
                                 'ترتيب الدرس داخل الوحدة (1–100 عند الاعتماد)')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _lessonDuration,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
                             labelText:
                                 'المدة التخطيطية بالثواني (1–86400 عند الاعتماد)')),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: _lessonPrerequisites,
                         maxLines: 2,
                         decoration: const InputDecoration(
@@ -977,6 +1049,9 @@ class _AcademyCloudGovernanceScreenState
                     const Text(
                         'قطع المحتوى: كل سطر بنمط «text | عنوان | الشرح» أو «video | عنوان | https://example.org/video» أو «file | عنوان | HTTPS» أو «link | عنوان | HTTPS». 20 قطعة كحد أقصى. الروابط خارجية؛ رفع الملفات يتم بشكل مستقل في مكتبة مرفقات الدرس.'),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: _lessonBlocks,
                         minLines: 4,
                         maxLines: 10,
@@ -1053,6 +1128,9 @@ class _AcademyCloudGovernanceScreenState
                               setState(() => _listStatus = v ?? 'all'))),
                 ]),
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     onChanged: (v) =>
                         setState(() => _listSearch = v.trim().toLowerCase()),
                     decoration: const InputDecoration(

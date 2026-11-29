@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'dart:async';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -209,6 +211,10 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
                                 const SizedBox(width: 8),
                                 Expanded(
                                     child: TextField(
+                                        inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                         controller: durationText,
                                         keyboardType: TextInputType.number,
                                         textAlign: TextAlign.center,
@@ -232,6 +238,10 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
                               ]),
                               const SizedBox(height: 10),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: secondsText,
                                   keyboardType: TextInputType.number,
                                   decoration: const InputDecoration(

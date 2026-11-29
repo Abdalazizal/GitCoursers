@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'foundation_enterprise_cycle_screen.dart';
 import 'foundation_policy_history_archive_screen.dart';
 import 'widgets/bounded_report_picker.dart';
@@ -135,6 +136,10 @@ class _BundleState
                                       'دورات البيانات والوسائط والسياسات')),
                               institutionField(),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: project,
                                   enabled: !busy,
                                   decoration: const InputDecoration(

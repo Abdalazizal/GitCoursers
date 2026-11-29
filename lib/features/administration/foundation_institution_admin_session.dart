@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -86,6 +88,7 @@ abstract class FoundationInstitutionAdminState<T extends StatefulWidget>
   }
 
   Widget institutionField() => TextField(
+      inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
       controller: institution,
       enabled: !busy,
       decoration: const InputDecoration(labelText: 'معرف المؤسسة'),

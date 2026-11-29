@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import '../../core/academy/academy_signed_certificate_payload.dart';
 import 'widgets/academy_certificate_grant_qr.dart';
@@ -601,6 +602,9 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
               if (_message != null) Text(_message!),
               if (widget.rootAdmin) ...[
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: _institution,
                     enabled: !_busy,
                     onChanged: (_) => setState(() {
@@ -674,6 +678,9 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
                     title: const Text('التحقق برمز مؤقت خاص')),
               if (!widget.rootAdmin && _useGrant)
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.bulk)
+                    ],
                     controller: _grantToken,
                     enabled: !_busy,
                     onChanged: (_) => setState(() {
@@ -684,6 +691,9 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
                         labelText: 'رمز المشاركة أو QR أو الحزمة الموقعة')),
               if (widget.rootAdmin || !_useGrant)
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: _code,
                     enabled: !_busy,
                     onChanged: (_) => setState(() => _result = null),
@@ -709,6 +719,9 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
               ] else ...[
                 if (!_useGrant)
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: _claimant,
                       enabled: !_busy,
                       decoration: const InputDecoration(

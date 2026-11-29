@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/learning/calendar_session_query.dart';
 import '../../core/learning/study_duration.dart';
 import '../../app/widgets/academy_premium_menu.dart';
@@ -193,6 +195,9 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                       Row(children: [
                         Expanded(
                             child: TextField(
+                                inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                                 controller: hours,
                                 keyboardType: TextInputType.number,
                                 decoration: const InputDecoration(
@@ -200,6 +205,9 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                         const SizedBox(width: 12),
                         Expanded(
                             child: TextField(
+                                inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                                 controller: minutes,
                                 keyboardType: TextInputType.number,
                                 decoration: const InputDecoration(
@@ -293,19 +301,35 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: title,
                                   decoration: const InputDecoration(
                                       labelText: 'عنوان الجلسة')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: subject,
                                   decoration: const InputDecoration(
                                       labelText: 'المادة')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: duration,
                                   keyboardType: TextInputType.number,
                                   decoration: const InputDecoration(
                                       labelText: 'الدقائق (0–480)')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: secondsInput,
                                   keyboardType: TextInputType.number,
                                   decoration: const InputDecoration(
@@ -386,6 +410,10 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                                       () => sessionReminderEnabled = value)),
                               if (sessionReminderEnabled)
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: reminderLead,
                                     keyboardType: TextInputType.number,
                                     decoration: const InputDecoration(
@@ -396,6 +424,8 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                               if (sessionReminderEnabled)
                                 TextField(
                                     controller: reminderLeads,
+                                    // review-ok: comma-separated minutes; a number keyboard may
+                                    // lack the comma key.
                                     textDirection: TextDirection.ltr,
                                     decoration: const InputDecoration(
                                         labelText: 'تذكيرات متعددة (بالدقائق)',
@@ -500,6 +530,9 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                     title: const Text('تعديل هذا الموعد فقط'),
                     content: Column(mainAxisSize: MainAxisSize.min, children: [
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: title,
                           decoration:
                               const InputDecoration(labelText: 'عنوان الموعد')),
@@ -886,6 +919,9 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
               title: 'إدارة الجلسات (${sorted.length} من ${sessions.length})',
               icon: Icons.view_agenda_outlined),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: calendarSearchController,
               onChanged: (value) => setState(() => calendarSearch = value),
               decoration: const InputDecoration(

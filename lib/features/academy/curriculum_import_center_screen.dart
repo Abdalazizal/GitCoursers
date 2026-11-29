@@ -1,9 +1,10 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
 import 'dart:async';
 import 'dart:math';
-import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:file_picker/file_picker.dart';
@@ -786,6 +787,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
               const Text(
                   'بديل في حال تعذر الخدمة: تفريغ النص يدويًا بعد التحقق من الأصل'),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.long)
+                  ],
                   controller: _imageTranscript,
                   minLines: 3,
                   maxLines: 8,
@@ -818,6 +822,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
             SelectableText('SHA-256: ${_document!.sha256Hex}'),
             for (final warning in _document!.warnings) Text(warning),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _docCourse,
                 decoration: const InputDecoration(
                     labelText:
@@ -834,6 +841,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                             title: Text(
                                 '${_document!.candidates[i].kind == 'unit' ? 'وحدة' : 'درس'} • السطر ${_document!.candidates[i].sourceLine}')),
                         TextFormField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             key: ValueKey('title_$i'),
                             initialValue: _document!.candidates[i].title,
                             onChanged: (v) =>
@@ -841,6 +851,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                             decoration: const InputDecoration(
                                 labelText: 'العنوان بعد التحقق')),
                         TextFormField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             key: ValueKey('outcome_$i'),
                             initialValue: _document!.candidates[i].outcome,
                             onChanged: (v) =>
@@ -849,6 +862,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                                 labelText:
                                     'مخرجات التعلم المرشحة — مراجعة بشرية')),
                         TextFormField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             key: ValueKey('body_$i'),
                             initialValue: _document!.candidates[i].body,
                             onChanged: (v) => _document!.candidates[i].body = v,
@@ -964,10 +980,16 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                 label: Text(
                     'إنشاء مهمة استيراد طويلة (${(_records.length + 11) ~/ 12} صفحة)')),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: _jobId,
               decoration: const InputDecoration(
                   labelText: 'معرف مهمة الاستيراد jobId')),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: _jobOwner,
               decoration: const InputDecoration(
                   labelText: 'الموظف صاحب المهمة ownerUid')),
@@ -1003,6 +1025,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
             ],
             if (_longJob!['status'] == 'submitted' && _role == 'admin') ...[
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.long)
+                  ],
                   controller: _reason,
                   maxLines: 2,
                   decoration: const InputDecoration(
@@ -1072,12 +1097,18 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: _batch,
               decoration: const InputDecoration(
                   labelText: 'معرّف الدفعة batchId',
                   border: OutlineInputBorder())),
           const SizedBox(height: 8),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: _owner,
               decoration: const InputDecoration(
                   labelText: 'معرّف الموظف المنشئ ownerUid',
@@ -1110,6 +1141,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                   child: const Text('تقديم الدفعة للمراجعة المستقلة')),
             if (status == 'submitted' && _role == 'admin') ...[
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.long)
+                  ],
                   controller: _reason,
                   maxLines: 2,
                   decoration: const InputDecoration(

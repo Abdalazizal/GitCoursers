@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -73,6 +74,9 @@ class _ReplicaState
                                 'التقرير غير موقع، ولا يثبت وجود الملفات حاليًا أو استقلال القرص. تحقق من الأرشيفات باستخدام أداة recovery في جهاز مسؤول البنية التحتية.'))),
                     institutionField(),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: project,
                         enabled: !busy,
                         decoration: const InputDecoration(
@@ -110,6 +114,9 @@ class _ReplicaState
                                       ClipboardData(text: r.approval)),
                                   icon: const Icon(Icons.copy)))),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           key: ValueKey(generation),
                           decoration: const InputDecoration(
                               labelText: 'بحث باسم الأرشيف أو البصمة'),

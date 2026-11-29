@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -116,6 +118,10 @@ class _MonitorState extends State<FoundationCalendarDeliveryMonitorScreen> {
                                     padding: const EdgeInsets.all(16),
                                     child: Column(children: [
                                       TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
                                           controller: _institution,
                                           enabled: !_busy,
                                           decoration: const InputDecoration(

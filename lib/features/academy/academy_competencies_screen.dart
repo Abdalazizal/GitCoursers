@@ -1,9 +1,10 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'academy_prerequisites_screen.dart';
 import 'dart:convert';
 import 'academy_competency_cohort_rate_screen.dart';
-import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -217,6 +218,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
             builder: (ctx) => AlertDialog(
                     title: const Text('سبب رفض طلب اعتماد المهارة'),
                     content: TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: ctrl,
                         maxLines: 3,
                         decoration: const InputDecoration(
@@ -857,6 +861,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                 ]),
               const SizedBox(height: 12),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _search,
                   onChanged: (_) => setState(() {}),
                   decoration: const InputDecoration(
@@ -1056,6 +1063,9 @@ class _CompetencyEditorState extends State<_CompetencyEditor> {
     return Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.long)
+            ],
             controller: _fields[key],
             maxLines: lines,
             minLines: lines == 1 ? 1 : null,

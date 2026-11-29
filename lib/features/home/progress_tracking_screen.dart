@@ -450,9 +450,9 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
                         child: const Text('إلغاء التخصيص')),
                   ]),
                   if (!validWindow)
-                    const Text(
-                        'خطأ: نهاية الفترة تسبق بدايتها. عدّل التاريخ والوقت.',
-                        style: TextStyle(color: Colors.red)),
+                    Text('خطأ: نهاية الفترة تسبق بدايتها. عدّل التاريخ والوقت.',
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.error)),
                   const Text(
                       'الإنجازات المؤرخة داخل الفترة (اضغط على عمود لعرض تفاصيله)'),
                   SizedBox(

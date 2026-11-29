@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -593,6 +594,10 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
                                                   'تحديث سياسة التنبيهات')),
                                           if (_role == 'student')
                                             TextField(
+                                                inputFormatters: [
+                                                  LengthLimitingTextInputFormatter(
+                                                      TextLimits.short)
+                                                ],
                                                 controller: _cohort,
                                                 decoration: const InputDecoration(
                                                     labelText:

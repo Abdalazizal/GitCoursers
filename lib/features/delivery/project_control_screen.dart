@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -193,6 +194,10 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                                 Padding(
                                     padding: const EdgeInsets.only(top: 10),
                                     child: TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.long)
+                                        ],
                                         controller: controls[entry.key],
                                         minLines: 1,
                                         maxLines: [
@@ -603,6 +608,10 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                                     SizedBox(
                                         width: 220,
                                         child: TextField(
+                                            inputFormatters: [
+                                              LengthLimitingTextInputFormatter(
+                                                  TextLimits.short)
+                                            ],
                                             decoration: const InputDecoration(
                                                 labelText:
                                                     'بحث في سجلات العمل'),

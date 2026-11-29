@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../core/academy/academy_curriculum.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'package:flutter/material.dart';
@@ -434,6 +435,8 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
                                     textAlign: TextAlign.center,
                                     keyboardType: TextInputType.number,
                                     inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short),
                                       FilteringTextInputFormatter.digitsOnly
                                     ],
                                     decoration: InputDecoration(
@@ -673,6 +676,8 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
                                       textAlign: TextAlign.center,
                                       keyboardType: TextInputType.number,
                                       inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short),
                                         FilteringTextInputFormatter.digitsOnly
                                       ],
                                       decoration: InputDecoration(

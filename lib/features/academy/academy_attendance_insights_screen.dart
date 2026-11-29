@@ -1,7 +1,8 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -192,6 +193,10 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
                               SizedBox(
                                   width: 150,
                                   child: TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: _from,
                                       onChanged: _invalidateFilters,
                                       decoration: const InputDecoration(
@@ -199,6 +204,10 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
                               SizedBox(
                                   width: 150,
                                   child: TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: _to,
                                       onChanged: _invalidateFilters,
                                       decoration: const InputDecoration(
@@ -206,6 +215,10 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
                               SizedBox(
                                   width: 165,
                                   child: TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: _cohort,
                                       onChanged: _invalidateFilters,
                                       decoration: const InputDecoration(
@@ -213,6 +226,10 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
                               SizedBox(
                                   width: 165,
                                   child: TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: _session,
                                       onChanged: _invalidateFilters,
                                       decoration: const InputDecoration(

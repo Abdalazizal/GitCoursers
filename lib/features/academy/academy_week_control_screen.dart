@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/export/safe_csv.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -201,6 +202,9 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                         child:
                             Column(mainAxisSize: MainAxisSize.min, children: [
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: id,
                           enabled: from == null || duplicate,
                           decoration: const InputDecoration(
@@ -276,6 +280,10 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                         SizedBox(
                             width: 145,
                             child: TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: order,
                                 keyboardType: TextInputType.number,
                                 decoration: const InputDecoration(
@@ -283,6 +291,10 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                         SizedBox(
                             width: 170,
                             child: TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: seconds,
                                 keyboardType: TextInputType.number,
                                 decoration: const InputDecoration(
@@ -290,6 +302,10 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                         SizedBox(
                             width: 130,
                             child: TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: points,
                                 keyboardType: TextInputType.number,
                                 decoration: const InputDecoration(
@@ -299,18 +315,27 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                       Row(children: [
                         Expanded(
                             child: TextField(
+                                inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                                 controller: start,
                                 decoration: const InputDecoration(
                                     labelText: 'البداية UTC: YYYY-MM-DD'))),
                         const SizedBox(width: 8),
                         Expanded(
                             child: TextField(
+                                inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                                 controller: end,
                                 decoration: const InputDecoration(
                                     labelText: 'النهاية UTC غير شاملة'))),
                       ]),
                       const SizedBox(height: 8),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.long)
+                          ],
                           controller: linked,
                           minLines: 2,
                           maxLines: 4,
@@ -773,6 +798,9 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                     const SizedBox(height: 12),
                     if (_role == 'student') ...[
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: _cohort,
                           decoration: const InputDecoration(
                               labelText:
@@ -803,6 +831,9 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                       ]),
                       const SizedBox(height: 10),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: _search,
                           onChanged: (_) => setState(() {}),
                           decoration: const InputDecoration(

@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../app/widgets/horizon_surfaces.dart';
@@ -301,15 +303,24 @@ class _HomeCoachScreenState extends State<HomeCoachScreen> {
                               'أحلل مهامك المتأخرة والمستحقة والدروس النشطة والتذكر الذاتي، وأوضح سبب كل اقتراح.'),
                           const SizedBox(height: 12),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: message,
                               decoration: InputDecoration(
                                   labelText: 'مثال: لدي 45 دقيقة، ماذا أدرس؟',
                                   suffixIcon: IconButton(
+                                      tooltip: 'إرسال',
                                       onPressed: _send,
                                       icon: const Icon(Icons.send_outlined))),
                               onSubmitted: (_) => _send()),
                           const SizedBox(height: 10),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: availableTime,
                               keyboardType: TextInputType.number,
                               decoration: InputDecoration(

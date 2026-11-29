@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 
@@ -89,6 +91,10 @@ class _OfficialSystemOrderScreenState extends State<OfficialSystemOrderScreen> {
                                     Text(
                                         '$phases مراحل · ${systems.length} نظامًا · $total وظيفة'),
                                     TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
                                         decoration: const InputDecoration(
                                             labelText:
                                                 'ابحث باسم نظام أو وظيفة',

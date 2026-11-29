@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
 import '../../core/learning/task_completion.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -310,10 +312,18 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: title,
                                   decoration: const InputDecoration(
                                       labelText: 'العنوان *')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.long)
+                                  ],
                                   controller: description,
                                   maxLines: 3,
                                   decoration: const InputDecoration(
@@ -344,6 +354,10 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
                                   onChanged: (value) =>
                                       refresh(() => parent = value ?? '')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: recordId,
                                   decoration: const InputDecoration(
                                       labelText: 'معرّف سجل مرتبط (اختياري)')),
@@ -474,6 +488,9 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
                 child: Padding(
                     padding: const EdgeInsets.all(12), child: Text(error!))),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               onChanged: (v) => setState(() => query = v),
               decoration: const InputDecoration(
                   labelText: 'ابحث في خريطة المعرفة',
@@ -521,6 +538,10 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
                                       ? box.maxWidth
                                       : (box.maxWidth - 10) / 2,
                                   child: TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: planDaysInput,
                                       keyboardType: TextInputType.number,
                                       decoration: const InputDecoration(
@@ -534,6 +555,10 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
                                       ? box.maxWidth
                                       : (box.maxWidth - 10) / 2,
                                   child: TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: dailyMinutesInput,
                                       keyboardType: TextInputType.number,
                                       decoration: const InputDecoration(

@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import '../../core/home/home_metrics_trends.dart';
 import '../../core/home/premium_dashboard_metrics.dart';
@@ -1278,6 +1279,9 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (ctx) => AlertDialog(
                 title: Text(heading),
                 content: TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: controller,
                     autofocus: true,
                     decoration: const InputDecoration(labelText: 'الاسم')),
@@ -1703,6 +1707,9 @@ class _SectionDetailsState extends State<_SectionDetails> {
       SizedBox(height: spacing),
       if (viewOptions.showSearch)
         TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             controller: _sectionSearchController,
             decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),

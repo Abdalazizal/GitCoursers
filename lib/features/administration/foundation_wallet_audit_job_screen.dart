@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'foundation_design.dart';
 import 'foundation_wallet_batch_dialog.dart';
@@ -124,6 +126,9 @@ class _AuditState
                           value: enabled,
                           onChanged: (v) => update(() => enabled = v)),
                       TextFormField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           initialValue: maximum,
                           keyboardType: TextInputType.number,
                           decoration: const InputDecoration(
@@ -385,6 +390,9 @@ class _AuditState
                       onPressed: busy ? null : () => directory(more: true),
                       child: const Text('المزيد من المحافظ')),
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: student,
                     enabled: !busy,
                     decoration:

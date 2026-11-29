@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 
 /// Filters only the issues actually returned by the server (not the unseen tail).
@@ -45,6 +47,7 @@ class FoundationReadinessIssueFilter extends StatelessWidget {
           onChanged: (v) => onSection(v ?? 'all')),
       const SizedBox(height: 12),
       TextFormField(
+          inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
           initialValue: query,
           onChanged: onQuery,
           decoration: const InputDecoration(

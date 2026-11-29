@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_card.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'package:flutter/material.dart';
@@ -133,6 +135,9 @@ class _NetworkTopologyScreenState extends State<NetworkTopologyScreen> {
         const SizedBox(height: 12),
         Text('تحرير الطوبولوجيا (محلي)', style: theme.textTheme.titleMedium),
         TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             controller: nodeName,
             decoration: const InputDecoration(labelText: 'اسم العقدة')),
         Row(children: [
@@ -147,6 +152,9 @@ class _NetworkTopologyScreenState extends State<NetworkTopologyScreen> {
           const SizedBox(width: 8),
           Expanded(
               child: TextField(
+                  inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
                   controller: nodeIp,
                   decoration:
                       const InputDecoration(labelText: 'العنوان (للمضيف)'))),
@@ -154,6 +162,9 @@ class _NetworkTopologyScreenState extends State<NetworkTopologyScreen> {
           SizedBox(
               width: 70,
               child: TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: nodePrefix,
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(labelText: 'البادئة'))),
@@ -181,12 +192,18 @@ class _NetworkTopologyScreenState extends State<NetworkTopologyScreen> {
         Row(children: [
           Expanded(
               child: TextField(
+                  inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
                   controller: linkDistance,
                   decoration:
                       const InputDecoration(labelText: 'المسافة (كم)'))),
           const SizedBox(width: 8),
           Expanded(
               child: TextField(
+                  inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
                   controller: linkBandwidth,
                   decoration:
                       const InputDecoration(labelText: 'السرعة (Mbps)'))),

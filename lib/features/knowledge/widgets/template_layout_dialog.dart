@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import '../../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/material.dart';
 import 'knowledge_account_fence.dart';
@@ -334,6 +336,9 @@ class _LayoutState extends State<TemplateLayoutDialog> {
                   const Divider(),
                   Text('حقول القالب (${counts.length})'),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       decoration:
                           const InputDecoration(labelText: 'البحث في الحقول'),
                       onChanged: (v) => setState(() {

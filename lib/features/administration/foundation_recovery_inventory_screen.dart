@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'package:flutter/material.dart';
 import '../../core/administration/recovery_inventory/inventory_report.dart';
@@ -79,6 +81,9 @@ class _InventoryState
                       RecoveryInventorySummary(report: r),
                       RecoveryInventoryScenarioCard(report: r),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           key: ValueKey(generation),
                           decoration: const InputDecoration(
                               labelText: 'بحث باسم النسخة',

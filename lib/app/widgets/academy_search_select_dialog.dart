@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../text_limits.dart';
 import 'package:flutter/material.dart';
 import 'academy_search_text.dart';
 
@@ -62,6 +64,9 @@ class _AcademySearchSelectDialogState<T>
                 .52,
             child: Column(children: [
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   autofocus: true,
                   onChanged: (value) => setState(() => _filter(value)),
                   decoration: const InputDecoration(

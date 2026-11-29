@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/material.dart';
@@ -319,6 +321,9 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
                 Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         decoration: const InputDecoration(
                             labelText: 'بحث باسم الكتاب',
                             prefixIcon: Icon(Icons.search)),

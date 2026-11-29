@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../core/administration/backup_grants/grant_registry.dart';
 import 'foundation_design.dart';
@@ -90,6 +92,9 @@ class _DirectoryState extends FoundationInstitutionAdminState<
                           icon: Icons.timer_off_outlined)
                     ]),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         decoration: const InputDecoration(
                             labelText: 'بحث بمعرف المدير',
                             prefixIcon: Icon(Icons.search)),

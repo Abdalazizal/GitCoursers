@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
@@ -318,6 +320,10 @@ class _FoundationAdminScreenState extends State<FoundationAdminScreen> {
                                                         .titleLarge),
                                                 const SizedBox(height: 12),
                                                 TextField(
+                                                    inputFormatters: [
+                                                      LengthLimitingTextInputFormatter(
+                                                          TextLimits.short)
+                                                    ],
                                                     controller: _search,
                                                     onChanged: (_) =>
                                                         setState(() {}),
@@ -462,6 +468,11 @@ class _FoundationAdminScreenState extends State<FoundationAdminScreen> {
                                                             const EdgeInsets
                                                                 .only(top: 10),
                                                         child: TextField(
+                                                            inputFormatters: [
+                                                              LengthLimitingTextInputFormatter(
+                                                                  TextLimits
+                                                                      .short)
+                                                            ],
                                                             controller: _ticket,
                                                             decoration:
                                                                 const InputDecoration(

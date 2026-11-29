@@ -1,8 +1,9 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/academy/academy_duration.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
-import 'dart:typed_data';
 import '../../app/widgets/horizon_surfaces.dart';
 
 import 'package:file_picker/file_picker.dart';
@@ -290,6 +291,9 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
               ]),
               const SizedBox(height: 12),
               TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 decoration: const InputDecoration(
                     labelText: 'بحث في الدروس المحلية',
                     prefixIcon: Icon(Icons.search),

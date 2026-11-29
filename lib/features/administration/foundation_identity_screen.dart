@@ -126,6 +126,7 @@ class _FoundationIdentityScreenState extends State<FoundationIdentityScreen> {
           child: Scaffold(
             appBar: AppBar(title: const Text('الهوية والأجهزة'), actions: [
               IconButton(
+                  tooltip: 'تحديث',
                   onPressed: _busy ? null : () => _run(() async {}),
                   icon: const Icon(Icons.refresh))
             ]),

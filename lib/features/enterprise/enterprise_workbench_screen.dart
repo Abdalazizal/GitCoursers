@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import '../../app/widgets/academy_ui_kit.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -179,6 +180,7 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
     return Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: TextFormField(
+          inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
           controller: controller,
           maxLines: type == 'text' &&
                   RegExp(r'description|notes|details|summary').hasMatch(key)
@@ -363,6 +365,10 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
                                 subtitle: Text(
                                     'هذا النموذج لا يغيّر بيانات مؤسسة حقيقية ولا يرسل الطلب إلى خادم.')),
                             TextFormField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: name,
                                 autofocus: true,
                                 decoration: const InputDecoration(
@@ -376,6 +382,10 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
                             for (final field in visibleFields)
                               _fieldInput(field, controllers[field['key']]!),
                             TextFormField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.long)
+                                ],
                                 controller: note,
                                 maxLines: 3,
                                 decoration: const InputDecoration(
@@ -988,6 +998,9 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
                   )),
               const SizedBox(height: 14),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   decoration: InputDecoration(
                       prefixIcon: const Icon(Icons.search_rounded),
                       labelText: 'ابحث داخل سجلات ${widget.module['title']}'),

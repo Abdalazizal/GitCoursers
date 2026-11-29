@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/template_field_rules.dart';
 import 'template_field_rule_dialog.dart';
@@ -77,6 +79,9 @@ class _RulesState extends State<TemplateFieldRulesDialog> {
                       icon: const Icon(Icons.account_tree_outlined),
                       label: const Text('خريطة التبعيات وترتيب التنفيذ')),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       decoration:
                           const InputDecoration(labelText: 'بحث في الحقول'),
                       onChanged: (v) => setState(() {

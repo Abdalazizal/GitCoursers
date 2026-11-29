@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../core/cloud/studio_remote_media.dart';
 import '../../core/home/studio_media_library.dart';
 import 'dart:typed_data';
@@ -180,6 +181,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                             'يدعم النسخ القديمة V1 والجديدة V2. الاستيراد يقتصر على بيانات التصميم ولا يستبدل مهامك أو نتائجك.'),
                         const SizedBox(height: 12),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.bulk)
+                            ],
                             controller: controller,
                             minLines: 3,
                             maxLines: 6,
@@ -586,9 +590,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                             (fromDate != null &&
                                 untilDate != null &&
                                 fromDate!.isAfter(untilDate!)))
-                          const Text(
+                          Text(
                               'اختر يومًا، وتأكد من اختلاف وقتي البداية والنهاية وصحة ترتيب التاريخ.',
-                              style: TextStyle(color: Colors.redAccent)),
+                              style: TextStyle(
+                                  color: Theme.of(context).colorScheme.error)),
                       ]))),
                   actions: [
                     TextButton(
@@ -1653,6 +1658,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                               ]),
                               const SizedBox(height: 8),
                               TextFormField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   initialValue: firstDate,
                                   decoration: const InputDecoration(
                                       labelText: 'تاريخ بداية الظهور (اختياري)',
@@ -1660,6 +1669,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                   onChanged: (v) =>
                                       refresh(() => firstDate = v.trim())),
                               TextFormField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   initialValue: lastDate,
                                   decoration: const InputDecoration(
                                       labelText: 'تاريخ نهاية الظهور (اختياري)',
@@ -1668,9 +1681,12 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                       refresh(() => lastDate = v.trim())),
                               if (!HomeDynamicCards.validDateWindow(
                                   firstDate, lastDate))
-                                const Text(
+                                Text(
                                     'تحقق من صيغة التاريخ YYYY-MM-DD وترتيب البداية والنهاية.',
-                                    style: TextStyle(color: Colors.redAccent)),
+                                    style: TextStyle(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .error)),
                               const SizedBox(height: 8),
                               const Text('قوالب المظهر المهني للبطاقة',
                                   style:
@@ -1726,8 +1742,11 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                               const SizedBox(height: 8),
                               const Text('أيام الظهور'),
                               if (days.isEmpty)
-                                const Text('اختر يومًا واحدًا على الأقل.',
-                                    style: TextStyle(color: Colors.redAccent)),
+                                Text('اختر يومًا واحدًا على الأقل.',
+                                    style: TextStyle(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .error)),
                               Wrap(spacing: 4, children: [
                                 for (var d = 1; d <= 7; d++)
                                   FilterChip(
@@ -3163,6 +3182,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                             'كلمة سر مستقلة للنسخة (12 حرفًا على الأقل). لا تُرفع إلى السحابة، ولا يمكن استعادة النسخة دونها.'),
                         const SizedBox(height: 10),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: controller,
                             obscureText: true,
                             enableSuggestions: false,
@@ -4020,6 +4042,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
           ),
           const SizedBox(height: 10),
           TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.search),
                 labelText: 'البحث في البطاقات ومحتوياتها',

@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../app/performance_profile.dart';
@@ -167,6 +169,9 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
         ]),
         const SizedBox(height: 10),
         TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             controller: _search,
             style: TextStyle(color: theme.colorScheme.onSurface),
             decoration: InputDecoration(

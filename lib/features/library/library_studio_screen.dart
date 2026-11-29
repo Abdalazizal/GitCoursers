@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_action_toolbar.dart';
 import '../../app/widgets/academy_filter_menu.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -236,6 +237,10 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                                   decoration: const InputDecoration(
                                       labelText: 'المجموعة')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: tags,
                                   decoration: const InputDecoration(
                                       labelText: 'وسوم، مفصولة بفاصلة')),
@@ -246,6 +251,10 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                                   decoration: const InputDecoration(
                                       labelText: 'ملخص / وصف المصدر')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.long)
+                                  ],
                                   controller: text,
                                   maxLines: 7,
                                   minLines: 3,
@@ -627,6 +636,9 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                   content: SizedBox(
                       width: 660,
                       child: TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.bulk)
+                          ],
                           controller: controller,
                           maxLines: 9,
                           decoration: const InputDecoration(
@@ -1087,6 +1099,9 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                         'توصيف الترخيص معلومة أدخلها المستخدم، ولا يمنح إذناً بالنشر. لا ينزل التطبيق كتباً أو وسائط خارجية تلقائياً.'),
                   const SizedBox(height: 10),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: searchController,
                       onChanged: (value) {
                         _searchDebounce?.cancel();

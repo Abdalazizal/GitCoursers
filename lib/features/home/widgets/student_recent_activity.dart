@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import '../../../app/widgets/academy_card.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/academy_select_field.dart';
@@ -193,6 +195,9 @@ class _StudentActivityLogScreenState extends State<StudentActivityLogScreen> {
                       icon: Icons.insights_outlined),
                   const SizedBox(height: 13),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       onChanged: (text) => change(() => keyword = text),
                       decoration: const InputDecoration(
                           prefixIcon: Icon(Icons.search),

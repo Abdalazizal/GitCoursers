@@ -1,5 +1,6 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../../core/administration/recovery_bundle/bundle_retention_report.dart';
@@ -82,6 +83,10 @@ class _RetentionState
                                           'تواريخ الدورة غير مصدقة. المرشحون للمراجعة اليدوية فقط، وليسوا أوامر حذف. التقرير محلي غير موقع؛ أعد تدقيق الملفات قبل أي إجراء.'))),
                               institutionField(),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: project,
                                   enabled: !busy,
                                   decoration: const InputDecoration(
@@ -138,6 +143,10 @@ class _RetentionState
                                       title: Text(BundleRetentionReport
                                           .reasonLabels[why]!)),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     key: ValueKey(generation),
                                     decoration: const InputDecoration(
                                         labelText: 'بحث بالمعرف أو البصمة'),

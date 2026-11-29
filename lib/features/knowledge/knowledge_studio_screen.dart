@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'widgets/share_restore_dialog.dart';
 import 'knowledge_local_draft_directory_screen.dart';
 import '../../core/knowledge/local_share_draft/vault.dart';
@@ -1299,6 +1300,10 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                             ]),
                             const SizedBox(height: 12),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: termsCtl,
                                 onChanged: (_) => setDialog(() {}),
                                 decoration: InputDecoration(
@@ -3538,6 +3543,10 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                         onChanged: (v) =>
                                             update(() => selected = v)),
                                     TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
                                         controller: recipient,
                                         decoration: const InputDecoration(
                                             labelText:
@@ -4917,6 +4926,10 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                             'تخصيص العرض')),
                                                   ]),
                                               TextFormField(
+                                                  inputFormatters: [
+                                                    LengthLimitingTextInputFormatter(
+                                                        TextLimits.short)
+                                                  ],
                                                   initialValue: templateQuery,
                                                   decoration: const InputDecoration(
                                                       labelText:
@@ -5216,6 +5229,10 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                     'نسخ بيانات JSON كاملة')),
                                           ]))),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: search,
                                 onChanged: (value) =>
                                     setState(() => query = value),

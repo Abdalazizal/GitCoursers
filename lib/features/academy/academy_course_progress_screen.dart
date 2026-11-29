@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'academy_cross_course_recommendation_screen.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -257,6 +259,10 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
                                     }),
                           ),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: id,
                               decoration: const InputDecoration(
                                   labelText: 'المعرّف المؤسسي للعنصر المقفل')),

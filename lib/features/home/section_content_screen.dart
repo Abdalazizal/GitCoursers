@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../assessments/academy_exam_desk_screen.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -365,6 +366,10 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
                                         errorText: error)),
                                 const SizedBox(height: 12),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.long)
+                                    ],
                                     controller: body,
                                     minLines: 5,
                                     maxLines: 12,
@@ -372,11 +377,19 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
                                         labelText: 'التفاصيل والملاحظات')),
                                 const SizedBox(height: 12),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: extra,
                                     decoration:
                                         InputDecoration(labelText: extraLabel)),
                                 const SizedBox(height: 12),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: tags,
                                     decoration: const InputDecoration(
                                         labelText: 'وسوم (افصل بفاصلة)')),
@@ -634,6 +647,9 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
           builder: (ctx) => AlertDialog(
                   title: Text(title),
                   content: TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: controller,
                       autofocus: true,
                       decoration: InputDecoration(labelText: label)),
@@ -687,6 +703,9 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
                             'الصق CSV بسطر عناوين يحتوي title، أو قائمة JSON. السجلات ذات المعرّف الموجود تُحدَّث وتُحفظ نسختها السابقة؛ غيرها يُضاف. الصفوف غير الصالحة تُتخطى مع ذكر السبب.'),
                         const SizedBox(height: 10),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.bulk)
+                            ],
                             controller: controller,
                             minLines: 6,
                             maxLines: 12,
@@ -1323,6 +1342,9 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
                               })),
                       const SizedBox(height: 8),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: _searchController,
                           decoration: InputDecoration(
                               prefixIcon: const Icon(Icons.search),

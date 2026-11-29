@@ -2,9 +2,10 @@
 // The Blob never leaves the device; native PDF scrolling inside an iframe is
 // not observable, so only changes made via our toolbar update the bookmark.
 // ignore_for_file: deprecated_member_use, avoid_web_libraries_in_flutter
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import '../../../app/widgets/horizon_motion_list.dart';
 import 'dart:html' as html;
-import 'dart:typed_data';
 import 'dart:ui_web' as ui;
 import 'package:flutter/material.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
@@ -87,6 +88,9 @@ class _PdfViewState extends State<_PdfView> {
           builder: (ctx) => AlertDialog(
                   title: const Text('الانتقال إلى صفحة PDF'),
                   content: TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: controller,
                       autofocus: true,
                       keyboardType: TextInputType.number,

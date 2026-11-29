@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'institution_lab_screen.dart';
 import '../../app/widgets/academy_select_field.dart';
 import '../../app/widgets/dashboard_visual_scope.dart';
@@ -971,6 +973,9 @@ class _ChallengesTabState extends State<_ChallengesTab> {
         children: [
           const Text('بيانات تجريبية: التحديات هنا عينة لتجربة الشاشة.'),
           TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             controller: search,
             onChanged: (v) => setState(() => query = v),
             decoration: const InputDecoration(
@@ -1090,6 +1095,9 @@ class _ReviewTabState extends State<_ReviewTab> {
       builder: (ctx) => AlertDialog(
         title: const Text('ملاحظة التعديل'),
         content: TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.long)
+            ],
             controller: noteController,
             maxLines: 4,
             decoration:
@@ -1118,6 +1126,9 @@ class _ReviewTabState extends State<_ReviewTab> {
         padding: const EdgeInsets.all(16),
         children: [
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: reviewer,
               decoration:
                   const InputDecoration(labelText: 'معرّف المراجع (المعلم)')),

@@ -1,6 +1,7 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../../core/storage/local_store.dart';
@@ -327,6 +328,9 @@ class _CurriculumWorkspaceSyncScreenState
         ]),
         const SizedBox(height: 8),
         TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             controller: _nodeToLink,
             textDirection: TextDirection.ltr,
             decoration: const InputDecoration(

@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -226,6 +228,9 @@ class _LearningHallScreenState extends State<LearningHallScreen> {
                     style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 8),
                 TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   decoration: const InputDecoration(
                     prefixIcon: Icon(Icons.search_rounded),
                     labelText: 'ابحث عن درس أو مخرج تعلم',

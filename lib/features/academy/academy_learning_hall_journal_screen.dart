@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
@@ -375,6 +377,9 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
                     border: OutlineInputBorder())),
             if (_kind == 'pdf')
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _page,
                   readOnly: _busy,
                   keyboardType: TextInputType.number,
@@ -384,6 +389,9 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
               Row(children: [
                 Expanded(
                     child: TextField(
+                        inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                         controller: _position,
                         readOnly: _busy,
                         keyboardType: TextInputType.number,
@@ -392,6 +400,9 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                     child: TextField(
+                        inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                         controller: _duration,
                         readOnly: _busy,
                         keyboardType: TextInputType.number,

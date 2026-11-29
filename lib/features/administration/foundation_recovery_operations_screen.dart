@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'foundation_enterprise_cycle_screen.dart';
 import 'foundation_bundle_rehearsal_screen.dart';
 import 'foundation_bundle_migration_screen.dart';
@@ -73,6 +74,7 @@ class _RecoveryState extends State<FoundationRecoveryOperationsScreen> {
   Widget _field(TextEditingController c, String label) => Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: TextField(
+          inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
           controller: c,
           onChanged: (_) => setState(() {}),
           autocorrect: false,

@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'foundation_institution_admin_session.dart';
 import 'foundation_report_design.dart';
@@ -108,6 +110,7 @@ class _PlanState
   }
 
   Widget field(TextEditingController c, String name) => TextField(
+      inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
       controller: c,
       enabled: !busy,
       decoration: InputDecoration(labelText: name));

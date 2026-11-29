@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -148,13 +149,17 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                                     if (v != null) refresh(() => status = v);
                                   }),
                               ...fields.entries.map((e) => TextField(
-                                  controller: controls[e.key],
-                                  maxLines:
-                                      e.key == 'notes' || e.key == 'command'
-                                          ? 3
-                                          : 1,
-                                  decoration:
-                                      InputDecoration(labelText: e.value))),
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: controls[e.key],
+                                      maxLines:
+                                          e.key == 'notes' || e.key == 'command'
+                                              ? 3
+                                              : 1,
+                                      decoration:
+                                          InputDecoration(labelText: e.value))),
                               AcademySelectField<String>(
                                   label: 'حكم الاختبار',
                                   icon: Icons.fact_check_outlined,
@@ -302,6 +307,10 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                                 SizedBox(
                                     width: 280,
                                     child: TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
                                         decoration: const InputDecoration(
                                             labelText: 'ابحث في كامل التوصيف',
                                             prefixIcon: Icon(Icons.search)),

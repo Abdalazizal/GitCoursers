@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -215,6 +217,10 @@ class _PendingState extends State<KnowledgePendingOperationsScreen> {
                                 ])),
                             const SizedBox(height: 12),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 decoration: const InputDecoration(
                                     labelText: 'بحث بالمعرف',
                                     prefixIcon: Icon(Icons.search)),

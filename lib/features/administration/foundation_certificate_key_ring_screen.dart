@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -140,6 +141,9 @@ class _KeyRingState extends State<FoundationCertificateKeyRingScreen> {
                           child: Text(
                               'سجل ثقة مستقل لكل مؤسسة. لا تدخل أي مفتاح خاص هنا. سجّل المفتاح العام الحالي أولًا للمحافظة على الحزم السابقة. الحد 12 مفتاحًا لكل مؤسسة.'))),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: _institution,
                       enabled: !_busy,
                       onChanged: (_) => setState(_clear),

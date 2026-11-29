@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/knowledge/local_share_draft/flush_policy.dart';
 import '../../core/knowledge/revision_poll_policy.dart';
 import 'dart:async';
@@ -1225,6 +1227,7 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
               appBar: AppBar(
                   title: const Text('محرر المشاركة التعاوني'),
                   leading: IconButton(
+                      tooltip: 'رجوع',
                       onPressed: busy && !blocked ? null : () => _leave(),
                       icon: const Icon(Icons.arrow_back))),
               body: !active
@@ -1433,6 +1436,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
                           icon: const Icon(Icons.manage_search),
                           label: const Text('أدوات المستند')),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.bulk)
+                          ],
                           controller: body,
                           focusNode: bodyFocus,
                           readOnly: busy || !base.canEdit,

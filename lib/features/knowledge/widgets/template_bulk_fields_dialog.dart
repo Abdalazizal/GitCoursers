@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/template_bulk_fields.dart';
 import '../../../core/knowledge/editor/template_field_inspection.dart';
@@ -50,6 +52,9 @@ class _BulkState extends State<TemplateBulkFieldsDialog> {
                   const Text(
                       'غيّر عدة أسماء معًا في عملية واحدة. يدعم تبديل اسمين دون دمجهما. التغييرات لا تُحفظ إلا بعد اعتماد المسودة.'),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       decoration:
                           const InputDecoration(labelText: 'بحث عن الحقول'),
                       onChanged: (v) => setState(() {

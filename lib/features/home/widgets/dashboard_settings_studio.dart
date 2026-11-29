@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import '../../../app/widgets/academy_card.dart';
 import 'package:flutter/material.dart';
 import '../../../core/home/dashboard_settings.dart';
@@ -144,6 +146,9 @@ class _DashboardSettingsStudioState extends State<DashboardSettingsStudio> {
             const SizedBox(width: 8),
             Expanded(
                 child: TextField(
+                    inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                     key: ValueKey('settings_$key'),
                     controller: _numbers[key],
                     textAlign: TextAlign.center,

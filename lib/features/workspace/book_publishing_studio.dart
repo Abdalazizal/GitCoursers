@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -103,10 +105,16 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
                           child:
                               Column(mainAxisSize: MainAxisSize.min, children: [
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: heading,
                             decoration: const InputDecoration(
                                 labelText: 'عنوان الفصل')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: body,
                             minLines: 8,
                             maxLines: 15,
@@ -240,9 +248,15 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
                 ],
               ]),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: title,
                   decoration: const InputDecoration(labelText: 'عنوان الكتاب')),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: author,
                   decoration: const InputDecoration(labelText: 'المؤلف')),
               AcademySelectField<String>(
@@ -260,6 +274,9 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
                   }),
               const SizedBox(height: 12),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.long)
+                  ],
                   controller: source,
                   minLines: 5,
                   maxLines: 10,

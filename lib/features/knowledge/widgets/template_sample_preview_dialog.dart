@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/template_field_inspection.dart';
 import '../../../core/knowledge/knowledge_templates.dart';
@@ -63,6 +65,9 @@ class _SampleState extends State<TemplateSamplePreviewDialog> {
                 children: [
                   const Text('القيم للتجربة فقط؛ لن تُحفظ أو تُدرج في القالب.'),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       decoration:
                           const InputDecoration(labelText: 'بحث عن حقل'),
                       onChanged: (v) => setState(() => query = v)),

@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -359,6 +360,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
           const Text(
               'الصيغة: [{"key":"level","label":"المستوى","type":"choice","required":true,"options":["مبتدئ","متقدم"]}]'),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.long)
+              ],
               controller: schemaEditor,
               maxLines: 7,
               enabled: widget.canEdit,
@@ -409,11 +413,17 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                   : 'تعديل الحقل رقم ${editingIndex! + 1}',
               style: Theme.of(context).textTheme.titleMedium),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: fieldKey,
               enabled: widget.canEdit,
               decoration: const InputDecoration(
                   labelText: 'المعرف التقني (بالإنجليزية)')),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: fieldLabel,
               enabled: widget.canEdit,
               decoration: const InputDecoration(labelText: 'اسم الحقل')),
@@ -431,6 +441,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                   : null),
           if (fieldType == 'choice')
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.long)
+                ],
                 controller: fieldOptions,
                 enabled: widget.canEdit,
                 maxLines: 3,
@@ -438,6 +451,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                     labelText: 'الاختيارات (كل اختيار في سطر)')),
           if (fieldType == 'number' || fieldType == 'text') ...[
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: fieldMin,
                 enabled: widget.canEdit,
                 keyboardType:
@@ -445,6 +461,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                 decoration: const InputDecoration(
                     labelText: 'الحد الأدنى (رقم أو طول النص) — اختياري')),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: fieldMax,
                 enabled: widget.canEdit,
                 keyboardType:
@@ -521,12 +540,18 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                   : null),
           const SizedBox(height: 12),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: fromEditor,
               enabled: widget.canEdit,
               decoration: const InputDecoration(
                   labelText: 'بداية العرض (ISO 8601 مع منطقة زمنية)',
                   hintText: '2026-11-20T09:00:00+03:00')),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: untilEditor,
               enabled: widget.canEdit,
               decoration: const InputDecoration(
@@ -595,6 +620,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
           const Text(
               'المطلوب: {"domains":[{"id":"field_1","title":"مجال","type":"field"}]}'),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.bulk)
+              ],
               controller: importEditor,
               maxLines: 5,
               decoration: const InputDecoration(

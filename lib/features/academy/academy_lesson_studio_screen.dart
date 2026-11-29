@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
@@ -238,6 +239,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                         'النسخة لا تنشر تلقائيًا ولا تَنسخ ترتيب الدرس أو متطلباته. '
                         'راجع المحتوى واربطها بترتيب شاغر ثم أرسلها للمراجعة.'),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: controller,
                         decoration: const InputDecoration(
                             labelText: 'معرّف الدرس الجديد')),
@@ -544,11 +548,19 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                                     }),
                                 if (mode == 'scheduled') ...[
                                   TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: start,
                                       decoration: const InputDecoration(
                                           labelText:
                                               'تاريخ البداية UTC (YYYY-MM-DD)')),
                                   TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: end,
                                       decoration: const InputDecoration(
                                           labelText:
@@ -1027,6 +1039,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
           builder: (ctx) => AlertDialog(
                   title: const Text('استكمال استيراد الدروس'),
                   content: TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: controller,
                       decoration: const InputDecoration(
                           labelText: 'معرّف دفعة الاستيراد الذي أُنشئ سابقًا')),
@@ -1319,6 +1334,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                       'هذه مؤشرات الصفحة المحمّلة وليست الإجمالي الرسمي لكل الدروس.',
                       style: TextStyle(fontSize: 12)),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: _search,
                       onChanged: (_) => setState(() {}),
                       decoration: const InputDecoration(
@@ -1706,6 +1724,10 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                                 style: TextStyle(
                                     fontWeight: FontWeight.bold, fontSize: 18)),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: _id,
                                 enabled: _revision == 0,
                                 decoration: const InputDecoration(
@@ -1736,6 +1758,10 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                               SizedBox(
                                   width: 170,
                                   child: TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: _sequence,
                                       keyboardType: TextInputType.number,
                                       decoration: const InputDecoration(
@@ -1743,12 +1769,20 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                               SizedBox(
                                   width: 190,
                                   child: TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: _seconds,
                                       keyboardType: TextInputType.number,
                                       decoration: const InputDecoration(
                                           labelText: 'المدة بالثواني'))),
                             ]),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.long)
+                                ],
                                 controller: _dependencies,
                                 maxLines: 2,
                                 decoration: const InputDecoration(
@@ -1831,6 +1865,10 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                                             decoration: const InputDecoration(
                                                 labelText: 'عنوان القطعة')),
                                         TextField(
+                                            inputFormatters: [
+                                              LengthLimitingTextInputFormatter(
+                                                  TextLimits.short)
+                                            ],
                                             controller: _blocks[i].value,
                                             maxLines: _blocks[i].kind == 'text'
                                                 ? 5

@@ -1,3 +1,4 @@
+import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
@@ -106,6 +107,9 @@ class _StudentDashboardTaskQueueState extends State<StudentDashboardTaskQueue> {
                         style: TextStyle(color: colors.error))),
               const SizedBox(height: 10),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: searchController,
                   onChanged: (value) => setState(() => search = value),
                   decoration: const InputDecoration(

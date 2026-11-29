@@ -77,6 +77,7 @@ class _ShareRestoreState extends State<ShareRestoreDialog> {
                                       '${c.kind == 'cloud' ? '− ' : c.kind == 'local' ? '+ ' : '  '}${c.text}')))),
                     Row(children: [
                       IconButton(
+                          tooltip: 'الصفحة السابقة',
                           onPressed:
                               page == 0 ? null : () => setState(() => page--),
                           icon: const Icon(Icons.chevron_right)),
@@ -84,6 +85,7 @@ class _ShareRestoreState extends State<ShareRestoreDialog> {
                           child: Text('${page + 1} / $pages',
                               textAlign: TextAlign.center)),
                       IconButton(
+                          tooltip: 'الصفحة التالية',
                           onPressed: page + 1 >= pages
                               ? null
                               : () => setState(() => page++),

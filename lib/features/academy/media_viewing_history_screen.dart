@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'package:flutter/material.dart';
 
@@ -192,6 +194,9 @@ class _MediaViewingHistoryScreenState extends State<MediaViewingHistoryScreen> {
                           ]))),
               const SizedBox(height: 12),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   decoration: const InputDecoration(
                       labelText: 'بحث عن محاضرة أو ملف',
                       prefixIcon: Icon(Icons.search),

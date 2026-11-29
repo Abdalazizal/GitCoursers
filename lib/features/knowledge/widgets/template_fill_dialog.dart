@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../../app/text_limits.dart';
 import 'knowledge_editor_design.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/knowledge_templates.dart';
@@ -128,6 +130,9 @@ class _FillState extends State<TemplateFillDialog> {
                             page = 0;
                           })),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       decoration:
                           const InputDecoration(labelText: 'بحث في الحقول'),
                       onChanged: (v) => setState(() {

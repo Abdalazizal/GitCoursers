@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'widgets/educational_tools_header.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -127,6 +129,10 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
                                       if (v != null) update(() => metric = v);
                                     }),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: value,
                                     keyboardType: TextInputType.number,
                                     decoration: const InputDecoration(
@@ -302,6 +308,9 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
                   icon: Icons.tune_rounded,
                   child: Column(children: [
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         onChanged: (v) => setState(() => query = v.trim()),
                         decoration: const InputDecoration(
                             prefixIcon: Icon(Icons.search_rounded),

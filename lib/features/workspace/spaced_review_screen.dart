@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -118,6 +120,10 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   TextFormField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
                                       controller: prompt,
                                       maxLines: 2,
                                       decoration: const InputDecoration(
@@ -128,6 +134,10 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
                                               : null),
                                   const SizedBox(height: 10),
                                   TextFormField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
                                       controller: answer,
                                       maxLines: 3,
                                       decoration: const InputDecoration(
@@ -138,11 +148,19 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
                                               : null),
                                   const SizedBox(height: 10),
                                   TextFormField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       controller: subject,
                                       decoration: const InputDecoration(
                                           labelText: 'المادة / المجموعة')),
                                   const SizedBox(height: 10),
                                   TextFormField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
                                       controller: explanation,
                                       maxLines: 3,
                                       decoration: const InputDecoration(
@@ -443,6 +461,9 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
         const HorizonSectionHeader(
             title: 'إدارة البطاقات', icon: Icons.library_books_outlined),
         TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.search_rounded),
                 labelText: 'بحث في الأسئلة والمواد'),

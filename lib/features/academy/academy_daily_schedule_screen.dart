@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
 import '../../core/academy/academy_schedule_placement.dart';
@@ -458,7 +459,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                                 children: [
                               if (validation != null)
                                 Text(validation!,
-                                    style: const TextStyle(color: Colors.red)),
+                                    style: TextStyle(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .error)),
                               TextField(
                                   controller: title,
                                   maxLength: 120,
@@ -481,12 +485,20 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                                 SizedBox(
                                     width: 130,
                                     child: TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
                                         controller: start,
                                         decoration: const InputDecoration(
                                             labelText: 'البداية HH:MM:SS'))),
                                 SizedBox(
                                     width: 130,
                                     child: TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
                                         controller: end,
                                         decoration: const InputDecoration(
                                             labelText: 'النهاية HH:MM:SS'))),
@@ -591,6 +603,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                                 SizedBox(
                                     width: 130,
                                     child: TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
                                         controller: points,
                                         keyboardType: TextInputType.number,
                                         decoration: const InputDecoration(
@@ -598,6 +614,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                                 SizedBox(
                                     width: 165,
                                     child: TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
                                         controller: reminder,
                                         keyboardType: TextInputType.number,
                                         decoration: const InputDecoration(
@@ -739,6 +759,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                 title: const Text('تحريك جميع حصص اليوم بالثواني'),
                 content: Column(mainAxisSize: MainAxisSize.min, children: [
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: controller,
                       keyboardType:
                           const TextInputType.numberWithOptions(signed: true),
@@ -991,6 +1014,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                     title: Text('استثناء يوم $date'),
                     content: Column(mainAxisSize: MainAxisSize.min, children: [
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: reason,
                           decoration: const InputDecoration(
                               labelText: 'سبب العطلة أو التعويض')),
@@ -1441,6 +1467,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                   subtitle: Text('${exception['reason']}'),
                   trailing: _staff
                       ? IconButton(
+                          tooltip: 'حذف الاستثناء',
                           icon: const Icon(Icons.delete_outline),
                           onPressed: () => _change(
                               (p) => (p['exceptions'] as List).removeAt(index)))
@@ -1509,6 +1536,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                               child: Text(_error!))),
                     if (!_staff && _role == 'student') ...[
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: _cohort,
                           decoration: const InputDecoration(
                               labelText: 'معرّف الشعبة المسجل بها رسميًا')),

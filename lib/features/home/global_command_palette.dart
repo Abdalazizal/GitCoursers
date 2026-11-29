@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../core/catalog/catalog_search.dart';
 import '../../app/widgets/horizon_surfaces.dart';
@@ -55,6 +57,10 @@ class _GlobalCommandPaletteState extends State<GlobalCommandPalette> {
                                   ]),
                                   const SizedBox(height: 18),
                                   TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
                                       autofocus: true,
                                       textInputAction: TextInputAction.search,
                                       decoration: const InputDecoration(

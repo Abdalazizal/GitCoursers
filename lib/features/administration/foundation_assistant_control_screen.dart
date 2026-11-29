@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -169,6 +171,7 @@ class _AssistantControlState extends State<FoundationAssistantControlScreen> {
   }
 
   Widget _number(TextEditingController c, String title) => TextField(
+      inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
       controller: c,
       enabled: !_busy,
       keyboardType: TextInputType.number,
@@ -182,6 +185,9 @@ class _AssistantControlState extends State<FoundationAssistantControlScreen> {
               ? const Center(child: Text('تغير الحساب.'))
               : ListView(padding: const EdgeInsets.all(16), children: [
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: _institution,
                       enabled: !_busy,
                       onChanged: (_) => setState(_clear),

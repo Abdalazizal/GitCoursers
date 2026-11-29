@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -249,13 +251,13 @@ class _AcademyUnitAvailabilityState
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-          appBar: AppBar(
-              title: const Text('نشر وإخفاء وجدولة الوحدات'),
-              actions: [
-                IconButton(
-                    onPressed: _busy ? null : _load,
-                    icon: const Icon(Icons.refresh))
-              ]),
+          appBar:
+              AppBar(title: const Text('نشر وإخفاء وجدولة الوحدات'), actions: [
+            IconButton(
+                tooltip: 'تحديث',
+                onPressed: _busy ? null : _load,
+                icon: const Icon(Icons.refresh))
+          ]),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             const Text(
                 'إتاحة المحتوى مؤسسيًا: المعلم يقترح، والإدارة المفوضة تعتمد. '
@@ -321,10 +323,16 @@ class _AcademyUnitAvailabilityState
                         }),
               if (_mode == 'scheduled') ...[
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: _start,
                     decoration: const InputDecoration(
                         labelText: 'بداية الإتاحة UTC — YYYY-MM-DD')),
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: _end,
                     decoration: const InputDecoration(
                         labelText: 'نهاية الإتاحة غير شاملة UTC — YYYY-MM-DD')),

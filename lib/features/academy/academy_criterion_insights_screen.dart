@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../app/institution_visual_theme.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -140,17 +141,26 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                             'أدخل معرّفات واجبات الدروس المنشورة وأسئلة البنك المعتمدة للقسم؛ '
                             'سيُتحقق من كل مرجع في الخادم قبل حفظ الربط.'),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: assignments,
                             decoration: const InputDecoration(
                                 labelText: 'معرّفات الواجبات (مفصولة بفواصل)'),
                             maxLines: 2),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: questions,
                             decoration: const InputDecoration(
                                 labelText:
                                     'معرّفات الأسئلة الفردية (مفصولة بفواصل)'),
                             maxLines: 2),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: examRefs,
                             decoration: const InputDecoration(
                                 labelText: 'أسئلة الامتحان المنشور',
@@ -210,7 +220,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
             context: context,
             builder: (ctx) => AlertDialog(
                     title: const Text('سبب رفض ربط المعايير'),
-                    content: TextField(controller: c, maxLines: 3),
+                    content: TextField(inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.long)
+                    ], controller: c, maxLines: 3),
                     actions: [
                       TextButton(
                           onPressed: () => Navigator.pop(ctx),
@@ -472,6 +484,7 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                                           const {'draft', 'rejected', null}
                                               .contains(status)
                                       ? IconButton(
+                                          tooltip: 'تعديل الربط',
                                           icon: const Icon(Icons.edit_note),
                                           onPressed:
                                               busy ? null : () => _edit(r))
@@ -506,6 +519,7 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                                     child: const Text('رفض مع السبب'))
                               ],
                               IconButton(
+                                  tooltip: 'تحديث',
                                   onPressed: busy ? null : _loadLinks,
                                   icon: const Icon(Icons.refresh)),
                             ])
@@ -523,6 +537,10 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                                 'هذه إحصاءات الصفحات المحملة من تقييمات Rubric المعتمدة، '
                                 'وليست نسبة إتقان جميع الطلاب. المجموعات الصغيرة تُحجب.'),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: cohort,
                                 decoration: const InputDecoration(
                                     labelText: 'معرّف الشعبة المعتمدة')),
@@ -563,6 +581,10 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                                   'يمر على جميع الطلاب المسجلين والمقبولين دون تكرار. '
                                   'لا تُعرض نسب أو متوسطات قبل اكتمال المسح. لكل طالب أحدث تقييم Rubric معتمد فقط.'),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: threshold,
                                   keyboardType: TextInputType.number,
                                   decoration: const InputDecoration(
@@ -651,10 +673,18 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                             const Text(
                                 'عرض للقراءة فقط، يتحقق من إيصالات اعتماد الامتحان وقيد الطالب.'),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: exam,
                                 decoration: const InputDecoration(
                                     labelText: 'معرّف الامتحان')),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: student,
                                 decoration: const InputDecoration(
                                     labelText: 'معرّف الطالب')),
@@ -673,7 +703,8 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                 Padding(
                     padding: const EdgeInsets.all(12),
                     child: Text(error!,
-                        style: const TextStyle(color: Colors.red))),
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.error))),
               if (busy) const LinearProgressIndicator(),
             ])));
   }

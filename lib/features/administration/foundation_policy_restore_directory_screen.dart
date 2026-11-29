@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../core/administration/backup_grants/policy_restore_registry.dart';
 import 'foundation_policy_restore_history_screen.dart';
@@ -94,6 +96,10 @@ class _DirectoryState extends FoundationInstitutionAdminState<
                                     icon: Icons.verified_user_outlined)
                               ]),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   decoration: const InputDecoration(
                                       labelText: 'بحث بمعرف المدير'),
                                   onChanged: (v) => setState(() => query = v)),

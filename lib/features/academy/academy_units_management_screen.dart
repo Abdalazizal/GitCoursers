@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -225,6 +227,9 @@ class _AcademyUnitsManagementScreenState
                         child:
                             Column(mainAxisSize: MainAxisSize.min, children: [
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: id,
                           readOnly: edit,
                           decoration: const InputDecoration(
@@ -241,6 +246,9 @@ class _AcademyUnitsManagementScreenState
                           decoration:
                               const InputDecoration(labelText: 'مخرج التعلم')),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: seconds,
                           keyboardType: TextInputType.number,
                           decoration: const InputDecoration(
@@ -610,10 +618,14 @@ class _AcademyUnitsManagementScreenState
                 'مع موافقة مستقلة قبل تغيير خطة الدورة المعتمدة.'),
             const SizedBox(height: 12),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _courseId,
                 decoration: InputDecoration(
                     labelText: 'معرف الدورة',
                     suffixIcon: IconButton(
+                        tooltip: 'تحميل الدورة',
                         icon: const Icon(Icons.search),
                         onPressed: _busy ? null : _loadCourse))),
             const SizedBox(height: 8),
@@ -688,6 +700,9 @@ class _AcademyUnitsManagementScreenState
                       label: const Text('إضافة وحدة')),
               ]),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _search,
                   onChanged: (_) => setState(() {}),
                   decoration: const InputDecoration(

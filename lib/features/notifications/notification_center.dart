@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:async';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/material.dart';
@@ -154,14 +156,23 @@ class _NotificationCenterState extends State<NotificationCenter> {
                           child:
                               Column(mainAxisSize: MainAxisSize.min, children: [
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: title,
                             decoration:
                                 const InputDecoration(labelText: 'الموضوع')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: to,
                             decoration: const InputDecoration(
                                 labelText: 'المستلم المقصود')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: body,
                             maxLines: 6,
                             decoration:

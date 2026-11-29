@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
@@ -145,6 +147,9 @@ class _ApprovalState
               if (busy) const LinearProgressIndicator(),
               if (message != null) Text(message!),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: revision,
                   enabled: !busy,
                   keyboardType: TextInputType.number,

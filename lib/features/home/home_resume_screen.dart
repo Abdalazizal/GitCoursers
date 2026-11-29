@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'dart:convert';
 import 'widgets/educational_tools_header.dart';
@@ -162,6 +164,10 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
                                       }),
                                 const SizedBox(height: 10),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: offset,
                                     keyboardType: TextInputType.number,
                                     decoration: InputDecoration(
@@ -172,6 +178,10 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
                                                 : 'الخطوة الحالية')),
                                 const SizedBox(height: 8),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: total,
                                     keyboardType: TextInputType.number,
                                     decoration: InputDecoration(
@@ -287,6 +297,9 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
                       '${points.length} نقاط محفوظة • ${latest.length} ظاهرة'),
               const SizedBox(height: 12),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   onChanged: (value) => setState(() => searchText = value),
                   decoration: const InputDecoration(
                       prefixIcon: Icon(Icons.search_rounded),

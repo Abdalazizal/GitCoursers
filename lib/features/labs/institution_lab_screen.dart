@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -77,6 +78,9 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
         builder: (ctx) => AlertDialog(
                 title: Text(title),
                 content: TextFormField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.long)
+                    ],
                     initialValue: initial,
                     maxLines: 6,
                     onChanged: (v) => value = v),

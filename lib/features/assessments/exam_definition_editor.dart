@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 
 import 'exam_answer_key.dart';
@@ -554,6 +556,7 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
             child: Text('النهاية • ${_when(_end)}')),
       ]),
       TextField(
+          inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
           controller: _pass,
           key: const Key('exam-pass'),
           keyboardType: TextInputType.number,
@@ -574,6 +577,9 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
         Row(children: [
           Expanded(
               child: TextField(
+                  inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
                   controller: _newOutcome,
                   textDirection: TextDirection.ltr,
                   decoration: const InputDecoration(

@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/knowledge/knowledge_collaboration_client.dart';
@@ -147,6 +148,10 @@ class _PrivateDraftsState extends State<KnowledgePrivateDraftsScreen> {
                                 'يعرض الدليل معرفات مسودات حسابك فقط، حتى عند انتهاء المشاركة. النص لا يظهر هنا. افتح المشاركة ثم اختر المسودة الخاصة لاسترجاعها.'),
                             const SizedBox(height: 8),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 decoration: const InputDecoration(
                                     labelText: 'بحث في المعرفات المحملة',
                                     prefixIcon: Icon(Icons.search)),

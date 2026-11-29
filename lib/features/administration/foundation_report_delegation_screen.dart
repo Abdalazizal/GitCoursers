@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'foundation_report_delegation_directory_screen.dart';
 import '../../core/academy/academy_operations_health.dart';
 import 'foundation_report_delegation_history_screen.dart';
@@ -141,6 +143,9 @@ class _DelegationState
                               'للمدير الموثق في المؤسسة نفسها. لا يمنح صلاحيات تعديل السياسات أو إدارة الطلاب أو استعادة النسخ.'))),
                   institutionField(),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: target,
                       enabled: !busy,
                       decoration:

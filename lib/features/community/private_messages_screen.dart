@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 
@@ -101,6 +103,9 @@ class _ComposeDialogState extends State<_ComposeDialog> {
           title: const Text('رسالة جديدة'),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _email,
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(

@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -347,6 +349,9 @@ class _CourseDirectoryViewState extends State<_CourseDirectoryView> {
                   'الدورات المعتمدة للنشر تحت هذا البرنامج فقط. خطط الوحدات ومددها بالثواني، ولا تعني هذه القائمة وجود مقعد محجوز أو تسجيل أكاديمي أو نتيجة أو شهادة.'),
               const SizedBox(height: 10),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _search,
                   onChanged: (_) => setState(() {}),
                   decoration: const InputDecoration(

@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
@@ -145,12 +147,20 @@ class _ParticipationState extends FoundationInstitutionAdminState<
                                   title: const Text('تخصيص سياسة المؤسسة')),
                               if (overridePolicy) ...[
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: points,
                                     enabled: !busy,
                                     keyboardType: TextInputType.number,
                                     decoration: const InputDecoration(
                                         labelText: 'نقاط النشاط (0–100)')),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: level,
                                     enabled: !busy,
                                     keyboardType: TextInputType.number,
@@ -182,6 +192,9 @@ class _ParticipationState extends FoundationInstitutionAdminState<
                                   child: const Text('حفظ كمراجعة جديدة'))
                             ]))),
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: revision,
                     enabled: !busy,
                     keyboardType: TextInputType.number,

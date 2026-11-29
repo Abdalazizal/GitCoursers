@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/academy/curriculum_prerequisite_governance.dart';
 import '../../core/academy/academy_duration.dart';
@@ -125,6 +126,9 @@ class _CurriculumQualityScreenState extends State<CurriculumQualityScreen> {
                               ]))),
                   const SizedBox(height: 12),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       decoration: const InputDecoration(
                           labelText: 'بحث في المناهج',
                           prefixIcon: Icon(Icons.search)),

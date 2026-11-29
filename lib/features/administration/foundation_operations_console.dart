@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'foundation_recovery_operations_screen.dart';
 import 'foundation_design.dart';
@@ -326,11 +328,17 @@ class _FoundationOperationsConsoleState
                           child:
                               Column(mainAxisSize: MainAxisSize.min, children: [
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: service,
                             readOnly: item != null,
                             decoration: const InputDecoration(
                                 labelText: 'معرف الخدمة بالإنجليزية')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: endpoint,
                             decoration: const InputDecoration(
                                 labelText: 'عنوان HTTPS العام (دون أسرار)')),
@@ -384,10 +392,18 @@ class _FoundationOperationsConsoleState
                           child:
                               Column(mainAxisSize: MainAxisSize.min, children: [
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: version,
+                            keyboardType: const TextInputType.numberWithOptions(
+                                decimal: true),
                             decoration: const InputDecoration(
                                 labelText: 'رقم الإصدار')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: minBuild,
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
@@ -461,16 +477,25 @@ class _FoundationOperationsConsoleState
                         const Text(
                             'سياسة عامة لجميع المؤسسات. تُعاد حساب المؤشرات التدريبية المحمّلة وفق القواعد الجديدة، ولا تتغير الدرجات الرسمية.'),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: points,
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
                                 labelText: 'نقاط النشاط (0–100)')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: level,
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
                                 labelText: 'نقاط كل مستوى (1–10000)')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: minutes,
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(

@@ -1,3 +1,4 @@
+import '../../../app/text_limits.dart';
 import '../../../app/widgets/horizon_datetime_control.dart';
 import '../../../app/widgets/academy_card.dart';
 import 'day_plan_design.dart';
@@ -302,6 +303,8 @@ class _PremiumTaskDialogState extends State<PremiumTaskDialog> {
                                         controller: _minutes,
                                         keyboardType: TextInputType.number,
                                         inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short),
                                           FilteringTextInputFormatter.digitsOnly
                                         ],
                                         textAlign: TextAlign.center,
@@ -333,6 +336,8 @@ class _PremiumTaskDialogState extends State<PremiumTaskDialog> {
                                   controller: _seconds,
                                   keyboardType: TextInputType.number,
                                   inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short),
                                     FilteringTextInputFormatter.digitsOnly
                                   ],
                                   decoration: const InputDecoration(
@@ -452,6 +457,8 @@ class _PremiumTaskDialogState extends State<PremiumTaskDialog> {
                                         controller: _customDays,
                                         keyboardType: TextInputType.number,
                                         inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short),
                                           FilteringTextInputFormatter.digitsOnly
                                         ],
                                         decoration: const InputDecoration(

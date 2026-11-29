@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../security/app_lock_gate.dart';
 import '../administration/delegated_policy_backup_screen.dart';
 import '../administration/foundation_enterprise_report_screen.dart';
@@ -383,6 +385,10 @@ class _SignInScreenState extends State<SignInScreen> {
                                   textAlign: TextAlign.center),
                               const SizedBox(height: 20),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: email,
                                   enabled: !busy && widget.cloudAvailable,
                                   keyboardType: TextInputType.emailAddress,
@@ -394,6 +400,10 @@ class _SignInScreenState extends State<SignInScreen> {
                                       labelText: 'البريد الإلكتروني')),
                               const SizedBox(height: 13),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: password,
                                   enabled: !busy && widget.cloudAvailable,
                                   obscureText: !revealPassword,

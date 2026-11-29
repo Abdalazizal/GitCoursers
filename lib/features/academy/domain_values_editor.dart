@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/academy/academy_domain_extensions.dart';
@@ -130,6 +132,7 @@ class _DomainValuesEditorState extends State<DomainValuesEditor> {
         );
       default:
         return TextField(
+          inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
           controller: controllers[key],
           keyboardType: field['type'] == 'number'
               ? const TextInputType.numberWithOptions(

@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import '../../app/widgets/academy_action_toolbar.dart';
 import '../../app/widgets/academy_filter_menu.dart';
@@ -337,6 +338,9 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                       height: 430,
                       child: Column(children: [
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: search,
                             onChanged: (_) => refresh(() {}),
                             decoration: const InputDecoration(
@@ -1482,6 +1486,10 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                         ]),
                                         const SizedBox(height: 9),
                                         TextField(
+                                            inputFormatters: [
+                                              LengthLimitingTextInputFormatter(
+                                                  TextLimits.short)
+                                            ],
                                             controller: _searchController,
                                             decoration: InputDecoration(
                                                 hintText:

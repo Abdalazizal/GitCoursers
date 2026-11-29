@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -297,6 +299,10 @@ class _QuestionEditorState extends State<_QuestionEditor> {
                                     labelText: 'نص السؤال'),
                                 onChanged: (_) => _change()),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: _points,
                                 keyboardType: TextInputType.number,
                                 decoration: const InputDecoration(
@@ -307,6 +313,10 @@ class _QuestionEditorState extends State<_QuestionEditor> {
                                 Row(key: ObjectKey(_options[i]), children: [
                                   Expanded(
                                       child: TextField(
+                                          inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
                                           controller: _options[i],
                                           minLines: 1,
                                           maxLines: 4,
@@ -366,6 +376,10 @@ class _QuestionEditorState extends State<_QuestionEditor> {
                             Row(children: [
                               Expanded(
                                   child: TextField(
+                                      inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                       controller: _newOutcome,
                                       textDirection: TextDirection.ltr,
                                       decoration: const InputDecoration(

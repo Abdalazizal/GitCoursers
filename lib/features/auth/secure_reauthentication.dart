@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -15,6 +17,9 @@ Future<bool> confirmAccountPassword(BuildContext context) async {
       builder: (ctx) => AlertDialog(
               title: const Text('تأكيد هويتك'),
               content: TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   obscureText: true,
                   autocorrect: false,
                   enableSuggestions: false,

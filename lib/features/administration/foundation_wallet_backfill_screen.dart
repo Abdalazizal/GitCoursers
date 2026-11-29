@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'foundation_backfill_plan_screen.dart';
 import 'widgets/foundation_backfill_directory_panel.dart';
 import 'package:flutter/material.dart';
@@ -62,6 +64,7 @@ class _BackfillState
       });
   Widget field(TextEditingController c, String title, {int lines = 1}) =>
       TextField(
+          inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
           controller: c,
           enabled: !busy,
           decoration: InputDecoration(labelText: title),

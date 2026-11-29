@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
@@ -879,6 +881,7 @@ class _AcademyDepartmentEnterpriseScreenState
               : (value) => setState(() => _field(name).text = value ?? ''));
     }
     return TextField(
+        inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
         controller: _field(name),
         maxLines:
             const ['deliverables', 'finding', 'correctiveAction'].contains(name)
@@ -913,6 +916,9 @@ class _AcademyDepartmentEnterpriseScreenState
                       'السجلات المعروضة خادمية ومعتمدة إداريًا بعد مراجعة منفصلة. '
                       'لا تثبت اتصالًا تلقائيًا بنظام SIS أو HR خارجي، ولا تُعد نتائج رسمية للطلاب.'))),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: _department,
               decoration: const InputDecoration(
                   labelText: 'معرّف القسم التعليمي المنشور على الخادم')),
@@ -1002,6 +1008,9 @@ class _AcademyDepartmentEnterpriseScreenState
                             }
                           })),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _recordId,
                   decoration: const InputDecoration(
                       labelText: 'معرّف السجل الفريد بالإنجليزية')),
@@ -1024,6 +1033,9 @@ class _AcademyDepartmentEnterpriseScreenState
               ]),
               if (_revision > 0 && _hasApprovedCurrent) ...[
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: _retireReason,
                     decoration: const InputDecoration(
                         labelText: 'سبب إيقاف سجل معتمد (10 أحرف على الأقل)')),
@@ -1120,6 +1132,9 @@ class _AcademyDepartmentEnterpriseScreenState
                         : () => setState(() => _batchQueue.remove(entry))),
               ),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.bulk)
+                ],
                 controller: _bulkJson,
                 maxLines: 6,
                 minLines: 2,
@@ -1231,9 +1246,15 @@ class _AcademyDepartmentEnterpriseScreenState
                       role: widget.role))),
             )),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _from,
                 decoration: const InputDecoration(labelText: 'من YYYY-MM-DD')),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _to,
                 decoration: const InputDecoration(
                     labelText: 'إلى YYYY-MM-DD (بحد 31 يومًا)')),
@@ -1280,6 +1301,9 @@ class _AcademyDepartmentEnterpriseScreenState
                         }),
                 child: const Text('منح صلاحيات لمستخدم جديد')),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _grantUid,
                 decoration: const InputDecoration(
                     labelText: 'Firebase Auth UID للمسؤول أو المعلم')),
@@ -1423,6 +1447,9 @@ class _AcademyDepartmentEnterpriseScreenState
                 'SIS/HR من هذه الواجهة. يلزم مدير لإرسال الطلب ومدير آخر لاعتماده. '
                 'تعطيل المصدر يسقط حالة المطابقة تلقائيًا دون حذف الأدلة الأصلية.'),
             TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.long)
+              ],
               controller: _sourceReason,
               maxLines: 2,
               decoration: const InputDecoration(
@@ -1538,21 +1565,37 @@ class _AcademyDepartmentEnterpriseScreenState
                                   '• ${_selectedIdentitySource!['kind']} '
                                   '• المفتاح ${_selectedIdentitySource!['keyId']}'),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: _identityUid,
                                   decoration: const InputDecoration(
                                       labelText:
                                           'معرّف حساب الطالب/الموظف (UID)')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: _identityExternal,
                                   decoration: const InputDecoration(
                                       labelText:
                                           'المعرّف الرسمي للشخص لدى SIS/HR')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: _identityEvidence,
                                   decoration: const InputDecoration(
                                       labelText:
                                           'مرجع إثبات مطابقة الهوية المعتمد')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.long)
+                                  ],
                                   controller: _identityReason,
                                   maxLines: 2,
                                   decoration: const InputDecoration(
@@ -1658,6 +1701,9 @@ class _AcademyDepartmentEnterpriseScreenState
               const Text('استيراد إفادة خارجية موقعة (JSON). '
                   'الاستيراد مرفوض ما لم تجهّز المؤسسة مفتاح المصدر وتفويضه على الخادم.'),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.long)
+                  ],
                   controller: _signedEnvelope,
                   maxLines: 7,
                   decoration: const InputDecoration(

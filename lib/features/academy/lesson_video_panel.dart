@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -583,6 +585,9 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
                       height: 380,
                       child: Column(children: [
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: query,
                             onChanged: (_) => refresh(() {}),
                             decoration: const InputDecoration(

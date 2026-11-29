@@ -1,3 +1,4 @@
+import '../../../app/text_limits.dart';
 import 'dart:io';
 
 import '../../../app/widgets/horizon_motion_list.dart';
@@ -157,6 +158,9 @@ class _NativeAndroidPdfViewState extends State<NativeAndroidPdfView> {
         builder: (ctx) => AlertDialog(
           title: const Text('الانتقال إلى صفحة'),
           content: TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             controller: controller,
             autofocus: true,
             keyboardType: TextInputType.number,

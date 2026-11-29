@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'widgets/educational_tools_header.dart';
@@ -69,6 +70,9 @@ class _HomeDoctorScreenState extends State<HomeDoctorScreen> {
                       '${checks.length} فحوص • $errors أخطاء • $warnings تحذيرات'),
               const SizedBox(height: 12),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   onChanged: (value) => setState(() => searchText = value),
                   decoration: const InputDecoration(
                       prefixIcon: Icon(Icons.search),

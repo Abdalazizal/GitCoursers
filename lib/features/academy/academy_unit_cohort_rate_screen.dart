@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../core/export/safe_csv.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
@@ -251,6 +252,9 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
                             })),
               const SizedBox(height: 8),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _cohort,
                   enabled: !_busy,
                   onChanged: (_) => setState(() {

@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -792,6 +794,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
                       const Text('يتطلب هذا السؤال تصحيحًا يدويًا.'),
                     if (marking)
                       TextFormField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           key: ValueKey('marks:$_formVersion:$id'),
                           enabled: !_busy,
                           initialValue: _scores[id] ?? '',
@@ -901,6 +906,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
       ],
       if (_attempt == null && _student && _window == _Window.open) ...[
         TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             controller: _attendance,
             enabled: !_busy,
             decoration:
@@ -1041,6 +1049,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
                             onPressed: _busy ? null : _studio,
                           )),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: _examInput,
                         enabled: !_busy,
                         onChanged: (_) =>
@@ -1049,6 +1060,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
                             const InputDecoration(labelText: 'معرّف الاختبار')),
                     if (!_student)
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: _studentInput,
                           enabled: !_busy,
                           onChanged: (_) =>

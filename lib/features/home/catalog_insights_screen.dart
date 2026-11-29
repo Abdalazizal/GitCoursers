@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -390,6 +391,9 @@ class _CatalogInsightsScreenState extends State<CatalogInsightsScreen> {
                     Text('بحث متقدم',
                         style: Theme.of(context).textTheme.titleLarge),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         decoration: const InputDecoration(
                             prefixIcon: Icon(Icons.search),
                             hintText:

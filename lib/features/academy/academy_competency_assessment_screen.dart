@@ -1,6 +1,7 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -467,7 +468,9 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('سبب الرفض'),
-                  content: TextField(controller: reason, maxLines: 3),
+                  content: TextField(inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.long)
+                  ], controller: reason, maxLines: 3),
                   actions: [
                     TextButton(
                         onPressed: () => Navigator.pop(ctx),
@@ -530,6 +533,9 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
                           style: const TextStyle(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 8),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: scores['${c['id']}'],
                           keyboardType: TextInputType.number,
                           decoration: const InputDecoration(
@@ -566,6 +572,9 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
                       ]),
                       const SizedBox(height: 8),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.long)
+                          ],
                           controller: comments['${c['id']}'],
                           maxLines: 2,
                           decoration: const InputDecoration(
@@ -637,6 +646,9 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
                 Row(children: [
                   Expanded(
                       child: TextField(
+                          inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                           controller: cohort,
                           readOnly: widget.role == 'student',
                           decoration: const InputDecoration(
@@ -654,6 +666,9 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
                   Row(children: [
                     Expanded(
                         child: TextField(
+                            inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                             controller: learner,
                             decoration: const InputDecoration(
                                 labelText: 'معرّف الطالب المسجل'))),
@@ -667,6 +682,9 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
                 ],
                 const SizedBox(height: 10),
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: cycle,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
@@ -675,6 +693,9 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
                 if (widget.role == 'teacher') ...[
                   criterionEditor(),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.long)
+                      ],
                       controller: overall,
                       maxLines: 3,
                       decoration: const InputDecoration(
@@ -735,6 +756,7 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
                   Padding(
                       padding: const EdgeInsets.all(10),
                       child: Text(error!,
-                          style: const TextStyle(color: Colors.red))),
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.error))),
               ]))));
 }

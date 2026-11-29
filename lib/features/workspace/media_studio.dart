@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'dart:async';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -772,11 +774,19 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
                               const Text(
                                   'الإجابة اقتباس من التفريغ اليدوي؛ تحقق منها قبل اعتمادها.'),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.long)
+                                  ],
                                   controller: question,
                                   maxLines: 2,
                                   decoration: const InputDecoration(
                                       labelText: 'السؤال')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.long)
+                                  ],
                                   controller: answer,
                                   maxLines: 5,
                                   decoration: const InputDecoration(
@@ -1066,6 +1076,9 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
                       icon: Icons.edit_note_outlined,
                       subtitle: 'بيانات المصدر وملاحظات الجودة'),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: title,
                       decoration: const InputDecoration(
                           labelText: 'عنوان المحاضرة',
@@ -1075,6 +1088,9 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
                       'الملف المرجعي: ${sourceName ?? 'لم يُحدد'}${sourceBytes == null ? '' : ' — $sourceBytes بايت'}'),
                   const SizedBox(height: 10),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.long)
+                      ],
                       controller: notes,
                       maxLines: 4,
                       decoration: const InputDecoration(
@@ -1091,6 +1107,9 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
             SizedBox(
                 width: 150,
                 child: TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: start,
                     keyboardType: TextInputType.number,
                     decoration:
@@ -1098,6 +1117,9 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
             SizedBox(
                 width: 150,
                 child: TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: end,
                     keyboardType: TextInputType.number,
                     decoration:
@@ -1105,6 +1127,9 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
           ]),
           const SizedBox(height: 8),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.long)
+              ],
               controller: spoken,
               maxLines: 3,
               decoration: const InputDecoration(

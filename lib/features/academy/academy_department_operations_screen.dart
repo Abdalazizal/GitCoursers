@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -180,6 +181,9 @@ class _AcademyDepartmentOperationsScreenState
     Widget input(String key, String label,
             {bool numeric = false, int lines = 1}) =>
         TextField(
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(TextLimits.short)
+            ],
             controller: ctrl(key),
             keyboardType: numeric ? TextInputType.number : null,
             maxLines: lines,
@@ -310,11 +314,19 @@ class _AcademyDepartmentOperationsScreenState
                               input('weekday', 'اليوم (1=الاثنين ... 7=الأحد)',
                                   numeric: true),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: ctrl('startClock',
                                       _clock(defaults['startMinute'])),
                                   decoration: const InputDecoration(
                                       labelText: 'بداية الجلسة HH:mm')),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: ctrl('endClock',
                                       _clock(defaults['endMinute'])),
                                   decoration: const InputDecoration(
@@ -678,6 +690,9 @@ class _AcademyDepartmentOperationsScreenState
           Text(
               'سجل إصدارات التشغيل: ${revisions.where((r) => r['departmentId'] == widget.departmentId).length} (حتى ${AcademyDepartmentOperations.maxRevisions} نسخة إجمالية لجميع الأقسام)'),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               onChanged: (v) => setState(() => search = v),
               decoration: const InputDecoration(
                   labelText: 'بحث في أسماء السجلات والملاحظات والحالة',

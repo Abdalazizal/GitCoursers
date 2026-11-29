@@ -80,7 +80,9 @@ class _RightsState extends State<LearningHallStudentRightsScreen> {
   Widget _buildContent(BuildContext context) => Scaffold(
       appBar: AppBar(title: const Text('حقوق الوصول للدرس'), actions: [
         IconButton(
-            onPressed: _busy ? null : _load, icon: const Icon(Icons.refresh))
+            tooltip: 'تحديث',
+            onPressed: _busy ? null : _load,
+            icon: const Icon(Icons.refresh))
       ]),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         const Text(

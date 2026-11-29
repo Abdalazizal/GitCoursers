@@ -68,6 +68,7 @@ class _HistoryState extends FoundationInstitutionAdminState<
       child: Scaffold(
           appBar: AppBar(title: const Text('تاريخ التفويض'), actions: [
             IconButton(
+                tooltip: 'تحديث',
                 onPressed: busy ? null : () => load(),
                 icon: const Icon(Icons.refresh))
           ]),

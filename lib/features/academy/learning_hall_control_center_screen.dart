@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -247,12 +249,18 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
                 'حقوق المحتوى المنشور والتسجيل والمتطلبات تتحقق أيضًا في الخادم.'),
             const SizedBox(height: 12),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _course,
                 decoration: const InputDecoration(
                     labelText: 'معرف الدورة المنشورة',
                     border: OutlineInputBorder())),
             const SizedBox(height: 8),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _lesson,
                 decoration: const InputDecoration(
                     labelText:
@@ -260,6 +268,9 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
                     border: OutlineInputBorder())),
             const SizedBox(height: 8),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _cohort,
                 decoration: const InputDecoration(
                     labelText: 'معرف الشعبة للنقاشات والجلسات المباشرة',
@@ -366,16 +377,25 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
             ),
             const SizedBox(height: 10),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _downloads,
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
                     labelText: 'حد طلبات روابط الملفات (0–50)')),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _days,
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
                     labelText: 'مدة الحفظ دون اتصال بالأيام (0–30)')),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _maxFile,
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
@@ -395,6 +415,9 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
             Text('مراجعة الطلبات',
                 style: Theme.of(context).textTheme.titleLarge),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _reject,
                 decoration: const InputDecoration(
                     labelText: 'سبب رفض مقترح (8 حروف فأكثر)')),

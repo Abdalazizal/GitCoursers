@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -187,12 +189,20 @@ class _RecommendationState
                                     label: const Text(
                                         'اختيار من تسجيلاتي المعتمدة')),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: _course[i],
                                     enabled: !_busy,
                                     decoration: const InputDecoration(
                                         labelText: 'معرف الدورة'),
                                     onChanged: (_) => setState(_reset)),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: _cohort[i],
                                     enabled: !_busy,
                                     decoration: const InputDecoration(

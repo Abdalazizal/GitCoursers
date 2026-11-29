@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
@@ -249,6 +250,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
           builder: (ctx) => AlertDialog(
                   title: Text(title),
                   content: TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.long)
+                      ],
                       controller: ctl,
                       maxLines: 3,
                       decoration: const InputDecoration(
@@ -593,19 +597,31 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                       width: 540,
                       child: ListView(shrinkWrap: true, children: [
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: uid,
                             decoration: const InputDecoration(
                                 labelText: 'معرف الطالب المؤسسي')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: cohort,
                             decoration: const InputDecoration(
                                 labelText: 'معرف الشعبة')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: reason,
                             maxLines: 3,
                             decoration: const InputDecoration(
                                 labelText: 'سبب الإعفاء (12 حرفًا على الأقل)')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: expires,
                             decoration: const InputDecoration(
                                 labelText:
@@ -818,6 +834,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                             'قد تنجح دفعة وتُرفض أخرى؛ سيُعرض العدد بوضوح. تُنشأ مسودات فقط.'),
                         const SizedBox(height: 12),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.bulk)
+                            ],
                             controller: controller,
                             maxLines: 12,
                             decoration: const InputDecoration(
@@ -1093,12 +1112,18 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 5),
                                 child: TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: pair.$1,
                                     decoration:
                                         InputDecoration(labelText: pair.$2))),
                           if (problem.isNotEmpty)
                             Text(problem,
-                                style: const TextStyle(color: Colors.red)),
+                                style: TextStyle(
+                                    color:
+                                        Theme.of(context).colorScheme.error)),
                         ])),
                     actions: [
                       TextButton(
@@ -1247,6 +1272,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                             'أدخل معرفات شعبتين إلى ثماني شعب مفصولة بفاصلة. '
                             'تعرض المقارنة النتائج المكتملة والمحمية فقط، ولا تجمع درجات الطلاب.'),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: controller,
                             maxLines: 2,
                             decoration: const InputDecoration(
@@ -1292,7 +1320,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                             if (working) const LinearProgressIndicator(),
                             if (failure != null)
                               Text(failure!,
-                                  style: const TextStyle(color: Colors.red)),
+                                  style: TextStyle(
+                                      color:
+                                          Theme.of(context).colorScheme.error)),
                             for (final row in _rows(comparison?['items']))
                               Card(
                                   child: ListTile(
@@ -1372,6 +1402,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
           builder: (ctx) => AlertDialog(
                   title: const Text('تقرير استيفاء جميع طلاب الشعبة'),
                   content: TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: cohort,
                       decoration: const InputDecoration(
                           labelText: 'معرف الشعبة المعتمدة')),
@@ -1458,7 +1491,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                           if (working) const LinearProgressIndicator(),
                           if (reportError != null)
                             Text(reportError!,
-                                style: const TextStyle(color: Colors.red)),
+                                style: TextStyle(
+                                    color:
+                                        Theme.of(context).colorScheme.error)),
                           if (report != null) ...[
                             ListTile(
                                 title: Text('حالة المسح: ${report!['status']}'),
@@ -1641,6 +1676,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                               const Text('إيقاف المحدد بمعاملة خادمية ذرية')),
                     ],
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         onChanged: (s) => setState(() => _query = s),
                         decoration: const InputDecoration(
                             prefixIcon: Icon(Icons.search),
@@ -1753,6 +1791,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                           subtitle: Text(
                               '${_states[r['status']]} • مراجعة ${r['revision']}'),
                           trailing: IconButton(
+                              tooltip: 'سجل التغييرات',
                               icon: const Icon(Icons.history),
                               onPressed: () => _history(r))),
                   ],
@@ -2011,6 +2050,7 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
       '${row['id'] ?? row['lessonId'] ?? row['recordId']}';
   Widget _field(TextEditingController ctrl, String label, {int maxLines = 1}) =>
       TextField(
+          inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
           controller: ctrl,
           maxLines: maxLines,
           decoration: InputDecoration(

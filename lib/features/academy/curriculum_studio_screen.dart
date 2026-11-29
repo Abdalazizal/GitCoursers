@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'curriculum_workspace_sync_screen.dart';
 import 'academy_prerequisites_screen.dart';
@@ -551,6 +552,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                               onChanged: (value) => update(
                                   () => deliveryMode = value ?? 'self_paced')),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: startCtl,
                               decoration: InputDecoration(
                                   labelText:
@@ -573,6 +578,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                         }
                                       }))),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: endCtl,
                               decoration: InputDecoration(
                                   labelText:
@@ -595,6 +604,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                         }
                                       }))),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: deadlineCtl,
                               decoration: InputDecoration(
                                   labelText:
@@ -617,12 +630,20 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                         }
                                       }))),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: capacityCtl,
                               keyboardType: TextInputType.number,
                               decoration: const InputDecoration(
                                   labelText:
                                       'السعة المخططة للمقاعد (اختياري، دون تسجيل طلاب فعلي)')),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: percentCtl,
                               keyboardType: TextInputType.number,
                               decoration: const InputDecoration(
@@ -644,6 +665,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                       'المالك العلمي (مطلوب قبل النشر)')),
                         if (type == 'course' || type == 'unit')
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.long)
+                              ],
                               controller: resourcesCtl,
                               maxLines: 4,
                               decoration: const InputDecoration(
@@ -651,12 +676,20 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                       'الموارد: سطر لكل مورد بصيغة العنوان | المرجع')),
                         if (type == 'week') ...[
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: weekHoursCtl,
                               keyboardType: TextInputType.number,
                               decoration: const InputDecoration(
                                   labelText:
                                       'الهدف الزمني بالساعات 0–100 (اختياري)')),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: weekPointsCtl,
                               keyboardType: TextInputType.number,
                               decoration: const InputDecoration(
@@ -669,6 +702,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                               decoration: const InputDecoration(
                                   labelText: 'اسم الاختبار الختامي (اختياري)')),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: unitPercentCtl,
                               keyboardType: TextInputType.number,
                               decoration: const InputDecoration(
@@ -690,11 +727,17 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                 labelText:
                                     'وسوم التصنيف المتقاطع (مفصولة بفواصل)')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: description,
                             maxLines: 2,
                             decoration: const InputDecoration(
                                 labelText: 'الوصف / هدف الوحدة')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: outcome,
                             maxLines: 2,
                             decoration: InputDecoration(
@@ -703,6 +746,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                     : 'مخرجات التعلم')),
                         if (type == 'lesson' || type == 'skill')
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.long)
+                              ],
                               controller: body,
                               maxLines: 5,
                               decoration: const InputDecoration(
@@ -716,12 +763,20 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                               decoration: const InputDecoration(
                                   labelText: 'تعليمات المعلم')),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: masteryCtl,
                               keyboardType: TextInputType.number,
                               decoration: const InputDecoration(
                                   labelText:
                                       'علامة الإتقان 1–100 (مطلوبة قبل النشر)')),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.long)
+                              ],
                               controller: activitiesCtl,
                               maxLines: 3,
                               decoration: const InputDecoration(
@@ -759,18 +814,30 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                   update(() => levelValue = v ?? '')),
                         if (type == 'skill') ...[
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.long)
+                              ],
                               controller: stepsCtl,
                               maxLines: 4,
                               decoration: const InputDecoration(
                                   labelText:
                                       'أدلة التطبيق: خطوة في كل سطر (حتى 10)')),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.long)
+                              ],
                               controller: levelsCtl,
                               maxLines: 4,
                               decoration: const InputDecoration(
                                   labelText:
                                       'مستويات الإتقان: عنوان | نسبة في كل سطر، والأخير 100')),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.long)
+                              ],
                               controller: projectsCtl,
                               maxLines: 3,
                               decoration: const InputDecoration(
@@ -798,11 +865,17 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                               onChanged: (v) =>
                                   update(() => linkedSkill = v ?? '')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.long)
+                            ],
                             controller: source,
                             maxLines: 2,
                             decoration: const InputDecoration(
                                 labelText: 'مرجع المصدر أو ترخيص المحتوى')),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: duration,
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
@@ -3025,6 +3098,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                     'اختيار ملف JSON أو CSV أو XLSX')),
                             if (sourceName != null) Text('المصدر: $sourceName'),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.long)
+                                ],
                                 controller: controller,
                                 maxLines: 8,
                                 onChanged: (_) => update(() {
@@ -3472,6 +3549,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
           ]),
           const SizedBox(height: 8),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               onChanged: (v) => setState(() => search = v),
               decoration: const InputDecoration(
                   prefixIcon: Icon(Icons.search),
@@ -3532,6 +3612,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                 SizedBox(
                     width: 190,
                     child: TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         onChanged: (v) => setState(() => authorFilter = v),
                         decoration: const InputDecoration(
                             labelText: 'المؤلف',

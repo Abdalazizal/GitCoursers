@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import '../../core/administration/recovery_bundle/bundle_rehearsal_report.dart';
 import 'foundation_design.dart';
@@ -100,12 +102,20 @@ class _RehearsalState
                                         'التقرير محلي غير موقع؛ لا يثبت صحة التخزين الحالي. الاستعادة الفعلية تتطلب محاكي Firestore معزولًا وموافقة صريحة على استخراج الوسائط غير المشفرة.'))),
                             institutionField(),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: source,
                                 enabled: !busy,
                                 onChanged: (_) => setState(clearData),
                                 decoration: const InputDecoration(
                                     labelText: 'مشروع المصدر')),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: target,
                                 enabled: !busy,
                                 onChanged: (_) => setState(clearData),

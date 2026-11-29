@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'academy_completion_certificate_screen.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -554,11 +556,17 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
                             label: Text(_cohortTitle ?? 'اختر شعبتك المعتمدة')),
                       if (_role != null && !_student) ...[
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: _staffStudent,
                             decoration: const InputDecoration(
                                 labelText: 'معرّف الطالب المُخوّل للمراجعة')),
                         const SizedBox(height: 8),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             controller: _staffCohort,
                             onChanged: (_) => setState(() {}),
                             decoration: const InputDecoration(

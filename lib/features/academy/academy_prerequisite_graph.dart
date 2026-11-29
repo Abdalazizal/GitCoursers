@@ -195,6 +195,7 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final links = <_GraphEdge>[], keys = <String>{};
     for (final policy
         in widget.policies.where((p) => p['status'] == 'published')) {
@@ -277,14 +278,15 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
                 : 'اختر الدرس الهدف')),
       if (_working) const LinearProgressIndicator(),
       if (_error != null)
-        Text(_error!, style: const TextStyle(color: Colors.red)),
+        Text(_error!,
+            style: TextStyle(color: Theme.of(context).colorScheme.error)),
       const SizedBox(height: 8),
       SizedBox(
           height: 500,
           child: Container(
               decoration: BoxDecoration(
-                  color: const Color(0xFFF0F7FF),
-                  border: Border.all(color: const Color(0xFFC6DBF5)),
+                  color: scheme.surfaceContainerLowest,
+                  border: Border.all(color: scheme.outlineVariant),
                   borderRadius: BorderRadius.circular(16)),
               child: InteractiveViewer(
                   transformationController: _transform,
@@ -298,7 +300,8 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
                       child: Stack(children: [
                         Positioned.fill(
                             child: CustomPaint(
-                                painter: _GraphPainter(_points, links))),
+                                painter: _GraphPainter(
+                                    _points, links, scheme.primary))),
                         for (final node in nodes)
                           Positioned(
                               key: ValueKey(node),
@@ -334,27 +337,29 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
                                           alignment: Alignment.center,
                                           decoration: BoxDecoration(
                                               color: node == _source
-                                                  ? const Color(0xFFD8F3FF)
-                                                  : const Color(0xFFF9FCFF),
+                                                  ? scheme.primaryContainer
+                                                  : scheme.surface,
                                               borderRadius:
                                                   BorderRadius.circular(12),
                                               border: Border.all(
-                                                  color:
-                                                      const Color(0xFF12D8F2),
+                                                  color: scheme.primary,
                                                   width: 1.6),
-                                              boxShadow: const [
+                                              boxShadow: [
                                                 BoxShadow(
-                                                    color: Color(0x1806234E),
+                                                    color: scheme.shadow
+                                                        .withValues(alpha: .1),
                                                     blurRadius: 6)
                                               ]),
                                           child: Text(_name(node),
                                               maxLines: 2,
                                               overflow: TextOverflow.ellipsis,
                                               textAlign: TextAlign.center,
-                                              style: const TextStyle(
-                                                  color: Color(0xFF06234E),
-                                                  fontWeight:
-                                                      FontWeight.bold))))))
+                                              style: TextStyle(
+                                                  color: node == _source
+                                                      ? scheme
+                                                          .onPrimaryContainer
+                                                      : scheme.onSurface,
+                                                  fontWeight: FontWeight.bold))))))
                       ]))))),
       const SizedBox(height: 8),
       Text(
@@ -365,17 +370,20 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
 }
 
 class _GraphPainter extends CustomPainter {
-  _GraphPainter(this.positions, this.edges);
+  _GraphPainter(this.positions, this.edges, this.color);
   final Map<String, Offset> positions;
   final List<_GraphEdge> edges;
+
+  /// Edge colour from the theme, so the graph follows light/dark modes.
+  final Color color;
   @override
   void paint(Canvas canvas, Size size) {
     final ink = Paint()
-      ..color = const Color(0xFF0866C7)
+      ..color = color
       ..strokeWidth = 1.8
       ..style = PaintingStyle.stroke;
     final tip = Paint()
-      ..color = const Color(0xFF0866C7)
+      ..color = color
       ..style = PaintingStyle.fill;
     for (final edge in edges) {
       final a = positions[edge.from], b = positions[edge.to];

@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
 import '../../app/widgets/dashboard_visual_scope.dart';
 import '../../app/widgets/premium_stat_grid.dart';
@@ -121,6 +123,10 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                                       () => state = value ?? 'not_started')),
                               const SizedBox(height: 10),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.long)
+                                  ],
                                   controller: note,
                                   minLines: 2,
                                   maxLines: 5,
@@ -131,19 +137,35 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                                 const Text(
                                     'هذا تأشير يدوي لا يثبت نجاح اختبارات Flutter ولا يغيّر قرار الاعتماد.'),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: check,
                                     decoration: const InputDecoration(
                                         labelText:
                                             'أمر التحقق أو خطوة الاختبار *')),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: result,
                                     decoration: const InputDecoration(
                                         labelText: 'النتيجة والدليل *')),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: environment,
                                     decoration: const InputDecoration(
                                         labelText: 'بيئة التنفيذ والإصدار *')),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     controller: reviewer,
                                     decoration: const InputDecoration(
                                         labelText: 'اسم المراجع *')),
@@ -463,6 +485,9 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
               ),
               const SizedBox(height: 16),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   decoration: const InputDecoration(
                       prefixIcon: Icon(Icons.search_rounded),
                       labelText: 'بحث في المتطلبات والأقسام'),

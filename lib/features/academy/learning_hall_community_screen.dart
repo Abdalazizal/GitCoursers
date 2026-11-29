@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -522,6 +524,9 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
                       ? 'اختر اليوم والساعة'
                       : 'الموعد: $_start')),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _duration,
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(

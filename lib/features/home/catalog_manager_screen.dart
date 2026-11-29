@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:convert';
 import '../../app/widgets/academy_premium_menu.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -761,6 +763,10 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
                           padding: const EdgeInsets.all(12),
                           child: Column(children: [
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 decoration: const InputDecoration(
                                     prefixIcon: Icon(Icons.search),
                                     labelText:

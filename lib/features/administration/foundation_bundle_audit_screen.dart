@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -123,6 +124,10 @@ class _BundleAuditState
                                           'التقرير غير موقع وقد يكون قديمًا. أعد الفحص ومعاينة الإصلاح من جهاز مسؤول البنية التحتية قبل أي عملية. لا يوجد حذف أو استبدال تلقائي.'))),
                               institutionField(),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: project,
                                   enabled: !busy,
                                   decoration: const InputDecoration(
@@ -155,6 +160,10 @@ class _BundleAuditState
                                       warning: r.reviewRequired)
                                 ]),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     key: ValueKey(generation),
                                     decoration: const InputDecoration(
                                         labelText:

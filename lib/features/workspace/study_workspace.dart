@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/storage/workspace_backup_cipher.dart';
 import 'workspace_backup_password_dialog.dart';
 import '../../core/storage/workspace_restore_plan.dart';
@@ -37,7 +39,6 @@ import '../../app/widgets/dashboard_visual_scope.dart';
 import '../../core/catalog/catalog_workspace_collections.dart';
 import 'cloud_sync_screen.dart';
 import 'dart:convert';
-import 'dart:typed_data';
 import 'unified_progress_screen.dart';
 import 'study_planner_screen.dart';
 import '../../core/learning/study_planner.dart';
@@ -244,11 +245,17 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                         child:
                             Column(mainAxisSize: MainAxisSize.min, children: [
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: title,
                           decoration:
                               const InputDecoration(labelText: 'عنوان الدرس')),
                       const SizedBox(height: 12),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.bulk)
+                          ],
                           controller: source,
                           minLines: 6,
                           maxLines: 12,
@@ -350,10 +357,16 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                         child:
                             Column(mainAxisSize: MainAxisSize.min, children: [
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: title,
                           decoration:
                               const InputDecoration(labelText: 'عنوان الكتاب')),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: author,
                           decoration: const InputDecoration(
                               labelText: 'المؤلف (اختياري)')),
@@ -365,6 +378,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                       ),
                       const SizedBox(height: 8),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.bulk)
+                          ],
                           controller: source,
                           minLines: 8,
                           maxLines: 14,
@@ -486,6 +502,10 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                         Padding(
                             padding: const EdgeInsets.only(bottom: 12),
                             child: TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: controllers[i],
                                 maxLines: i == 1 || i == 2 ? 4 : 1,
                                 decoration: InputDecoration(
@@ -897,6 +917,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                 content: SizedBox(
                     width: 600,
                     child: TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.bulk)
+                        ],
                         controller: controller,
                         maxLines: 10,
                         decoration: const InputDecoration(
@@ -1264,6 +1287,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                           'تحذير: تعذرت قراءة بيانات ${_unreadableCollections.length} أقسام. تم تعطيل الكتابة عليها لحماية البيانات القديمة.'))),
             const SizedBox(height: 10),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 onChanged: _globalFind,
                 decoration: const InputDecoration(
                     prefixIcon: Icon(Icons.manage_search),
@@ -1448,6 +1474,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
             ]),
             const SizedBox(height: 12),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 key: ValueKey(c.key),
                 onChanged: (v) => setState(() => search = v),
                 decoration: const InputDecoration(

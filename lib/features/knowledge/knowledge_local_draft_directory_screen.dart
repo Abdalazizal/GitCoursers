@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -121,6 +123,9 @@ class _DirectoryState extends State<KnowledgeLocalDraftDirectoryScreen> {
                                 subtitle: Text(
                                     'لا يعرض الدليل محتوى المسودة. يمكن حذفها حتى بعد انتهاء المشاركة. الاسترجاع من المحرر يتطلب كلمة المرور وصلاحية تحرير سارية.'))),
                         TextField(
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(TextLimits.short)
+                            ],
                             onChanged: (v) => setState(() => query = v),
                             decoration: const InputDecoration(
                                 labelText: 'بحث بمعرف المشاركة',

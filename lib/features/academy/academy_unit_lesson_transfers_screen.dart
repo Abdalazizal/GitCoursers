@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -327,6 +329,9 @@ class _AcademyUnitLessonTransfersScreenState
                       : (value) => setState(() => _target = value)),
               const SizedBox(height: 10),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _sequence,
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(

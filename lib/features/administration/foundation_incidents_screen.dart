@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
@@ -109,6 +111,10 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                       if (restricted)
                         for (var i = 0; i < stages; i++)
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: stageControllers[i],
                               decoration: InputDecoration(
                                   labelText:
@@ -157,6 +163,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                           value: automatic,
                           onChanged: (v) => update(() => automatic = v)),
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: grace,
                           keyboardType: TextInputType.number,
                           decoration: const InputDecoration(
@@ -565,6 +574,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                         'لا ينخفض عدد المراحل، وتلغى الموافقات السابقة ويعود القرار إلى مفتوح. يلزم بدء المراجعة مجددًا.'),
                     for (var i = 0; i < count; i++)
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: controls[i],
                           decoration: InputDecoration(
                               labelText: 'معتمدو المرحلة ${i + 1} (بفاصلة)')),
@@ -1153,6 +1165,7 @@ class _IncidentHistoryState extends State<_IncidentHistoryScreen> {
       child: Scaffold(
           appBar: AppBar(title: const Text('تاريخ مراجعات السجل'), actions: [
             IconButton(
+                tooltip: 'تحديث',
                 onPressed: _busy ? null : () => _load(reset: true),
                 icon: const Icon(Icons.refresh))
           ]),

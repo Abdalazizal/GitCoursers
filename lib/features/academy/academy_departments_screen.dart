@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'dart:convert';
@@ -198,18 +199,30 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                                 decoration: const InputDecoration(
                                     labelText: 'رسالة القسم وأغراضه')),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.long)
+                                ],
                                 controller: objectives,
                                 maxLines: 4,
                                 decoration: const InputDecoration(
                                     labelText:
                                         'الأهداف التعليمية (هدف في كل سطر؛ حتى 12)')),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: capacity,
                                 keyboardType: TextInputType.number,
                                 decoration: const InputDecoration(
                                     labelText:
                                         'السعة الطلابية التخطيطية (0–1000000)')),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: review,
                                 keyboardType: TextInputType.number,
                                 decoration: const InputDecoration(
@@ -231,10 +244,18 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                                 onChanged: (v) =>
                                     update(() => language = v ?? 'ar')),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                 controller: color,
                                 decoration: const InputDecoration(
                                     labelText: 'لون هوية القسم (#RRGGBB)')),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.long)
+                                ],
                                 controller: keywords,
                                 maxLines: 2,
                                 decoration: const InputDecoration(
@@ -540,6 +561,10 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                                 icon: const Icon(Icons.upload_file_outlined),
                                 label: const Text('اختيار ملف JSON')),
                             TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.bulk)
+                                ],
                                 controller: controller,
                                 minLines: 4,
                                 maxLines: 10,
@@ -780,6 +805,9 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
             Text(
                 'الإصدارات المحفوظة: ${revisions.length} — الاستعادة عبر سجل إصدارات المنهج الأصلي.'),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               onChanged: (v) => setState(() => search = v),
               decoration: const InputDecoration(
                   prefixIcon: Icon(Icons.search),

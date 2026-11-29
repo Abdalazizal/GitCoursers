@@ -187,6 +187,7 @@ class _AssetsState extends State<AcademyLearningHallAssetsScreen> {
                       ListTile(
                           title: Text(item['filename'].toString()),
                           trailing: IconButton(
+                              tooltip: 'إغلاق',
                               onPressed: () => Navigator.pop(ctx),
                               icon: const Icon(Icons.close))),
                       Expanded(child: viewer),

@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -311,6 +312,9 @@ class _PlatformSettingsPanelState extends State<PlatformSettingsPanel> {
             Row(children: [
               Expanded(
                   child: TextField(
+                      inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                       controller: _email,
                       keyboardType: TextInputType.emailAddress,
                       decoration:
@@ -324,6 +328,9 @@ class _PlatformSettingsPanelState extends State<PlatformSettingsPanel> {
             Row(children: [
               Expanded(
                   child: TextField(
+                      inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                       controller: _policy,
                       decoration: const InputDecoration(
                           labelText: 'إصدار سياسة الخصوصية'))),

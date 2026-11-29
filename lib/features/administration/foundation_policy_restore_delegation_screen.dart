@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'foundation_policy_restore_directory_screen.dart';
 import 'foundation_policy_restore_history_screen.dart';
 import 'package:flutter/material.dart';
@@ -172,6 +174,9 @@ class _State extends FoundationInstitutionAdminState<
                       icon: const Icon(Icons.people_outline),
                       label: const Text('دليل تفويضات الاستعادة')),
                   TextField(
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(TextLimits.short)
+                      ],
                       controller: target,
                       enabled: !busy,
                       decoration:

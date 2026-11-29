@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -438,6 +440,9 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
                         })),
           Expanded(
               child: TextFormField(
+                  inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
                   initialValue: '${additional[i]['minimum'] ?? ''}',
                   enabled: !_busy,
                   keyboardType: TextInputType.number,
@@ -447,6 +452,7 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
                     saveConditions();
                   })),
           IconButton(
+              tooltip: 'إزالة الشرط',
               onPressed: _busy
                   ? null
                   : () => setState(() {
@@ -518,6 +524,9 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
                             if (v != null) setState(() => row['metric'] = v);
                           }),
               TextFormField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   initialValue: '${row['minimum'] ?? ''}',
                   enabled: !_busy && (badge || i > 0),
                   keyboardType: TextInputType.number,
@@ -546,6 +555,9 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
               const Text('تغير الحساب؛ أعد فتح الشاشة.')
             else ...[
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _institution,
                   enabled: !_busy,
                   decoration: const InputDecoration(labelText: 'معرف المؤسسة'),

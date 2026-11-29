@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/academy/academy_duration.dart';
 import 'package:flutter/material.dart';
@@ -138,6 +140,9 @@ class _CurriculumLearningPathScreenState
               ]),
               const SizedBox(height: 14),
               TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 decoration: const InputDecoration(
                     labelText: 'ابحث عن درس منشور',
                     prefixIcon: Icon(Icons.search_outlined),

@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -139,11 +141,17 @@ class _ReconciliationState extends State<FoundationWalletReconciliationScreen> {
               const Text('تغير الحساب؛ أعد فتح الشاشة.')
             else ...[
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _institution,
                   enabled: !_busy,
                   decoration: const InputDecoration(labelText: 'معرف المؤسسة'),
                   onChanged: (_) => setState(() => _report = null)),
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _student,
                   enabled: !_busy,
                   decoration:

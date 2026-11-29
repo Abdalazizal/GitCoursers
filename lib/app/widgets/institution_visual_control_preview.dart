@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../text_limits.dart';
 import 'package:flutter/material.dart';
 import '../institution_visual_options.dart';
 import '../institution_visual_theme.dart';
@@ -70,8 +72,12 @@ class _ControlPreviewState extends State<InstitutionVisualControlPreview> {
                                 onTap: () => setState(() => choice = 1))
                           ]),
                           const SizedBox(height: 8),
-                          const TextField(
-                              decoration: InputDecoration(
+                          TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
+                              decoration: const InputDecoration(
                                   labelText: 'حقل تجريبي',
                                   prefixIcon: Icon(Icons.edit_outlined))),
                           SwitchListTile(

@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -250,6 +252,10 @@ class _AcademyImportedCorrectionsScreenState
                               'احصل على الظرف JSON الموقّع من نظام التقييم الموثوق. '
                               'لا يمكن توليد التوقيع من التطبيق.'),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
                               controller: _id,
                               decoration: const InputDecoration(
                                   labelText:
@@ -257,6 +263,10 @@ class _AcademyImportedCorrectionsScreenState
                           Row(children: [
                             Expanded(
                                 child: TextField(
+                                    inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                      TextLimits.short)
+                                ],
                                     controller: _revision,
                                     keyboardType: TextInputType.number,
                                     decoration: const InputDecoration(
@@ -268,6 +278,10 @@ class _AcademyImportedCorrectionsScreenState
                           ]),
                           if (_recordStatus != null) Text(_recordStatus!),
                           TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.bulk)
+                              ],
                               controller: _signedJson,
                               minLines: 5,
                               maxLines: 10,

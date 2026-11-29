@@ -1,5 +1,6 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../../core/administration/recovery_bundle/bundle_migration_report.dart';
@@ -107,12 +108,20 @@ class _MigrationState
                                           'التقرير يقارن حزمتين مشفرتين في لحظة الفحص. البصمة تكشف التغيير العرضي وليست توقيعًا. لا يُعتمد ترحيل إنتاجي أو صلاحية حالية من هذه الشاشة.'))),
                               institutionField(),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: source,
                                   enabled: !busy,
                                   decoration: const InputDecoration(
                                       labelText: 'مشروع المصدر'),
                                   onChanged: (_) => setState(clearData)),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: target,
                                   enabled: !busy,
                                   decoration: const InputDecoration(

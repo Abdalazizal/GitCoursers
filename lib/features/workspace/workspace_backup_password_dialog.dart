@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/material.dart';
 
@@ -18,6 +20,9 @@ Future<String?> workspaceBackupPassword(BuildContext context,
                     const Text(
                         'كلمة المرور لا تُحفظ في التطبيق. فقدانها يمنع فتح النسخة.'),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
                         controller: first,
                         obscureText: true,
                         autocorrect: false,
@@ -27,6 +32,9 @@ Future<String?> workspaceBackupPassword(BuildContext context,
                             labelText: 'كلمة المرور (12–128 حرفًا)')),
                     if (creating)
                       TextField(
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(TextLimits.short)
+                          ],
                           controller: second,
                           obscureText: true,
                           autocorrect: false,

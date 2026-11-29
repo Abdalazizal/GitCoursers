@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
@@ -1139,6 +1141,7 @@ class _AcademyProgramAdmissionsViewState
       variant: HorizonPanelVariant.outlined,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         TextField(
+          inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
           key: const Key('v619_program_search'),
           controller: _searchController,
           onChanged: _updateSearch,
@@ -1691,6 +1694,9 @@ class _AcademyProgramAdmissionsViewState
               const Text('لا توجد طلبات في الصفحة المحمّلة.'),
             if (_roster.isNotEmpty) ...[
               TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _rosterSearchController,
                 onChanged: _updateRosterSearch,
                 decoration: const InputDecoration(

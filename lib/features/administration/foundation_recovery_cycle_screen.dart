@@ -1,6 +1,7 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../../core/administration/recovery_cycle/cycle_report.dart';
@@ -109,6 +110,10 @@ class _CycleState
                                           'يعرض نتائج تشغيل سابقة بحسب التقرير فقط. لا يتصل بالأقراص ولا يثبت وجود النسخ حاليًا. لا تحفظ كلمات المرور في التطبيق.'))),
                               institutionField(),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: project,
                                   enabled: !busy,
                                   decoration: const InputDecoration(
@@ -142,6 +147,10 @@ class _CycleState
                                       warning: t.count('failed') > 0)
                                 ]),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     key: ValueKey(generation),
                                     decoration: const InputDecoration(
                                         labelText:

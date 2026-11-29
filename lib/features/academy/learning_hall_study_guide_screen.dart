@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'package:flutter/material.dart';
 
@@ -138,6 +140,9 @@ class _GuideState extends State<LearningHallStudyGuideScreen> {
               'والتقدم المحفوظ محليًا. فتح الدروس المؤسسية النهائي يخضع للخادم.'),
           const SizedBox(height: 12),
           TextField(
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(TextLimits.short)
+              ],
               controller: _seconds,
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(

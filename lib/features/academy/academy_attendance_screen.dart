@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'academy_attendance_insights_screen.dart';
@@ -295,10 +297,16 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
                               sheet['current'] is Map ? 'correct' : 'record'),
                       child: const Text('فتح الكشف'))),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _session,
                 decoration: const InputDecoration(
                     labelText: 'معرّف الحصة الأسبوعية المعتمدة')),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _date,
                 decoration: const InputDecoration(
                     labelText: 'تاريخ التنفيذ الفعلي YYYY-MM-DD')),
@@ -330,6 +338,9 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
                       : (v) => setState(() => _mode = v ?? 'record')),
             if (_mode != 'revoke') ...[
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
                   controller: _reference,
                   decoration: const InputDecoration(
                       labelText:
@@ -352,6 +363,9 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
             ],
             if (_mode != 'record')
               TextField(
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.long)
+                  ],
                   controller: _reason,
                   maxLines: 2,
                   decoration: const InputDecoration(
@@ -388,6 +402,9 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
                   label: const Text('مركز تحليل الحضور والغياب والصفحات')),
             ]),
             TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
                 controller: _coverageEnd,
                 decoration: const InputDecoration(
                     labelText: 'نهاية فترة فحص تغطية الحصص (بحد 31 يومًا)')),

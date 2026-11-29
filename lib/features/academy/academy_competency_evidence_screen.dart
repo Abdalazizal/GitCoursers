@@ -1,8 +1,9 @@
+import 'package:flutter/services.dart';
+import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
 import 'dart:math';
-import 'dart:typed_data';
 
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:cryptography/cryptography.dart';
@@ -507,6 +508,9 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
                         'لا يُحذف أي دليل معتمد قبل مرور 365 يومًا من تاريخ الاعتماد '
                         'وموافقة مسؤول ثانٍ مستقل، وبعد التحقق من عدم الاستشهاد به في تقييم.'),
                     TextField(
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.long)
+                        ],
                         controller: ctrl,
                         maxLines: 3,
                         decoration: const InputDecoration(
@@ -840,6 +844,7 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
                   Padding(
                       padding: const EdgeInsets.all(8),
                       child: Text(_error!,
-                          style: const TextStyle(color: Colors.red))),
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.error))),
               ]))));
 }

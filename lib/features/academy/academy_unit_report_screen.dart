@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../core/export/safe_csv.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
@@ -426,6 +427,9 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                             })),
               if (!_isWorkload)
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: _cohort,
                     enabled: !_busy && !_exporting,
                     decoration: const InputDecoration(
@@ -450,6 +454,9 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                           }),
               if (_dataset == 'decisions') ...[
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: _lesson,
                     enabled: !_busy && !_exporting,
                     decoration: const InputDecoration(
@@ -476,11 +483,17 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                             }
                           }),
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: _from,
                     enabled: !_busy && !_exporting,
                     decoration: const InputDecoration(
                         labelText: 'من تاريخ YYYY-MM-DD (اختياري)')),
                 TextField(
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(TextLimits.short)
+                    ],
                     controller: _to,
                     enabled: !_busy && !_exporting,
                     decoration: const InputDecoration(

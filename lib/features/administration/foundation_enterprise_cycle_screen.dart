@@ -1,3 +1,4 @@
+import '../../app/text_limits.dart';
 import '../../core/administration/recovery_bundle/enterprise_cycle_audit_report.dart';
 import 'widgets/enterprise_cycle_audit_panel.dart';
 import 'package:flutter/material.dart';
@@ -158,6 +159,10 @@ class _CycleState
                                           'القراءات متتابعة وليست لقطة ذرية واحدة؛ التقارير غير موقعة ولا تثبت سلامة التخزين الحية.'))),
                               institutionField(),
                               TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
                                   controller: project,
                                   enabled: !busy,
                                   onChanged: (_) => setState(clearData),
@@ -198,6 +203,10 @@ class _CycleState
                                     label: const Text(
                                         'قراءة تقارير فحص النسخ الثلاثية')),
                                 TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
                                     key: ValueKey(generation),
                                     onChanged: (v) => setState(() {
                                           query = v;
@@ -247,6 +256,7 @@ class _CycleState
                                             title: const Text('معرف الدورة'),
                                             subtitle: SelectableText(r.runId),
                                             trailing: IconButton(
+                                                tooltip: 'نسخ معرّف التشغيل',
                                                 onPressed: () => copy(r.runId),
                                                 icon: const Icon(Icons.copy))),
                                         if (r.academic != null) ...[
