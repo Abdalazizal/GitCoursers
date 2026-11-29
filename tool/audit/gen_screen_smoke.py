@@ -204,7 +204,13 @@ void main() {{
   }}
 }}
 """
-    open(os.path.join(ROOT, 'test', 'v6207_screen_smoke_test.dart'), 'w', encoding='utf-8').write(out)
+    target = os.path.join(ROOT, 'test', 'v6207_screen_smoke_test.dart')
+    open(target, 'w', encoding='utf-8').write(out)
+    # Keep the generated file dart-format clean (the repository checks it).
+    try:
+        subprocess.run(['dart', 'format', target], cwd=ROOT, check=True, capture_output=True)
+    except (OSError, subprocess.CalledProcessError) as e:
+        print('dart format skipped:', e)
     print(len(items), 'screens in the smoke test')
 
 

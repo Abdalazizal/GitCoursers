@@ -4,15 +4,15 @@
 
 | المؤشر | العدد |
 |---|---:|
-| أزرار أساسية FilledButton | 823 |
+| أزرار أساسية FilledButton | 824 |
 | أزرار ثانوية OutlinedButton | 840 |
-| أزرار نصية TextButton | 862 |
+| أزرار نصية TextButton | 863 |
 | أزرار أيقونة | 474 |
 | منها بوصف (tooltip) يقرؤه قارئ الشاشة | 474 |
 | قوائم إجراءات (Popup/Menu) | 55 |
 | أزرار تتعطل أثناء التنفيذ (`busy ? null`) | 733 |
-| حوارات ونوافذ سفلية | 536 |
-| منها محمية من فقد التغييرات غير المحفوظة | 122 |
+| حوارات ونوافذ سفلية | 537 |
+| منها محمية من فقد التغييرات غير المحفوظة | 123 |
 | عناصر تحكم لا تفعل شيئًا (`() {}`) | 0 |
 
 ## لكل ملف
@@ -219,6 +219,7 @@
 | features/library/platform/pdf_view_web.dart | 1 | 0 | 2 | 2/2 | 0 | 0 | 1/1 | 0 |
 | features/settings/app_info_screen.dart | 1 | 2 | 0 | 0/0 | 0 | 0 | 0/0 | 0 |
 | app/institution_visual_theme.dart | 1 | 1 | 0 | 0/0 | 0 | 0 | 0/0 | 0 |
+| app/widgets/discard_changes_guard.dart | 1 | 0 | 1 | 0/0 | 0 | 0 | 1/1 | 0 |
 | app/widgets/horizon_surfaces.dart | 0 | 0 | 2 | 0/0 | 0 | 0 | 0/0 | 0 |
 | app/widgets/institution_visual_merge_dialog.dart | 1 | 0 | 1 | 0/0 | 0 | 0 | 0/0 | 0 |
 | app/widgets/institution_visual_options_card.dart | 1 | 1 | 0 | 0/0 | 0 | 1 | 0/0 | 0 |

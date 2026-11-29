@@ -9,382 +9,829 @@ import 'package:hive/hive.dart';
 import 'package:smart_horizons_academy/app/appearance.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
 import 'package:smart_horizons_academy/app/appearance.dart' as s0;
-import 'package:smart_horizons_academy/app/widgets/performance_diagnostics_screen.dart' as s1;
-import 'package:smart_horizons_academy/features/academy/academy_attendance_insights_screen.dart' as s2;
-import 'package:smart_horizons_academy/features/academy/academy_attendance_screen.dart' as s3;
-import 'package:smart_horizons_academy/features/academy/academy_calendar_connect_screen.dart' as s4;
-import 'package:smart_horizons_academy/features/academy/academy_cloud_governance_screen.dart' as s5;
-import 'package:smart_horizons_academy/features/academy/academy_cohort_completion_report_screen.dart' as s6;
-import 'package:smart_horizons_academy/features/academy/academy_competencies_screen.dart' as s7;
-import 'package:smart_horizons_academy/features/academy/academy_competency_assessment_screen.dart' as s8;
-import 'package:smart_horizons_academy/features/academy/academy_competency_cohort_rate_screen.dart' as s9;
-import 'package:smart_horizons_academy/features/academy/academy_competency_evidence_screen.dart' as s10;
-import 'package:smart_horizons_academy/features/academy/academy_competency_history_screen.dart' as s11;
-import 'package:smart_horizons_academy/features/academy/academy_completion_certificate_screen.dart' as s12;
-import 'package:smart_horizons_academy/features/academy/academy_completion_review_queue_screen.dart' as s13;
-import 'package:smart_horizons_academy/features/academy/academy_course_directory_screen.dart' as s14;
-import 'package:smart_horizons_academy/features/academy/academy_course_progress_screen.dart' as s15;
-import 'package:smart_horizons_academy/features/academy/academy_criterion_insights_screen.dart' as s16;
-import 'package:smart_horizons_academy/features/academy/academy_cross_course_recommendation_screen.dart' as s17;
-import 'package:smart_horizons_academy/features/academy/academy_daily_schedule_screen.dart' as s18;
-import 'package:smart_horizons_academy/features/academy/academy_department_enterprise_screen.dart' as s19;
-import 'package:smart_horizons_academy/features/academy/academy_department_operations_screen.dart' as s20;
-import 'package:smart_horizons_academy/features/academy/academy_departments_screen.dart' as s21;
-import 'package:smart_horizons_academy/features/academy/academy_imported_corrections_screen.dart' as s22;
-import 'package:smart_horizons_academy/features/academy/academy_learning_activity_screen.dart' as s23;
-import 'package:smart_horizons_academy/features/academy/academy_learning_completion_screen.dart' as s24;
-import 'package:smart_horizons_academy/features/academy/academy_learning_delivery_settings_screen.dart' as s25;
-import 'package:smart_horizons_academy/features/academy/academy_learning_directory_screen.dart' as s26;
-import 'package:smart_horizons_academy/features/academy/academy_learning_hall_assets_screen.dart' as s27;
-import 'package:smart_horizons_academy/features/academy/academy_learning_hall_journal_screen.dart' as s28;
-import 'package:smart_horizons_academy/features/academy/academy_learning_inbox_screen.dart' as s29;
-import 'package:smart_horizons_academy/features/academy/academy_lesson_assets_screen.dart' as s30;
-import 'package:smart_horizons_academy/features/academy/academy_lesson_directory_screen.dart' as s31;
-import 'package:smart_horizons_academy/features/academy/academy_lesson_studio_screen.dart' as s32;
-import 'package:smart_horizons_academy/features/academy/academy_official_results_screen.dart' as s33;
-import 'package:smart_horizons_academy/features/academy/academy_participation_wallet_screen.dart' as s34;
-import 'package:smart_horizons_academy/features/academy/academy_practice_quizzes_screen.dart' as s35;
-import 'package:smart_horizons_academy/features/academy/academy_prerequisites_screen.dart' as s36;
-import 'package:smart_horizons_academy/features/academy/academy_program_admissions_screen.dart' as s37;
-import 'package:smart_horizons_academy/features/academy/academy_recognition_screen.dart' as s38;
-import 'package:smart_horizons_academy/features/academy/academy_recommendation_archive_screen.dart' as s39;
-import 'package:smart_horizons_academy/features/academy/academy_recommendation_automation_screen.dart' as s40;
-import 'package:smart_horizons_academy/features/academy/academy_recommendation_walk_screen.dart' as s41;
-import 'package:smart_horizons_academy/features/academy/academy_saved_recommendations_screen.dart' as s42;
-import 'package:smart_horizons_academy/features/academy/academy_training_assignments_screen.dart' as s43;
-import 'package:smart_horizons_academy/features/academy/academy_unit_availability_screen.dart' as s44;
-import 'package:smart_horizons_academy/features/academy/academy_unit_cohort_rate_screen.dart' as s45;
-import 'package:smart_horizons_academy/features/academy/academy_unit_lesson_transfers_screen.dart' as s46;
-import 'package:smart_horizons_academy/features/academy/academy_unit_proof_screen.dart' as s47;
-import 'package:smart_horizons_academy/features/academy/academy_unit_report_screen.dart' as s48;
-import 'package:smart_horizons_academy/features/academy/academy_units_management_screen.dart' as s49;
-import 'package:smart_horizons_academy/features/academy/academy_week_control_screen.dart' as s50;
-import 'package:smart_horizons_academy/features/academy/audio_lesson_screen.dart' as s51;
-import 'package:smart_horizons_academy/features/academy/curriculum_learning_path_screen.dart' as s52;
-import 'package:smart_horizons_academy/features/academy/curriculum_quality_screen.dart' as s53;
-import 'package:smart_horizons_academy/features/academy/curriculum_studio_screen.dart' as s54;
-import 'package:smart_horizons_academy/features/academy/curriculum_workspace_sync_screen.dart' as s55;
-import 'package:smart_horizons_academy/features/academy/domain_operations_screen.dart' as s56;
-import 'package:smart_horizons_academy/features/academy/learning_hall_assistant_screen.dart' as s57;
-import 'package:smart_horizons_academy/features/academy/learning_hall_community_screen.dart' as s58;
-import 'package:smart_horizons_academy/features/academy/learning_hall_control_center_screen.dart' as s59;
-import 'package:smart_horizons_academy/features/academy/learning_hall_insights_screen.dart' as s60;
-import 'package:smart_horizons_academy/features/academy/learning_hall_pdf_reader_screen.dart' as s61;
-import 'package:smart_horizons_academy/features/academy/learning_hall_privacy_screen.dart' as s62;
-import 'package:smart_horizons_academy/features/academy/learning_hall_retention_screen.dart' as s63;
-import 'package:smart_horizons_academy/features/academy/learning_hall_screen.dart' as s64;
-import 'package:smart_horizons_academy/features/academy/learning_hall_student_rights_screen.dart' as s65;
-import 'package:smart_horizons_academy/features/academy/learning_hall_study_guide_screen.dart' as s66;
-import 'package:smart_horizons_academy/features/academy/lesson_attachments_screen.dart' as s67;
-import 'package:smart_horizons_academy/features/academy/lesson_presentation_screen.dart' as s68;
-import 'package:smart_horizons_academy/features/academy/lesson_reading_screen.dart' as s69;
-import 'package:smart_horizons_academy/features/academy/media_viewing_history_screen.dart' as s70;
-import 'package:smart_horizons_academy/features/academy/offline_study_screen.dart' as s71;
-import 'package:smart_horizons_academy/features/administration/delegated_policy_backup_screen.dart' as s72;
-import 'package:smart_horizons_academy/features/administration/delegated_policy_restore_screen.dart' as s73;
-import 'package:smart_horizons_academy/features/administration/foundation_admin_screen.dart' as s74;
-import 'package:smart_horizons_academy/features/administration/foundation_assistant_control_screen.dart' as s75;
-import 'package:smart_horizons_academy/features/administration/foundation_assistant_retention_screen.dart' as s76;
-import 'package:smart_horizons_academy/features/administration/foundation_award_approval_screen.dart' as s77;
-import 'package:smart_horizons_academy/features/administration/foundation_backfill_cleanup_screen.dart' as s78;
-import 'package:smart_horizons_academy/features/administration/foundation_backfill_plan_screen.dart' as s79;
-import 'package:smart_horizons_academy/features/administration/foundation_backup_grant_directory_screen.dart' as s80;
-import 'package:smart_horizons_academy/features/administration/foundation_backup_grant_history_screen.dart' as s81;
-import 'package:smart_horizons_academy/features/administration/foundation_backup_write_grant_screen.dart' as s82;
-import 'package:smart_horizons_academy/features/administration/foundation_bundle_audit_screen.dart' as s83;
-import 'package:smart_horizons_academy/features/administration/foundation_bundle_cycle_screen.dart' as s84;
-import 'package:smart_horizons_academy/features/administration/foundation_bundle_migration_screen.dart' as s85;
-import 'package:smart_horizons_academy/features/administration/foundation_bundle_rehearsal_screen.dart' as s86;
-import 'package:smart_horizons_academy/features/administration/foundation_bundle_retention_screen.dart' as s87;
-import 'package:smart_horizons_academy/features/administration/foundation_calendar_delivery_monitor_screen.dart' as s88;
-import 'package:smart_horizons_academy/features/administration/foundation_calendar_push_policy_screen.dart' as s89;
-import 'package:smart_horizons_academy/features/administration/foundation_certificate_emergency_screen.dart' as s90;
-import 'package:smart_horizons_academy/features/administration/foundation_certificate_key_ring_screen.dart' as s91;
-import 'package:smart_horizons_academy/features/administration/foundation_enterprise_cycle_screen.dart' as s92;
-import 'package:smart_horizons_academy/features/administration/foundation_enterprise_report_screen.dart' as s93;
-import 'package:smart_horizons_academy/features/administration/foundation_identity_screen.dart' as s94;
-import 'package:smart_horizons_academy/features/administration/foundation_incident_inbox_screen.dart' as s95;
-import 'package:smart_horizons_academy/features/administration/foundation_incidents_screen.dart' as s96;
-import 'package:smart_horizons_academy/features/administration/foundation_institution_participation_screen.dart' as s97;
-import 'package:smart_horizons_academy/features/administration/foundation_institution_policy_backup_screen.dart' as s98;
-import 'package:smart_horizons_academy/features/administration/foundation_institution_readiness_screen.dart' as s99;
-import 'package:smart_horizons_academy/features/administration/foundation_learning_delivery_screen.dart' as s100;
-import 'package:smart_horizons_academy/features/administration/foundation_my_security_screen.dart' as s101;
-import 'package:smart_horizons_academy/features/administration/foundation_operations_console.dart' as s102;
-import 'package:smart_horizons_academy/features/administration/foundation_operations_health_screen.dart' as s103;
-import 'package:smart_horizons_academy/features/administration/foundation_policy_history_archive_screen.dart' as s104;
-import 'package:smart_horizons_academy/features/administration/foundation_policy_restore_delegation_screen.dart' as s105;
-import 'package:smart_horizons_academy/features/administration/foundation_policy_restore_directory_screen.dart' as s106;
-import 'package:smart_horizons_academy/features/administration/foundation_policy_restore_history_screen.dart' as s107;
-import 'package:smart_horizons_academy/features/administration/foundation_recognition_catalog_screen.dart' as s108;
-import 'package:smart_horizons_academy/features/administration/foundation_recognition_security_screen.dart' as s109;
-import 'package:smart_horizons_academy/features/administration/foundation_recommendation_control_screen.dart' as s110;
-import 'package:smart_horizons_academy/features/administration/foundation_recommendation_history_screen.dart' as s111;
-import 'package:smart_horizons_academy/features/administration/foundation_recovery_bundle_screen.dart' as s112;
-import 'package:smart_horizons_academy/features/administration/foundation_recovery_cycle_screen.dart' as s113;
-import 'package:smart_horizons_academy/features/administration/foundation_recovery_inventory_screen.dart' as s114;
-import 'package:smart_horizons_academy/features/administration/foundation_recovery_operations_screen.dart' as s115;
-import 'package:smart_horizons_academy/features/administration/foundation_recovery_replica_screen.dart' as s116;
-import 'package:smart_horizons_academy/features/administration/foundation_report_alerts_screen.dart' as s117;
-import 'package:smart_horizons_academy/features/administration/foundation_report_archive_screen.dart' as s118;
-import 'package:smart_horizons_academy/features/administration/foundation_report_delegation_directory_screen.dart' as s119;
-import 'package:smart_horizons_academy/features/administration/foundation_report_delegation_history_screen.dart' as s120;
-import 'package:smart_horizons_academy/features/administration/foundation_report_delegation_screen.dart' as s121;
-import 'package:smart_horizons_academy/features/administration/foundation_report_policy_history_screen.dart' as s122;
-import 'package:smart_horizons_academy/features/administration/foundation_report_schedule_screen.dart' as s123;
-import 'package:smart_horizons_academy/features/administration/foundation_report_trash_screen.dart' as s124;
-import 'package:smart_horizons_academy/features/administration/foundation_wallet_audit_job_screen.dart' as s125;
-import 'package:smart_horizons_academy/features/administration/foundation_wallet_backfill_screen.dart' as s126;
-import 'package:smart_horizons_academy/features/administration/foundation_wallet_reconciliation_screen.dart' as s127;
-import 'package:smart_horizons_academy/features/assessments/academy_exam_desk_screen.dart' as s128;
-import 'package:smart_horizons_academy/features/assessments/objective_quiz_screen.dart' as s129;
+import 'package:smart_horizons_academy/app/widgets/performance_diagnostics_screen.dart'
+    as s1;
+import 'package:smart_horizons_academy/features/academy/academy_attendance_insights_screen.dart'
+    as s2;
+import 'package:smart_horizons_academy/features/academy/academy_attendance_screen.dart'
+    as s3;
+import 'package:smart_horizons_academy/features/academy/academy_calendar_connect_screen.dart'
+    as s4;
+import 'package:smart_horizons_academy/features/academy/academy_cloud_governance_screen.dart'
+    as s5;
+import 'package:smart_horizons_academy/features/academy/academy_cohort_completion_report_screen.dart'
+    as s6;
+import 'package:smart_horizons_academy/features/academy/academy_competencies_screen.dart'
+    as s7;
+import 'package:smart_horizons_academy/features/academy/academy_competency_assessment_screen.dart'
+    as s8;
+import 'package:smart_horizons_academy/features/academy/academy_competency_cohort_rate_screen.dart'
+    as s9;
+import 'package:smart_horizons_academy/features/academy/academy_competency_evidence_screen.dart'
+    as s10;
+import 'package:smart_horizons_academy/features/academy/academy_competency_history_screen.dart'
+    as s11;
+import 'package:smart_horizons_academy/features/academy/academy_completion_certificate_screen.dart'
+    as s12;
+import 'package:smart_horizons_academy/features/academy/academy_completion_review_queue_screen.dart'
+    as s13;
+import 'package:smart_horizons_academy/features/academy/academy_course_directory_screen.dart'
+    as s14;
+import 'package:smart_horizons_academy/features/academy/academy_course_progress_screen.dart'
+    as s15;
+import 'package:smart_horizons_academy/features/academy/academy_criterion_insights_screen.dart'
+    as s16;
+import 'package:smart_horizons_academy/features/academy/academy_cross_course_recommendation_screen.dart'
+    as s17;
+import 'package:smart_horizons_academy/features/academy/academy_daily_schedule_screen.dart'
+    as s18;
+import 'package:smart_horizons_academy/features/academy/academy_department_enterprise_screen.dart'
+    as s19;
+import 'package:smart_horizons_academy/features/academy/academy_department_operations_screen.dart'
+    as s20;
+import 'package:smart_horizons_academy/features/academy/academy_departments_screen.dart'
+    as s21;
+import 'package:smart_horizons_academy/features/academy/academy_imported_corrections_screen.dart'
+    as s22;
+import 'package:smart_horizons_academy/features/academy/academy_learning_activity_screen.dart'
+    as s23;
+import 'package:smart_horizons_academy/features/academy/academy_learning_completion_screen.dart'
+    as s24;
+import 'package:smart_horizons_academy/features/academy/academy_learning_delivery_settings_screen.dart'
+    as s25;
+import 'package:smart_horizons_academy/features/academy/academy_learning_directory_screen.dart'
+    as s26;
+import 'package:smart_horizons_academy/features/academy/academy_learning_hall_assets_screen.dart'
+    as s27;
+import 'package:smart_horizons_academy/features/academy/academy_learning_hall_journal_screen.dart'
+    as s28;
+import 'package:smart_horizons_academy/features/academy/academy_learning_inbox_screen.dart'
+    as s29;
+import 'package:smart_horizons_academy/features/academy/academy_lesson_assets_screen.dart'
+    as s30;
+import 'package:smart_horizons_academy/features/academy/academy_lesson_directory_screen.dart'
+    as s31;
+import 'package:smart_horizons_academy/features/academy/academy_lesson_studio_screen.dart'
+    as s32;
+import 'package:smart_horizons_academy/features/academy/academy_official_results_screen.dart'
+    as s33;
+import 'package:smart_horizons_academy/features/academy/academy_participation_wallet_screen.dart'
+    as s34;
+import 'package:smart_horizons_academy/features/academy/academy_practice_quizzes_screen.dart'
+    as s35;
+import 'package:smart_horizons_academy/features/academy/academy_prerequisites_screen.dart'
+    as s36;
+import 'package:smart_horizons_academy/features/academy/academy_program_admissions_screen.dart'
+    as s37;
+import 'package:smart_horizons_academy/features/academy/academy_recognition_screen.dart'
+    as s38;
+import 'package:smart_horizons_academy/features/academy/academy_recommendation_archive_screen.dart'
+    as s39;
+import 'package:smart_horizons_academy/features/academy/academy_recommendation_automation_screen.dart'
+    as s40;
+import 'package:smart_horizons_academy/features/academy/academy_recommendation_walk_screen.dart'
+    as s41;
+import 'package:smart_horizons_academy/features/academy/academy_saved_recommendations_screen.dart'
+    as s42;
+import 'package:smart_horizons_academy/features/academy/academy_training_assignments_screen.dart'
+    as s43;
+import 'package:smart_horizons_academy/features/academy/academy_unit_availability_screen.dart'
+    as s44;
+import 'package:smart_horizons_academy/features/academy/academy_unit_cohort_rate_screen.dart'
+    as s45;
+import 'package:smart_horizons_academy/features/academy/academy_unit_lesson_transfers_screen.dart'
+    as s46;
+import 'package:smart_horizons_academy/features/academy/academy_unit_proof_screen.dart'
+    as s47;
+import 'package:smart_horizons_academy/features/academy/academy_unit_report_screen.dart'
+    as s48;
+import 'package:smart_horizons_academy/features/academy/academy_units_management_screen.dart'
+    as s49;
+import 'package:smart_horizons_academy/features/academy/academy_week_control_screen.dart'
+    as s50;
+import 'package:smart_horizons_academy/features/academy/audio_lesson_screen.dart'
+    as s51;
+import 'package:smart_horizons_academy/features/academy/curriculum_learning_path_screen.dart'
+    as s52;
+import 'package:smart_horizons_academy/features/academy/curriculum_quality_screen.dart'
+    as s53;
+import 'package:smart_horizons_academy/features/academy/curriculum_studio_screen.dart'
+    as s54;
+import 'package:smart_horizons_academy/features/academy/curriculum_workspace_sync_screen.dart'
+    as s55;
+import 'package:smart_horizons_academy/features/academy/domain_operations_screen.dart'
+    as s56;
+import 'package:smart_horizons_academy/features/academy/learning_hall_assistant_screen.dart'
+    as s57;
+import 'package:smart_horizons_academy/features/academy/learning_hall_community_screen.dart'
+    as s58;
+import 'package:smart_horizons_academy/features/academy/learning_hall_control_center_screen.dart'
+    as s59;
+import 'package:smart_horizons_academy/features/academy/learning_hall_insights_screen.dart'
+    as s60;
+import 'package:smart_horizons_academy/features/academy/learning_hall_pdf_reader_screen.dart'
+    as s61;
+import 'package:smart_horizons_academy/features/academy/learning_hall_privacy_screen.dart'
+    as s62;
+import 'package:smart_horizons_academy/features/academy/learning_hall_retention_screen.dart'
+    as s63;
+import 'package:smart_horizons_academy/features/academy/learning_hall_screen.dart'
+    as s64;
+import 'package:smart_horizons_academy/features/academy/learning_hall_student_rights_screen.dart'
+    as s65;
+import 'package:smart_horizons_academy/features/academy/learning_hall_study_guide_screen.dart'
+    as s66;
+import 'package:smart_horizons_academy/features/academy/lesson_attachments_screen.dart'
+    as s67;
+import 'package:smart_horizons_academy/features/academy/lesson_presentation_screen.dart'
+    as s68;
+import 'package:smart_horizons_academy/features/academy/lesson_reading_screen.dart'
+    as s69;
+import 'package:smart_horizons_academy/features/academy/media_viewing_history_screen.dart'
+    as s70;
+import 'package:smart_horizons_academy/features/academy/offline_study_screen.dart'
+    as s71;
+import 'package:smart_horizons_academy/features/administration/delegated_policy_backup_screen.dart'
+    as s72;
+import 'package:smart_horizons_academy/features/administration/delegated_policy_restore_screen.dart'
+    as s73;
+import 'package:smart_horizons_academy/features/administration/foundation_admin_screen.dart'
+    as s74;
+import 'package:smart_horizons_academy/features/administration/foundation_assistant_control_screen.dart'
+    as s75;
+import 'package:smart_horizons_academy/features/administration/foundation_assistant_retention_screen.dart'
+    as s76;
+import 'package:smart_horizons_academy/features/administration/foundation_award_approval_screen.dart'
+    as s77;
+import 'package:smart_horizons_academy/features/administration/foundation_backfill_cleanup_screen.dart'
+    as s78;
+import 'package:smart_horizons_academy/features/administration/foundation_backfill_plan_screen.dart'
+    as s79;
+import 'package:smart_horizons_academy/features/administration/foundation_backup_grant_directory_screen.dart'
+    as s80;
+import 'package:smart_horizons_academy/features/administration/foundation_backup_grant_history_screen.dart'
+    as s81;
+import 'package:smart_horizons_academy/features/administration/foundation_backup_write_grant_screen.dart'
+    as s82;
+import 'package:smart_horizons_academy/features/administration/foundation_bundle_audit_screen.dart'
+    as s83;
+import 'package:smart_horizons_academy/features/administration/foundation_bundle_cycle_screen.dart'
+    as s84;
+import 'package:smart_horizons_academy/features/administration/foundation_bundle_migration_screen.dart'
+    as s85;
+import 'package:smart_horizons_academy/features/administration/foundation_bundle_rehearsal_screen.dart'
+    as s86;
+import 'package:smart_horizons_academy/features/administration/foundation_bundle_retention_screen.dart'
+    as s87;
+import 'package:smart_horizons_academy/features/administration/foundation_calendar_delivery_monitor_screen.dart'
+    as s88;
+import 'package:smart_horizons_academy/features/administration/foundation_calendar_push_policy_screen.dart'
+    as s89;
+import 'package:smart_horizons_academy/features/administration/foundation_certificate_emergency_screen.dart'
+    as s90;
+import 'package:smart_horizons_academy/features/administration/foundation_certificate_key_ring_screen.dart'
+    as s91;
+import 'package:smart_horizons_academy/features/administration/foundation_enterprise_cycle_screen.dart'
+    as s92;
+import 'package:smart_horizons_academy/features/administration/foundation_enterprise_report_screen.dart'
+    as s93;
+import 'package:smart_horizons_academy/features/administration/foundation_identity_screen.dart'
+    as s94;
+import 'package:smart_horizons_academy/features/administration/foundation_incident_inbox_screen.dart'
+    as s95;
+import 'package:smart_horizons_academy/features/administration/foundation_incidents_screen.dart'
+    as s96;
+import 'package:smart_horizons_academy/features/administration/foundation_institution_participation_screen.dart'
+    as s97;
+import 'package:smart_horizons_academy/features/administration/foundation_institution_policy_backup_screen.dart'
+    as s98;
+import 'package:smart_horizons_academy/features/administration/foundation_institution_readiness_screen.dart'
+    as s99;
+import 'package:smart_horizons_academy/features/administration/foundation_learning_delivery_screen.dart'
+    as s100;
+import 'package:smart_horizons_academy/features/administration/foundation_my_security_screen.dart'
+    as s101;
+import 'package:smart_horizons_academy/features/administration/foundation_operations_console.dart'
+    as s102;
+import 'package:smart_horizons_academy/features/administration/foundation_operations_health_screen.dart'
+    as s103;
+import 'package:smart_horizons_academy/features/administration/foundation_policy_history_archive_screen.dart'
+    as s104;
+import 'package:smart_horizons_academy/features/administration/foundation_policy_restore_delegation_screen.dart'
+    as s105;
+import 'package:smart_horizons_academy/features/administration/foundation_policy_restore_directory_screen.dart'
+    as s106;
+import 'package:smart_horizons_academy/features/administration/foundation_policy_restore_history_screen.dart'
+    as s107;
+import 'package:smart_horizons_academy/features/administration/foundation_recognition_catalog_screen.dart'
+    as s108;
+import 'package:smart_horizons_academy/features/administration/foundation_recognition_security_screen.dart'
+    as s109;
+import 'package:smart_horizons_academy/features/administration/foundation_recommendation_control_screen.dart'
+    as s110;
+import 'package:smart_horizons_academy/features/administration/foundation_recommendation_history_screen.dart'
+    as s111;
+import 'package:smart_horizons_academy/features/administration/foundation_recovery_bundle_screen.dart'
+    as s112;
+import 'package:smart_horizons_academy/features/administration/foundation_recovery_cycle_screen.dart'
+    as s113;
+import 'package:smart_horizons_academy/features/administration/foundation_recovery_inventory_screen.dart'
+    as s114;
+import 'package:smart_horizons_academy/features/administration/foundation_recovery_operations_screen.dart'
+    as s115;
+import 'package:smart_horizons_academy/features/administration/foundation_recovery_replica_screen.dart'
+    as s116;
+import 'package:smart_horizons_academy/features/administration/foundation_report_alerts_screen.dart'
+    as s117;
+import 'package:smart_horizons_academy/features/administration/foundation_report_archive_screen.dart'
+    as s118;
+import 'package:smart_horizons_academy/features/administration/foundation_report_delegation_directory_screen.dart'
+    as s119;
+import 'package:smart_horizons_academy/features/administration/foundation_report_delegation_history_screen.dart'
+    as s120;
+import 'package:smart_horizons_academy/features/administration/foundation_report_delegation_screen.dart'
+    as s121;
+import 'package:smart_horizons_academy/features/administration/foundation_report_policy_history_screen.dart'
+    as s122;
+import 'package:smart_horizons_academy/features/administration/foundation_report_schedule_screen.dart'
+    as s123;
+import 'package:smart_horizons_academy/features/administration/foundation_report_trash_screen.dart'
+    as s124;
+import 'package:smart_horizons_academy/features/administration/foundation_wallet_audit_job_screen.dart'
+    as s125;
+import 'package:smart_horizons_academy/features/administration/foundation_wallet_backfill_screen.dart'
+    as s126;
+import 'package:smart_horizons_academy/features/administration/foundation_wallet_reconciliation_screen.dart'
+    as s127;
+import 'package:smart_horizons_academy/features/assessments/academy_exam_desk_screen.dart'
+    as s128;
+import 'package:smart_horizons_academy/features/assessments/objective_quiz_screen.dart'
+    as s129;
 import 'package:smart_horizons_academy/features/auth/auth_gate.dart' as s130;
-import 'package:smart_horizons_academy/features/calendar/academic_calendar_screen.dart' as s131;
-import 'package:smart_horizons_academy/features/community/private_messages_screen.dart' as s132;
-import 'package:smart_horizons_academy/features/delivery/enterprise_plan_screen.dart' as s133;
-import 'package:smart_horizons_academy/features/delivery/official_system_order_screen.dart' as s134;
-import 'package:smart_horizons_academy/features/delivery/project_control_screen.dart' as s135;
-import 'package:smart_horizons_academy/features/enterprise/enterprise_field_studio_screen.dart' as s136;
-import 'package:smart_horizons_academy/features/enterprise/enterprise_workbench_screen.dart' as s137;
-import 'package:smart_horizons_academy/features/home/catalog_insights_screen.dart' as s138;
-import 'package:smart_horizons_academy/features/home/catalog_manager_screen.dart' as s139;
-import 'package:smart_horizons_academy/features/home/home_alerts_screen.dart' as s140;
-import 'package:smart_horizons_academy/features/home/home_coach_screen.dart' as s141;
-import 'package:smart_horizons_academy/features/home/home_doctor_screen.dart' as s142;
-import 'package:smart_horizons_academy/features/home/home_focus_screen.dart' as s143;
-import 'package:smart_horizons_academy/features/home/home_goals_screen.dart' as s144;
-import 'package:smart_horizons_academy/features/home/home_journey_screen.dart' as s145;
-import 'package:smart_horizons_academy/features/home/home_layout_editor_screen.dart' as s146;
-import 'package:smart_horizons_academy/features/home/home_module_screen.dart' as s147;
-import 'package:smart_horizons_academy/features/home/home_resume_screen.dart' as s148;
-import 'package:smart_horizons_academy/features/home/learner_dashboard_screen.dart' as s149;
-import 'package:smart_horizons_academy/features/home/performance_indicators_screen.dart' as s150;
-import 'package:smart_horizons_academy/features/home/progress_tracking_screen.dart' as s151;
-import 'package:smart_horizons_academy/features/home/section_content_screen.dart' as s152;
-import 'package:smart_horizons_academy/features/knowledge/knowledge_preferences_sync_screen.dart' as s153;
-import 'package:smart_horizons_academy/features/knowledge/knowledge_studio_screen.dart' as s154;
-import 'package:smart_horizons_academy/features/knowledge/widgets/document_sections_workspace.dart' as s155;
-import 'package:smart_horizons_academy/features/labs/institution_lab_screen.dart' as s156;
-import 'package:smart_horizons_academy/features/labs/lab_workspace_screen.dart' as s157;
-import 'package:smart_horizons_academy/features/labs/network_link_lab_screen.dart' as s158;
-import 'package:smart_horizons_academy/features/labs/network_topology_screen.dart' as s159;
-import 'package:smart_horizons_academy/features/labs/python_trace_screen.dart' as s160;
-import 'package:smart_horizons_academy/features/labs/science_lab_screen.dart' as s161;
-import 'package:smart_horizons_academy/features/learning/content_links_screen.dart' as s162;
-import 'package:smart_horizons_academy/features/learning/learning_graph_screen.dart' as s163;
-import 'package:smart_horizons_academy/features/library/library_studio_screen.dart' as s164;
-import 'package:smart_horizons_academy/features/library/local_files_screen.dart' as s165;
-import 'package:smart_horizons_academy/features/notifications/notification_center.dart' as s166;
-import 'package:smart_horizons_academy/features/projects/project_tracker_screen.dart' as s167;
-import 'package:smart_horizons_academy/features/security/app_lock_screen.dart' as s168;
-import 'package:smart_horizons_academy/features/settings/app_info_screen.dart' as s169;
-import 'package:smart_horizons_academy/features/settings/preferences_hub_screen.dart' as s170;
-import 'package:smart_horizons_academy/features/workspace/assessment_insights_screen.dart' as s171;
-import 'package:smart_horizons_academy/features/workspace/assessment_screen.dart' as s172;
-import 'package:smart_horizons_academy/features/workspace/book_publishing_studio.dart' as s173;
-import 'package:smart_horizons_academy/features/workspace/book_reader_screen.dart' as s174;
-import 'package:smart_horizons_academy/features/workspace/cloud_sync_screen.dart' as s175;
-import 'package:smart_horizons_academy/features/workspace/media_studio.dart' as s176;
-import 'package:smart_horizons_academy/features/workspace/progress_dashboard_screen.dart' as s177;
-import 'package:smart_horizons_academy/features/workspace/spaced_review_screen.dart' as s178;
-import 'package:smart_horizons_academy/features/workspace/study_planner_screen.dart' as s179;
-import 'package:smart_horizons_academy/features/workspace/study_workspace.dart' as s180;
-import 'package:smart_horizons_academy/features/workspace/unified_progress_screen.dart' as s181;
+import 'package:smart_horizons_academy/features/calendar/academic_calendar_screen.dart'
+    as s131;
+import 'package:smart_horizons_academy/features/community/private_messages_screen.dart'
+    as s132;
+import 'package:smart_horizons_academy/features/delivery/enterprise_plan_screen.dart'
+    as s133;
+import 'package:smart_horizons_academy/features/delivery/official_system_order_screen.dart'
+    as s134;
+import 'package:smart_horizons_academy/features/delivery/project_control_screen.dart'
+    as s135;
+import 'package:smart_horizons_academy/features/enterprise/enterprise_field_studio_screen.dart'
+    as s136;
+import 'package:smart_horizons_academy/features/enterprise/enterprise_workbench_screen.dart'
+    as s137;
+import 'package:smart_horizons_academy/features/home/catalog_insights_screen.dart'
+    as s138;
+import 'package:smart_horizons_academy/features/home/catalog_manager_screen.dart'
+    as s139;
+import 'package:smart_horizons_academy/features/home/home_alerts_screen.dart'
+    as s140;
+import 'package:smart_horizons_academy/features/home/home_coach_screen.dart'
+    as s141;
+import 'package:smart_horizons_academy/features/home/home_doctor_screen.dart'
+    as s142;
+import 'package:smart_horizons_academy/features/home/home_focus_screen.dart'
+    as s143;
+import 'package:smart_horizons_academy/features/home/home_goals_screen.dart'
+    as s144;
+import 'package:smart_horizons_academy/features/home/home_journey_screen.dart'
+    as s145;
+import 'package:smart_horizons_academy/features/home/home_layout_editor_screen.dart'
+    as s146;
+import 'package:smart_horizons_academy/features/home/home_module_screen.dart'
+    as s147;
+import 'package:smart_horizons_academy/features/home/home_resume_screen.dart'
+    as s148;
+import 'package:smart_horizons_academy/features/home/learner_dashboard_screen.dart'
+    as s149;
+import 'package:smart_horizons_academy/features/home/performance_indicators_screen.dart'
+    as s150;
+import 'package:smart_horizons_academy/features/home/progress_tracking_screen.dart'
+    as s151;
+import 'package:smart_horizons_academy/features/home/section_content_screen.dart'
+    as s152;
+import 'package:smart_horizons_academy/features/knowledge/knowledge_preferences_sync_screen.dart'
+    as s153;
+import 'package:smart_horizons_academy/features/knowledge/knowledge_studio_screen.dart'
+    as s154;
+import 'package:smart_horizons_academy/features/knowledge/widgets/document_sections_workspace.dart'
+    as s155;
+import 'package:smart_horizons_academy/features/labs/institution_lab_screen.dart'
+    as s156;
+import 'package:smart_horizons_academy/features/labs/lab_workspace_screen.dart'
+    as s157;
+import 'package:smart_horizons_academy/features/labs/network_link_lab_screen.dart'
+    as s158;
+import 'package:smart_horizons_academy/features/labs/network_topology_screen.dart'
+    as s159;
+import 'package:smart_horizons_academy/features/labs/python_trace_screen.dart'
+    as s160;
+import 'package:smart_horizons_academy/features/labs/science_lab_screen.dart'
+    as s161;
+import 'package:smart_horizons_academy/features/learning/content_links_screen.dart'
+    as s162;
+import 'package:smart_horizons_academy/features/learning/learning_graph_screen.dart'
+    as s163;
+import 'package:smart_horizons_academy/features/library/library_studio_screen.dart'
+    as s164;
+import 'package:smart_horizons_academy/features/library/local_files_screen.dart'
+    as s165;
+import 'package:smart_horizons_academy/features/notifications/notification_center.dart'
+    as s166;
+import 'package:smart_horizons_academy/features/projects/project_tracker_screen.dart'
+    as s167;
+import 'package:smart_horizons_academy/features/security/app_lock_screen.dart'
+    as s168;
+import 'package:smart_horizons_academy/features/settings/app_info_screen.dart'
+    as s169;
+import 'package:smart_horizons_academy/features/settings/preferences_hub_screen.dart'
+    as s170;
+import 'package:smart_horizons_academy/features/workspace/assessment_insights_screen.dart'
+    as s171;
+import 'package:smart_horizons_academy/features/workspace/assessment_screen.dart'
+    as s172;
+import 'package:smart_horizons_academy/features/workspace/book_publishing_studio.dart'
+    as s173;
+import 'package:smart_horizons_academy/features/workspace/book_reader_screen.dart'
+    as s174;
+import 'package:smart_horizons_academy/features/workspace/cloud_sync_screen.dart'
+    as s175;
+import 'package:smart_horizons_academy/features/workspace/media_studio.dart'
+    as s176;
+import 'package:smart_horizons_academy/features/workspace/progress_dashboard_screen.dart'
+    as s177;
+import 'package:smart_horizons_academy/features/workspace/spaced_review_screen.dart'
+    as s178;
+import 'package:smart_horizons_academy/features/workspace/study_planner_screen.dart'
+    as s179;
+import 'package:smart_horizons_academy/features/workspace/study_workspace.dart'
+    as s180;
+import 'package:smart_horizons_academy/features/workspace/unified_progress_screen.dart'
+    as s181;
 
 import 'support/widget_hive.dart';
 
-typedef ScreenBuilder = Widget Function(LocalStore store, Appearance appearance);
+typedef ScreenBuilder = Widget Function(
+    LocalStore store, Appearance appearance);
 
 const only = String.fromEnvironment('SMOKE_ONLY');
 
 final screens = <String, ScreenBuilder>{
-  'AppearanceScreen': (store, appearance) => s0.AppearanceScreen(appearance: appearance),
-  'PerformanceDiagnosticsScreen': (store, appearance) => s1.PerformanceDiagnosticsScreen(),
-  'AcademyAttendanceInsightsScreen': (store, appearance) => s2.AcademyAttendanceInsightsScreen(institutionId: 'smoke_id', departmentId: 'smoke_id'),
-  'AcademyAttendanceScreen': (store, appearance) => s3.AcademyAttendanceScreen(institutionId: 'smoke_id', departmentId: 'smoke_id', role: 'smoke_id'),
-  'AcademyCalendarConnectScreen': (store, appearance) => s4.AcademyCalendarConnectScreen(courseId: 'smoke_id', weekId: 'smoke_id'),
-  'AcademyCloudGovernanceScreen': (store, appearance) => s5.AcademyCloudGovernanceScreen(),
-  'AcademyCohortCompletionReportScreen': (store, appearance) => s6.AcademyCohortCompletionReportScreen(courseId: 'smoke_id', courseTitle: 'smoke_id', cohortId: 'smoke_id'),
-  'AcademyCompetenciesScreen': (store, appearance) => s7.AcademyCompetenciesScreen(courseId: 'smoke_id', courseTitle: 'smoke_id', programId: 'smoke_id'),
-  'AcademyCompetencyAssessmentScreen': (store, appearance) => s8.AcademyCompetencyAssessmentScreen(institutionId: 'smoke_id', courseId: 'smoke_id', competency: const <String, dynamic>{}, role: 'smoke_id'),
-  'AcademyCompetencyCohortRateScreen': (store, appearance) => s9.AcademyCompetencyCohortRateScreen(institutionId: 'smoke_id', courseId: 'smoke_id', competencyId: 'smoke_id', title: 'smoke_id'),
-  'AcademyCompetencyEvidenceScreen': (store, appearance) => s10.AcademyCompetencyEvidenceScreen(institutionId: 'smoke_id', courseId: 'smoke_id', competency: const <String, dynamic>{}, role: 'smoke_id'),
-  'AcademyCompetencyHistoryScreen': (store, appearance) => s11.AcademyCompetencyHistoryScreen(institutionId: 'smoke_id', courseId: 'smoke_id', competencyId: 'smoke_id', title: 'smoke_id'),
-  'AcademyCompletionCertificateScreen': (store, appearance) => s12.AcademyCompletionCertificateScreen(),
-  'AcademyCompletionReviewQueueScreen': (store, appearance) => s13.AcademyCompletionReviewQueueScreen(courseId: 'smoke_id', courseTitle: 'smoke_id', programId: 'smoke_id', cohortId: 'smoke_id'),
-  'AcademyCourseDirectoryScreen': (store, appearance) => s14.AcademyCourseDirectoryScreen(programId: 'smoke_id', programTitle: 'smoke_id'),
-  'AcademyCourseProgressScreen': (store, appearance) => s15.AcademyCourseProgressScreen(courseId: 'smoke_id', courseTitle: 'smoke_id', programId: 'smoke_id'),
-  'AcademyCriterionInsightsScreen': (store, appearance) => s16.AcademyCriterionInsightsScreen(institutionId: 'smoke_id', courseId: 'smoke_id', competency: const <String, dynamic>{}, role: 'smoke_id'),
-  'AcademyCrossCourseRecommendationScreen': (store, appearance) => s17.AcademyCrossCourseRecommendationScreen(institutionId: 'smoke_id', courseId: 'smoke_id', cohortId: 'smoke_id'),
-  'AcademyDailyScheduleScreen': (store, appearance) => s18.AcademyDailyScheduleScreen(courseId: 'smoke_id', weekId: 'smoke_id', weekTitle: 'smoke_id', weekLessonIds: const <String>[], startOn: 'smoke_id', endOn: 'smoke_id'),
-  'AcademyDepartmentEnterpriseScreen': (store, appearance) => s19.AcademyDepartmentEnterpriseScreen(institutionId: 'smoke_id', role: 'smoke_id'),
-  'AcademyDepartmentOperationsScreen': (store, appearance) => s20.AcademyDepartmentOperationsScreen(store: store, departmentId: 'smoke_id', canEdit: true),
-  'AcademyDepartmentsScreen': (store, appearance) => s21.AcademyDepartmentsScreen(store: store, canEdit: true),
-  'AcademyImportedCorrectionsScreen': (store, appearance) => s22.AcademyImportedCorrectionsScreen(),
-  'AcademyLearningActivityScreen': (store, appearance) => s23.AcademyLearningActivityScreen(lessonId: 'smoke_id', lessonTitle: 'smoke_id', programId: 'smoke_id'),
-  'AcademyLearningCompletionScreen': (store, appearance) => s24.AcademyLearningCompletionScreen(courseId: 'smoke_id', courseTitle: 'smoke_id', programId: 'smoke_id'),
-  'AcademyLearningDeliverySettingsScreen': (store, appearance) => s25.AcademyLearningDeliverySettingsScreen(),
-  'AcademyLearningDirectoryScreen': (store, appearance) => s26.AcademyLearningDirectoryScreen(institutionId: 'smoke_id'),
-  'AcademyLearningHallAssetsScreen': (store, appearance) => s27.AcademyLearningHallAssetsScreen(institutionId: 'smoke_id', cohortId: 'smoke_id', lessonId: 'smoke_id', lessonTitle: 'smoke_id'),
-  'AcademyLearningHallJournalScreen': (store, appearance) => s28.AcademyLearningHallJournalScreen(institutionId: 'smoke_id', cohortId: 'smoke_id', lessonId: 'smoke_id', lessonTitle: 'smoke_id'),
-  'AcademyLearningInboxScreen': (store, appearance) => s29.AcademyLearningInboxScreen(),
-  'AcademyLessonAssetsScreen': (store, appearance) => s30.AcademyLessonAssetsScreen(lessonId: 'smoke_id', lessonTitle: 'smoke_id'),
-  'AcademyLessonDirectoryScreen': (store, appearance) => s31.AcademyLessonDirectoryScreen(courseId: 'smoke_id', courseTitle: 'smoke_id', outline: const <Map<String, dynamic>>[], programId: 'smoke_id'),
-  'AcademyLessonStudioScreen': (store, appearance) => s32.AcademyLessonStudioScreen(courseId: 'smoke_id', courseTitle: 'smoke_id', programId: 'smoke_id'),
-  'AcademyOfficialResultsScreen': (store, appearance) => s33.AcademyOfficialResultsScreen(),
-  'AcademyParticipationWalletScreen': (store, appearance) => s34.AcademyParticipationWalletScreen(institutionId: 'smoke_id'),
-  'AcademyPracticeQuizzesScreen': (store, appearance) => s35.AcademyPracticeQuizzesScreen(lessonId: 'smoke_id', lessonTitle: 'smoke_id', programId: 'smoke_id'),
-  'AcademyPrerequisitesScreen': (store, appearance) => s36.AcademyPrerequisitesScreen(courseId: 'smoke_id', courseTitle: 'smoke_id'),
-  'AcademyProgramAdmissionsScreen': (store, appearance) => s37.AcademyProgramAdmissionsScreen(),
-  'AcademyRecognitionScreen': (store, appearance) => s38.AcademyRecognitionScreen(institutionId: 'smoke_id'),
-  'AcademyRecommendationArchiveScreen': (store, appearance) => s39.AcademyRecommendationArchiveScreen(institutionId: 'smoke_id'),
-  'AcademyRecommendationAutomationScreen': (store, appearance) => s40.AcademyRecommendationAutomationScreen(institutionId: 'smoke_id'),
-  'AcademyRecommendationWalkScreen': (store, appearance) => s41.AcademyRecommendationWalkScreen(institutionId: 'smoke_id'),
-  'AcademySavedRecommendationsScreen': (store, appearance) => s42.AcademySavedRecommendationsScreen(institutionId: 'smoke_id'),
-  'AcademyTrainingAssignmentsScreen': (store, appearance) => s43.AcademyTrainingAssignmentsScreen(lessonId: 'smoke_id', lessonTitle: 'smoke_id', programId: 'smoke_id'),
-  'AcademyUnitAvailabilityScreen': (store, appearance) => s44.AcademyUnitAvailabilityScreen(courseId: 'smoke_id'),
-  'AcademyUnitCohortRateScreen': (store, appearance) => s45.AcademyUnitCohortRateScreen(courseId: 'smoke_id', units: const <Map<String, dynamic>>[]),
-  'AcademyUnitLessonTransfersScreen': (store, appearance) => s46.AcademyUnitLessonTransfersScreen(courseId: 'smoke_id'),
-  'AcademyUnitProofScreen': (store, appearance) => s47.AcademyUnitProofScreen(courseId: 'smoke_id', programId: 'smoke_id', units: const <Map<String, dynamic>>[]),
-  'AcademyUnitReportScreen': (store, appearance) => s48.AcademyUnitReportScreen(courseId: 'smoke_id'),
-  'AcademyUnitsManagementScreen': (store, appearance) => s49.AcademyUnitsManagementScreen(),
-  'AcademyWeekControlScreen': (store, appearance) => s50.AcademyWeekControlScreen(courseId: 'smoke_id', courseTitle: 'smoke_id'),
-  'AudioLessonScreen': (store, appearance) => s51.AudioLessonScreen(store: store, lessonId: 'smoke_id', title: 'smoke_id'),
-  'CurriculumLearningPathScreen': (store, appearance) => s52.CurriculumLearningPathScreen(store: store),
-  'CurriculumQualityScreen': (store, appearance) => s53.CurriculumQualityScreen(store: store, canEdit: true),
-  'CurriculumStudioScreen': (store, appearance) => s54.CurriculumStudioScreen(store: store, initialTab: 1, canEdit: true),
-  'CurriculumWorkspaceSyncScreen': (store, appearance) => s55.CurriculumWorkspaceSyncScreen(store: store),
-  'DomainOperationsScreen': (store, appearance) => s56.DomainOperationsScreen(store: store, canEdit: true),
-  'LearningHallAssistantScreen': (store, appearance) => s57.LearningHallAssistantScreen(institutionId: 'smoke_id', courseId: 'smoke_id', lessonId: 'smoke_id', cohortId: 'smoke_id'),
-  'LearningHallCommunityScreen': (store, appearance) => s58.LearningHallCommunityScreen(institutionId: 'smoke_id', courseId: 'smoke_id', lessonId: 'smoke_id', cohortId: 'smoke_id'),
-  'LearningHallControlCenterScreen': (store, appearance) => s59.LearningHallControlCenterScreen(),
-  'LearningHallInsightsScreen': (store, appearance) => s60.LearningHallInsightsScreen(),
-  'LearningHallPdfReaderScreen': (store, appearance) => s61.LearningHallPdfReaderScreen(store: store, lessonId: 'smoke_id', lessonTitle: 'smoke_id'),
-  'LearningHallPrivacyScreen': (store, appearance) => s62.LearningHallPrivacyScreen(store: store),
-  'LearningHallRetentionScreen': (store, appearance) => s63.LearningHallRetentionScreen(institutionId: 'smoke_id'),
-  'LearningHallScreen': (store, appearance) => s64.LearningHallScreen(store: store),
-  'LearningHallStudentRightsScreen': (store, appearance) => s65.LearningHallStudentRightsScreen(institutionId: 'smoke_id', courseId: 'smoke_id', lessonId: 'smoke_id', cohortId: 'smoke_id'),
-  'LearningHallStudyGuideScreen': (store, appearance) => s66.LearningHallStudyGuideScreen(store: store),
-  'LessonAttachmentsScreen': (store, appearance) => s67.LessonAttachmentsScreen(store: store, lessonId: 'smoke_id'),
-  'LessonPresentationScreen': (store, appearance) => s68.LessonPresentationScreen(store: store),
-  'LessonReadingScreen': (store, appearance) => s69.LessonReadingScreen(store: store, lessonId: 'smoke_id'),
-  'MediaViewingHistoryScreen': (store, appearance) => s70.MediaViewingHistoryScreen(store: store),
-  'OfflineStudyScreen': (store, appearance) => s71.OfflineStudyScreen(store: store),
-  'DelegatedPolicyBackupScreen': (store, appearance) => s72.DelegatedPolicyBackupScreen(institutionId: 'smoke_id'),
-  'DelegatedPolicyRestoreScreen': (store, appearance) => s73.DelegatedPolicyRestoreScreen(institutionId: 'smoke_id'),
+  'AppearanceScreen': (store, appearance) =>
+      s0.AppearanceScreen(appearance: appearance),
+  'PerformanceDiagnosticsScreen': (store, appearance) =>
+      s1.PerformanceDiagnosticsScreen(),
+  'AcademyAttendanceInsightsScreen': (store, appearance) =>
+      s2.AcademyAttendanceInsightsScreen(
+          institutionId: 'smoke_id', departmentId: 'smoke_id'),
+  'AcademyAttendanceScreen': (store, appearance) => s3.AcademyAttendanceScreen(
+      institutionId: 'smoke_id', departmentId: 'smoke_id', role: 'smoke_id'),
+  'AcademyCalendarConnectScreen': (store, appearance) =>
+      s4.AcademyCalendarConnectScreen(courseId: 'smoke_id', weekId: 'smoke_id'),
+  'AcademyCloudGovernanceScreen': (store, appearance) =>
+      s5.AcademyCloudGovernanceScreen(),
+  'AcademyCohortCompletionReportScreen': (store, appearance) =>
+      s6.AcademyCohortCompletionReportScreen(
+          courseId: 'smoke_id', courseTitle: 'smoke_id', cohortId: 'smoke_id'),
+  'AcademyCompetenciesScreen': (store, appearance) =>
+      s7.AcademyCompetenciesScreen(
+          courseId: 'smoke_id', courseTitle: 'smoke_id', programId: 'smoke_id'),
+  'AcademyCompetencyAssessmentScreen': (store, appearance) =>
+      s8.AcademyCompetencyAssessmentScreen(
+          institutionId: 'smoke_id',
+          courseId: 'smoke_id',
+          competency: const <String, dynamic>{},
+          role: 'smoke_id'),
+  'AcademyCompetencyCohortRateScreen': (store, appearance) =>
+      s9.AcademyCompetencyCohortRateScreen(
+          institutionId: 'smoke_id',
+          courseId: 'smoke_id',
+          competencyId: 'smoke_id',
+          title: 'smoke_id'),
+  'AcademyCompetencyEvidenceScreen': (store, appearance) =>
+      s10.AcademyCompetencyEvidenceScreen(
+          institutionId: 'smoke_id',
+          courseId: 'smoke_id',
+          competency: const <String, dynamic>{},
+          role: 'smoke_id'),
+  'AcademyCompetencyHistoryScreen': (store, appearance) =>
+      s11.AcademyCompetencyHistoryScreen(
+          institutionId: 'smoke_id',
+          courseId: 'smoke_id',
+          competencyId: 'smoke_id',
+          title: 'smoke_id'),
+  'AcademyCompletionCertificateScreen': (store, appearance) =>
+      s12.AcademyCompletionCertificateScreen(),
+  'AcademyCompletionReviewQueueScreen': (store, appearance) =>
+      s13.AcademyCompletionReviewQueueScreen(
+          courseId: 'smoke_id',
+          courseTitle: 'smoke_id',
+          programId: 'smoke_id',
+          cohortId: 'smoke_id'),
+  'AcademyCourseDirectoryScreen': (store, appearance) =>
+      s14.AcademyCourseDirectoryScreen(
+          programId: 'smoke_id', programTitle: 'smoke_id'),
+  'AcademyCourseProgressScreen': (store, appearance) =>
+      s15.AcademyCourseProgressScreen(
+          courseId: 'smoke_id', courseTitle: 'smoke_id', programId: 'smoke_id'),
+  'AcademyCriterionInsightsScreen': (store, appearance) =>
+      s16.AcademyCriterionInsightsScreen(
+          institutionId: 'smoke_id',
+          courseId: 'smoke_id',
+          competency: const <String, dynamic>{},
+          role: 'smoke_id'),
+  'AcademyCrossCourseRecommendationScreen': (store, appearance) =>
+      s17.AcademyCrossCourseRecommendationScreen(
+          institutionId: 'smoke_id',
+          courseId: 'smoke_id',
+          cohortId: 'smoke_id'),
+  'AcademyDailyScheduleScreen': (store, appearance) =>
+      s18.AcademyDailyScheduleScreen(
+          courseId: 'smoke_id',
+          weekId: 'smoke_id',
+          weekTitle: 'smoke_id',
+          weekLessonIds: const <String>[],
+          startOn: 'smoke_id',
+          endOn: 'smoke_id'),
+  'AcademyDepartmentEnterpriseScreen': (store, appearance) =>
+      s19.AcademyDepartmentEnterpriseScreen(
+          institutionId: 'smoke_id', role: 'smoke_id'),
+  'AcademyDepartmentOperationsScreen': (store, appearance) =>
+      s20.AcademyDepartmentOperationsScreen(
+          store: store, departmentId: 'smoke_id', canEdit: true),
+  'AcademyDepartmentsScreen': (store, appearance) =>
+      s21.AcademyDepartmentsScreen(store: store, canEdit: true),
+  'AcademyImportedCorrectionsScreen': (store, appearance) =>
+      s22.AcademyImportedCorrectionsScreen(),
+  'AcademyLearningActivityScreen': (store, appearance) =>
+      s23.AcademyLearningActivityScreen(
+          lessonId: 'smoke_id', lessonTitle: 'smoke_id', programId: 'smoke_id'),
+  'AcademyLearningCompletionScreen': (store, appearance) =>
+      s24.AcademyLearningCompletionScreen(
+          courseId: 'smoke_id', courseTitle: 'smoke_id', programId: 'smoke_id'),
+  'AcademyLearningDeliverySettingsScreen': (store, appearance) =>
+      s25.AcademyLearningDeliverySettingsScreen(),
+  'AcademyLearningDirectoryScreen': (store, appearance) =>
+      s26.AcademyLearningDirectoryScreen(institutionId: 'smoke_id'),
+  'AcademyLearningHallAssetsScreen': (store, appearance) =>
+      s27.AcademyLearningHallAssetsScreen(
+          institutionId: 'smoke_id',
+          cohortId: 'smoke_id',
+          lessonId: 'smoke_id',
+          lessonTitle: 'smoke_id'),
+  'AcademyLearningHallJournalScreen': (store, appearance) =>
+      s28.AcademyLearningHallJournalScreen(
+          institutionId: 'smoke_id',
+          cohortId: 'smoke_id',
+          lessonId: 'smoke_id',
+          lessonTitle: 'smoke_id'),
+  'AcademyLearningInboxScreen': (store, appearance) =>
+      s29.AcademyLearningInboxScreen(),
+  'AcademyLessonAssetsScreen': (store, appearance) =>
+      s30.AcademyLessonAssetsScreen(
+          lessonId: 'smoke_id', lessonTitle: 'smoke_id'),
+  'AcademyLessonDirectoryScreen': (store, appearance) =>
+      s31.AcademyLessonDirectoryScreen(
+          courseId: 'smoke_id',
+          courseTitle: 'smoke_id',
+          outline: const <Map<String, dynamic>>[],
+          programId: 'smoke_id'),
+  'AcademyLessonStudioScreen': (store, appearance) =>
+      s32.AcademyLessonStudioScreen(
+          courseId: 'smoke_id', courseTitle: 'smoke_id', programId: 'smoke_id'),
+  'AcademyOfficialResultsScreen': (store, appearance) =>
+      s33.AcademyOfficialResultsScreen(),
+  'AcademyParticipationWalletScreen': (store, appearance) =>
+      s34.AcademyParticipationWalletScreen(institutionId: 'smoke_id'),
+  'AcademyPracticeQuizzesScreen': (store, appearance) =>
+      s35.AcademyPracticeQuizzesScreen(
+          lessonId: 'smoke_id', lessonTitle: 'smoke_id', programId: 'smoke_id'),
+  'AcademyPrerequisitesScreen': (store, appearance) =>
+      s36.AcademyPrerequisitesScreen(
+          courseId: 'smoke_id', courseTitle: 'smoke_id'),
+  'AcademyProgramAdmissionsScreen': (store, appearance) =>
+      s37.AcademyProgramAdmissionsScreen(),
+  'AcademyRecognitionScreen': (store, appearance) =>
+      s38.AcademyRecognitionScreen(institutionId: 'smoke_id'),
+  'AcademyRecommendationArchiveScreen': (store, appearance) =>
+      s39.AcademyRecommendationArchiveScreen(institutionId: 'smoke_id'),
+  'AcademyRecommendationAutomationScreen': (store, appearance) =>
+      s40.AcademyRecommendationAutomationScreen(institutionId: 'smoke_id'),
+  'AcademyRecommendationWalkScreen': (store, appearance) =>
+      s41.AcademyRecommendationWalkScreen(institutionId: 'smoke_id'),
+  'AcademySavedRecommendationsScreen': (store, appearance) =>
+      s42.AcademySavedRecommendationsScreen(institutionId: 'smoke_id'),
+  'AcademyTrainingAssignmentsScreen': (store, appearance) =>
+      s43.AcademyTrainingAssignmentsScreen(
+          lessonId: 'smoke_id', lessonTitle: 'smoke_id', programId: 'smoke_id'),
+  'AcademyUnitAvailabilityScreen': (store, appearance) =>
+      s44.AcademyUnitAvailabilityScreen(courseId: 'smoke_id'),
+  'AcademyUnitCohortRateScreen': (store, appearance) =>
+      s45.AcademyUnitCohortRateScreen(
+          courseId: 'smoke_id', units: const <Map<String, dynamic>>[]),
+  'AcademyUnitLessonTransfersScreen': (store, appearance) =>
+      s46.AcademyUnitLessonTransfersScreen(courseId: 'smoke_id'),
+  'AcademyUnitProofScreen': (store, appearance) => s47.AcademyUnitProofScreen(
+      courseId: 'smoke_id',
+      programId: 'smoke_id',
+      units: const <Map<String, dynamic>>[]),
+  'AcademyUnitReportScreen': (store, appearance) =>
+      s48.AcademyUnitReportScreen(courseId: 'smoke_id'),
+  'AcademyUnitsManagementScreen': (store, appearance) =>
+      s49.AcademyUnitsManagementScreen(),
+  'AcademyWeekControlScreen': (store, appearance) =>
+      s50.AcademyWeekControlScreen(
+          courseId: 'smoke_id', courseTitle: 'smoke_id'),
+  'AudioLessonScreen': (store, appearance) => s51.AudioLessonScreen(
+      store: store, lessonId: 'smoke_id', title: 'smoke_id'),
+  'CurriculumLearningPathScreen': (store, appearance) =>
+      s52.CurriculumLearningPathScreen(store: store),
+  'CurriculumQualityScreen': (store, appearance) =>
+      s53.CurriculumQualityScreen(store: store, canEdit: true),
+  'CurriculumStudioScreen': (store, appearance) =>
+      s54.CurriculumStudioScreen(store: store, initialTab: 1, canEdit: true),
+  'CurriculumWorkspaceSyncScreen': (store, appearance) =>
+      s55.CurriculumWorkspaceSyncScreen(store: store),
+  'DomainOperationsScreen': (store, appearance) =>
+      s56.DomainOperationsScreen(store: store, canEdit: true),
+  'LearningHallAssistantScreen': (store, appearance) =>
+      s57.LearningHallAssistantScreen(
+          institutionId: 'smoke_id',
+          courseId: 'smoke_id',
+          lessonId: 'smoke_id',
+          cohortId: 'smoke_id'),
+  'LearningHallCommunityScreen': (store, appearance) =>
+      s58.LearningHallCommunityScreen(
+          institutionId: 'smoke_id',
+          courseId: 'smoke_id',
+          lessonId: 'smoke_id',
+          cohortId: 'smoke_id'),
+  'LearningHallControlCenterScreen': (store, appearance) =>
+      s59.LearningHallControlCenterScreen(),
+  'LearningHallInsightsScreen': (store, appearance) =>
+      s60.LearningHallInsightsScreen(),
+  'LearningHallPdfReaderScreen': (store, appearance) =>
+      s61.LearningHallPdfReaderScreen(
+          store: store, lessonId: 'smoke_id', lessonTitle: 'smoke_id'),
+  'LearningHallPrivacyScreen': (store, appearance) =>
+      s62.LearningHallPrivacyScreen(store: store),
+  'LearningHallRetentionScreen': (store, appearance) =>
+      s63.LearningHallRetentionScreen(institutionId: 'smoke_id'),
+  'LearningHallScreen': (store, appearance) =>
+      s64.LearningHallScreen(store: store),
+  'LearningHallStudentRightsScreen': (store, appearance) =>
+      s65.LearningHallStudentRightsScreen(
+          institutionId: 'smoke_id',
+          courseId: 'smoke_id',
+          lessonId: 'smoke_id',
+          cohortId: 'smoke_id'),
+  'LearningHallStudyGuideScreen': (store, appearance) =>
+      s66.LearningHallStudyGuideScreen(store: store),
+  'LessonAttachmentsScreen': (store, appearance) =>
+      s67.LessonAttachmentsScreen(store: store, lessonId: 'smoke_id'),
+  'LessonPresentationScreen': (store, appearance) =>
+      s68.LessonPresentationScreen(store: store),
+  'LessonReadingScreen': (store, appearance) =>
+      s69.LessonReadingScreen(store: store, lessonId: 'smoke_id'),
+  'MediaViewingHistoryScreen': (store, appearance) =>
+      s70.MediaViewingHistoryScreen(store: store),
+  'OfflineStudyScreen': (store, appearance) =>
+      s71.OfflineStudyScreen(store: store),
+  'DelegatedPolicyBackupScreen': (store, appearance) =>
+      s72.DelegatedPolicyBackupScreen(institutionId: 'smoke_id'),
+  'DelegatedPolicyRestoreScreen': (store, appearance) =>
+      s73.DelegatedPolicyRestoreScreen(institutionId: 'smoke_id'),
   'FoundationAdminScreen': (store, appearance) => s74.FoundationAdminScreen(),
-  'FoundationAssistantControlScreen': (store, appearance) => s75.FoundationAssistantControlScreen(),
-  'FoundationAssistantRetentionScreen': (store, appearance) => s76.FoundationAssistantRetentionScreen(),
-  'FoundationAwardApprovalScreen': (store, appearance) => s77.FoundationAwardApprovalScreen(),
-  'FoundationBackfillCleanupScreen': (store, appearance) => s78.FoundationBackfillCleanupScreen(),
-  'FoundationBackfillPlanScreen': (store, appearance) => s79.FoundationBackfillPlanScreen(),
-  'FoundationBackupGrantDirectoryScreen': (store, appearance) => s80.FoundationBackupGrantDirectoryScreen(institutionId: 'smoke_id'),
-  'FoundationBackupGrantHistoryScreen': (store, appearance) => s81.FoundationBackupGrantHistoryScreen(institutionId: 'smoke_id', targetUid: 'smoke_id'),
-  'FoundationBackupWriteGrantScreen': (store, appearance) => s82.FoundationBackupWriteGrantScreen(),
-  'FoundationBundleAuditScreen': (store, appearance) => s83.FoundationBundleAuditScreen(),
-  'FoundationBundleCycleScreen': (store, appearance) => s84.FoundationBundleCycleScreen(),
-  'FoundationBundleMigrationScreen': (store, appearance) => s85.FoundationBundleMigrationScreen(),
-  'FoundationBundleRehearsalScreen': (store, appearance) => s86.FoundationBundleRehearsalScreen(),
-  'FoundationBundleRetentionScreen': (store, appearance) => s87.FoundationBundleRetentionScreen(),
-  'FoundationCalendarDeliveryMonitorScreen': (store, appearance) => s88.FoundationCalendarDeliveryMonitorScreen(),
-  'FoundationCalendarPushPolicyScreen': (store, appearance) => s89.FoundationCalendarPushPolicyScreen(),
-  'FoundationCertificateEmergencyScreen': (store, appearance) => s90.FoundationCertificateEmergencyScreen(),
-  'FoundationCertificateKeyRingScreen': (store, appearance) => s91.FoundationCertificateKeyRingScreen(),
-  'FoundationEnterpriseCycleScreen': (store, appearance) => s92.FoundationEnterpriseCycleScreen(),
-  'FoundationEnterpriseReportScreen': (store, appearance) => s93.FoundationEnterpriseReportScreen(),
-  'FoundationIdentityScreen': (store, appearance) => s94.FoundationIdentityScreen(),
-  'FoundationIncidentInboxScreen': (store, appearance) => s95.FoundationIncidentInboxScreen(),
-  'FoundationIncidentsScreen': (store, appearance) => s96.FoundationIncidentsScreen(),
-  'FoundationInstitutionParticipationScreen': (store, appearance) => s97.FoundationInstitutionParticipationScreen(),
-  'FoundationInstitutionPolicyBackupScreen': (store, appearance) => s98.FoundationInstitutionPolicyBackupScreen(),
-  'FoundationInstitutionReadinessScreen': (store, appearance) => s99.FoundationInstitutionReadinessScreen(),
-  'FoundationLearningDeliveryScreen': (store, appearance) => s100.FoundationLearningDeliveryScreen(),
-  'FoundationMySecurityScreen': (store, appearance) => s101.FoundationMySecurityScreen(),
-  'FoundationOperationsConsole': (store, appearance) => s102.FoundationOperationsConsole(),
-  'FoundationOperationsHealthScreen': (store, appearance) => s103.FoundationOperationsHealthScreen(),
-  'FoundationPolicyHistoryArchiveScreen': (store, appearance) => s104.FoundationPolicyHistoryArchiveScreen(),
-  'FoundationPolicyRestoreDelegationScreen': (store, appearance) => s105.FoundationPolicyRestoreDelegationScreen(institutionId: 'smoke_id'),
-  'FoundationPolicyRestoreDirectoryScreen': (store, appearance) => s106.FoundationPolicyRestoreDirectoryScreen(institutionId: 'smoke_id'),
-  'FoundationPolicyRestoreHistoryScreen': (store, appearance) => s107.FoundationPolicyRestoreHistoryScreen(institutionId: 'smoke_id', targetUid: 'smoke_id'),
-  'FoundationRecognitionCatalogScreen': (store, appearance) => s108.FoundationRecognitionCatalogScreen(),
-  'FoundationRecognitionSecurityScreen': (store, appearance) => s109.FoundationRecognitionSecurityScreen(),
-  'FoundationRecommendationControlScreen': (store, appearance) => s110.FoundationRecommendationControlScreen(),
-  'FoundationRecommendationHistoryScreen': (store, appearance) => s111.FoundationRecommendationHistoryScreen(),
-  'FoundationRecoveryBundleScreen': (store, appearance) => s112.FoundationRecoveryBundleScreen(),
-  'FoundationRecoveryCycleScreen': (store, appearance) => s113.FoundationRecoveryCycleScreen(),
-  'FoundationRecoveryInventoryScreen': (store, appearance) => s114.FoundationRecoveryInventoryScreen(),
-  'FoundationRecoveryOperationsScreen': (store, appearance) => s115.FoundationRecoveryOperationsScreen(),
-  'FoundationRecoveryReplicaScreen': (store, appearance) => s116.FoundationRecoveryReplicaScreen(),
-  'FoundationReportAlertsScreen': (store, appearance) => s117.FoundationReportAlertsScreen(),
-  'FoundationReportArchiveScreen': (store, appearance) => s118.FoundationReportArchiveScreen(),
-  'FoundationReportDelegationDirectoryScreen': (store, appearance) => s119.FoundationReportDelegationDirectoryScreen(institutionId: 'smoke_id'),
-  'FoundationReportDelegationHistoryScreen': (store, appearance) => s120.FoundationReportDelegationHistoryScreen(institutionId: 'smoke_id', targetUid: 'smoke_id'),
-  'FoundationReportDelegationScreen': (store, appearance) => s121.FoundationReportDelegationScreen(),
-  'FoundationReportPolicyHistoryScreen': (store, appearance) => s122.FoundationReportPolicyHistoryScreen(),
-  'FoundationReportScheduleScreen': (store, appearance) => s123.FoundationReportScheduleScreen(),
-  'FoundationReportTrashScreen': (store, appearance) => s124.FoundationReportTrashScreen(),
-  'FoundationWalletAuditJobScreen': (store, appearance) => s125.FoundationWalletAuditJobScreen(),
-  'FoundationWalletBackfillScreen': (store, appearance) => s126.FoundationWalletBackfillScreen(),
-  'FoundationWalletReconciliationScreen': (store, appearance) => s127.FoundationWalletReconciliationScreen(),
+  'FoundationAssistantControlScreen': (store, appearance) =>
+      s75.FoundationAssistantControlScreen(),
+  'FoundationAssistantRetentionScreen': (store, appearance) =>
+      s76.FoundationAssistantRetentionScreen(),
+  'FoundationAwardApprovalScreen': (store, appearance) =>
+      s77.FoundationAwardApprovalScreen(),
+  'FoundationBackfillCleanupScreen': (store, appearance) =>
+      s78.FoundationBackfillCleanupScreen(),
+  'FoundationBackfillPlanScreen': (store, appearance) =>
+      s79.FoundationBackfillPlanScreen(),
+  'FoundationBackupGrantDirectoryScreen': (store, appearance) =>
+      s80.FoundationBackupGrantDirectoryScreen(institutionId: 'smoke_id'),
+  'FoundationBackupGrantHistoryScreen': (store, appearance) =>
+      s81.FoundationBackupGrantHistoryScreen(
+          institutionId: 'smoke_id', targetUid: 'smoke_id'),
+  'FoundationBackupWriteGrantScreen': (store, appearance) =>
+      s82.FoundationBackupWriteGrantScreen(),
+  'FoundationBundleAuditScreen': (store, appearance) =>
+      s83.FoundationBundleAuditScreen(),
+  'FoundationBundleCycleScreen': (store, appearance) =>
+      s84.FoundationBundleCycleScreen(),
+  'FoundationBundleMigrationScreen': (store, appearance) =>
+      s85.FoundationBundleMigrationScreen(),
+  'FoundationBundleRehearsalScreen': (store, appearance) =>
+      s86.FoundationBundleRehearsalScreen(),
+  'FoundationBundleRetentionScreen': (store, appearance) =>
+      s87.FoundationBundleRetentionScreen(),
+  'FoundationCalendarDeliveryMonitorScreen': (store, appearance) =>
+      s88.FoundationCalendarDeliveryMonitorScreen(),
+  'FoundationCalendarPushPolicyScreen': (store, appearance) =>
+      s89.FoundationCalendarPushPolicyScreen(),
+  'FoundationCertificateEmergencyScreen': (store, appearance) =>
+      s90.FoundationCertificateEmergencyScreen(),
+  'FoundationCertificateKeyRingScreen': (store, appearance) =>
+      s91.FoundationCertificateKeyRingScreen(),
+  'FoundationEnterpriseCycleScreen': (store, appearance) =>
+      s92.FoundationEnterpriseCycleScreen(),
+  'FoundationEnterpriseReportScreen': (store, appearance) =>
+      s93.FoundationEnterpriseReportScreen(),
+  'FoundationIdentityScreen': (store, appearance) =>
+      s94.FoundationIdentityScreen(),
+  'FoundationIncidentInboxScreen': (store, appearance) =>
+      s95.FoundationIncidentInboxScreen(),
+  'FoundationIncidentsScreen': (store, appearance) =>
+      s96.FoundationIncidentsScreen(),
+  'FoundationInstitutionParticipationScreen': (store, appearance) =>
+      s97.FoundationInstitutionParticipationScreen(),
+  'FoundationInstitutionPolicyBackupScreen': (store, appearance) =>
+      s98.FoundationInstitutionPolicyBackupScreen(),
+  'FoundationInstitutionReadinessScreen': (store, appearance) =>
+      s99.FoundationInstitutionReadinessScreen(),
+  'FoundationLearningDeliveryScreen': (store, appearance) =>
+      s100.FoundationLearningDeliveryScreen(),
+  'FoundationMySecurityScreen': (store, appearance) =>
+      s101.FoundationMySecurityScreen(),
+  'FoundationOperationsConsole': (store, appearance) =>
+      s102.FoundationOperationsConsole(),
+  'FoundationOperationsHealthScreen': (store, appearance) =>
+      s103.FoundationOperationsHealthScreen(),
+  'FoundationPolicyHistoryArchiveScreen': (store, appearance) =>
+      s104.FoundationPolicyHistoryArchiveScreen(),
+  'FoundationPolicyRestoreDelegationScreen': (store, appearance) =>
+      s105.FoundationPolicyRestoreDelegationScreen(institutionId: 'smoke_id'),
+  'FoundationPolicyRestoreDirectoryScreen': (store, appearance) =>
+      s106.FoundationPolicyRestoreDirectoryScreen(institutionId: 'smoke_id'),
+  'FoundationPolicyRestoreHistoryScreen': (store, appearance) =>
+      s107.FoundationPolicyRestoreHistoryScreen(
+          institutionId: 'smoke_id', targetUid: 'smoke_id'),
+  'FoundationRecognitionCatalogScreen': (store, appearance) =>
+      s108.FoundationRecognitionCatalogScreen(),
+  'FoundationRecognitionSecurityScreen': (store, appearance) =>
+      s109.FoundationRecognitionSecurityScreen(),
+  'FoundationRecommendationControlScreen': (store, appearance) =>
+      s110.FoundationRecommendationControlScreen(),
+  'FoundationRecommendationHistoryScreen': (store, appearance) =>
+      s111.FoundationRecommendationHistoryScreen(),
+  'FoundationRecoveryBundleScreen': (store, appearance) =>
+      s112.FoundationRecoveryBundleScreen(),
+  'FoundationRecoveryCycleScreen': (store, appearance) =>
+      s113.FoundationRecoveryCycleScreen(),
+  'FoundationRecoveryInventoryScreen': (store, appearance) =>
+      s114.FoundationRecoveryInventoryScreen(),
+  'FoundationRecoveryOperationsScreen': (store, appearance) =>
+      s115.FoundationRecoveryOperationsScreen(),
+  'FoundationRecoveryReplicaScreen': (store, appearance) =>
+      s116.FoundationRecoveryReplicaScreen(),
+  'FoundationReportAlertsScreen': (store, appearance) =>
+      s117.FoundationReportAlertsScreen(),
+  'FoundationReportArchiveScreen': (store, appearance) =>
+      s118.FoundationReportArchiveScreen(),
+  'FoundationReportDelegationDirectoryScreen': (store, appearance) =>
+      s119.FoundationReportDelegationDirectoryScreen(institutionId: 'smoke_id'),
+  'FoundationReportDelegationHistoryScreen': (store, appearance) =>
+      s120.FoundationReportDelegationHistoryScreen(
+          institutionId: 'smoke_id', targetUid: 'smoke_id'),
+  'FoundationReportDelegationScreen': (store, appearance) =>
+      s121.FoundationReportDelegationScreen(),
+  'FoundationReportPolicyHistoryScreen': (store, appearance) =>
+      s122.FoundationReportPolicyHistoryScreen(),
+  'FoundationReportScheduleScreen': (store, appearance) =>
+      s123.FoundationReportScheduleScreen(),
+  'FoundationReportTrashScreen': (store, appearance) =>
+      s124.FoundationReportTrashScreen(),
+  'FoundationWalletAuditJobScreen': (store, appearance) =>
+      s125.FoundationWalletAuditJobScreen(),
+  'FoundationWalletBackfillScreen': (store, appearance) =>
+      s126.FoundationWalletBackfillScreen(),
+  'FoundationWalletReconciliationScreen': (store, appearance) =>
+      s127.FoundationWalletReconciliationScreen(),
   'AcademyExamDeskScreen': (store, appearance) => s128.AcademyExamDeskScreen(),
-  'ObjectiveQuizScreen': (store, appearance) => s129.ObjectiveQuizScreen(store: store),
+  'ObjectiveQuizScreen': (store, appearance) =>
+      s129.ObjectiveQuizScreen(store: store),
   'SignInScreen': (store, appearance) => s130.SignInScreen(),
-  'AcademicCalendarScreen': (store, appearance) => s131.AcademicCalendarScreen(store: store),
-  'PrivateMessagesScreen': (store, appearance) => s132.PrivateMessagesScreen(institutionId: 'smoke_id'),
-  'EnterprisePlanScreen': (store, appearance) => s133.EnterprisePlanScreen(store: store),
-  'OfficialSystemOrderScreen': (store, appearance) => s134.OfficialSystemOrderScreen(),
-  'ProjectControlScreen': (store, appearance) => s135.ProjectControlScreen(store: store),
-  'EnterpriseFieldStudioScreen': (store, appearance) => s136.EnterpriseFieldStudioScreen(store: store, moduleId: 'smoke_id', moduleTitle: 'smoke_id', fields: const <Map<String, dynamic>>[]),
-  'EnterpriseWorkbenchScreen': (store, appearance) => s137.EnterpriseWorkbenchScreen(store: store, module: const <String, dynamic>{}, section: const <String, dynamic>{}, canManage: true),
-  'CatalogInsightsScreen': (store, appearance) => s138.CatalogInsightsScreen(store: store),
-  'CatalogManagerScreen': (store, appearance) => s139.CatalogManagerScreen(store: store),
-  'HomeAlertsScreen': (store, appearance) => s140.HomeAlertsScreen(store: store),
+  'AcademicCalendarScreen': (store, appearance) =>
+      s131.AcademicCalendarScreen(store: store),
+  'PrivateMessagesScreen': (store, appearance) =>
+      s132.PrivateMessagesScreen(institutionId: 'smoke_id'),
+  'EnterprisePlanScreen': (store, appearance) =>
+      s133.EnterprisePlanScreen(store: store),
+  'OfficialSystemOrderScreen': (store, appearance) =>
+      s134.OfficialSystemOrderScreen(),
+  'ProjectControlScreen': (store, appearance) =>
+      s135.ProjectControlScreen(store: store),
+  'EnterpriseFieldStudioScreen': (store, appearance) =>
+      s136.EnterpriseFieldStudioScreen(
+          store: store,
+          moduleId: 'smoke_id',
+          moduleTitle: 'smoke_id',
+          fields: const <Map<String, dynamic>>[]),
+  'EnterpriseWorkbenchScreen': (store, appearance) =>
+      s137.EnterpriseWorkbenchScreen(
+          store: store,
+          module: const <String, dynamic>{},
+          section: const <String, dynamic>{},
+          canManage: true),
+  'CatalogInsightsScreen': (store, appearance) =>
+      s138.CatalogInsightsScreen(store: store),
+  'CatalogManagerScreen': (store, appearance) =>
+      s139.CatalogManagerScreen(store: store),
+  'HomeAlertsScreen': (store, appearance) =>
+      s140.HomeAlertsScreen(store: store),
   'HomeCoachScreen': (store, appearance) => s141.HomeCoachScreen(store: store),
-  'HomeDoctorScreen': (store, appearance) => s142.HomeDoctorScreen(store: store),
+  'HomeDoctorScreen': (store, appearance) =>
+      s142.HomeDoctorScreen(store: store),
   'HomeFocusScreen': (store, appearance) => s143.HomeFocusScreen(store: store),
   'HomeGoalsScreen': (store, appearance) => s144.HomeGoalsScreen(store: store),
-  'HomeJourneyScreen': (store, appearance) => s145.HomeJourneyScreen(store: store),
-  'HomeLayoutEditorScreen': (store, appearance) => s146.HomeLayoutEditorScreen(store: store),
-  'HomeModuleScreen': (store, appearance) => s147.HomeModuleScreen(store: store, appearance: appearance, moduleId: 'smoke_id', title: 'smoke_id'),
-  'HomeResumeScreen': (store, appearance) => s148.HomeResumeScreen(store: store),
-  'LearnerDashboardScreen': (store, appearance) => s149.LearnerDashboardScreen(store: store),
-  'PerformanceIndicatorsScreen': (store, appearance) => s150.PerformanceIndicatorsScreen(store: store),
-  'ProgressTrackingScreen': (store, appearance) => s151.ProgressTrackingScreen(store: store),
-  'SectionContentScreen': (store, appearance) => s152.SectionContentScreen(store: store, sectionId: 'smoke_id', childId: 'smoke_id', title: 'smoke_id'),
-  'KnowledgePreferencesSyncScreen': (store, appearance) => s153.KnowledgePreferencesSyncScreen(store: store, uid: 'smoke_id'),
-  'KnowledgeStudioScreen': (store, appearance) => s154.KnowledgeStudioScreen(store: store),
-  'DocumentSectionsWorkspace': (store, appearance) => s155.DocumentSectionsWorkspace(source: 'smoke_id', limit: 1, account: 'smoke_id'),
+  'HomeJourneyScreen': (store, appearance) =>
+      s145.HomeJourneyScreen(store: store),
+  'HomeLayoutEditorScreen': (store, appearance) =>
+      s146.HomeLayoutEditorScreen(store: store),
+  'HomeModuleScreen': (store, appearance) => s147.HomeModuleScreen(
+      store: store,
+      appearance: appearance,
+      moduleId: 'smoke_id',
+      title: 'smoke_id'),
+  'HomeResumeScreen': (store, appearance) =>
+      s148.HomeResumeScreen(store: store),
+  'LearnerDashboardScreen': (store, appearance) =>
+      s149.LearnerDashboardScreen(store: store),
+  'PerformanceIndicatorsScreen': (store, appearance) =>
+      s150.PerformanceIndicatorsScreen(store: store),
+  'ProgressTrackingScreen': (store, appearance) =>
+      s151.ProgressTrackingScreen(store: store),
+  'SectionContentScreen': (store, appearance) => s152.SectionContentScreen(
+      store: store,
+      sectionId: 'smoke_id',
+      childId: 'smoke_id',
+      title: 'smoke_id'),
+  'KnowledgePreferencesSyncScreen': (store, appearance) =>
+      s153.KnowledgePreferencesSyncScreen(store: store, uid: 'smoke_id'),
+  'KnowledgeStudioScreen': (store, appearance) =>
+      s154.KnowledgeStudioScreen(store: store),
+  'DocumentSectionsWorkspace': (store, appearance) =>
+      s155.DocumentSectionsWorkspace(
+          source: 'smoke_id', limit: 1, account: 'smoke_id'),
   'InstitutionLabScreen': (store, appearance) => s156.InstitutionLabScreen(),
-  'LabWorkspaceScreen': (store, appearance) => s157.LabWorkspaceScreen(store: store),
-  'NetworkLinkLabScreen': (store, appearance) => s158.NetworkLinkLabScreen(store: store),
+  'LabWorkspaceScreen': (store, appearance) =>
+      s157.LabWorkspaceScreen(store: store),
+  'NetworkLinkLabScreen': (store, appearance) =>
+      s158.NetworkLinkLabScreen(store: store),
   'NetworkTopologyScreen': (store, appearance) => s159.NetworkTopologyScreen(),
   'PythonTraceScreen': (store, appearance) => s160.PythonTraceScreen(),
-  'ScienceLabScreen': (store, appearance) => s161.ScienceLabScreen(store: store),
-  'ContentLinksScreen': (store, appearance) => s162.ContentLinksScreen(store: store),
-  'LearningGraphScreen': (store, appearance) => s163.LearningGraphScreen(store: store),
-  'LibraryStudioScreen': (store, appearance) => s164.LibraryStudioScreen(store: store),
-  'LocalFilesScreen': (store, appearance) => s165.LocalFilesScreen(store: store),
-  'NotificationCenter': (store, appearance) => s166.NotificationCenter(store: store),
-  'ProjectTrackerScreen': (store, appearance) => s167.ProjectTrackerScreen(store: store),
+  'ScienceLabScreen': (store, appearance) =>
+      s161.ScienceLabScreen(store: store),
+  'ContentLinksScreen': (store, appearance) =>
+      s162.ContentLinksScreen(store: store),
+  'LearningGraphScreen': (store, appearance) =>
+      s163.LearningGraphScreen(store: store),
+  'LibraryStudioScreen': (store, appearance) =>
+      s164.LibraryStudioScreen(store: store),
+  'LocalFilesScreen': (store, appearance) =>
+      s165.LocalFilesScreen(store: store),
+  'NotificationCenter': (store, appearance) =>
+      s166.NotificationCenter(store: store),
+  'ProjectTrackerScreen': (store, appearance) =>
+      s167.ProjectTrackerScreen(store: store),
   'AppLockScreen': (store, appearance) => s168.AppLockScreen(store: store),
   'AppInfoScreen': (store, appearance) => s169.AppInfoScreen(store: store),
-  'PreferencesHubScreen': (store, appearance) => s170.PreferencesHubScreen(store: store, appearance: appearance),
-  'AssessmentInsightsScreen': (store, appearance) => s171.AssessmentInsightsScreen(store: store),
-  'AssessmentScreen': (store, appearance) => s172.AssessmentScreen(store: store),
-  'BookPublishingStudio': (store, appearance) => s173.BookPublishingStudio(store: store),
-  'BookReaderScreen': (store, appearance) => s174.BookReaderScreen(store: store, bookId: 'smoke_id'),
-  'CloudSyncScreen': (store, appearance) => s175.CloudSyncScreen(store: store, keys: const <String>[]),
+  'PreferencesHubScreen': (store, appearance) =>
+      s170.PreferencesHubScreen(store: store, appearance: appearance),
+  'AssessmentInsightsScreen': (store, appearance) =>
+      s171.AssessmentInsightsScreen(store: store),
+  'AssessmentScreen': (store, appearance) =>
+      s172.AssessmentScreen(store: store),
+  'BookPublishingStudio': (store, appearance) =>
+      s173.BookPublishingStudio(store: store),
+  'BookReaderScreen': (store, appearance) =>
+      s174.BookReaderScreen(store: store, bookId: 'smoke_id'),
+  'CloudSyncScreen': (store, appearance) =>
+      s175.CloudSyncScreen(store: store, keys: const <String>[]),
   'MediaStudio': (store, appearance) => s176.MediaStudio(store: store),
-  'ProgressDashboardScreen': (store, appearance) => s177.ProgressDashboardScreen(store: store),
-  'SpacedReviewScreen': (store, appearance) => s178.SpacedReviewScreen(store: store),
-  'StudyPlannerScreen': (store, appearance) => s179.StudyPlannerScreen(store: store),
+  'ProgressDashboardScreen': (store, appearance) =>
+      s177.ProgressDashboardScreen(store: store),
+  'SpacedReviewScreen': (store, appearance) =>
+      s178.SpacedReviewScreen(store: store),
+  'StudyPlannerScreen': (store, appearance) =>
+      s179.StudyPlannerScreen(store: store),
   'StudyWorkspace': (store, appearance) => s180.StudyWorkspace(store: store),
-  'UnifiedProgressScreen': (store, appearance) => s181.UnifiedProgressScreen(store: store),
+  'UnifiedProgressScreen': (store, appearance) =>
+      s181.UnifiedProgressScreen(store: store),
 };
 
 /// Errors that are expected without a configured cloud or device.
 String classify(String text) {
-  if (RegExp(r'No Firebase App|\[core/no-app\]|Firebase\.initializeApp|firebase', caseSensitive: false).hasMatch(text)) {
+  if (RegExp(
+          r'No Firebase App|\[core/no-app\]|Firebase\.initializeApp|firebase',
+          caseSensitive: false)
+      .hasMatch(text)) {
     return 'cloud';
   }
   if (text.contains('MissingPluginException')) {
@@ -435,15 +882,16 @@ void main() {
       });
       final passResults = results[pass.id] = <String, Map<String, Object>>{};
       final original = FlutterError.onError;
-      for (final entry in screens.entries.where(
-          (e) => only.isEmpty || only.split(',').contains(e.key))) {
+      for (final entry in screens.entries
+          .where((e) => only.isEmpty || only.split(',').contains(e.key))) {
         final errors = <String>[];
         final a11y = <String>[];
         FlutterError.onError = (details) {
           final where = RegExp(r'lib/[\w/]+\.dart:\d+')
               .firstMatch(details.toString())
               ?.group(0);
-          errors.add('${details.exceptionAsString()}${where == null ? '' : ' @ $where'}');
+          errors.add(
+              '${details.exceptionAsString()}${where == null ? '' : ' @ $where'}');
         };
         try {
           await tester.pumpWidget(MaterialApp(
@@ -459,7 +907,8 @@ void main() {
             ]) {
               final evaluation = await guideline.evaluate(tester);
               if (!evaluation.passed) {
-                a11y.add('$name: ${evaluation.reason?.split('\n').where((l) => l.trim().isNotEmpty).take(3).join(' | ')}');
+                a11y.add(
+                    '$name: ${evaluation.reason?.split('\n').where((l) => l.trim().isNotEmpty).take(3).join(' | ')}');
               }
             }
           }
@@ -481,17 +930,34 @@ void main() {
         passResults[entry.key] = {
           // An accessibility finding (unlabeled button, small tap target)
           // fails the pass like a layout error does.
-          'status': a11y.isNotEmpty ? 'fail' : errors.isEmpty ? 'ok' : (kinds.difference({'cloud', 'platform'}).isEmpty ? kinds.join('+') : 'fail'),
-          'errors': errors.map((e) => e.split('\n').first).toSet().take(4).toList(),
+          'status': a11y.isNotEmpty
+              ? 'fail'
+              : errors.isEmpty
+                  ? 'ok'
+                  : (kinds.difference({'cloud', 'platform'}).isEmpty
+                      ? kinds.join('+')
+                      : 'fail'),
+          'errors':
+              errors.map((e) => e.split('\n').first).toSet().take(4).toList(),
           if (pass.accessibility) 'accessibility': a11y,
         };
       }
       FlutterError.onError = original;
       Directory('build').createSync(recursive: true);
-      File(only.isEmpty ? 'build/screen_smoke.json' : 'build/screen_smoke_only.json')
-          .writeAsStringSync(const JsonEncoder.withIndent(' ').convert(results));
-      final failed = passResults.entries.where((e) => e.value['status'] == 'fail').map((e) => e.key).toList();
-      expect(failed, isEmpty, reason: failed.map((n) => '$n: ${passResults[n]!['errors']} ${passResults[n]!['accessibility'] ?? ''}').join('\n'));
+      File(only.isEmpty
+              ? 'build/screen_smoke.json'
+              : 'build/screen_smoke_only.json')
+          .writeAsStringSync(
+              const JsonEncoder.withIndent(' ').convert(results));
+      final failed = passResults.entries
+          .where((e) => e.value['status'] == 'fail')
+          .map((e) => e.key)
+          .toList();
+      expect(failed, isEmpty,
+          reason: failed
+              .map((n) =>
+                  '$n: ${passResults[n]!['errors']} ${passResults[n]!['accessibility'] ?? ''}')
+              .join('\n'));
     }, timeout: const Timeout(Duration(minutes: 30)));
   }
 }

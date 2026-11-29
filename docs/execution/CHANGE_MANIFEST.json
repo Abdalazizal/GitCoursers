@@ -3,7 +3,7 @@
   "commit": "a56709e",
   "description": "SHCA V6.205 FULL كما استُلم (نقطة الاستعادة)"
  },
- "head": "f02e2df",
+ "head": "19f0d6c",
  "phases": [
   {
    "name": "الأمر التنفيذي الأول (V6.206)",
@@ -14456,16 +14456,143 @@
     {
      "commit": "f02e2df",
      "subject": "Render every screen at phone size with large text; fix what it found"
+    },
+    {
+     "commit": "b510732",
+     "subject": "Directive 3: cloud gate, dropdowns, draft guard, featured posts, lesson summary"
+    },
+    {
+     "commit": "344af72",
+     "subject": "Directive 3 audit matrices and axis status, generated from the source and test results"
+    },
+    {
+     "commit": "19f0d6c",
+     "subject": "Assistant hub describes the new summary and practice modes; last unbounded field limited"
     }
    ],
    "files": [
+    {
+     "path": "backend/functions/academy_learning_hall_assistant_logic.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/academy_learning_hall_assistant_transaction.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/academy_learning_hall_discussion_logic.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/academy_learning_hall_discussion_transaction.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/test/academy_learning_hall_v664.test.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "docs/execution/CHANGE_MANIFEST.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_ACCESSIBILITY_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_AXES_STATUS.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_BUTTON_AUDIT_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_COMPONENT_AUDIT_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_FIELD_AUDIT_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_NAVIGATION_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_SCREEN_AUDIT_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_TECHNOLOGY_EVALUATION.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DATABASE_RELATIONS_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DESIGN_COVERAGE_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/INTEGRATION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/PERMISSIONS_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SCREEN_COMPLETION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
     {
      "path": "docs/execution/SCREEN_REVIEW.md",
      "status": "added",
      "area": "docs"
     },
     {
+     "path": "docs/execution/SYSTEMS_COMPLETION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/audit_data.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/axis_evidence.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
      "path": "docs/execution/screen_review.json",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_smoke.json",
      "status": "added",
      "area": "docs"
     },
@@ -14480,12 +14607,22 @@
      "area": "lib/app/widgets"
     },
     {
+     "path": "lib/app/widgets/discard_changes_guard.dart",
+     "status": "added",
+     "area": "lib/app/widgets"
+    },
+    {
      "path": "lib/app/widgets/horizon_motion_list.dart",
      "status": "modified",
      "area": "lib/app/widgets"
     },
     {
      "path": "lib/app/widgets/institution_visual_control_preview.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/timed_tooltip.dart",
      "status": "modified",
      "area": "lib/app/widgets"
     },
@@ -14590,6 +14727,16 @@
      "area": "lib/features/academy"
     },
     {
+     "path": "lib/features/academy/academy_learning_delivery_settings_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_learning_directory_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
      "path": "lib/features/academy/academy_learning_hall_assets_screen.dart",
      "status": "modified",
      "area": "lib/features/academy"
@@ -14600,12 +14747,32 @@
      "area": "lib/features/academy"
     },
     {
+     "path": "lib/features/academy/academy_learning_inbox_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_lesson_assets_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
      "path": "lib/features/academy/academy_lesson_studio_screen.dart",
      "status": "modified",
      "area": "lib/features/academy"
     },
     {
      "path": "lib/features/academy/academy_official_results_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_participation_wallet_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_practice_quizzes_screen.dart",
      "status": "modified",
      "area": "lib/features/academy"
     },
@@ -14625,6 +14792,36 @@
      "area": "lib/features/academy"
     },
     {
+     "path": "lib/features/academy/academy_recognition_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_recommendation_archive_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_recommendation_automation_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_recommendation_walk_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_saved_recommendations_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_training_assignments_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
      "path": "lib/features/academy/academy_unit_availability_screen.dart",
      "status": "modified",
      "area": "lib/features/academy"
@@ -14640,6 +14837,11 @@
      "area": "lib/features/academy"
     },
     {
+     "path": "lib/features/academy/academy_unit_proof_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
      "path": "lib/features/academy/academy_unit_report_screen.dart",
      "status": "modified",
      "area": "lib/features/academy"
@@ -14651,6 +14853,21 @@
     },
     {
      "path": "lib/features/academy/academy_week_control_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/assistant/assistant_hub_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/assistant/assistant_result_model.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/assistant/assistant_result_panel.dart",
      "status": "modified",
      "area": "lib/features/academy"
     },
@@ -14690,6 +14907,11 @@
      "area": "lib/features/academy"
     },
     {
+     "path": "lib/features/academy/learning_hall_assistant_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
      "path": "lib/features/academy/learning_hall_community_screen.dart",
      "status": "modified",
      "area": "lib/features/academy"
@@ -14701,6 +14923,11 @@
     },
     {
      "path": "lib/features/academy/learning_hall_insights_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_pdf_reader_screen.dart",
      "status": "modified",
      "area": "lib/features/academy"
     },
@@ -14745,6 +14972,16 @@
      "area": "lib/features/academy"
     },
     {
+     "path": "lib/features/administration/delegated_policy_backup_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/delegated_policy_restore_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
      "path": "lib/features/administration/foundation_admin_screen.dart",
      "status": "modified",
      "area": "lib/features/administration"
@@ -14765,12 +15002,22 @@
      "area": "lib/features/administration"
     },
     {
+     "path": "lib/features/administration/foundation_backfill_cleanup_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
      "path": "lib/features/administration/foundation_backfill_plan_screen.dart",
      "status": "modified",
      "area": "lib/features/administration"
     },
     {
      "path": "lib/features/administration/foundation_backup_grant_directory_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_backup_grant_history_screen.dart",
      "status": "modified",
      "area": "lib/features/administration"
     },
@@ -14810,6 +15057,16 @@
      "area": "lib/features/administration"
     },
     {
+     "path": "lib/features/administration/foundation_calendar_push_policy_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_certificate_emergency_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
      "path": "lib/features/administration/foundation_certificate_key_ring_screen.dart",
      "status": "modified",
      "area": "lib/features/administration"
@@ -14820,7 +15077,17 @@
      "area": "lib/features/administration"
     },
     {
+     "path": "lib/features/administration/foundation_enterprise_report_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
      "path": "lib/features/administration/foundation_identity_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_incident_inbox_screen.dart",
      "status": "modified",
      "area": "lib/features/administration"
     },
@@ -14840,7 +15107,32 @@
      "area": "lib/features/administration"
     },
     {
+     "path": "lib/features/administration/foundation_institution_policy_backup_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_institution_readiness_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_learning_delivery_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_my_security_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
      "path": "lib/features/administration/foundation_operations_console.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_operations_health_screen.dart",
      "status": "modified",
      "area": "lib/features/administration"
     },
@@ -14880,6 +15172,16 @@
      "area": "lib/features/administration"
     },
     {
+     "path": "lib/features/administration/foundation_recommendation_control_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recommendation_history_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
      "path": "lib/features/administration/foundation_recovery_bundle_screen.dart",
      "status": "modified",
      "area": "lib/features/administration"
@@ -14905,6 +15207,16 @@
      "area": "lib/features/administration"
     },
     {
+     "path": "lib/features/administration/foundation_report_alerts_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_archive_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
      "path": "lib/features/administration/foundation_report_delegation_directory_screen.dart",
      "status": "modified",
      "area": "lib/features/administration"
@@ -14916,6 +15228,21 @@
     },
     {
      "path": "lib/features/administration/foundation_report_delegation_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_policy_history_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_schedule_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_trash_screen.dart",
      "status": "modified",
      "area": "lib/features/administration"
     },
@@ -14945,7 +15272,17 @@
      "area": "lib/features/administration"
     },
     {
+     "path": "lib/features/administration/widgets/foundation_report_schedule_policy_panel.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
      "path": "lib/features/assessments/academy_exam_desk_screen.dart",
+     "status": "modified",
+     "area": "lib/features/assessments"
+    },
+    {
+     "path": "lib/features/assessments/academy_exam_studio_screen.dart",
      "status": "modified",
      "area": "lib/features/assessments"
     },
@@ -15115,6 +15452,11 @@
      "area": "lib/features/home"
     },
     {
+     "path": "lib/features/home/widgets/student_customization_studio.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
      "path": "lib/features/home/widgets/student_dashboard_command.dart",
      "status": "modified",
      "area": "lib/features/home"
@@ -15140,6 +15482,11 @@
      "area": "lib/features/knowledge"
     },
     {
+     "path": "lib/features/knowledge/knowledge_preferences_sync_screen.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
      "path": "lib/features/knowledge/knowledge_private_drafts_screen.dart",
      "status": "modified",
      "area": "lib/features/knowledge"
@@ -15161,6 +15508,11 @@
     },
     {
      "path": "lib/features/knowledge/widgets/document_sync_preview.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/document_table_analysis_dialog.dart",
      "status": "modified",
      "area": "lib/features/knowledge"
     },
@@ -15195,7 +15547,17 @@
      "area": "lib/features/knowledge"
     },
     {
+     "path": "lib/features/knowledge/widgets/template_condition_editor.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
      "path": "lib/features/knowledge/widgets/template_dependency_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/template_field_rule_dialog.dart",
      "status": "modified",
      "area": "lib/features/knowledge"
     },
@@ -15280,6 +15642,11 @@
      "area": "lib/features/workspace"
     },
     {
+     "path": "lib/features/workspace/cloud_sync_screen.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
      "path": "lib/features/workspace/media_studio.dart",
      "status": "modified",
      "area": "lib/features/workspace"
@@ -15305,12 +15672,57 @@
      "area": "lib/features/workspace"
     },
     {
+     "path": "test/v6207_assistant_hub_test.dart",
+     "status": "modified",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_assistant_modes_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_dialog_width_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_discard_guard_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
      "path": "test/v6207_screen_smoke_test.dart",
      "status": "added",
      "area": "test"
     },
     {
+     "path": "tool/audit/apply_cloud_gate.py",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/apply_discard_guard.py",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/apply_dropdown_expanded.py",
+     "status": "added",
+     "area": "tool"
+    },
+    {
      "path": "tool/audit/apply_text_limits.py",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/before_after.py",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/directive3_matrices.py",
      "status": "added",
      "area": "tool"
     },
@@ -15320,14 +15732,29 @@
      "area": "tool"
     },
     {
+     "path": "tool/audit/generate_matrices.py",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
      "path": "tool/audit/screen_review.py",
      "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/functional_sweep/README_AR.md",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
+     "path": "tool/functional_sweep/sweep.cjs",
+     "status": "modified",
      "area": "tool"
     }
    ],
    "summary": {
-    "added": 7,
-    "modified": 166
+    "modified": 231,
+    "added": 25
    }
   }
  ]

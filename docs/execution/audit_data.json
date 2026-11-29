@@ -1,6 +1,6 @@
 {
  "summary": {
-  "head": "f02e2df",
+  "head": "19f0d6c",
   "dart_lib_files": 885,
   "dart_test_files": 681,
   "screens": 203,
@@ -788,7 +788,7 @@
   {
    "name": "AssistantHubScreen",
    "file": "lib/features/academy/assistant/assistant_hub_screen.dart",
-   "lines": 150,
+   "lines": 156,
    "cloud": false,
    "local": true,
    "callers": [
@@ -914,7 +914,7 @@
   {
    "name": "LearningHallCommunityScreen",
    "file": "lib/features/academy/learning_hall_community_screen.dart",
-   "lines": 656,
+   "lines": 662,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1991,7 +1991,7 @@
   {
    "name": "PrivateMessagesScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "lines": 485,
+   "lines": 493,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2005,7 +2005,7 @@
   {
    "name": "_ThreadScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "lines": 485,
+   "lines": 493,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2018,7 +2018,7 @@
   {
    "name": "_ReportsScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "lines": 485,
+   "lines": 493,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2854,7 +2854,7 @@
   {
    "name": "StudyPlannerScreen",
    "file": "lib/features/workspace/study_planner_screen.dart",
-   "lines": 1086,
+   "lines": 1087,
    "cloud": false,
    "local": true,
    "callers": [
@@ -3347,7 +3347,8 @@
    "name": "LearningHallCommunityScreen",
    "file": "lib/features/academy/learning_hall_community_screen.dart",
    "uses": [
-    "AcademySnowScope/InstitutionVisualTheme"
+    "AcademySnowScope/InstitutionVisualTheme",
+    "HorizonEmptyState"
    ],
    "hardColors": 0
   },
@@ -3857,19 +3858,25 @@
   {
    "name": "PrivateMessagesScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "uses": [],
+   "uses": [
+    "HorizonEmptyState"
+   ],
    "hardColors": 0
   },
   {
    "name": "_ThreadScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "uses": [],
+   "uses": [
+    "HorizonEmptyState"
+   ],
    "hardColors": 0
   },
   {
    "name": "_ReportsScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "uses": [],
+   "uses": [
+    "HorizonEmptyState"
+   ],
    "hardColors": 0
   },
   {

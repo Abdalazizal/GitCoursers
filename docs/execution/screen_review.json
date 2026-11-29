@@ -124,6 +124,10 @@
   "findings": []
  },
  {
+  "file": "lib/app/widgets/discard_changes_guard.dart",
+  "findings": []
+ },
+ {
   "file": "lib/app/widgets/friendly_error_widget.dart",
   "findings": []
  },

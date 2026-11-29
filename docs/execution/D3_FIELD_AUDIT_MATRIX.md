@@ -5,7 +5,7 @@
 | المؤشر | العدد |
 |---|---:|
 | حقول نص (TextField/TextFormField) | 670 |
-| منها مقيّدة الطول أو للقراءة فقط | 669 |
+| منها مقيّدة الطول أو للقراءة فقط | 670 |
 | حقول بنوع لوحة مفاتيح محدد (رقمي، بريد، رابط…) | 100 |
 | حقول اختيار موحّدة `AcademySelectField` (بحث تلقائي فوق 18 خيارًا، حماية القيمة المحذوفة) | 120 |
 | قوائم `DropdownButtonFormField` (كلها `isExpanded` لمنع الفيضان) | 157 |
@@ -15,7 +15,7 @@
 | قواعد تحقق `validator` | 10 |
 | نماذج `Form` | 3 |
 
-حقول بلا حد للطول متبقية: 1 (التفاصيل في `SCREEN_REVIEW.md`).
+حقول بلا حد للطول متبقية: 0 (التفاصيل في `SCREEN_REVIEW.md`).
 
 ## لكل ملف
 
@@ -36,7 +36,7 @@
 | features/academy/academy_prerequisites_screen.dart | 11 | 11 | 0 | 0 | 8 | 0 | 0 | 4 | 0 |
 | features/academy/curriculum_import_center_screen.dart | 11 | 11 | 0 | 0 | 1 | 0 | 0 | 4 | 0 |
 | features/administration/foundation_incidents_screen.dart | 10 | 10 | 1 | 0 | 7 | 1 | 1 | 4 | 0 |
-| features/workspace/study_planner_screen.dart | 10 | 9 | 5 | 3 | 0 | 3 | 0 | 7 | 0 |
+| features/workspace/study_planner_screen.dart | 10 | 10 | 5 | 3 | 0 | 3 | 0 | 7 | 0 |
 | features/academy/domain_operations_screen.dart | 9 | 9 | 2 | 0 | 2 | 0 | 0 | 1 | 0 |
 | features/administration/foundation_operations_console.dart | 9 | 9 | 5 | 0 | 2 | 0 | 0 | 5 | 0 |
 | features/workspace/study_workspace.dart | 9 | 9 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |

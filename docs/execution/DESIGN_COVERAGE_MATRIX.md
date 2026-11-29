@@ -1,7 +1,7 @@
 # مصفوفة تغطية التصميم
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `f02e2df`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `19f0d6c`. أعد تشغيله بعد أي تعديل.
 
-- شاشات تستخدم مكونًا واحدًا على الأقل من نظام التصميم المشترك: **90 من 203**.
+- شاشات تستخدم مكونًا واحدًا على الأقل من نظام التصميم المشترك: **93 من 203**.
 - شاشات فيها ألوان ثابتة `Color(0x…)`: **13**، وهي لا تتبع إعدادات المظهر ما لم تكن ألوان علامة أو معاينة مقصودة.
 - المحرك المركزي للمظهر: `lib/app/appearance.dart` (`Appearance.theme`) مع `InstitutionVisualTheme` و`HorizonThemeExtension`.
 - الوضع الليلي والنهاري واتجاه RTL مطبّقان على مستوى `MaterialApp`.
@@ -187,7 +187,7 @@
 | LearnerDashboardScreen | HorizonPanel، HorizonSectionHeader، AcademySelectField، HorizonEmptyState |
 | LearningGraphScreen | HorizonPanel، HorizonSectionHeader، AcademySelectField، HorizonEmptyState |
 | LearningHallAssistantScreen | — |
-| LearningHallCommunityScreen | AcademySnowScope/InstitutionVisualTheme |
+| LearningHallCommunityScreen | AcademySnowScope/InstitutionVisualTheme، HorizonEmptyState |
 | LearningHallControlCenterScreen | — |
 | LearningHallInsightsScreen | — |
 | LearningHallPdfReaderScreen | AcademySnowScope/InstitutionVisualTheme |
@@ -212,7 +212,7 @@
 | PerformanceDiagnosticsScreen | HorizonPanel |
 | PerformanceIndicatorsScreen | HorizonPanel، HorizonSectionHeader، HorizonEmptyState |
 | PreferencesHubScreen | — |
-| PrivateMessagesScreen | — |
+| PrivateMessagesScreen | HorizonEmptyState |
 | ProgressDashboardScreen | — |
 | ProgressTrackingScreen | HorizonPanel، HorizonSectionHeader، HorizonEmptyState |
 | ProjectControlScreen | HorizonPanel، AcademySelectField |
@@ -229,5 +229,5 @@
 | UnifiedProgressScreen | — |
 | _IncidentHistoryScreen | — |
 | _KnowledgeAccountScreen | HorizonPanel، AcademySelectField، HorizonEmptyState |
-| _ReportsScreen | — |
-| _ThreadScreen | — |
+| _ReportsScreen | HorizonEmptyState |
+| _ThreadScreen | HorizonEmptyState |
