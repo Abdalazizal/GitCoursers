@@ -1,3 +1,4 @@
+import '../security/app_lock_gate.dart';
 import '../administration/delegated_policy_backup_screen.dart';
 import '../administration/foundation_enterprise_report_screen.dart';
 import '../administration/foundation_admin_screen.dart';
@@ -151,64 +152,69 @@ class _AuthGateState extends State<AuthGate> {
                 final role = token.data!.claims?['role'];
                 final access = AccessPolicy.authenticated(
                     role: role, emailVerified: user.emailVerified);
-                return HomeScreen(
-                    key: ValueKey(user.uid),
+                return AppLockGate(
                     store: widget.store,
-                    appearance: widget.appearance,
-                    onToggleTheme: widget.onToggleTheme,
-                    canManageSections: access.canManageSections,
-                    accountActions: [
-                      Center(
-                          child: Text(role == 'admin'
-                              ? 'مدير'
-                              : role == 'teacher'
-                                  ? 'معلم'
-                                  : 'طالب')),
-                      IconButton(
-                          tooltip: 'أمان حسابي وخصوصيتي',
-                          icon: const Icon(Icons.shield_outlined),
-                          onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                  builder: (_) =>
-                                      const FoundationMySecurityScreen()))),
-                      if (token.data!.claims?['platformRoot'] == true)
-                        IconButton(
-                            tooltip: 'إدارة النظام',
-                            icon: const Icon(Icons.admin_panel_settings),
-                            onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                    builder: (_) =>
-                                        const FoundationAdminScreen()))),
-                      if (role == 'admin' &&
-                          token.data!.claims?['platformRoot'] != true &&
-                          token.data!.claims?['institutionId'] is String)
-                        IconButton(
-                            tooltip: 'التقارير المفوضة',
-                            icon: const Icon(Icons.analytics_outlined),
-                            onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                    builder: (_) =>
-                                        FoundationEnterpriseReportScreen(
-                                            delegatedInstitution: token.data!
-                                                    .claims!['institutionId']
-                                                as String)))),
-                      if (role == 'admin' &&
-                          token.data!.claims?['platformRoot'] != true &&
-                          token.data!.claims?['institutionId'] is String)
-                        IconButton(
-                            tooltip: 'نسخ السياسات بتفويض',
-                            icon: const Icon(Icons.backup_outlined),
-                            onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                    builder: (_) => DelegatedPolicyBackupScreen(
-                                        institutionId:
-                                            token.data!.claims!['institutionId']
-                                                as String)))),
-                      IconButton(
-                          tooltip: 'خروج',
-                          onPressed: () => FirebaseAuth.instance.signOut(),
-                          icon: const Icon(Icons.logout)),
-                    ]);
+                    child: HomeScreen(
+                        key: ValueKey(user.uid),
+                        store: widget.store,
+                        appearance: widget.appearance,
+                        onToggleTheme: widget.onToggleTheme,
+                        canManageSections: access.canManageSections,
+                        accountActions: [
+                          Center(
+                              child: Text(role == 'admin'
+                                  ? 'مدير'
+                                  : role == 'teacher'
+                                      ? 'معلم'
+                                      : 'طالب')),
+                          IconButton(
+                              tooltip: 'أمان حسابي وخصوصيتي',
+                              icon: const Icon(Icons.shield_outlined),
+                              onPressed: () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          const FoundationMySecurityScreen()))),
+                          if (token.data!.claims?['platformRoot'] == true)
+                            IconButton(
+                                tooltip: 'إدارة النظام',
+                                icon: const Icon(Icons.admin_panel_settings),
+                                onPressed: () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                        builder: (_) =>
+                                            const FoundationAdminScreen()))),
+                          if (role == 'admin' &&
+                              token.data!.claims?['platformRoot'] != true &&
+                              token.data!.claims?['institutionId'] is String)
+                            IconButton(
+                                tooltip: 'التقارير المفوضة',
+                                icon: const Icon(Icons.analytics_outlined),
+                                onPressed: () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                        builder: (_) =>
+                                            FoundationEnterpriseReportScreen(
+                                                delegatedInstitution:
+                                                    token.data!.claims![
+                                                            'institutionId']
+                                                        as String)))),
+                          if (role == 'admin' &&
+                              token.data!.claims?['platformRoot'] != true &&
+                              token.data!.claims?['institutionId'] is String)
+                            IconButton(
+                                tooltip: 'نسخ السياسات بتفويض',
+                                icon: const Icon(Icons.backup_outlined),
+                                onPressed: () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                        builder: (_) =>
+                                            DelegatedPolicyBackupScreen(
+                                                institutionId:
+                                                    token.data!.claims![
+                                                            'institutionId']
+                                                        as String)))),
+                          IconButton(
+                              tooltip: 'خروج',
+                              onPressed: () => FirebaseAuth.instance.signOut(),
+                              icon: const Icon(Icons.logout)),
+                        ]));
               });
         },
       );

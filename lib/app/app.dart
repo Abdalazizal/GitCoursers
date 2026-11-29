@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import '../core/storage/local_store.dart';
+import '../features/security/app_lock_gate.dart';
 import '../features/auth/auth_gate.dart';
 import '../features/home/home_screen.dart';
 import '../core/security/academy_firebase.dart';
@@ -271,21 +272,24 @@ class _SmartHorizonsAppState extends State<SmartHorizonsApp>
                   return const _StartupLoading();
                 }
                 if (_offlineGuest && _canOpenGuest) {
-                  return HomeScreen(
+                  return AppLockGate(
                       store: snapshot.data!,
-                      appearance: _appearance!,
-                      canManageSections: AccessPolicy.offline.canManageSections,
-                      offlineMode: true,
-                      onToggleTheme: () => _appearance!.update(
-                          themeMode: _appearance!.mode == ThemeMode.dark
-                              ? ThemeMode.light
-                              : ThemeMode.dark),
-                      accountActions: [
-                        IconButton(
-                            tooltip: 'العودة إلى تسجيل الدخول',
-                            onPressed: _connectCloud,
-                            icon: const Icon(Icons.login_rounded))
-                      ]);
+                      child: HomeScreen(
+                          store: snapshot.data!,
+                          appearance: _appearance!,
+                          canManageSections:
+                              AccessPolicy.offline.canManageSections,
+                          offlineMode: true,
+                          onToggleTheme: () => _appearance!.update(
+                              themeMode: _appearance!.mode == ThemeMode.dark
+                                  ? ThemeMode.light
+                                  : ThemeMode.dark),
+                          accountActions: [
+                            IconButton(
+                                tooltip: 'العودة إلى تسجيل الدخول',
+                                onPressed: _connectCloud,
+                                icon: const Icon(Icons.login_rounded))
+                          ]));
                 }
                 if (!_firebaseReady) {
                   return SignInScreen(

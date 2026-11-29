@@ -53,8 +53,11 @@ void main() {
       'section_14_item_02': 'البريد',
       'section_14_item_03': 'الأجهزة',
       'section_14_item_04': 'الأمان',
+      'section_14_item_05': 'البصمة',
+      'section_14_item_06': 'الوجه',
       'section_14_item_07': 'الخصوصية',
       'section_14_item_08': 'الإنجازات',
+      'section_14_item_09': 'التفضيلات',
       'section_15_item_01': 'المظهر',
       'section_15_item_03': 'إمكانية الوصول',
       'section_15_item_04': 'التخزين',
@@ -118,7 +121,7 @@ void main() {
   });
 
   test('entries without a real implementation keep the generic template', () {
-    for (final id in ['section_12_item_01', 'section_14_item_05']) {
+    for (final id in ['section_12_item_01', 'section_12_item_08']) {
       expect(HomeSectionLinks.forChild(id), isNull, reason: id);
     }
   });

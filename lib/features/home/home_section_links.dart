@@ -72,6 +72,13 @@ enum LinkedScreen {
   projectSupervisorReview,
   projectShowcase,
 
+  /// App lock with the device check (`AppLockScreen`).
+  appLockFingerprint,
+  appLockFace,
+
+  /// All stored preferences in one place (`PreferencesHubScreen`).
+  preferences,
+
   /// Smart assistant entries (`AssistantHubScreen`, one focus each).
   assistant,
 
@@ -136,6 +143,9 @@ abstract final class HomeSectionLinks {
     'section_14_item_04': LinkedScreen.mySecurity, // الأمان
     'section_14_item_07': LinkedScreen.mySecurity, // الخصوصية
     'section_14_item_08': LinkedScreen.participationWallet, // الإنجازات
+    'section_14_item_05': LinkedScreen.appLockFingerprint, // البصمة
+    'section_14_item_06': LinkedScreen.appLockFace, // الوجه
+    'section_14_item_09': LinkedScreen.preferences, // التفضيلات
     // الإعدادات
     'section_15_item_01': LinkedScreen.appearance, // المظهر
     'section_15_item_03': LinkedScreen.appearance, // إمكانية الوصول

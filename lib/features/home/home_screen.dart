@@ -57,6 +57,8 @@ import '../assessments/objective_quiz_screen.dart';
 import '../assessments/academy_exam_desk_screen.dart';
 import '../settings/app_info_screen.dart';
 import '../academy/assistant/assistant_hub_screen.dart';
+import '../security/app_lock_screen.dart';
+import '../settings/preferences_hub_screen.dart';
 import '../../core/assessments/quiz_practice.dart';
 import '../academy/curriculum_studio_screen.dart';
 import '../labs/lab_workspace_screen.dart';
@@ -414,6 +416,12 @@ class _HomeScreenState extends State<HomeScreen> {
             store: widget.store, focus: ProjectFocus.supervisorReview),
         LinkedScreen.projectShowcase => ProjectTrackerScreen(
             store: widget.store, focus: ProjectFocus.showcase),
+        LinkedScreen.appLockFingerprint =>
+          AppLockScreen(store: widget.store, focus: AppLockFocus.fingerprint),
+        LinkedScreen.appLockFace =>
+          AppLockScreen(store: widget.store, focus: AppLockFocus.face),
+        LinkedScreen.preferences => PreferencesHubScreen(
+            store: widget.store, appearance: widget.appearance),
         LinkedScreen.assistant => AssistantHubScreen(
             store: widget.store,
             title: child['title'].toString(),
