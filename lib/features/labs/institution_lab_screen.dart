@@ -5,7 +5,12 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 class InstitutionLabScreen extends StatefulWidget {
-  const InstitutionLabScreen({super.key});
+  const InstitutionLabScreen({super.key, this.caller});
+
+  /// Test seam: replaces the Firebase callable client (and implies a ready
+  /// cloud). Production code never passes it.
+  final Future<Map<String, dynamic>> Function(String name,
+      [Map<String, dynamic> data])? caller;
   @override
   State<InstitutionLabScreen> createState() => _InstitutionLabScreenState();
 }
@@ -14,12 +19,13 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
   // Lazy: FirebaseFunctions throws when the cloud is not configured; created
   // eagerly, opening this screen in local mode showed a grey error box.
   late final api = FirebaseFunctions.instanceFor(region: 'us-central1');
-  bool get cloudReady => Firebase.apps.isNotEmpty;
+  bool get cloudReady => widget.caller != null || Firebase.apps.isNotEmpty;
   List<Map<String, dynamic>> items = [];
   bool busy = false;
   String message = '';
   Future<Map<String, dynamic>> call(String name,
       [Map<String, dynamic> data = const {}]) async {
+    if (widget.caller case final caller?) return caller(name, data);
     final result = await api.sessionCallable(name).call(data);
     return Map<String, dynamic>.from(result.data as Map);
   }
@@ -84,48 +90,99 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
                 ]));
   }
 
-  Future<void> design([Map<String, dynamic>? row]) async {
+  /// Asks for every design field, prefilled from [row]. Returns the payload
+  /// shared by labCreate, labUpdate and labEditTemplate, or null if cancelled.
+  Future<Map<String, dynamic>?> promptDesign(Map<String, dynamic>? row) async {
     final title =
         await input('عنوان المختبر', initial: row?['title'] as String? ?? '');
-    if (title == null || !mounted) return;
+    if (title == null || !mounted) return null;
     final description = await input('وصف المختبر',
         initial: row?['description'] as String? ?? '');
-    if (description == null || !mounted) return;
+    if (description == null || !mounted) return null;
     final steps = await input('خطوات التجربة: كل خطوة في سطر',
         initial: (row?['steps'] as List?)?.join('\n') ?? '');
-    if (steps == null || !mounted) return;
+    if (steps == null || !mounted) return null;
     final criteria = await input(
         'معايير التقييم: الاسم|الدرجة، كل معيار في سطر (المجموع 100)',
         initial: (row?['criteria'] as List?)
                 ?.map((e) => '${e['title']}|${e['points']}')
                 .join('\n') ??
             '');
-    if (criteria == null || !mounted) return;
+    if (criteria == null || !mounted) return null;
     final time =
         await input('المدة بالثواني', initial: '${row?['timeSeconds'] ?? 600}');
-    if (time == null || !mounted) return;
+    if (time == null || !mounted) return null;
     final attempts =
         await input('عدد المحاولات', initial: '${row?['attemptLimit'] ?? 3}');
-    if (attempts == null || !mounted) return;
+    if (attempts == null || !mounted) return null;
+    return {
+      'title': title,
+      'description': description,
+      'steps': steps.split('\n').where((s) => s.trim().isNotEmpty).toList(),
+      'criteria':
+          criteria.split('\n').where((s) => s.trim().isNotEmpty).map((s) {
+        final p = s.split('|');
+        return {'title': p.first, 'points': int.parse(p.last)};
+      }).toList(),
+      'timeSeconds': int.parse(time),
+      'attemptLimit': int.parse(attempts)
+    };
+  }
+
+  Future<void> design([Map<String, dynamic>? row]) async {
+    final Map<String, dynamic> data;
+    try {
+      final prompted = await promptDesign(row);
+      if (prompted == null || !mounted) return;
+      data = prompted;
+    } on FormatException {
+      setState(() => message = 'المدة والمحاولات ودرجات المعايير أرقام صحيحة');
+      return;
+    }
     await run(() async {
-      final data = <String, dynamic>{
-        'title': title,
-        'description': description,
-        'steps': steps.split('\n').where((s) => s.trim().isNotEmpty).toList(),
-        'criteria':
-            criteria.split('\n').where((s) => s.trim().isNotEmpty).map((s) {
-          final p = s.split('|');
-          return {'title': p.first, 'points': int.parse(p.last)};
-        }).toList(),
-        'timeSeconds': int.parse(time),
-        'attemptLimit': int.parse(attempts)
-      };
       if (row != null) {
         data.addAll({'id': row['id'], 'expectedRevision': row['revision']});
       }
       await call(row == null ? 'labCreate' : 'labUpdate', data);
       await load();
     });
+  }
+
+  /// Edits a private template's content (new revision; the server archives
+  /// the previous one under `versions`).
+  Future<void> editTemplate(String id) async {
+    final template = await call('labGetTemplate', {'id': id});
+    if (!mounted) return;
+    final Map<String, dynamic> data;
+    try {
+      final prompted = await promptDesign(template);
+      if (prompted == null || !mounted) return;
+      data = prompted;
+    } on FormatException {
+      setState(() => message = 'المدة والمحاولات ودرجات المعايير أرقام صحيحة');
+      return;
+    }
+    final criteriaCount = (data['criteria'] as List).length;
+    final key = await input(
+        'نموذج الإجابة: سطر لكل معيار بالترتيب ($criteriaCount)، أو اتركه فارغًا',
+        initial: (template['answerKey'] as List?)?.join('\n') ?? '');
+    if (key == null || !mounted) return;
+    final lines = key.split('\n').where((s) => s.trim().isNotEmpty).toList();
+    if (lines.isNotEmpty && lines.length != criteriaCount) {
+      setState(() => message =
+          'نموذج الإجابة يحتاج $criteriaCount سطرًا، سطرًا لكل معيار، أو يُترك فارغًا');
+      return;
+    }
+    await call('labEditTemplate', {
+      ...data,
+      'id': id,
+      'expectedRevision': template['revision'],
+      'answerKey': lines.isEmpty ? null : lines,
+    });
+    if (mounted) {
+      setState(() => message =
+          'حُفظ القالب (النسخة ${(template['revision'] as int? ?? 1) + 1})، والنسخة السابقة مؤرشفة');
+    }
   }
 
   Future<void> submissions(Map<String, dynamic> row) async {
@@ -324,6 +381,12 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       IconButton(
+                                          tooltip: 'تعديل المحتوى',
+                                          icon: const Icon(
+                                              Icons.edit_note_outlined),
+                                          onPressed: () => Navigator.pop(
+                                              ctx, {'edit': t['id']})),
+                                      IconButton(
                                           tooltip: 'إعادة تسمية',
                                           icon: const Icon(Icons.edit_outlined),
                                           onPressed: () => Navigator.pop(ctx, {
@@ -351,6 +414,10 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
         if (choice == null || !mounted) return;
         if (choice['next'] != null) {
           cursor = choice['next'] as String;
+          continue;
+        }
+        if (choice['edit'] != null) {
+          await editTemplate('${choice['edit']}');
           continue;
         }
         if (choice['rename'] != null) {

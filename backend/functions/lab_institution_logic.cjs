@@ -51,3 +51,11 @@ function editTemplate(row,uid,d){
  return {...next,answerKey:answers===null?null:answers.map(x=>str(x,2000)),revision:revision+1};
 }
 module.exports.editTemplate=editTemplate;
+
+// Full private template for its owner's editor (labGetTemplate).
+function templateView(docId,row,uid){
+ owner(row,uid);
+ return {id:id(docId),title:row.title,description:row.description,steps:row.steps,criteria:row.criteria,
+  timeSeconds:row.timeSeconds,attemptLimit:row.attemptLimit,answerKey:row.answerKey??null,revision:row.revision??1};
+}
+module.exports.templateView=templateView;

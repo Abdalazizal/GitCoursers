@@ -34,6 +34,7 @@ exports.labDeleteTemplate=wrap(true,async(db,uid,d)=>require('./lab_template_del
 
 exports.labRenameTemplate=wrap(true,async(db,uid,d)=>{const ref=templates(db,uid).doc(L.id(d.id));await db.runTransaction(async tx=>{const snap=await tx.get(ref);const row=snap.data();const patch=L.renameTemplate(row,uid,d);const revision=row.revision??1;if(!Number.isSafeInteger(revision)||revision<1||revision>=Number.MAX_SAFE_INTEGER)throw Error('conflict');tx.create(ref.collection('versions').doc(String(revision)),{...row,archivedAt:FieldValue.serverTimestamp()});tx.update(ref,{...patch,revision:revision+1});});return {ok:true};});
 
+exports.labGetTemplate=wrap(true,async(db,uid,d)=>{const snap=await templates(db,uid).doc(L.id(d.id)).get();return L.templateView(snap.id,snap.data(),uid);});
 exports.labEditTemplate=wrap(true,async(db,uid,d)=>{
  const ref=templates(db,uid).doc(L.id(d.id));
  return db.runTransaction(async tx=>{
