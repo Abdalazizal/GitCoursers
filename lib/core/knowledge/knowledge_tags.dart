@@ -61,8 +61,9 @@ class KnowledgeTags {
   static String? validateTarget(String from, String into) {
     final name = into.trim();
     if (name.isEmpty) return 'اكتب اسم الوسم الهدف';
-    if (name.length > maxTagLength)
+    if (name.length > maxTagLength) {
       return 'الوسم الهدف أطول من $maxTagLength حرفًا';
+    }
     if (SectionRecords.normalized(name) ==
         SectionRecords.normalized(from.trim())) {
       return 'الوسم الهدف هو الوسم نفسه';

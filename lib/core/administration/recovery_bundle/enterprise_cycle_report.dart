@@ -14,14 +14,16 @@ class EnterpriseArchiveSummary {
     final keys = academic
         ? {'runId', 'bundleDigest', 'fingerprint', 'records', 'assets', 'bytes'}
         : {'fingerprint', 'digest', 'records', 'bytes'};
-    if (raw is! Map || !BundleReportContract.exact(raw, keys))
+    if (raw is! Map || !BundleReportContract.exact(raw, keys)) {
       throw const FormatException('Enterprise archive fields');
+    }
     final records = BundleReportContract.count(raw['records'], 0, 6000),
         assets = academic
             ? BundleReportContract.count(raw['assets'], 0, 1200)
             : null;
-    if (assets != null && assets > records)
+    if (assets != null && assets > records) {
       throw const FormatException('Enterprise archive totals');
+    }
     return EnterpriseArchiveSummary(
         BundleReportContract.hash(raw['fingerprint']),
         BundleReportContract.hash(raw[academic ? 'bundleDigest' : 'digest']),
@@ -83,12 +85,14 @@ class EnterpriseCycleReport {
         status is! String ||
         !const {'verified', 'failed'}.contains(status) ||
         end.isBefore(start) ||
-        (status == 'verified') != (stage == 'complete'))
+        (status == 'verified') != (stage == 'complete')) {
       throw const FormatException('Enterprise cycle stages');
+    }
     final index = stages.indexOf(stage);
     if ((r['academic'] != null) != (index >= 1) ||
-        (r['policy'] != null) != (index >= 2))
+        (r['policy'] != null) != (index >= 2)) {
       throw const FormatException('Enterprise cycle state');
+    }
     return EnterpriseCycleReport._(
         BundleReportContract.run(r['runId']),
         BundleReportContract.hash(r['approval']),

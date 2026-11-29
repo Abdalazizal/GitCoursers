@@ -17,8 +17,9 @@ class AcademyCourse {
   }) {
     final byId = {for (final n in nodes) n['id'].toString(): n};
     final course = byId[courseId];
-    if (course == null || course['type'] != 'course')
+    if (course == null || course['type'] != 'course') {
       throw const FormatException('هذا العنصر ليس دورة');
+    }
     final children = <String, List<Map<String, dynamic>>>{};
     for (final n in nodes) {
       if (n['archived'] == true || n['parentId'] == null) continue;
@@ -106,8 +107,9 @@ class AcademyCourse {
         if (child['type'] == 'lesson') {
           lessons++;
           seconds += AcademyDuration.seconds(child);
-          if ((child['outcome']?.toString().trim() ?? '').isNotEmpty)
+          if ((child['outcome']?.toString().trim() ?? '').isNotEmpty) {
             withOutcome++;
+          }
         }
       }
     }

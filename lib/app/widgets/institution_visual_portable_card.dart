@@ -35,9 +35,10 @@ class _PortableState extends State<InstitutionVisualPortableCard> {
     try {
       await action();
     } catch (_) {
-      if (active)
+      if (active) {
         setState(() => message =
             'تعذر نقل المظهر؛ لم يعتمد ملف جديد. تحقق من الملف أو الحساب.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -52,10 +53,11 @@ class _PortableState extends State<InstitutionVisualPortableCard> {
         type: FileType.custom,
         allowedExtensions: ['json'],
         bytes: data);
-    if (active)
+    if (active) {
       setState(() => message = path == null
           ? 'لم يؤكد اختيار ملف التصدير.'
           : 'انتهى طلب تصدير إعدادات المظهر.');
+    }
   }
 
   Future<void> _import() async {
@@ -67,8 +69,9 @@ class _PortableState extends State<InstitutionVisualPortableCard> {
             withReadStream: true);
     if (picked == null || !active) return;
     final file = picked.files.single;
-    if (file.readStream == null)
+    if (file.readStream == null) {
       throw const FormatException('Visual file stream unavailable');
+    }
     final incoming = InstitutionVisualPortable.decode(await readBoundedFile(
         file.readStream!,
         size: file.size,
@@ -103,11 +106,13 @@ class _PortableState extends State<InstitutionVisualPortableCard> {
                       child: const Text('تطبيق'))
                 ])));
     if (approved != true || !active) return;
-    if (widget.readLocal().fingerprint != local.fingerprint)
+    if (widget.readLocal().fingerprint != local.fingerprint) {
       throw StateError('Local profile changed');
+    }
     await widget.applyLocal(widget.uid, result, local);
-    if (active)
+    if (active) {
       setState(() => message = 'تم تطبيق الحقول المختارة على الجهاز.');
+    }
   }
 
   @override

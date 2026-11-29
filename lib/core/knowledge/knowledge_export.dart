@@ -23,8 +23,9 @@ class KnowledgeExport {
 
   static String? validateSelection(List<Map<String, dynamic>> docs) {
     if (docs.isEmpty) return 'لم يُحدَّد ملخص للتصدير';
-    if (docs.length > maxSelected)
+    if (docs.length > maxSelected) {
       return 'العدد الأقصى للتصدير دفعة واحدة هو $maxSelected ملخصًا';
+    }
     return null;
   }
 

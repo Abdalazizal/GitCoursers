@@ -26,7 +26,9 @@ class _DeliveryState
     if (p['revision'] is! int ||
         p['push'] is! bool ||
         p['email'] is! bool ||
-        p['roles'] is! List) throw const FormatException('policy');
+        p['roles'] is! List) {
+      throw const FormatException('policy');
+    }
     setState(() {
       _policy = p;
       _push = p['push'] as bool;
@@ -46,7 +48,9 @@ class _DeliveryState
             'foundationLearningDeliveryReport', {'institutionId': inst});
         if (report['scope'] != 'institution_learning_delivery_aggregate_only' ||
             report['institutionId'] != inst ||
-            report['channels'] is! Map) throw const FormatException('report');
+            report['channels'] is! Map) {
+          throw const FormatException('report');
+        }
         setState(() => _report = report);
       });
   Future<void> _save() async {
@@ -58,7 +62,9 @@ class _DeliveryState
         !mounted ||
         !same ||
         inst != institution.text.trim() ||
-        !identical(old, _policy)) return;
+        !identical(old, _policy)) {
+      return;
+    }
     await run(() async {
       final result = await call('foundationLearningDeliveryPolicy', {
         'institutionId': inst,

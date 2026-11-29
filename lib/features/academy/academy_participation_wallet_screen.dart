@@ -35,7 +35,7 @@ class _WalletState extends State<AcademyParticipationWalletScreen> {
   void initState() {
     super.initState();
     _subscription = FirebaseAuth.instance.authStateChanges().listen((user) {
-      if (mounted && user?.uid != _uid)
+      if (mounted && user?.uid != _uid) {
         setState(() {
           _invalidated = true;
           _summary = null;
@@ -43,6 +43,7 @@ class _WalletState extends State<AcademyParticipationWalletScreen> {
           _events.clear();
           _cursor = null;
         });
+      }
     });
     _load(true);
   }
@@ -64,7 +65,9 @@ class _WalletState extends State<AcademyParticipationWalletScreen> {
       final token = await user.getIdTokenResult();
       if (token.claims?['institutionId'] != widget.institutionId ||
           token.claims?['role'] != 'student' ||
-          !user.emailVerified) throw StateError('access');
+          !user.emailVerified) {
+        throw StateError('access');
+      }
       await ensureAcademyAppCheck();
       final result = await FirebaseFunctions.instanceFor(region: 'us-central1')
           .sessionCallable('academyParticipationWallet')
@@ -75,8 +78,9 @@ class _WalletState extends State<AcademyParticipationWalletScreen> {
       });
       if (!mounted || !_same) return;
       final data = Map<String, dynamic>.from(result.data as Map);
-      if (data['scope'] != 'private_formative_wallet_since_v6156')
+      if (data['scope'] != 'private_formative_wallet_since_v6156') {
         throw StateError('scope');
+      }
       for (final key in [
         'points',
         'level',
@@ -86,19 +90,22 @@ class _WalletState extends State<AcademyParticipationWalletScreen> {
         'quizCount',
         'revision'
       ]) {
-        if (data[key] is! int || (data[key] as int) < 0)
+        if (data[key] is! int || (data[key] as int) < 0) {
           throw StateError('metrics');
+        }
       }
       if ((data['pointsPerLevel'] as int) < 1 ||
           (data['pointsToNext'] as int) < 1 ||
-          (data['pointsToNext'] as int) > (data['pointsPerLevel'] as int))
+          (data['pointsToNext'] as int) > (data['pointsPerLevel'] as int)) {
         throw StateError('level');
+      }
       final rows = (data['events'] as List)
           .map((row) => Map<String, dynamic>.from(row as Map))
           .toList();
       final cursor = data['nextBeforeRevision'] as int?;
-      if (!reset && _summary?['revision'] != data['revision'])
+      if (!reset && _summary?['revision'] != data['revision']) {
         throw StateError('changed');
+      }
       setState(() {
         _summary = data;
         if (reset) {
@@ -109,9 +116,10 @@ class _WalletState extends State<AcademyParticipationWalletScreen> {
         _cursor = cursor;
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _error =
             'تعذر تحميل الرصيد. حدّث الصفحة أو تحقق من الصلاحيات والاتصال.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -135,12 +143,15 @@ class _WalletState extends State<AcademyParticipationWalletScreen> {
       if (![
         'complete_receipt_aggregate_max_500',
         'complete_receipt_aggregate_max_2000'
-      ].contains(data['scope'])) throw StateError('scope');
+      ].contains(data['scope'])) {
+        throw StateError('scope');
+      }
       setState(() => _audit = data);
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _error =
             'تعذر فحص السجل. الحد الحالي 2000 إيصال، أو قد توجد مشكلة في سلامة السجل.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

@@ -123,12 +123,15 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
 
   void _onIdentity(ExamDeskIdentity? identity, {Object? error}) {
     if (!mounted ||
-        (!_waitingForAuth && identity == _identity && error == null)) return;
+        (!_waitingForAuth && identity == _identity && error == null)) {
+      return;
+    }
     final initial = _waitingForAuth;
     ++_generation;
     final picker = _directoryRoute;
-    if (picker != null && picker.isActive)
+    if (picker != null && picker.isActive) {
       picker.navigator?.removeRoute(picker);
+    }
     setState(() {
       _waitingForAuth = false;
       _identity = identity;
@@ -176,7 +179,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
     final phase = _windowAt(now);
     if (phase != _window) setState(() => _window = phase);
     if (phase == _Window.closed ||
-        (_attempt != null && _status != 'in_progress')) return;
+        (_attempt != null && _status != 'in_progress')) {
+      return;
+    }
     if (phase == _Window.before) {
       final wait = _start!.difference(now);
       _deadline = Timer(
@@ -266,8 +271,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
       false;
 
   Future<bool> _discard({bool includeBatch = false}) async {
-    if (!_edited && _reason.text.isEmpty && (!includeBatch || _batch.isEmpty))
+    if (!_edited && _reason.text.isEmpty && (!includeBatch || _batch.isEmpty)) {
       return true;
+    }
     return _confirm(
         'تغييرات غير محفوظة',
         'سيُستبدل الإدخال الحالي بالبيانات المحفوظة على الخادم.'
@@ -327,9 +333,10 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
       _formVersion++;
     });
     _trackWindow();
-    if (stale)
+    if (stale) {
       _notice(
           'تغيّر سجل الطالب على الخادم. راجع درجاته وأضف النسخة الحالية إلى الدفعة.');
+    }
   }
 
   Future<void> _open() async {
@@ -429,8 +436,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
       final response =
           await widget.cloud.invoke(_identity!, id, action, fields);
       if (!_current(generation)) return;
-      if (response['ok'] != true)
+      if (response['ok'] != true) {
         throw StateError('لم يؤكد الخادم الحفظ. حدّث السجل.');
+      }
       // The write has committed even if the following read goes offline.
       setState(() {
         if (action == 'mark') _batch.clear();
@@ -539,7 +547,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
         scores[entry.key] = score;
       }
       if (covered.length != questions.length ||
-          preview['available'] != scores.isNotEmpty) throw invalid;
+          preview['available'] != scores.isNotEmpty) {
+        throw invalid;
+      }
       setState(() => _suggestedMarks = scores);
     });
   }

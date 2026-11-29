@@ -59,11 +59,12 @@ abstract final class AcademyProgramVisualIdentity {
 
   static LinearGradient backgroundFor(ThemeData parent) {
     final prefs = parent.extension<InstitutionVisualTheme>();
-    if (prefs?.mode == 'application')
+    if (prefs?.mode == 'application') {
       return LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [parent.scaffoldBackgroundColor, parent.colorScheme.surface]);
+    }
     if (prefs?.mode != 'snow') return background;
     final o = prefs!.options;
     return LinearGradient(
@@ -85,7 +86,7 @@ abstract final class AcademyProgramVisualIdentity {
 
   static LinearGradient navigationFor(ThemeData parent) {
     final prefs = parent.extension<InstitutionVisualTheme>();
-    if (prefs?.mode == 'application')
+    if (prefs?.mode == 'application') {
       return LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
@@ -93,6 +94,7 @@ abstract final class AcademyProgramVisualIdentity {
             Color.lerp(Colors.black, parent.colorScheme.primary, .50)!,
             Color.lerp(Colors.black, parent.colorScheme.primary, .62)!
           ]);
+    }
     if (prefs?.mode != 'snow') return navGradient;
     final o = prefs!.options;
     return LinearGradient(

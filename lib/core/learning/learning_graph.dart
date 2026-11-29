@@ -20,11 +20,13 @@ class LearningGraph {
       final id = node['id']?.toString() ?? '';
       final title = node['title']?.toString().trim() ?? '';
       final level = node['level'];
-      if (id.isEmpty || byId.containsKey(id))
+      if (id.isEmpty || byId.containsKey(id)) {
         errors.add('معرّف مفقود أو مكرر: $id');
+      }
       if (title.isEmpty) errors.add('عنوان فارغ: $id');
-      if (level is! int || level < 0 || level >= levels.length)
+      if (level is! int || level < 0 || level >= levels.length) {
         errors.add('مستوى غير صالح: $id');
+      }
       byId[id] = node;
     }
     for (final node in nodes) {
@@ -39,8 +41,9 @@ class LearningGraph {
     }
     final prereqs = prerequisiteMap(nodes);
     for (final id in prereqs.keys) {
-      if (reachesPrerequisite(prereqs, id, id))
+      if (reachesPrerequisite(prereqs, id, id)) {
         errors.add('متطلبات دائرية: $id');
+      }
     }
     for (final node in nodes) {
       final id = node['id']?.toString() ?? '';
@@ -92,7 +95,9 @@ class LearningGraph {
     for (final next in prereqs[from] ?? const <String>[]) {
       if (next == target) return true;
       if (visited.add(next) &&
-          reachesPrerequisite(prereqs, next, target, visited)) return true;
+          reachesPrerequisite(prereqs, next, target, visited)) {
+        return true;
+      }
     }
     return false;
   }

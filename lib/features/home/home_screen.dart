@@ -119,14 +119,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
-    if (defaultTargetPlatform == TargetPlatform.android)
+    if (defaultTargetPlatform == TargetPlatform.android) {
       _shortcutChannel.setMethodCallHandler(null);
+    }
     super.dispose();
   }
 
   Future<dynamic> _onLauncherCall(MethodCall call) async {
-    if (call.method == 'opened')
+    if (call.method == 'opened') {
       _openLauncherShortcut(HomeLaunchShortcut.validId(call.arguments));
+    }
     return null;
   }
 
@@ -274,8 +276,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('تفعيل الإدارة المحلية'))
                 ]));
-    if (confirmed == true && mounted)
+    if (confirmed == true && mounted) {
       setState(() => _localCatalogEditing = true);
+    }
   }
 
   /// Refresh reads the actual catalogue and reports success only after it
@@ -477,8 +480,9 @@ class _HomeScreenState extends State<HomeScreen> {
       _openingChild = false;
       if (mounted &&
           HomeNavigationPolicy.needsCatalogReload(
-              catalogBefore, widget.store.read(SectionRepository.key)))
+              catalogBefore, widget.store.read(SectionRepository.key))) {
         reload();
+      }
     }
   }
 
@@ -501,9 +505,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: SelectableText(
                             'تعذر تحميل الأقسام، ويمكن إعادة المحاولة دون حذف البيانات: ${snapshot.error}'))));
           }
-          if (!snapshot.hasData)
+          if (!snapshot.hasData) {
             return const Scaffold(
                 body: Center(child: CircularProgressIndicator()));
+          }
           _lastSections = _catalogCache.visible(snapshot.data!);
           final sections = _lastSections;
           if (sections.isEmpty) {
@@ -903,15 +908,17 @@ class _HomeScreenState extends State<HomeScreen> {
                               }
                               break;
                             case 'add':
-                              if (_mayEditCatalog)
+                              if (_mayEditCatalog) {
                                 await _addSection(snapshot.data!);
+                              }
                               break;
                           }
                           if (mounted &&
                               HomeNavigationPolicy.needsCatalogReload(
                                   catalogBefore,
-                                  widget.store.read(SectionRepository.key)))
+                                  widget.store.read(SectionRepository.key))) {
                             reload();
+                          }
                         },
                         itemBuilder: (_) => [
                           AcademyPremiumMenu.section<String>(
@@ -1037,13 +1044,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SingleActivator(LogicalKeyboardKey.home, alt: true):
                           _goHome,
                       const SingleActivator(LogicalKeyboardKey.escape): () {
-                        if (selected['id'] != HomeHub.sectionId)
+                        if (selected['id'] != HomeHub.sectionId) {
                           _backToPreviousSection();
+                        }
                       },
                       const SingleActivator(LogicalKeyboardKey.arrowLeft,
                           alt: true): () {
-                        if (selected['id'] != HomeHub.sectionId)
+                        if (selected['id'] != HomeHub.sectionId) {
                           _backToPreviousSection();
+                        }
                       },
                     },
                     child: Focus(

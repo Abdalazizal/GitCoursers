@@ -53,16 +53,20 @@ class BookRestorer {
         body.writeln(trimmed);
       }
     }
-    if (chapters.isEmpty)
+    if (chapters.isEmpty) {
       warnings.add('لم تُكتشف عناوين فصول واضحة؛ راجع التقسيم يدوياً.');
-    if (normalized.contains('�'))
+    }
+    if (normalized.contains('�')) {
       warnings
           .add('النص يحتوي رموزاً تالفة؛ قد يحتاج إلى مراجعة المصدر أو OCR.');
-    if (normalized.length > 100000)
+    }
+    if (normalized.length > 100000) {
       warnings.add('الكتاب كبير؛ راجع المعاينة والأداء قبل الحفظ.');
+    }
     final output = StringBuffer('# ${_escapeHeading(cleanTitle)}\n\n');
-    if (author.trim().isNotEmpty)
+    if (author.trim().isNotEmpty) {
       output.writeln('**المؤلف:** ${author.trim()}\n');
+    }
     output.writeln(
         '> نسخة منسقة آلياً بقواعد محلية. لا تدقيق علمي ولا تصحيح للنص الأصلي.\n');
     if (chapters.isNotEmpty) {

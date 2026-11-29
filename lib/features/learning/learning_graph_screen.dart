@@ -117,11 +117,12 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
           before: progress,
           nodeId: id,
           status: status);
-      if (mounted)
+      if (mounted) {
         setState(() {
           progress = updated;
           error = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => error = 'تعذر حفظ التقدم: $e');
     }
@@ -152,11 +153,12 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
     if (approved != true) return;
     try {
       await widget.store.writeRecords(StudyPlan.key, draft);
-      if (mounted)
+      if (mounted) {
         setState(() {
           plan = draft;
           error = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => error = 'فشل حفظ الخطة: $e');
     }
@@ -168,11 +170,12 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
       final sessions = widget.store.readRecords(StudyPlanner.sessionsKey);
       final synced = PlanSessionSync.reconcile(current, sessions);
       await widget.store.writeRecords(StudyPlan.key, synced);
-      if (mounted)
+      if (mounted) {
         setState(() {
           plan = synced;
           error = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => error = 'تعذر تحديث تقدم الخطة: $e');
     }
@@ -187,11 +190,12 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
         .toList();
     try {
       await widget.store.writeRecords(StudyPlan.key, updated);
-      if (mounted)
+      if (mounted) {
         setState(() {
           plan = updated;
           error = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => error = 'فشل حفظ الإنجاز: $e');
     }
@@ -231,11 +235,12 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
             nodeId: id,
             status: 2);
       }
-      if (mounted)
+      if (mounted) {
         setState(() {
           progress = next;
           error = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => error = 'تعذر تحديث تقدم الدروس: $e');
     }
@@ -798,8 +803,9 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
                               },
                               enabled: !readOnly,
                               onChanged: (v) {
-                                if (v != null)
+                                if (v != null) {
                                   updateProgress(n['id'].toString(), v);
+                                }
                               })),
                       IconButton(
                           onPressed: readOnly ? null : () => delete(n),

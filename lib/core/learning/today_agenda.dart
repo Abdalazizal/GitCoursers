@@ -13,8 +13,9 @@ class TodayAgenda {
     final tomorrow = day.add(const Duration(days: 1));
     final items = <Map<String, dynamic>>[];
     for (final session in sessions) {
-      if (!StudyPlanner.validSession(session) || session['done'] == true)
+      if (!StudyPlanner.validSession(session) || session['done'] == true) {
         continue;
+      }
       final start = StudyPlanner.parseTime(session['startsAt'])!;
       if (start.isBefore(day) || !start.isBefore(tomorrow)) continue;
       items.add({...session, 'conflict': false});

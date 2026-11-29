@@ -20,8 +20,9 @@ class AcademyVerifiedAnalyticsReport {
   static AcademyVerifiedAnalyticsReport parse(
       dynamic input, String expectedInstitution,
       {DateTime? now}) {
-    if (input is! Map)
+    if (input is! Map) {
       throw const FormatException('استجابة الدليل الخادمي غير صالحة');
+    }
     final data = Map<String, dynamic>.from(input);
     final receivedAt = DateTime.tryParse(data['asOf']?.toString() ?? '');
     final age = receivedAt == null
@@ -66,8 +67,9 @@ class AcademyVerifiedAnalyticsReport {
           throw const FormatException('تسرب إحصاءات مجموعة محجوبة');
         }
         if (row['status'] == 'available') {
-          if (metrics is! Map)
+          if (metrics is! Map) {
             throw const FormatException('قيم المؤشر غير صالحة');
+          }
           final m = Map<String, dynamic>.from(metrics);
           for (final key in [
             'students',

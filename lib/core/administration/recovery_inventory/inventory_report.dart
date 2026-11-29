@@ -27,8 +27,9 @@ class RecoveryInventoryReport {
       entries.where((e) => e.decision == 'review_candidate').length;
   factory RecoveryInventoryReport.parse(
       List<int> bytes, String expectedInstitution) {
-    if (bytes.length > maxBytes)
+    if (bytes.length > maxBytes) {
       throw const FormatException('report too large');
+    }
     final raw = jsonDecode(utf8.decode(bytes));
     if (raw is! Map<String, dynamic> ||
         raw['scope'] != 'academic_archive_inventory_read_only' ||
@@ -36,8 +37,9 @@ class RecoveryInventoryReport {
         !RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(expectedInstitution) ||
         RegExp(r'^__.*__$').hasMatch(expectedInstitution) ||
         raw['deleted'] != 0 ||
-        raw['dateBasis'] != 'unauthenticated_filename_utc_day')
+        raw['dateBasis'] != 'unauthenticated_filename_utc_day') {
       throw const FormatException('invalid scope');
+    }
     final project = raw['sourceProject'],
         hold = raw['hold'],
         policy = raw['policy'],
@@ -51,21 +53,25 @@ class RecoveryInventoryReport {
         items.length > 500 ||
         ignored is! int ||
         ignored < 0 ||
-        ignored + items.length > 500)
+        ignored + items.length > 500) {
       throw const FormatException('invalid report');
+    }
     final keep = policy['keep'], days = policy['days'];
     if (keep is! int ||
         keep < 2 ||
         keep > 100 ||
         days is! int ||
         days < 1 ||
-        days > 3650) throw const FormatException('invalid policy');
+        days > 3650) {
+      throw const FormatException('invalid policy');
+    }
     final entries = items
         .map((e) => RecoveryInventoryEntry.fromJson(
             Map<String, dynamic>.from(e as Map)))
         .toList(growable: false);
-    if (entries.map((e) => e.name).toSet().length != entries.length)
+    if (entries.map((e) => e.name).toSet().length != entries.length) {
       throw const FormatException('duplicate name');
+    }
     final r = RecoveryInventoryReport(
         institutionId: expectedInstitution,
         sourceProject: project,
@@ -84,17 +90,20 @@ class RecoveryInventoryReport {
         raw['unverified'] != r.unverified ||
         raw['reviewCandidates'] != r.candidates ||
         (hold && r.candidates != 0) ||
-        (!hold && r.unverified != 0))
+        (!hold && r.unverified != 0)) {
       throw const FormatException('inconsistent counts');
-    if (r.coverage != null && r.coverage!.verifiedDays > r.verified)
+    }
+    if (r.coverage != null && r.coverage!.verifiedDays > r.verified) {
       throw const FormatException('inconsistent coverage');
+    }
     final skipped = entries.where((e) => e.status == 'budget_exceeded').length;
     if ((r.budget == null && skipped != 0) ||
         (r.budget != null &&
             (r.budget!.skipped != skipped ||
                 r.budget!.attempted < r.verified ||
-                r.budget!.attempted + skipped > entries.length)))
+                r.budget!.attempted + skipped > entries.length))) {
       throw const FormatException('inconsistent budget');
+    }
     return r;
   }
 }

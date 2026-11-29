@@ -8,8 +8,9 @@ class PerformanceSkillTrends {
     String track = 'all',
     int count = 8,
   }) {
-    if (!end.isAfter(start) || count < 1 || count > 48)
+    if (!end.isAfter(start) || count < 1 || count > 48) {
       throw ArgumentError('Invalid window or count');
+    }
     final rows = List.generate(
         count,
         (i) => <String, dynamic>{

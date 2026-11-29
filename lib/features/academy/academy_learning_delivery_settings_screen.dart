@@ -64,21 +64,23 @@ class _SettingsState extends State<AcademyLearningDeliverySettingsScreen> {
     try {
       await work();
     } catch (_) {
-      if (_active)
+      if (_active) {
         setState(
             () => _error = 'تعذر إتمام العملية؛ حدّث الإعدادات وحاول مجددًا.');
+      }
     } finally {
       if (_active) setState(() => _busy = false);
     }
   }
 
   void _apply(LearningDeliveryPreferences p) {
-    if (_active)
+    if (_active) {
       setState(() {
         _preferences = p;
         _push = p.push;
         _email = p.email;
       });
+    }
   }
 
   Future<void> _load() async => _run(() async {

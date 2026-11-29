@@ -80,12 +80,15 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
     if (detail.contains('inactive') || detail.contains('archived')) {
       return 'لم يعد أحد الأسئلة نشطًا. حدّث اختيارك قبل الإضافة.';
     }
-    if (detail.contains('outcome'))
+    if (detail.contains('outcome')) {
       return 'اختر ناتج تعلم واحدًا على الأقل للسؤال.';
-    if (detail.contains('permission'))
+    }
+    if (detail.contains('permission')) {
       return 'تعذّر التحقق من صلاحيتك في هذا القسم.';
-    if (detail.contains('unavailable'))
+    }
+    if (detail.contains('unavailable')) {
       return 'تعذّر الاتصال ببنك القسم. أعد المحاولة.';
+    }
     return 'تعذّر إتمام العملية. $detail';
   }
 
@@ -150,11 +153,12 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
       if (!mounted) return;
       _notice(message);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _error = _message(e);
           _retryAppend = false;
         });
+      }
       return;
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -273,7 +277,9 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
           raw.length !=
               (quotas?.values.fold<int>(0, (a, b) => a + b) ??
                   randomCount ??
-                  ids.length)) throw const FormatException('اختيار غير مكتمل.');
+                  ids.length)) {
+        throw const FormatException('اختيار غير مكتمل.');
+      }
       final questions = <_Row>[];
       final seen = <String>{};
       for (final value in raw) {
@@ -297,16 +303,18 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
           actual[k] = (actual[k] ?? 0) + 1;
         }
         if (actual.keys.any((k) => !quotas.containsKey(k)) ||
-            quotas.entries.any((e) => (actual[e.key] ?? 0) != e.value))
+            quotas.entries.any((e) => (actual[e.key] ?? 0) != e.value)) {
           throw const FormatException('توزيع الأسئلة غير مطابق.');
+        }
       }
       Navigator.of(context).pop(questions);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _error = _message(e);
           _retryAppend = false;
         });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -405,8 +413,9 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
         ],
       });
       final rows = data['distribution'];
-      if (rows is! List || rows.length != labels.length)
+      if (rows is! List || rows.length != labels.length) {
         throw const FormatException('معاينة غير مكتملة.');
+      }
       final seen = <String>{};
       var total = 0;
       var feasible = true;
@@ -431,15 +440,17 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
         total += requested;
         if (shortage > 0) feasible = false;
       }
-      if (data['requested'] != total || data['feasible'] != feasible)
+      if (data['requested'] != total || data['feasible'] != feasible) {
         throw const FormatException('ملخص المعاينة غير متطابق.');
+      }
       preview = Map<String, dynamic>.from(data);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _error = _message(e);
           _retryAppend = false;
         });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

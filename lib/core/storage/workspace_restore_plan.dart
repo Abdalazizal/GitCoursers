@@ -21,8 +21,9 @@ class WorkspaceRestorePlan {
   factory WorkspaceRestorePlan.inspect(
       Map<String, List<Map<String, dynamic>>> replacement,
       Map<String, String?> before) {
-    if (replacement.keys.any((k) => !before.containsKey(k)))
+    if (replacement.keys.any((k) => !before.containsKey(k))) {
       throw const FormatException('Missing restore baseline');
+    }
     final local = <String, List<Map<String, dynamic>>>{};
     for (final key in replacement.keys) {
       final raw = before[key];
@@ -31,8 +32,9 @@ class WorkspaceRestorePlan {
       final rows =
           value.map((e) => Map<String, dynamic>.from(e as Map)).toList();
       if (WorkspaceBackupCodec.legacyIdlessSettings.contains(key)) {
-        if (rows.length > 1)
+        if (rows.length > 1) {
           throw const FormatException('Invalid settings baseline');
+        }
         for (final r in rows) {
           r['id'] ??= 'settings';
         }

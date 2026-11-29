@@ -170,12 +170,13 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
     }
     try {
       await widget.store.writeRecords(key, next);
-      if (mounted)
+      if (mounted) {
         setState(() {
           books = next;
           editingId = id;
           status = 'تم حفظ الكتاب والأصل النصي محلياً.';
         });
+      }
     } catch (e) {
       message('فشل الحفظ: $e');
     }

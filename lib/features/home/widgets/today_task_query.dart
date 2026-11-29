@@ -30,14 +30,19 @@ class TodayTaskQuery {
       final done = row['done'] == true;
       if (status == 'done' && !done) return false;
       if (status == 'pending' && done) return false;
-      if (priority != 'all' && (row['priority'] ?? 'normal') != priority)
+      if (priority != 'all' && (row['priority'] ?? 'normal') != priority) {
         return false;
+      }
       final date = taskDay(row);
       if (timeScope == 'overdue' &&
-          (done || date == null || !date.isBefore(midnight))) return false;
+          (done || date == null || !date.isBefore(midnight))) {
+        return false;
+      }
       if (timeScope == 'today' && date != midnight) return false;
       if (timeScope == 'upcoming' &&
-          (done || date == null || !date.isAfter(midnight))) return false;
+          (done || date == null || !date.isAfter(midnight))) {
+        return false;
+      }
       if (term.isEmpty) return true;
       return '${row['title'] ?? ''} ${row['notes'] ?? ''} ${row['nodeId'] ?? ''}'
           .toLowerCase()

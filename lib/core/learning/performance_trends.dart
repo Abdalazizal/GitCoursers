@@ -38,7 +38,9 @@ class PerformanceTrends {
             correct is! int ||
             total <= 0 ||
             correct < 0 ||
-            correct > total) continue;
+            correct > total) {
+          continue;
+        }
         final pair = totals.putIfAbsent(entry.key.toString(), () => [0, 0]);
         pair[0] += correct;
         pair[1] += total;

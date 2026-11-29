@@ -135,8 +135,9 @@ class _SyncState extends State<KnowledgePreferencesSyncScreen>
       // Validate the union on-device before any cloud write. This detects
       // incompatible legacy payloads, duplicate/conflicting IDs and limits.
       remote.addTo(local);
-      if (!visible || !localUnchanged(raw, view))
+      if (!visible || !localUnchanged(raw, view)) {
         throw const FormatException('Local state changed');
+      }
       final result = await api
           .sessionCallable('knowledgeMergePreferences')
           .call({
@@ -146,8 +147,9 @@ class _SyncState extends State<KnowledgePreferencesSyncScreen>
       });
       if (!same) return;
       final merged = KnowledgePreferencesSnapshot.parse(result.data);
-      if (!localUnchanged(raw, view))
+      if (!localUnchanged(raw, view)) {
         throw const FormatException('Local state changed after cloud commit');
+      }
       final next = merged.addTo(local);
       if (next.length != local.length) {
         // The store captures account-scoped keys synchronously. Its write queue
@@ -203,8 +205,9 @@ class _SyncState extends State<KnowledgePreferencesSyncScreen>
       final remote = KnowledgePreferencesSnapshot.parse(response.data);
       if (!visible ||
           widget.store.read(KnowledgeTemplates.key) != raw ||
-          widget.store.read(KnowledgeTemplates.viewKey) != view)
+          widget.store.read(KnowledgeTemplates.viewKey) != view) {
         throw const FormatException('Local state changed');
+      }
       final input = <String, dynamic>{
         'payload': payload,
         'expectedRevision': remote.revision,
@@ -221,8 +224,9 @@ class _SyncState extends State<KnowledgePreferencesSyncScreen>
           viewChoice: viewChoice);
       if (!visible ||
           widget.store.read(KnowledgeTemplates.key) != raw ||
-          widget.store.read(KnowledgeTemplates.viewKey) != view)
+          widget.store.read(KnowledgeTemplates.viewKey) != view) {
         throw const FormatException('Local state changed');
+      }
       setState(() {
         preview = plan;
         previewInput = input;
@@ -249,8 +253,9 @@ class _SyncState extends State<KnowledgePreferencesSyncScreen>
 
   Future<void> applyResolution() async {
     final plan = preview, input = previewInput;
-    if (!visible || busy || coordinator.busy || plan == null || input == null)
+    if (!visible || busy || coordinator.busy || plan == null || input == null) {
       return;
+    }
     if (!previewCurrent) {
       setState(() {
         clearPreview();
@@ -268,8 +273,9 @@ class _SyncState extends State<KnowledgePreferencesSyncScreen>
           .call({...input, 'token': plan.token});
       if (!same) return;
       final committed = plan.verifyCommit(response.data);
-      if (!previewCurrent)
+      if (!previewCurrent) {
         throw const FormatException('Local state changed after cloud commit');
+      }
       await widget.store.writeKnowledgePreferences(
           uid: widget.uid,
           catalog: jsonEncode(committed.templates),
@@ -353,9 +359,10 @@ class _SyncState extends State<KnowledgePreferencesSyncScreen>
                                             widget.uid, v);
                                         if (same) setState(() => appAuto = v);
                                       } catch (_) {
-                                        if (same)
+                                        if (same) {
                                           setState(() => status =
                                               'تعذر تغيير إعداد المزامنة.');
+                                        }
                                       }
                                     }),
                           FilledButton.icon(
@@ -388,13 +395,14 @@ class _SyncState extends State<KnowledgePreferencesSyncScreen>
                               onChanged: !same || busy
                                   ? null
                                   : (value) {
-                                      if (value != null)
+                                      if (value != null) {
                                         setState(() {
                                           viewChoice = value;
                                           clearPreview();
                                           status =
                                               'اختر المعاينة للتحقق من الإعداد الجديد.';
                                         });
+                                      }
                                     },
                               items: const [
                                 DropdownMenuItem(

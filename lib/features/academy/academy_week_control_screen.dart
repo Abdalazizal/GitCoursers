@@ -94,8 +94,9 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
       .toList();
 
   Future<void> _load() async {
-    if (_busy || _inst == null || (!_staff && _cohort.text.trim().isEmpty))
+    if (_busy || _inst == null || (!_staff && _cohort.text.trim().isEmpty)) {
       return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -683,8 +684,9 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'الأسبوع غير متاح أو يحتاج مراجعة: $e');
+      }
     }
   }
 

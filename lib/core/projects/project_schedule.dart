@@ -57,8 +57,9 @@ class ProjectSchedule {
     for (final p in open.values) {
       final pid = p['id'].toString();
       final day = _localDay(p['dueUtc']);
-      if (day != null)
+      if (day != null) {
         add('project', 'project-$pid', p['title'].toString(), day);
+      }
       for (final m in (p['milestones'] as List? ?? const [])) {
         if (m is! Map || m['done'] == true) continue;
         final parsed = ProjectWorkflow.parseDate(m['due']?.toString() ?? '');
@@ -72,8 +73,9 @@ class ProjectSchedule {
       final p = open[t['projectId']?.toString()];
       if (p == null) continue;
       final day = _localDay(t['dueUtc']);
-      if (day != null)
+      if (day != null) {
         add('task', 'task-${t['id']}', t['title'].toString(), day);
+      }
     }
     out.sort((a, b) {
       final byDay = _dayIndex(a['day'] as DateTime)

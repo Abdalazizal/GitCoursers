@@ -14,8 +14,9 @@ class KnowledgeSharePage {
     for (final item in raw['items'] as List) {
       if (item is! Map ||
           item['id'] is! String ||
-          !ids.add(item['id'] as String))
+          !ids.add(item['id'] as String)) {
         throw const FormatException('Invalid share item');
+      }
       rows.add(Map<String, dynamic>.from(item));
     }
     if (rows.length > 50) throw const FormatException('Invalid page size');

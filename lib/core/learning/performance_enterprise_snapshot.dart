@@ -80,8 +80,9 @@ class PerformanceEnterpriseSnapshot {
     required DateTime end,
     int count = 8,
   }) {
-    if (!end.isAfter(start) || count < 1 || count > 48)
+    if (!end.isAfter(start) || count < 1 || count > 48) {
       throw ArgumentError('Invalid buckets');
+    }
     final span = end.microsecondsSinceEpoch - start.microsecondsSinceEpoch;
     final rows = List.generate(
         count, (_) => {'tasks': 0, 'lessons': 0, 'assessments': 0});

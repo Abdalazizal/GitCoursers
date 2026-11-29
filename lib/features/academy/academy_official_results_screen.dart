@@ -43,11 +43,12 @@ class _AcademyOfficialResultsScreenState
     try {
       final identity = await _api.identity();
       final rows = await _api.queue();
-      if (mounted)
+      if (mounted) {
         setState(() {
           _role = identity.role;
           _records = rows;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => _error = '$e');
     } finally {
@@ -365,12 +366,14 @@ class _AcademyOfficialResultsScreenState
                                           completedAt.text.trim();
                                     }
                                   }
-                                  if (mode != 'initial')
+                                  if (mode != 'initial') {
                                     fields['reason'] = reason.text.trim();
+                                  }
                                   final ok =
                                       await _act(() => _api.saveDraft(fields));
-                                  if (ok && dialogContext.mounted)
+                                  if (ok && dialogContext.mounted) {
                                     Navigator.pop(dialogContext);
+                                  }
                                   if (ok) await _reload();
                                 },
                           child: const Text('حفظ مسودة على الخادم')),

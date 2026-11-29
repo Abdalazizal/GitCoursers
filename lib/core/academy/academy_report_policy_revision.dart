@@ -41,8 +41,9 @@ class AcademyReportPolicyRevision {
         (c['minuteOfDayUtc'] != null &&
             (c['minuteOfDayUtc'] is! int ||
                 c['minuteOfDayUtc'] < 0 ||
-                c['minuteOfDayUtc'] >= 1440)))
+                c['minuteOfDayUtc'] >= 1440))) {
       throw const FormatException('report policy revision');
+    }
     return AcademyReportPolicyRevision._(
         r['revision'] as int,
         r['atMs'] as int,
@@ -68,19 +69,22 @@ class AcademyReportPolicyRevisionPage {
         d['days'] != days ||
         d['items'] is! List ||
         (d['nextCursor'] != null &&
-            (d['nextCursor'] is! int || d['nextCursor'] < 1)))
+            (d['nextCursor'] is! int || d['nextCursor'] < 1))) {
       throw const FormatException('policy revision page');
+    }
     final rows = (d['items'] as List)
         .map((r) => AcademyReportPolicyRevision.parse(r as Map, inst, days))
         .toList();
     if (rows.length > 20 ||
         rows.map((r) => r.revision).toSet().length != rows.length ||
         d['nextCursor'] != null &&
-            (rows.isEmpty || rows.last.revision != d['nextCursor']))
+            (rows.isEmpty || rows.last.revision != d['nextCursor'])) {
       throw const FormatException('policy revision page');
+    }
     for (var i = 1; i < rows.length; i++) {
-      if (rows[i].revision >= rows[i - 1].revision)
+      if (rows[i].revision >= rows[i - 1].revision) {
         throw const FormatException('policy revision order');
+      }
     }
     return AcademyReportPolicyRevisionPage._(
         List.unmodifiable(rows), d['nextCursor'] as int?);

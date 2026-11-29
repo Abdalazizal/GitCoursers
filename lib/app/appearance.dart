@@ -346,7 +346,9 @@ class Appearance extends ChangeNotifier {
       if (name is! String ||
           name.trim().isEmpty ||
           name.length > 40 ||
-          entry.value is! Map) continue;
+          entry.value is! Map) {
+        continue;
+      }
       final palette = entry.value as Map;
       final seed = palette['seed'];
       final font = palette['fontScale'];
@@ -369,8 +371,10 @@ class Appearance extends ChangeNotifier {
       var bad = false;
       for (final field in colors) {
         final value = palette[field];
-        if (value != null && (value is! int || value < 0 || value > 0xFFFFFFFF))
+        if (value != null &&
+            (value is! int || value < 0 || value > 0xFFFFFFFF)) {
           bad = true;
+        }
       }
       if (bad) continue;
       results[name] = <String, dynamic>{
@@ -438,8 +442,9 @@ class Appearance extends ChangeNotifier {
       institutionOptions = InstitutionVisualOptions.read(
           store.read(InstitutionVisualOptions.storageKey));
       final institutional = store.read('institution_visual_mode_v1');
-      if (InstitutionVisualTheme.modes.contains(institutional))
+      if (InstitutionVisualTheme.modes.contains(institutional)) {
         institutionVisualMode = institutional!;
+      }
       String? raw = store.read('appearance_v1');
       try {
         final snapshots = store.readRecords(HomeThemeBackup.key);
@@ -565,10 +570,12 @@ class Appearance extends ChangeNotifier {
   }
 
   Future<void> updateInstitutionVisualMode(String mode) async {
-    if (!InstitutionVisualTheme.modes.contains(mode))
+    if (!InstitutionVisualTheme.modes.contains(mode)) {
       throw const FormatException('نمط غير معروف');
-    if (_savingInstitutionOptions)
+    }
+    if (_savingInstitutionOptions) {
       throw StateError('institution appearance busy');
+    }
     _savingInstitutionOptions = true;
     try {
       await store.write('institution_visual_mode_v1', mode);
@@ -580,8 +587,9 @@ class Appearance extends ChangeNotifier {
   }
 
   Future<void> updateInstitutionOptions(InstitutionVisualOptions next) async {
-    if (_savingInstitutionOptions)
+    if (_savingInstitutionOptions) {
       throw StateError('institution appearance busy');
+    }
     final raw = next.encode();
     _savingInstitutionOptions = true;
     try {
@@ -599,8 +607,9 @@ class Appearance extends ChangeNotifier {
       InstitutionVisualProfile next, InstitutionVisualProfile expected) async {
     if (_savingInstitutionOptions ||
         store.activeAccount != uid ||
-        institutionProfile.fingerprint != expected.fingerprint)
+        institutionProfile.fingerprint != expected.fingerprint) {
       throw StateError('institution appearance changed');
+    }
     next.toJson();
     _savingInstitutionOptions = true;
     try {
@@ -611,8 +620,9 @@ class Appearance extends ChangeNotifier {
               ? modeRaw!
               : 'application',
           InstitutionVisualOptions.read(optionsRaw));
-      if (stored.fingerprint != expected.fingerprint)
+      if (stored.fingerprint != expected.fingerprint) {
         throw StateError('institution appearance changed');
+      }
       await store.writeInstitutionVisualProfile(
           uid: uid,
           mode: next.mode,
@@ -1562,17 +1572,19 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
                         try {
                           await a.applyDesign('الآفاق الثلجي الشامل');
                           await a.updateInstitutionVisualMode('application');
-                          if (context.mounted)
+                          if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                     content: Text(
                                         'تم تطبيق الهوية الثلجية وتوحيد المظهر المؤسسي')));
+                          }
                         } catch (_) {
-                          if (context.mounted)
+                          if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                     content: Text(
                                         'تعذر إكمال تطبيق الهوية؛ تحقق من المظهر الحالي')));
+                          }
                         }
                       },
                       icon: const Icon(Icons.ac_unit_rounded),
@@ -1749,11 +1761,12 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
                                                   .updateInstitutionVisualMode(
                                                       item.$1);
                                             } catch (_) {
-                                              if (context.mounted)
+                                              if (context.mounted) {
                                                 ScaffoldMessenger.of(context)
                                                     .showSnackBar(const SnackBar(
                                                         content: Text(
                                                             'تعذر حفظ المظهر المؤسسي')));
+                                              }
                                             }
                                           })
                                   ]),
@@ -1853,8 +1866,9 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
                                       await a.applyNamedTheme(name);
                                       if (mounted) _syncFields();
                                     }
-                                    if (choice == 'delete')
+                                    if (choice == 'delete') {
                                       await _deleteNamedTheme(name);
+                                    }
                                   },
                                   itemBuilder: (_) => [
                                         AcademyPremiumMenu.action<String>(

@@ -59,8 +59,9 @@ class SectionRepository {
             .map((item) => Map<String, dynamic>.from(item as Map))
             .toList());
     final migrationIssues = check(migrated);
-    if (migrationIssues.isNotEmpty)
+    if (migrationIssues.isNotEmpty) {
       throw FormatException(migrationIssues.first);
+    }
     try {
       // Compare-and-set protects custom edits made between loading and the
       // migration write. Never replace a newer catalog silently.

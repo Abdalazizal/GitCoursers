@@ -32,8 +32,9 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
   Future<void> _init() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يلزم تسجيل دخول موثّق');
+      }
       final token = await user.getIdTokenResult();
       final inst = token.claims?['institutionId'];
       if (token.claims?['role'] != 'student' ||
@@ -54,11 +55,13 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
   }
 
   Future<Map<String, dynamic>> _call(String action, {int? revision}) async {
-    if (_inst == null || _cohort == null || _unit == null)
+    if (_inst == null || _cohort == null || _unit == null) {
       throw StateError('اختر الشعبة والوحدة أولًا');
+    }
     final user = FirebaseAuth.instance.currentUser;
-    if (user == null || user.uid != _uid || !user.emailVerified)
+    if (user == null || user.uid != _uid || !user.emailVerified) {
       throw StateError('تغير الحساب');
+    }
     final token = await user.getIdTokenResult();
     if (token.claims?['institutionId'] != _inst ||
         token.claims?['role'] != 'student') {
@@ -177,8 +180,9 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
           ? Map<String, dynamic>.from(data['proof'] as Map)
           : null;
       if (state?['status'] == 'approved' && data['current'] == true) {
-        if (mounted)
+        if (mounted) {
           setState(() => _message = 'المتطلبات مثبتة ومعتمدة لهذا التسجيل.');
+        }
         return;
       }
       if (state == null ||
@@ -197,8 +201,9 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
         pageLimit++;
       }
       if (_stop) {
-        if (mounted)
+        if (mounted) {
           setState(() => _message = 'توقّف الفحص، يمكنك استكماله لاحقًا.');
+        }
         return;
       }
       if (state?['status'] == 'ready') {

@@ -129,11 +129,12 @@ class _ApprovalState
                   onChanged: busy
                       ? null
                       : (v) {
-                          if (v != null)
+                          if (v != null) {
                             setState(() {
                               status = v;
                               clearData();
                             });
+                          }
                         }),
               OutlinedButton(
                   onPressed: busy ? null : () => load(),

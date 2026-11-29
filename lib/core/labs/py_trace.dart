@@ -364,13 +364,15 @@ _Ex _expr(String src, int line) {
 /// Explains why a line is outside the supported subset.
 String _unsupportedMessage(String t) {
   if (t.startsWith('def ')) return 'الدوال (def) غير مدعومة في هذا التتبّع';
-  if (t.startsWith('class '))
+  if (t.startsWith('class ')) {
     return 'الكلاسات (class) غير مدعومة في هذا التتبّع';
+  }
   if (t.startsWith('import ') || t.startsWith('from ')) {
     return 'الاستيراد غير مدعوم في هذا التتبّع';
   }
-  if (t.startsWith('return ') || t == 'return')
+  if (t.startsWith('return ') || t == 'return') {
     return 'الدوال غير مدعومة، فلا يوجد return';
+  }
   return 'جملة غير مدعومة: $t';
 }
 

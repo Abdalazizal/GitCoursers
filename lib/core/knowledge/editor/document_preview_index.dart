@@ -11,9 +11,10 @@ class DocumentPreviewIndex {
       if (kind != 'all' && b.kind != kind) continue;
       if (needle.isEmpty ||
           SectionRecords.normalized(b.text).contains(needle) ||
-          b.rows.any((row) => row
-              .any((cell) => SectionRecords.normalized(cell).contains(needle))))
+          b.rows.any((row) => row.any(
+              (cell) => SectionRecords.normalized(cell).contains(needle)))) {
         result.add(i);
+      }
     }
     return result;
   }

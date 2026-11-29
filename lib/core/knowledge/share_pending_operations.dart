@@ -18,26 +18,30 @@ class SharePendingOperations {
       RegExp(r'^[a-f0-9]{32}$').hasMatch(value);
   static Map<String, String> decode(String? raw) {
     if (raw == null) return {};
-    if (raw.length > 40000)
+    if (raw.length > 40000) {
       throw const FormatException('Pending operations size');
+    }
     final value = jsonDecode(raw);
-    if (value is! Map || value.length > maxEntries)
+    if (value is! Map || value.length > maxEntries) {
       throw const FormatException('Pending operations format');
+    }
     final result = <String, String>{};
     for (final e in value.entries) {
       if (e.key is! String ||
           e.value is! String ||
           !validId(e.key as String) ||
-          !validOperation(e.value as String))
+          !validOperation(e.value as String)) {
         throw const FormatException('Pending operation');
+      }
       result[e.key as String] = e.value as String;
     }
     return result;
   }
 
   void _check() {
-    if (store.activeAccount != uid || uid.isEmpty)
+    if (store.activeAccount != uid || uid.isEmpty) {
       throw StateError('academy_session_changed');
+    }
   }
 
   Map<String, String> list() {
@@ -49,11 +53,13 @@ class SharePendingOperations {
   Future<void> begin(
       String share, String operation, bool Function() guard) async {
     _check();
-    if (!guard() || !validId(share) || !validOperation(operation))
+    if (!guard() || !validId(share) || !validOperation(operation)) {
       throw StateError('invalid_pending_operation');
+    }
     final raw = store.read(key), rows = decode(raw);
-    if (rows.containsKey(share) || rows.length >= maxEntries)
+    if (rows.containsKey(share) || rows.length >= maxEntries) {
       throw StateError('pending_operations_review_required');
+    }
     rows[share] = operation;
     await store.writeAccountValue(key, jsonEncode(rows),
         uid: uid, expectedRaw: raw, stillValid: guard);

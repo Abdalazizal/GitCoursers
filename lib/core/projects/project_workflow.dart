@@ -77,18 +77,21 @@ class ProjectWorkflow {
       Map<String, dynamic> project, String to,
       {List<Map<String, dynamic>> tasks = const [], DateTime? now}) {
     final from = stateOf(project);
-    if (!states.contains(to))
+    if (!states.contains(to)) {
       throw const FormatException('حالة سير العمل غير صالحة');
+    }
     if (!(transitions[from] ?? const <String>{}).contains(to)) {
       throw StateError('انتقال غير مسموح: ${labels[from]} ← ${labels[to]}');
     }
     final related =
         tasks.where((t) => t['projectId'] == project['id']).toList();
     if (to == 'submitted') {
-      if (project['submittedVersion'] == null)
+      if (project['submittedVersion'] == null) {
         throw StateError('اختر نسخة التسليم قبل التقديم للتقييم');
-      if (criteriaOf(project).isEmpty)
+      }
+      if (criteriaOf(project).isEmpty) {
         throw StateError('حدد معايير التقييم قبل التقديم للتقييم');
+      }
     }
     if (to == 'reviewed' && project['review'] is! Map) {
       throw StateError(
@@ -96,8 +99,9 @@ class ProjectWorkflow {
     }
     if (to == 'completed') {
       final review = project['review'];
-      if (review is! Map)
+      if (review is! Map) {
         throw StateError('لا يكتمل المشروع قبل مراجعة المشرف');
+      }
       final score = review['finalScore'];
       if (score is! int || score < passScore) {
         throw StateError('الدرجة النهائية أقل من حد الاجتياز $passScore');
@@ -114,19 +118,22 @@ class ProjectWorkflow {
       required String name,
       required String role,
       DateTime? now}) {
-    if (!roles.contains(role))
+    if (!roles.contains(role)) {
       throw const FormatException('دور العضو غير صالح');
+    }
     final members = _list(project, 'members');
-    if (members.length >= maxMembers)
+    if (members.length >= maxMembers) {
       throw FormatException('الحد الأقصى $maxMembers عضواً');
+    }
     final memberId = id.trim();
     final memberName = name.trim();
     if (memberId.isEmpty) throw const FormatException('معرّف العضو مطلوب');
     if (memberName.isEmpty || memberName.length > 80) {
       throw const FormatException('اسم العضو مطلوب حتى 80 حرفاً');
     }
-    if (members.any((m) => m['id'] == memberId))
+    if (members.any((m) => m['id'] == memberId)) {
       throw const FormatException('العضو موجود بالفعل في الفريق');
+    }
     if (role == 'owner' && members.any((m) => m['role'] == 'owner')) {
       throw const FormatException('للمشروع مالك واحد فقط');
     }
@@ -148,10 +155,12 @@ class ProjectWorkflow {
       {DateTime? now}) {
     final members = _list(project, 'members');
     final target = members.where((m) => m['id'] == id).firstOrNull;
-    if (target == null)
+    if (target == null) {
       throw const FormatException('العضو غير موجود في الفريق');
-    if (target['role'] == 'owner')
+    }
+    if (target['role'] == 'owner') {
       throw StateError('لا يُحذف مالك المشروع من فريقه');
+    }
     return {
       ...project,
       'members': members.where((m) => m['id'] != id).toList(),
@@ -165,8 +174,9 @@ class ProjectWorkflow {
       required String due,
       DateTime? now}) {
     final list = _list(project, 'milestones');
-    if (list.length >= maxMilestones)
+    if (list.length >= maxMilestones) {
       throw FormatException('الحد الأقصى $maxMilestones مرحلة');
+    }
     if (id.trim().isEmpty || list.any((m) => m['id'] == id.trim())) {
       throw const FormatException('معرّف مرحلة مفقود أو مكرر');
     }
@@ -174,9 +184,10 @@ class ProjectWorkflow {
       throw const FormatException('عنوان المرحلة مطلوب حتى 120 حرفاً');
     }
     final date = parseDate(due);
-    if (date == null)
+    if (date == null) {
       throw const FormatException(
           'تاريخ المرحلة يجب أن يكون YYYY-MM-DD صالحاً');
+    }
     final projectDue = project['dueUtc'] as String?;
     if (projectDue != null) {
       final d = DateTime.parse(projectDue).toUtc();
@@ -198,8 +209,9 @@ class ProjectWorkflow {
       Map<String, dynamic> project, String id,
       {DateTime? now}) {
     final list = _list(project, 'milestones');
-    if (!list.any((m) => m['id'] == id))
+    if (!list.any((m) => m['id'] == id)) {
       throw const FormatException('المرحلة غير موجودة');
+    }
     return {
       ...project,
       'milestones': [
@@ -212,8 +224,9 @@ class ProjectWorkflow {
   /// Criteria are validated as a set: unique ids, names, weights 1–100, and total 100.
   static List<Map<String, dynamic>> cleanCriteria(
       List<Map<String, dynamic>> raw) {
-    if (raw.length > maxCriteria)
+    if (raw.length > maxCriteria) {
       throw FormatException('الحد الأقصى $maxCriteria معايير');
+    }
     final ids = <String>{};
     final out = <Map<String, dynamic>>[];
     var total = 0;
@@ -260,13 +273,16 @@ class ProjectWorkflow {
       throw StateError('لا تُضاف نسخة تسليم في هذه المرحلة');
     }
     final ref = reference.trim();
-    if (ref.isEmpty || ref.length > maxRef)
+    if (ref.isEmpty || ref.length > maxRef) {
       throw FormatException('مرجع التسليم مطلوب حتى $maxRef حرفاً');
-    if (note.length > maxText)
+    }
+    if (note.length > maxText) {
       throw FormatException('الملاحظة أطول من $maxText حرف');
+    }
     final list = _list(project, 'submissions');
-    if (list.length >= maxSubmissions)
+    if (list.length >= maxSubmissions) {
       throw FormatException('الحد الأقصى $maxSubmissions نسخة');
+    }
     final time = _now(now);
     final version = list.isEmpty ? 1 : (list.last['version'] as int) + 1;
     final due = project['dueUtc'] as String?;
@@ -297,10 +313,12 @@ class ProjectWorkflow {
     final entry = _list(project, 'submissions')
         .where((s) => s['version'] == version)
         .firstOrNull;
-    if (entry == null)
+    if (entry == null) {
       throw const FormatException('النسخة المطلوبة غير موجودة');
-    if (entry['late'] == true)
+    }
+    if (entry['late'] == true) {
       throw StateError('لا يمكن اختيار نسخة سُلّمت بعد الموعد');
+    }
     return {...project, 'submittedVersion': version, 'updatedAt': _now(now)};
   }
 
@@ -326,15 +344,17 @@ class ProjectWorkflow {
       required Map<String, int> scores,
       String comment = '',
       DateTime? now}) {
-    if (stateOf(project) != 'submitted')
+    if (stateOf(project) != 'submitted') {
       throw StateError('المراجعة تكون بعد التقديم فقط');
+    }
     final id = reviewerId.trim();
     if (id.isEmpty) throw const FormatException('معرّف المشرف مطلوب');
     if (_isMember(project, id) || id == _ownerId(project)) {
       throw StateError('تضارب مصالح: لا يراجع عضو الفريق مشروع فريقه');
     }
-    if (comment.length > maxText)
+    if (comment.length > maxText) {
       throw FormatException('التعليق أطول من $maxText حرف');
+    }
     final finalScore = weightedScore(project, scores);
     final time = _now(now);
     final review = {
@@ -361,15 +381,18 @@ class ProjectWorkflow {
       required String reason,
       required String by,
       DateTime? now}) {
-    if (stateOf(project) != 'reviewed')
+    if (stateOf(project) != 'reviewed') {
       throw StateError('التعديل المرصود يكون بعد المراجعة وقبل القرار');
+    }
     final review = Map<String, dynamic>.from(project['review'] as Map);
     final scores = Map<String, int>.from(review['scores'] as Map);
-    if (!scores.containsKey(criterionId))
+    if (!scores.containsKey(criterionId)) {
       throw const FormatException('المعيار غير موجود في التقييم');
+    }
     if (to < 0 || to > 100) throw const FormatException('الدرجة من 0 إلى 100');
-    if (reason.trim().isEmpty || reason.length > maxText)
+    if (reason.trim().isEmpty || reason.length > maxText) {
       throw const FormatException('سبب التعديل مطلوب');
+    }
     final time = _now(now);
     final from = scores[criterionId]!;
     final adjustments = [
@@ -396,10 +419,12 @@ class ProjectWorkflow {
     if (!{'returned', 'completed'}.contains(stateOf(project))) {
       throw StateError('يُقدَّم الاستئناف بعد صدور قرار المراجعة');
     }
-    if (project['review'] is! Map)
+    if (project['review'] is! Map) {
       throw StateError('لا توجد مراجعة للاستئناف عليها');
-    if (text.trim().isEmpty || text.length > maxText)
+    }
+    if (text.trim().isEmpty || text.length > maxText) {
       throw const FormatException('نص الاستئناف مطلوب');
+    }
     final time = _now(now);
     final review = Map<String, dynamic>.from(project['review'] as Map)
       ..['appeal'] = {'text': text.trim(), 'at': time, 'status': 'open'};
@@ -413,18 +438,21 @@ class ProjectWorkflow {
       required Map<String, int> scores,
       required bool anonymous,
       DateTime? now}) {
-    if (stateOf(project) != 'submitted')
+    if (stateOf(project) != 'submitted') {
       throw StateError('مراجعة الأقران تكون أثناء التقييم فقط');
+    }
     final id = reviewerId.trim();
     if (id.isEmpty) throw const FormatException('معرّف المراجع مطلوب');
     if (_isMember(project, id) || id == _ownerId(project)) {
       throw StateError('تضارب مصالح: لا يراجع أعضاء الفريق مشروعهم');
     }
     final peers = _list(project, 'peerReviews');
-    if (peers.length >= maxPeerReviews)
+    if (peers.length >= maxPeerReviews) {
       throw FormatException('الحد الأقصى $maxPeerReviews مراجعة');
-    if (peers.any((p) => p['reviewerId'] == id))
+    }
+    if (peers.any((p) => p['reviewerId'] == id)) {
       throw StateError('راجع هذا المشروع من قبل');
+    }
     final entry = {
       'reviewerId': id,
       'scores': scores,
@@ -473,10 +501,12 @@ class ProjectWorkflow {
   static Map<String, dynamic> publishShowcase(Map<String, dynamic> project,
       {required bool publish, DateTime? now}) {
     if (publish) {
-      if (project['showcaseConsent'] != true)
+      if (project['showcaseConsent'] != true) {
         throw StateError('لا يُنشر المشروع في المعرض دون موافقة صاحبه');
-      if (stateOf(project) != 'completed')
+      }
+      if (stateOf(project) != 'completed') {
         throw StateError('لا يُنشر إلا مشروع مكتمل');
+      }
     }
     return {...project, 'showcase': publish, 'updatedAt': _now(now)};
   }
@@ -515,24 +545,29 @@ class ProjectWorkflow {
     final id = project['id'];
     final issues = <String>[];
     final state = project['workflow'];
-    if (state != null && !states.contains(state))
+    if (state != null && !states.contains(state)) {
       issues.add('حالة سير العمل غير صالحة: $id');
+    }
     final members = _list(project, 'members');
     if (members.length > maxMembers) issues.add('عدد الأعضاء يتجاوز الحد: $id');
-    if (members.where((m) => m['role'] == 'owner').length > 1)
+    if (members.where((m) => m['role'] == 'owner').length > 1) {
       issues.add('للمشروع مالك واحد فقط: $id');
-    if (members.map((m) => m['id']).toSet().length != members.length)
+    }
+    if (members.map((m) => m['id']).toSet().length != members.length) {
       issues.add('عضو مكرر في الفريق: $id');
+    }
     for (final m in members) {
       if (!roles.contains(m['role'])) issues.add('دور عضو غير صالح: $id');
     }
     for (final reviewer in _reviewerIds(project)) {
-      if (members.any((m) => m['id'] == reviewer))
+      if (members.any((m) => m['id'] == reviewer)) {
         issues.add('تضارب مصالح في المراجعة: $id');
+      }
     }
     for (final m in _list(project, 'milestones')) {
-      if (parseDate(m['due']?.toString() ?? '') == null)
+      if (parseDate(m['due']?.toString() ?? '') == null) {
         issues.add('تاريخ مرحلة غير صالح: $id');
+      }
     }
     try {
       cleanCriteria(criteriaOf(project));
@@ -541,8 +576,9 @@ class ProjectWorkflow {
     }
     final subs = _list(project, 'submissions');
     for (var i = 0; i < subs.length; i++) {
-      if (subs[i]['version'] != i + 1)
+      if (subs[i]['version'] != i + 1) {
         issues.add('أرقام نسخ التسليم غير متتابعة: $id');
+      }
     }
     final chosen = project['submittedVersion'];
     if (chosen != null && !subs.any((s) => s['version'] == chosen)) {
@@ -551,11 +587,13 @@ class ProjectWorkflow {
     final review = project['review'];
     if (review is Map) {
       final score = review['finalScore'];
-      if (score is! int || score < 0 || score > 100)
+      if (score is! int || score < 0 || score > 100) {
         issues.add('الدرجة النهائية غير صالحة: $id');
+      }
     }
-    if (_list(project, 'peerReviews').length > maxPeerReviews)
+    if (_list(project, 'peerReviews').length > maxPeerReviews) {
       issues.add('مراجعات الأقران تتجاوز الحد: $id');
+    }
     if (project['showcase'] == true &&
         (project['showcaseConsent'] != true || state != 'completed')) {
       issues.add('المعرض يتطلب موافقة صاحب المشروع وإكمالاً: $id');

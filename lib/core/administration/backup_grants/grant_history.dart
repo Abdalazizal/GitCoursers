@@ -32,8 +32,9 @@ class BackupGrantRevision {
         reason.trim().length < 12 ||
         reason.length > 500 ||
         row['digest'] is! String ||
-        !RegExp(r'^[a-f0-9]{64}$').hasMatch(row['digest'] as String))
+        !RegExp(r'^[a-f0-9]{64}$').hasMatch(row['digest'] as String)) {
       throw const FormatException('grant history row');
+    }
     return BackupGrantRevision(rev, active, actor, reason, issued, expires);
   }
 }
@@ -48,8 +49,9 @@ class BackupGrantHistoryPage {
     if (data['scope'] != 'backup_write_grant_history' ||
         data['institutionId'] != inst ||
         data['uid'] != uid ||
-        data['items'] is! List)
+        data['items'] is! List) {
       throw const FormatException('grant history scope');
+    }
     final current = data['currentRevision'],
         items = data['items'] as List,
         next = data['nextCursor'];
@@ -58,14 +60,16 @@ class BackupGrantHistoryPage {
         current > 9007199254740991 ||
         expectedCurrent != null && current != expectedCurrent ||
         items.length > 25 ||
-        next != null && next is! int)
+        next != null && next is! int) {
       throw const FormatException('grant history page changed');
+    }
     final rows = <BackupGrantRevision>[];
     var previous = before ?? current + 1;
     for (final item in items) {
       final row = BackupGrantRevision.parse(item as Map, inst, uid);
-      if (row.revision >= previous || row.revision > current)
+      if (row.revision >= previous || row.revision > current) {
         throw const FormatException('grant history order');
+      }
       rows.add(row);
       previous = row.revision;
     }
@@ -75,10 +79,12 @@ class BackupGrantHistoryPage {
         rows.length != count ||
         List.generate(rows.length, (i) => rows[i].revision == first - i)
             .contains(false) ||
-        (next != null) != (first > 25))
+        (next != null) != (first > 25)) {
       throw const FormatException('grant history gap');
-    if (next != null && (rows.length != 25 || next != rows.last.revision))
+    }
+    if (next != null && (rows.length != 25 || next != rows.last.revision)) {
       throw const FormatException('grant history cursor');
+    }
     return BackupGrantHistoryPage(
         List.unmodifiable(rows), current, next as int?);
   }

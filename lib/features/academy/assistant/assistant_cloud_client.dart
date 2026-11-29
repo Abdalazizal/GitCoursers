@@ -10,15 +10,17 @@ class AssistantCloudClient {
   final bool admin;
   Future<void> _guard(String institutionId) async {
     final u = FirebaseAuth.instance.currentUser;
-    if (u == null || u.uid != uid || !u.emailVerified)
+    if (u == null || u.uid != uid || !u.emailVerified) {
       throw StateError('account');
+    }
     final claims = (await u.getIdTokenResult()).claims;
     if (FirebaseAuth.instance.currentUser?.uid != uid ||
         (admin
             ? (claims?['platformRoot'] != true)
             : (claims?['role'] != 'student' ||
-                claims?['institutionId'] != institutionId)))
+                claims?['institutionId'] != institutionId))) {
       throw StateError('scope');
+    }
   }
 
   Future<Map<String, dynamic>> call(

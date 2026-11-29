@@ -110,8 +110,9 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
   Future<void> _load() => _run(() async {
         final current =
             LearningHallPolicyCloud.parseEffective(await _call('get', {}));
-        if (current == null)
+        if (current == null) {
           throw const FormatException('إعدادات الخادم غير موثوقة');
+        }
         final awaiting = await _call('pending', {});
         if (awaiting['requests'] is! List ||
             awaiting['revision'] is! int ||
@@ -125,8 +126,9 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
           'courseRevision': awaiting['revision'],
           'lessonRevision': 0,
         });
-        if (checked == null)
+        if (checked == null) {
           throw const FormatException('سياسة الاعتماد غير صالحة');
+        }
         if (!mounted) return;
         setState(() {
           _revision = awaiting['revision'] as int;
@@ -176,9 +178,10 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
           'settings': config,
           'reason': _reason.text.trim(),
         });
-        if (mounted)
+        if (mounted) {
           setState(() => _message =
               'المقترح ${reply['requestId']} قيد الاعتماد؛ لم يفعّل بعد.');
+        }
       });
 
   Future<void> _decide(Map<String, dynamic> request, String decision) =>
@@ -192,9 +195,10 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
           'decision': decision,
           if (decision == 'reject') 'decisionReason': _reject.text.trim(),
         });
-        if (mounted)
+        if (mounted) {
           setState(() => _message =
               'قرار الخادم: ${response['status']}. حدّث البيانات لرؤية السياسة.');
+        }
       });
 
   @override
@@ -271,8 +275,9 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
                   : () async {
                       try {
                         await _auth();
-                        if (_role != 'admin')
+                        if (_role != 'admin') {
                           throw StateError('التقارير التشغيلية للمسؤول فقط');
+                        }
                         if (!mounted) return;
                         if (!context.mounted) return;
                         Navigator.push<void>(
@@ -310,8 +315,9 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
                               _downloads.text = '0';
                               _days.text = '0';
                             }
-                            if (entry.key == 'allowOffline' && !v)
+                            if (entry.key == 'allowOffline' && !v) {
                               _days.text = '0';
+                            }
                           })),
             DropdownButtonFormField<double>(
               initialValue: (_values['maxPlaybackSpeed'] as num).toDouble(),

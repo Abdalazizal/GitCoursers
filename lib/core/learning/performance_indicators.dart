@@ -20,8 +20,9 @@ class PerformanceIndicators {
   static String? validateWindow(DateTime start, DateTime end, DateTime now) {
     if (!end.isAfter(start)) return 'يجب أن تكون النهاية بعد البداية';
     if (end.isAfter(now)) return 'لا يمكن اختيار نهاية في المستقبل';
-    if (start.isBefore(DateTime(2000)))
+    if (start.isBefore(DateTime(2000))) {
       return 'تاريخ البداية خارج النطاق المدعوم';
+    }
     return null;
   }
 
@@ -41,8 +42,9 @@ class PerformanceIndicators {
     required DateTime now,
     required Duration duration,
   }) {
-    if (duration <= Duration.zero)
+    if (duration <= Duration.zero) {
       throw ArgumentError.value(duration, 'duration');
+    }
     final priorEnd = now.subtract(duration);
     bool current(Object? v) => withinDuration(v, now, duration);
     bool previous(Object? v) =>
@@ -122,8 +124,9 @@ class PerformanceIndicators {
         String Function(Map<String, dynamic>) title,
         String Function(Map<String, dynamic>) detail) {
       for (final r in records) {
-        if (!accept(r) || !withinDuration(r['completedAt'], now, duration))
+        if (!accept(r) || !withinDuration(r['completedAt'], now, duration)) {
           continue;
+        }
         rows.add({
           'title': title(r),
           'detail': detail(r),
@@ -274,7 +277,9 @@ class PerformanceIndicators {
           {required String priority, required String status}) =>
       plan.where((t) {
         if (priority != 'all' &&
-            (t['priority']?.toString() ?? 'normal') != priority) return false;
+            (t['priority']?.toString() ?? 'normal') != priority) {
+          return false;
+        }
         if (status == 'done') return t['done'] == true;
         if (status == 'open') return t['done'] != true;
         return true;

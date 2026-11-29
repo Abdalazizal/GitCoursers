@@ -29,8 +29,9 @@ class MediaViewingHistory {
 
   static List<String> validate(List<Map<String, dynamic>> records) {
     final errors = <String>[];
-    if (records.length > maxRecords)
+    if (records.length > maxRecords) {
       errors.add('عدد سجلات المشاهدة أكبر من الحد المحلي');
+    }
     final ids = <String>{};
     for (final row in records) {
       final id = row['id'];
@@ -206,8 +207,9 @@ class MediaViewingHistory {
       List<Map<String, dynamic>> existing, String id, bool archived) {
     final problems = validate(existing);
     if (problems.isNotEmpty) throw FormatException(problems.first);
-    if (!existing.any((r) => r['id'] == id))
+    if (!existing.any((r) => r['id'] == id)) {
       throw StateError('السجل لم يعد موجودًا');
+    }
     final updated = [
       for (final row in existing)
         if (row['id'] == id)
@@ -222,8 +224,9 @@ class MediaViewingHistory {
       List<Map<String, dynamic>> existing, String id) {
     final problems = validate(existing);
     if (problems.isNotEmpty) throw FormatException(problems.first);
-    if (!existing.any((row) => row['id'] == id))
+    if (!existing.any((row) => row['id'] == id)) {
       throw StateError('السجل لم يعد موجودًا');
+    }
     return existing
         .where((row) => row['id'] != id)
         .map((row) => Map<String, dynamic>.from(row))

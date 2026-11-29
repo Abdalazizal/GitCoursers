@@ -139,8 +139,9 @@ class _State extends State<AcademyCompetencyCohortRateScreen> {
     try {
       final r = await call('cohortRateStart',
           {'expectedRevision': (report?['revision'] as num?)?.toInt() ?? 0});
-      if (mounted)
+      if (mounted) {
         setState(() => report = Map<String, dynamic>.from(r['report'] as Map));
+      }
     } catch (e) {
       if (mounted) setState(() => error = 'تعذر بدء مسح جديد: $e');
     } finally {
@@ -152,7 +153,9 @@ class _State extends State<AcademyCompetencyCohortRateScreen> {
     if (busy ||
         cohortId == null ||
         report?['status'] != 'scanning' ||
-        report?['stale'] == true) return;
+        report?['stale'] == true) {
+      return;
+    }
     setState(() {
       busy = true;
       error = null;
@@ -187,8 +190,9 @@ class _State extends State<AcademyCompetencyCohortRateScreen> {
         'expectedRevision': (report?['revision'] as num).toInt(),
         'enabled': enabled
       });
-      if (mounted)
+      if (mounted) {
         setState(() => report = Map<String, dynamic>.from(r['report'] as Map));
+      }
     } catch (e) {
       if (mounted) setState(() => error = 'تعذر تغيير التشغيل الخلفي: $e');
     } finally {
@@ -204,8 +208,9 @@ class _State extends State<AcademyCompetencyCohortRateScreen> {
     });
     try {
       await status();
-      if (report?['complete'] != true || report?['stale'] == true)
+      if (report?['complete'] != true || report?['stale'] == true) {
         throw StateError('تغير مصدر التقرير');
+      }
       final data =
           '\ufeff"الشعبة","المهارة","المسجلون المؤهلون","الأدلة المكتملة","المتقنون","نسبة الإتقان","تغطية الأدلة","النطاق"\r\n'
           '${[

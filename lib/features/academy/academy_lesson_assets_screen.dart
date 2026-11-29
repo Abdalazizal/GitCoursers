@@ -93,8 +93,9 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
 
   Future<void> _chooseCohort() async {
     if (_staff || widget.programId == null) {
-      if (!_staff)
+      if (!_staff) {
         throw StateError('يفتقد مسار الطالب معرف البرنامج لاختيار شعبة');
+      }
       return;
     }
     final result = await _call('academyProgramAdmissions', {
@@ -142,8 +143,9 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
     try {
       await _verifiedUser();
       if (!_staff) {
-        if (_cohortId == null)
+        if (_cohortId == null) {
           throw StateError('اختر الشعبة المعتمدة لقراءة المرفقات');
+        }
         final data = await _call('academyStudentUnitAssets', {
           'action': 'list',
           'institutionId': _institution,

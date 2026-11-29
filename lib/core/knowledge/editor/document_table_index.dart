@@ -8,8 +8,9 @@ class DocumentTableSpan {
   String replace(String source, DocumentTable next, {required int limit}) {
     final result =
         source.replaceRange(start, end, next.markdown(newline: newline));
-    if (result.length > limit)
+    if (result.length > limit) {
       throw FormatException('المحتوى يتجاوز $limit حرفًا.');
+    }
     return result;
   }
 }
@@ -18,12 +19,14 @@ class DocumentTableSpan {
 /// code, formula and HTML. Unknown Markdown stays untouched in the source.
 class DocumentTableIndex {
   static List<DocumentTableSpan> scan(String source) {
-    if (source.length > 300000)
+    if (source.length > 300000) {
       throw const FormatException('المستند أكبر من حد فحص الجداول.');
+    }
     if (source.contains('<!--') ||
-        RegExp(r'^ {0,3}<', multiLine: true).hasMatch(source))
+        RegExp(r'^ {0,3}<', multiLine: true).hasMatch(source)) {
       throw const FormatException(
           'تحرير الجداول غير متاح مع كتل HTML غير محللة.');
+    }
     final lines = source.split('\n'), offsets = <int>[];
     var offset = 0;
     for (final l in lines) {
@@ -56,7 +59,9 @@ class DocumentTableIndex {
       if (delimiter != null) {
         if (m != null &&
             m.group(1)!.startsWith(delimiter) &&
-            m.group(2)!.trim().isEmpty) delimiter = null;
+            m.group(2)!.trim().isEmpty) {
+          delimiter = null;
+        }
         continue;
       }
       if (l.trim() == r'$$') {
@@ -77,13 +82,17 @@ class DocumentTableIndex {
       }
       if (i - start < 1 ||
           i - start > DocumentTable.maxBodyRows + 1 ||
-          start > 0 && text(start - 1).trim().isNotEmpty) continue;
+          start > 0 && text(start - 1).trim().isNotEmpty) {
+        continue;
+      }
       final block = [for (var j = start; j <= i; j++) cells(text(j))];
       if (block.any((r) => r == null)) continue;
       final header = block.first!, seps = block[1]!;
       if (header.isEmpty ||
           header.length != seps.length ||
-          !seps.every(separator.hasMatch)) continue;
+          !seps.every(separator.hasMatch)) {
+        continue;
+      }
       final alignment = seps
           .map((v) => v.startsWith(':')
               ? (v.endsWith(':') ? 'center' : 'left')
@@ -94,8 +103,9 @@ class DocumentTableIndex {
       try {
         final table = DocumentTable.checked(
             [header, ...block.skip(2).map((r) => r!)], alignment);
-        if (result.length >= 100)
+        if (result.length >= 100) {
           throw const FormatException('أكثر من 100 جدول مدعوم؛ قسّم المستند.');
+        }
         result.add(DocumentTableSpan(
             offsets[start],
             offsets[i] + text(i).length,
@@ -105,9 +115,10 @@ class DocumentTableIndex {
         if (result.length >= 100) rethrow;
       }
     }
-    if (delimiter != null || formula)
+    if (delimiter != null || formula) {
       throw const FormatException(
           'أغلق كتل الكود والمعادلات قبل تحرير الجداول.');
+    }
     return List.unmodifiable(result);
   }
 
@@ -117,8 +128,9 @@ class DocumentTableIndex {
     final next = source.isEmpty
         ? table.markdown(newline: newline)
         : '$source$newline$newline${table.markdown(newline: newline)}';
-    if (next.length > limit)
+    if (next.length > limit) {
       throw FormatException('المحتوى يتجاوز $limit حرفًا.');
+    }
     return next;
   }
 }

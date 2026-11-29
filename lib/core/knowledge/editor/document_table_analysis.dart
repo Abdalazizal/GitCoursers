@@ -7,8 +7,9 @@ class DocumentColumnAnalysis {
   final double? sum, min, max;
   double? get average => sum == null || numeric == 0 ? null : sum! / numeric;
   factory DocumentColumnAnalysis.inspect(DocumentTable t, int column) {
-    if (column < 0 || column >= t.columns)
+    if (column < 0 || column >= t.columns) {
       throw const FormatException('عمود غير صالح.');
+    }
     final values = t.rows.skip(1).map((r) => r[column].trim()).toList(),
         unique = <String>{};
     var blank = 0, numeric = 0, invalid = 0;
@@ -36,8 +37,9 @@ class DocumentColumnAnalysis {
 
   /// Remove exact duplicates using selected column keys; retain the first row.
   static DocumentTable deduplicate(DocumentTable t, Set<int> columns) {
-    if (columns.isEmpty || columns.any((c) => c < 0 || c >= t.columns))
+    if (columns.isEmpty || columns.any((c) => c < 0 || c >= t.columns)) {
       throw const FormatException('حدد أعمدة المطابقة.');
+    }
     final ordered = columns.toList()..sort(),
         keys = <String>{},
         rows = <List<String>>[t.rows.first];
@@ -50,8 +52,9 @@ class DocumentColumnAnalysis {
 
   static DocumentTable transpose(DocumentTable t) {
     if (t.rows.length > DocumentTable.maxColumns ||
-        t.columns - 1 > DocumentTable.maxBodyRows)
+        t.columns - 1 > DocumentTable.maxBodyRows) {
       throw const FormatException('تبديل المحاور يتجاوز حدود الجدول.');
+    }
     return DocumentTable.checked([
       for (var c = 0; c < t.columns; c++) [for (final row in t.rows) row[c]]
     ], List.filled(t.rows.length, 'default'));
@@ -65,13 +68,15 @@ class DocumentColumnAnalysis {
         rows.any((r) => r < 1 || r > t.bodyRows) ||
         query.isEmpty ||
         query.length > DocumentTable.maxCellLength ||
-        replacement.length > DocumentTable.maxCellLength)
+        replacement.length > DocumentTable.maxCellLength) {
       throw const FormatException('حدود الاستبدال غير صالحة.');
+    }
     final next = t.copyRows();
     for (final r in rows) {
       final value = next[r][column].replaceAll(query, replacement);
-      if (!DocumentTable.validCell(value))
+      if (!DocumentTable.validCell(value)) {
         throw const FormatException('النتيجة تتجاوز حدود الخلية.');
+      }
       next[r][column] = value;
     }
     return DocumentTable.checked(next, t.alignment);

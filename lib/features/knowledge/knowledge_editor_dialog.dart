@@ -120,8 +120,9 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
   }
 
   void _changed() {
-    if (!sameAccount || choicePending || closing || storageError != null)
+    if (!sameAccount || choicePending || closing || storageError != null) {
       return;
+    }
     dirty = true;
     debounce?.cancel();
     debounce = Timer(const Duration(milliseconds: 850), () {
@@ -139,8 +140,9 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
       tags: KnowledgeStudio.cleanTags(tags.text.split(RegExp(r'[,،]'))));
 
   Future<void> _queueDraft() {
-    if (!sameAccount || !dirty || choicePending || storageError != null)
+    if (!sameAccount || !dirty || choicePending || storageError != null) {
       return writeTail;
+    }
     // Capture text immediately: a later edit must not change this queued write.
     Map<String, dynamic> snapshot;
     try {
@@ -196,18 +198,20 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
         source.text = draft['sourceRef'] as String;
         folder.text = draft['folder'] as String;
         tags.text = (draft['tags'] as List).join('، ');
-        if (mounted)
+        if (mounted) {
           setState(() {
             choicePending = false;
           });
+        }
       } else {
         // Never drop a saved draft without an explicit choice.
         await _removeUnpublishedDraft();
-        if (mounted)
+        if (mounted) {
           setState(() {
             savedDraft = null;
             choicePending = false;
           });
+        }
       }
     } catch (e) {
       if (mounted) setState(() => storageError = 'لم تتغير المسودة: $e');
@@ -289,8 +293,9 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
         'tags': KnowledgeStudio.cleanTags(tags.text.split(RegExp(r'[,،]'))),
       });
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => formError = 'لم يتم إغلاق المحرر لحماية عملك: $e');
+      }
     } finally {
       if (mounted) setState(() => closing = false);
     }

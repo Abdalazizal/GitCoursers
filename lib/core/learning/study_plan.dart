@@ -71,13 +71,16 @@ class StudyPlan {
       final id = row['id'];
       final date = row['date'];
       final minutes = row['minutes'];
-      if (id is! String || id.isEmpty || !ids.add(id))
+      if (id is! String || id.isEmpty || !ids.add(id)) {
         errors.add('معرّف خطة مكرر أو مفقود');
-      if (row['nodeId'] is! String || (row['nodeId'] as String).isEmpty)
+      }
+      if (row['nodeId'] is! String || (row['nodeId'] as String).isEmpty) {
         errors.add('عنصر تعليمي غير صالح');
+      }
       if (parseDateOnly(date) == null) errors.add('تاريخ غير صالح');
-      if (minutes is! int || minutes < 1 || minutes > 480)
+      if (minutes is! int || minutes < 1 || minutes > 480) {
         errors.add('مدة غير صالحة');
+      }
       final seconds = row['durationSeconds'];
       if (seconds != null &&
           (seconds is! int ||

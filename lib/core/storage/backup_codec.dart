@@ -40,8 +40,9 @@ class WorkspaceBackupCodec {
     final raw = decoded['collections'] as Map;
     final result = <String, List<Map<String, dynamic>>>{};
     for (final key in knownKeys) {
-      if (!raw.containsKey(key))
+      if (!raw.containsKey(key)) {
         continue; // Keep current records for missing keys.
+      }
       final items = raw[key];
       if (items is! List || items.length > maxRecordsPerCollection) {
         throw FormatException('بيانات القسم غير صالحة: $key');

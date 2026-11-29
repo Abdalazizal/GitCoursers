@@ -13,14 +13,16 @@ class BookFileImporter {
   static const maxBytes = 15 * 1024 * 1024;
   static ImportedBookText extract(String filename, Uint8List bytes) {
     if (bytes.isEmpty) throw const FormatException('الملف فارغ');
-    if (bytes.length > maxBytes)
+    if (bytes.length > maxBytes) {
       throw const FormatException('حجم الملف أكبر من 15 ميجابايت');
+    }
     final extension = filename.split('.').last.toLowerCase();
     if (extension == 'txt' || extension == 'md') {
       final text =
           utf8.decode(bytes, allowMalformed: false).replaceFirst('\uFEFF', '');
-      if (text.trim().isEmpty)
+      if (text.trim().isEmpty) {
         throw const FormatException('لا يحتوي الملف على نص');
+      }
       return ImportedBookText(text, const []);
     }
     if (extension == 'pdf') {

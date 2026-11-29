@@ -62,9 +62,10 @@ class _FoundationMySecurityScreenState
         'productAnalytics': _analytics,
         'profileDiscoverable': _discoverable,
       });
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('تم حفظ تفضيلات الخصوصية')));
+      }
     } catch (_) {
       if (mounted) setState(() => _error = 'لم يتم حفظ الإعدادات');
     } finally {
@@ -92,9 +93,10 @@ class _FoundationMySecurityScreenState
     setState(() => _saving = true);
     try {
       await _call('foundationRevokeMySessions', {});
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('تم إبطال رموز تحديث الجلسات')));
+      }
     } catch (_) {
       if (mounted) setState(() => _error = 'تعذر إبطال الجلسات');
     } finally {
@@ -156,13 +158,15 @@ class _FoundationMySecurityScreenState
     try {
       await _call(
           'foundationSubmitPrivacyRequest', {'kind': kind, 'note': details});
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('تم تسجيل الطلب للمراجعة')));
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(
             () => _error = 'تعذر تسجيل الطلب أو يوجد طلب نشط من النوع نفسه');
+      }
     } finally {
       if (mounted) setState(() => _saving = false);
     }

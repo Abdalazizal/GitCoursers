@@ -84,7 +84,9 @@ class _AuditState
         !mounted ||
         !same ||
         automationPolicy != p ||
-        institution.text.trim() != inst) return;
+        institution.text.trim() != inst) {
+      return;
+    }
     await run(() async {
       final r = await call('foundationWalletAutomationPolicy', {
         'institutionId': inst,
@@ -148,7 +150,9 @@ class _AuditState
         !same ||
         ok != true ||
         inst != institution.text.trim() ||
-        p != selfAuditPolicy) return;
+        p != selfAuditPolicy) {
+      return;
+    }
     if (n == null || n < 2001 || n > 20000 || reason.trim().length < 12) {
       setState(
           () => message = 'تحقق من السقف وسبب التعديل (12 حرفًا على الأقل).');
@@ -176,7 +180,9 @@ class _AuditState
         !same ||
         selected == null ||
         selected.isEmpty ||
-        inst != institution.text.trim()) return;
+        inst != institution.text.trim()) {
+      return;
+    }
     await run(() async {
       final result = await call('foundationWalletAuditBatchStart',
           {'institutionId': inst, 'studentUids': selected});
@@ -203,7 +209,9 @@ class _AuditState
         !same ||
         target != student.text.trim() ||
         inst != institution.text.trim() ||
-        digest != job?['digest']) return;
+        digest != job?['digest']) {
+      return;
+    }
     await run(() async {
       final r = await call('foundationWalletAuditJob', {
         'institutionId': inst,
@@ -302,12 +310,13 @@ class _AuditState
                     onChanged: busy
                         ? null
                         : (v) {
-                            if (v != null)
+                            if (v != null) {
                               setState(() {
                                 jobFilter = v;
                                 jobs.clear();
                                 jobCursor = null;
                               });
+                            }
                           }),
                 OutlinedButton(
                     onPressed: busy ? null : () => loadJobs(),

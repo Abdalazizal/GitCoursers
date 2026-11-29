@@ -25,13 +25,14 @@ class _MonitorState extends State<FoundationCalendarDeliveryMonitorScreen> {
     _uid = FirebaseAuth.instance.currentUser?.uid;
     _invalid = _uid == null;
     _auth = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _data = null;
           _error = null;
           _institution.clear();
         });
+      }
     });
   }
 
@@ -44,8 +45,9 @@ class _MonitorState extends State<FoundationCalendarDeliveryMonitorScreen> {
 
   Future<void> _load() async {
     final inst = _institution.text.trim();
-    if (_busy || _invalid || !RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(inst))
+    if (_busy || _invalid || !RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(inst)) {
       return;
+    }
     setState(() {
       _busy = true;
       _data = null;
@@ -63,16 +65,19 @@ class _MonitorState extends State<FoundationCalendarDeliveryMonitorScreen> {
           data['states'] is! Map ||
           data['consistent'] is! bool ||
           ['total', 'unclassified', 'due', 'expiredLease', 'internalNotices']
-              .any((k) => data[k] is! int || (data[k] as int) < 0))
+              .any((k) => data[k] is! int || (data[k] as int) < 0)) {
         throw const FormatException('invalid report');
+      }
       if (mounted &&
           !_invalid &&
           _institution.text.trim() == inst &&
-          FirebaseAuth.instance.currentUser?.uid == _uid)
+          FirebaseAuth.instance.currentUser?.uid == _uid) {
         setState(() => _data = data);
+      }
     } catch (_) {
-      if (mounted && !_invalid)
+      if (mounted && !_invalid) {
         setState(() => _error = 'تعذر جلب مؤشرات الإرسال.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

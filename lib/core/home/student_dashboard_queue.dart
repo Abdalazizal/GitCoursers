@@ -112,8 +112,9 @@ class StudentDashboardQueue {
         continue;
       }
       final date = StudyPlan.parseDateOnly(original['date']);
-      if (date == null)
+      if (date == null) {
         continue; // Corrupt records belong in the health warning.
+      }
       final days = date.difference(today).inDays;
       if (scope == 'overdue' && days >= 0) continue;
       if (scope == 'today' && days != 0) continue;

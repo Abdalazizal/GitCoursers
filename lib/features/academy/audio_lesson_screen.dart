@@ -68,8 +68,9 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
   }
 
   void _toast(String text) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    }
   }
 
   /// Moves the lifecycle; a refused move is shown to the learner.

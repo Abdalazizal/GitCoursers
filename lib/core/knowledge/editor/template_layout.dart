@@ -24,14 +24,16 @@ class TemplateLayout {
       {required int limit}) {
     if (added.length > 40 ||
         added.map((b) => b.id).toSet().length != added.length ||
-        added.any((b) => b.markdown.trim().isEmpty))
+        added.any((b) => b.markdown.trim().isEmpty)) {
       throw const FormatException('ترتيب الأقسام غير صالح');
+    }
     final result = added.isEmpty
         ? original
         : [if (original.isNotEmpty) original, ...added.map((b) => b.markdown)]
             .join('\n\n');
-    if (result.length > limit)
+    if (result.length > limit) {
       throw FormatException('المحتوى يتجاوز $limit حرفًا');
+    }
     return result;
   }
 
@@ -41,15 +43,18 @@ class TemplateLayout {
     if (!KnowledgeTemplates.placeholders(source).contains(previous) ||
         name.isEmpty ||
         name.length > 60 ||
-        RegExp(r'[{}\r\n]').hasMatch(name))
+        RegExp(r'[{}\r\n]').hasMatch(name)) {
       throw const FormatException('اسم حقل غير صالح');
+    }
     if (name != previous &&
-        KnowledgeTemplates.placeholders(source).contains(name))
+        KnowledgeTemplates.placeholders(source).contains(name)) {
       throw const FormatException('يوجد حقل بهذا الاسم');
+    }
     final updated = source.replaceAllMapped(RegExp(r'\{\{([^{}\n]{1,60})\}\}'),
         (m) => m.group(1)!.trim() == previous ? '{{$name}}' : m.group(0)!);
-    if (updated.length > limit)
+    if (updated.length > limit) {
       throw FormatException('المحتوى يتجاوز $limit حرفًا');
+    }
     return updated;
   }
 }

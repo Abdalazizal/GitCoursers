@@ -321,8 +321,9 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                                             s: s
                                         },
                                         onChanged: (v) {
-                                          if (v != null)
+                                          if (v != null) {
                                             setState(() => filter = v);
+                                          }
                                         })),
                                 SizedBox(
                                     width: 230,
@@ -339,8 +340,9 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                                             s: s
                                         },
                                         onChanged: (v) {
-                                          if (v != null)
+                                          if (v != null) {
                                             setState(() => origin = v);
+                                          }
                                         }))
                               ])
                             ])),

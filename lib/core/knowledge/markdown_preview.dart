@@ -48,7 +48,9 @@ class MarkdownPreview {
           final closing = fence.firstMatch(lines[i]);
           if (closing != null &&
               closing.group(1)!.startsWith(delimiter) &&
-              closing.group(2)!.trim().isEmpty) break;
+              closing.group(2)!.trim().isEmpty) {
+            break;
+          }
           body.add(lines[i]);
           i++;
         }

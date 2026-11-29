@@ -52,8 +52,9 @@ class CurriculumPrerequisiteGovernance {
     final errors = AcademyCurriculum.validateAll(nodes, links);
     if (errors.isNotEmpty) throw FormatException(errors.first);
     final byId = {for (final node in nodes) node['id'] as String: node};
-    if (!byId.containsKey(id))
+    if (!byId.containsKey(id)) {
       throw ArgumentError.value(id, 'id', 'Unknown node');
+    }
     final next = <String, List<String>>{};
     for (final link in links) {
       next
@@ -89,8 +90,9 @@ class CurriculumPrerequisiteGovernance {
     final errors = AcademyCurriculum.validateAll(nodes, links);
     if (errors.isNotEmpty) throw FormatException(errors.first);
     final byId = {for (final node in nodes) node['id'] as String: node};
-    if (!byId.containsKey(id))
+    if (!byId.containsKey(id)) {
       throw ArgumentError.value(id, 'id', 'Unknown node');
+    }
     final incoming = <String, List<String>>{};
     for (final link in links) {
       incoming
@@ -105,8 +107,9 @@ class CurriculumPrerequisiteGovernance {
         if (!seen.add(before)) continue;
         pending.add(before);
         final row = byId[before]!;
-        if (row['archived'] == true || row['status'] != 'published')
+        if (row['archived'] == true || row['status'] != 'published') {
           missing.add(before);
+        }
       }
     }
     missing.sort();

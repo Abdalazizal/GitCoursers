@@ -42,8 +42,9 @@ class KnowledgePreferencesCoordinator {
   Future<void> setEnabled(String uid, bool value) async {
     if (_changing ||
         store.activeAccount != uid ||
-        FirebaseAuth.instance.currentUser?.uid != uid)
+        FirebaseAuth.instance.currentUser?.uid != uid) {
       throw StateError('academy_session_changed');
+    }
     final lease = SyncSessionLease(
         uid: uid,
         current: () => FirebaseAuth.instance.currentUser?.uid,
@@ -127,7 +128,7 @@ class KnowledgePreferencesCoordinator {
       }
       observedRevision = result.revision;
       added = next.length - local.length;
-      if (next.length != local.length)
+      if (next.length != local.length) {
         await store.writeKnowledgePreferences(
             uid: uid,
             catalog: jsonEncode(next),
@@ -135,6 +136,7 @@ class KnowledgePreferencesCoordinator {
             expectedCatalog: raw,
             expectedView: view,
             stillValid: live);
+      }
       if (live()) outcome = 'success';
     } catch (_) {
       if (!live()) return;

@@ -107,8 +107,9 @@ class _AssetsState extends State<AcademyLearningHallAssetsScreen> {
     final info =
         await _call({'action': 'download', 'assetId': item['recordId']});
     final url = AcademyLearningHallAssetsCloud.downloadUrl(info);
-    if (url == null)
+    if (url == null) {
       throw const FormatException('رابط التنزيل لم يمر بعقد الأمان');
+    }
     final declared = item['sizeBytes'] as int;
     if (declared > 24 * 1024 * 1024) {
       throw const FormatException(
@@ -192,8 +193,9 @@ class _AssetsState extends State<AcademyLearningHallAssetsScreen> {
                     ]))));
       }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذرت العملية دون حفظ بيانات غير موثوقة: $e');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

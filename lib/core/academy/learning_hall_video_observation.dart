@@ -114,8 +114,9 @@ class LearningHallVideoObservation {
       throw StateError('مرجع الفيديو تغير؛ لا يمكن دمج مشاهدات مصدر مختلف');
     }
     final watched = (old?['watchedMs'] as int? ?? 0) + watchedIncrementMs;
-    if (watched > maxWatchedMs)
+    if (watched > maxWatchedMs) {
       throw const FormatException('سجل مشاهدة تجاوز الحد');
+    }
     final next = <String, dynamic>{
       ...identity,
       'positionMs': positionMs,
@@ -193,8 +194,9 @@ class LearningHallVideoObservation {
 
   static List<String> validate(List<Map<String, dynamic>> records) {
     final issues = <String>[], ids = <String>{};
-    if (records.length > maxRecords)
+    if (records.length > maxRecords) {
       issues.add('عدد المشاهدات أكبر من الحد المحلي');
+    }
     for (final row in records) {
       final id = row['id'],
           lessonId = row['lessonId'],

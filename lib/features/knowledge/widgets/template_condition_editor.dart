@@ -81,8 +81,9 @@ class TemplateConditionEditor extends StatelessWidget {
                   DropdownMenuItem(value: 'any', child: Text('أي شرط (OR)'))
                 ],
                 onChanged: (v) {
-                  if (v != null)
+                  if (v != null) {
                     change(TemplateRequiredCondition.group(v, children));
+                  }
                 }),
             for (var i = 0; i < children.length; i++)
               node(context, children[i], depth + 1, '$path/$i',
@@ -109,8 +110,9 @@ class TemplateConditionEditor extends StatelessWidget {
                         child: Text(s.name, overflow: TextOverflow.ellipsis))
                 ],
                 onChanged: (v) {
-                  if (v != null)
+                  if (v != null) {
                     change(atom(sources.firstWhere((s) => s.name == v)));
+                  }
                 }),
             DropdownButtonFormField<String>(
                 key: ValueKey('$path:value:${c.field}:${c.equals}'),

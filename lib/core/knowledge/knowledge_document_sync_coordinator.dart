@@ -44,8 +44,9 @@ class KnowledgeDocumentSyncCoordinator {
   Future<void> setEnabled(String uid, bool value) async {
     if (_changing ||
         store.activeAccount != uid ||
-        FirebaseAuth.instance.currentUser?.uid != uid)
+        FirebaseAuth.instance.currentUser?.uid != uid) {
       throw StateError('academy_session_changed');
+    }
     final lease = SyncSessionLease(
         uid: uid,
         current: () => FirebaseAuth.instance.currentUser?.uid,
@@ -104,8 +105,9 @@ class KnowledgeDocumentSyncCoordinator {
       }
       final local = store.readRecords(KnowledgeStudio.key),
           payload = KnowledgeStudio.exportJson(local);
-      if (utf8.encode(payload).length > 700000)
+      if (utf8.encode(payload).length > 700000) {
         throw const FormatException('snapshot limit');
+      }
       bool unchanged() =>
           store.read(KnowledgeStudio.key) == raw &&
           store.read(KnowledgeEditorDrafts.key) == draftsRaw;
@@ -125,13 +127,15 @@ class KnowledgeDocumentSyncCoordinator {
       }
       final remote = Map<String, dynamic>.from(response.data as Map),
           revision = remote['revision'];
-      if (revision is! int || revision < 0)
+      if (revision is! int || revision < 0) {
         throw const FormatException('snapshot revision');
+      }
       final remoteDocs = remote['payload'] is String
           ? KnowledgeStudio.readJson(remote['payload'] as String)
           : <Map<String, dynamic>>[];
-      if (revision > 0 && remote['payload'] is! String)
+      if (revision > 0 && remote['payload'] is! String) {
         throw const FormatException('snapshot payload');
+      }
       final input = {'payload': payload, 'expectedRevision': revision};
       final preview = await api
           .sessionCallable('knowledgePreviewPrivateResolution')
@@ -146,8 +150,9 @@ class KnowledgeDocumentSyncCoordinator {
           expected: revision,
           local: local,
           remote: remoteDocs);
-      if (plan.copies.isNotEmpty)
+      if (plan.copies.isNotEmpty) {
         throw const FormatException('manual resolution required');
+      }
       if (local.isEmpty && remoteDocs.isEmpty) {
         outcome = 'no_data';
         return;
@@ -161,18 +166,20 @@ class KnowledgeDocumentSyncCoordinator {
         outcome = 'local_changed';
         return;
       }
-      if (!plan.matchesCommit(Map<String, dynamic>.from(result.data as Map)))
+      if (!plan.matchesCommit(Map<String, dynamic>.from(result.data as Map))) {
         throw const FormatException('snapshot changed');
+      }
       // Keep the existing local order when the result adds nothing.
       observedRevision = (result.data as Map)['revision'] as int;
       added = plan.documents.length - local.length;
-      if (plan.documents.length != local.length)
+      if (plan.documents.length != local.length) {
         await store.writeRecordsBatch({
           KnowledgeStudio.key: plan.documents
         }, expectedRaw: {
           KnowledgeStudio.key: raw,
           KnowledgeEditorDrafts.key: draftsRaw
         }, guardAccount: true, expectedAccount: uid, stillValid: live);
+      }
       if (live()) outcome = 'success';
     } catch (_) {
       if (!live()) return;

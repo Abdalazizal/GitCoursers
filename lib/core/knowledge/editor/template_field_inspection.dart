@@ -15,11 +15,13 @@ class TemplateFieldInspection {
       String source, Map<String, String> values,
       {required int limit}) {
     final names = occurrences(source);
-    if (values.keys.any((n) => !names.containsKey(n)))
+    if (values.keys.any((n) => !names.containsKey(n))) {
       throw const FormatException('حقل غير معروف');
+    }
     final r = KnowledgeTemplates.fill(source, values);
-    if (r.text.length > limit)
+    if (r.text.length > limit) {
       throw FormatException('المعاينة تتجاوز $limit حرفًا');
+    }
     return r;
   }
 }

@@ -82,8 +82,9 @@ class ProjectTracker {
   static Map<String, dynamic> setProjectStatus(
       Map<String, dynamic> old, String status, List<Map<String, dynamic>> tasks,
       {DateTime? now}) {
-    if (!statuses.containsKey(status))
+    if (!statuses.containsKey(status)) {
       throw const FormatException('حالة المشروع غير صالحة');
+    }
     if (status == 'completed') {
       final related = tasks.where((t) => t['projectId'] == old['id']).toList();
       if (related.isEmpty || related.any((t) => t['status'] != 'done')) {
@@ -178,8 +179,9 @@ class ProjectTracker {
   static Map<String, dynamic> changeTaskStatus(
       Map<String, dynamic> task, String status, List<Map<String, dynamic>> all,
       {DateTime? now}) {
-    if (!taskStatuses.containsKey(status))
+    if (!taskStatuses.containsKey(status)) {
       throw const FormatException('حالة مهمة غير معروفة');
+    }
     if (status == 'done' && unmetDependencies(task, all).isNotEmpty) {
       throw StateError('يجب إنجاز المتطلبات السابقة قبل إنهاء المهمة');
     }

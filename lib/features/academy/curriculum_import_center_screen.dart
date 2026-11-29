@@ -84,8 +84,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
   Future<void> _identify() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('حساب مؤسسي موثق مطلوب');
+      }
       final token = await user.getIdTokenResult();
       final inst = token.claims?['institutionId'];
       final role = token.claims?['role'];
@@ -223,12 +224,13 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
           try {
             final extracted =
                 await CurriculumDocumentExtractor.extract(bytes, file.name);
-            if (mounted)
+            if (mounted) {
               setState(() {
                 _document = extracted;
                 _pendingImage = null;
                 _confirmedDoc = false;
               });
+            }
           } on FormatException catch (e) {
             if (name.endsWith('.pdf') && e.message.contains('OCR')) {
               if (mounted) {
@@ -254,8 +256,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
         final List<List<String>> rows;
         if (name.endsWith('.xlsx')) {
           final choices = AcademyXlsxReader.sheetNumbers(bytes);
-          if (choices.isEmpty)
+          if (choices.isEmpty) {
             throw const FormatException('لا توجد أوراق في ملف Excel');
+          }
           var selected = choices.first;
           if (choices.length > 1) {
             if (!mounted) return;
@@ -292,20 +295,24 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
       }
       _prepare(bundle, file.name, sourceHash: sha256.convert(bytes).toString());
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'فشل تحليل الملف دون تغيير البيانات: $e');
+      }
     }
   }
 
   Future<void> _ocrFile() async => _run(() async {
-        if (!_ocrConsent)
+        if (!_ocrConsent) {
           throw StateError('الموافقة الصريحة مطلوبة قبل إرسال الملف');
+        }
         final bytes = _pendingImage, name = _imageName;
-        if (bytes == null || name == null)
+        if (bytes == null || name == null) {
           throw StateError('حدد صورة أو PDF ممسوحًا');
-        if (bytes.length > 5 * 1024 * 1024)
+        }
+        if (bytes.length > 5 * 1024 * 1024) {
           throw StateError(
               'حد OCR السحابي 5 ميجابايت؛ قسم الكتاب إلى أجزاء أصغر');
+        }
         final lower = name.toLowerCase();
         final mime = lower.endsWith('.pdf')
             ? 'application/pdf'
@@ -314,9 +321,10 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                 : (lower.endsWith('.jpg') || lower.endsWith('.jpeg'))
                     ? 'image/jpeg'
                     : null;
-        if (mime == null)
+        if (mime == null) {
           throw StateError(
               'للـ OCR استخدم PDF أو PNG أو JPEG. يمكن تفريغ WEBP يدويًا.');
+        }
         await ensureAcademyAppCheck();
         final result =
             await FirebaseFunctions.instanceFor(region: 'us-central1')
@@ -385,12 +393,14 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
   }
 
   Future<void> _startLargeOcr() async => _run(() async {
-        if (!_ocrConsent)
+        if (!_ocrConsent) {
           throw StateError(
               'يلزم موافقتك الصريحة قبل إرسال الوثيقة إلى المعالج');
-        if (_ocrBatchId != null)
+        }
+        if (_ocrBatchId != null) {
           throw StateError(
               'لديك مهمة OCR سابقة؛ أكمل مراجعتها أو احذف مخرجاتها أولًا');
+        }
         final bytes = _pendingImage, name = _imageName;
         if (bytes == null ||
             name == null ||
@@ -400,8 +410,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
           throw StateError('يتطلب المسار المجزأ PDF بين 5 و48 ميجابايت');
         }
         final uid = _uid, inst = _institution;
-        if (uid == null || inst == null)
+        if (uid == null || inst == null) {
           throw StateError('حساب موظف موثق مطلوب');
+        }
         final hash = sha256.convert(bytes).toString();
         final res = await CurriculumWorkspaceSync.callStorage(
             'start',
@@ -482,9 +493,10 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
           }
         } else if (state == 'failed' || state == 'purged') {
           _ocrPolling?.cancel();
-          if (mounted)
+          if (mounted) {
             setState(() => _ocrBatchStatus =
                 'تعذرت المعالجة: ${response['failureCode'] ?? state}');
+          }
         } else if (mounted) {
           setState(() => _ocrBatchStatus = 'حالة OCR: $state — المهمة $id');
         }
@@ -497,25 +509,28 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
         if (_institution != null && _uid != null) {
           await widget.store.remove(_pendingOcrKey(_institution!, _uid!));
         }
-        if (mounted)
+        if (mounted) {
           setState(() {
             _ocrBatchId = null;
             _ocrBatchStatus = 'حُذفت مخرجات مهمة OCR السحابية';
           });
+        }
       });
   Future<void> _extractImageTranscript() async {
     try {
-      if (_pendingImage == null || _imageName == null)
+      if (_pendingImage == null || _imageName == null) {
         throw StateError('اختر صورة أولاً');
+      }
       final extracted = await CurriculumDocumentExtractor.extract(
           _pendingImage!, _imageName!,
           imageTranscript: _imageTranscript.text);
-      if (mounted)
+      if (mounted) {
         setState(() {
           _document = extracted;
           _confirmedDoc = false;
           _pendingImage = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => _error = 'فشل تجهيز الصورة: $e');
     }
@@ -555,15 +570,17 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
             type: FileType.custom,
             allowedExtensions: ['json'],
             bytes: data);
-        if (path == null)
+        if (path == null) {
           throw StateError('لم يتم تأكيد حفظ النسخة الاحتياطية');
+        }
         if (mounted) setState(() => _backupSaved = true);
       });
   Map<String, dynamic> _jobParams() =>
       {'jobId': _jobId.text.trim(), 'ownerUid': _jobOwner.text.trim()};
   Future<void> _startLongJob() async => _run(() async {
-        if (_records.isEmpty || _issues.isNotEmpty)
+        if (_records.isEmpty || _issues.isNotEmpty) {
           throw StateError('فحص السجلات مطلوب');
+        }
         if (_source == 'المنهج المحلي الحالي' && !_backupSaved) {
           throw StateError('احفظ نسخة كاملة من المناهج المحلية أولاً');
         }
@@ -571,9 +588,10 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
           throw StateError('راجع الروابط والعناصر التي تتطلب قرارات منفصلة');
         }
         final pages = (_records.length + 11) ~/ 12;
-        if (pages > 200)
+        if (pages > 200) {
           throw StateError(
               'الحد 2400 عنصر لكل مهمة؛ قسم المنهج إلى مهام مستقلة');
+        }
         _jobId.text = _newBatch();
         _jobOwner.text = _uid!;
         final res = await _call('jobStart', {
@@ -582,25 +600,30 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
           'sourceLabel': _source ?? 'استيراد مناهج',
           if (_sourceHash != null) 'sourceDigest': _sourceHash
         });
-        if (mounted)
+        if (mounted) {
           setState(
               () => _longJob = Map<String, dynamic>.from(res['job'] as Map));
+        }
       });
   Future<void> _jobAction(String action) async => _run(() async {
         if (_jobId.text.trim().isEmpty) throw StateError('أدخل معرف المهمة');
         final extra = <String, dynamic>{..._jobParams()};
-        if (action != 'jobStatus' && action != 'jobErrors')
+        if (action != 'jobStatus' && action != 'jobErrors') {
           extra['expectedRevision'] = _longJob?['revision'];
+        }
         if (action == 'jobAppend') {
           final page = (_longJob?['pageCount'] as int?) ?? 0;
           extra['records'] = _records.skip(page * 12).take(12).toList();
-          if ((extra['records'] as List).isEmpty)
+          if ((extra['records'] as List).isEmpty) {
             throw StateError('لا توجد صفحة لاحقة');
+          }
         }
-        if (action == 'jobApprove' || action == 'jobReject')
+        if (action == 'jobApprove' || action == 'jobReject') {
           extra['reason'] = _reason.text.trim();
-        if (action == 'jobBackground')
+        }
+        if (action == 'jobBackground') {
           extra['enabled'] = !(_longJob?['backgroundEnabled'] == true);
+        }
         if (action == 'jobErrors') extra['from'] = _errorCursor;
         final res = await _call(action, extra);
         if (mounted) {
@@ -630,27 +653,33 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
 
   Future<void> _preview() async => _run(() async {
         if (_issues.isNotEmpty) throw StateError('أصلح الأخطاء أولًا');
-        if (_records.isEmpty)
+        if (_records.isEmpty) {
           throw StateError('لا سجلات متوافقة مع الاستيراد المؤسسي');
+        }
         if (_batch.text.trim().isEmpty) _batch.text = _newBatch();
         _owner.text = _uid!;
         final records = _records.skip(_page * 12).take(12).toList();
         final value = await _call('preview', {'records': records});
-        if (mounted)
+        if (mounted) {
           setState(() => _serverPreview =
               Map<String, dynamic>.from(value['preview'] as Map));
+        }
       });
   Future<void> _stage() async => _run(() async {
-        if (_issues.isNotEmpty)
+        if (_issues.isNotEmpty) {
           throw StateError('أصلح العناصر غير الصالحة قبل الاستيراد');
-        if (_records.isEmpty)
+        }
+        if (_records.isEmpty) {
           throw StateError('لا عناصر قابلة للاستيراد السحابي');
-        if (_excluded.isNotEmpty && !_ackExcluded)
+        }
+        if (_excluded.isNotEmpty && !_ackExcluded) {
           throw StateError('راجع الأنواع المستثناة ووافق على استبعادها');
+        }
         final start = _page * 12,
             subset = _records.skip(start).take(12).toList();
-        if (_serverPreview == null)
+        if (_serverPreview == null) {
           throw StateError('نفّذ المعاينة الخادمية قبل الحفظ');
+        }
         if ((_serverPreview!['conflicts'] as List? ?? const []).isNotEmpty) {
           throw StateError(
               'هناك عناصر موجودة بالفعل على الخادم؛ لا يسمح باستبدالها');
@@ -660,20 +689,23 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
         _owner.text = _uid!;
         final result = await _call('start',
             {'records': subset, 'sourceLabel': _source ?? 'ملف مناهج'});
-        if (mounted)
+        if (mounted) {
           setState(
               () => _job = Map<String, dynamic>.from(result['batch'] as Map));
+        }
       });
   Future<void> _action(String action) async => _run(() async {
         if (_batch.text.trim().isEmpty) throw StateError('أدخل معرف الدفعة');
         final extra = <String, dynamic>{};
         if (action != 'status') extra['expectedRevision'] = _job?['revision'];
-        if (action == 'approve' || action == 'reject')
+        if (action == 'approve' || action == 'reject') {
           extra['reason'] = _reason.text.trim();
+        }
         final result = await _call(action, extra);
-        if (mounted)
+        if (mounted) {
           setState(
               () => _job = Map<String, dynamic>.from(result['batch'] as Map));
+        }
       });
   Future<void> _saveJobErrorsCsv() async => _run(() async {
         final res = await _call('jobErrors',

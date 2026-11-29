@@ -20,7 +20,9 @@ class AcademyReportAlert {
                 ack['reason'] is! String ||
                 ack['atMs'] is! int ||
                 ack['atMs'] < run.atMs)
-            : ack != null)) throw const FormatException('schedule alert');
+            : ack != null)) {
+      throw const FormatException('schedule alert');
+    }
     return AcademyReportAlert._(
         run,
         r['digest'] as String,
@@ -41,8 +43,9 @@ class AcademyReportAlertPage {
         data['days'] != days ||
         data['items'] is! List ||
         data['nextCursor'] != null &&
-            !AcademyReportScheduleRun.validId(data['nextCursor']))
+            !AcademyReportScheduleRun.validId(data['nextCursor'])) {
       throw const FormatException('alert page');
+    }
     final rows = (data['items'] as List)
         .map((r) => AcademyReportAlert.parse(r as Map, inst, days))
         .toList();
@@ -50,8 +53,9 @@ class AcademyReportAlertPage {
         rows.map((e) => e.run.id).toSet().length != rows.length ||
         unread && rows.any((e) => e.acknowledged) ||
         data['nextCursor'] != null &&
-            (rows.isEmpty || rows.last.run.id != data['nextCursor']))
+            (rows.isEmpty || rows.last.run.id != data['nextCursor'])) {
       throw const FormatException('alert page');
+    }
     return AcademyReportAlertPage._(
         List.unmodifiable(rows), data['nextCursor'] as String?);
   }

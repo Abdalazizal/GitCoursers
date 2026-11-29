@@ -127,8 +127,9 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
               });
             }
           });
-      if (mounted)
+      if (mounted) {
         setState(() => _offlineMessage = 'اكتمل تنزيل الدرس المشفر.');
+      }
       await _checkOffline();
     } catch (_) {
       if (mounted) {
@@ -206,13 +207,15 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
       _watchTimer = Timer.periodic(const Duration(seconds: 4), (_) {
         unawaited(_checkpoint());
       });
-      if (mounted)
+      if (mounted) {
         setState(() =>
             _offlineMessage = 'تشغيل النسخة المحلية؛ لا يُحتسب حضور رسمي.');
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() =>
             _offlineMessage = 'النسخة المحلية غير صالحة أو انتهى ترخيصها.');
+      }
     } finally {
       if (mounted) setState(() => _offlineBusy = false);
     }
@@ -256,8 +259,9 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
           lessonId: widget.lessonId,
           assetSha256: widget.assetSha256!);
       final point = result['checkpoint'];
-      if (point is! Map || _disposed || !identical(controller, _controller))
+      if (point is! Map || _disposed || !identical(controller, _controller)) {
         return;
+      }
       final duration = controller.value.duration.inMilliseconds;
       if (point['durationMs'] != duration ||
           point['positionMs'] is! int ||
@@ -355,8 +359,9 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
         uri.scheme != 'https' ||
         uri.host.isEmpty ||
         uri.userInfo.isNotEmpty) {
-      if (mounted)
+      if (mounted) {
         setState(() => _captionError = 'رابط الترجمة يجب أن يكون HTTPS');
+      }
       return;
     }
     try {
@@ -368,8 +373,9 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
       final cues = LearningHallVtt.parse(response.body);
       if (mounted && !_disposed) setState(() => _cues = cues);
     } catch (_) {
-      if (mounted && !_disposed)
+      if (mounted && !_disposed) {
         setState(() => _captionError = 'تعذر تحميل الترجمة');
+      }
     }
   }
 
@@ -401,11 +407,12 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
         uri.scheme != 'https' ||
         uri.host.isEmpty ||
         uri.userInfo.isNotEmpty) {
-      if (mounted && !_disposed)
+      if (mounted && !_disposed) {
         setState(() {
           _failed = true;
           _loading = false;
         });
+      }
       return;
     }
     final controller = VideoPlayerController.networkUrl(uri);

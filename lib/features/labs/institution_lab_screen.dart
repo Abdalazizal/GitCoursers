@@ -29,9 +29,10 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
     try {
       await task();
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() => message =
             'تعذر تنفيذ العملية. تحقق من الاتصال والصلاحيات وحالة الجلسة.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -39,10 +40,11 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
 
   Future<void> load() async {
     final result = await call('labList');
-    if (mounted)
+    if (mounted) {
       setState(() => items = (result['items'] as List)
           .map((e) => Map<String, dynamic>.from(e as Map))
           .toList());
+    }
   }
 
   @override
@@ -154,13 +156,15 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
                                               .toList(),
                                           'feedback': feedback
                                         });
-                                        if (mounted)
+                                        if (mounted) {
                                           setState(
                                               () => message = 'تم حفظ التقييم');
+                                        }
                                       } catch (_) {
-                                        if (mounted)
+                                        if (mounted) {
                                           setState(() =>
                                               message = 'تعذر حفظ التقييم');
+                                        }
                                       }
                                     }
                                   : null)
@@ -343,12 +347,13 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
         if (choice['rename'] != null) {
           final title =
               await input('تعديل اسم القالب', initial: '${choice['title']}');
-          if (title != null && mounted)
+          if (title != null && mounted) {
             await call('labRenameTemplate', {
               'id': choice['rename'],
               'expectedTitle': choice['title'],
               'title': title
             });
+          }
           continue;
         }
         if (choice['delete'] != null) {
@@ -363,8 +368,9 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
                         onPressed: () => Navigator.pop(ctx, true),
                         child: const Text('حذف'))
                   ]));
-          if (yes == true)
+          if (yes == true) {
             await call('labDeleteTemplate', {'id': choice['delete']});
+          }
           cursor = null;
           continue;
         }
@@ -481,9 +487,10 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
                                         : () => run(() async {
                                               final s = await call('labStart',
                                                   {'id': row['id']});
-                                              if (mounted)
+                                              if (mounted) {
                                                 setState(() => message =
                                                     'تنتهي الجلسة: ${DateTime.fromMillisecondsSinceEpoch(s['deadline'] as int)}');
+                                              }
                                             }),
                                     child: const Text('بدء / استئناف')),
                                 TextButton(
@@ -492,16 +499,18 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
                                         : () async {
                                             final text = await input(
                                                 'الحل: إجابة لكل معيار في سطر عند استخدام المطابقة النصية');
-                                            if (text != null && mounted)
+                                            if (text != null && mounted) {
                                               await run(() async {
                                                 await call('labSubmit', {
                                                   'labId': row['id'],
                                                   'text': text
                                                 });
-                                                if (mounted)
+                                                if (mounted) {
                                                   setState(() =>
                                                       message = 'تم التسليم');
+                                                }
                                               });
+                                            }
                                           },
                                     child: const Text('تسليم الحل')),
                                 TextButton(
@@ -529,14 +538,16 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
                                                               child: const Text(
                                                                   'تأكيد'))
                                                         ]));
-                                            if (yes == true && mounted)
+                                            if (yes == true && mounted) {
                                               await run(() async {
                                                 await call('labAbandon',
                                                     {'id': row['id']});
-                                                if (mounted)
+                                                if (mounted) {
                                                   setState(() => message =
                                                       'تم إنهاء المحاولة');
+                                                }
                                               });
+                                            }
                                           },
                                     child: const Text('إنهاء المحاولة'))
                               ],

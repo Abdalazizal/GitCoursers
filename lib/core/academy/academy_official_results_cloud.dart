@@ -39,16 +39,18 @@ class AcademyOfficialResultsCloud {
       'institutionId': identityValue.institutionId,
       ...data
     });
-    if (response.data is! Map)
+    if (response.data is! Map) {
       throw const FormatException('استجابة خادم النتائج غير صالحة');
+    }
     return Map<String, dynamic>.from(response.data as Map);
   }
 
   Future<List<Map<String, dynamic>>> queue() async {
     final result = await _invoke('academyOfficialQueue', {});
     final raw = result['records'];
-    if (raw is! List || raw.length > 50)
+    if (raw is! List || raw.length > 50) {
       throw const FormatException('قائمة النتائج غير صالحة');
+    }
     return raw.map((row) => Map<String, dynamic>.from(row as Map)).toList();
   }
 
@@ -59,8 +61,9 @@ class AcademyOfficialResultsCloud {
     final result =
         await _invoke('academyOfficialHistory', {'recordId': recordId});
     final raw = result['events'];
-    if (raw is! List || raw.length > 150)
+    if (raw is! List || raw.length > 150) {
       throw const FormatException('سجل التدقيق غير صالح');
+    }
     return raw.map((item) => Map<String, dynamic>.from(item as Map)).toList();
   }
 

@@ -97,8 +97,9 @@ class CurriculumLearningPath {
           final skillPracticePassed = prerequisite?['type'] == 'skill' &&
               visible(prerequisiteId) &&
               masteredSkills.contains(prerequisiteId);
-          if (!completedLesson && !skillPracticePassed)
+          if (!completedLesson && !skillPracticePassed) {
             needed.add(prerequisiteId);
+          }
           pending.add(prerequisiteId);
         }
       }

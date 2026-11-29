@@ -168,10 +168,11 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
 
   void _cancelVisualEditing() => setState(() {
         visual = _visualSnapshot ?? const StudentVisualSettings();
-        if (_layoutSnapshot != null)
+        if (_layoutSnapshot != null) {
           layout = [
             for (final row in _layoutSnapshot!) {...row}
           ];
+        }
         _visualSnapshot = null;
         _layoutSnapshot = null;
         _visualEditing = false;
@@ -1628,8 +1629,9 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
       if (!mounted) return;
       setState(refresh);
       final reminderIssue = await _resyncReminders();
-      if (reminderIssue != null && mounted)
+      if (reminderIssue != null && mounted) {
         messenger.showSnackBar(SnackBar(content: Text(reminderIssue)));
+      }
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text('لم تُنقل الجلسة: $e')));
       if (mounted) setState(refresh);

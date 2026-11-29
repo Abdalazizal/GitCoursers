@@ -44,8 +44,9 @@ class AcademyReportTrashEntry {
             (p is! Map ||
                 p['requestedBy'] is! String ||
                 p['expiresAtMs'] is! int)) ||
-        (r['purgePending'] == true && p == null))
+        (r['purgePending'] == true && p == null)) {
       throw const FormatException('report trash');
+    }
     return AcademyReportTrashEntry._(
         r['id'] as String,
         r['digest'] as String,
@@ -72,16 +73,18 @@ class AcademyReportTrashPage {
         data['institutionId'] != inst ||
         data['items'] is! List ||
         data['nextCursor'] != null &&
-            !AcademyReportArchiveEntry.validId(data['nextCursor']))
+            !AcademyReportArchiveEntry.validId(data['nextCursor'])) {
       throw const FormatException('trash page');
+    }
     final rows = (data['items'] as List)
         .map((r) => AcademyReportTrashEntry.parse(r as Map, inst, days))
         .toList();
     if (rows.length > 20 ||
         rows.map((e) => e.id).toSet().length != rows.length ||
         data['nextCursor'] != null &&
-            (rows.isEmpty || rows.last.id != data['nextCursor']))
+            (rows.isEmpty || rows.last.id != data['nextCursor'])) {
       throw const FormatException('trash page');
+    }
     return AcademyReportTrashPage._(
         List.unmodifiable(rows), data['nextCursor'] as String?);
   }

@@ -56,8 +56,9 @@ class _ReportState
         if (p['scope'] != 'institution_delegated_report_archive' ||
             p['institutionId'] != institution.text.trim() ||
             ![7, 30, 90].contains(p['maxReportDays']) ||
-            p['archiveRead'] is! bool)
+            p['archiveRead'] is! bool) {
           throw const FormatException('permissions');
+        }
         setState(() {
           _archiveAllowed = p['archiveRead'] == true;
           _healthAllowed = p['healthGroups'] is List &&
@@ -74,8 +75,9 @@ class _ReportState
                 : 'foundationEnterpriseReport',
             {'institutionId': id, 'days': days});
         final report = AcademyEnterpriseReport.parse(data, id, days);
-        if (mounted && same && institution.text.trim() == id && _days == days)
+        if (mounted && same && institution.text.trim() == id && _days == days) {
           setState(() => _report = report);
+        }
       });
   Future<void> _copy() async {
     final r = _report;
@@ -99,8 +101,9 @@ class _ReportState
       await Clipboard.setData(ClipboardData(
           text: AcademyEnterpriseReportCsv.render(r,
               group: _group == 'all' ? null : _group)));
-      if (mounted && same)
+      if (mounted && same) {
         setState(() => message = 'تم نسخ CSV؛ ألصقه في ملف نصي بترميز UTF-8.');
+      }
     } catch (_) {
       if (mounted && same) setState(() => message = 'تعذر النسخ إلى الحافظة.');
     }

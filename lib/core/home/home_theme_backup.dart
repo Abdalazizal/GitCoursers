@@ -6,8 +6,9 @@ class HomeThemeBackup {
     if (records.length > 1) return ['يمكن حفظ سمة واحدة فقط'];
     if (records.isEmpty) return const [];
     final r = records.first;
-    if (r['id'] != 'appearance' || r['title'] is! String)
+    if (r['id'] != 'appearance' || r['title'] is! String) {
       return ['معرف سمة غير صالح'];
+    }
     for (final field in const [
       'seed',
       'accent',
@@ -33,15 +34,18 @@ class HomeThemeBackup {
       return ['وضع عرض غير صالح'];
     }
     final font = r['fontScale'];
-    if (font != null && (font is! num || font < .85 || font > 1.3))
+    if (font != null && (font is! num || font < .85 || font > 1.3)) {
       return ['مقياس خط غير صالح'];
+    }
     final radius = r['radius'];
-    if (radius != null && (radius is! num || radius < 8 || radius > 30))
+    if (radius != null && (radius is! num || radius < 8 || radius > 30)) {
       return ['تدوير البطاقات غير صالح'];
+    }
     final named = r['savedThemes'];
     if (named != null) {
-      if (named is! Map || named.length > 8)
+      if (named is! Map || named.length > 8) {
         return ['عدد التصميمات الخاصة غير صالح'];
+      }
       for (final entry in named.entries) {
         final key = entry.key;
         final value = entry.value;

@@ -48,8 +48,9 @@ class PlanCalendarBridge {
         'repeat': 'none',
         'done': false,
       };
-      if (!StudyPlanner.validSession(row))
+      if (!StudyPlanner.validSession(row)) {
         throw const FormatException('جلسة غير صالحة');
+      }
       result.add(row);
     }
     return result;

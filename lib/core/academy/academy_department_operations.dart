@@ -185,8 +185,9 @@ class AcademyDepartmentOperations {
   }
 
   static bool _date(Object? value) {
-    if (value is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value))
+    if (value is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)) {
       return false;
+    }
     final parts = value.split('-').map(int.parse).toList();
     final date = DateTime.utc(parts[0], parts[1], parts[2]);
     return date.toIso8601String().startsWith(value);
@@ -197,8 +198,9 @@ class AcademyDepartmentOperations {
 
   static List<String> validate(
       List<Map<String, dynamic>> rows, List<Map<String, dynamic>> nodes) {
-    if (rows.length > maxRecords)
+    if (rows.length > maxRecords) {
       return ['تجاوز عدد سجلات تشغيل الأقسام الحد الأقصى'];
+    }
     final errors = <String>[];
     final ids = <String>{};
     final nodeById = {for (final node in nodes) node['id']: node};
@@ -218,8 +220,9 @@ class AcademyDepartmentOperations {
         continue;
       }
       final allowed = {..._baseFields, ..._typeFields[type]!};
-      if (row.keys.any((key) => !allowed.contains(key)))
+      if (row.keys.any((key) => !allowed.contains(key))) {
         errors.add('حقل تشغيلي غير مدعوم: $id');
+      }
       if (row['schemaVersion'] != 1 ||
           row['title'] is! String ||
           (row['title'] as String).trim().isEmpty ||
@@ -371,10 +374,12 @@ class AcademyDepartmentOperations {
             b['startMinute'] >= a['endMinute']) {
           continue;
         }
-        if (a['staffId'] == b['staffId'])
+        if (a['staffId'] == b['staffId']) {
           errors.add('تعارض جلسات الكادر: ${a['id']} و${b['id']}');
-        if (a['resourceId'] == b['resourceId'])
+        }
+        if (a['resourceId'] == b['resourceId']) {
           errors.add('تعارض قاعات الجلسات: ${a['id']} و${b['id']}');
+        }
       }
     }
     return errors;
@@ -530,8 +535,9 @@ class AcademyDepartmentOperations {
   static List<Map<String, dynamic>> restoreBundle(
       Map<String, dynamic> snapshot, List<Map<String, dynamic>> nodes) {
     final parsed = jsonDecode(snapshot['bundle'] as String);
-    if (parsed is! List || parsed.length > maxRecords)
+    if (parsed is! List || parsed.length > maxRecords) {
       throw const FormatException('نسخة تشغيل غير صالحة');
+    }
     final records =
         parsed.map((r) => Map<String, dynamic>.from(r as Map)).toList();
     if (snapshot['departmentId'] is! String ||
@@ -560,8 +566,9 @@ class AcademyDepartmentOperations {
   }
 
   static void validateRevisions(List<Map<String, dynamic>> rows) {
-    if (rows.length > maxRevisions)
+    if (rows.length > maxRevisions) {
       throw const FormatException('تجاوز سجل مراجعات التشغيل الحد');
+    }
     final ids = <String>{};
     for (final row in rows) {
       if (row['id'] is! String ||

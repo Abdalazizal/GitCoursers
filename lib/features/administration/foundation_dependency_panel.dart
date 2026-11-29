@@ -9,13 +9,14 @@ class FoundationDependencyPanel extends StatelessWidget {
   final Map<String, String> labels;
   @override
   Widget build(BuildContext context) {
-    if (plan['available'] != true)
+    if (plan['available'] != true) {
       return const Card(
           child: ListTile(
               leading: Icon(Icons.warning_amber),
               title: Text('تعذر ترتيب الاعتماد'),
               subtitle:
                   Text('توجد هوية أسبوع مكررة أو بيانات لا تسمح بالتخطيط.')));
+    }
     final stages = plan['stages'] is List
         ? (plan['stages'] as List).whereType<Map>().toList()
         : <Map>[];

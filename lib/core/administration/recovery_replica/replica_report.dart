@@ -15,8 +15,9 @@ class ReplicaReport {
     if (bytes.length > maxBytes ||
         !RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(institution) ||
         RegExp(r'^__.*__$').hasMatch(institution) ||
-        !RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$').hasMatch(project))
+        !RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$').hasMatch(project)) {
       throw const FormatException('invalid replica report scope');
+    }
     final data = jsonDecode(utf8.decode(bytes));
     if (data is! Map ||
         data.length != 7 ||
@@ -26,18 +27,22 @@ class ReplicaReport {
         data['approval'] is! String ||
         !ReplicaEntry.hex.hasMatch(data['approval'] as String) ||
         data['deleted'] != 0 ||
-        data['entries'] is! List)
+        data['entries'] is! List) {
       throw const FormatException('invalid replica report');
+    }
     final raw = data['entries'] as List;
-    if (raw.isEmpty || raw.length > 20)
+    if (raw.isEmpty || raw.length > 20) {
       throw const FormatException('invalid replica report size');
+    }
     final rows = raw.map(ReplicaEntry.parse).toList();
-    if (rows.map((e) => e.name).toSet().length != rows.length)
+    if (rows.map((e) => e.name).toSet().length != rows.length) {
       throw const FormatException('duplicate replica entry');
+    }
     final result = ReplicaReport(institution, project,
         data['approval'] as String, List.unmodifiable(rows));
-    if (result.bytes != data['bytes'])
+    if (result.bytes != data['bytes']) {
       throw const FormatException('invalid replica report totals');
+    }
     return result;
   }
 }

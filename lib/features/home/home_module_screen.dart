@@ -204,10 +204,11 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       widget.store.revision.addListener(_onLocalWrite);
     }
     final launch = widget.launchShortcut;
-    if (launch != null)
+    if (launch != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _openShortcut(launch);
       });
+    }
   }
 
   @override
@@ -280,27 +281,35 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     preferences = HomeHub.normalizeSettings(raw.isEmpty ? null : raw.first);
     // Malformed sources stay untouched. Other systems remain available.
     if (StudyPlan.validate(plan).isNotEmpty) unreadable.add(StudyPlan.key);
-    if (LearningGraph.validate(nodes).isNotEmpty)
+    if (LearningGraph.validate(nodes).isNotEmpty) {
       unreadable.add(LearningGraph.key);
-    if (LessonProgress.validate(progress).isNotEmpty)
+    }
+    if (LessonProgress.validate(progress).isNotEmpty) {
       unreadable.add(LessonProgress.key);
-    if (HomeFocus.validateHistory(focusHistory).isNotEmpty)
+    }
+    if (HomeFocus.validateHistory(focusHistory).isNotEmpty) {
       unreadable.add(HomeFocus.historyKey);
-    if (HomeAlerts.validateSnoozes(alertSnoozes).isNotEmpty)
+    }
+    if (HomeAlerts.validateSnoozes(alertSnoozes).isNotEmpty) {
       unreadable.add(HomeAlerts.key);
+    }
     if (HomeGoals.validate(goals).isNotEmpty) unreadable.add(HomeGoals.key);
-    if (HomeResume.validate(bookmarks).isNotEmpty)
+    if (HomeResume.validate(bookmarks).isNotEmpty) {
       unreadable.add(HomeResume.key);
-    if (HomeJourney.validate(journeys).isNotEmpty)
+    }
+    if (HomeJourney.validate(journeys).isNotEmpty) {
       unreadable.add(HomeJourney.key);
-    if (HomeEventLog.validate(actionEvents).isNotEmpty)
+    }
+    if (HomeEventLog.validate(actionEvents).isNotEmpty) {
       unreadable.add(HomeEventLog.key);
+    }
     if (AcademicCalendar.validate(academicEvents).isNotEmpty) {
       unreadable.add(AcademicCalendar.key);
       academicEvents = [];
     }
-    if (sessions.any((row) => !StudyPlanner.validSession(row)))
+    if (sessions.any((row) => !StudyPlanner.validSession(row))) {
       unreadable.add(StudyPlanner.sessionsKey);
+    }
   }
 
   DateTime? _lastRefresh;
@@ -334,14 +343,16 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
   }
 
   void _message(String text) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    }
   }
 
   Future<void> _writeSettings(Map<String, dynamic> next) async {
     if (saving || unreadable.contains(HomeHub.settingsKey)) {
-      if (unreadable.contains(HomeHub.settingsKey))
+      if (unreadable.contains(HomeHub.settingsKey)) {
         _message('تفضيلات الرئيسية غير قابلة للقراءة، ولن تُستبدل.');
+      }
       return;
     }
     setState(() => saving = true);
@@ -484,10 +495,11 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         allowedExtensions: ['csv'],
         bytes: Uint8List.fromList(utf8.encode(report)),
       );
-      if (mounted)
+      if (mounted) {
         _message(path == null
             ? 'تم إلغاء حفظ التقرير'
             : 'تم طلب حفظ التقرير: $path');
+      }
     } catch (error) {
       if (mounted) _message('تعذر تصدير تقرير خطة اليوم: $error');
     }
@@ -546,8 +558,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                                       today.year, today.month, today.day + 1),
                                   lastDate:
                                       DateTime(today.year + 5, 12, 31, 23, 59));
-                              if (picked != null)
+                              if (picked != null) {
                                 update(() => chosenDate = picked);
+                              }
                             }),
                         const SizedBox(height: 10),
                         const Text('سبب التأجيل'),
@@ -644,8 +657,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           id: id);
       created.last['durationSeconds'] = draft.durationSeconds;
       created.last['priority'] = draft.priority;
-      if (draft.startAt != null)
+      if (draft.startAt != null) {
         created.last['startAt'] = DayPlanSchedule.encode(draft.startAt!);
+      }
       if (draft.notes.isNotEmpty) created.last['notes'] = draft.notes;
       if (await _writePlan(created) && mounted) {
         setState(() => selectedDate = draft.date);
@@ -1298,12 +1312,13 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                           },
                           enabled: !saving,
                           onChanged: (value) {
-                            if (value != null)
+                            if (value != null) {
                               _writeSettings({
                                 ...preferences,
                                 'dailyGoalMinutes': value,
                                 'dailyGoalSeconds': value * 60
                               });
+                            }
                           })),
                 ]),
               ]));
@@ -2807,8 +2822,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                                 final id = issue['secondId']?.toString();
                                 final matches = plan.where(
                                     (row) => row['id']?.toString() == id);
-                                if (matches.isNotEmpty)
+                                if (matches.isNotEmpty) {
                                   _reschedule(matches.first);
+                                }
                               },
                         child: const Text('حل التعارض')),
                   ),
@@ -2930,8 +2946,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     };
     final subjectNames =
         (subjects.values.whereType<String>().toSet().toList()..sort());
-    if (urgentSubject != 'all' && !subjectNames.contains(urgentSubject))
+    if (urgentSubject != 'all' && !subjectNames.contains(urgentSubject)) {
       urgentSubject = 'all';
+    }
     final scoped = HomeUrgency.filter(escalated,
         now: now,
         status: urgentStatus,
@@ -3426,8 +3443,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                   firstDate: DateTime(2000),
                   lastDate: DateTime(2100),
                   initialDateRange: activityCustomRange);
-              if (chosen != null && mounted)
+              if (chosen != null && mounted) {
                 setState(() => activityCustomRange = chosen);
+              }
             },
             icon: const Icon(Icons.date_range_outlined),
             label: Text(activityCustomRange == null
@@ -3526,13 +3544,15 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                                 type: FileType.custom,
                                 allowedExtensions: ['csv'],
                                 bytes: bytes);
-                            if (mounted)
+                            if (mounted) {
                               _message(path == null
                                   ? 'أُلغي تصدير سجل النشاط'
                                   : 'تم طلب حفظ سجل النشاط: $path');
+                            }
                           } catch (error) {
-                            if (mounted)
+                            if (mounted) {
                               _message('تعذر تصدير سجل النشاط: $error');
+                            }
                           }
                         },
                   icon: const Icon(Icons.file_download_outlined),
@@ -3625,13 +3645,15 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                                 type: FileType.custom,
                                 allowedExtensions: ['csv'],
                                 bytes: bytes);
-                            if (mounted)
+                            if (mounted) {
                               _message(path == null
                                   ? 'أُلغي التصدير'
                                   : 'تم طلب حفظ التقرير الشهري: $path');
+                            }
                           } catch (error) {
-                            if (mounted)
+                            if (mounted) {
                               _message('تعذر تصدير التقرير الشهري: $error');
+                            }
                           }
                         },
                   icon: const Icon(Icons.calendar_month_outlined),
@@ -3651,10 +3673,11 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                                 type: FileType.custom,
                                 allowedExtensions: ['csv'],
                                 bytes: bytes);
-                            if (mounted)
+                            if (mounted) {
                               _message(path == null
                                   ? 'أُلغي تصدير التقرير'
                                   : 'تم طلب حفظ التقرير: $path');
+                            }
                           } catch (error) {
                             if (mounted) _message('تعذر تصدير التقرير: $error');
                           }
@@ -4137,8 +4160,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           type: FileType.custom,
           allowedExtensions: [format],
           bytes: bytes);
-      if (mounted)
+      if (mounted) {
         _message(path == null ? 'تم إلغاء الحفظ' : 'تم طلب حفظ التقرير: $path');
+      }
     } catch (e) {
       if (mounted) _message('تعذر تصدير التقرير: $e');
     }
@@ -4165,10 +4189,11 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     for (final node in nodes) {
       final unmet =
           ProgressTracking.unmetPrerequisites(node, nodes, statusById);
-      if (unmet.isNotEmpty)
+      if (unmet.isNotEmpty) {
         unmetById[node['id']?.toString() ?? ''] = [
           for (final id in unmet) titleById[id] ?? id
         ];
+      }
     }
     final adapted = RecommendationOutcomes.adaptiveRank(ranked, plan);
     final visibleRanked = HomeRecommendationControls.visible(
@@ -5156,8 +5181,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     }
     final current = HomeShortcutAdvanced.rules(
         preferences['shortcutRules'], HomeHub.shortcutIds.toSet());
-    if (existing != null)
+    if (existing != null) {
       current.removeWhere((r) => jsonEncode(r) == jsonEncode(existing));
+    }
     if (current.length >= 40) {
       _message('الحد الأقصى 40 قاعدة');
       return;
@@ -5202,8 +5228,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                                         : () => update(() => selected.add(id))),
                               TextButton(
                                   onPressed: () => update(() {
-                                        if (selected.isNotEmpty)
+                                        if (selected.isNotEmpty) {
                                           selected.removeLast();
+                                        }
                                       }),
                                   child: const Text('حذف آخر خطوة')),
                             ]))),
@@ -5315,11 +5342,13 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       final picked = await FilePicker.platform.pickFiles(
           type: FileType.custom, allowedExtensions: ['json'], withData: true);
       if (picked == null || picked.files.isEmpty) return;
-      if (picked.files.length != 1)
+      if (picked.files.length != 1) {
         throw const FormatException('اختر ملفًا واحدًا فقط');
+      }
       final bytes = picked.files.single.bytes;
-      if (bytes == null || bytes.length > 65536)
+      if (bytes == null || bytes.length > 65536) {
         throw const FormatException('ملف غير قابل للقراءة أو كبير');
+      }
       final parsed = HomeShortcutAdvanced.restore(
           utf8.decode(bytes), HomeHub.shortcutIds.toSet());
       if (!mounted) return;
@@ -5350,8 +5379,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     final data = HomeShortcutAdvanced.backup(
         settings: preferences, known: HomeHub.shortcutIds.toSet());
     await Clipboard.setData(ClipboardData(text: data));
-    if (mounted)
+    if (mounted) {
       _message('تم نسخ إعدادات الاختصارات الموحدة دون سجل الاستخدام');
+    }
   }
 
   Future<void> _importShortcutData() async {
@@ -5397,8 +5427,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                         onPressed: () => Navigator.pop(ctx, true),
                         child: const Text('استعادة'))
                   ]));
-      if (ok == true && mounted)
+      if (ok == true && mounted) {
         await _writeSettings({...preferences, ...parsed});
+      }
     } catch (e) {
       if (mounted) _message('تعذر الاستيراد: $e');
     }

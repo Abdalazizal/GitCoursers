@@ -64,9 +64,10 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
   }
 
   void _notice(String value) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(value)));
+    }
   }
 
   Future<bool> _commit(List<Map<String, dynamic>> updated, String reason,
@@ -420,8 +421,9 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                       n['parentId'] == spec['parentId'] &&
                       n['archived'] != true)
                   .toList();
-              if (deptId != null && !options.any((n) => n['id'] == deptId))
+              if (deptId != null && !options.any((n) => n['id'] == deptId)) {
                 deptId = null;
+              }
               return AlertDialog(
                   title: const Text('ربط تخصص بقسم تعليمي'),
                   content: SizedBox(
@@ -528,9 +530,10 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                                       error = null;
                                     });
                                   } catch (e) {
-                                    if (ctx.mounted)
+                                    if (ctx.mounted) {
                                       update(
                                           () => error = 'تعذر فتح الملف: $e');
+                                    }
                                   }
                                 },
                                 icon: const Icon(Icons.upload_file_outlined),
@@ -683,7 +686,9 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
     final report = AcademyDepartments.summary(nodes);
     final rows = nodes.where((n) => n['type'] == 'department').where((n) {
       if (!widget.canEdit &&
-          (n['status'] != 'published' || n['archived'] == true)) return false;
+          (n['status'] != 'published' || n['archived'] == true)) {
+        return false;
+      }
       if (statusFilter != 'all' && n['status'] != statusFilter) return false;
       if (fieldFilter != 'all' && n['parentId'] != fieldFilter) return false;
       final query = search.trim().toLowerCase();

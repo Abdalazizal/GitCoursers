@@ -26,7 +26,9 @@ Future<void> openDocumentTools(
       !canRead() ||
       (Firebase.apps.isNotEmpty &&
           FirebaseAuth.instance.currentUser?.uid != uid) ||
-      controller.text != original) return;
+      controller.text != original) {
+    return;
+  }
   if (result.text != original && !canEdit()) return;
   controller.value =
       TextEditingValue(text: result.text, selection: result.selection);

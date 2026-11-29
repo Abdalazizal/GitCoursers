@@ -37,7 +37,7 @@ class _WalkState extends State<AcademyRecommendationWalkScreen> {
   void initState() {
     super.initState();
     _sub = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _auto = false;
@@ -46,6 +46,7 @@ class _WalkState extends State<AcademyRecommendationWalkScreen> {
           _loaded = false;
           _error = null;
         });
+      }
     });
   }
 
@@ -77,8 +78,9 @@ class _WalkState extends State<AcademyRecommendationWalkScreen> {
     final before = _job;
     if (before != null &&
         !await _confirm(
-            'ستستبدل الجولة والنتائج المحفوظة السابقة وتبدأ من أول التسجيلات. احفظ الجولة المنتهية من خطة متابعتي إن أردت الاحتفاظ بها.'))
+            'ستستبدل الجولة والنتائج المحفوظة السابقة وتبدأ من أول التسجيلات. احفظ الجولة المنتهية من خطة متابعتي إن أردت الاحتفاظ بها.')) {
       return;
+    }
     if (!mounted || !_same || _job != before) return;
     await _run('start');
   }
@@ -87,7 +89,9 @@ class _WalkState extends State<AcademyRecommendationWalkScreen> {
     final before = _job;
     if (before == null ||
         !await _confirm(
-            'إلغاء جولة المسح الحالية دون تغيير الدرجات أو التسجيلات؟')) return;
+            'إلغاء جولة المسح الحالية دون تغيير الدرجات أو التسجيلات؟')) {
+      return;
+    }
     if (!mounted || !_same || _job != before) return;
     await _run('cancel');
   }
@@ -102,31 +106,37 @@ class _WalkState extends State<AcademyRecommendationWalkScreen> {
     try {
       final cloud = AcademyRecommendationWalkCloud(widget.institutionId, _uid!);
       for (var i = 0; i < count; i++) {
-        if (!mounted || !_same || i > 0 && (!_auto || _job?.scanning != true))
+        if (!mounted || !_same || i > 0 && (!_auto || _job?.scanning != true)) {
           break;
+        }
         final r = await cloud.request(action, _job);
         if (!mounted || !_same) return;
         setState(() {
-          if (action == 'start' || action == 'cancel' || r.job?.id != _job?.id)
+          if (action == 'start' ||
+              action == 'cancel' ||
+              r.job?.id != _job?.id) {
             _buffer.clear();
+          }
           _result = r;
           _loaded = true;
           _buffer.addAll(r.items);
         });
       }
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() {
           _loaded = false;
           _error =
               'تعذر تنفيذ الطلب أو تغيرت المهمة؛ حمّل الحالة المحفوظة مجددًا قبل المتابعة.';
         });
+      }
     } finally {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _busy = false;
           _auto = false;
         });
+      }
     }
   }
 

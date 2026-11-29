@@ -95,8 +95,9 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
         _page = result;
       });
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر تحميل بيانات الحضور المعتمدة: $e');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

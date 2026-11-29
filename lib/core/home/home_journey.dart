@@ -25,9 +25,10 @@ class HomeJourney {
       }
     }
     final budget = availableSeconds ?? minutes * 60;
-    if (budget < 300 || budget > 28800)
+    if (budget < 300 || budget > 28800) {
       throw const FormatException(
           'ميزانية الرحلة يجب أن تكون بين خمس دقائق وثماني ساعات');
+    }
     final blocks = HomeIntelligence.sessionPlan(ranked,
         availableMinutes: StudyDuration.roundedMinutes(budget),
         availableSeconds: budget);
@@ -68,8 +69,9 @@ class HomeJourney {
           !seen.add(row['id'] as String)) {
         errors.add('معرف رحلة مفقود أو مكرر');
       }
-      if (row['title'] is! String || (row['title'] as String).trim().isEmpty)
+      if (row['title'] is! String || (row['title'] as String).trim().isEmpty) {
         errors.add('عنوان رحلة غير صالح');
+      }
       if (row['planTaskId'] != null &&
           (row['planTaskId'] is! String ||
               (row['planTaskId'] as String).trim().isEmpty)) {
@@ -90,10 +92,12 @@ class HomeJourney {
               (row['goalId'] as String).trim().isEmpty)) {
         errors.add('ربط الهدف غير صالح');
       }
-      if (HomeHub.validDate(row['date']) == null)
+      if (HomeHub.validDate(row['date']) == null) {
         errors.add('تاريخ رحلة غير صالح');
-      if (DateTime.tryParse(row['createdAt']?.toString() ?? '') == null)
+      }
+      if (DateTime.tryParse(row['createdAt']?.toString() ?? '') == null) {
         errors.add('وقت إنشاء غير صالح');
+      }
       final minutes = row['minutes'];
       final journeySeconds = StudyDuration.seconds(row);
       if (minutes is! int ||
@@ -145,8 +149,9 @@ class HomeJourney {
           errors.add('خطوة غير مكتملة تحمل وقت إنجاز');
         }
       }
-      if (totalSeconds > journeySeconds)
+      if (totalSeconds > journeySeconds) {
         errors.add('الخطوات تتجاوز الوقت المحدد');
+      }
     }
     return errors;
   }
@@ -157,13 +162,15 @@ class HomeJourney {
     // produce a runtime cast exception or be silently overwritten.
     final existingIssues = validate(current);
     if (existingIssues.isNotEmpty) throw FormatException(existingIssues.first);
-    if (!current.any((row) => row['id'] == journeyId))
+    if (!current.any((row) => row['id'] == journeyId)) {
       throw const FormatException('Journey missing');
+    }
     final updated = current.map((row) {
       if (row['id'] != journeyId) return Map<String, dynamic>.from(row);
       final raw = row['steps'] as List;
-      if (!raw.any((s) => s is Map && s['id'] == stepId))
+      if (!raw.any((s) => s is Map && s['id'] == stepId)) {
         throw const FormatException('Step missing');
+      }
       return <String, dynamic>{
         ...row,
         'steps': [
@@ -356,8 +363,9 @@ class HomeJourney {
   /// Remove only the selected generated journey, preserving original study records.
   static List<Map<String, dynamic>> delete(
       List<Map<String, dynamic>> current, String id) {
-    if (!current.any((row) => row['id'] == id))
+    if (!current.any((row) => row['id'] == id)) {
       throw const FormatException('Journey missing');
+    }
     final next = [
       for (final row in current)
         if (row['id'] != id) Map<String, dynamic>.from(row)

@@ -154,8 +154,9 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
                       child: const Text('إلغاء')),
                   FilledButton(
                       onPressed: () {
-                        if (form.currentState?.validate() == true)
+                        if (form.currentState?.validate() == true) {
                           Navigator.pop(dialog, true);
+                        }
                       },
                       child: const Text('حفظ البطاقة')),
                 ],
@@ -180,8 +181,9 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
             ? _allBank.indexOf(original)
             : next.indexWhere((e) => e['id'] == original['id']);
         if (index < 0) {
-          if (mounted)
+          if (mounted) {
             setState(() => error = 'لم تعد البطاقة موجودة؛ حدّث الصفحة');
+          }
           return;
         }
         next[index] = item;
@@ -204,8 +206,9 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
           });
         }
       } catch (e) {
-        if (mounted)
+        if (mounted) {
           setState(() => error = 'تعذر حفظ البطاقة بسبب تعارض أو خطأ: $e');
+        }
       } finally {
         if (mounted) setState(() => saving = false);
       }

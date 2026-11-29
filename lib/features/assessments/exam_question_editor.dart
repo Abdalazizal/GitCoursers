@@ -48,8 +48,9 @@ String? examQuestionIssue(Map<String, dynamic> q,
   if (id is! String || !examIdentifier.hasMatch(id)) {
     return 'استخدم لمعرّف السؤال حروفًا لاتينية أو أرقامًا أو شرطة بطول أقصاه 120 حرفًا.';
   }
-  if (RegExp(r'^__.*__$').hasMatch(id))
+  if (RegExp(r'^__.*__$').hasMatch(id)) {
     return 'هذا المعرّف محجوز. اختر معرّفًا آخر للسؤال.';
+  }
   final kind = q['kind'];
   if (!examQuestionKinds.containsKey(kind)) return 'اختر نوع السؤال.';
   final stem = q['stem'];
@@ -57,8 +58,9 @@ String? examQuestionIssue(Map<String, dynamic> q,
     return 'أدخل نص السؤال في حدود 4000 حرف.';
   }
   final points = q['points'];
-  if (points is! int || points < 1 || points > 1000)
+  if (points is! int || points < 1 || points > 1000) {
     return 'درجة السؤال من 1 إلى 1000.';
+  }
   if (kind == 'multiple_choice') {
     final options = q['options'];
     if (options is! List ||
@@ -86,8 +88,9 @@ String? examQuestionIssue(Map<String, dynamic> q,
       outcomes.any((v) => v is! String || !examIdentifier.hasMatch(v))) {
     return 'تحقق من رموز نواتج التعلم.';
   }
-  if (requireOutcome && outcomes.isEmpty)
+  if (requireOutcome && outcomes.isEmpty) {
     return 'اربط السؤال بناتج تعلم واحد على الأقل.';
+  }
   return null;
 }
 

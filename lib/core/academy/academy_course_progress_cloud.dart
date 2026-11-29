@@ -65,7 +65,9 @@ class AcademyCourseProgressCloud {
             rows.any((r) =>
                 r is! Map ||
                 r['lessonId'] is! String ||
-                (r['lessonId'] as String).compareTo(next) > 0)) return null;
+                (r['lessonId'] as String).compareTo(next) > 0)) {
+          return null;
+        }
       } else if (v.containsKey('cursorScope') ||
           rows.length != 2 ||
           rows.last is! Map ||
@@ -139,7 +141,9 @@ class AcademyCourseProgressCloud {
           return null;
         }
         if ((m['attemptedQuizzes'] == 0) !=
-            (m['averageBestPracticePercent'] == null)) return null;
+            (m['averageBestPracticePercent'] == null)) {
+          return null;
+        }
         if (row['nextSteps'].length > 4) return null;
         for (final rawNext in row['nextSteps'] as List) {
           if (rawNext is! Map ||
@@ -169,7 +173,9 @@ class AcademyCourseProgressCloud {
         }
       }
       if (m['totalPublishedActivities'] !=
-          m['publishedAssignments'] + m['publishedQuizzes']) return null;
+          m['publishedAssignments'] + m['publishedQuizzes']) {
+        return null;
+      }
       total += m['totalPublishedActivities'] as int;
       assignments += m['publishedAssignments'] as int;
       quizzes += m['publishedQuizzes'] as int;
@@ -208,7 +214,9 @@ class AcademyCourseProgressCloud {
       final expected = recognitionBadges(total, participated, lessonsAll);
       final badges = r['badges'] as List;
       if (badges.length != expected.length ||
-          !expected.every((b) => badges.contains(b))) return null;
+          !expected.every((b) => badges.contains(b))) {
+        return null;
+      }
     }
     if (v.containsKey('recognitionPolicy') ||
         v.containsKey('configuredRecognition')) {
@@ -216,7 +224,9 @@ class AcademyCourseProgressCloud {
       if (mode != 'student' ||
           !validPolicy(policy) ||
           award is! Map ||
-          award.length != 4) return null;
+          award.length != 4) {
+        return null;
+      }
       final expected = configuredAward(total, participated, lessonsAll,
           Map<String, dynamic>.from(policy as Map));
       for (final key in ['points', 'level', 'pointsToNext']) {
@@ -226,7 +236,9 @@ class AcademyCourseProgressCloud {
           expectedBadges = expected['badges'] as List;
       if (badges is! List ||
           badges.length != expectedBadges.length ||
-          !expectedBadges.every(badges.contains)) return null;
+          !expectedBadges.every(badges.contains)) {
+        return null;
+      }
     }
     return v;
   }
@@ -288,13 +300,15 @@ class AcademyCourseProgressCloud {
   static List<Map<String, dynamic>> recommendedLessons(
       List<Map<String, dynamic>> lessons,
       {String filter = 'all'}) {
-    if (!{'all', 'needs_revision', 'not_started'}.contains(filter))
+    if (!{'all', 'needs_revision', 'not_started'}.contains(filter)) {
       throw ArgumentError.value(filter, 'filter');
+    }
     final candidates = <Map<String, dynamic>>[];
     for (final lesson in lessons) {
       final steps = lesson['nextSteps'];
-      if (lesson['scope'] != 'student_formative_evidence' || steps is! List)
+      if (lesson['scope'] != 'student_formative_evidence' || steps is! List) {
         continue;
+      }
       final eligible = steps
           .whereType<Map>()
           .where((s) =>

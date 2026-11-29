@@ -126,8 +126,9 @@ class _NativeAndroidPdfViewState extends State<NativeAndroidPdfView> {
         'page': index,
         'width': width,
       });
-      if (data == null || data.isEmpty)
+      if (data == null || data.isEmpty) {
         throw const FormatException('صفحة فارغة');
+      }
       if (!mounted || ticket != _requestNumber) return;
       _zoom.value = Matrix4.identity();
       setState(() {

@@ -12,9 +12,10 @@ class KnowledgeDocumentResolution {
   final Map<String, String> copies;
   final List<Map<String, dynamic>> documents;
   static bool _equal(dynamic a, dynamic b) {
-    if (a is Map && b is Map)
+    if (a is Map && b is Map) {
       return a.length == b.length &&
           a.keys.every((k) => b.containsKey(k) && _equal(a[k], b[k]));
+    }
     if (a is List && b is List) {
       if (a.length != b.length) return false;
       for (var i = 0; i < a.length; i++) {
@@ -37,8 +38,9 @@ class KnowledgeDocumentResolution {
         !RegExp(r'^[a-f0-9]{64}$').hasMatch(token) ||
         payload is! String ||
         summary is! Map ||
-        summary['copies'] is! List)
+        summary['copies'] is! List) {
       throw const FormatException('معاينة غير صالحة');
+    }
     final docs = KnowledgeStudio.readJson(payload),
         byId = {for (final d in docs) d['id'] as String: d};
     final localIds = {for (final d in local) d['id'] as String: d},
@@ -54,19 +56,22 @@ class KnowledgeDocumentResolution {
           copies.containsValue(copy) ||
           !localIds.containsKey(original) ||
           !remoteIds.containsKey(original) ||
-          _equal(localIds[original], remoteIds[original]))
+          _equal(localIds[original], remoteIds[original])) {
         throw const FormatException('معرف نسخة غير صالح');
+      }
       copies[original] = copy;
     }
     for (final d in remote) {
-      if (!_equal(byId[d['id']], d))
+      if (!_equal(byId[d['id']], d)) {
         throw const FormatException('المعاينة تغير مستندًا سحابيًا');
+      }
     }
     for (final d in local) {
       final id = d['id'] as String, copy = copies[id];
       if (copy == null) {
-        if (!_equal(byId[id], d))
+        if (!_equal(byId[id], d)) {
           throw const FormatException('المعاينة تفقد مستندًا محليًا');
+        }
       } else if (!_equal(byId[copy], {...d, 'id': copy})) {
         throw const FormatException('نسخة محلية غير مطابقة');
       }
@@ -76,8 +81,9 @@ class KnowledgeDocumentResolution {
           ...remoteIds.keys,
           ...copies.values
         }).isNotEmpty ||
-        summary['count'] != docs.length)
+        summary['count'] != docs.length) {
       throw const FormatException('المعاينة تحتوي سجلات غير متوقعة');
+    }
     return KnowledgeDocumentResolution(expected, payload, token, copies, docs);
   }
   bool matchesCommit(Map<String, dynamic> result) =>

@@ -19,17 +19,19 @@ class DocumentTable {
         alignment.any((a) => !alignments.contains(a)) ||
         rows.isEmpty ||
         rows.length > maxBodyRows + 1 ||
-        rows.any(
-            (r) => r.length != alignment.length || r.any((v) => !validCell(v))))
+        rows.any((r) =>
+            r.length != alignment.length || r.any((v) => !validCell(v)))) {
       throw const FormatException('جدول غير صالح أو يتجاوز الحدود المدعومة.');
+    }
     return DocumentTable._(rows, alignment);
   }
   factory DocumentTable.blank(int columns, int bodyRows) {
     if (columns < 1 ||
         columns > maxColumns ||
         bodyRows < 0 ||
-        bodyRows > maxBodyRows)
+        bodyRows > maxBodyRows) {
       throw const FormatException('أبعاد جدول غير صالحة.');
+    }
     return DocumentTable.checked([
       List.generate(columns, (i) => 'عنوان ${i + 1}'),
       ...List.generate(bodyRows, (_) => List.filled(columns, ''))
@@ -54,14 +56,16 @@ class DocumentTable {
   }
 
   DocumentTable removeRow(int row) {
-    if (row < 1 || row >= rows.length)
+    if (row < 1 || row >= rows.length) {
       throw const FormatException('لا يمكن حذف رأس الجدول.');
+    }
     return DocumentTable.checked(copyRows()..removeAt(row), alignment);
   }
 
   DocumentTable moveRow(int from, int to) {
-    if (from < 1 || to < 1 || from >= rows.length || to >= rows.length)
+    if (from < 1 || to < 1 || from >= rows.length || to >= rows.length) {
       throw const FormatException('موضع صف غير صالح.');
+    }
     final next = copyRows();
     final value = next.removeAt(from);
     next.insert(to, value);
@@ -79,16 +83,18 @@ class DocumentTable {
   }
 
   DocumentTable removeColumn(int column) {
-    if (columns <= 1 || column < 0 || column >= columns)
+    if (columns <= 1 || column < 0 || column >= columns) {
       throw const FormatException('احتفظ بعمود واحد على الأقل.');
+    }
     return DocumentTable.checked([
       for (final r in rows) ([...r]..removeAt(column))
     ], [...alignment]..removeAt(column));
   }
 
   DocumentTable moveColumn(int from, int to) {
-    if (from < 0 || to < 0 || from >= columns || to >= columns)
+    if (from < 0 || to < 0 || from >= columns || to >= columns) {
       throw const FormatException('موضع عمود غير صالح.');
+    }
     List<T> move<T>(List<T> values) {
       final next = [...values];
       final v = next.removeAt(from);

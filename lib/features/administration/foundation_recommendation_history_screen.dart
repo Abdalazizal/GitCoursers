@@ -38,7 +38,9 @@ class _HistoryState extends FoundationInstitutionAdminState<
 
   AcademyRecommendationPolicy _parse(Map r, String inst) {
     if (r['scope'] != 'institution_recommendation_policy' ||
-        r['institutionId'] != inst) throw const FormatException('policy scope');
+        r['institutionId'] != inst) {
+      throw const FormatException('policy scope');
+    }
     return AcademyRecommendationPolicy.parse(r['policy'] as Map);
   }
 
@@ -53,20 +55,24 @@ class _HistoryState extends FoundationInstitutionAdminState<
                     {'institutionId': inst, 'cursor': cursor}),
                 inst,
                 cursor: cursor);
-        if (mounted && same && institution.text.trim() == inst)
+        if (mounted && same && institution.text.trim() == inst) {
           setState(() {
             _current = p;
             _rows = [if (more) ..._rows, ...page.items];
             _cursor = page.nextCursor;
           });
+        }
       });
   Future<void> _restore(AcademyRecommendationPolicyRevision row) async {
     final inst = institution.text.trim(), before = _current;
     if (before == null) return;
     final reason = await reasonDialog('استعادة مراجعة ${row.policy.revision}',
         'تُحفظ القيم كمراجعة جديدة. قد يتوقف التشغيل الخلفي عند إعادة فحص الموافقة؛ لا يتغير احتفاظ اللقطات الحالية.');
-    if (reason == null || _current != before || institution.text.trim() != inst)
+    if (reason == null ||
+        _current != before ||
+        institution.text.trim() != inst) {
       return;
+    }
     await run(() async {
       final p = _parse(
           await call('foundationRecommendationPolicy', {
@@ -77,15 +83,17 @@ class _HistoryState extends FoundationInstitutionAdminState<
             'reason': reason
           }),
           inst);
-      if (p.revision != before.revision + 1)
+      if (p.revision != before.revision + 1) {
         throw const FormatException('policy restore');
-      if (mounted && same)
+      }
+      if (mounted && same) {
         setState(() {
           _current = p;
           _rows = [];
           _cursor = null;
           message = 'تمت الاستعادة. أعد تحميل التاريخ.';
         });
+      }
     });
   }
 
@@ -106,14 +114,16 @@ class _HistoryState extends FoundationInstitutionAdminState<
       final r = await call('foundationCleanupRecommendationArchive',
           {'institutionId': inst, 'reason': reason});
       if (r['scope'] != 'institution_recommendation_archive_cleanup' ||
-          r['institutionId'] != inst)
+          r['institutionId'] != inst) {
         throw const FormatException('cleanup scope');
-      if (mounted && same)
+      }
+      if (mounted && same) {
         setState(() {
           _stats = null;
           message =
               'حُذف ${r['deleted']}؛ تعذر ${r['failed']}؛ دفعة أخرى: ${r['mayHaveMore']}';
         });
+      }
     });
   }
 

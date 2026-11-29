@@ -67,12 +67,15 @@ class AcademyDepartments {
 
   static List<String> publishIssues(Map<String, dynamic> row) {
     final result = <String>[];
-    if (row['departmentCode']?.toString().trim().isEmpty ?? true)
+    if (row['departmentCode']?.toString().trim().isEmpty ?? true) {
       result.add('رمز القسم مطلوب');
-    if (row['academicOwner']?.toString().trim().isEmpty ?? true)
+    }
+    if (row['academicOwner']?.toString().trim().isEmpty ?? true) {
       result.add('المسؤول الأكاديمي مطلوب');
-    if (row['mission']?.toString().trim().isEmpty ?? true)
+    }
+    if (row['mission']?.toString().trim().isEmpty ?? true) {
       result.add('رسالة القسم مطلوبة');
+    }
     if (row['learningObjectives'] is! List ||
         (row['learningObjectives'] as List).isEmpty) {
       result.add('أهداف التعلم مطلوبة');
@@ -103,8 +106,9 @@ class AcademyDepartments {
     }
     for (final spec in nodes.where((n) => n['type'] == 'discipline')) {
       final deptId = spec['departmentId'];
-      if (deptId == null)
+      if (deptId == null) {
         continue; // Legacy field -> specialization stays valid.
+      }
       final dept = byId[deptId];
       if (deptId is! String ||
           dept == null ||

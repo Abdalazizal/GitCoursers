@@ -30,8 +30,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
       FirebaseAuth.instance.currentUser?.uid == _uid;
   Future<void> _loadRiskAnalytics() => _run(() async {
         final result = await _call('foundationRiskAnalytics', {});
-        if (result['scope'] != 'whole_register_independent_counts')
+        if (result['scope'] != 'whole_register_independent_counts') {
           throw StateError('scope');
+        }
         if (mounted && _sameAccount) setState(() => _riskAnalytics = result);
       });
   String _riskCell(String severity, int likelihood) {
@@ -39,8 +40,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     for (final cell in cells) {
       if (cell is Map &&
           cell['severity'] == severity &&
-          cell['likelihood'] == likelihood)
+          cell['likelihood'] == likelihood) {
         return '${cell['count']} (درجة ${cell['score']})';
+      }
     }
     return '—';
   }
@@ -130,9 +132,10 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                                                   value: n, child: Text('$n'))
                                           ],
                                           onChanged: (v) {
-                                            if (v != null)
+                                            if (v != null) {
                                               update(
                                                   () => matrix[r * 5 + c] = v);
+                                            }
                                           }))
                               ])
                             ],
@@ -250,7 +253,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
   void initState() {
     super.initState();
     _authSubscription = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalidated = true;
           _rows.clear();
@@ -259,6 +262,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
           _riskAnalytics = null;
           _cursor = null;
         });
+      }
     });
     _load(reset: true);
   }
@@ -287,11 +291,13 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     try {
       await task();
     } on FirebaseFunctionsException catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر التنفيذ: ${e.message ?? e.code}');
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر تحميل السجل. راجع الاتصال والصلاحيات.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -303,31 +309,35 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
       try {
         final reply = await _call('foundationGetIncidentGovernance', {});
         final policy = Map<String, dynamic>.from(reply['policy'] as Map);
-        if (mounted && _sameAccount)
+        if (mounted && _sameAccount) {
           setState(() {
             _governance = policy;
             _riskThreshold = policy['riskThreshold'] as int;
           });
+        }
       } catch (_) {
-        if (mounted)
+        if (mounted) {
           setState(() {
             _governance = null;
             _riskThreshold = 15;
           });
+        }
       }
       try {
         final data = await _call('foundationIncidentSummary', {});
-        if (mounted && _sameAccount)
+        if (mounted && _sameAccount) {
           setState(() {
             _summary = data;
             _summaryError = null;
           });
+        }
       } catch (_) {
-        if (mounted)
+        if (mounted) {
           setState(() {
             _summary = null;
             _summaryError = 'تعذر تحميل الإحصائيات العامة';
           });
+        }
       }
     }
     final response = await _call('foundationListIncidents', {
@@ -349,8 +359,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
         if (!_rows.any((v) => v['id'] == row['id'])) _rows.add(row);
       }
       _cursor = response['nextCursor'] as String?;
-      if (response['riskThreshold'] is int)
+      if (response['riskThreshold'] is int) {
         _riskThreshold = response['riskThreshold'] as int;
+      }
     });
   }
 
@@ -465,8 +476,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                       child: const Text('إلغاء')),
                   FilledButton(
                       onPressed: () {
-                        if (controller.text.trim().length >= 5)
+                        if (controller.text.trim().length >= 5) {
                           Navigator.pop(ctx, controller.text.trim());
+                        }
                       },
                       child: const Text('اعتماد'))
                 ],
@@ -510,8 +522,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                         child: const Text('إلغاء')),
                     FilledButton(
                         onPressed: () {
-                          if (reason.text.trim().length >= 5)
+                          if (reason.text.trim().length >= 5) {
                             Navigator.pop(ctx, reason.text.trim());
+                          }
                         },
                         child: const Text('تأكيد'))
                   ]));
@@ -638,10 +651,11 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                                   firstDate: first,
                                   lastDate:
                                       first.add(const Duration(days: 365)));
-                              if (chosen != null && ctx.mounted)
+                              if (chosen != null && ctx.mounted) {
                                 update(() => due = DateTime(chosen.year,
                                         chosen.month, chosen.day, 23, 59, 59)
                                     .millisecondsSinceEpoch);
+                              }
                             },
                             child: const Text('تحديد نهاية يوم المعالجة')),
                         TextButton(
@@ -1100,8 +1114,9 @@ class _IncidentHistoryState extends State<_IncidentHistoryScreen> {
       setState(() {
         if (reset) _events.clear();
         for (final row in rows) {
-          if (!_events.any((r) => r['revision'] == row['revision']))
+          if (!_events.any((r) => r['revision'] == row['revision'])) {
             _events.add(row);
+          }
         }
         _cursor = data['nextBeforeRevision'] as int?;
         _currentRevision = data['currentRevision'] as int?;

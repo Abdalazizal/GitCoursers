@@ -64,8 +64,9 @@ class _AcademyUnitAvailabilityState
     });
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يلزم تسجيل الدخول ببريد مؤكد');
+      }
       final token = await user.getIdTokenResult();
       final inst = token.claims?['institutionId'];
       final role = token.claims?['role'];
@@ -103,8 +104,9 @@ class _AcademyUnitAvailabilityState
           .whereType<Map>()
           .map((v) => Map<String, dynamic>.from(v))
           .toList();
-      if (!mounted || FirebaseAuth.instance.currentUser?.uid != _userUid)
+      if (!mounted || FirebaseAuth.instance.currentUser?.uid != _userUid) {
         return;
+      }
       setState(() {
         _units = units;
         _policies = policies;

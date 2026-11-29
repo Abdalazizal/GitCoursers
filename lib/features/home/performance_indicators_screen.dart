@@ -353,9 +353,10 @@ class _PerformanceIndicatorsScreenState
           bytes: Uint8List.fromList(utf8.encode(csv)),
           type: FileType.custom,
           allowedExtensions: ['csv']);
-      if (path != null)
+      if (path != null) {
         messenger
             .showSnackBar(const SnackBar(content: Text('تم تصدير المقارنات')));
+      }
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text('تعذر تصدير CSV: $e')));
     }
@@ -631,8 +632,9 @@ class _PerformanceIndicatorsScreenState
                             ],
                             onChanged: (v) {
                               if (v != null &&
-                                  (v > 0 || hours > 0 || minutes > 0))
+                                  (v > 0 || hours > 0 || minutes > 0)) {
                                 setState(() => days = v);
+                              }
                             },
                           )),
                       SizedBox(
@@ -647,8 +649,9 @@ class _PerformanceIndicatorsScreenState
                             ],
                             onChanged: (v) {
                               if (v != null &&
-                                  (days > 0 || v > 0 || minutes > 0))
+                                  (days > 0 || v > 0 || minutes > 0)) {
                                 setState(() => hours = v);
+                              }
                             },
                           )),
                       SizedBox(
@@ -662,8 +665,10 @@ class _PerformanceIndicatorsScreenState
                                 DropdownMenuItem(value: i, child: Text('$i'))
                             ],
                             onChanged: (v) {
-                              if (v != null && (days > 0 || hours > 0 || v > 0))
+                              if (v != null &&
+                                  (days > 0 || hours > 0 || v > 0)) {
                                 setState(() => minutes = v);
+                              }
                             },
                           )),
                     ]),
@@ -1124,9 +1129,10 @@ class _PerformanceIndicatorsScreenState
                               bytes: Uint8List.fromList(utf8.encode(content)),
                               type: FileType.custom,
                               allowedExtensions: ['csv']);
-                          if (path != null)
+                          if (path != null) {
                             messenger.showSnackBar(const SnackBar(
                                 content: Text('تم حفظ تقرير التدقيق')));
+                          }
                         } catch (e) {
                           messenger.showSnackBar(SnackBar(
                               content: Text('تعذر حفظ تقرير التدقيق: $e')));
@@ -1293,9 +1299,10 @@ class _PerformanceIndicatorsScreenState
                               bytes: Uint8List.fromList(utf8.encode(csv)),
                               type: FileType.custom,
                               allowedExtensions: ['csv']);
-                          if (path != null)
+                          if (path != null) {
                             messenger.showSnackBar(const SnackBar(
                                 content: Text('تم حفظ تقرير سلامة الأسئلة')));
+                          }
                         } catch (e) {
                           messenger.showSnackBar(
                               SnackBar(content: Text('تعذر حفظ التقرير: $e')));
@@ -1534,9 +1541,10 @@ class _PerformanceIndicatorsScreenState
                             fileName: 'performance_enterprise_report.csv',
                             bytes: Uint8List.fromList(utf8.encode(csv)),
                           );
-                          if (path != null)
+                          if (path != null) {
                             messenger.showSnackBar(const SnackBar(
                                 content: Text('تم حفظ التقرير الموحد')));
+                          }
                         } catch (e) {
                           messenger.showSnackBar(
                               SnackBar(content: Text('تعذر حفظ التقرير: $e')));
@@ -1623,9 +1631,10 @@ class _PerformanceIndicatorsScreenState
                               bytes: Uint8List.fromList(utf8.encode(csv)),
                               type: FileType.custom,
                               allowedExtensions: ['csv']);
-                          if (path != null)
+                          if (path != null) {
                             messenger.showSnackBar(const SnackBar(
                                 content: Text('تم حفظ تقرير ربط المهارات')));
+                          }
                         } catch (e) {
                           messenger.showSnackBar(SnackBar(
                               content: Text('تعذر تصدير التقرير: $e')));

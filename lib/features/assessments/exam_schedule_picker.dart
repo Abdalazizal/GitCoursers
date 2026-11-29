@@ -49,8 +49,9 @@ class _ExamSchedulePickerState extends State<ExamSchedulePicker> {
       final data = await widget.load(widget.cohortId, from, to);
       final zone = data['timeZone'];
       final raw = data['items'];
-      if (zone is! String || zone.isEmpty || raw is! List)
+      if (zone is! String || zone.isEmpty || raw is! List) {
         throw const FormatException('استجابة الجدول غير صالحة');
+      }
       final rows = <Map<String, dynamic>>[];
       for (final item in raw) {
         if (item is! Map ||
@@ -84,11 +85,12 @@ class _ExamSchedulePickerState extends State<ExamSchedulePicker> {
       }
       rows.sort(
           (a, b) => (a['startAt'] as String).compareTo(b['startAt'] as String));
-      if (mounted)
+      if (mounted) {
         setState(() {
           _items = rows;
           _zone = zone;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => _error = 'تعذرت قراءة حصص الشعبة. $e');
     } finally {
@@ -104,8 +106,9 @@ class _ExamSchedulePickerState extends State<ExamSchedulePicker> {
         firstDate: DateTime(local.year - 25),
         lastDate: DateTime(local.year + 25, 12, 31),
         initialDate: local);
-    if (picked != null && mounted)
+    if (picked != null && mounted) {
       await _fetch(DateTime.utc(picked.year, picked.month, picked.day));
+    }
   }
 
   @override

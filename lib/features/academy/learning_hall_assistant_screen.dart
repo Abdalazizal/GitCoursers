@@ -39,7 +39,7 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
   void initState() {
     super.initState();
     _sub = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _question.clear();
@@ -49,6 +49,7 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
           _consent = false;
           _error = null;
         });
+      }
     });
     _load();
   }
@@ -81,9 +82,10 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
         _local = _policy!.localEnabled || !_policy!.externalEnabled;
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(
             () => _error = 'تعذر تحميل السياسة. تحقق من اتصالك وتحديث الخادم.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -95,7 +97,9 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
         _policy == null ||
         (_local
             ? !_policy!.localEnabled
-            : !_policy!.externalEnabled || !_consent)) return;
+            : !_policy!.externalEnabled || !_consent)) {
+      return;
+    }
     final local = _local, question = _question.text.trim();
     if (question.length < 8) {
       setState(() => _error = 'اكتب سؤالًا من ثمانية أحرف على الأقل.');
@@ -123,25 +127,28 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
       final result = AssistantResultModel.fromMap(r, local: local);
       if (mounted && _same) setState(() => _result = result);
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _error =
             'تعذرت العملية. تحقق من التسجيل والحصة والسياسة وإعداد المزود، ثم أعد المحاولة.');
+      }
     } finally {
       if (mounted && _same) {
         try {
           final q = await AssistantCloudClient(_uid!, admin: false).call(
               'academyAssistantQuotaStatus',
               {'institutionId': widget.institutionId});
-          if (mounted && _same)
+          if (mounted && _same) {
             setState(() {
               _quota = AssistantQuotaStatusModel.fromMap(q);
               _policy = _quota!.policy;
             });
+          }
         } catch (_) {
-          if (mounted && _same)
+          if (mounted && _same) {
             setState(() {
               _quota = null;
             });
+          }
         }
         if (mounted) setState(() => _busy = false);
       }
@@ -179,7 +186,9 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
                               _policy == null ||
                               !(v
                                   ? _policy!.localEnabled
-                                  : _policy!.externalEnabled)) return;
+                                  : _policy!.externalEnabled)) {
+                            return;
+                          }
                           setState(() {
                             _local = v;
                             _consent = false;

@@ -19,8 +19,9 @@ class AcademyReportScheduleRun {
         r['revision'] < 1 ||
         (r['status'] == 'failed'
             ? r['snapshotId'] != null
-            : !AcademyReportArchiveEntry.validId(r['snapshotId'])))
+            : !AcademyReportArchiveEntry.validId(r['snapshotId']))) {
       throw const FormatException('schedule history');
+    }
     return AcademyReportScheduleRun._(r['id'] as String, r['status'] as String,
         r['atMs'] as int, r['revision'] as int, r['snapshotId'] as String?);
   }
@@ -36,16 +37,18 @@ class AcademyReportScheduleHistory {
         data['days'] != days ||
         data['items'] is! List ||
         data['nextCursor'] != null &&
-            !AcademyReportScheduleRun.validId(data['nextCursor']))
+            !AcademyReportScheduleRun.validId(data['nextCursor'])) {
       throw const FormatException('schedule history page');
+    }
     final rows = (data['items'] as List)
         .map((r) => AcademyReportScheduleRun.parse(r as Map, inst, days))
         .toList();
     if (rows.length > 20 ||
         rows.map((r) => r.id).toSet().length != rows.length ||
         data['nextCursor'] != null &&
-            (rows.isEmpty || rows.last.id != data['nextCursor']))
+            (rows.isEmpty || rows.last.id != data['nextCursor'])) {
       throw const FormatException('schedule history page');
+    }
     return AcademyReportScheduleHistory._(
         List.unmodifiable(rows), data['nextCursor'] as String?);
   }

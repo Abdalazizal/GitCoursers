@@ -74,7 +74,9 @@ class _BackupState extends FoundationInstitutionAdminState<
         !mounted ||
         !same ||
         scope != institution.text.trim() ||
-        !identical(p, preview)) return;
+        !identical(p, preview)) {
+      return;
+    }
     await run(() async {
       await call('foundationRestoreInstitutionPolicyBundle', {
         'institutionId': scope,
@@ -144,7 +146,9 @@ class _BackupState extends FoundationInstitutionAdminState<
     if (password == null ||
         !same ||
         scope != institution.text.trim() ||
-        !identical(preview?['backup'], selected)) return;
+        !identical(preview?['backup'], selected)) {
+      return;
+    }
     await run(() async {
       final raw = await PortablePolicyCipher.encrypt(
           Map<String, dynamic>.from(selected), password);
@@ -155,10 +159,11 @@ class _BackupState extends FoundationInstitutionAdminState<
           type: FileType.custom,
           allowedExtensions: ['shcapolicy'],
           bytes: Uint8List.fromList(utf8.encode(raw)));
-      if (mounted && same)
+      if (mounted && same) {
         setState(() => message = file == null
             ? 'أُلغي حفظ النسخة.'
             : 'تم طلب حفظ الملف المشفر؛ احتفظ به في موقع مستقل.');
+      }
     });
   }
 
@@ -179,8 +184,9 @@ class _BackupState extends FoundationInstitutionAdminState<
       bool active() => same && mounted && scope == institution.text.trim();
       if (selected == null || !active()) return;
       final file = selected.files.single;
-      if (file.readStream == null)
+      if (file.readStream == null) {
         throw const FormatException('قراءة الملف التدريجية غير متاحة');
+      }
       final bytes = await readBoundedFile(file.readStream!,
           size: file.size,
           maxBytes: PortablePolicyCipher.maxFileBytes,

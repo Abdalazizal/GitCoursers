@@ -10,8 +10,9 @@ class HomeScheduleInsights {
     final today = HomeHub.day(day);
     final items = <Map<String, dynamic>>[];
     for (final session in sessions) {
-      if (!StudyPlanner.validSession(session) || session['done'] == true)
+      if (!StudyPlanner.validSession(session) || session['done'] == true) {
         continue;
+      }
       final start = StudyPlanner.parseTime(session['startsAt'])?.toLocal();
       if (start == null || HomeHub.day(start) != today) continue;
       final end = start.add(Duration(
@@ -31,8 +32,9 @@ class HomeScheduleInsights {
     for (var i = 0; i < items.length; i++) {
       for (var j = i + 1; j < items.length; j++) {
         final first = items[i], second = items[j];
-        if (!(second['start'] as DateTime).isBefore(first['end'] as DateTime))
+        if (!(second['start'] as DateTime).isBefore(first['end'] as DateTime)) {
           break;
+        }
         final key = '${first['id']}|${second['id']}';
         if (!seen.add(key)) continue;
         result.add({

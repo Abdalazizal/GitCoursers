@@ -11,12 +11,14 @@ class RecoveryCycleTimeline {
     final rows = <String, RecoveryCycleReport>{}, hashes = <String, String>{};
     var count = 0;
     for (final bytes in files) {
-      if (++count > maxReports)
+      if (++count > maxReports) {
         throw const FormatException('too many cycle reports');
+      }
       final r = RecoveryCycleReport.parse(bytes, institution, source),
           hash = sha256.convert(bytes).toString();
-      if (hashes.containsKey(r.runId) && hashes[r.runId] != hash)
+      if (hashes.containsKey(r.runId) && hashes[r.runId] != hash) {
         throw const FormatException('conflicting cycle reports');
+      }
       hashes[r.runId] = hash;
       rows[r.runId] = r;
     }

@@ -95,9 +95,10 @@ class _KnowledgeAccountGateState extends State<KnowledgeStudioScreen> {
             return const Scaffold(
                 body: Center(child: CircularProgressIndicator()));
           }
-          if (snapshot.data == null)
+          if (snapshot.data == null) {
             return const Scaffold(
                 body: Center(child: Text('سجل الدخول لفتح استوديو المعرفة')));
+          }
           return _KnowledgeAccountScreen(
               key: ValueKey(snapshot.data!.uid),
               store: widget.store,
@@ -784,7 +785,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                         if (!ctx.mounted ||
                                             !sameAccount ||
                                             changes == null ||
-                                            markdown.text != source) return;
+                                            markdown.text != source) {
+                                          return;
+                                        }
                                         try {
                                           final plan = TemplateRuleRename.plan(
                                               source, fieldRules, changes,
@@ -822,8 +825,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                           rules: checked,
                                                           simulation: true)));
                                         } on FormatException catch (e) {
-                                          if (ctx.mounted)
+                                          if (ctx.mounted) {
                                             setDialog(() => error = e.message);
+                                          }
                                         }
                                       },
                                       icon: const Icon(Icons.science_outlined),
@@ -842,8 +846,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                     account: openedAccount)));
                                         if (ctx.mounted &&
                                             sameAccount &&
-                                            result != null)
+                                            result != null) {
                                           setDialog(() => fieldRules = result);
+                                        }
                                       },
                                       icon: const Icon(Icons.tune),
                                       label: Text(
@@ -908,7 +913,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       if (entered == null ||
           !sameAccount ||
           templateRaw != openedRaw ||
-          widget.store.read(KnowledgeTemplates.key) != openedRaw) return;
+          widget.store.read(KnowledgeTemplates.key) != openedRaw) {
+        return;
+      }
       final now = DateTime.now();
       final item = original == null
           ? KnowledgeTemplates.create(
@@ -1774,8 +1781,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     if (yes != true || !mounted) return;
     final saved = await _save(preview.docs);
     if (saved && mounted) {
-      if (folderViews.isNotEmpty)
+      if (folderViews.isNotEmpty) {
         await _saveFolderViews(FolderViews.renamePaths(folderViews, from, to));
+      }
       if (!mounted) return;
       if (!context.mounted) return;
       Navigator.of(dialogContext).pop();
@@ -1855,8 +1863,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         await widget.store.writeIfUnchanged(KnowledgeTemplates.viewKey, raw,
             expectedRaw: widget.store.read(KnowledgeTemplates.viewKey));
       }
-      if (mounted)
+      if (mounted) {
         setState(() => templateView = KnowledgeTemplates.readView(raw));
+      }
     } catch (e) {
       _notify('تعذّر حفظ طريقة العرض: $e');
     }
@@ -1939,8 +1948,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     for (final field in (templateView['fields'] as List).cast<String>()) {
       switch (field) {
         case 'description':
-          if (item['description'].toString().isNotEmpty)
+          if (item['description'].toString().isNotEmpty) {
             parts.add(item['description'].toString());
+          }
           break;
         case 'priority':
           parts.add(
@@ -1953,9 +1963,10 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     }
     final definitions = TemplateFieldRules.read(
         item['fieldRules'], item['markdown'].toString());
-    if (definitions.isNotEmpty)
+    if (definitions.isNotEmpty) {
       parts.add(
           '${definitions.length} حقول معرفة • ${definitions.where((r) => r.isRequired).length} إلزامية • ${definitions.where((r) => r.visibleWhen != null || r.requiredWhen != null).length} مشروطة');
+    }
     return parts.join(' · ');
   }
 
@@ -2208,9 +2219,10 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
   }
 
   void _notify(String message) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   Future<bool> _save(List<Map<String, dynamic>> next,
@@ -2241,11 +2253,12 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           guardAccount: true,
           expectedAccount: openedAccount,
           stillValid: () => sameAccount);
-      if (sameAccount)
+      if (sameAccount) {
         setState(() {
           records = next;
           raw = widget.store.read(KnowledgeStudio.key);
         });
+      }
       return true;
     } catch (e) {
       _notify('تعذّر الحفظ. البيانات الأصلية محفوظة: $e. أعد فتح الشاشة.');
@@ -2440,10 +2453,11 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                         }
                         await widget.store.write(KnowledgeEditor.key, value);
                         if (ctx.mounted) Navigator.pop(ctx);
-                        if (mounted)
+                        if (mounted) {
                           _notify(value.isEmpty
                               ? 'لن يُسجَّل اسم المحرر.'
                               : 'سيُسجَّل «$value» مع الإصدارات الجديدة دون تحقق.');
+                        }
                       },
                       child: const Text('حفظ')),
                 ]));
@@ -2797,7 +2811,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                   rules: rules)));
       if (values == null ||
           !sameAccount ||
-          widget.store.read(KnowledgeStudio.key) != expected) return;
+          widget.store.read(KnowledgeStudio.key) != expected) {
+        return;
+      }
       if (TemplateFieldRules.errors(rules, values).isNotEmpty) {
         _notify('تحقق من قواعد الحقول قبل المتابعة');
         return;
@@ -2809,8 +2825,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         return;
       }
     }
-    if (sameAccount && widget.store.read(KnowledgeStudio.key) == expected)
+    if (sameAccount && widget.store.read(KnowledgeStudio.key) == expected) {
       await _edit(current, text);
+    }
   }
 
   Future<void> _exportTemplatePack() async {
@@ -2864,8 +2881,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           sameAccount && widget.store.read(KnowledgeTemplates.key) == expected;
       if (picked == null || !active()) return;
       final file = picked.files.single;
-      if (file.readStream == null)
+      if (file.readStream == null) {
         throw const FormatException('قراءة الملف التدريجية غير متاحة');
+      }
       final bytes = await readBoundedFile(file.readStream!,
           size: file.size, maxBytes: TemplatePack.maxBytes, active: active);
       if (!active()) return;
@@ -2880,9 +2898,12 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       if (plan == null ||
           !sameAccount ||
           templateRaw != expected ||
-          widget.store.read(KnowledgeTemplates.key) != expected) return;
-      if (await _saveTemplates(plan.next) && sameAccount)
+          widget.store.read(KnowledgeTemplates.key) != expected) {
+        return;
+      }
+      if (await _saveTemplates(plan.next) && sameAccount) {
         _notify('أضيف ${plan.added} قالبًا دون استبدال');
+      }
     } on FormatException catch (e) {
       if (sameAccount) _notify(e.message);
     } catch (_) {
@@ -3395,8 +3416,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
   Future<void> _copySnippet(CodeSnippet snippet) async {
     final safe = CodeSnippets.safeCopy(snippet.content);
     await _copy(safe.text, 'المقتطف البرمجي');
-    if (safe.removed > 0)
+    if (safe.removed > 0) {
       _notify('أُزيلت ${safe.removed} رموز غير مرئية من النسخة');
+    }
   }
 
   TextSpan _highlighted(String code, String language, ColorScheme scheme) =>
@@ -3419,8 +3441,12 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       );
 
   Future<void> _pendingDirectory() async {
-    if (busy || !sameAccount || Firebase.apps.isEmpty || openedAccount == null)
+    if (busy ||
+        !sameAccount ||
+        Firebase.apps.isEmpty ||
+        openedAccount == null) {
       return;
+    }
     final uid = openedAccount!;
     await Navigator.of(context).push<void>(MaterialPageRoute(
         builder: (_) => KnowledgePendingOperationsScreen(
@@ -3431,8 +3457,12 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
   }
 
   Future<void> _localDraftDirectory() async {
-    if (busy || !sameAccount || Firebase.apps.isEmpty || openedAccount == null)
+    if (busy ||
+        !sameAccount ||
+        Firebase.apps.isEmpty ||
+        openedAccount == null) {
       return;
+    }
     final uid = openedAccount!;
     await Navigator.of(context).push<void>(MaterialPageRoute(
         builder: (_) => KnowledgeLocalDraftDirectoryScreen(
@@ -3441,8 +3471,12 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
   }
 
   Future<void> _privateDraftDirectory() async {
-    if (busy || !sameAccount || Firebase.apps.isEmpty || openedAccount == null)
+    if (busy ||
+        !sameAccount ||
+        Firebase.apps.isEmpty ||
+        openedAccount == null) {
       return;
+    }
     final uid = openedAccount!;
     await Navigator.of(context).push<void>(MaterialPageRoute(
         builder: (_) => KnowledgePrivateDraftsScreen(
@@ -3671,8 +3705,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                 account: uid, child: ShareRestoreDialog(plan: plan)));
         if (!same() || approved != true) return;
         final restored = await client.commitRestore(choice, plan, guard: same);
-        if (same())
+        if (same()) {
           _notify('تم اعتماد إيصال الاستعادة للمراجعة ${restored.revision}');
+        }
         return;
       }
       if (action == 'revoke') {
@@ -3698,10 +3733,11 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       }
       if (same()) _notify('تم تنفيذ العملية');
     } on FirebaseFunctionsException catch (e) {
-      if (same())
+      if (same()) {
         _notify(e.code == 'aborted'
             ? 'تعارض تعديل؛ أعد فتح المشاركة'
             : 'تعذر تنفيذ المشاركة (${e.code})');
+      }
     } catch (_) {
       if (same()) _notify('تعذر الوصول إلى المشاركة');
     }
@@ -3772,10 +3808,11 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           cursor = page['next'] as String;
           continue;
         }
-        if (action == 'send' && input.text.trim().isNotEmpty)
+        if (action == 'send' && input.text.trim().isNotEmpty) {
           await api
               .sessionCallable('knowledgeAddShareComment')
               .call({'id': id, 'text': input.text});
+        }
         if (action.startsWith('delete:')) {
           if (!mounted) return;
           final confirmed = await horizonShowDialog<bool>(
@@ -3789,10 +3826,11 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                         onPressed: () => Navigator.pop(ctx, true),
                         child: const Text('حذف'))
                   ]));
-          if (same() && confirmed == true)
+          if (same() && confirmed == true) {
             await api
                 .sessionCallable('knowledgeDeleteShareComment')
                 .call({'id': id, 'commentId': action.substring(7)});
+          }
         }
         cursor = null;
       } finally {
@@ -3856,7 +3894,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       if (!same() ||
           choice == null ||
           widget.store.read(KnowledgeTemplates.key) != expected ||
-          widget.store.read(KnowledgeTemplates.viewKey) != view) return;
+          widget.store.read(KnowledgeTemplates.viewKey) != view) {
+        return;
+      }
       if (choice == 'sync') {
         if (!mounted) return;
         await Navigator.of(context).push<void>(MaterialPageRoute(
@@ -3959,7 +3999,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         if (!same() ||
             approve != true ||
             widget.store.read(KnowledgeTemplates.key) != expected ||
-            widget.store.read(KnowledgeTemplates.viewKey) != view) return;
+            widget.store.read(KnowledgeTemplates.viewKey) != view) {
+          return;
+        }
         await api.sessionCallable('knowledgeMergePreferences').call(input);
       } else if (choice == 'upload') {
         await api
@@ -3967,8 +4009,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
             .call({'payload': payload, 'expectedRevision': remote['revision']});
       } else if (choice == 'view') {
         final data = jsonDecode(remote['payload'] as String) as Map;
-        if (data['format'] != 'knowledge_preferences_v1')
+        if (data['format'] != 'knowledge_preferences_v1') {
           throw const FormatException('صيغة غير معروفة');
+        }
         final restored = KnowledgeTemplates.readView(data['view'] as String?);
         await widget.store.writeIfUnchanged(
             KnowledgeTemplates.viewKey, jsonEncode(restored),
@@ -3976,8 +4019,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         if (same()) setState(() => templateView = restored);
       } else {
         final data = jsonDecode(remote['payload'] as String) as Map;
-        if (data['format'] != 'knowledge_preferences_v1')
+        if (data['format'] != 'knowledge_preferences_v1') {
           throw const FormatException('صيغة غير معروفة');
+        }
         final incoming = (data['templates'] as List)
             .map((e) => Map<String, dynamic>.from(e as Map))
             .toList();
@@ -3986,25 +4030,28 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           ...templates,
           ...incoming.where((e) => !ids.contains(e['id']))
         ];
-        if (KnowledgeTemplates.validate(next).isNotEmpty)
+        if (KnowledgeTemplates.validate(next).isNotEmpty) {
           throw const FormatException('قوالب غير صالحة');
+        }
         await widget.store.writeRecordsBatch({KnowledgeTemplates.key: next},
             expectedRaw: {KnowledgeTemplates.key: expected});
         if (same()) setState(_loadTemplates);
       }
       if (same()) _notify('تمت العملية');
     } catch (_) {
-      if (same())
+      if (same()) {
         _notify(
             'تعذر التأكد من نتيجة مزامنة القوالب؛ راجع النسخة السحابية قبل إعادة المحاولة');
+      }
     } finally {
       if (same()) setState(() => busy = false);
     }
   }
 
   Future<void> _cloudSnapshot() async {
-    if (busy || loadError != null || !sameAccount || openedAccount == null)
+    if (busy || loadError != null || !sameAccount || openedAccount == null) {
       return;
+    }
     final expected = raw;
     final functions = FirebaseFunctions.instanceFor(region: 'us-central1');
     try {
@@ -4108,7 +4155,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
             confirmed != true ||
             busy ||
             raw != expected ||
-            widget.store.read(KnowledgeStudio.key) != expected) return;
+            widget.store.read(KnowledgeStudio.key) != expected) {
+          return;
+        }
       }
       if (choice != 'upload' && choice != 'union') return;
       setState(() => busy = true);
@@ -4123,10 +4172,11 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         if (sameAccount) setState(() => busy = false);
       }
     } on FirebaseFunctionsException catch (e) {
-      if (sameAccount)
+      if (sameAccount) {
         _notify(e.code == 'aborted'
             ? 'تغيرت النسخة السحابية من جهاز آخر؛ أعد المعاينة'
             : 'تعذر الوصول إلى النسخة السحابية (${e.code})');
+      }
     } catch (_) {
       if (sameAccount) _notify('تعذر تنفيذ العملية السحابية');
     }
@@ -4178,20 +4228,24 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       List<Map<String, dynamic>> remoteDocs) async {
     if (!sameAccount ||
         busy ||
-        widget.store.read(KnowledgeStudio.key) != expected) return;
+        widget.store.read(KnowledgeStudio.key) != expected) {
+      return;
+    }
     setState(() => busy = true);
     bool cloudSaved = false;
     try {
       final draftsRaw = widget.store.read(KnowledgeEditorDrafts.key);
       final drafts = widget.store.readRecords(KnowledgeEditorDrafts.key);
-      if (KnowledgeEditorDrafts.validate(drafts).isNotEmpty)
+      if (KnowledgeEditorDrafts.validate(drafts).isNotEmpty) {
         throw const FormatException('مسودات غير صالحة');
+      }
       final input = {'payload': payload, 'expectedRevision': revision};
       final response = await functions
           .sessionCallable('knowledgePreviewPrivateResolution')
           .call(input);
-      if (!sameAccount || widget.store.read(KnowledgeStudio.key) != expected)
+      if (!sameAccount || widget.store.read(KnowledgeStudio.key) != expected) {
         return;
+      }
       final plan = KnowledgeDocumentResolution.parse(
           Map<String, dynamic>.from(response.data as Map),
           expected: revision,
@@ -4211,14 +4265,17 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       if (!sameAccount ||
           yes != true ||
           widget.store.read(KnowledgeStudio.key) != expected ||
-          widget.store.read(KnowledgeEditorDrafts.key) != draftsRaw) return;
+          widget.store.read(KnowledgeEditorDrafts.key) != draftsRaw) {
+        return;
+      }
       final result = await functions
           .sessionCallable('knowledgeCommitPrivateResolution')
           .call({...input, 'token': plan.token});
       cloudSaved = true;
       if (!sameAccount) return;
-      if (!plan.matchesCommit(Map<String, dynamic>.from(result.data as Map)))
+      if (!plan.matchesCommit(Map<String, dynamic>.from(result.data as Map))) {
         throw const FormatException('تغيرت نتيجة المعاينة');
+      }
       await widget.store.writeRecordsBatch({
         KnowledgeStudio.key: plan.documents
       },
@@ -4238,10 +4295,11 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         _notify('تمت المزامنة وحفظ النسختين');
       }
     } catch (_) {
-      if (sameAccount)
+      if (sameAccount) {
         _notify(cloudSaved
             ? 'قد حُفظت السحابة؛ لم تُستبدل المحلية. أعد المعاينة لاستئناف المزامنة.'
             : 'تعذر التأكد من المزامنة؛ أعد المعاينة قبل المحاولة.');
+      }
     } finally {
       if (sameAccount) setState(() => busy = false);
     }
@@ -4277,8 +4335,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           withReadStream: true);
       if (!active() || result == null) return;
       final file = result.files.single;
-      if (file.readStream == null)
+      if (file.readStream == null) {
         throw const FormatException('قراءة الملف التدريجية غير متاحة');
+      }
       final bytes = await readBoundedFile(file.readStream!,
           size: file.size, maxBytes: 4 * 1024 * 1024, active: active);
       if (active()) await _previewImport(utf8.decode(bytes));
@@ -4338,9 +4397,10 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       data: FoundationReportDesign.theme(context),
       child: Builder(builder: _buildKnowledge));
   Widget _buildKnowledge(BuildContext context) {
-    if (!sameAccount)
+    if (!sameAccount) {
       return const Scaffold(
           body: Center(child: Text('تغير الحساب؛ أعد فتح استوديو المعرفة.')));
+    }
     final scheme = Theme.of(context).colorScheme;
     final visible = KnowledgeSearch.apply(
         KnowledgeStudio.search(records,
@@ -4472,8 +4532,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                               openedAccount!, value);
                                           if (sameAccount) setState(() {});
                                         } catch (_) {
-                                          if (sameAccount)
+                                          if (sameAccount) {
                                             _notify('تعذر حفظ اختيار المزامنة');
+                                          }
                                         }
                                       },
                               )),
@@ -5422,16 +5483,18 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                     sliver: SliverList.builder(
                         itemCount: snippets.isEmpty ? 2 : snippets.length + 1,
                         itemBuilder: (ctx, i) {
-                          if (i == 0)
+                          if (i == 0) {
                             return const HorizonListRow(
                                 title: Text('مقتطفات أكواد محفوظة من ملخصاتك'),
                                 subtitle: Text(
                                     'تُستخرج من Markdown دون تنفيذ الشيفرة على الجهاز.'));
-                          if (snippets.isEmpty)
+                          }
+                          if (snippets.isEmpty) {
                             return const HorizonEmptyState(
                                 icon: Icons.search_off_outlined,
                                 title: 'لا توجد مقتطفات مطابقة',
                                 body: 'أنشئ ملخصاً واستخدم زر إدراج الكود.');
+                          }
                           return _snippetTile(snippets[i - 1], records);
                         }))
               else if (displayed.isEmpty)

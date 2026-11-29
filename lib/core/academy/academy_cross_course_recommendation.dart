@@ -26,7 +26,9 @@ class AcademyCrossCourseRecommendation {
         raw.length != requested.length ||
         rows is! List ||
         rows.length > requested.length * 2 ||
-        data['partial'] is! bool) fail();
+        data['partial'] is! bool) {
+      fail();
+    }
     final courses = <Map<String, dynamic>>[],
         items = <Map<String, dynamic>>[],
         seen = <String>{};
@@ -40,15 +42,21 @@ class AcademyCrossCourseRecommendation {
           c['scannedLessons'] is! int ||
           c['scannedLessons'] < 0 ||
           c['scannedLessons'] > 2 ||
-          c['hasMore'] is! bool) fail();
+          c['hasMore'] is! bool) {
+        fail();
+      }
       final next = c['nextCursor'];
       if (c['hasMore'] == true
           ? (next is! String ||
               !AcademyRecommendationCourse.validId(next) ||
               next.compareTo(req.cursor ?? '') <= 0)
-          : next != null) fail();
+          : next != null) {
+        fail();
+      }
       if (c['status'] == 'unavailable' &&
-          (c['scannedLessons'] != 0 || c['hasMore'] == true)) fail();
+          (c['scannedLessons'] != 0 || c['hasMore'] == true)) {
+        fail();
+      }
       final m = Map<String, dynamic>.from(c);
       courses.add(m);
       byId[req.courseId] = m;
@@ -72,11 +80,15 @@ class AcademyCrossCourseRecommendation {
           r['remaining'] < 0 ||
           r['returned'] < 0 ||
           r['remaining'] + r['returned'] > 65 ||
-          r['remaining'] + r['returned'] == 0) fail();
+          r['remaining'] + r['returned'] == 0) {
+        fail();
+      }
       final req = requested.firstWhere((x) => x.courseId == id);
       if (lesson.compareTo(req.cursor ?? '') <= 0 ||
           (c['hasMore'] == true &&
-              lesson.compareTo(c['nextCursor'] as String) > 0)) fail();
+              lesson.compareTo(c['nextCursor'] as String) > 0)) {
+        fail();
+      }
       found[id as String] = (found[id] ?? 0) + 1;
       if (found[id]! > c['scannedLessons']) fail();
       items.add(Map<String, dynamic>.from(r));

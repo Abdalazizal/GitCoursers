@@ -36,8 +36,9 @@ class TemplateImportPlan {
       required Set<int> selected,
       required DateTime now}) {
     if (KnowledgeTemplates.validate(local).isNotEmpty ||
-        selected.any((i) => i < 0 || i >= pack.entries.length))
+        selected.any((i) => i < 0 || i >= pack.entries.length)) {
       throw const FormatException('بيانات محلية أو اختيار غير صالح');
+    }
     final next = [...local],
         items = <TemplateImportItem>[],
         ids = {for (final row in local) row['id'] as String},

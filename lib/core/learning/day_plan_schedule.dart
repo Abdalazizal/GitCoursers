@@ -7,12 +7,15 @@ class DayPlanSchedule {
     final raw = row['startAt'];
     if (raw == null) return null;
     if (raw is! String ||
-        !RegExp(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00$').hasMatch(raw))
+        !RegExp(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00$').hasMatch(raw)) {
       return null;
+    }
     final parsed = DateTime.tryParse(raw);
     if (parsed == null ||
         parsed.isUtc ||
-        parsed.toIso8601String().substring(0, 19) != raw) return null;
+        parsed.toIso8601String().substring(0, 19) != raw) {
+      return null;
+    }
     if (row['date'] != raw.substring(0, 10)) return null;
     return parsed;
   }

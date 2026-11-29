@@ -93,9 +93,10 @@ class _StudioRemoteMediaPlayerState extends State<StudioRemoteMediaPlayer> {
         _url = url;
       });
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(
             () => _error = 'تعذر فتح الوسيط: تحقق من الشبكة وصلاحيات الحساب.');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }

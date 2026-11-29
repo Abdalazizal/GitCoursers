@@ -210,8 +210,9 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                                   icon: Icons.local_library_outlined,
                                   options: LibraryCatalog.types,
                                   onChanged: (value) {
-                                    if (value != null)
+                                    if (value != null) {
                                       refresh(() => type = value);
+                                    }
                                   }),
                               AcademySelectField<String>(
                                   label: 'حالة الحقوق (حسب معلومات المستخدم)',
@@ -219,8 +220,9 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                                   icon: Icons.verified_user_outlined,
                                   options: LibraryCatalog.licenses,
                                   onChanged: (value) {
-                                    if (value != null)
+                                    if (value != null) {
                                       refresh(() => rights = value);
+                                    }
                                   }),
                               TextField(
                                   controller: source,

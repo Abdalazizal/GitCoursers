@@ -12,21 +12,25 @@ class TemplateSections {
   final List<TemplateSection> sections;
   factory TemplateSections.parse(String source) {
     if (source.contains('<!--') ||
-        RegExp(r'^ {0,3}<', multiLine: true).hasMatch(source))
+        RegExp(r'^ {0,3}<', multiLine: true).hasMatch(source)) {
       throw const FormatException('ترتيب الأقسام يدعم Markdown دون كتل HTML');
-    if (source.length > 20000)
+    }
+    if (source.length > 20000) {
       throw const FormatException('يتجاوز القالب حد التحرير');
+    }
     final scan = DocumentOutline.scan(source);
-    if (!scan.balanced)
+    if (!scan.balanced) {
       throw const FormatException(
           'أغلق كتل الكود والمعادلات قبل ترتيب الأقسام');
+    }
     final headings = scan.headings.where((h) => h.level == 2).toList();
     if (headings.length < 2 ||
         headings.length > 50 ||
         scan.headings
-            .any((h) => h.level == 1 && h.offset > headings.first.offset))
+            .any((h) => h.level == 1 && h.offset > headings.first.offset)) {
       throw const FormatException(
           'يلزم من 2 إلى 50 عنوانًا ## ضمن عنوان رئيسي واحد');
+    }
     final sections = <TemplateSection>[];
     for (var i = 0; i < headings.length; i++) {
       final h = headings[i],
@@ -43,14 +47,16 @@ class TemplateSections {
   String reorder(List<int> order, {required int limit}) {
     if (order.length != sections.length ||
         order.toSet().length != sections.length ||
-        order.any((i) => i < 0 || i >= sections.length))
+        order.any((i) => i < 0 || i >= sections.length)) {
       throw const FormatException('ترتيب غير صالح');
+    }
     if (List.generate(sections.length, (i) => i)
         .asMap()
         .entries
         .every((e) => order[e.key] == e.value)) {
-      if (source.length > limit)
+      if (source.length > limit) {
         throw FormatException('المحتوى يتجاوز $limit حرفًا');
+      }
       return source;
     }
     final out = StringBuffer(prefix),
@@ -61,8 +67,9 @@ class TemplateSections {
       if (i + 1 < order.length && !text.endsWith('\n')) out.write(separator);
     }
     final result = out.toString();
-    if (result.length > limit)
+    if (result.length > limit) {
       throw FormatException('المحتوى يتجاوز $limit حرفًا');
+    }
     return result;
   }
 }

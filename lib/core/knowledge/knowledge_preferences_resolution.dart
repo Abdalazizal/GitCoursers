@@ -32,8 +32,9 @@ class KnowledgePreferencesResolution {
     });
     final expectedView =
         viewChoice == 'local' || remote.revision == 0 ? localView : remote.view;
-    if (result.view != expectedView)
+    if (result.view != expectedView) {
       throw const FormatException('Unexpected view');
+    }
     final remoteRows = {for (final t in remote.templates) t['id'] as String: t};
     final resultRows = {for (final t in result.templates) t['id'] as String: t};
     final items = (raw['summary'] as Map)['copies'];
@@ -74,8 +75,9 @@ class KnowledgePreferencesResolution {
         requireRow(id, row);
       } else {
         final copy = copies[id];
-        if (copy == null || copy == id)
+        if (copy == null || copy == id) {
           throw const FormatException('Missing conflict copy');
+        }
         requireRow(copy, {...row, 'id': copy});
         consumedCopies.add(id);
       }
@@ -92,8 +94,9 @@ class KnowledgePreferencesResolution {
             remote.templates.length,
             (i) => KnowledgePreferencesSnapshot.sameTemplate(
                 remote.templates[i], result.templates[i])).every((v) => v);
-    if (unchanged != actuallyUnchanged)
+    if (unchanged != actuallyUnchanged) {
       throw const FormatException('Invalid change status');
+    }
     return KnowledgePreferencesResolution._(result, raw['token'] as String,
         Map.unmodifiable(copies), unchanged, remote.revision);
   }

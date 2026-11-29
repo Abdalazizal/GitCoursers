@@ -221,8 +221,9 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (busy)
+    if (busy) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     if (error != null) {
       return Scaffold(
           appBar: AppBar(title: const Text('مراقبة التنفيذ')),

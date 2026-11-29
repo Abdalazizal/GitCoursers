@@ -78,7 +78,9 @@ class AcademyEnterpriseReport {
         from < 0 ||
         to - from != days * 86400000 ||
         raw is! Map ||
-        raw.length != metricLabels.length) fail();
+        raw.length != metricLabels.length) {
+      fail();
+    }
     final groups = <String, Map<String, int?>?>{}, inconsistent = <String>{};
     for (final entry in metricLabels.entries) {
       final g = raw[entry.key];
@@ -91,7 +93,9 @@ class AcademyEnterpriseReport {
       if (g['status'] != 'available' ||
           g['inconsistent'] is! bool ||
           v is! Map ||
-          v.length != entry.value.length) fail();
+          v.length != entry.value.length) {
+        fail();
+      }
       if (g['inconsistent'] == true) inconsistent.add(entry.key);
       final counts = <String, int?>{};
       for (final key in entry.value.keys) {

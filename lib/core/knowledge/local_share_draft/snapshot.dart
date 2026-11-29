@@ -37,8 +37,9 @@ class LocalShareDraftSnapshot {
         raw['baseRevision'] is! int ||
         raw['updatedAtMs'] is! int ||
         ['baseTitle', 'baseMarkdown', 'title', 'markdown']
-            .any((k) => raw[k] is! String))
+            .any((k) => raw[k] is! String)) {
       throw const FormatException('مسودة محلية غير صالحة.');
+    }
     final r = LocalShareDraftSnapshot(
         baseRevision: raw['baseRevision'] as int,
         baseTitle: raw['baseTitle'] as String,
@@ -53,8 +54,9 @@ class LocalShareDraftSnapshot {
         r.title.length > 180 ||
         r.baseTitle.length > 180 ||
         !_body(r.markdown) ||
-        !_body(r.baseMarkdown))
+        !_body(r.baseMarkdown)) {
       throw const FormatException('تجاوزت المسودة حدود المحتوى.');
+    }
     return r;
   }
   factory LocalShareDraftSnapshot.capture(
@@ -77,9 +79,10 @@ class LocalShareDraftSnapshot {
     if (!current.canEdit ||
         current.revision < baseRevision ||
         (current.revision == baseRevision &&
-            (current.title != baseTitle || current.markdown != baseMarkdown)))
+            (current.title != baseTitle || current.markdown != baseMarkdown))) {
       throw const FormatException(
           'لا يمكن التحقق من أساس المسودة مقابل المراجعة الحالية.');
+    }
     return KnowledgeSharedRevision(
         title: baseTitle,
         markdown: baseMarkdown,

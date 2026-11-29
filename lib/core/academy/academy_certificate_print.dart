@@ -11,8 +11,9 @@ class AcademyCertificatePrint {
             'internal_completion_certificate_not_accreditation' ||
         verified['status'] != 'verified' ||
         verified['certificate'] is! Map ||
-        !RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(institutionId))
+        !RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(institutionId)) {
       throw const FormatException('بيانات التحقق غير مطابقة');
+    }
     final c = verified['certificate'] as Map;
     final title = c['courseTitle'],
         completed = c['completedOn'],
@@ -28,7 +29,9 @@ class AcademyCertificatePrint {
         count < 1 ||
         count > 300 ||
         issued is! int ||
-        issued < 1) throw const FormatException('بيانات الإفادة غير مطابقة');
+        issued < 1) {
+      throw const FormatException('بيانات الإفادة غير مطابقة');
+    }
     final safeTitle = title.replaceAll(
         RegExp(r'[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]'), ' ');
     return [

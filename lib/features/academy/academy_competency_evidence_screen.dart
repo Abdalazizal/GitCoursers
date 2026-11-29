@@ -221,11 +221,12 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
         SettableMetadata(
             contentType: mime,
             customMetadata: {'ownerUid': _ownerUid, 'sha256': hash}));
-    if (mounted)
+    if (mounted) {
       setState(() {
         _uploadTask = task;
         _progress = 0;
       });
+    }
     final subscription = task.snapshotEvents.listen((snapshot) {
       if (!mounted || snapshot.totalBytes <= 0) return;
       setState(
@@ -235,17 +236,22 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
       await task;
     } finally {
       await subscription.cancel();
-      if (mounted)
+      if (mounted) {
         setState(() {
           _uploadTask = null;
           _progress = null;
         });
+      }
     }
   }
 
   Future<void> _retryReserved(Map<String, dynamic> item) async {
-    if (!_student || _busy || item['status'] != 'reserved' || _cohortId == null)
+    if (!_student ||
+        _busy ||
+        item['status'] != 'reserved' ||
+        _cohortId == null) {
       return;
+    }
     final selection = await FilePicker.platform.pickFiles(
         type: FileType.custom,
         allowedExtensions: const ['pdf', 'png', 'jpg', 'jpeg'],
@@ -258,9 +264,10 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
         bytes.length > 6 * 1024 * 1024 ||
         _mime(file.name, bytes) != item['mimeType'] ||
         await _digest(bytes) != item['sha256']) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error =
             'ملف إعادة المحاولة يجب أن يطابق الاسم والحجم والبصمة الأصلية');
+      }
       return;
     }
     setState(() {
@@ -283,9 +290,10 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
         });
       } catch (e) {
         if ('$e'.contains('competency_av_scan_pending')) {
-          if (mounted)
+          if (mounted) {
             setState(() => _error =
                 'الملف مرفوع وينتظر نتيجة الفحص الأمني. اضغط متابعة الفحص لاحقًا.');
+          }
         } else {
           rethrow;
         }
@@ -343,21 +351,24 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
         final uploaded = Map<String, dynamic>.from(completed['item'] as Map);
         await _call('evidenceSubmit',
             {'evidenceId': id, 'expectedRevision': uploaded['revision']});
-        if (mounted)
+        if (mounted) {
           setState(() => _error =
               'أُرسل الملف بعد اجتياز الفحص الأمني؛ لا يُحتسب كدرجة تلقائيًا');
+        }
       } catch (e) {
         if (!'$e'.contains('competency_av_scan_pending')) rethrow;
-        if (mounted)
+        if (mounted) {
           setState(() => _error =
               'تم حفظ الملف وينتظر فحص ClamAV. من بطاقة الدليل اختر «متابعة الفحص وإرساله» بعد اكتمال المعالجة.');
+        }
       }
       if (!mounted) return;
       _description.clear();
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error =
             'تعذر إكمال رفع الدليل: $e. راجع القائمة قبل إعادة الرفع.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -463,9 +474,10 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
         'evidenceId': item['evidenceId'],
         'expectedRevision': item['revision']
       });
-      if (mounted)
+      if (mounted) {
         setState(() => _error =
             'تم تعطيل الدليل؛ سيُحذف الملف آليًا بعد فترة الأمان (نحو 15 دقيقة أو أكثر حسب جدولة المعالجة).');
+      }
     } catch (e) {
       if (mounted) setState(() => _error = 'تعذر إلغاء الدليل: $e');
     } finally {
@@ -543,8 +555,9 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
       final result =
           await _call('evidencePreview', {'evidenceId': item['evidenceId']});
       final link = result['url'];
-      if (link is! String || !link.startsWith('https://'))
+      if (link is! String || !link.startsWith('https://')) {
         throw StateError('رابط غير صالح');
+      }
       final response = await http.get(Uri.parse(link));
       final bytes = response.bodyBytes;
       if (response.statusCode != 200 ||
@@ -556,8 +569,9 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
       // SHA256 is re-verified by the server before marking the file uploaded.
       // Local hash is checked against the server's protected evidence digest via
       // the metadata verification done in evidencePreview; never trust filenames.
-      if (sha != result['sha256'])
+      if (sha != result['sha256']) {
         throw StateError('بصمة الملف لا تطابق السجل الموثق');
+      }
       if (mounted && '${item['mimeType']}'.startsWith('image/')) {
         await showDialog<void>(
             context: context,

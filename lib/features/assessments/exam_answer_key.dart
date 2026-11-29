@@ -12,8 +12,9 @@ bool isObjectiveExamQuestion(Map question) =>
 
 List<String> examKeyChoices(Map question) {
   if (question['kind'] == 'true_false') return const ['true', 'false'];
-  if (question['kind'] == 'multiple_choice')
+  if (question['kind'] == 'multiple_choice') {
     return List<String>.from(question['options'] as List);
+  }
   return const [];
 }
 

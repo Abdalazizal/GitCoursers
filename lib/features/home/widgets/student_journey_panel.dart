@@ -113,9 +113,10 @@ class StudentJourneyPanel extends StatelessWidget {
                                     const Icon(Icons.chevron_left),
                                   ]))),
                         ]);
-                    if (compact)
+                    if (compact) {
                       return Column(
                           children: [donut, const SizedBox(height: 8), stats]);
+                    }
                     return Row(children: [
                       SizedBox(width: 175, child: donut),
                       const SizedBox(width: 25),

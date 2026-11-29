@@ -15,15 +15,17 @@ class RecurringSessions {
       {int maxOccurrences = 500}) {
     final result = <Map<String, dynamic>>[];
     for (final session in sessions) {
-      if (!StudyPlanner.validSession(session) || session['done'] == true)
+      if (!StudyPlanner.validSession(session) || session['done'] == true) {
         continue;
+      }
       final start = StudyPlanner.parseTime(session['startsAt'])!;
       final mode =
           modes.contains(session['repeat']) ? session['repeat'] : 'none';
       final repeatUntil = StudyPlanner.parseTime(session['repeatUntil']);
       if (mode == 'none') {
-        if (!start.isBefore(from) && !start.isAfter(until))
+        if (!start.isBefore(from) && !start.isAfter(until)) {
           result.add({...session});
+        }
         continue;
       }
       final overrides = session['occurrences'] is Map

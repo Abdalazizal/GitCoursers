@@ -8,8 +8,9 @@ class LearningHallSelfCheck {
 
   static List<String> validate(List<Map<String, dynamic>> rows) {
     final errors = <String>[], ids = <String>{};
-    if (rows.length > maxRows)
+    if (rows.length > maxRows) {
       errors.add('تجاوز عدد سجلات التقييم الذاتي الحد');
+    }
     for (final row in rows) {
       final id = row['id'],
           source = row['sourceVersion'],
@@ -55,8 +56,9 @@ class LearningHallSelfCheck {
       throw const FormatException('تقييم أو مرجع درس غير صالح');
     }
     final found = current.where((r) => r['id'] == lessonId).firstOrNull;
-    if (found == null && current.length >= maxRows)
+    if (found == null && current.length >= maxRows) {
       throw const FormatException('عدد التقييمات كبير');
+    }
     final next = [
       for (final row in current)
         if (row['id'] != lessonId) Map<String, dynamic>.from(row),

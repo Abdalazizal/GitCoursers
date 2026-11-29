@@ -33,14 +33,17 @@ class HomeShortcutStyles {
       final entry = <String, String>{};
       if (label is String) {
         final clean = label.trim();
-        if (clean.isNotEmpty && clean.length <= maxLabelLength)
+        if (clean.isNotEmpty && clean.length <= maxLabelLength) {
           entry['label'] = clean;
+        }
       }
-      if (color is String && colors.contains(color) && color != 'default')
+      if (color is String && colors.contains(color) && color != 'default') {
         entry['color'] = color;
+      }
       final icon = value['icon'];
-      if (icon is String && icons.contains(icon) && icon != 'default')
+      if (icon is String && icons.contains(icon) && icon != 'default') {
         entry['icon'] = icon;
+      }
       if (entry.isNotEmpty) result[key] = entry;
     });
     return result;
@@ -56,16 +59,18 @@ class HomeShortcutStyles {
     };
     final entry = <String, String>{};
     final clean = label?.trim() ?? '';
-    if (clean.length > maxLabelLength)
+    if (clean.length > maxLabelLength) {
       throw const FormatException('الاسم أطول من 20 حرفاً');
+    }
     if (clean.isNotEmpty) entry['label'] = clean;
     if (color != null && color != 'default') {
       if (!colors.contains(color)) throw const FormatException('لون غير مدعوم');
       entry['color'] = color;
     }
     if (icon != null && icon != 'default') {
-      if (!icons.contains(icon))
+      if (!icons.contains(icon)) {
         throw const FormatException('أيقونة غير مدعومة');
+      }
       entry['icon'] = icon;
     }
     if (entry.isEmpty) {

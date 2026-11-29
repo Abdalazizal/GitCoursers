@@ -16,8 +16,9 @@ class DocumentConflictIndex {
     final byId = {for (final doc in plan.documents) doc['id']: doc};
     return List.unmodifiable(plan.copies.entries.map((e) {
       final cloud = byId[e.key], local = byId[e.value];
-      if (cloud == null || local == null)
+      if (cloud == null || local == null) {
         throw const FormatException('missing conflict documents');
+      }
       return DocumentConflictItem(e.key, cloud, local);
     }));
   }

@@ -60,13 +60,15 @@ class _State
           previous.execution(widget.institutionId)));
       if (result.status != 'consumed' ||
           result.revision != previous.revision ||
-          result.backupId != previous.backupId)
+          result.backupId != previous.backupId) {
         throw const FormatException('Unexpected execution receipt');
-      if (mounted && same)
+      }
+      if (mounted && same) {
         setState(() {
           grant = result;
           message = 'تم تأكيد الاستعادة؛ استُهلك التفويض.';
         });
+      }
     });
   }
 

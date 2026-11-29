@@ -15,7 +15,9 @@ class AssessmentInsights {
             correct is! int ||
             total <= 0 ||
             correct < 0 ||
-            correct > total) continue;
+            correct > total) {
+          continue;
+        }
         final subject = entry.key.toString().trim().isEmpty
             ? 'غير مصنف'
             : entry.key.toString().trim();

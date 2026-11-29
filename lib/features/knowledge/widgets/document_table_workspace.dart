@@ -79,22 +79,27 @@ class _TableState extends State<DocumentTableWorkspace> {
                       onPressed: () => Navigator.pop(ctx, value),
                       child: const Text('تطبيق'))
                 ])));
-    if (mounted && result != null && identical(table, base))
+    if (mounted && result != null && identical(table, base)) {
       update(() => table.cell(row, col, result));
+    }
   }
 
   Future<void> removeRow(int row) async {
     final base = table;
     if (await confirm('حذف الصف $row وقيمه من المسودة؟') &&
         mounted &&
-        identical(table, base)) update(() => table.removeRow(row));
+        identical(table, base)) {
+      update(() => table.removeRow(row));
+    }
   }
 
   Future<void> removeColumn() async {
     final base = table, c = column;
     if (await confirm('حذف العمود ${c + 1} وجميع قيمه من المسودة؟') &&
         mounted &&
-        identical(table, base)) update(() => table.removeColumn(c));
+        identical(table, base)) {
+      update(() => table.removeColumn(c));
+    }
   }
 
   Future<void> batch() async {
@@ -132,7 +137,9 @@ class _TableState extends State<DocumentTableWorkspace> {
       if (!await confirm(
               'نسخ الجدول إلى الحافظة؟ قد تتاح الحافظة لتطبيقات أخرى. تُحمى الخلايا ذات بادئات الصيغ عند لصقها في الجداول الحسابية.') ||
           !mounted ||
-          !identical(base, table)) return;
+          !identical(base, table)) {
+        return;
+      }
       await Clipboard.setData(ClipboardData(text: text));
       if (mounted) setState(() => error = null);
     } on FormatException catch (e) {

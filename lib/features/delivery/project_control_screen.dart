@@ -620,8 +620,9 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                                             i: 'المرحلة $i'
                                         },
                                         onChanged: (value) {
-                                          if (value != null)
+                                          if (value != null) {
                                             setState(() => phase = value);
+                                          }
                                         },
                                       ),
                                     ),
@@ -639,8 +640,9 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                                             value: value
                                         },
                                         onChanged: (value) {
-                                          if (value != null)
+                                          if (value != null) {
                                             setState(() => status = value);
+                                          }
                                         },
                                       ),
                                     ),
@@ -659,8 +661,9 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                                             value: value
                                         },
                                         onChanged: (value) {
-                                          if (value != null)
+                                          if (value != null) {
                                             setState(() => origin = value);
+                                          }
                                         },
                                       ),
                                     ),

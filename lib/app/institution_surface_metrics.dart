@@ -17,12 +17,14 @@ class InstitutionSurfaceMetrics {
     final snow = prefs?.mode == 'snow' &&
         theme.colorScheme.primary == prefs!.options.primary &&
         theme.brightness == Brightness.light;
-    if (prefs?.mode == 'application')
+    if (prefs?.mode == 'application') {
       return InstitutionSurfaceMetrics._(
           prefs!.radius, legacyPadding, legacyGap, false);
-    if (!snow)
+    }
+    if (!snow) {
       return InstitutionSurfaceMetrics._(
           legacyRadius, legacyPadding, legacyGap, false);
+    }
     final profile = prefs;
     final o = profile.options;
     return InstitutionSurfaceMetrics._(

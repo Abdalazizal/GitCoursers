@@ -80,8 +80,9 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
       'action': action,
       ...fields,
     });
-    if (result.data is! Map)
+    if (result.data is! Map) {
       throw const FormatException('استجابة الخادم غير صالحة');
+    }
     return Map<String, dynamic>.from(result.data as Map);
   }
 
@@ -178,8 +179,9 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
           {String? decision}) =>
       _run(() async {
         final postId = item['id'], revision = item['revision'];
-        if (postId is! String || revision is! int)
+        if (postId is! String || revision is! int) {
           throw const FormatException('مرجع المشاركة غير صالح');
+        }
         final fields = <String, dynamic>{
           'postId': postId,
           if (action != 'report') 'expectedRevision': revision,
@@ -247,9 +249,10 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
           'expectedRevision': row['revision'],
           'reason': _reason.text.trim(),
         });
-        if (mounted)
+        if (mounted) {
           setState(() =>
               _error = 'أُلغي الموعد هنا؛ ألغِ رابط اللقاء من المزود أيضًا.');
+        }
       });
 
   Future<void> _loadReports() => _run(() async {
@@ -281,8 +284,9 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
           'decision': decision,
           'reason': _reason.text.trim(),
         });
-        if (mounted)
+        if (mounted) {
           setState(() => _error = 'حُفظ قرار البلاغ. حدّث قائمة البلاغات.');
+        }
       });
 
   Future<void> _join(Map<String, dynamic> row) async {

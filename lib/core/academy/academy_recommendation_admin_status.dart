@@ -34,14 +34,16 @@ class AcademyRecommendationAdminStatus {
         w is! Map ||
         w['stats'] is! Map ||
         w['lastTickMs'] != null &&
-            (w['lastTickMs'] is! int || w['lastTickMs'] < 0))
+            (w['lastTickMs'] is! int || w['lastTickMs'] < 0)) {
       throw const FormatException('recommendation admin status');
+    }
     final s = w['stats'] as Map;
     if (s.length != statKeys.length ||
         !statKeys.every((k) => s[k] is int && s[k] >= 0 && s[k] <= 3) ||
         statKeys.skip(1).fold<int>(0, (n, k) => n + (s[k] as int)) !=
-            s['scanned'])
+            s['scanned']) {
       throw const FormatException('recommendation worker status');
+    }
     return AcademyRecommendationAdminStatus(
         Map.unmodifiable({for (final k in countKeys) k: counts[k] as int?}),
         Map.unmodifiable({for (final k in statKeys) k: s[k] as int}),

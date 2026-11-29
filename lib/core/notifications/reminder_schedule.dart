@@ -17,13 +17,16 @@ class ReminderSchedule {
     // An individual session may override the calendar-wide lead time.
     final override = session['reminderMinutesBefore'];
     if (override != null &&
-        (override is! int || override < 0 || override > 480)) return null;
+        (override is! int || override < 0 || override > 480)) {
+      return null;
+    }
     if (override is int) {
       minutesBefore = override;
       secondsBefore = null;
     }
-    if (secondsBefore == null && (minutesBefore < 0 || minutesBefore > 480))
+    if (secondsBefore == null && (minutesBefore < 0 || minutesBefore > 480)) {
       return null;
+    }
     final leadSeconds = secondsBefore ?? minutesBefore * 60;
     if (leadSeconds < 0 || leadSeconds > 86400) return null;
     final start = StudyPlanner.parseTime(session['startsAt'])!;

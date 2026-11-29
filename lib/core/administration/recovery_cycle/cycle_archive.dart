@@ -11,13 +11,15 @@ class CycleArchive {
         value['fingerprint'] is! String ||
         value['records'] is! int ||
         !const ['created_verified', 'existing_verified']
-            .contains(value['status']))
+            .contains(value['status'])) {
       throw const FormatException('invalid archive');
+    }
     final file = value['file'] as String,
         fp = value['fingerprint'] as String,
         n = value['records'] as int;
-    if (!ReplicaEntry.hex.hasMatch(fp) || n < 0 || n > 6000)
+    if (!ReplicaEntry.hex.hasMatch(fp) || n < 0 || n > 6000) {
       throw const FormatException('invalid archive');
+    }
     // Reuse the strict archive basename and calendar-day validation.
     ReplicaEntry.parse({
       'name': file,
@@ -42,8 +44,9 @@ class CycleReplica {
         value['bytes'] is! int ||
         (value['bytes'] as int) < 1 ||
         (value['bytes'] as int) > 46 * 1024 * 1024 ||
-        !const ['created', 'identical'].contains(value['status']))
+        !const ['created', 'identical'].contains(value['status'])) {
       throw const FormatException('invalid replica');
+    }
     return CycleReplica(value['sha256'] as String, value['bytes'] as int,
         value['status'] as String);
   }

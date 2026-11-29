@@ -33,12 +33,14 @@ class _AuthGateState extends State<AuthGate> {
   Widget build(BuildContext context) => StreamBuilder<User?>(
         stream: _users,
         builder: (context, snapshot) {
-          if (snapshot.hasError)
+          if (snapshot.hasError) {
             return const Scaffold(
                 body: Center(child: Text('تعذر الاتصال بخدمة الحسابات')));
-          if (snapshot.connectionState == ConnectionState.waiting)
+          }
+          if (snapshot.connectionState == ConnectionState.waiting) {
             return const Scaffold(
                 body: Center(child: CircularProgressIndicator()));
+          }
           final user = snapshot.data;
           if (!_initialSessionSeen) {
             _initialSessionSeen = true;
@@ -78,11 +80,12 @@ class _AuthGateState extends State<AuthGate> {
                                         try {
                                           await FirebaseAuth.instance.signOut();
                                         } catch (_) {
-                                          if (context.mounted)
+                                          if (context.mounted) {
                                             ScaffoldMessenger.of(context)
                                                 .showSnackBar(const SnackBar(
                                                     content: Text(
                                                         'تعذر تسجيل الخروج')));
+                                          }
                                         }
                                       },
                                       child: const Text('استخدام حساب آخر')),
@@ -104,10 +107,11 @@ class _AuthGateState extends State<AuthGate> {
                           await FirebaseAuth.instance.currentUser
                               ?.getIdToken(true);
                         } catch (_) {
-                          if (context.mounted)
+                          if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                     content: Text('تعذر تحديث حالة التحقق')));
+                          }
                         }
                       },
                       child: const Text('تحديث حالة التحقق')),
@@ -140,9 +144,10 @@ class _AuthGateState extends State<AuthGate> {
                   ])));
                 }
                 if (token.connectionState != ConnectionState.done ||
-                    !token.hasData)
+                    !token.hasData) {
                   return const Scaffold(
                       body: Center(child: CircularProgressIndicator()));
+                }
                 final role = token.data!.claims?['role'];
                 final access = AccessPolicy.authenticated(
                     role: role, emailVerified: user.emailVerified);
@@ -251,10 +256,11 @@ class _SignInScreenState extends State<SignInScreen> {
             email: email.text.trim(), password: password.text);
       }
     } on FirebaseAuthException catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => message = e.code == 'too-many-requests'
             ? 'محاولات كثيرة، حاول لاحقًا.'
             : 'تعذر إكمال الطلب. تحقق من البيانات.');
+      }
     } catch (_) {
       if (mounted) setState(() => message = 'تعذر الاتصال بالخدمة');
     } finally {
@@ -275,14 +281,16 @@ class _SignInScreenState extends State<SignInScreen> {
     try {
       await FirebaseAuth.instance
           .sendPasswordResetEmail(email: email.text.trim());
-      if (mounted)
+      if (mounted) {
         setState(
             () => message = 'إذا كان الحساب موجوداً، ستصل تعليمات الاستعادة.');
+      }
     } on FirebaseAuthException catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => message = e.code == 'user-not-found'
             ? 'إذا كان الحساب موجوداً، ستصل تعليمات الاستعادة.'
             : 'تعذر إرسال الطلب');
+      }
     } catch (_) {
       if (mounted) setState(() => message = 'تعذر إرسال الطلب');
     } finally {

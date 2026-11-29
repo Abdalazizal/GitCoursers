@@ -86,7 +86,9 @@ class _BackfillState
           'cursor': cursor
         });
         if (r['scope'] != 'institution_backfill_directory' ||
-            r['action'] != kind) throw StateError('scope');
+            r['action'] != kind) {
+          throw StateError('scope');
+        }
         setState(() {
           directoryKind = kind;
           directoryRows = (r['items'] as List)
@@ -135,7 +137,9 @@ class _BackfillState
             'foundationWalletBackfillDirectory', {...p, 'cursor': cursor},
             timeout: const Duration(seconds: 540));
         if (r['scope'] != 'institution_selected_students_lesson_backfill' ||
-            r['action'] != 'preview') throw StateError('scope');
+            r['action'] != 'preview') {
+          throw StateError('scope');
+        }
         setState(() {
           result = r;
           previewRequest = p;
@@ -178,7 +182,9 @@ class _BackfillState
         final r = await call('foundationWalletBatchBackfill', p,
             timeout: const Duration(seconds: 540));
         if (r['scope'] != 'institution_selected_students_lesson_backfill' ||
-            r['action'] != 'preview') throw StateError('scope');
+            r['action'] != 'preview') {
+          throw StateError('scope');
+        }
         setState(() {
           result = r;
           previewRequest = p;
@@ -212,15 +218,22 @@ class _BackfillState
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('تنفيذ'))
                 ]));
-    if (!mounted || !same || yes != true || previewRequest != p || result != r)
+    if (!mounted ||
+        !same ||
+        yes != true ||
+        previewRequest != p ||
+        result != r) {
       return;
+    }
     await run(() async {
       setState(() => previewRequest = null);
       final out = await call('foundationWalletBatchBackfill',
           {...p, 'action': 'claim', 'students': selected},
           timeout: const Duration(seconds: 540));
       if (out['scope'] != 'institution_selected_students_lesson_backfill' ||
-          out['action'] != 'claim') throw StateError('scope');
+          out['action'] != 'claim') {
+        throw StateError('scope');
+      }
       setState(() => result = out);
     });
   }
@@ -230,8 +243,9 @@ class _BackfillState
           'institutionId': institution.text.trim(),
           'cursor': more ? historyCursor : null
         });
-        if (r['scope'] != 'institution_administrative_backfill_audit')
+        if (r['scope'] != 'institution_administrative_backfill_audit') {
           throw StateError('scope');
+        }
         setState(() {
           if (!more) history.clear();
           history.addAll((r['items'] as List)

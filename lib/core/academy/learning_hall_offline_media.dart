@@ -67,15 +67,17 @@ class LearningHallOfflineMedia {
           throw const FormatException('invalid_frame');
         }
         final data = await handle.read(count);
-        if (data.length != count)
+        if (data.length != count) {
           throw const FormatException('truncated_frame');
+        }
         final plain = await _cipher.decrypt(
             SecretBox(data,
                 nonce: header.sublist(4, 16), mac: Mac(header.sublist(16, 32))),
             secretKey: key,
             aad: utf8.encode('$id:$total'));
-        if (plain.length != count)
+        if (plain.length != count) {
           throw const FormatException('invalid_frame_size');
+        }
         total += count;
       }
     } finally {
@@ -119,8 +121,9 @@ class LearningHallOfflineMedia {
           throw const FormatException('invalid_frame');
         }
         final ciphertext = await handle.read(count);
-        if (ciphertext.length != count)
+        if (ciphertext.length != count) {
           throw const FormatException('truncated_frame');
+        }
         final plain = await _cipher.decrypt(
             SecretBox(ciphertext,
                 nonce: header.sublist(4, 16), mac: Mac(header.sublist(16, 32))),
@@ -266,8 +269,9 @@ class LearningHallOfflineMedia {
         response =
             await _client.send(request).timeout(const Duration(seconds: 30));
       }
-      if (response.statusCode != 200 && !resumed)
+      if (response.statusCode != 200 && !resumed) {
         throw StateError('download_not_allowed');
+      }
       if ((response.contentLength ?? 0) + (resumed ? offset : 0) >
           maxItemBytes) {
         throw StateError('download_too_large');
@@ -297,15 +301,17 @@ class LearningHallOfflineMedia {
       await for (final chunk
           in response.stream.timeout(const Duration(seconds: 45))) {
         if (_cancelRequested) throw StateError('offline_download_paused');
-        if (!verifiedExpiry.isAfter(DateTime.now().toUtc()))
+        if (!verifiedExpiry.isAfter(DateTime.now().toUtc())) {
           throw StateError('offline_lease_expired_during_transfer');
+        }
         // Bound frame size, even if the HTTP client emits very large chunks.
         for (var begin = 0; begin < chunk.length; begin += 64 * 1024) {
           if (_cancelRequested) throw StateError('offline_download_paused');
           final end = min(begin + 64 * 1024, chunk.length);
           final part = chunk.sublist(begin, end);
-          if (total + part.length > maxItemBytes)
+          if (total + part.length > maxItemBytes) {
             throw StateError('download_too_large');
+          }
           await _appendEncrypted(pending, key, id, total, part);
           total += part.length;
           progress?.call(
@@ -316,10 +322,12 @@ class LearningHallOfflineMedia {
         }
       }
       if (_cancelRequested) throw StateError('offline_download_paused');
-      if (!verifiedExpiry.isAfter(DateTime.now().toUtc()))
+      if (!verifiedExpiry.isAfter(DateTime.now().toUtc())) {
         throw StateError('offline_lease_expired_during_transfer');
-      if (total != expectedBytes)
+      }
+      if (total != expectedBytes) {
         throw StateError('offline_asset_size_mismatch');
+      }
       // Encrypt before publishing metadata; incomplete transfers remain private.
       final content = await _decryptPartial(pending, key, id);
       if (digest.sha256.convert(content).toString() != expectedSha256) {
@@ -459,14 +467,16 @@ class LearningHallOfflineMedia {
     items.sort((a, b) => a.modified.compareTo(b.modified));
     for (final item in items) {
       if (used <= maxLibraryBytes) break;
-      if (protectId != null && item.file.path.endsWith('$protectId.enc'))
+      if (protectId != null && item.file.path.endsWith('$protectId.enc')) {
         continue;
+      }
       await item.file.delete();
       await item.meta.delete();
       used -= item.bytes;
     }
-    if (used > maxLibraryBytes)
+    if (used > maxLibraryBytes) {
       throw StateError('offline_storage_quota_exceeded');
+    }
     return used;
   }
 

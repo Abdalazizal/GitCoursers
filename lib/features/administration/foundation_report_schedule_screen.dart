@@ -87,11 +87,12 @@ class _ScheduleState
           }),
           institution.text.trim(),
           _days);
-      if (mounted && same)
+      if (mounted && same) {
         setState(() {
           _accept(p);
           message = 'حُفظت السياسة.';
         });
+      }
     });
   }
 
@@ -107,11 +108,12 @@ class _ScheduleState
               {'expectedRevision': p.revision, 'reason': reason}),
           institution.text.trim(),
           _days);
-      if (mounted && same)
+      if (mounted && same) {
         setState(() {
           _accept(n);
           message = 'سُجل طلب التشغيل؛ ليس ضمانًا للتنفيذ الفوري.';
         });
+      }
     });
   }
 
@@ -121,15 +123,17 @@ class _ScheduleState
                 {'cursor': more ? _next : null}),
             institution.text.trim(),
             _days);
-        if (more && h.items.any((r) => _runs.any((old) => old.id == r.id)))
+        if (more && h.items.any((r) => _runs.any((old) => old.id == r.id))) {
           throw const FormatException('duplicate runs');
-        if (mounted && same)
+        }
+        if (mounted && same) {
           setState(() {
             if (!more) _runs.clear();
             _runs.addAll(h.items);
             _next = h.next;
             _historyLoaded = true;
           });
+        }
       });
   Future<void> _loadMonitor() => run(() async {
         final m = AcademyReportSchedulerMonitor.parse(
@@ -160,11 +164,13 @@ class _ScheduleState
           data['institutionId'] != institution.text.trim() ||
           data['days'] != _days ||
           data['deleted'] != p.items.length ||
-          data['trashed'] != p.items.length)
+          data['trashed'] != p.items.length) {
         throw const FormatException('retention result');
-      if (mounted && same)
+      }
+      if (mounted && same) {
         setState(
             () => message = 'نُقلت ${p.items.length} لقطة إلى سلة الاستعادة.');
+      }
     });
   }
 

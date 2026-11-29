@@ -47,8 +47,9 @@ class AcademyResources {
   static List<String> fieldIssues(Map<String, dynamic> node) {
     final raw = node['resources'];
     if (raw == null) return const [];
-    if (raw is! List || clean(raw).length != raw.length)
+    if (raw is! List || clean(raw).length != raw.length) {
       return ['موارد غير صالحة: ${node['id']}'];
+    }
     return const [];
   }
 }

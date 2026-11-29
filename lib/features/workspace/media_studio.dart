@@ -172,8 +172,9 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
           sourceBytes == size) {
         _pendingWatchedMs += delta;
       }
-      if (!_watchSaveFailed)
+      if (!_watchSaveFailed) {
         message('لم يُحفظ سجل المشاهدة؛ تحقق من التخزين: $e');
+      }
       _watchSaveFailed = true;
     } finally {
       _watchSaveBusy = false;
@@ -261,9 +262,10 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
   }
 
   void message(String value) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(value)));
+    }
   }
 
   Future<void> pickMedia() async {
@@ -401,8 +403,9 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
               'معامل رفع المستوى: ${result.appliedGain.toStringAsFixed(2)}× • '
               'عينات منخفضة المستوى خُفّضت: ${result.attenuatedSamples}. '
               '${destination == null ? 'لم يتم تأكيد الحفظ.' : 'تم إرسال الملف للحفظ.'}');
-      if (destination != null)
+      if (destination != null) {
         message('اكتملت معالجة WAV. قارن النسخة الناتجة بالأصل قبل اعتمادها.');
+      }
     } catch (e) {
       message('تعذرت معالجة WAV: $e');
     } finally {
@@ -913,9 +916,10 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
       };
       setState(() => busy = true);
       await widget.store.writeRecords(collection, [record, ...existing]);
-      if (mounted)
+      if (mounted) {
         message(
             'تم إنشاء ${choice == 'lesson' ? 'الدرس' : 'الملخص'} محلياً. راجعه قبل النشر.');
+      }
     } catch (e) {
       message('تعذر إنشاء المادة: $e. لم تُستبدل البيانات السابقة.');
     } finally {

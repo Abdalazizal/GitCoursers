@@ -25,7 +25,9 @@ class _ControlState extends FoundationInstitutionAdminState<
 
   AcademyRecommendationPolicy _parse(Map r, String inst) {
     if (r['scope'] != 'institution_recommendation_policy' ||
-        r['institutionId'] != inst) throw const FormatException('scope');
+        r['institutionId'] != inst) {
+      throw const FormatException('scope');
+    }
     return AcademyRecommendationPolicy.parse(r['policy'] as Map);
   }
 
@@ -37,8 +39,9 @@ class _ControlState extends FoundationInstitutionAdminState<
                   'action': 'get'
                 }),
                 institution.text.trim());
-        if (mounted && same && institution.text.trim() == inst)
+        if (mounted && same && institution.text.trim() == inst) {
           setState(() => _policy = policy);
+        }
       });
   Future<void> _save(bool enabled, int daily, int days, bool automatic) async {
     final before = _policy,
@@ -48,7 +51,9 @@ class _ControlState extends FoundationInstitutionAdminState<
     if (reason == null ||
         before == null ||
         _policy != before ||
-        institution.text.trim() != inst) return;
+        institution.text.trim() != inst) {
+      return;
+    }
     await run(() async {
       final r = _parse(
           await call('foundationRecommendationPolicy', {
@@ -62,13 +67,15 @@ class _ControlState extends FoundationInstitutionAdminState<
             'reason': reason
           }),
           inst);
-      if (r.revision != before.revision + 1)
+      if (r.revision != before.revision + 1) {
         throw const FormatException('revision');
-      if (mounted && same)
+      }
+      if (mounted && same) {
         setState(() {
           _policy = r;
           message = 'تم حفظ السياسة.';
         });
+      }
     });
   }
 
@@ -89,13 +96,16 @@ class _ControlState extends FoundationInstitutionAdminState<
       final r = await call('foundationCleanupRecommendations',
           {'institutionId': inst, 'reason': reason});
       if (r['scope'] != 'institution_expired_recommendation_cleanup' ||
-          r['institutionId'] != inst) throw const FormatException('cleanup');
-      if (mounted && same)
+          r['institutionId'] != inst) {
+        throw const FormatException('cleanup');
+      }
+      if (mounted && same) {
         setState(() {
           _status = null;
           message =
               'حذف ${r['deleted']} لقطة؛ تعذر ${r['failed']}؛ قد توجد دفعة أخرى: ${r['mayHaveMore']}';
         });
+      }
     });
   }
 

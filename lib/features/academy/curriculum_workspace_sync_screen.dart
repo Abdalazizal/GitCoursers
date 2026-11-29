@@ -45,11 +45,12 @@ class _CurriculumWorkspaceSyncScreenState
   Future<void> _loadSetting() async {
     try {
       final key = await CurriculumWorkspaceSync.currentAutoSettingKey();
-      if (mounted)
+      if (mounted) {
         setState(() {
           _autoSettingKey = key;
           _auto = widget.store.read(key) == 'true';
         });
+      }
     } catch (e) {
       if (mounted) setState(() => _message = 'تعذر قراءة صلاحية المزامنة: $e');
     }
@@ -64,8 +65,9 @@ class _CurriculumWorkspaceSyncScreenState
     try {
       await task();
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _message = 'تعذر الإجراء دون تجاوز حماية البيانات: $e');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -97,8 +99,9 @@ class _CurriculumWorkspaceSyncScreenState
       });
   Future<void> _resolve() async => _run(() async {
         final pending = _result?.pending;
-        if (pending == null || !_backupSaved)
+        if (pending == null || !_backupSaved) {
           throw StateError('احفظ النسخة الاحتياطية قبل حل التعارض');
+        }
         if (_result!.conflicts.any((key) => !_decisions.containsKey(key))) {
           throw StateError('اتخذ قرارًا لكل تعارض');
         }
@@ -115,15 +118,17 @@ class _CurriculumWorkspaceSyncScreenState
       });
   Future<void> _getHistory() async => _run(() async {
         final h = await _service.history();
-        if (mounted)
+        if (mounted) {
           setState(() {
             _history = h;
             _restoreVersion = h.isEmpty ? null : h.first;
           });
+        }
       });
   Future<void> _restore() async => _run(() async {
-        if (_restoreVersion == null || !_backupSaved)
+        if (_restoreVersion == null || !_backupSaved) {
           throw StateError('احفظ نسخة محلية وحدد مراجعة للاستعادة');
+        }
         await _service.restoreCloud(_restoreVersion!);
         final result = await _service.sync();
         if (mounted) {
@@ -143,8 +148,9 @@ class _CurriculumWorkspaceSyncScreenState
     if (lower.endsWith('.png')) return 'image/png';
     if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
     if (lower.endsWith('.webp')) return 'image/webp';
-    if (lower.endsWith('.docx'))
+    if (lower.endsWith('.docx')) {
       return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    }
     if (lower.endsWith('.mp3')) return 'audio/mpeg';
     if (lower.endsWith('.mp4')) return 'video/mp4';
     return null;
@@ -172,8 +178,9 @@ class _CurriculumWorkspaceSyncScreenState
         final file = chosen.files.single;
         final mime = _mime(file.name);
         final bytes = file.bytes;
-        if (mime == null || bytes == null)
+        if (mime == null || bytes == null) {
           throw StateError('تعذر قراءة الملف؛ يجب اختيار ملف حتى 48 ميجابايت');
+        }
         if (bytes.length > CurriculumWorkspaceSync.maxAssetBytes) {
           throw StateError(
               'حد المرفق الواحد 48 ميجابايت؛ الملفات الأكبر تحتاج مسار رفع مؤسسي مستقل');
@@ -194,18 +201,21 @@ class _CurriculumWorkspaceSyncScreenState
         final fileName = item['fileName'] as String? ?? 'curriculum_asset';
         await FilePicker.platform.saveFile(
             dialogTitle: 'حفظ المرفق الموثق', fileName: fileName, bytes: bytes);
-        if (mounted)
+        if (mounted) {
           setState(
               () => _message = 'تحققت من سلامة المرفق واخترت حفظه محليًا.');
+        }
       });
   Future<void> _linkMedia(Map<String, dynamic> item) async => _run(() async {
         final node = _nodeToLink.text.trim();
-        if (node.isEmpty)
+        if (node.isEmpty) {
           throw StateError('أدخل معرف الدرس أو العنصر الأكاديمي أولًا');
+        }
         await _service.linkMediaToNode(node, item);
-        if (mounted)
+        if (mounted) {
           setState(() => _message =
               'رُبط المرفق بالعنصر المحلي $node. ستزامن الإشارة في المزامنة التالية.');
+        }
       });
 
   @override

@@ -215,9 +215,10 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
         }
       }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(
             () => error = 'لا يوجد تقييم معتمد أو قابل للعرض لهذه الدورة: $e');
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -299,8 +300,9 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
           allowedExtensions: const ['csv'],
           bytes: Uint8List.fromList(utf8.encode(buffer.toString())));
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => error = 'تعذر تصدير جميع الصفحات المصرّح بها: $e');
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }

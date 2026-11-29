@@ -67,9 +67,10 @@ class _BundleAuditState
   Future<void> copy(String ids) async {
     if (!same) return;
     await Clipboard.setData(ClipboardData(text: ids));
-    if (mounted && same)
+    if (mounted && same) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content: Text('تم نسخ المعرفات فقط؛ لا تنفذ إصلاحًا من هنا')));
+    }
   }
 
   Future<void> export(List<BundleAuditRow> rows) => run(() async {

@@ -75,8 +75,9 @@ class StudioCanvasOrganizer {
           }
         }
       }
-      if (!found)
+      if (!found) {
         throw const FormatException('لا توجد مساحة كافية في التخطيط.');
+      }
     }
     final deviceView = Map<String, dynamic>.from(result[device] as Map);
     deviceView['tiles'] = <String, dynamic>{

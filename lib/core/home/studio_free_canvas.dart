@@ -29,7 +29,9 @@ class StudioFreeCanvas {
       if (tiles.length >= 128) break;
       if (entry.key is! String ||
           !RegExp(r'^dc_[0-9]{1,12}$').hasMatch(entry.key) ||
-          entry.value is! Map) continue;
+          entry.value is! Map) {
+        continue;
+      }
       final value = entry.value as Map;
       final x = _int(value['x'], -1, 0, columns - 1);
       final y = _int(value['y'], -1, 0, maxRows - 1);
@@ -40,7 +42,9 @@ class StudioFreeCanvas {
           w < 0 ||
           h < 0 ||
           x + w > columns ||
-          y + h > maxRows) continue;
+          y + h > maxRows) {
+        continue;
+      }
       tiles[entry.key as String] = {'x': x, 'y': y, 'w': w, 'h': h};
     }
     return <String, dynamic>{

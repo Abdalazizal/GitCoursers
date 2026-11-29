@@ -17,11 +17,13 @@ class DashboardFocus {
     for (final task in tasks) {
       if (task['done'] == true) continue;
       final raw = task['date'];
-      if (raw is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(raw))
+      if (raw is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(raw)) {
         continue;
+      }
       final parsed = DateTime.tryParse(raw);
-      if (parsed == null || parsed.toIso8601String().substring(0, 10) != raw)
+      if (parsed == null || parsed.toIso8601String().substring(0, 10) != raw) {
         continue;
+      }
       final day = _date(parsed);
       if (overdue ? day.isBefore(today) : day.isAtSameMomentAs(today)) {
         result.add(Map<String, dynamic>.from(task));

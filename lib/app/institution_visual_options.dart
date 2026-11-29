@@ -31,8 +31,9 @@ class InstitutionVisualOptions {
           m['version'] != 1 ||
           m['palette'] is! String ||
           m['spacing'] is! String ||
-          m['radius'] != null && m['radius'] is! num)
+          m['radius'] != null && m['radius'] is! num) {
         return const InstitutionVisualOptions();
+      }
       final v = InstitutionVisualOptions(
           palette: m['palette'] as String,
           spacing: m['spacing'] as String,
@@ -43,8 +44,9 @@ class InstitutionVisualOptions {
     }
   }
   String encode() {
-    if (!valid)
+    if (!valid) {
       throw const FormatException('invalid institution visual options');
+    }
     return jsonEncode({
       'version': 1,
       'palette': palette,

@@ -10,16 +10,18 @@ abstract final class BundlePlanDigest {
       return '{${keys.map((k) => '${jsonEncode(k)}:${canonical(value[k])}').join(',')}}';
     }
     if (value is List) return '[${value.map(canonical).join(',')}]';
-    if (value == null || value is String || value is bool || value is int)
+    if (value == null || value is String || value is bool || value is int) {
       return jsonEncode(value);
+    }
     throw const FormatException('Invalid plan value');
   }
 
   static String verify(Map<String, dynamic> report) {
     final claimed = BundleReportContract.hash(report['planDigest']);
     final payload = Map<String, dynamic>.from(report)..remove('planDigest');
-    if (sha256.convert(utf8.encode(canonical(payload))).toString() != claimed)
+    if (sha256.convert(utf8.encode(canonical(payload))).toString() != claimed) {
       throw const FormatException('Plan digest mismatch');
+    }
     return claimed;
   }
 }

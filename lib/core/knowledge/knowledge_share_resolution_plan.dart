@@ -17,14 +17,17 @@ class ShareResolutionConflict {
         raw['start'] < 0 ||
         raw['end'] < raw['start'] ||
         raw['end'] > 300001 ||
-        (raw['choice'] != null && !choices.contains(raw['choice'])))
+        (raw['choice'] != null && !choices.contains(raw['choice']))) {
       throw const FormatException('Invalid resolution region');
-    if ((raw['kind'] == 'title') != (raw['id'] == 'title'))
+    }
+    if ((raw['kind'] == 'title') != (raw['id'] == 'title')) {
       throw const FormatException('Invalid conflict identity');
+    }
     for (final key in ['base', 'local', 'cloud']) {
       if (raw[key] is! String ||
-          utf8.encode(raw[key] as String).length > 300000)
+          utf8.encode(raw[key] as String).length > 300000) {
         throw const FormatException('Invalid conflict content');
+      }
     }
     return ShareResolutionConflict(
         raw['id'] as String,
@@ -60,16 +63,18 @@ class KnowledgeShareResolutionPlan {
         raw['currentRevision'] != current ||
         !const ['ready', 'needs_choices'].contains(raw['status']) ||
         raw['conflicts'] is! List ||
-        (raw['conflicts'] as List).length > 256)
+        (raw['conflicts'] as List).length > 256) {
       throw const FormatException('Invalid resolution plan');
+    }
     final rows = (raw['conflicts'] as List)
         .map(ShareResolutionConflict.parse)
         .toList(growable: false);
     final ids = rows.map((r) => r.id).toSet();
     if (ids.length != rows.length ||
         choices.keys.any((k) => !ids.contains(k)) ||
-        rows.any((r) => r.choice != choices[r.id]))
+        rows.any((r) => r.choice != choices[r.id])) {
       throw const FormatException('Invalid choices');
+    }
     final bytes = rows.fold<int>(
         0,
         (n, r) =>
@@ -77,13 +82,15 @@ class KnowledgeShareResolutionPlan {
             utf8.encode(r.base).length +
             utf8.encode(r.local).length +
             utf8.encode(r.cloud).length);
-    if (bytes > 910000)
+    if (bytes > 910000) {
       throw const FormatException('Resolution regions too large');
+    }
     if (raw['status'] == 'needs_choices') {
       if (raw['approval'] != null ||
           raw['proposed'] != null ||
-          rows.every((r) => r.choice != null))
+          rows.every((r) => r.choice != null)) {
         throw const FormatException('Unexpected resolution state');
+      }
       return KnowledgeShareResolutionPlan(
           base, current, List.unmodifiable(rows), null, null, null);
     }
@@ -96,8 +103,9 @@ class KnowledgeShareResolutionPlan {
         (p['title'] as String).trim().isEmpty ||
         (p['title'] as String).length > 180 ||
         p['markdown'] is! String ||
-        utf8.encode(p['markdown'] as String).length > 300000)
+        utf8.encode(p['markdown'] as String).length > 300000) {
       throw const FormatException('Invalid approval');
+    }
     return KnowledgeShareResolutionPlan(base, current, List.unmodifiable(rows),
         p['title'] as String, p['markdown'] as String, a);
   }

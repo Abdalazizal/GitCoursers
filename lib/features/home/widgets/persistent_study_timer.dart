@@ -9,8 +9,9 @@ import '../../../core/learning/study_duration.dart' as core;
 class StudyDuration {
   static int seconds(Map<String, dynamic> task) {
     final value = core.StudyDuration.seconds(task);
-    if (value < 1 || value > 28800)
+    if (value < 1 || value > 28800) {
       throw const FormatException('مدة المهمة غير صالحة');
+    }
     return value;
   }
 
@@ -51,8 +52,9 @@ class StudyTimerState {
       if (data is! Map) throw const FormatException();
       final seconds = data['remainingSeconds'];
       final deadline = data['deadlineUtc'];
-      if (seconds is! int || seconds < 0 || seconds > 28800)
+      if (seconds is! int || seconds < 0 || seconds > 28800) {
         throw const FormatException();
+      }
       final date =
           deadline == null ? null : DateTime.tryParse(deadline.toString());
       if (deadline != null && date == null) throw const FormatException();

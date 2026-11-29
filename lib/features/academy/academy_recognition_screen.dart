@@ -30,7 +30,7 @@ class _RecognitionState extends State<AcademyRecognitionScreen> {
   void initState() {
     super.initState();
     _auth = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _view = null;
@@ -38,6 +38,7 @@ class _RecognitionState extends State<AcademyRecognitionScreen> {
           _awards.clear();
           _awardCursor = null;
         });
+      }
     });
     _load();
   }
@@ -76,7 +77,7 @@ class _RecognitionState extends State<AcademyRecognitionScreen> {
       }
       final view = await _call('academyRecognitionView');
       final listing = board ? await _call('academyRecognitionBoard') : null;
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() {
           _view = view;
           _board = listing;
@@ -86,11 +87,13 @@ class _RecognitionState extends State<AcademyRecognitionScreen> {
                   ? 'تم نشر لقطة الرصيد.'
                   : 'تم سحب المشاركة.';
         });
+      }
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message = changed
             ? 'تم حفظ طلب المشاركة أو السحب، لكن تعذر تحديث العرض.'
             : 'تعذر التنفيذ؛ تحقق من الاتصال والسياسة وسلامة المحفظة. نشر الرصيد يتطلب فحصًا مباشرًا أو تدقيقًا ممتدًا صالحًا.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -103,14 +106,16 @@ class _RecognitionState extends State<AcademyRecognitionScreen> {
     setState(() => _busy = true);
     try {
       Map<String, dynamic>? result;
-      if (claim)
+      if (claim) {
         result = await _call(
             'academyClaimPermanentBadges', {'catalogRevision': revision});
+      }
       final listing = await _call(
           'academyListPermanentBadges', {'cursor': more ? _awardCursor : null});
       if (!mounted || !_same) return;
-      if (listing['scope'] != 'private_permanent_formative_badges')
+      if (listing['scope'] != 'private_permanent_formative_badges') {
         throw StateError('scope');
+      }
       setState(() {
         if (!more) _awards.clear();
         _awards.addAll((listing['items'] as List)
@@ -121,9 +126,10 @@ class _RecognitionState extends State<AcademyRecognitionScreen> {
             : null;
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message =
             'تعذر حفظ أو عرض الشارات. يلزم تطابق المحفظة مع الإيصالات أو تدقيق ممتد صالح وسياسة حديثة.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

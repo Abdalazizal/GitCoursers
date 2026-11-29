@@ -9,12 +9,15 @@ class AcademySavedRecommendationResponse {
   const AcademySavedRecommendationResponse(
       this.snapshot, this.policy, this.quota);
   factory AcademySavedRecommendationResponse.parse(Map r, String inst) {
-    if (r['scope'] != 'own_saved_recommendations' || r['institutionId'] != inst)
+    if (r['scope'] != 'own_saved_recommendations' ||
+        r['institutionId'] != inst) {
       throw const FormatException('recommendation scope');
+    }
     final p = AcademyRecommendationPolicy.parse(r['policy'] as Map),
         q = AcademyRecommendationQuota.parse(r['quota'] as Map);
-    if (q.limit != p.dailyStarts)
+    if (q.limit != p.dailyStarts) {
       throw const FormatException('recommendation quota policy');
+    }
     return AcademySavedRecommendationResponse(
         r['snapshot'] == null
             ? null

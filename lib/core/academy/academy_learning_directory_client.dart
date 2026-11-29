@@ -15,8 +15,9 @@ class AcademyLearningDirectoryClient {
     final token = await user!.getIdTokenResult();
     if (token.claims?['institutionId'] != institutionId ||
         token.claims?['role'] != 'student' ||
-        FirebaseAuth.instance.currentUser?.uid != uid)
+        FirebaseAuth.instance.currentUser?.uid != uid) {
       throw StateError('scope');
+    }
     if (action != 'cohorts' && cohort == null) throw ArgumentError('cohort');
     final selected = cohort ?? const <String, dynamic>{};
     final result = await FirebaseFunctions.instanceFor(region: 'us-central1')
@@ -33,8 +34,9 @@ class AcademyLearningDirectoryClient {
       },
       if (action == 'courses') 'programId': programId
     });
-    if (FirebaseAuth.instance.currentUser?.uid != uid)
+    if (FirebaseAuth.instance.currentUser?.uid != uid) {
       throw StateError('account');
+    }
     return AcademyLearningDirectoryPage.parse(
         Map<String, dynamic>.from(result.data as Map),
         institutionId,

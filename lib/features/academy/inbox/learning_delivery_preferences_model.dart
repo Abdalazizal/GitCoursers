@@ -7,8 +7,9 @@ class LearningDeliveryPreferences {
         emailAllowed = data['emailAllowed'] as bool,
         emailNeedsConsent = data['emailNeedsConsent'] as bool,
         verifiedEmailAvailable = data['verifiedEmailAvailable'] as bool {
-    if (revision < 0 || emailNeedsConsent && !email)
+    if (revision < 0 || emailNeedsConsent && !email) {
       throw const FormatException('invalid preferences');
+    }
   }
   final int revision;
   final bool push,
@@ -25,8 +26,9 @@ class LearningDeliveryDevice {
         platform = data['platform'] as String,
         active = data['active'] as bool {
     if (!RegExp(r'^[a-f0-9]{56}$').hasMatch(id) ||
-        !const {'android', 'web', 'ios'}.contains(platform))
+        !const {'android', 'web', 'ios'}.contains(platform)) {
       throw const FormatException('invalid device');
+    }
   }
   final String id, platform;
   final bool active;

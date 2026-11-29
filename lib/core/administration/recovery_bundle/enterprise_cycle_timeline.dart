@@ -7,14 +7,16 @@ class EnterpriseCycleTimeline {
   final List<EnterpriseCycleReport> rows;
   factory EnterpriseCycleTimeline.parse(
       List<List<int>> files, String institution, String source) {
-    if (files.isEmpty || files.length > maxReports)
+    if (files.isEmpty || files.length > maxReports) {
       throw const FormatException('Report count');
+    }
     final ids = <String, EnterpriseCycleReport>{};
     for (final file in files) {
       final r = EnterpriseCycleReport.parse(file, institution, source),
           previous = ids[r.runId];
-      if (previous != null && previous.planDigest != r.planDigest)
+      if (previous != null && previous.planDigest != r.planDigest) {
         throw const FormatException('Conflicting run reports');
+      }
       ids[r.runId] = r;
     }
     final rows = ids.values.toList()

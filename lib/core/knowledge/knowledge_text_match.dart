@@ -120,8 +120,9 @@ class TextMatch {
           end++;
         }
         final word = SectionRecords.normalized(text.substring(i, end));
-        if (tokens.any((t) => tokenMatches(word, t)))
+        if (tokens.any((t) => tokenMatches(word, t))) {
           ranges.add((start: i, end: end));
+        }
         i = end;
       }
     }
@@ -129,8 +130,9 @@ class TextMatch {
     final out = <({String text, bool hit})>[];
     var pos = 0;
     for (final r in ranges) {
-      if (r.start > pos)
+      if (r.start > pos) {
         out.add((text: text.substring(pos, r.start), hit: false));
+      }
       out.add((text: text.substring(r.start, r.end), hit: true));
       pos = r.end;
     }

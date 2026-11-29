@@ -35,15 +35,18 @@ class _CleanupState
         !mounted ||
         !same ||
         preview != p ||
-        institution.text.trim() != id) return;
+        institution.text.trim() != id) {
+      return;
+    }
     await run(() async {
       setState(clearData);
       final r = await call('foundationBackfillPlanCleanup',
           {'institutionId': id, 'action': 'delete', ...p.confirmation(reason)});
       if (r['scope'] != 'institution_backfill_plan_cleanup' ||
           r['institutionId'] != id ||
-          r['deleted'] != p.items.length)
+          r['deleted'] != p.items.length) {
         throw const FormatException('cleanup response');
+      }
       setState(() => message = 'تم حذف ${r["deleted"]} خطة؛ أعد المعاينة.');
     });
   }

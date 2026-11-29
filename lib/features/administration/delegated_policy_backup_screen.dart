@@ -46,8 +46,9 @@ class _DelegatedBackupState
         final id = response['id'];
         if (id is! String ||
             !RegExp(r'^[a-f0-9]{64}$').hasMatch(id) ||
-            response['schema'] != 2)
+            response['schema'] != 2) {
           throw const FormatException('Invalid backup receipt');
+        }
         setState(() {
           status = previous;
           receipt = id;

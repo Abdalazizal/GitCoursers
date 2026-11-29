@@ -28,12 +28,13 @@ class _SelfAuditPanelState extends State<AcademyWalletSelfAuditPanel> {
   void initState() {
     super.initState();
     _subscription = FirebaseAuth.instance.authStateChanges().listen((user) {
-      if (mounted && user?.uid != _uid)
+      if (mounted && user?.uid != _uid) {
         setState(() {
           _invalid = true;
           _state = null;
           _message = null;
         });
+      }
     });
   }
 
@@ -59,7 +60,9 @@ class _SelfAuditPanelState extends State<AcademyWalletSelfAuditPanel> {
     if (action == 'step' &&
         (job is! Map ||
             job['expectedDigest'] is! String ||
-            job['studentControlled'] != true)) return;
+            job['studentControlled'] != true)) {
+      return;
+    }
     setState(() {
       _busy = true;
       _message = null;
@@ -81,19 +84,24 @@ class _SelfAuditPanelState extends State<AcademyWalletSelfAuditPanel> {
       if (data['scope'] != 'private_wallet_self_audit' ||
           data['policy'] is! Map ||
           data['revision'] is! int ||
-          data['status'] is! String) throw StateError('scope');
+          data['status'] is! String) {
+        throw StateError('scope');
+      }
       final policy = data['policy'] as Map;
-      if (policy['enabled'] is! bool || policy['maxEvents'] is! int)
+      if (policy['enabled'] is! bool || policy['maxEvents'] is! int) {
         throw StateError('policy');
+      }
       final next = data['job'];
       if (next != null &&
           (next is! Map ||
               next['processed'] is! int ||
               next['total'] is! int ||
-              next['studentControlled'] is! bool)) throw StateError('job');
+              next['studentControlled'] is! bool)) {
+        throw StateError('job');
+      }
       setState(() => _state = data);
     } on FirebaseFunctionsException catch (e) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message = switch (e.message) {
               'invalid_wallet_self_audit_throttle' =>
                 'انتظر ثانيتين على الأقل بين الدفعات.',
@@ -111,9 +119,11 @@ class _SelfAuditPanelState extends State<AcademyWalletSelfAuditPanel> {
                 'تغيرت المهمة؛ حدّث الحالة قبل المتابعة.',
               _ => 'تعذر الإجراء؛ تحقق من السياسة والرصيد والاتصال.'
             });
+      }
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message = 'تعذر تحميل التدقيق الذاتي.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

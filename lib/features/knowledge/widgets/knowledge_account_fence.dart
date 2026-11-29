@@ -49,9 +49,10 @@ class _KnowledgeAccountFenceState extends State<KnowledgeAccountFence> {
   @override
   Widget build(BuildContext context) {
     if (Firebase.apps.isNotEmpty &&
-        FirebaseAuth.instance.currentUser?.uid != widget.account)
+        FirebaseAuth.instance.currentUser?.uid != widget.account) {
       invalid = true;
-    if (invalid)
+    }
+    if (invalid) {
       return AlertDialog(
           title: const Text('تغير الحساب'),
           content: const Text('أغلق هذه النافذة وأعد فتحها بالحساب الصحيح.'),
@@ -60,6 +61,7 @@ class _KnowledgeAccountFenceState extends State<KnowledgeAccountFence> {
                 onPressed: () => Navigator.pop(context),
                 child: const Text('إغلاق'))
           ]);
+    }
     return widget.child;
   }
 }

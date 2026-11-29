@@ -149,8 +149,9 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
       });
   Future<void> _save() => _run(() async {
         if (!_canSchedule) throw StateError('لا تملك صلاحية الجدولة.');
-        if (_recordId == null)
+        if (_recordId == null) {
           throw StateError('حضّر كشف الحصة أولًا أو اختر سجلًا للمراجعة.');
+        }
         if (_mode != 'revoke' && _attendance.isEmpty) {
           throw StateError('الكشف فارغ؛ أعد تحميل قائمة الطلاب من الخادم.');
         }
@@ -197,8 +198,9 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
         }
       });
   Future<void> _loadSheets() => _run(() async {
-        if (!_canReview)
+        if (!_canReview) {
           throw StateError('الكشوف التفصيلية محصورة بالمراجعين الإداريين.');
+        }
         final result = await _call('academyDepartmentAttendanceList', {});
         if (mounted) {
           setState(() {

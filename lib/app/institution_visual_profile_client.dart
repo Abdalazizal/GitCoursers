@@ -10,8 +10,9 @@ class InstitutionVisualProfileClient {
   final String uid;
   void _check() {
     final u = FirebaseAuth.instance.currentUser;
-    if (u == null || u.uid != uid || !u.emailVerified)
+    if (u == null || u.uid != uid || !u.emailVerified) {
       throw StateError('academy_session_changed');
+    }
   }
 
   Future<dynamic> _call(String name, [Map<String, dynamic>? data]) async {
@@ -39,20 +40,23 @@ class InstitutionVisualProfileClient {
         'institutionListVisualHistory', {'beforeRevision': beforeRevision});
     if (data is! Map ||
         data['items'] is! List ||
-        (data['items'] as List).length > 20)
+        (data['items'] as List).length > 20) {
       throw const FormatException('invalid history');
+    }
     final rows =
         (data['items'] as List).map(InstitutionVisualRevision.parse).toList();
     for (var i = 0; i < rows.length; i++) {
       if (rows[i].revision < 1 ||
           (i > 0 && rows[i - 1].revision <= rows[i].revision) ||
-          (beforeRevision != null && rows[i].revision >= beforeRevision))
+          (beforeRevision != null && rows[i].revision >= beforeRevision)) {
         throw const FormatException('invalid history order');
+      }
     }
     final next = data['nextCursor'];
     if (next != null &&
-        (next is! int || rows.length != 20 || next != rows.last.revision))
+        (next is! int || rows.length != 20 || next != rows.last.revision)) {
       throw const FormatException('invalid history cursor');
+    }
     return (rows: rows, nextCursor: next as int?);
   }
 
@@ -75,8 +79,9 @@ class InstitutionVisualProfileClient {
         current: p.currentRevision,
         selected: p.revisions.toSet(),
         committed: true);
-    if (result.approval != p.approval)
+    if (result.approval != p.approval) {
       throw const FormatException('Prune receipt mismatch');
+    }
     return result;
   }
 

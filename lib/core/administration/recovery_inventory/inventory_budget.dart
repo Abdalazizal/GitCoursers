@@ -3,12 +3,14 @@ class RecoveryInventoryBudget {
       this.maxAttempts, this.maxBytes);
   final int attempted, chargedBytes, skipped, maxAttempts, maxBytes;
   factory RecoveryInventoryBudget.parse(Object? raw) {
-    if (raw is! Map || raw.length != 5)
+    if (raw is! Map || raw.length != 5) {
       throw const FormatException('invalid inventory budget');
+    }
     int n(String key, int max) {
       final v = raw[key];
-      if (v is! int || v < 0 || v > max)
+      if (v is! int || v < 0 || v > max) {
         throw const FormatException('invalid inventory budget');
+      }
       return v;
     }
 
@@ -20,8 +22,9 @@ class RecoveryInventoryBudget {
     if (maxAttempts < 1 ||
         maxBytes < 1 ||
         (attempted == 0) != (bytes == 0) ||
-        bytes < attempted)
+        bytes < attempted) {
       throw const FormatException('invalid inventory budget');
+    }
     return RecoveryInventoryBudget(
         attempted, bytes, skipped, maxAttempts, maxBytes);
   }

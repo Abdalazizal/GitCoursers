@@ -56,8 +56,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
   Future<void> _identity() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('تتطلب الإدارة حسابًا مؤسسيًا موثقًا');
+      }
       final token = await user.getIdTokenResult();
       final inst = token.claims?['institutionId'], role = token.claims?['role'];
       if (inst is! String ||
@@ -491,8 +492,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       if (parent.mounted) Navigator.pop(parent);
       if (mounted) await _load();
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذرت مقارنة النسخة أو استعادتها: $e');
+      }
     }
   }
 
@@ -580,13 +582,15 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                                                       'decisionReason':
                                                           'تحتاج سياسة الإتاحة إلى مراجعة أوسع'
                                                   });
-                                                  if (ctx.mounted)
+                                                  if (ctx.mounted) {
                                                     Navigator.pop(ctx);
+                                                  }
                                                   if (mounted) await _load();
                                                 } catch (e) {
-                                                  if (mounted)
+                                                  if (mounted) {
                                                     setState(() => _error =
                                                         'تعذر تنفيذ قرار الإتاحة: $e');
+                                                  }
                                                 }
                                               },
                                               itemBuilder: (_) => [
@@ -640,9 +644,10 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                                 if (ctx.mounted) Navigator.pop(ctx);
                                 if (mounted) await _load();
                               } catch (e) {
-                                if (mounted)
+                                if (mounted) {
                                   setState(() =>
                                       _error = 'تعذر تقديم سياسة الإتاحة: $e');
+                                }
                               }
                             },
                             child: const Text('إرسال للمراجعة')),
@@ -814,8 +819,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
             '${state['pages']} صفحات. اختر «استكمال المسح» للمتابعة. لا يوجد إجمالي نهائي حتى الآن.');
       }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر استكمال المسح، أو تغير المصدر: $e');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1556,8 +1562,9 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
         text:
             (row['prerequisites'] as List? ?? []).map((e) => '$e').join('، '));
     _unit = row['unitId']?.toString();
-    if (_unit == null || _unit!.isEmpty)
+    if (_unit == null || _unit!.isEmpty) {
       _unit = widget.units.isNotEmpty ? '${widget.units.first['id']}' : null;
+    }
     _revision = (row['revision'] as num?)?.toInt() ?? 0;
     for (final raw in (row['contentBlocks'] as List? ?? [])) {
       if (raw is Map) {
@@ -1792,9 +1799,10 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                                                         child: Text('مرجع'))
                                                   ],
                                                   onChanged: (v) {
-                                                    if (v != null)
+                                                    if (v != null) {
                                                       setState(() =>
                                                           _blocks[i].kind = v);
+                                                    }
                                                   })),
                                           IconButton(
                                               tooltip: 'رفع',

@@ -46,9 +46,10 @@ class _DraftState extends State<PrivateShareDraftDialog> {
       final next = await widget.client.readPrivateDraft(widget.id);
       if (active) setState(() => state = next);
     } catch (_) {
-      if (active)
+      if (active) {
         setState(
             () => message = 'تعذر قراءة المسودة. تحقق من الصلاحية والاتصال.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -82,7 +83,7 @@ class _DraftState extends State<PrivateShareDraftDialog> {
       if (!active) return;
       // Re-read to obtain the authoritative base and latest permission.
       final next = await widget.client.readPrivateDraft(widget.id);
-      if (active)
+      if (active) {
         setState(() {
           state = next;
           preview = false;
@@ -92,14 +93,16 @@ class _DraftState extends State<PrivateShareDraftDialog> {
                   : 'حُفظت المسودة الخاصة دون نشر.')
               : 'تغيرت المسودة بعد العملية؛ راجع النسخة الجديدة.';
         });
+      }
     } catch (_) {
-      if (active)
+      if (active) {
         setState(() {
           state = null;
           preview = false;
           message =
               'لم تُؤكد نتيجة العملية أو تغيرت المراجعة. أعد القراءة قبل المحاولة.';
         });
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -107,8 +110,9 @@ class _DraftState extends State<PrivateShareDraftDialog> {
 
   Future<void> _restore() async {
     final before = state;
-    if (!active || busy || before?.draft == null || before?.base == null)
+    if (!active || busy || before?.draft == null || before?.base == null) {
       return;
+    }
     final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(

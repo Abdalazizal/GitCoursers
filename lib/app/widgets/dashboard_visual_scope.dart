@@ -37,8 +37,9 @@ class DashboardVisualPrefs {
   static List<String> validate(List<Map<String, dynamic>> rows) {
     final errors = <String>[];
     final seen = <String>{};
-    if (rows.length > scopes.length)
+    if (rows.length > scopes.length) {
       errors.add('عدد غير صالح من ملفات التصميم');
+    }
     for (final row in rows) {
       final id = row['id'];
       if (id is! String ||
@@ -58,8 +59,9 @@ class DashboardVisualPrefs {
 
   static DashboardVisualOptions read(
       List<Map<String, dynamic>> records, String scope) {
-    if (!scopes.contains(scope))
+    if (!scopes.contains(scope)) {
       throw const FormatException('نطاق تصميم غير معروف');
+    }
     final errors = validate(records);
     if (errors.isNotEmpty) throw FormatException(errors.first);
     for (final row in records) {

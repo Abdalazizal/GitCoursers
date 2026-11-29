@@ -3,8 +3,9 @@
 class TemplateDependencyGraph {
   static const maxDepth = 16;
   static List<String> order(Map<String, Set<String>> edges) {
-    if (edges.length > 100)
+    if (edges.length > 100) {
       throw const FormatException('عدد الحقول أكبر من الحد.');
+    }
     final visiting = <String>{}, depths = <String, int>{}, result = <String>[];
     int visit(String name) {
       if (visiting.contains(name) || !edges.containsKey(name)) {
@@ -17,8 +18,9 @@ class TemplateDependencyGraph {
         final next = 1 + visit(source);
         if (next > depth) depth = next;
       }
-      if (depth > maxDepth)
+      if (depth > maxDepth) {
         throw const FormatException('سلسلة التبعيات تتجاوز 16 مستوى.');
+      }
       visiting.remove(name);
       depths[name] = depth;
       result.add(name);

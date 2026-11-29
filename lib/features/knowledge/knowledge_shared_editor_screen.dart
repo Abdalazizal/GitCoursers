@@ -58,8 +58,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
     final epoch = fastEpoch;
     fastTimer = Timer(RevisionPollPolicy.delay(fastFailures), () async {
       if (!active || !foreground || !fastPolling || epoch != fastEpoch) return;
-      if (visible && !busy && !resolving && !confirming)
+      if (visible && !busy && !resolving && !confirming) {
         await _refresh(accelerated: true);
+      }
       if (mounted && epoch == fastEpoch) _scheduleFastPoll();
     });
   }
@@ -109,8 +110,12 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
   }
 
   Future<void> _pulsePresence() async {
-    if (!visible || !presenceEnabled || presenceBusy || presenceSession == null)
+    if (!visible ||
+        !presenceEnabled ||
+        presenceBusy ||
+        presenceSession == null) {
       return;
+    }
     final epoch = presenceEpoch,
         id = presenceSession!,
         watch = Stopwatch()..start();
@@ -125,20 +130,23 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
         presenceError = false;
         peer = result.active && remaining > 0 ? result : null;
       });
-      if (remaining > 0)
+      if (remaining > 0) {
         presenceExpiry = Timer(Duration(milliseconds: remaining), () {
           if (mounted && epoch == presenceEpoch) setState(() => peer = null);
         });
+      }
     } catch (_) {
-      if (active && epoch == presenceEpoch)
+      if (active && epoch == presenceEpoch) {
         setState(() {
           peer = null;
           presenceError = true;
         });
+      }
     } finally {
       presenceBusy = false;
-      if (active && (!presenceEnabled || presenceSession != id))
+      if (active && (!presenceEnabled || presenceSession != id)) {
         unawaited(_leavePresence(id));
+      }
     }
   }
 
@@ -217,7 +225,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
           !foreground ||
           base != sentBase ||
           title.text != sentTitle ||
-          body.text != sentBody) return;
+          body.text != sentBody) {
+        return;
+      }
       final draft = PrivateDraftCheckpoint.start(
           state, base.revision, sentTitle, sentBody);
       // An empty remote slot has no saved content; force the first dirty checkpoint.
@@ -232,9 +242,10 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
             : 'تم التفعيل؛ المسودة المطابقة محفوظة.';
       });
     } catch (_) {
-      if (active)
+      if (active) {
         setState(() => _stopCheckpoint(
             'راجع المسودة الخاصة الموجودة أو الاتصال قبل التفعيل.'));
+      }
     } finally {
       if (mounted) {
         setState(() => busy = false);
@@ -268,7 +279,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
         confirming ||
         !base.canEdit ||
         !dirty ||
-        !saved.differs(base.revision, title.text, body.text)) return;
+        !saved.differs(base.revision, title.text, body.text)) {
+      return;
+    }
     final revision = base.revision,
         sentTitle = title.text,
         sentBody = body.text;
@@ -287,9 +300,10 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
         checkpointStatus = 'حُفظت المسودة الخاصة ${next.version} دون نشر.';
       });
     } catch (_) {
-      if (active)
+      if (active) {
         setState(() => _stopCheckpoint(
             'لم تُؤكد المسودة؛ راجع النسخة الخاصة قبل إعادة التفعيل.'));
+      }
     } finally {
       if (mounted) {
         setState(() => busy = false);
@@ -332,9 +346,12 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
             editable: base.canEdit,
             dirty: dirty,
             writing: localWriting,
-            unlocked: true)) return false;
-    if (saved.snapshot?.sameContent(base, title.text, body.text) == true)
+            unlocked: true)) {
+      return false;
+    }
+    if (saved.snapshot?.sameContent(base, title.text, body.text) == true) {
       return true;
+    }
     localWriting = true;
     try {
       final value =
@@ -345,13 +362,15 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
               active: active,
               editable: base.canEdit,
               sameVault: localDraft == saved));
-      if (active && localDraft == saved)
+      if (active && localDraft == saved) {
         setState(() => localStatus = 'حُفظت نسخة محلية مشفرة دون نشر.');
+      }
       return true;
     } catch (_) {
-      if (active && localDraft == saved)
+      if (active && localDraft == saved) {
         setState(() => _stopLocal(
             'لم يُؤكد الحفظ المحلي؛ راجع النسخة المشفرة أو مساحة التخزين.'));
+      }
       return false;
     } finally {
       localWriting = false;
@@ -455,9 +474,10 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
     } catch (e) {
       if (active) {
         _error(e);
-        if (active)
+        if (active) {
           setState(() => localStatus =
               'تعذر فتح النسخة المحلية أو التحقق من صلاحية المشاركة.');
+        }
       }
     } finally {
       if (mounted) {
@@ -517,8 +537,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
       saveTimer?.cancel();
       checkpointTimer?.cancel();
       localTimer?.cancel();
-      if (state != AppLifecycleState.detached && mounted)
+      if (state != AppLifecycleState.detached && mounted) {
         unawaited(_saveLocal(transitionFlush: true));
+      }
       if (mounted) setState(_clearPresence);
     } else if (mounted) {
       _scheduleFastPoll();
@@ -652,8 +673,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
     try {
       final next = await widget.client.poll(widget.id, base);
       if (!active) return;
-      if (next.revision < base.revision)
+      if (next.revision < base.revision) {
         throw const FormatException('Stale revision');
+      }
       if (accelerated && epoch == fastEpoch) fastFailures = 0;
       if (!next.canEdit && base.canEdit) {
         // Do not expose a formerly editable draft after downgrade.
@@ -688,8 +710,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
         });
       }
     } catch (e) {
-      if (accelerated && epoch == fastEpoch)
+      if (accelerated && epoch == fastEpoch) {
         fastFailures = (fastFailures + 1).clamp(0, 4).toInt();
+      }
       _error(e);
     } finally {
       if (mounted) {
@@ -708,7 +731,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
         !base.canEdit ||
         conflict ||
         uncertain ||
-        mergePreview != null) return;
+        mergePreview != null) {
+      return;
+    }
     if (title.text.trim().isEmpty ||
         title.text.length > 180 ||
         utf8.encode(body.text).length > 300000) {
@@ -726,7 +751,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
       if (!active ||
           !foreground ||
           title.text != sentTitle ||
-          body.text != sentBody) return;
+          body.text != sentBody) {
+        return;
+      }
       final operation = KnowledgeShareEditReceipt.newOperationId();
       final next = await widget.client.saveWithReceipt(
           widget.id, base, sentTitle, sentBody,
@@ -823,7 +850,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
         uncertain ||
         preview == null ||
         approval == null ||
-        !base.canEdit) return;
+        !base.canEdit) {
+      return;
+    }
     final confirmed = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
@@ -845,7 +874,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
         mergeApproval != approval ||
         base != sentBase ||
         title.text != sentTitle ||
-        body.text != sentBody) return;
+        body.text != sentBody) {
+      return;
+    }
     saveTimer?.cancel();
     setState(() => busy = true);
     try {
@@ -856,8 +887,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
       if (!active) return;
       if (next.revision != preview.revision ||
           next.title != preview.title ||
-          next.markdown != preview.markdown)
+          next.markdown != preview.markdown) {
         throw const FormatException('Unexpected preview result');
+      }
       if (title.text != sentTitle || body.text != sentBody) {
         setState(() {
           remote = next;
@@ -875,12 +907,13 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
         });
       }
     } catch (e) {
-      if (active)
+      if (active) {
         setState(() {
           mergePreview = null;
           mergeApproval = null;
           mergeObservedRevision = null;
         });
+      }
       _error(e);
     } finally {
       if (mounted) setState(() => busy = false);
@@ -893,7 +926,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
         !visible ||
         busy ||
         uncertain ||
-        !candidate.canEdit) return;
+        !candidate.canEdit) {
+      return;
+    }
     final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
@@ -929,8 +964,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
   }
 
   Future<void> _resolveRegions() async {
-    if (!visible || busy || resolving || uncertain || !base.canEdit || !dirty)
+    if (!visible || busy || resolving || uncertain || !base.canEdit || !dirty) {
       return;
+    }
     saveTimer?.cancel();
     setState(() {
       busy = true;
@@ -1002,11 +1038,12 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
     } catch (e) {
       _error(e);
     } finally {
-      if (mounted)
+      if (mounted) {
         setState(() {
           busy = false;
           resolving = false;
         });
+      }
     }
   }
 
@@ -1116,7 +1153,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
           result == null ||
           result.draft == null ||
           result.base == null ||
-          result.current == null) return;
+          result.current == null) {
+        return;
+      }
       final draft = result.draft!,
           original = result.base!,
           latest = result.current!;

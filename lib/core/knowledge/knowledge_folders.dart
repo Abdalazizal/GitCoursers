@@ -23,13 +23,15 @@ class KnowledgeFolders {
     final path = normalizePath(raw);
     if (path.isEmpty) return 'اكتب اسم المجلد';
     final segments = path.split(separator);
-    if (segments.length > maxDepth)
+    if (segments.length > maxDepth) {
       return 'عمق المجلد أكثر من $maxDepth مستويات';
+    }
     if (segments.any((s) => s.length > maxSegmentLength)) {
       return 'اسم مستوى المجلد أطول من $maxSegmentLength حرفًا';
     }
-    if (path.length > maxPathLength)
+    if (path.length > maxPathLength) {
       return 'المسار أطول من $maxPathLength حرفًا';
+    }
     return null;
   }
 
@@ -103,13 +105,15 @@ class KnowledgeFolders {
       List<Map<String, dynamic>> docs, String from, String to,
       {DateTime? now}) {
     final source = normalizePath(from);
-    if (source.isEmpty)
+    if (source.isEmpty) {
       throw const FormatException('المجلد المراد تسميته غير محدد');
+    }
     final target = normalizePath(to);
     final issue = validatePath(target);
     if (issue != null) throw FormatException(issue);
-    if (isWithin(target, source))
+    if (isWithin(target, source)) {
       throw const FormatException('لا يمكن نقل المجلد داخل نفسه');
+    }
     final time = (now ?? DateTime.now()).toUtc().toIso8601String();
     var changed = 0;
     final result = <Map<String, dynamic>>[];

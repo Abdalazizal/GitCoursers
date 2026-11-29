@@ -15,11 +15,13 @@ class AcademyTrack {
   /// An unknown level, band or language matches no track.
   static List<Map<String, dynamic>> filter(List<Map<String, dynamic>> nodes,
       {String? level, String? band, String? language}) {
-    if (level != null && !AcademyLessons.levels.contains(level))
+    if (level != null && !AcademyLessons.levels.contains(level)) {
       return const [];
+    }
     if (band != null && !durationBands.contains(band)) return const [];
-    if (language != null && !AcademyTranslations.languages.contains(language))
+    if (language != null && !AcademyTranslations.languages.contains(language)) {
       return const [];
+    }
     return [
       for (final track in nodes)
         if (track['type'] == 'track' &&
@@ -47,7 +49,9 @@ class AcademyTrack {
     if (level != null && !lessons.any((l) => l['level'] == level)) return false;
     if (band != null &&
         !lessons.any((l) => AcademyLessons.inDurationSecondsBand(
-            AcademyDuration.seconds(l), band))) return false;
+            AcademyDuration.seconds(l), band))) {
+      return false;
+    }
     if (language != null &&
         language != 'ar' &&
         !AcademyTranslations.clean(track['translations'])
@@ -121,8 +125,9 @@ class AcademyTrack {
     final entry = (track['entryRequirements']?.toString() ?? '').trim();
     if (entry.isEmpty) issues.add('حدد متطلبات الدخول للمسار قبل النشر');
     final counts = summary(track['id'].toString(), nodes);
-    if ((counts['lessons'] ?? 0) == 0)
+    if ((counts['lessons'] ?? 0) == 0) {
       issues.add('أضف درساً واحداً على الأقل قبل نشر المسار');
+    }
     return issues;
   }
 

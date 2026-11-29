@@ -12,13 +12,15 @@ class AssistantPolicyModel {
   factory AssistantPolicyModel.fromMap(Map<dynamic, dynamic> map) {
     int integer(String key, int min, int max) {
       final v = map[key];
-      if (v is! int || v < min || v > max)
+      if (v is! int || v < min || v > max) {
         throw FormatException('Invalid $key');
+      }
       return v;
     }
 
-    if (map['externalEnabled'] is! bool || map['localEnabled'] is! bool)
+    if (map['externalEnabled'] is! bool || map['localEnabled'] is! bool) {
       throw const FormatException('Invalid mode');
+    }
     return AssistantPolicyModel(
         revision: integer('revision', 0, 9007199254740991),
         externalEnabled: map['externalEnabled'] as bool,

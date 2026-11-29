@@ -40,8 +40,9 @@ class AcademyDomains {
   static String cleanOwner(Object? raw) => raw is String ? raw.trim() : '';
 
   static List<String> fieldIssues(Map<String, dynamic> node) {
-    if (node['type'] != 'field' || node['scientificOwner'] == null)
+    if (node['type'] != 'field' || node['scientificOwner'] == null) {
       return const [];
+    }
     final raw = node['scientificOwner'];
     if (raw is! String || raw.trim().length > maxOwner) {
       return ['المالك العلمي غير صالح: ${node['id']}'];
@@ -66,11 +67,16 @@ class AcademyDomains {
     final key = AcademyCurriculum.normalizeText(title);
     if (key.isEmpty) return null;
     for (final n in nodes) {
-      if (n['type'] != 'field' || n['archived'] == true || n['id'] == exceptId)
+      if (n['type'] != 'field' ||
+          n['archived'] == true ||
+          n['id'] == exceptId) {
         continue;
+      }
       if (n['parentId']?.toString() != parentId) continue;
-      if (AcademyCurriculum.normalizeText(n['title']?.toString() ?? '') == key)
+      if (AcademyCurriculum.normalizeText(n['title']?.toString() ?? '') ==
+          key) {
         return n;
+      }
     }
     return null;
   }
@@ -196,8 +202,9 @@ class AcademyDomains {
     if (group.length < 2) throw const FormatException('لا يوجد ما يُدمج');
     final byId = {for (final n in nodes) n['id'].toString(): n};
     final members = [for (final id in group) byId[id]];
-    if (members.any((m) => m == null))
+    if (members.any((m) => m == null)) {
       throw const FormatException('عنصر غير موجود للدمج');
+    }
     final keep = members.first!;
     if (members.any((m) =>
         m!['type'] != keep['type'] || m['parentId'] != keep['parentId'])) {

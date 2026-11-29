@@ -131,8 +131,9 @@ class LessonAttachments {
       try {
         final name = safeName(row['fileName'] as String);
         final ext = extension(name);
-        if (row['extension'] != ext)
+        if (row['extension'] != ext) {
           throw const FormatException('امتداد غير متطابق');
+        }
         final b64 = row['encoded'];
         final length = row['bytes'];
         if (b64 is! String ||
@@ -152,8 +153,9 @@ class LessonAttachments {
         errors.add('محتوى مرفق غير صالح: $id');
       }
     }
-    if (total > maxTotalBytes)
+    if (total > maxTotalBytes) {
       errors.add('سعة المرفقات المحلية تجاوزت 20 ميجابايت');
+    }
     return errors;
   }
 

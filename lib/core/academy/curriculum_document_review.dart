@@ -56,8 +56,9 @@ class CurriculumDocumentExtractor {
   /// Inspect ZIP central-directory sizes BEFORE inflating any content.
   /// Reject zip64, encryption, truncation and excessive expansion.
   static void _guardZip(Uint8List bytes) {
-    if (bytes.length < 22 || bytes.length > maxFile)
+    if (bytes.length < 22 || bytes.length > maxFile) {
       throw const FormatException('ملف ZIP غير صالح');
+    }
     final b = ByteData.sublistView(bytes);
     int? eocd;
     for (var i = bytes.length - 22; i >= 0 && i >= bytes.length - 65557; i--) {
@@ -104,15 +105,17 @@ class CurriculumDocumentExtractor {
       }
       p += 46 + name + extra + comment;
     }
-    if (p != offset + tableBytes)
+    if (p != offset + tableBytes) {
       throw const FormatException('انتهاء جدول ZIP غير متوقع');
+    }
   }
 
   static String docxText(Uint8List bytes) {
     _guardZip(bytes);
     final archive = ZipDecoder().decodeBytes(bytes, verify: true);
-    if (archive.length > 250)
+    if (archive.length > 250) {
       throw const FormatException('عدد مكونات DOCX غير آمن');
+    }
     var total = 0;
     ArchiveFile? document;
     for (final f in archive) {
@@ -122,8 +125,9 @@ class CurriculumDocumentExtractor {
         throw const FormatException('مسار غير آمن في DOCX');
       }
       total += f.size;
-      if (total > maxUnpacked)
+      if (total > maxUnpacked) {
         throw const FormatException('بيانات Word المضغوطة تتجاوز الحدود');
+      }
       final name = f.name.toLowerCase();
       if (name.endsWith('vbaproject.bin') ||
           name.endsWith('.exe') ||
@@ -145,11 +149,13 @@ class CurriculumDocumentExtractor {
         }
       }
     }
-    if (document == null || document.size > maxText * 6)
+    if (document == null || document.size > maxText * 6) {
       throw const FormatException('المستند غير صالح');
+    }
     final content = document.content;
-    if (content is! List<int>)
+    if (content is! List<int>) {
       throw const FormatException('تعذر قراءة مستند Word');
+    }
     final xml = utf8.decode(content, allowMalformed: false);
     final paragraphs = <String>[];
     for (final p
@@ -168,8 +174,9 @@ class CurriculumDocumentExtractor {
   static CurriculumDocumentReview fromText(
       String source, String name, String sha,
       {bool manualImage = false}) {
-    if (source.length > maxText)
+    if (source.length > maxText) {
       throw const FormatException('نص المستند يتجاوز الحد المسموح');
+    }
     final lines = source
         .split(RegExp(r'\r?\n'))
         .map((s) => s.trim())
@@ -244,8 +251,9 @@ class CurriculumDocumentExtractor {
 
   static Future<CurriculumDocumentReview> extract(Uint8List bytes, String name,
       {String? imageTranscript}) async {
-    if (bytes.isEmpty || bytes.length > maxFile)
+    if (bytes.isEmpty || bytes.length > maxFile) {
       throw const FormatException('حجم الملف غير صالح');
+    }
     final sha = sha256.convert(bytes).toString();
     final lower = name.toLowerCase();
     String text;
@@ -258,8 +266,9 @@ class CurriculumDocumentExtractor {
       }
       final doc = PdfDocument(inputBytes: bytes);
       try {
-        if (doc.pages.count > 100)
+        if (doc.pages.count > 100) {
           throw const FormatException('ملف PDF أكبر من 100 صفحة');
+        }
         text = PdfTextExtractor(doc).extractText();
       } finally {
         doc.dispose();
@@ -281,8 +290,9 @@ class CurriculumDocumentExtractor {
       final webp = bytes.length > 12 &&
           String.fromCharCodes(bytes.sublist(0, 4)) == 'RIFF' &&
           String.fromCharCodes(bytes.sublist(8, 12)) == 'WEBP';
-      if (!png && !jpg && !webp)
+      if (!png && !jpg && !webp) {
         throw const FormatException('توقيع ملف الصورة غير صالح');
+      }
       if (imageTranscript == null || imageTranscript.trim().length < 8) {
         throw const FormatException('الصورة تحتاج تفريغًا يدويًا قبل المعاينة');
       }
@@ -337,8 +347,9 @@ class CurriculumDocumentExtractor {
                 j, j + 3000 > c.body.length ? c.body.length : j + 3000)
           });
         }
-        if (blocks.length > 20)
+        if (blocks.length > 20) {
           throw const FormatException('الدرس يحتاج تقسيمًا إلى أجزاء أصغر');
+        }
         result.add({
           'type': 'lesson',
           'recordId': id,

@@ -58,8 +58,9 @@ class AcademyDomainOperations {
       issues.add('invalid_custom_fields');
     }
     final status = domain['status'];
-    if (status != null && !allowedStatuses.contains(status))
+    if (status != null && !allowedStatuses.contains(status)) {
       issues.add('invalid_status');
+    }
     return issues;
   }
 
@@ -69,8 +70,9 @@ class AcademyDomainOperations {
       {required String role, required bool approvedByDifferentReviewer}) {
     final issues = metadataIssues(domain);
     final current = domain['status']?.toString() ?? 'draft';
-    if (!allowedRoles.contains(role) || role == 'student')
+    if (!allowedRoles.contains(role) || role == 'student') {
       issues.add('role_not_permitted');
+    }
     if (!(permittedTransitions[current]?.contains(target) ?? false)) {
       issues.add('invalid_transition');
     }

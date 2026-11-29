@@ -71,16 +71,18 @@ class _PrivateDraftsState extends State<KnowledgePrivateDraftsScreen> {
       final result =
           await widget.client.deletePrivateDraft(row.id, row.version);
       if (!active) return;
-      if (result.draft != null)
+      if (result.draft != null) {
         throw const FormatException('Delete not confirmed');
+      }
       setState(() {
         rows.removeWhere((r) => r.id == row.id);
         status = 'أزيل محتوى المسودة من السجل الحالي.';
       });
     } catch (_) {
-      if (active)
+      if (active) {
         setState(
             () => status = 'تعذر تأكيد الحذف أو تغيرت المراجعة؛ حدّث الدليل.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -104,12 +106,14 @@ class _PrivateDraftsState extends State<KnowledgePrivateDraftsScreen> {
               id: row.id,
               initial: current,
               showManagementActions: false)));
-      if (active)
+      if (active) {
         setState(() => status = 'يمكن تحديث الدليل لمراجعة آخر التغييرات.');
+      }
     } catch (_) {
-      if (active)
+      if (active) {
         setState(() =>
             status = 'لا يمكن فتح المشاركة الآن؛ قد تكون الصلاحية ملغاة.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -157,11 +161,12 @@ class _PrivateDraftsState extends State<KnowledgePrivateDraftsScreen> {
                       child: ListView.builder(
                           itemCount: filtered.length + (cursor == null ? 0 : 1),
                           itemBuilder: (context, i) {
-                            if (i == filtered.length)
+                            if (i == filtered.length) {
                               return Center(
                                   child: OutlinedButton(
                                       onPressed: busy ? null : () => _load(),
                                       child: const Text('تحميل المزيد')));
+                            }
                             final row = filtered[i];
                             return Card(
                                 margin: const EdgeInsets.symmetric(

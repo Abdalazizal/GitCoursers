@@ -248,8 +248,9 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
                                         value: entry['visible'] != false,
                                         onChanged: (value) => setState(() {
                                               entry['visible'] = value;
-                                              if (!value)
+                                              if (!value) {
                                                 entry['required'] = false;
+                                              }
                                             }))),
                                 const SizedBox(width: 16),
                                 Expanded(

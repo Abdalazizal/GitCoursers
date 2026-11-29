@@ -45,8 +45,9 @@ class AcademyDomainGovernance {
         }
       }
       final live = descendants.where((n) => n['archived'] != true).toList();
-      if (!active && live.isNotEmpty)
+      if (!active && live.isNotEmpty) {
         issues.add('archived_field_has_active_children');
+      }
       final unready = live
           .where((n) =>
               (n['type'] == 'lesson' || n['type'] == 'skill') &&

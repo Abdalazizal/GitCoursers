@@ -11,7 +11,7 @@ class InstitutionVisualPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final o = profile.options;
-    if (profile.mode != 'snow')
+    if (profile.mode != 'snow') {
       return Card(
           child: ListTile(
               leading: const Icon(Icons.palette_outlined),
@@ -20,6 +20,7 @@ class InstitutionVisualPreview extends StatelessWidget {
                   : 'وراثة مظهر التطبيق'),
               subtitle: const Text(
                   'تُحفظ الخيارات الثلجية دون تفعيلها في هذا النمط.')));
+    }
     return InstitutionVisualControlPreview(
         options: o, globalRadius: globalRadius);
   }

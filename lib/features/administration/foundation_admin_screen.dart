@@ -64,12 +64,14 @@ class _FoundationAdminScreenState extends State<FoundationAdminScreen> {
     try {
       await action();
     } on FirebaseFunctionsException catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() =>
             _error = 'تعذرت العملية (${e.code}). راجع الصلاحيات أو البيانات.');
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر الاتصال بالخدمة. حاول مجددًا.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

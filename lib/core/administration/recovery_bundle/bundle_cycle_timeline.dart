@@ -14,8 +14,9 @@ class BundleCycleTimeline {
       if (++count > maxReports) throw const FormatException('too many reports');
       final r = BundleCycleReport.parse(bytes, inst, source),
           hash = sha256.convert(bytes).toString();
-      if (hashes.containsKey(r.runId) && hashes[r.runId] != hash)
+      if (hashes.containsKey(r.runId) && hashes[r.runId] != hash) {
         throw const FormatException('conflicting reports');
+      }
       hashes[r.runId] = hash;
       byId[r.runId] = r;
     }

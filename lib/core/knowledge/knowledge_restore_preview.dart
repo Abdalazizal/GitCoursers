@@ -14,8 +14,9 @@ class KnowledgeRestorePreview {
         raw['sourceRevision'] != source ||
         raw['approval'] is! String ||
         !RegExp(r'^[a-f0-9]{64}$').hasMatch(raw['approval'] as String) ||
-        raw['unchanged'] is! bool)
+        raw['unchanged'] is! bool) {
       throw const FormatException('Invalid restore preview');
+    }
     final current = KnowledgeSharedRevision.parse(raw['current']),
         proposed = KnowledgeSharedRevision.parse(raw['proposed']),
         same = raw['unchanged'] as bool;
@@ -29,8 +30,9 @@ class KnowledgeRestorePreview {
         !proposed.canEdit ||
         current.role != proposed.role ||
         current.editExpiresAtMs != proposed.editExpiresAtMs ||
-        same == current.differs(proposed.title, proposed.markdown))
+        same == current.differs(proposed.title, proposed.markdown)) {
       throw const FormatException('Invalid restore result');
+    }
     return KnowledgeRestorePreview(
         current, proposed, source, raw['approval'] as String, same);
   }

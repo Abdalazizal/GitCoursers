@@ -13,10 +13,12 @@ class RequirementTracker {
       Map<String, dynamic> entry, Set<String> allowedIds) {
     final errors = <String>[];
     final id = entry['id'];
-    if (id is! String || !allowedIds.contains(id))
+    if (id is! String || !allowedIds.contains(id)) {
       errors.add('معرف المتطلب غير صالح');
-    if (!states.containsKey(entry['status']))
+    }
+    if (!states.containsKey(entry['status'])) {
       errors.add('حالة المتطلب غير معروفة');
+    }
     if (entry['status'] == 'user_verified') {
       for (final field in const [
         'check',

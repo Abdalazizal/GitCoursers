@@ -28,8 +28,9 @@ class AcademyBackfillCleanupPreview {
                 cursor['id'] is! String ||
                 (cursor['id'] as String).isEmpty ||
                 (cursor['id'] as String).contains('/') ||
-                cursor['expiresAtMs'] is! num))
+                cursor['expiresAtMs'] is! num)) {
       throw const FormatException('cleanup');
+    }
     final items = <Map<String, dynamic>>[];
     for (final x in rows) {
       if (x is! Map ||
@@ -38,12 +39,15 @@ class AcademyBackfillCleanupPreview {
           !['ready', 'pending', 'executing', 'complete', 'cancelled', 'capped']
               .contains(x['status']) ||
           x['expiresAtMs'] is! int ||
-          x['pages'] is! int) throw const FormatException('cleanup row');
+          x['pages'] is! int) {
+        throw const FormatException('cleanup row');
+      }
       items
           .add(Map<String, dynamic>.unmodifiable(Map<String, dynamic>.from(x)));
     }
-    if (items.map((x) => x['id']).toSet().length != items.length)
+    if (items.map((x) => x['id']).toSet().length != items.length) {
       throw const FormatException('cleanup duplicate');
+    }
     return AcademyBackfillCleanupPreview(
         at,
         skip,

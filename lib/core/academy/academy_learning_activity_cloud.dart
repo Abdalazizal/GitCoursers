@@ -48,15 +48,18 @@ class AcademyLearningActivityCloud {
       return null;
     }
     final percent = metrics['participationPercent'];
-    if (percent != null && (percent is! int || percent < 0 || percent > 100))
+    if (percent != null && (percent is! int || percent < 0 || percent > 100)) {
       return null;
+    }
     final total = metrics['totalPublishedActivities'] as int;
     final participated = metrics['participatedActivities'] as int;
-    if (percent != (total == 0 ? null : (100 * participated / total).round()))
+    if (percent != (total == 0 ? null : (100 * participated / total).round())) {
       return null;
+    }
     final average = metrics['averageBestPracticePercent'];
-    if (average != null && (average is! int || average < 0 || average > 100))
+    if (average != null && (average is! int || average < 0 || average > 100)) {
       return null;
+    }
     if ((metrics['attemptedQuizzes'] == 0) != (average == null)) return null;
     if (data['assignments'].length != metrics['publishedAssignments'] ||
         data['quizzes'].length != metrics['publishedQuizzes']) {

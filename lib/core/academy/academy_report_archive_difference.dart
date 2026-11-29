@@ -26,7 +26,9 @@ class AcademyReportArchiveDifference {
         c['beforeToMs'] != before.toMs ||
         c['afterToMs'] != after.toMs ||
         before.toMs >= after.toMs ||
-        c['groups'] is! Map) throw const FormatException('archive compare');
+        c['groups'] is! Map) {
+      throw const FormatException('archive compare');
+    }
     final result = <String, Map<String, int>?>{};
     for (final g in AcademyEnterpriseReport.metricLabels.entries) {
       final row = c['groups'][g.key];
@@ -35,8 +37,9 @@ class AcademyReportArchiveDifference {
         result[g.key] = null;
         continue;
       }
-      if (row['status'] != 'available' || row['values'] is! Map)
+      if (row['status'] != 'available' || row['values'] is! Map) {
         throw const FormatException('group');
+      }
       final m = <String, int>{};
       for (final k in g.value.keys) {
         final d = row['values'][k];
@@ -46,14 +49,16 @@ class AcademyReportArchiveDifference {
             d['delta'] is! int ||
             d['before'] < 0 ||
             d['after'] < 0 ||
-            d['after'] - d['before'] != d['delta'])
+            d['after'] - d['before'] != d['delta']) {
           throw const FormatException('delta');
+        }
         m[k] = d['delta'] as int;
       }
       result[g.key] = Map.unmodifiable(m);
     }
-    if (c['partial'] != result.values.any((x) => x == null))
+    if (c['partial'] != result.values.any((x) => x == null)) {
       throw const FormatException('partial');
+    }
     return AcademyReportArchiveDifference._(Map.unmodifiable(result));
   }
 }

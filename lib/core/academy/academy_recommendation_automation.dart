@@ -24,7 +24,9 @@ class AcademyRecommendationAutomation {
         !AcademyRecommendationWalkJob.number(r['nextRunMs']) ||
         !AcademyRecommendationWalkJob.number(r['failures']) ||
         r['failures'] > 3 ||
-        r['enabled'] is! bool) throw const FormatException('automation');
+        r['enabled'] is! bool) {
+      throw const FormatException('automation');
+    }
     return AcademyRecommendationAutomation(
         r['jobId'] as String,
         r['outcome'] as String,
@@ -46,8 +48,9 @@ class AcademyRecommendationAutomationResponse {
         r['institutionId'] != inst ||
         r['allowed'] is! bool ||
         (r['currentJobId'] != null &&
-            !AcademyRecommendationWalkJob.validId(r['currentJobId'])))
+            !AcademyRecommendationWalkJob.validId(r['currentJobId']))) {
       throw const FormatException('automation scope');
+    }
     return AcademyRecommendationAutomationResponse(
         r['allowed'] as bool,
         r['currentJobId'] as String?,

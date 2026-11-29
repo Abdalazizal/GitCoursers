@@ -225,8 +225,9 @@ class LocalReminders {
       {required DateTime? when, required int count}) async {
     if (!supported) return;
     if (!await _ensureInitialized()) {
-      if (when != null && count > 0)
+      if (when != null && count > 0) {
         throw StateError('تعذر تهيئة إشعارات Android');
+      }
       return;
     }
     // Cancel even when permission has been revoked or no overdue tasks remain.

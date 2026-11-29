@@ -54,8 +54,9 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
   Future<void> upload() async {
     await run(() async {
       final uid = service.verifiedUser.uid;
-      if (openedAccount != uid || widget.store.activeAccount != uid)
+      if (openedAccount != uid || widget.store.activeAccount != uid) {
         throw StateError('تغير الحساب');
+      }
       final baseline = await service.download(uid: uid);
       if (!mounted) return 'أُلغي الرفع';
       service.assertAccount(uid);
@@ -81,8 +82,9 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
       if (confirmed != true || !mounted) return 'أُلغي الرفع';
       service.assertAccount(uid);
       if (widget.store.activeAccount != uid ||
-          rawBefore.entries.any((e) => widget.store.read(e.key) != e.value))
+          rawBefore.entries.any((e) => widget.store.read(e.key) != e.value)) {
         throw StateError('تغيرت البيانات؛ أعد المعاينة');
+      }
       await service.upload(payload, uid: uid, expectedPayload: baseline);
       return 'تم رفع نسخة من ${local.length} قسماً إلى حسابك.';
     });
@@ -100,8 +102,9 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
         entries.add((entry.key, id));
       }
     }
-    if (entries.isEmpty)
+    if (entries.isEmpty) {
       return WorkspaceConflictChoices(decisions, fieldChoices);
+    }
     return horizonShowDialog<WorkspaceConflictChoices>(
       context: context,
       builder: (ctx) => StatefulBuilder(
@@ -148,8 +151,9 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
                                           'fields': 'اختيار الحقول يدويًا'
                                       },
                                       onChanged: (value) {
-                                        if (value != null)
+                                        if (value != null) {
                                           update(() => decisions[key] = value);
+                                        }
                                       }),
                                   if (decisions[key] == 'fields') ...[
                                     const Text(
@@ -198,11 +202,13 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
   Future<void> download() async {
     await run(() async {
       final uid = service.verifiedUser.uid;
-      if (openedAccount != uid || widget.store.activeAccount != uid)
+      if (openedAccount != uid || widget.store.activeAccount != uid) {
         throw StateError('تغير الحساب');
+      }
       final payload = await service.download(uid: uid);
-      if (openedAccount != uid || widget.store.activeAccount != uid)
+      if (openedAccount != uid || widget.store.activeAccount != uid) {
         throw StateError('تغير الحساب');
+      }
       if (payload == null) return 'لا توجد نسخة سحابية لهذا الحساب.';
       final remote = WorkspaceBackupCodec.decode(payload, widget.keys);
       final rawBefore = <String, String?>{
@@ -313,13 +319,15 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
       }
       if (!mounted) return 'ألغيت العملية.';
       service.assertAccount(uid);
-      if (await service.download(uid: uid) != payload)
+      if (await service.download(uid: uid) != payload) {
         throw StateError('تغيرت النسخة السحابية؛ أعد المعاينة');
+      }
       if (!mounted || widget.store.activeAccount != uid) return 'تغيرت الجلسة.';
       await widget.store.writeRecordsBatch(validated,
           expectedRaw: rawBefore, guardAccount: true, expectedAccount: uid);
-      if (mounted)
+      if (mounted) {
         Navigator.pop(context, true); // Workspace reloads after return.
+      }
       return 'تمت الاستعادة بنجاح.';
     });
   }

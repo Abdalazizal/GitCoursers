@@ -29,18 +29,21 @@ class PolicyRestoreDelegation {
         r < 0 ||
         r >= 9007199254740991 ||
         s is! String ||
-        !statuses.contains(s))
+        !statuses.contains(s)) {
       throw const FormatException('Invalid restore grant');
+    }
     if (s == 'missing'
         ? (r != 0 || id != null || a != null || e != null || x != null)
         : (r < 1 ||
             !_hash(id) ||
             !_hash(a) ||
             !_time(e) ||
-            ((s == 'consumed' || s == 'revoked') ? !_time(x) : x != null)))
+            ((s == 'consumed' || s == 'revoked') ? !_time(x) : x != null))) {
       throw const FormatException('Invalid restore grant fields');
-    if (s == 'consumed' && (x as int) >= (e as int))
+    }
+    if (s == 'consumed' && (x as int) >= (e as int)) {
       throw const FormatException('Invalid restore grant time');
+    }
     return PolicyRestoreDelegation(
         r, s, id as String?, a as String?, e as int?, x as int?);
   }
@@ -53,8 +56,9 @@ class PolicyRestoreDelegation {
         _ => 'لا يوجد تفويض'
       };
   Map<String, dynamic> execution(String institution) {
-    if (status != 'active' || approval == null)
+    if (status != 'active' || approval == null) {
       throw StateError('Inactive restore delegation');
+    }
     return {
       'institutionId': institution,
       'expectedRevision': revision,

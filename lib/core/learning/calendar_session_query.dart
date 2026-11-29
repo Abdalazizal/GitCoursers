@@ -12,7 +12,9 @@ class CalendarSessionQuery {
         .where((row) {
           if (status == 'done' && row['done'] != true) return false;
           if (status == 'pending' &&
-              (row['done'] == true || row['cancelled'] == true)) return false;
+              (row['done'] == true || row['cancelled'] == true)) {
+            return false;
+          }
           if (status == 'cancelled' && row['cancelled'] != true) return false;
           if (priority != 'all' && row['priority'] != priority) return false;
           if (term.isNotEmpty &&

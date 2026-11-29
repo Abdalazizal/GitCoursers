@@ -47,8 +47,9 @@ class AcademyReportSchedule {
         (p['minuteOfDayUtc'] != null &&
             (p['minuteOfDayUtc'] is! int ||
                 p['minuteOfDayUtc'] < 0 ||
-                p['minuteOfDayUtc'] >= 1440)))
+                p['minuteOfDayUtc'] >= 1440))) {
       throw const FormatException('report schedule');
+    }
     return AcademyReportSchedule._(
         days,
         p['revision'] as int,

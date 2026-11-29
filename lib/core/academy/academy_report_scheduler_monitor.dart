@@ -29,17 +29,21 @@ class AcademyReportSchedulerMonitor {
         m is! Map ||
         m['lastTickMs'] != null &&
             (m['lastTickMs'] is! int || m['lastTickMs'] < 0) ||
-        m['stats'] is! Map) throw const FormatException('scheduler monitor');
+        m['stats'] is! Map) {
+      throw const FormatException('scheduler monitor');
+    }
     final raw = m['stats'] as Map;
     final counts = <String, int>{};
     for (final k in keys) {
       final n = raw[k];
-      if (n is! int || n < 0 || n > 3)
+      if (n is! int || n < 0 || n > 3) {
         throw const FormatException('scheduler count');
+      }
       counts[k] = n;
     }
-    if (keys.skip(1).fold(0, (n, k) => n + counts[k]!) != counts['scanned'])
+    if (keys.skip(1).fold(0, (n, k) => n + counts[k]!) != counts['scanned']) {
       throw const FormatException('scheduler totals');
+    }
     return AcademyReportSchedulerMonitor._(
         m['lastTickMs'] as int?, Map.unmodifiable(counts));
   }

@@ -23,7 +23,9 @@ Future<void> openTemplateLayout(
       controller.text != original ||
       next.length > limit ||
       (Firebase.apps.isNotEmpty &&
-          FirebaseAuth.instance.currentUser?.uid != uid)) return;
+          FirebaseAuth.instance.currentUser?.uid != uid)) {
+    return;
+  }
   controller.value = TextEditingValue(
       text: next, selection: TextSelection.collapsed(offset: next.length));
 }

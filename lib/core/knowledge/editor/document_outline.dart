@@ -29,8 +29,9 @@ class DocumentOutline {
         delimiter = match.group(1)!;
       } else if (!formula) {
         final h = heading.firstMatch(line);
-        if (h != null)
+        if (h != null) {
           result.add(DocumentHeading(h.group(2)!, h.group(1)!.length, offset));
+        }
       }
       offset += raw.length + 1;
     }

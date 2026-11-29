@@ -118,7 +118,9 @@ class HomeShortcutAdvanced {
       final actions = (entry.value as List).whereType<String>().toList();
       if (actions.isEmpty ||
           actions.length > 6 ||
-          actions.any((a) => !known.contains(a))) continue;
+          actions.any((a) => !known.contains(a))) {
+        continue;
+      }
       result[entry.key as String] = actions;
     }
     return result;
@@ -145,8 +147,9 @@ class HomeShortcutAdvanced {
   }
 
   static Map<String, dynamic> restore(String source, Set<String> known) {
-    if (utf8.encode(source).length > 65536)
+    if (utf8.encode(source).length > 65536) {
       throw const FormatException('حجم النسخة الاحتياطية كبير');
+    }
     final Object? decoded;
     try {
       decoded = jsonDecode(source);

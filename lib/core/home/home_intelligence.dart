@@ -127,8 +127,9 @@ class HomeIntelligence {
       throw const FormatException('Available study time must be 1–480 minutes');
     }
     var left = availableSeconds ?? availableMinutes * 60;
-    if (left < 1 || left > 28800)
+    if (left < 1 || left > 28800) {
       throw const FormatException('Invalid seconds budget');
+    }
     final result = <Map<String, dynamic>>[];
     for (final row in ranked) {
       if (left < 1) break;
@@ -158,8 +159,9 @@ class HomeIntelligence {
       throw const FormatException('Invalid break');
     }
     final gap = breakSeconds ?? breakMinutes * 60;
-    if (gap < 0 || gap > 1800)
+    if (gap < 0 || gap > 1800) {
       throw const FormatException('Invalid seconds break');
+    }
     final draft = existing.map((e) => Map<String, dynamic>.from(e)).toList();
     final seen = <String>{
       for (final e in draft) e['sourceRecommendationKey']?.toString() ?? ''
@@ -172,16 +174,18 @@ class HomeIntelligence {
     for (final block in blocks) {
       final type = block['type']?.toString() ?? '';
       final id = block['id']?.toString() ?? '';
-      if (id.isEmpty || !['task', 'lesson', 'assessment'].contains(type))
+      if (id.isEmpty || !['task', 'lesson', 'assessment'].contains(type)) {
         continue;
+      }
       final seconds = block['blockSeconds'] is int
           ? block['blockSeconds'] as int
           : (block['blockMinutes'] is int ? block['blockMinutes'] as int : 0) *
               60;
       if (seconds < 1 || seconds > 28800) continue;
       final link = '$type:$id';
-      if (seen.contains(link) || (type == 'task' && linked.contains(id)))
+      if (seen.contains(link) || (type == 'task' && linked.contains(id))) {
         continue;
+      }
       seen.add(link);
       final title = block['title']?.toString() ?? 'جلسة مقترحة';
       final session = <String, dynamic>{
@@ -208,8 +212,9 @@ class HomeIntelligence {
   static String explainQuestion(
       String text, List<Map<String, dynamic>> ranked) {
     final query = text.trim();
-    if (ranked.isEmpty)
+    if (ranked.isEmpty) {
       return 'لا توجد مهام أو دروس ذات أولوية محفوظة بعد. ابدأ بتسجيل درس أو خطة دراسية.';
+    }
     if (query.contains('متأخر')) {
       final late = ranked
           .where((r) => (r['reason']?.toString() ?? '').contains('تأخرت'))
@@ -239,8 +244,9 @@ class HomeIntelligence {
       if (due == null || completion == null) continue;
       final weekday = due.weekday - 1;
       counts[weekday]++;
-      if (HomeHub.day(completion.toLocal()).compareTo(HomeHub.day(due)) > 0)
+      if (HomeHub.day(completion.toLocal()).compareTo(HomeHub.day(due)) > 0) {
         overdue[weekday]++;
+      }
     }
     const names = [
       'الإثنين',
@@ -266,10 +272,11 @@ class HomeIntelligence {
       normalized = normalized.replaceAll(arabic[i], '$i');
     }
     final value = RegExp(r'\d+').firstMatch(normalized);
-    if (value == null)
+    if (value == null) {
       return (normalized.contains('نصف ساعة') || normalized.contains('نص ساعة'))
           ? 30
           : fallback;
+    }
     var n = int.tryParse(value.group(0)!) ?? fallback;
     if (normalized.contains('ساعة') || normalized.contains('ساعه')) n *= 60;
     return n.clamp(1, 480).toInt();

@@ -63,8 +63,9 @@ class PerformanceErrorDiagnostics {
                   'lastAt': at,
                 });
         row['answers'] = (row['answers'] as int) + 1;
-        if (item['correct'] == false)
+        if (item['correct'] == false) {
           row['incorrect'] = (row['incorrect'] as int) + 1;
+        }
         if (at.isBefore(row['firstAt'] as DateTime)) row['firstAt'] = at;
         if (at.isAfter(row['lastAt'] as DateTime)) row['lastAt'] = at;
       }

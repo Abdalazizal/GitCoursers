@@ -36,8 +36,9 @@ class AudioListening {
 
   /// Returns [to] when the move is allowed; throws a readable error otherwise.
   static String change(String from, String to) {
-    if (!states.contains(to))
+    if (!states.contains(to)) {
       throw const FormatException('حالة التشغيل غير معروفة');
+    }
     if (!(transitions[from] ?? const <String>{}).contains(to)) {
       throw StateError(
           'انتقال غير مسموح: ${stateLabels[from] ?? from} ← ${stateLabels[to]}');
@@ -77,10 +78,12 @@ class AudioListening {
       required String sourceRef,
       required String contentType,
       required DateTime now}) {
-    if (lessonId.trim().isEmpty)
+    if (lessonId.trim().isEmpty) {
       throw const FormatException('معرّف الدرس مطلوب');
-    if (sourceRef.trim().isEmpty)
+    }
+    if (sourceRef.trim().isEmpty) {
       throw const FormatException('مرجع الملف مطلوب');
+    }
     return {
       'key': recordKey(lessonId, sourceRef),
       'lessonId': lessonId,
@@ -137,8 +140,9 @@ class AudioListening {
   static Map<String, dynamic> setSpeed(
       Map<String, dynamic> record, double speed,
       {required DateTime now}) {
-    if (!speeds.contains(speed))
+    if (!speeds.contains(speed)) {
       throw const FormatException('السرعة غير مدعومة');
+    }
     return {
       ...record,
       'speed': speed,
@@ -152,11 +156,13 @@ class AudioListening {
       ...((record['bookmarks'] as List?) ?? const [])
           .cast<Map<String, dynamic>>()
     ];
-    if (list.length >= maxBookmarks)
+    if (list.length >= maxBookmarks) {
       throw FormatException('الحد الأقصى $maxBookmarks علامة');
+    }
     final text = label.trim().isEmpty ? 'علامة' : label.trim();
-    if (text.length > maxLabel)
+    if (text.length > maxLabel) {
       throw FormatException('العنوان أطول من $maxLabel حرفاً');
+    }
     final duration = (record['durationMs'] as int?) ?? 0;
     final at = clampPosition(positionMs, duration);
     list.add(
@@ -176,8 +182,9 @@ class AudioListening {
       ...((record['bookmarks'] as List?) ?? const [])
           .cast<Map<String, dynamic>>()
     ];
-    if (index < 0 || index >= list.length)
+    if (index < 0 || index >= list.length) {
       throw const FormatException('العلامة غير موجودة');
+    }
     list.removeAt(index);
     return {...record, 'bookmarks': list};
   }
@@ -187,10 +194,12 @@ class AudioListening {
     final issues = <String>[];
     final lesson = r['lessonId'];
     final source = r['sourceRef'];
-    if (lesson is! String || lesson.trim().isEmpty)
+    if (lesson is! String || lesson.trim().isEmpty) {
       issues.add('معرّف الدرس مفقود');
-    if (source is! String || source.trim().isEmpty)
+    }
+    if (source is! String || source.trim().isEmpty) {
       issues.add('مرجع الملف مفقود');
+    }
     if (r['key'] !=
         (lesson is String && source is String
             ? recordKey(lesson, source)

@@ -75,15 +75,17 @@ class _DirectoryState extends State<KnowledgeLocalDraftDirectoryScreen> {
                   ])));
       if (!active || yes != true) return;
       await widget.vault.replace(id, raw, null, activeGuard);
-      if (active)
+      if (active) {
         setState(() {
           rows = widget.vault.list(activeGuard);
           message = 'أزيل السجل المحلي.';
         });
+      }
     } catch (_) {
-      if (active)
+      if (active) {
         setState(
             () => message = 'تعذر تأكيد الحذف أو تغيرت النسخة؛ حدّث الدليل.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }

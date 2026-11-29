@@ -16,8 +16,9 @@ class AcademyRecommendationPolicy {
         days < 1 ||
         days > 30 ||
         r['enabled'] is! bool ||
-        r['automaticAllowed'] is! bool)
+        r['automaticAllowed'] is! bool) {
       throw const FormatException('recommendation policy');
+    }
     return AcademyRecommendationPolicy(
         rev, r['enabled'] as bool, daily, days, r['automaticAllowed'] as bool);
   }

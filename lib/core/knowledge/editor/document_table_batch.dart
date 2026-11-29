@@ -9,8 +9,9 @@ class DocumentTableBatch {
     if (numeric &&
         indexed.any((e) =>
             e.value[column].trim().isNotEmpty &&
-            _number(e.value[column]) == null))
+            _number(e.value[column]) == null)) {
       throw const FormatException('يتضمن العمود قيمًا غير رقمية.');
+    }
     indexed.sort((a, b) {
       final x = a.value[column].trim(), y = b.value[column].trim();
       if (x.isEmpty != y.isEmpty) return x.isEmpty ? 1 : -1;
@@ -41,8 +42,9 @@ class DocumentTableBatch {
     _column(t, column);
     if (selected.isEmpty ||
         selected.any((r) => r < 1 || r > t.bodyRows) ||
-        !DocumentTable.validCell(value))
+        !DocumentTable.validCell(value)) {
       throw const FormatException('قيم أو صفوف غير صالحة.');
+    }
     final rows = t.copyRows();
     for (final r in selected) {
       rows[r][column] = value;
@@ -51,8 +53,9 @@ class DocumentTableBatch {
   }
 
   static DocumentTable remove(DocumentTable t, Set<int> selected) {
-    if (selected.isEmpty || selected.any((r) => r < 1 || r > t.bodyRows))
+    if (selected.isEmpty || selected.any((r) => r < 1 || r > t.bodyRows)) {
       throw const FormatException('صفوف غير صالحة.');
+    }
     return DocumentTable.checked([
       for (var i = 0; i < t.rows.length; i++)
         if (!selected.contains(i)) t.rows[i]
@@ -62,8 +65,9 @@ class DocumentTableBatch {
   static DocumentTable duplicate(DocumentTable t, Set<int> selected) {
     if (selected.isEmpty ||
         selected.any((r) => r < 1 || r > t.bodyRows) ||
-        t.bodyRows + selected.length > DocumentTable.maxBodyRows)
+        t.bodyRows + selected.length > DocumentTable.maxBodyRows) {
       throw const FormatException('تجاوز عدد الصفوف المسموح.');
+    }
     return DocumentTable.checked([
       for (var i = 0; i < t.rows.length; i++) ...[
         t.rows[i],

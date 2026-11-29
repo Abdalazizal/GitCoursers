@@ -16,18 +16,22 @@ class RecoveryInventoryCoverage {
     if (m['dateBasis'] != 'unauthenticated_filename_utc_day' ||
         days is! int ||
         days < 0 ||
-        days > 500) throw const FormatException('invalid coverage');
+        days > 500) {
+      throw const FormatException('invalid coverage');
+    }
     if (days == 0) {
-      if (newest != null || oldest != null || age != null)
+      if (newest != null || oldest != null || age != null) {
         throw const FormatException('invalid empty coverage');
+      }
       return const RecoveryInventoryCoverage(0, null, null, null);
     }
     if (!validDay(newest) ||
         !validDay(oldest) ||
         age is! int ||
         age < 0 ||
-        (newest as String).compareTo(oldest as String) < 0)
+        (newest as String).compareTo(oldest as String) < 0) {
       throw const FormatException('invalid coverage dates');
+    }
     return RecoveryInventoryCoverage(days, newest, oldest, age);
   }
 }

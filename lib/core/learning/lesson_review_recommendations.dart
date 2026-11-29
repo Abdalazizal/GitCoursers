@@ -21,8 +21,9 @@ class LessonReviewRecommendations {
     }
     final counts = <String, int>{};
     for (final attempt in history) {
-      if (attempt['grading'] != 'self_reported' || attempt['missed'] is! List)
+      if (attempt['grading'] != 'self_reported' || attempt['missed'] is! List) {
         continue;
+      }
       for (final item in attempt['missed'] as List) {
         if (item is! Map) continue;
         final id = item['questionId']?.toString() ?? '';

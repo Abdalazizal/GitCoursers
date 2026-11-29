@@ -20,8 +20,9 @@ class HomeCardPalette {
   };
 
   static Color? customColor(Object? raw) {
-    if (raw is! String || !RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(raw))
+    if (raw is! String || !RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(raw)) {
       return null;
+    }
     return Color(int.parse('FF$raw', radix: 16));
   }
 

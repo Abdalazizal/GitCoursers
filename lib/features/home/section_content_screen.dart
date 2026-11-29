@@ -227,7 +227,9 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
 
   String get kind {
     if (const {'resource', 'assessment', 'project', 'lesson', 'note'}
-        .contains(widget.sectionKind)) return widget.sectionKind!;
+        .contains(widget.sectionKind)) {
+      return widget.sectionKind!;
+    }
     final name = widget.title;
     if (RegExp('كتاب|مكتبة|ملف|مرجع|مصدر').hasMatch(name)) return 'resource';
     if (RegExp('اختبار|سؤال|تقييم|تمرين').hasMatch(name)) return 'assessment';
@@ -260,11 +262,12 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
     try {
       await widget.store.writeRecordsBatch({keyName: next},
           expectedRaw: {keyName: _loadedRaw});
-      if (mounted)
+      if (mounted) {
         setState(() {
           entries = next;
           _loadedRaw = widget.store.read(keyName);
         });
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -339,8 +342,9 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
                                         3: 'منخفضة'
                                       },
                                       onChanged: (v) {
-                                        if (v != null)
+                                        if (v != null) {
                                           update(() => priority = v);
+                                        }
                                       }),
                                 ])),
                       ]))),

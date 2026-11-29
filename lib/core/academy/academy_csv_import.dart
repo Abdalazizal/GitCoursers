@@ -77,8 +77,9 @@ class AcademyCsvImport {
       {Map<String, String>? mapping,
       DateTime? now}) {
     if (rows.isEmpty) throw const FormatException('الملف فارغ');
-    if (rows.length - 1 > maxRows)
+    if (rows.length - 1 > maxRows) {
       throw FormatException('الحد الأقصى $maxRows سطراً');
+    }
     final header = [for (final h in rows.first) h.trim()];
     final columns = <int, String>{};
     final warnings = <String>[];
@@ -193,8 +194,9 @@ class AcademyCsvImport {
   static List<String> mappingIssues(Map<String, String> mapping) {
     final issues = <String>[];
     for (final f in ['id', 'type', 'title']) {
-      if (!mapping.values.contains(f))
+      if (!mapping.values.contains(f)) {
         issues.add('الحقل المطلوب غير مربوط: $f');
+      }
     }
     final counts = <String, int>{};
     for (final f in mapping.values) {

@@ -50,9 +50,10 @@ class _BundleState
   Future<void> copy(String value) async {
     if (!same) return;
     await Clipboard.setData(ClipboardData(text: value));
-    if (mounted && same)
+    if (mounted && same) {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('تم نسخ البصمة')));
+    }
   }
 
   @override

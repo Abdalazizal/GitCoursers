@@ -16,8 +16,9 @@ class LocalStore implements PlanStorage {
   final String? Function()? _account;
   String _key(String key) {
     if (key == BatchRecoveryJournal.key ||
-        key.startsWith('__duration_upgrade_'))
+        key.startsWith('__duration_upgrade_')) {
       throw ArgumentError('Reserved storage key');
+    }
     return _account == null
         ? key
         : KnowledgeAccountScope.resolve(key, _account());
@@ -31,9 +32,10 @@ class LocalStore implements PlanStorage {
     _writeTail = done.future;
     await previous;
     try {
-      if (_box.containsKey(BatchRecoveryJournal.key))
+      if (_box.containsKey(BatchRecoveryJournal.key)) {
         throw StateError(
             'Unresolved local recovery journal; reopen the application');
+      }
       await operation();
     } finally {
       done.complete();

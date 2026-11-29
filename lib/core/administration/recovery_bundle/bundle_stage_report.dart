@@ -55,11 +55,13 @@ class BundleStageReport {
         });
     if (!RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$').hasMatch(target) ||
         r['targetProject'] != target ||
-        r['productionApproved'] != false)
+        r['productionApproved'] != false) {
       throw const FormatException('Stage scope');
+    }
     if (BundleReportContract.count(r['assets'], 0, 1200) >
-        BundleReportContract.count(r['records'], 0, 6000))
+        BundleReportContract.count(r['records'], 0, 6000)) {
       throw const FormatException('Stage count');
+    }
     return BundleStageReport._(
         source,
         target,

@@ -42,27 +42,32 @@ class BundleCycleReport {
           'deleted'
         });
     if (!stages.contains(r['stage']) ||
-        !const ['failed', 'verified'].contains(r['status']))
+        !const ['failed', 'verified'].contains(r['status'])) {
       throw const FormatException('report stage');
+    }
     final stage = r['stage'] as String,
         status = r['status'] as String,
         index = stages.indexOf(stage),
         start = BundleReportContract.date(r['startedAt']),
         end = BundleReportContract.date(r['finishedAt']);
-    if (end.isBefore(start) || (status == 'verified') != (stage == 'complete'))
+    if (end.isBefore(start) ||
+        (status == 'verified') != (stage == 'complete')) {
       throw const FormatException('report stages');
+    }
     if ((index == 0 && (r['fingerprint'] != null || r['records'] != null)) ||
         (index < 2 && r['assets'] != null) ||
-        (index < 3 && (r['bundleDigest'] != null || r['bytes'] != null)))
+        (index < 3 && (r['bundleDigest'] != null || r['bytes'] != null))) {
       throw const FormatException('unexpected stage result');
+    }
     final records = index >= 1
             ? BundleReportContract.count(r['records'], 0, 6000)
             : null,
         assets = index >= 2
             ? BundleReportContract.count(r['assets'], 0, 1200)
             : null;
-    if (assets != null && (records == null || assets > records))
+    if (assets != null && (records == null || assets > records)) {
       throw const FormatException('report counts');
+    }
     return BundleCycleReport._(
         BundleReportContract.run(r['runId']),
         BundleReportContract.hash(r['approval']),

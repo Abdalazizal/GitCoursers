@@ -64,12 +64,15 @@ class UrgentOperationsInsights {
       if (reason.isNotEmpty) reasons[reason] = (reasons[reason] ?? 0) + 1;
     }
     final warnings = <String>[];
-    if (duplicates.isNotEmpty)
+    if (duplicates.isNotEmpty) {
       warnings.add('معرّفات مكررة: ${duplicates.length}؛ استُبعدت من التحليل');
-    if (late.isNotEmpty)
+    }
+    if (late.isNotEmpty) {
       warnings.add('مهام متأخرة: ${late.length}؛ راجع خطة التعافي');
-    if (totalDemand > totalCapacity)
+    }
+    if (totalDemand > totalCapacity) {
       warnings.add('الطلب يتجاوز السعة خلال فترة التحليل');
+    }
     if (daily.any((row) => (row['excessSeconds'] as int) > 0)) {
       warnings.add('توجد أيام تتجاوز السعة اليومية؛ يمكن إعادة توزيعها يدويًا');
     }

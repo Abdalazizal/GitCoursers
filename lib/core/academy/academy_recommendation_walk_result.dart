@@ -24,8 +24,9 @@ class AcademyRecommendationWalkResult {
         rows.length > 2 ||
         stage != 'progress' && rows.isNotEmpty ||
         status == 'unavailable' && rows.isNotEmpty ||
-        j == null && stage != null)
+        j == null && stage != null) {
       throw const FormatException('walk response');
+    }
     final seen = <String>{}, items = <Map<String, dynamic>>[];
     for (final r in rows) {
       if (r is! Map ||
@@ -40,8 +41,9 @@ class AcademyRecommendationWalkResult {
           !AcademyRecommendationWalkJob.number(r['remaining']) ||
           !AcademyRecommendationWalkJob.number(r['returned']) ||
           r['remaining'] + r['returned'] < 1 ||
-          r['remaining'] + r['returned'] > 65)
+          r['remaining'] + r['returned'] > 65) {
         throw const FormatException('walk recommendation');
+      }
       items.add(Map<String, dynamic>.from(r));
     }
     return AcademyRecommendationWalkResult._(

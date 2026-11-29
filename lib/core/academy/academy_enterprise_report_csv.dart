@@ -7,8 +7,9 @@ class AcademyEnterpriseReportCsv {
   static String cell(Object? value) => SafeCsv.cell(value);
   static String render(AcademyEnterpriseReport report, {String? group}) {
     if (group != null &&
-        !AcademyEnterpriseReport.metricLabels.containsKey(group))
+        !AcademyEnterpriseReport.metricLabels.containsKey(group)) {
       throw ArgumentError('group');
+    }
     final rows = <List<Object?>>[
       [
         'institution',

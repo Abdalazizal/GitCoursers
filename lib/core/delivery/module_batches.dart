@@ -283,8 +283,9 @@ class ModuleBatches {
   }
 
   static List<String> idsIn(int batch) {
-    if (batch < 1 || batch > batchCount)
+    if (batch < 1 || batch > batchCount) {
       throw RangeError.range(batch, 1, batchCount);
+    }
     final start = (batch - 1) * batchSize;
     return orderedIds.sublist(start, start + batchSize);
   }

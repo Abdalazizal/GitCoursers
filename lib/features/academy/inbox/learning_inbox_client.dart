@@ -11,14 +11,16 @@ class LearningInboxClient {
   Future<Map<String, dynamic>> call(String action, Map<String, dynamic> args,
       {String functionName = 'academyLearningInbox'}) async {
     final user = FirebaseAuth.instance.currentUser;
-    if (!current || user == null || !user.emailVerified)
+    if (!current || user == null || !user.emailVerified) {
       throw StateError('يلزم حساب مؤسسي موثق');
+    }
     final claims = (await user.getIdTokenResult()).claims;
     final inst = claims?['institutionId'];
     if (inst is! String ||
         !const {'student', 'teacher', 'admin'}.contains(claims?['role']) ||
-        (_institutionId != null && _institutionId != inst))
+        (_institutionId != null && _institutionId != inst)) {
       throw StateError('تغيرت هوية المؤسسة');
+    }
     _institutionId = inst;
     await ensureAcademyAppCheck();
     if (!current) throw StateError('تغير الحساب');

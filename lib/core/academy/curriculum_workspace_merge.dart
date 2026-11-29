@@ -66,8 +66,9 @@ class CurriculumWorkspaceMerge {
     final result = AcademyImport(
         nodes: combine('node', base.nodes, local.nodes, remote.nodes),
         links: combine('link', base.links, local.links, remote.links));
-    if (conflicts.isEmpty)
+    if (conflicts.isEmpty) {
       issues.addAll(AcademyCurriculum.validateAll(result.nodes, result.links));
+    }
     return CurriculumMergeResult(result, conflicts, issues);
   }
 }

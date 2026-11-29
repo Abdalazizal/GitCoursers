@@ -32,8 +32,9 @@ class StudioDesignTransfer {
 
   static String encode(Map<String, dynamic> preferences) {
     final settings = StudioDesignVersions.extract(preferences);
-    if (settings.isEmpty)
+    if (settings.isEmpty) {
       throw const FormatException('لا توجد بيانات تصميم للتصدير.');
+    }
     final data = <String, dynamic>{
       'format': format,
       'version': schemaVersion,
@@ -85,8 +86,9 @@ class StudioDesignTransfer {
       throw const FormatException('أجهزة التخطيط غير صالحة.');
     }
     for (final device in raw.entries) {
-      if (device.value is! Map)
+      if (device.value is! Map) {
         throw const FormatException('مساحة تخطيط غير صالحة.');
+      }
       final view = device.value as Map;
       if (view['enabled'] != null && view['enabled'] is! bool) {
         throw const FormatException('قيمة تفعيل التخطيط غير صالحة.');

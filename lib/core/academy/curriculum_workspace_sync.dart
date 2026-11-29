@@ -49,8 +49,9 @@ class CurriculumWorkspaceSync {
       'academy_curriculum_sync_base_v659_${inst}_$uid';
   static Future<({String uid, String inst})> identity() async {
     final user = FirebaseAuth.instance.currentUser;
-    if (user == null || !user.emailVerified)
+    if (user == null || !user.emailVerified) {
       throw StateError('سجل دخول موظف موثق أولًا');
+    }
     final token = await user.getIdTokenResult();
     final inst = token.claims?['institutionId'], role = token.claims?['role'];
     if (inst is! String ||
@@ -175,8 +176,9 @@ class CurriculumWorkspaceSync {
       String fileName, String mimeType, Uint8List bytes) async {
     final who = await identity();
     checkBinding(who.uid, who.inst);
-    if (bytes.length < 12 || bytes.length > maxAssetBytes)
+    if (bytes.length < 12 || bytes.length > maxAssetBytes) {
       throw StateError('حجم المرفق غير مدعوم (حتى 48 ميجابايت)');
+    }
     final sum = sha256.convert(bytes).toString();
     final reserve = await callStorage(
         'start',
@@ -256,16 +258,18 @@ class CurriculumWorkspaceSync {
     final valid = (await mediaLibrary()).any((a) =>
         a['assetId'] == media['assetId'] && a['sha256'] == media['sha256']);
     if (!valid) throw StateError('المرفق غير موجود في مكتبة الموظف');
-    if (!old.nodes.any((x) => x['id'] == nodeId))
+    if (!old.nodes.any((x) => x['id'] == nodeId)) {
       throw StateError('المعرف الأكاديمي غير موجود');
+    }
     final updated = old.nodes.map((node) {
       if (node['id'] != nodeId) return node;
       final oldLinks = ((node['syncAssets'] as List?) ?? [])
           .map((e) => Map<String, dynamic>.from(e as Map))
           .toList();
       if (oldLinks.any((e) => e['assetId'] == media['assetId'])) return node;
-      if (oldLinks.length >= 12)
+      if (oldLinks.length >= 12) {
         throw StateError('لا يمكن ربط أكثر من 12 مرفقًا بالعنصر');
+      }
       return <String, dynamic>{
         ...node,
         'syncAssets': [
@@ -383,8 +387,9 @@ class CurriculumWorkspaceSync {
       }
     } else {
       final raw = jsonDecode(rawBefore) as Map<String, dynamic>;
-      if (raw['revision'] is! int)
+      if (raw['revision'] is! int) {
         throw const FormatException('Invalid base revision');
+      }
       base = decodeBundle(raw['bundle']);
     }
     // The cloud may have been intentionally removed, but never treat a missing
@@ -474,8 +479,9 @@ class CurriculumWorkspaceSync {
         expectedUid: who.uid, expectedInstitution: who.inst);
     // Do not overwrite the current local draft during a cloud-history restore.
     // A following sync performs a three-way reconciliation or raises conflicts.
-    if (response['revision'] is! int)
+    if (response['revision'] is! int) {
       throw StateError('تعذر التحقق من المراجعة المستعادة');
+    }
     // Next sync reads the restored head and reconciles without erasing local edits.
   }
 }

@@ -57,8 +57,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
   Future<void> _identify() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يجب تسجيل الدخول بحساب موثّق');
+      }
       final result = await user.getIdTokenResult();
       final inst = result.claims?['institutionId'],
           role = result.claims?['role'];
@@ -107,7 +108,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
   Future<void> _load({bool reset = false}) async {
     if (_busy ||
         _institution == null ||
-        _role == 'student' && _cohortId == null) return;
+        _role == 'student' && _cohortId == null) {
+      return;
+    }
     if (reset) {
       setState(() {
         _items.clear();
@@ -989,9 +992,10 @@ class _CompetencyEditorState extends State<_CompetencyEditor> {
         .where((e) => e.trim().isNotEmpty)
         .map((line) {
       final parts = line.split('|').map((e) => e.trim()).toList();
-      if (parts.length < 3)
+      if (parts.length < 3) {
         throw const FormatException(
             'تنسيق المعيار: المعرف | الاسم | الوزن | الوصف');
+      }
       return {
         'id': parts[0],
         'title': parts[1],
@@ -1007,8 +1011,9 @@ class _CompetencyEditorState extends State<_CompetencyEditor> {
         .where((e) => e.trim().isNotEmpty)
         .map((line) {
       final parts = line.split('|').map((e) => e.trim()).toList();
-      if (parts.length != 2)
+      if (parts.length != 2) {
         throw const FormatException('تنسيق المستوى: العنوان | الحد');
+      }
       return {'title': parts[0], 'threshold': int.tryParse(parts[1])};
     }).toList();
   }

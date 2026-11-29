@@ -80,9 +80,10 @@ class _PendingState extends State<KnowledgePendingOperationsScreen> {
               showManagementActions: false)));
       if (active) _reload();
     } catch (_) {
-      if (active)
+      if (active) {
         setState(() =>
             message = 'تعذر فتح المشاركة أو قراءة صلاحيتها. لم يتغير السجل.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -106,8 +107,9 @@ class _PendingState extends State<KnowledgePendingOperationsScreen> {
             'لا يوجد إيصال مطابق في السجل المحتفظ به؛ لم تُحذف العلامة.');
       }
     } catch (_) {
-      if (active)
+      if (active) {
         setState(() => message = 'تعذر التحقق؛ بقيت علامة الانتظار دون تغيير.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -141,8 +143,9 @@ class _PendingState extends State<KnowledgePendingOperationsScreen> {
             () => message = 'أزيلت العلامة محليًا فقط؛ لم تُؤكد نتيجة الخادم.');
       }
     } catch (_) {
-      if (active)
+      if (active) {
         setState(() => message = 'تغير السجل أو تعذر حفظه؛ حدّث القائمة.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }

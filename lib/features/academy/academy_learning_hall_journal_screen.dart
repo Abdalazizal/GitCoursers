@@ -116,8 +116,9 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
     });
     final data = AcademyLearningHallJournalCloud.parse(reply.data,
         kind: kind, source: src);
-    if (data == null)
+    if (data == null) {
       throw StateError('الخادم أعاد بيانات غير متوافقة مع عقد الأمان');
+    }
     return data;
   }
 
@@ -166,8 +167,9 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
 
   int _number(String text, int max) {
     final value = int.tryParse(text.trim());
-    if (value == null || value < 0 || value > max)
+    if (value == null || value < 0 || value > max) {
       throw FormatException('العدد يجب أن يكون من 0 إلى $max');
+    }
     return value;
   }
 
@@ -189,10 +191,12 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
       final duration =
           _kind == 'pdf' ? 0 : _number(_duration.text, 86400) * 1000;
       final page = _kind == 'pdf' ? _number(_page.text, 50000) : 0;
-      if (duration != 0 && position > duration)
+      if (duration != 0 && position > duration) {
         throw const FormatException('موضع الاستئناف أكبر من المدة');
-      if (_note.text.length > 1500)
+      }
+      if (_note.text.length > 1500) {
         throw const FormatException('الملاحظة تتجاوز 1500 حرف');
+      }
       final result = await _call('save', {
         'expectedRevision': _revision,
         'consent': true,
@@ -210,8 +214,9 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
                 'حُفظت الملاحظة الشخصية على الخادم؛ ليست إثبات حضور أو إكمال.')));
       }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر الحفظ؛ لم تُستبدل المراجعة القديمة: $e');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

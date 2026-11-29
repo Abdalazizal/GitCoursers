@@ -95,10 +95,12 @@ class CurriculumPublication {
       result.add('حدد مخرجات التعلم أو معيار الإتقان قبل النشر');
     }
     if (type == 'track') result.addAll(AcademyTrack.publishIssues(node, nodes));
-    if (type == 'program')
+    if (type == 'program') {
       result.addAll(AcademyProgram.publishIssues(node, nodes));
-    if (type == 'course')
+    }
+    if (type == 'course') {
       result.addAll(AcademyCourse.publishIssues(node, nodes));
+    }
     if (type == 'unit') result.addAll(AcademyUnits.publishIssues(node, nodes));
     if (type == 'week') result.addAll(AcademyWeeks.publishIssues(node, nodes));
     result.addAll(AcademyDomains.publishIssues(node));

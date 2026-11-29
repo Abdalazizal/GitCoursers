@@ -11,8 +11,9 @@ class AcademyRecommendationArchiveCloud {
     final r = await cloud
         .call('academyRecommendationArchive', {'action': action, ...fields});
     if (r['scope'] != 'own_recommendation_archive' ||
-        r['institutionId'] != cloud.institutionId)
+        r['institutionId'] != cloud.institutionId) {
       throw const FormatException('archive scope');
+    }
     return r;
   }
 
@@ -24,12 +25,15 @@ class AcademyRecommendationArchiveCloud {
         stored is! int ||
         r['limit'] != 10 ||
         stored < rows.length ||
-        stored > 10) throw const FormatException('archive list');
+        stored > 10) {
+      throw const FormatException('archive list');
+    }
     final items = rows
         .map((x) => AcademyRecommendationArchiveEntry.parse(x as Map))
         .toList();
-    if (items.map((x) => x.jobId).toSet().length != items.length)
+    if (items.map((x) => x.jobId).toSet().length != items.length) {
       throw const FormatException('archive duplicates');
+    }
     return List.unmodifiable(items);
   }
 
@@ -42,23 +46,27 @@ class AcademyRecommendationArchiveCloud {
         entry.expiresAtMs != s.expiresAtMs ||
         entry.items != s.items.length ||
         entry.omitted != s.omitted ||
-        r['alreadySaved'] is! bool) throw const FormatException('archive save');
+        r['alreadySaved'] is! bool) {
+      throw const FormatException('archive save');
+    }
     return entry;
   }
 
   Future<AcademySavedRecommendationSnapshot> get(
       AcademyRecommendationArchiveEntry entry) async {
     final r = await _request('get', {'jobId': entry.jobId});
-    if (r['entry'] == null || r['snapshot'] == null)
+    if (r['entry'] == null || r['snapshot'] == null) {
       throw StateError('expired');
+    }
     final current = AcademyRecommendationArchiveEntry.parse(r['entry'] as Map),
         s = AcademySavedRecommendationSnapshot.parse(r['snapshot'] as Map);
     if (current.digest != entry.digest ||
         s.jobId != entry.jobId ||
         s.expiresAtMs != entry.expiresAtMs ||
         s.items.length != entry.items ||
-        s.omitted != entry.omitted)
+        s.omitted != entry.omitted) {
       throw const FormatException('archive snapshot');
+    }
     return s;
   }
 
@@ -76,8 +84,9 @@ class AcademyRecommendationArchiveCloud {
               .toList()
         }),
         n = r['removedCount'];
-    if (n is! int || n < 0 || n > entries.length)
+    if (n is! int || n < 0 || n > entries.length) {
       throw const FormatException('archive removal count');
+    }
     return n;
   }
 

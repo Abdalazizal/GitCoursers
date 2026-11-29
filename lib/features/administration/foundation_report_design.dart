@@ -10,8 +10,9 @@ class FoundationReportDesign {
   static ThemeData theme(BuildContext context) {
     final base = Theme.of(context);
     if (base.extension<InstitutionVisualTheme>()?.mode != null &&
-        base.extension<InstitutionVisualTheme>()?.mode != 'legacy')
+        base.extension<InstitutionVisualTheme>()?.mode != 'legacy') {
       return InstitutionVisualTheme.resolve(context, legacySnow: true);
+    }
     return base.copyWith(
       brightness: Brightness.light,
       textTheme: base.textTheme.apply(bodyColor: ink, displayColor: ink),

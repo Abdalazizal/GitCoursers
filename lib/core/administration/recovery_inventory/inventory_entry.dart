@@ -49,8 +49,9 @@ class RecoveryInventoryEntry {
         throw const FormatException('invalid verified entry');
       }
       final date = DateTime.tryParse(day);
-      if (date == null || date.toIso8601String().substring(0, 10) != day)
+      if (date == null || date.toIso8601String().substring(0, 10) != day) {
         throw const FormatException('invalid day');
+      }
       return RecoveryInventoryEntry(
           name: name,
           status: status,
@@ -58,8 +59,9 @@ class RecoveryInventoryEntry {
           day: day,
           records: records);
     }
-    if (decision != 'hold_unverified')
+    if (decision != 'hold_unverified') {
       throw const FormatException('invalid unverified decision');
+    }
     return RecoveryInventoryEntry(
         name: name, status: status, decision: decision);
   }

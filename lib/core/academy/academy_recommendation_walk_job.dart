@@ -32,7 +32,9 @@ class AcademyRecommendationWalkJob {
         c['directoryPages'] + c['lessonPages'] > c['steps'] ||
         c['lessons'] > 2 * c['lessonPages'] ||
         c['courseContexts'] > c['lessonPages'] ||
-        c['unavailable'] > c['steps']) throw const FormatException('walk job');
+        c['unavailable'] > c['steps']) {
+      throw const FormatException('walk job');
+    }
     return AcademyRecommendationWalkJob._(
         r['id'] as String,
         r['status'] as String,

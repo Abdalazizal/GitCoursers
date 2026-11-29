@@ -14,8 +14,9 @@ class CloudBackupService {
   static const int maxPayloadBytes = 700000;
   User get verifiedUser {
     final user = _auth.currentUser;
-    if (user == null || !user.emailVerified)
+    if (user == null || !user.emailVerified) {
       throw StateError('يلزم حساب مؤكد البريد');
+    }
     return user;
   }
 
@@ -34,8 +35,9 @@ class CloudBackupService {
     if (row['ownerUid'] != uid ||
         row['schemaVersion'] != WorkspaceBackupCodec.schemaVersion ||
         value is! String ||
-        utf8.encode(value).length >= maxPayloadBytes)
+        utf8.encode(value).length >= maxPayloadBytes) {
       throw const FormatException('نسخة سحابية غير صالحة');
+    }
     return value;
   }
 
@@ -46,15 +48,17 @@ class CloudBackupService {
     if (parsed is! Map ||
         parsed['schemaVersion'] != WorkspaceBackupCodec.schemaVersion ||
         parsed['collections'] is! Map ||
-        utf8.encode(jsonPayload).length >= maxPayloadBytes)
+        utf8.encode(jsonPayload).length >= maxPayloadBytes) {
       throw const FormatException('نسخة غير مدعومة أو كبيرة جدًا');
+    }
     final ref = _document(uid);
     await _firestore.runTransaction((tx) async {
       assertAccount(uid);
       final current = await tx.get(ref);
       assertAccount(uid);
-      if (checkedPayload(current.data(), uid) != expectedPayload)
+      if (checkedPayload(current.data(), uid) != expectedPayload) {
         throw StateError('تغيرت النسخة السحابية؛ أعد المعاينة');
+      }
       if (expectedPayload == jsonPayload) return;
       tx.set(ref, {
         'payload': jsonPayload,

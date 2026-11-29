@@ -73,26 +73,32 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
   void _load() {
     try {
       journeys = widget.store.readRecords(HomeJourney.key);
-      if (HomeJourney.validate(journeys).isNotEmpty)
+      if (HomeJourney.validate(journeys).isNotEmpty) {
         throw const FormatException('invalid journeys');
+      }
       availableGoals = widget.store.readRecords(HomeGoals.key);
-      if (HomeGoals.validate(availableGoals).isNotEmpty)
+      if (HomeGoals.validate(availableGoals).isNotEmpty) {
         throw const FormatException('invalid goals');
+      }
       if (goalId != null &&
-          !availableGoals.any(
-              (g) => g['id'] == goalId && g['archived'] != true)) goalId = null;
+          !availableGoals
+              .any((g) => g['id'] == goalId && g['archived'] != true)) {
+        goalId = null;
+      }
       final tasks = widget.store.readRecords(StudyPlan.key);
       planTasks = tasks;
-      if (planTaskId != null && !tasks.any((t) => t['id'] == planTaskId))
+      if (planTaskId != null && !tasks.any((t) => t['id'] == planTaskId)) {
         planTaskId = null;
+      }
       final nodes = widget.store.readRecords(LearningGraph.key);
       learningNodes = nodes
           .where((n) =>
               n['level'] is int && const [2, 3, 4, 5].contains(n['level']))
           .toList();
       if (learningNodeId != null &&
-          !learningNodes.any((n) => n['id'] == learningNodeId))
+          !learningNodes.any((n) => n['id'] == learningNodeId)) {
         learningNodeId = null;
+      }
       final academyNodes = widget.store.readRecords(AcademyCurriculum.nodesKey);
       if (AcademyCurriculum.validateNodes(academyNodes).isNotEmpty) {
         throw const FormatException('invalid academy curriculum');
@@ -103,8 +109,9 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
               const ['track', 'program', 'course', 'unit'].contains(n['type']))
           .toList();
       if (curriculumNodeId != null &&
-          !curriculumNodes.any((n) => n['id'] == curriculumNodeId))
+          !curriculumNodes.any((n) => n['id'] == curriculumNodeId)) {
         curriculumNodeId = null;
+      }
       final progress = widget.store.readRecords(LessonProgress.key);
       final assessments = widget.store.readRecords(AssessmentEngine.historyKey);
       if (StudyPlan.validate(tasks).isNotEmpty ||
@@ -140,8 +147,9 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
   }
 
   void _toast(String s) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s)));
+    }
   }
 
   Future<void> _save(List<Map<String, dynamic>> next) async {
@@ -236,8 +244,9 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
                 ]));
     if (confirmed != true || !mounted) return;
     await _save([...journeys, draft]);
-    if (mounted && error == null)
+    if (mounted && error == null) {
       setState(() => selectedId = draft['id'].toString());
+    }
   }
 
   Future<void> _changePlanTask() async {

@@ -40,8 +40,9 @@ class _RuleState extends State<TemplateFieldRuleDialog> {
         if (condition == null) continue;
         for (final t in condition.atoms) {
           if (!sources
-              .any((r) => r.name == t.field && r.options.contains(t.equals)))
+              .any((r) => r.name == t.field && r.options.contains(t.equals))) {
             throw const FormatException('راجع الحقول المحفزة وقيمها.');
+          }
         }
       }
       final rule = TemplateFieldRule.parse({

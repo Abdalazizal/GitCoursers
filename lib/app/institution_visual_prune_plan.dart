@@ -14,20 +14,23 @@ class InstitutionVisualPrunePlan {
         raw['revisions'] is! List ||
         raw['approval'] is! String ||
         !RegExp(r'^[a-f0-9]{64}$').hasMatch(raw['approval'] as String) ||
-        raw['deleted'] != (committed ? selected.length : 0))
+        raw['deleted'] != (committed ? selected.length : 0)) {
       throw const FormatException('Invalid pruning report');
+    }
     final list = raw['revisions'] as List;
     if (list.isEmpty ||
         list.length > 20 ||
         list.length != selected.length ||
         list.any((v) =>
             v is! int || v < 1 || v >= current || !selected.contains(v)) ||
-        list.toSet().length != list.length)
+        list.toSet().length != list.length) {
       throw const FormatException('Invalid revision selection');
+    }
     final ids = list.cast<int>();
     for (var i = 1; i < ids.length; i++) {
-      if (ids[i] <= ids[i - 1])
+      if (ids[i] <= ids[i - 1]) {
         throw const FormatException('Invalid revision order');
+      }
     }
     return InstitutionVisualPrunePlan(current, List.unmodifiable(ids),
         raw['approval'] as String, raw['deleted'] as int);

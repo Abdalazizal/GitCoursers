@@ -28,8 +28,9 @@ class AcademyUnits {
   static List<Map<String, dynamic>> shift(
       List<Map<String, dynamic>> nodes, String unitId, int delta) {
     final unit = nodes.where((n) => n['id'] == unitId).firstOrNull;
-    if (unit == null || unit['type'] != 'unit')
+    if (unit == null || unit['type'] != 'unit') {
       throw const FormatException('هذا العنصر ليس وحدة');
+    }
     final siblings = nodes
         .where((n) =>
             n['type'] == 'unit' &&
@@ -39,10 +40,12 @@ class AcademyUnits {
       ..sort(compareOrder);
     final index = siblings.indexWhere((n) => n['id'] == unitId);
     final target = index + delta;
-    if (target < 0)
+    if (target < 0) {
       throw const FormatException('الوحدة في أعلى الترتيب بالفعل');
-    if (target >= siblings.length)
+    }
+    if (target >= siblings.length) {
       throw const FormatException('الوحدة في أسفل الترتيب بالفعل');
+    }
     final order = [...siblings]
       ..removeAt(index)
       ..insert(target, unit);
@@ -74,8 +77,9 @@ class AcademyUnits {
     final id = node['id'];
     final issues = <String>[];
     final order = node['sortOrder'];
-    if (order != null && (order is! int || order < 0))
+    if (order != null && (order is! int || order < 0)) {
       issues.add('ترتيب الوحدة غير صالح: $id');
+    }
     final assessment = node['finalAssessment'];
     if (assessment != null &&
         (assessment is! String || assessment.length > maxAssessmentLength)) {

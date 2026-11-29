@@ -8,8 +8,9 @@ class AcademyRecommendationAutomationCloud {
       String action, AcademyRecommendationAutomationResponse? before) async {
     final fields = <String, dynamic>{'action': action};
     if (action != 'get') {
-      if (before == null || before.currentJobId == null)
+      if (before == null || before.currentJobId == null) {
         throw StateError('job');
+      }
       fields.addAll({
         'jobId': before.currentJobId,
         'expectedRevision': before.control?.revision ?? 0
@@ -24,8 +25,9 @@ class AcademyRecommendationAutomationCloud {
           control == null ||
           control.jobId != before.currentJobId ||
           control.revision != (before.control?.revision ?? 0) + 1 ||
-          control.enabled != (action == 'enable'))
+          control.enabled != (action == 'enable')) {
         throw const FormatException('automation result');
+      }
     }
     return r;
   }

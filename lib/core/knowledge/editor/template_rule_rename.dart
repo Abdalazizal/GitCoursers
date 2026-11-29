@@ -11,8 +11,9 @@ class TemplateRuleRename {
   static TemplateRequiredCondition? condition(
       TemplateRequiredCondition? c, Map<String, String> changes) {
     if (c == null) return null;
-    if (!c.composite)
+    if (!c.composite) {
       return TemplateRequiredCondition(changes[c.field] ?? c.field, c.equals);
+    }
     return TemplateRequiredCondition.group(
         c.mode!, c.terms.map((t) => condition(t, changes)!).toList());
   }

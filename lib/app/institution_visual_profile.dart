@@ -8,8 +8,9 @@ class InstitutionVisualProfile {
   final String mode;
   final InstitutionVisualOptions options;
   Map<String, dynamic> toJson() {
-    if (!InstitutionVisualTheme.modes.contains(mode) || !options.valid)
+    if (!InstitutionVisualTheme.modes.contains(mode) || !options.valid) {
       throw const FormatException('invalid visual profile');
+    }
     return {
       'version': 1,
       'mode': mode,
@@ -28,8 +29,9 @@ class InstitutionVisualProfile {
         data['mode'] is! String ||
         data['palette'] is! String ||
         data['spacing'] is! String ||
-        (data['radius'] != null && data['radius'] is! num))
+        (data['radius'] != null && data['radius'] is! num)) {
       throw const FormatException('invalid visual profile');
+    }
     final result = InstitutionVisualProfile(
         data['mode'] as String,
         InstitutionVisualOptions(
@@ -51,17 +53,20 @@ class InstitutionVisualRevision {
     if (data is! Map ||
         data['revision'] is! int ||
         (data['revision'] as int) < 0 ||
-        (data['revision'] as int) > 9007199254740991)
+        (data['revision'] as int) > 9007199254740991) {
       throw const FormatException('invalid revision');
+    }
     final rev = data['revision'] as int;
     if (rev == 0) {
-      if (data['profile'] != null || data['digest'] != null)
+      if (data['profile'] != null || data['digest'] != null) {
         throw const FormatException('invalid empty revision');
+      }
       return const InstitutionVisualRevision(0, null, null);
     }
     final digest = data['digest'];
-    if (digest is! String || !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest))
+    if (digest is! String || !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
       throw const FormatException('invalid digest');
+    }
     return InstitutionVisualRevision(
         rev, InstitutionVisualProfile.parse(data['profile']), digest);
   }

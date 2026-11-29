@@ -16,9 +16,10 @@ class CurriculumQuality {
     final result = <String>[];
     if (node['archived'] == true) return ['العنصر مؤرشف، ولا يظهر للمتعلم'];
     final published = node['status'] == 'published';
-    if (!published)
+    if (!published) {
       result.add(
           'غير منشور: ${AcademyCurriculum.stateLabels[node['status']] ?? 'حالة مجهولة'}');
+    }
     if (node['sourceRef']?.toString().trim().isEmpty ?? true) {
       result.add('مرجع المصدر أو الترخيص غير محدد');
     }

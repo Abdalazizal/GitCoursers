@@ -21,8 +21,9 @@ class KnowledgePrivateDraftItem {
         raw['baseRevision'] < 1 ||
         raw['updatedAtMs'] is! int ||
         raw['updatedAtMs'] < 0 ||
-        raw['updatedAtMs'] > 8640000000000000)
+        raw['updatedAtMs'] > 8640000000000000) {
       throw const FormatException('Invalid private draft metadata');
+    }
     return KnowledgePrivateDraftItem(raw['id'] as String, raw['version'] as int,
         raw['baseRevision'] as int, raw['updatedAtMs'] as int);
   }
@@ -37,15 +38,17 @@ class KnowledgePrivateDraftPage {
         raw['items'] is! List ||
         !raw.containsKey('nextCursor') ||
         raw['nextCursor'] != null &&
-            !KnowledgePrivateDraftItem.validId(raw['nextCursor']))
+            !KnowledgePrivateDraftItem.validId(raw['nextCursor'])) {
       throw const FormatException('Invalid private draft page');
+    }
     final list = raw['items'] as List;
     if (list.length > 25) throw const FormatException('Invalid page size');
     final items = list.map(KnowledgePrivateDraftItem.parse).toList(),
         next = raw['nextCursor'] as String?;
     if (items.map((r) => r.id).toSet().length != items.length ||
-        next != null && (items.isEmpty || next != items.last.id))
+        next != null && (items.isEmpty || next != items.last.id)) {
       throw const FormatException('Invalid draft cursor');
+    }
     return KnowledgePrivateDraftPage(List.unmodifiable(items), next);
   }
 }

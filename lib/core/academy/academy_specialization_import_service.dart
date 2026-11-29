@@ -144,8 +144,9 @@ class AcademySpecializationImportService {
     final oldRevisions = store.readRecords(CurriculumRevisions.key);
     CurriculumRevisions.validate(oldRevisions);
     final plan = prepare(payload, oldNodes, oldLinks);
-    if (plan['ready'] != true)
+    if (plan['ready'] != true) {
       throw StateError('فشل التحقق؛ لن يتم استيراد أي تخصص');
+    }
     await store.writeRecordsBatch({
       AcademyCurriculum.nodesKey:
           (plan['combined'] as List).cast<Map<String, dynamic>>(),

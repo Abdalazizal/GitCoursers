@@ -28,8 +28,9 @@ class _AutomationState extends AcademyRecommendationSession<
       });
   Future<void> _enable() async {
     if (await confirm(
-        'السماح للخادم بتحليل صفحات تسجيلات الجولة الحالية في الخلفية وحفظ النتائج حتى انتهاء الجولة أو إيقافها؟ لا يغير ذلك درجاتك.'))
+        'السماح للخادم بتحليل صفحات تسجيلات الجولة الحالية في الخلفية وحفظ النتائج حتى انتهاء الجولة أو إيقافها؟ لا يغير ذلك درجاتك.')) {
       await _request('enable');
+    }
   }
 
   @override

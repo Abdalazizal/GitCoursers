@@ -154,9 +154,10 @@ class CurriculumImportCloudBridge {
         Map<String, dynamic>? unit;
         if (p?['type'] == 'unit') unit = p;
         if (p?['type'] == 'week') unit = byId[p?['parentId']?.toString()];
-        if (unit != null)
+        if (unit != null) {
           excluded.add(
               'ارتباط درس $id بالوحدة ${unit['id']} ينتظر اعتماد مخطط الدورة؛ لا يُمنح تلقائيًا');
+        }
         record['unitId'] = '';
         record['sequence'] = row['sequence'] is int ? row['sequence'] : 0;
         record['durationSeconds'] =
@@ -178,9 +179,10 @@ class CurriculumImportCloudBridge {
         record['contentBlocks'] = blocks;
         record['prerequisites'] = const <String>[];
       }
-      if (type == 'track')
+      if (type == 'track') {
         record['entryRequirements'] =
             row['entryRequirements'] is String ? row['entryRequirements'] : '';
+      }
       if (type == 'course') record['outline'] = const <Map<String, dynamic>>[];
       records.add(record);
     }

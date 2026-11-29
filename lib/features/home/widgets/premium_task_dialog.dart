@@ -250,8 +250,9 @@ class _PremiumTaskDialogState extends State<PremiumTaskDialog> {
                                           size: 16),
                                       label: Text(example),
                                       onPressed: () {
-                                        if (_title.text.trim().isEmpty)
+                                        if (_title.text.trim().isEmpty) {
                                           _title.text = example;
+                                        }
                                       }),
                               ]),
                               const SizedBox(height: 14),
@@ -485,8 +486,9 @@ class _PremiumTaskDialogState extends State<PremiumTaskDialog> {
                                         final chosen =
                                             await DayPlanDesign.pickDate(
                                                 context, _day);
-                                        if (chosen != null && mounted)
+                                        if (chosen != null && mounted) {
                                           setState(() => _day = chosen);
+                                        }
                                       })),
                               const SizedBox(height: 12),
                               ListTile(

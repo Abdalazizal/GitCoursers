@@ -14,8 +14,9 @@ class KnowledgeShareEditReceipt {
         raw['sequence'] < 0 ||
         raw['sequence'] > 9007199254740990 ||
         raw['currentRevision'] is! int ||
-        raw['currentRevision'] < 1)
+        raw['currentRevision'] < 1) {
       throw const FormatException('Invalid receipt');
+    }
     final n = raw['sequence'] as int,
         id = raw['operationId'],
         r = raw['resultRevision'],
@@ -26,8 +27,9 @@ class KnowledgeShareEditReceipt {
             !RegExp(r'^[a-f0-9]{32}$').hasMatch(id) ||
             r is! int ||
             r < 1 ||
-            r > current))
+            r > current)) {
       throw const FormatException('Invalid receipt content');
+    }
     return KnowledgeShareEditReceipt(n, id as String?, r as int?, current);
   }
   static String newOperationId() {

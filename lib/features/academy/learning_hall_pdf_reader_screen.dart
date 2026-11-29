@@ -106,8 +106,9 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
         _stale = current['sourceVersion'] != _sourceVersion;
       });
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر فتح PDF دون تغيير البيانات: $e');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -124,8 +125,9 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
       throw StateError('تغير دفتر PDF على الجهاز؛ أعد تحميل الملف');
     }
     _access();
-    if (_stale)
+    if (_stale) {
       throw StateError('تغير إصدار الدرس؛ راجع الملاحظات قبل إعادة ربطها');
+    }
     final updated = LearningHallPdfNotes.upsert(all, next);
     await widget.store.writeRecordsBatch({LearningHallPdfNotes.key: updated},
         expectedRaw: {LearningHallPdfNotes.key: raw});
@@ -227,17 +229,19 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
       final raw = widget.store.read(LearningHallPdfNotes.key);
       final all = widget.store.readRecords(LearningHallPdfNotes.key);
       final current = all.where((r) => r['id'] == old['id']).firstOrNull;
-      if (current != null && current['updatedAt'] != old['updatedAt'])
+      if (current != null && current['updatedAt'] != old['updatedAt']) {
         throw StateError('تغير الملف');
+      }
       await widget.store.writeRecordsBatch(
           {LearningHallPdfNotes.key: LearningHallPdfNotes.upsert(all, next)},
           expectedRaw: {LearningHallPdfNotes.key: raw});
-      if (mounted)
+      if (mounted) {
         setState(() {
           _record = next;
           _stale = false;
           _error = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => _error = 'تعذر اعتماد مراجعة المصدر: $e');
     }

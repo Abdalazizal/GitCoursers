@@ -43,8 +43,9 @@ class StudioCloudMetrics {
   }
 
   Stream<StudioCloudMetricValue?> watch(String source) {
-    if (!fields.containsKey(source))
+    if (!fields.containsKey(source)) {
       throw const FormatException('مصدر بيانات غير معتمد.');
+    }
     final user = _auth.currentUser;
     if (user == null || !user.emailVerified) {
       throw StateError('يلزم حساب موثّق لقراءة المؤشرات المؤسسية.');

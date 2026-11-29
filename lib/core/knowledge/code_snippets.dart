@@ -80,8 +80,9 @@ class CodeSnippets {
         isExample = true;
       } else if (lower.startsWith('lab=')) {
         final ref = token.substring(4).trim();
-        if (ref.isNotEmpty)
+        if (ref.isNotEmpty) {
           labRef = ref.length > 80 ? ref.substring(0, 80) : ref;
+        }
       } else if (language.isEmpty) {
         language = token;
       }
@@ -107,9 +108,10 @@ class CodeSnippets {
     final result = <({int version, String content})>[];
     for (final rev in (doc['revisions'] as List).cast<Map>()) {
       final blocks = _blocks(rev['markdown'].toString());
-      if (index < blocks.length)
+      if (index < blocks.length) {
         result.add(
             (version: rev['version'] as int, content: blocks[index].content));
+      }
     }
     final current = _blocks(doc['markdown'] as String);
     if (index < current.length) {
@@ -210,8 +212,9 @@ class CodeSnippets {
       final fields = <String>[];
       if (saved is List) {
         for (final f in saved) {
-          if (f is String && viewFields.contains(f) && !fields.contains(f))
+          if (f is String && viewFields.contains(f) && !fields.contains(f)) {
             fields.add(f);
+          }
         }
       } else {
         fields.addAll(viewFields);
@@ -1060,8 +1063,9 @@ class CodeHighlight {
     final l = language.trim().toLowerCase();
     if (l == 'dart') return 'dart';
     if (l == 'python' || l == 'py') return 'python';
-    if ({'javascript', 'js', 'ts', 'typescript', 'jsx', 'tsx'}.contains(l))
+    if ({'javascript', 'js', 'ts', 'typescript', 'jsx', 'tsx'}.contains(l)) {
       return 'javascript';
+    }
     if (l == 'sql') return 'sql';
     if (l == 'java') return 'java';
     if ({'c', 'cpp', 'c++', 'h', 'hpp'}.contains(l)) return 'c';
@@ -1127,8 +1131,9 @@ class CodeHighlight {
       tokens.add(CodeToken(text, kind));
       last = match.end;
     }
-    if (last < code.length)
+    if (last < code.length) {
       tokens.add(CodeToken(code.substring(last), CodeTokenKind.plain));
+    }
     return tokens;
   }
 }

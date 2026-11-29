@@ -58,8 +58,9 @@ class DashboardLayout {
       for (final e in raw) {
         if (e is! Map) continue;
         final id = e['id'];
-        if (id is! String || !sections.containsKey(id) || !seen.add(id))
+        if (id is! String || !sections.containsKey(id) || !seen.add(id)) {
           continue;
+        }
         final visible = e['visible'] is bool ? e['visible'] as bool : true;
         final half = e['width'] == 'half' && halfAllowed.contains(id);
         out.add(
@@ -96,8 +97,9 @@ class DashboardLayout {
 
   static List<Map<String, dynamic>> setWidth(
       List<Map<String, dynamic>> layout, String id, String width) {
-    if (width != 'full' && width != 'half')
+    if (width != 'full' && width != 'half') {
       throw const FormatException('العرض غير صالح');
+    }
     if (width == 'half' && !halfAllowed.contains(id)) {
       throw FormatException('لا يمكن عرض "${labelOf(id)}" بنصف الصفحة');
     }

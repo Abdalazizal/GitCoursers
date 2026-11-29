@@ -33,8 +33,9 @@ class BundleReportReconciliation {
   static List<BundleReconciliationRow> compare(
       List<BundleCycleReport> cycles, BundleAuditReport audit) {
     if (cycles.length > 100 ||
-        cycles.map((r) => r.runId).toSet().length != cycles.length)
+        cycles.map((r) => r.runId).toSet().length != cycles.length) {
       throw const FormatException('Invalid cycle selection');
+    }
     final c = {for (final row in cycles) row.runId: row},
         a = {for (final row in audit.rows) row.runId: row};
     final ids = {...c.keys, ...a.keys}.toList()..sort();

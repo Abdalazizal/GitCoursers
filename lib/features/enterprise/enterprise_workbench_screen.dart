@@ -254,8 +254,9 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
   }
 
   Future<void> _fieldStudio() async {
-    if (!widget.canManage || saving || error != null || designError != null)
+    if (!widget.canManage || saving || error != null || designError != null) {
       return;
+    }
     final changed = await Navigator.of(context).push<bool>(MaterialPageRoute(
         builder: (_) => EnterpriseFieldStudioScreen(
             store: widget.store,
@@ -319,8 +320,9 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
   }
 
   Future<void> _edit([Map<String, dynamic>? previous]) async {
-    if (!widget.canManage || error != null || saving || designError != null)
+    if (!widget.canManage || error != null || saving || designError != null) {
       return;
+    }
     if (previous != null && !EnterpriseWorkflow.mayEdit(previous)) {
       _notice('أعد السجل إلى وضع المسودة من قائمة إجراءات المراجعة أولاً');
       return;
@@ -495,14 +497,16 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
   }
 
   void _notice(String value) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(value)));
+    }
   }
 
   Future<void> _persist(List<Map<String, dynamic>> next) async {
-    if (!widget.canManage || saving || error != null || designError != null)
+    if (!widget.canManage || saving || error != null || designError != null) {
       return;
+    }
     setState(() => saving = true);
     try {
       await widget.store
@@ -522,8 +526,9 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
   }
 
   Future<void> _archive(Map<String, dynamic> item) async {
-    if (!widget.canManage || saving || error != null || designError != null)
+    if (!widget.canManage || saving || error != null || designError != null) {
       return;
+    }
     try {
       final issues = InstitutionLocalRules.archiveIssues(
           store: widget.store,
@@ -557,7 +562,9 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
         !mounted ||
         !widget.canManage ||
         saving ||
-        error != null) return;
+        error != null) {
+      return;
+    }
     final next =
         records.map((record) => Map<String, dynamic>.from(record)).toList();
     final index = next.indexWhere((row) => row['id'] == item['id']);
@@ -594,8 +601,9 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
   /// Import uses a conflict-denying append contract. It never silently
   /// overwrites a record which already exists on this device.
   Future<void> _importClipboard() async {
-    if (!widget.canManage || error != null || designError != null || saving)
+    if (!widget.canManage || error != null || designError != null || saving) {
       return;
+    }
     try {
       final source = (await Clipboard.getData('text/plain'))?.text;
       if (source == null || source.length > 2500000) {

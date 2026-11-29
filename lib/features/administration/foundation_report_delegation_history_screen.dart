@@ -39,7 +39,9 @@ class _HistoryState extends FoundationInstitutionAdminState<
         if (data['scope'] != 'institution_report_delegation_history' ||
             data['institutionId'] != widget.institutionId ||
             data['uid'] != widget.targetUid ||
-            data['items'] is! List) throw const FormatException('history');
+            data['items'] is! List) {
+          throw const FormatException('history');
+        }
         final items = (data['items'] as List)
             .map((r) => Map<String, dynamic>.from(r as Map))
             .toList();
@@ -51,8 +53,9 @@ class _HistoryState extends FoundationInstitutionAdminState<
                 r['issuedAtMs'] is! int ||
                 r['uid'] != widget.targetUid ||
                 r['institutionId'] != widget.institutionId) ||
-            data['nextCursor'] != null && data['nextCursor'] is! int)
+            data['nextCursor'] != null && data['nextCursor'] is! int) {
           throw const FormatException('history');
+        }
         setState(() {
           if (!more) clearData();
           rows.addAll(items);

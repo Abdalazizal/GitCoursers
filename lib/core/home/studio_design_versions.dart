@@ -134,8 +134,9 @@ class StudioDesignVersions {
   static Map<String, dynamic> restore(
       Object? raw, String id, Map<String, dynamic> current) {
     final match = normalize(raw).where((e) => e['id'] == id).toList();
-    if (match.length != 1)
+    if (match.length != 1) {
       throw const FormatException('النسخة غير موجودة أو تالفة.');
+    }
     final design = match.single['design'] as Map;
     return {...current, ...extract(Map<String, dynamic>.from(design))};
   }

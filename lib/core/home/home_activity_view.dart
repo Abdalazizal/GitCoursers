@@ -105,12 +105,14 @@ class HomeActivityView {
             event['afterTask'] is Map &&
             e['afterTask'] is Map &&
             jsonEncode(e['afterTask']) == jsonEncode(event['afterTask'])));
-    if (later)
+    if (later) {
       throw const FormatException(
           'توجد تغييرات لاحقة على هذه المهمة؛ لا يمكن التراجع عنها هنا');
+    }
     final matches = plan.where((t) => t['id']?.toString() == taskId).toList();
-    if (matches.length != 1)
+    if (matches.length != 1) {
       throw const FormatException('المهمة لم تعد موجودة في الخطة');
+    }
     final task = matches.single;
     // New journal entries retain the exact before/after row for safe undo of
     // edits and reschedules, including time, duration and notes. Legacy
@@ -140,8 +142,9 @@ class HomeActivityView {
     }
     switch (event['kind']) {
       case 'completed':
-        if (task['done'] != true)
+        if (task['done'] != true) {
           throw const FormatException('المهمة لم تعد مكتملة');
+        }
         return HomeHub.completeTask(plan, taskId, false, now);
       case 'reopened':
         throw const FormatException('النسخة السابقة غير محفوظة لإعادة الفتح');
@@ -150,8 +153,9 @@ class HomeActivityView {
           throw const FormatException('تغيّر موعد المهمة بعد هذا الحدث');
         }
         final previous = HomeHub.validDate(event['previousDate']);
-        if (previous == null)
+        if (previous == null) {
           throw const FormatException('الموعد السابق غير محفوظ');
+        }
         return HomeHub.rescheduleTask(plan, taskId, previous);
       default:
         throw const FormatException('لا يمكن التراجع عن هذا النوع من الأحداث');
@@ -166,8 +170,9 @@ class HomeActivityView {
   /// and edits count as open work.
   static List<Map<String, dynamic>> byTaskStatus(
       List<Map<String, dynamic>> events, String status) {
-    if (!taskStatuses.contains(status))
+    if (!taskStatuses.contains(status)) {
       throw ArgumentError('Unknown task status');
+    }
     if (status == 'all') return events;
     return events.where((e) {
       if (e['type'] == 'task') return status == 'completed';
@@ -200,8 +205,9 @@ class HomeActivityView {
       final value = session['seconds'];
       if (ended == null || value is! int || value < 0) continue;
       final local = ended.toLocal();
-      if (DateTime(local.year, local.month, local.day) == today)
+      if (DateTime(local.year, local.month, local.day) == today) {
         seconds += value;
+      }
     }
     return seconds;
   }

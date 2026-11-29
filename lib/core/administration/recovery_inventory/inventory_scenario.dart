@@ -23,18 +23,21 @@ class RecoveryInventoryScenario {
         days < 1 ||
         days > 3650 ||
         entries.length > 500 ||
-        entries.map((e) => e.name).toSet().length != entries.length)
+        entries.map((e) => e.name).toSet().length != entries.length) {
       throw const FormatException('invalid scenario');
+    }
     final valid = <(RecoveryInventoryEntry, DateTime, String)>[];
     for (final e in entries.where((e) => e.verified)) {
       final match =
           RegExp(r'^academic-(\d{4}-\d{2}-\d{2})-([a-f0-9]{64})\.shcaenc$')
               .firstMatch(e.name);
-      if (match == null || match.group(1) != e.day)
+      if (match == null || match.group(1) != e.day) {
         throw const FormatException('invalid verified archive');
+      }
       final date = DateTime.tryParse('${e.day}T00:00:00Z');
-      if (date == null || date.toIso8601String().substring(0, 10) != e.day)
+      if (date == null || date.toIso8601String().substring(0, 10) != e.day) {
         throw const FormatException('invalid date');
+      }
       valid.add((e, date, match.group(2)!));
     }
     valid.sort((a, b) {

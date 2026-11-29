@@ -61,7 +61,9 @@ class AcademyOperationsHealth {
         time is! int ||
         time <= 0 ||
         raw is! Map ||
-        raw.length != domains.length) throw const FormatException('health');
+        raw.length != domains.length) {
+      throw const FormatException('health');
+    }
     final groups = <String, OperationsHealthGroup>{};
     for (final k in domains.keys) {
       final g = raw[k];
@@ -83,8 +85,9 @@ class OperationsHealthGroup {
       this.status, this.total, this.attention, this.unclassified, this.states);
   static OperationsHealthGroup parse(Map r, List<String> expected) {
     final s = r['status'];
-    if (s == 'unavailable')
+    if (s == 'unavailable') {
       return const OperationsHealthGroup('unavailable', null, null, null, {});
+    }
     final total = r['total'],
         attention = r['attention'],
         u = r['unclassified'],
@@ -96,8 +99,9 @@ class OperationsHealthGroup {
         raw.length != expected.length ||
         u != null && (u is! int || u < 0) ||
         attention != null &&
-            (attention is! int || attention < 0 || attention > total))
+            (attention is! int || attention < 0 || attention > total)) {
       throw const FormatException('health counts');
+    }
     final states = <String, int>{};
     for (final k in expected) {
       final n = raw[k];
@@ -107,8 +111,9 @@ class OperationsHealthGroup {
     final sum = states.values.fold<int>(0, (a, b) => a + b);
     if ((sum > total ? null : total - sum) != u ||
         s == 'available' && (u != 0 || attention == null) ||
-        s == 'inconsistent' && attention != null)
+        s == 'inconsistent' && attention != null) {
       throw const FormatException('partition');
+    }
     return OperationsHealthGroup(s as String, total, attention as int?,
         u as int?, Map.unmodifiable(states));
   }

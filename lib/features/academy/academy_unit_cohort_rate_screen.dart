@@ -43,8 +43,9 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
   Future<void> _init() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يلزم تسجيل الدخول الموثّق');
+      }
       final claims = (await user.getIdTokenResult()).claims;
       if (claims?['role'] != 'admin' || claims?['institutionId'] is! String) {
         throw StateError('تقرير النسب مخصص للإدارة المفوضة فقط');
@@ -153,8 +154,9 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
         _apply(data);
       }
       final initialReport = data['report'];
-      if (initialReport is! Map)
+      if (initialReport is! Map) {
         throw const FormatException('Missing cohort report');
+      }
       var scanReport = Map<String, dynamic>.from(initialReport);
       var steps = 0;
       while (scanReport['status'] == 'scanning' && !_stop && steps < 100) {
@@ -170,9 +172,10 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
           ? 'اكتمل التحقق من جميع المسجلين المعتمدين. النسبة صالحة حتى تتغير البيانات.'
           : 'الفحص محفوظ؛ اضغط استكمال لتحميل بقية طلاب الشعبة.');
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(
             () => _message = 'تعذر إكمال المسح؛ تحقق من الحالة ثم استأنف: $e');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

@@ -43,8 +43,9 @@ class _AuthoringServer extends AcademyExamDeskCloud {
       ExamDeskIdentity identity, String name, _Row fields) async {
     if (name == 'academyExaminationSave') {
       writes.add({...fields});
-      if (fields['expectedRevision'] != revision)
+      if (fields['expectedRevision'] != revision) {
         throw StateError('revision_conflict');
+      }
       title = fields['title'] as String;
       status = 'draft';
       return {
@@ -60,8 +61,9 @@ class _AuthoringServer extends AcademyExamDeskCloud {
         revision++;
         throw StateError('revision_conflict');
       }
-      if (fields['expectedRevision'] != revision)
+      if (fields['expectedRevision'] != revision) {
         throw StateError('revision_conflict');
+      }
       status = const {
         'submit': 'submitted',
         'approve': 'approved',
@@ -70,13 +72,15 @@ class _AuthoringServer extends AcademyExamDeskCloud {
       }[fields['action']]!;
       return {'examId': 'exam1', 'status': status, 'revision': ++revision};
     }
-    if (name != 'academyExaminationStudio')
+    if (name != 'academyExaminationStudio') {
       throw StateError('Unexpected $name');
+    }
     reads.add({...fields});
     switch (fields['action']) {
       case 'departments':
-        if (emptyFirstPage && fields['cursor'] == null)
+        if (emptyFirstPage && fields['cursor'] == null) {
           return {'items': [], 'nextCursor': 'page2'};
+        }
         return {
           'items': [
             {

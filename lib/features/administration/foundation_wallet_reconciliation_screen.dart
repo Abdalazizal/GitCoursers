@@ -31,7 +31,7 @@ class _ReconciliationState extends State<FoundationWalletReconciliationScreen> {
   void initState() {
     super.initState();
     _subscription = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _report = null;
@@ -39,6 +39,7 @@ class _ReconciliationState extends State<FoundationWalletReconciliationScreen> {
           _student.clear();
           _reason.clear();
         });
+      }
     });
   }
 
@@ -104,7 +105,9 @@ class _ReconciliationState extends State<FoundationWalletReconciliationScreen> {
       if (![
         'complete_receipt_aggregate_max_500',
         'complete_receipt_aggregate_max_2000'
-      ].contains(data['scope'])) throw StateError('scope');
+      ].contains(data['scope'])) {
+        throw StateError('scope');
+      }
       setState(() {
         if (repair) {
           _message = data['repaired'] == true
@@ -115,9 +118,10 @@ class _ReconciliationState extends State<FoundationWalletReconciliationScreen> {
         }
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message =
             'تعذر التنفيذ. تحقق من الصلاحيات وسلامة الإيصالات وحد 2000 إيصال، وأعد المعاينة إذا تغير الرصيد.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

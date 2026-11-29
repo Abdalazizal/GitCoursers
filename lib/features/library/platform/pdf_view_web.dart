@@ -99,8 +99,9 @@ class _PdfViewState extends State<_PdfView> {
                     FilledButton(
                         onPressed: () {
                           final number = int.tryParse(controller.text.trim());
-                          if (number == null || number < 1 || number > pages)
+                          if (number == null || number < 1 || number > pages) {
                             return;
+                          }
                           Navigator.pop(ctx, number - 1);
                         },
                         child: const Text('انتقال'))

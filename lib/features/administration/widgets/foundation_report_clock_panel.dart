@@ -30,8 +30,9 @@ class FoundationReportClockPanel extends StatelessWidget {
                               context: context,
                               initialTime: TimeOfDay(
                                   hour: minute! ~/ 60, minute: minute! % 60));
-                          if (t != null && context.mounted)
+                          if (t != null && context.mounted) {
                             onChange(t.hour * 60 + t.minute);
+                          }
                         },
                   icon: const Icon(Icons.schedule),
                   label: Text(

@@ -51,15 +51,18 @@ class _HistoryState extends FoundationInstitutionAdminState<
             inst,
             days);
         if (more &&
-            p.items.any((r) => _rows.any((old) => old.revision == r.revision)))
+            p.items
+                .any((r) => _rows.any((old) => old.revision == r.revision))) {
           throw const FormatException('duplicate');
-        if (mounted && same)
+        }
+        if (mounted && same) {
           setState(() {
             if (!more) clearData();
             _policy = policy;
             _rows.addAll(p.items);
             _next = p.next;
           });
+        }
       });
   Future<void> _restore(AcademyReportPolicyRevision r) async {
     final p = _policy;
@@ -76,13 +79,15 @@ class _HistoryState extends FoundationInstitutionAdminState<
           }),
           institution.text.trim(),
           _days);
-      if (updated.revision != p.revision + 1)
+      if (updated.revision != p.revision + 1) {
         throw const FormatException('policy revision');
-      if (mounted && same)
+      }
+      if (mounted && same) {
         setState(() {
           clearData();
           message = 'استعيدت الإعدادات؛ أعد تحميل السجل.';
         });
+      }
     });
   }
 

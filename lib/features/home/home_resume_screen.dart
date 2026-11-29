@@ -44,8 +44,9 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
   }
 
   void _toast(String s) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s)));
+    }
   }
 
   String _collection(String kind) => switch (kind) {
@@ -130,11 +131,12 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
                                         if (e.key != 'pdf') e.key: e.value
                                     },
                                     onChanged: (v) {
-                                      if (v != null)
+                                      if (v != null) {
                                         change(() {
                                           kind = v;
                                           load();
                                         });
+                                      }
                                     }),
                                 const SizedBox(height: 10),
                                 if (!readOk)
@@ -154,8 +156,9 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
                                               r['title'].toString()
                                       },
                                       onChanged: (v) {
-                                        if (v != null)
+                                        if (v != null) {
                                           change(() => selected = v);
+                                        }
                                       }),
                                 const SizedBox(height: 10),
                                 TextField(

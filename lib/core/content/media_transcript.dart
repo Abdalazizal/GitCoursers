@@ -20,10 +20,12 @@ class MediaTranscript {
     var previousEnd = 0;
     for (var i = 0; i < cues.length; i++) {
       final c = cues[i];
-      if (c.startMs < 0 || c.endMs <= c.startMs)
+      if (c.startMs < 0 || c.endMs <= c.startMs) {
         errors.add('المقطع ${i + 1}: توقيت غير صالح');
-      if (i > 0 && c.startMs < previousEnd)
+      }
+      if (i > 0 && c.startMs < previousEnd) {
         errors.add('المقطع ${i + 1}: تداخل مع السابق');
+      }
       if (c.text.trim().isEmpty) errors.add('المقطع ${i + 1}: النص فارغ');
       previousEnd = c.endMs;
     }
@@ -49,8 +51,9 @@ class MediaTranscript {
 
   static int? parseSeconds(String source) {
     final value = double.tryParse(source.trim());
-    if (value == null || !value.isFinite || value < 0 || value > 86400)
+    if (value == null || !value.isFinite || value < 0 || value > 86400) {
       return null;
+    }
     return (value * 1000).round();
   }
 }

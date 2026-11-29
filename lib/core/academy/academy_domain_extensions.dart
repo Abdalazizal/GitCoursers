@@ -23,12 +23,14 @@ class AcademyDomainExtensions {
         issues.add('field_${i}_duplicate_key');
       }
       final label = raw['label'];
-      if (label is! String || label.trim().isEmpty || label.length > 120)
+      if (label is! String || label.trim().isEmpty || label.length > 120) {
         issues.add('field_${i}_invalid_label');
+      }
       final type = raw['type'];
       if (!fieldTypes.contains(type)) issues.add('field_${i}_invalid_type');
-      if (raw['required'] != null && raw['required'] is! bool)
+      if (raw['required'] != null && raw['required'] is! bool) {
         issues.add('field_${i}_invalid_required');
+      }
       final min = raw['min'];
       final max = raw['max'];
       if ((min != null && min is! num) ||
@@ -84,10 +86,12 @@ class AcademyDomainExtensions {
           : type == 'number'
               ? (value as num).toDouble()
               : null;
-      if (size != null && field['min'] is num && size < field['min'])
+      if (size != null && field['min'] is num && size < field['min']) {
         issues.add('$key:below_min');
-      if (size != null && field['max'] is num && size > field['max'])
+      }
+      if (size != null && field['max'] is num && size > field['max']) {
         issues.add('$key:above_max');
+      }
     }
     for (final key in values.keys) {
       if (!known.contains(key)) issues.add('$key:unknown_field');
@@ -114,22 +118,27 @@ class AcademyDomainExtensions {
 
     final from = parse(start, 'visibleFrom');
     final until = parse(end, 'visibleUntil');
-    if (from != null && until != null && !from.isBefore(until))
+    if (from != null && until != null && !from.isBefore(until)) {
       issues.add('invalid_visibility_window');
+    }
     return issues;
   }
 
   static bool visibleAt(Map<String, dynamic> domain, DateTime instant) {
     if (domain['archived'] == true ||
         domain['status'] != 'published' ||
-        scheduleIssues(domain).isNotEmpty) return false;
+        scheduleIssues(domain).isNotEmpty) {
+      return false;
+    }
     final from = domain['visibleFrom'];
     final until = domain['visibleUntil'];
     final t = instant.toUtc();
-    if (from is String && t.isBefore(DateTime.parse(from).toUtc()))
+    if (from is String && t.isBefore(DateTime.parse(from).toUtc())) {
       return false;
-    if (until is String && !t.isBefore(DateTime.parse(until).toUtc()))
+    }
+    if (until is String && !t.isBefore(DateTime.parse(until).toUtc())) {
       return false;
+    }
     return true;
   }
 
@@ -158,7 +167,7 @@ class AcademyDomainExtensions {
       };
     }
     final items = decoded['domains'] as List;
-    if (items.length > 1000)
+    if (items.length > 1000) {
       return {
         'readOnly': true,
         'accepted': <Map<String, dynamic>>[],
@@ -166,6 +175,7 @@ class AcademyDomainExtensions {
           {'reason': 'batch_too_large'}
         ]
       };
+    }
     final ids = existing.map((e) => e['id']?.toString()).toSet();
     final accepted = <Map<String, dynamic>>[];
     final rejected = <Map<String, dynamic>>[];

@@ -49,27 +49,31 @@ class _TrashState
                 'list', {'days': _days, 'cursor': more ? _next : null}),
             institution.text.trim(),
             _days);
-        if (more && p.items.any((r) => _rows.any((old) => old.id == r.id)))
+        if (more && p.items.any((r) => _rows.any((old) => old.id == r.id))) {
           throw const FormatException('duplicate');
-        if (mounted && same)
+        }
+        if (mounted && same) {
           setState(() {
             if (!more) clearData();
             _rows.addAll(p.items);
             _next = p.next;
           });
+        }
       });
   Future<void> _open(AcademyReportTrashEntry r) => run(() async {
         final d = await _request('get', {'id': r.id});
         final item = AcademyReportTrashEntry.parse(
             d['item'] as Map, institution.text.trim(), _days);
-        if (item.digest != r.digest || item.id != r.id)
+        if (item.digest != r.digest || item.id != r.id) {
           throw const FormatException('changed');
+        }
         final s = AcademyReportArchiveSnapshot.parse(
             {...d, 'scope': 'institution_enterprise_report_archive'},
             institution.text.trim(),
             _days);
-        if (s.entry.id != r.id || s.entry.digest != r.snapshotDigest)
+        if (s.entry.id != r.id || s.entry.digest != r.snapshotDigest) {
           throw const FormatException('snapshot');
+        }
         if (mounted && same) setState(() => _snapshot = s);
       });
   Future<void> _change(AcademyReportTrashEntry r, String action,
@@ -104,12 +108,15 @@ class _TrashState
             'purged',
             'purge_rejected',
             'purge_cancelled'
-          ].contains(d['status'])) throw const FormatException('trash result');
-      if (mounted && same)
+          ].contains(d['status'])) {
+        throw const FormatException('trash result');
+      }
+      if (mounted && same) {
         setState(() {
           clearData();
           message = 'تم الإجراء؛ أعد تحميل السجل.';
         });
+      }
     });
   }
 

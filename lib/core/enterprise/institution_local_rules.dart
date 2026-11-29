@@ -64,8 +64,9 @@ class InstitutionLocalRules {
       if (campusId.isEmpty) problems.add('معرّف الفرع مطلوب');
       if (orgId.isEmpty) problems.add('معرّف المؤسسة المرجعية مطلوب');
       if (parentId.isNotEmpty) {
-        if (parentId == campusId)
+        if (parentId == campusId) {
           problems.add('لا يمكن جعل الفرع تابعاً لنفسه');
+        }
         final rows = store.readRecords(campuses);
         final active = <String, Map<String, dynamic>>{};
         for (final row in rows) {

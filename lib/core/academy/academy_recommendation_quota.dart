@@ -17,7 +17,9 @@ class AcademyRecommendationQuota {
         remaining != (used >= limit ? 0 : limit - used) ||
         at is! int ||
         at <= 0 ||
-        at % 86400000 != 0) throw const FormatException('recommendation quota');
+        at % 86400000 != 0) {
+      throw const FormatException('recommendation quota');
+    }
     return AcademyRecommendationQuota(used, limit, remaining, at);
   }
 }

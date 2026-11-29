@@ -59,8 +59,9 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
   Future<void> _init() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يلزم تسجيل الدخول');
+      }
       final claims = (await user.getIdTokenResult()).claims;
       final role = claims?['role'];
       if (!const {'admin', 'teacher'}.contains(role) ||
@@ -94,8 +95,9 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
   }
 
   List<String> get _statuses {
-    if (_dataset == 'assignments')
+    if (_dataset == 'assignments') {
       return ['all', 'submitted', 'returned', 'reviewed'];
+    }
     if (_dataset == 'quizzes') return ['all', 'attempted'];
     return ['all', 'requested', 'verified', 'approved', 'rejected', 'revoked'];
   }
@@ -173,7 +175,9 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
         _exporting ||
         _inst == null ||
         _unit == null ||
-        (!_hasMore && !reset)) return;
+        (!_hasMore && !reset)) {
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -296,8 +300,9 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
       if (!mounted) return;
       await _saveCsv(rows, true);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'لم يكتمل التصدير، ولم يُحفظ ملف ناقص: $e');
+      }
     } finally {
       if (mounted) setState(() => _exporting = false);
     }
@@ -331,13 +336,15 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
         result['publishedLessons'] = result['publishedLessons']! + 1;
       } else if (_dataset == 'decisions') {
         result['decisions'] = result['decisions']! + 1;
-        if (row['status'] == 'approved')
+        if (row['status'] == 'approved') {
           result['approved'] = result['approved']! + 1;
+        }
         if (row['current'] == true) result['current'] = result['current']! + 1;
       } else {
         final key = row['status']?.toString();
-        if (key != null && result.containsKey(key))
+        if (key != null && result.containsKey(key)) {
           result[key] = result[key]! + 1;
+        }
         if (row['bestPracticePercent'] is num) {
           result['practiceSum'] =
               result['practiceSum']! + (row['bestPracticePercent'] as num);
@@ -434,11 +441,12 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                     onChanged: _busy || _exporting
                         ? null
                         : (v) {
-                            if (v != null)
+                            if (v != null) {
                               setState(() {
                                 _status = v;
                                 _reset();
                               });
+                            }
                           }),
               if (_dataset == 'decisions') ...[
                 TextField(

@@ -123,9 +123,10 @@ class _ScienceLabScreenState extends State<ScienceLabScreen> {
         };
 
   void _notice(String message) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   Future<void> _save() async {
@@ -141,11 +142,12 @@ class _ScienceLabScreenState extends State<ScienceLabScreen> {
     try {
       await widget.store.writeRecordsBatch({ScienceModels.key: next},
           expectedRaw: {ScienceModels.key: rawHistory});
-      if (mounted)
+      if (mounted) {
         setState(() {
           history = next;
           rawHistory = widget.store.read(ScienceModels.key);
         });
+      }
       _notice('حُفظت التجربة الرياضية في سجلك المحلي');
     } catch (e) {
       _notice('تعذر الحفظ: $e');
@@ -175,11 +177,12 @@ class _ScienceLabScreenState extends State<ScienceLabScreen> {
     try {
       await widget.store.writeRecordsBatch({ScienceModels.key: next},
           expectedRaw: {ScienceModels.key: rawHistory});
-      if (mounted)
+      if (mounted) {
         setState(() {
           history = next;
           rawHistory = widget.store.read(ScienceModels.key);
         });
+      }
     } catch (e) {
       _notice('تعذر الحذف: $e');
     } finally {

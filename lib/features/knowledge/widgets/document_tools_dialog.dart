@@ -49,11 +49,12 @@ class _DocumentToolsDialogState extends State<DocumentToolsDialog> {
             account: account,
             child: DocumentSectionsWorkspace(
                 source: widget.source, limit: widget.limit, account: account)));
-    if (mounted && next != null)
+    if (mounted && next != null) {
       Navigator.pop(
           context,
           DocumentToolsResult(
               next, TextSelection.collapsed(offset: next.length)));
+    }
   }
 
   Future<void> tables() async {
@@ -65,11 +66,12 @@ class _DocumentToolsDialogState extends State<DocumentToolsDialog> {
             account: account,
             child: DocumentTablePicker(
                 source: widget.source, limit: widget.limit, account: account)));
-    if (mounted && next != null)
+    if (mounted && next != null) {
       Navigator.pop(
           context,
           DocumentToolsResult(
               next, TextSelection.collapsed(offset: next.length)));
+    }
   }
 
   Future<void> batchReplace() async {
@@ -81,11 +83,12 @@ class _DocumentToolsDialogState extends State<DocumentToolsDialog> {
             account: account,
             child: DocumentBatchReplaceDialog(
                 source: widget.source, limit: widget.limit)));
-    if (mounted && result != null)
+    if (mounted && result != null) {
       Navigator.pop(
           context,
           DocumentToolsResult(
               result, TextSelection.collapsed(offset: result.length)));
+    }
   }
 
   late final outline = DocumentOutline.parse(widget.source);
@@ -126,11 +129,12 @@ class _DocumentToolsDialogState extends State<DocumentToolsDialog> {
                         onPressed: () => Navigator.pop(ctx, true),
                         child: const Text('استبدال'))
                   ]));
-      if (mounted && yes == true)
+      if (mounted && yes == true) {
         Navigator.pop(
             context,
             DocumentToolsResult(
                 next, TextSelection.collapsed(offset: selectionEnd)));
+      }
     } on FormatException catch (e) {
       if (mounted) setState(() => error = e.message);
     }

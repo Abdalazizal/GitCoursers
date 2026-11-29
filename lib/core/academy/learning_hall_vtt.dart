@@ -21,8 +21,9 @@ class LearningHallVtt {
   }
 
   static List<LearningHallCue> parse(String source) {
-    if (source.length > 1024 * 1024)
+    if (source.length > 1024 * 1024) {
       throw const FormatException('Caption file too large');
+    }
     final lines = source
         .replaceFirst('\uFEFF', '')
         .replaceAll('\r\n', '\n')
@@ -40,8 +41,9 @@ class LearningHallVtt {
       final block = <String>[];
       while (i < lines.length && lines[i].trim().isNotEmpty) {
         block.add(lines[i++]);
-        if (block.length > 16)
+        if (block.length > 16) {
           throw const FormatException('Caption block too large');
+        }
       }
       if (block.isEmpty ||
           block.first.startsWith('NOTE') ||
@@ -50,14 +52,18 @@ class LearningHallVtt {
         continue;
       }
       final timingIndex = block.indexWhere((line) => line.contains(' --> '));
-      if (timingIndex < 0 || timingIndex > 1 || timingIndex + 1 >= block.length)
+      if (timingIndex < 0 ||
+          timingIndex > 1 ||
+          timingIndex + 1 >= block.length) {
         continue;
+      }
       final parts = block[timingIndex].split(' --> ');
       if (parts.length != 2) continue;
       final start = _milliseconds(parts[0]);
       final end = _milliseconds(parts[1].split(' ').first);
-      if (start == null || end == null || end <= start || end > 86400000)
+      if (start == null || end == null || end <= start || end > 86400000) {
         continue;
+      }
       final text = block
           .skip(timingIndex + 1)
           .join(' ')
@@ -66,8 +72,9 @@ class LearningHallVtt {
           .trim();
       if (text.isEmpty || text.length > 2000) continue;
       result.add(LearningHallCue(start, end, text));
-      if (result.length > 10000)
+      if (result.length > 10000) {
         throw const FormatException('Too many caption cues');
+      }
     }
     result.sort((a, b) => a.startMs.compareTo(b.startMs));
     return List.unmodifiable(result);

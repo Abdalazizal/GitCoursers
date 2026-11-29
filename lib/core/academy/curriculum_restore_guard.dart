@@ -96,8 +96,9 @@ class CurriculumRestoreGuard {
       if (row['id'] is String) reference(row['id'] as String, 'تقدم الدراسة');
     }
     for (final row in reading) {
-      if (row['id'] is String)
+      if (row['id'] is String) {
         reference(row['id'] as String, 'القراءة والملاحظات');
+      }
     }
     for (final row in attachments) {
       if (row['lessonId'] is String) {

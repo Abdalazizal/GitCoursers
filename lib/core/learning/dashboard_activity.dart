@@ -25,8 +25,9 @@ class DashboardActivity {
       final completed = DateTime.tryParse(row['completedAt']?.toString() ?? '');
       if (completed == null) continue;
       final index = _day(completed).difference(monday).inDays;
-      if (index >= 0 && index < 7 && !_day(completed).isAfter(today))
+      if (index >= 0 && index < 7 && !_day(completed).isAfter(today)) {
         counts[index]++;
+      }
     }
     return counts;
   }
@@ -76,8 +77,9 @@ class DashboardActivity {
       if (completed != null) days.add(_day(completed));
     }
     var cursor = _day(now ?? DateTime.now());
-    if (!days.contains(cursor))
+    if (!days.contains(cursor)) {
       cursor = cursor.subtract(const Duration(days: 1));
+    }
     var count = 0;
     while (days.contains(cursor)) {
       count++;

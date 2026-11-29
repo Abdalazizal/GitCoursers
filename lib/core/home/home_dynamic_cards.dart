@@ -93,14 +93,17 @@ class HomeDynamicCards {
     for (final item in raw) {
       if (item is! Map ||
           output.length >= 24 ||
-          !componentKinds.contains(item['type'])) continue;
+          !componentKinds.contains(item['type'])) {
+        continue;
+      }
       final content = item['content'];
       if (content is! String || content.length > 2000) continue;
       final isImage = item['type'] == 'image';
       final image = isImage ? StudioCardMedia.decode(item['data']) : null;
       if (isImage &&
-          (image == null || ++imageCount > StudioCardMedia.maxCardImages))
+          (image == null || ++imageCount > StudioCardMedia.maxCardImages)) {
         continue;
+      }
       final n = item['value'];
       output.add({
         'type': item['type'],
@@ -152,7 +155,9 @@ class HomeDynamicCards {
       if (label.isEmpty ||
           label.length > 36 ||
           value == null ||
-          !value.isFinite) continue;
+          !value.isFinite) {
+        continue;
+      }
       bars.add({'label': label, 'value': value.clamp(0.0, 100.0).toDouble()});
     }
     return bars;
@@ -172,8 +177,9 @@ class HomeDynamicCards {
   }
 
   static String color(Object? value, String fallback) {
-    if (value is! String || !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(value))
+    if (value is! String || !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(value)) {
       return fallback;
+    }
     return value.toUpperCase();
   }
 

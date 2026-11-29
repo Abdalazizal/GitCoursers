@@ -40,8 +40,9 @@ class _DelegationState
           'institutionId': institution.text.trim(),
           'uid': target.text.trim()
         });
-        if (data['scope'] != 'institution_report_delegation')
+        if (data['scope'] != 'institution_report_delegation') {
           throw StateError('scope');
+        }
         setState(() {
           grant = data['grant'] == null
               ? null
@@ -85,7 +86,9 @@ class _DelegationState
         health.length != healthGroups.length ||
         !health.every(healthGroups.contains) ||
         allowed.length != groups.length ||
-        !allowed.every(groups.contains)) return;
+        !allowed.every(groups.contains)) {
+      return;
+    }
     await run(() async {
       setState(clearData);
       final data = await call('foundationReportDelegation', {
@@ -100,8 +103,9 @@ class _DelegationState
         if (enable) 'archiveRead': allowArchive,
         if (enable) 'healthGroups': health
       });
-      if (data['scope'] != 'institution_report_delegation')
+      if (data['scope'] != 'institution_report_delegation') {
         throw StateError('scope');
+      }
       setState(() {
         grant = Map<String, dynamic>.from(data['grant'] as Map);
         active = data['active'] == true;

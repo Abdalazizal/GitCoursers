@@ -108,9 +108,10 @@ class _BundleCycleState
   Future<void> copy(String id) async {
     if (!same) return;
     await Clipboard.setData(ClipboardData(text: id));
-    if (mounted && same)
+    if (mounted && same) {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('تم نسخ معرف الدورة')));
+    }
   }
 
   @override

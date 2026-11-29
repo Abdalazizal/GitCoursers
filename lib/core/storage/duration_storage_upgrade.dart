@@ -50,8 +50,9 @@ class DurationStorageUpgrade {
         throw FormatException('Invalid duration collection: $key');
       }
       final records = decoded.map((item) {
-        if (item is! Map)
+        if (item is! Map) {
           throw FormatException('Invalid duration record: $key');
+        }
         return Map<String, dynamic>.from(item);
       }).toList();
       final normalized = DurationMigration.normalizeForStorage(key, records);
@@ -85,8 +86,9 @@ class DurationStorageUpgrade {
 
   static Map<String, String?> _decodeJournal(String raw) {
     final decoded = jsonDecode(raw);
-    if (decoded is! Map)
+    if (decoded is! Map) {
       throw const FormatException('Invalid duration upgrade journal');
+    }
     return decoded.map((key, value) {
       if (key is! String || (value != null && value is! String)) {
         throw const FormatException('Invalid duration upgrade journal entry');

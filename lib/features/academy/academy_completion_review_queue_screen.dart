@@ -47,8 +47,9 @@ class _ReviewQueueState extends State<AcademyCompletionReviewQueueScreen> {
     });
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('الحساب غير موثق');
+      }
       final claims = (await user.getIdTokenResult()).claims;
       if (claims?['role'] != 'admin' || claims?['institutionId'] is! String) {
         throw StateError('تحتاج إلى اعتماد مستقل وتفويض القسم');
@@ -77,8 +78,9 @@ class _ReviewQueueState extends State<AcademyCompletionReviewQueueScreen> {
         throw StateError('عدم تطابق استجابة الشعبة والدورة');
       }
       final next = map['nextCursor'];
-      if (next != null && next is! String)
+      if (next != null && next is! String) {
         throw StateError('مؤشر صفحة غير صالح');
+      }
       final incoming = <Map<String, dynamic>>[];
       for (final raw in map['items'] as List) {
         if (raw is! Map) throw StateError('سجل مراجعة غير صالح');
@@ -99,8 +101,9 @@ class _ReviewQueueState extends State<AcademyCompletionReviewQueueScreen> {
         _done = next == null;
       });
     } catch (e) {
-      if (mounted && generation == _generation)
+      if (mounted && generation == _generation) {
         setState(() => _error = 'تعذّر عرض القائمة: $e');
+      }
     } finally {
       if (mounted && generation == _generation) setState(() => _busy = false);
     }

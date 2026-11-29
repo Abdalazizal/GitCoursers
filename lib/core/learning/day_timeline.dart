@@ -32,19 +32,23 @@ class DayTimeline {
           i,
     ];
     if (matches.isEmpty) throw const FormatException('Session not found');
-    if (matches.length > 1)
+    if (matches.length > 1) {
       throw const FormatException(
           'Session is ambiguous; edit it in the planner');
+    }
     final index = matches.single;
     final session = sessions[index];
-    if (!StudyPlanner.validSession(session))
+    if (!StudyPlanner.validSession(session)) {
       throw const FormatException('Invalid session');
+    }
     final start = StudyPlanner.parseTime(session['startsAt'])!.toLocal();
     final next = start.add(Duration(minutes: steps * stepMinutes));
-    if (!_sameDay(start, next))
+    if (!_sameDay(start, next)) {
       throw const FormatException('A session cannot move to another day');
-    if (next.isBefore(now))
+    }
+    if (next.isBefore(now)) {
       throw const FormatException('A session cannot move into the past');
+    }
     final copy = sessions.map((s) => Map<String, dynamic>.from(s)).toList();
     copy[index]['startsAt'] = next.toIso8601String();
     if ((copy[index]['id']?.toString() ?? '').isEmpty) {
@@ -64,8 +68,9 @@ class DayTimeline {
   /// True when the session with [id] overlaps another valid, unfinished session on the same local day.
   static bool overlaps(List<Map<String, dynamic>> sessions, String id) {
     final target = sessions.where((s) => s['id']?.toString() == id);
-    if (target.isEmpty || !StudyPlanner.validSession(target.first))
+    if (target.isEmpty || !StudyPlanner.validSession(target.first)) {
       return false;
+    }
     final start = StudyPlanner.parseTime(target.first['startsAt'])!.toLocal();
     final end = start.add(Duration(
         seconds: StudyDuration.seconds(target.first,
@@ -73,7 +78,9 @@ class DayTimeline {
     for (final other in sessions) {
       if (other['id']?.toString() == id ||
           other['done'] == true ||
-          !StudyPlanner.validSession(other)) continue;
+          !StudyPlanner.validSession(other)) {
+        continue;
+      }
       final otherStart = StudyPlanner.parseTime(other['startsAt'])!.toLocal();
       if (!_sameDay(start, otherStart)) continue;
       final otherEnd = otherStart.add(Duration(

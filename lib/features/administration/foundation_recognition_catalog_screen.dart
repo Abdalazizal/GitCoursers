@@ -67,7 +67,7 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
   void initState() {
     super.initState();
     _auth = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _institution.clear();
@@ -77,6 +77,7 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
           _clearHistory();
           _clearBackups();
         });
+      }
     });
   }
 
@@ -90,8 +91,9 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
   Future<void> _run(bool save) async {
     if (_busy || !_same) return;
     final institution = _institution.text.trim();
-    if (institution.isEmpty || (save && institution != _loadedInstitution))
+    if (institution.isEmpty || (save && institution != _loadedInstitution)) {
       return;
+    }
     if (save) {
       final valid = _levels.isNotEmpty &&
           _levels.first['minimum'] == 0 &&
@@ -153,9 +155,10 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
             save ? 'تم حفظ السياسة وتدقيقها.' : 'تم تحميل سياسة المؤسسة.';
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message =
             'تعذر التنفيذ. تحقق من الصلاحيات والقيم الفريدة وأعد تحميل السياسة إذا تغيرت مراجعتها.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -187,8 +190,9 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
         _historyLoaded = true;
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message = 'تعذر تحميل تاريخ السياسة.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -259,10 +263,11 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
     try {
       if (action == 'create') {
         final r = await _backupCall('foundationCreateRecognitionBackup', {});
-        if (mounted && _same)
+        if (mounted && _same) {
           setState(() => _message = r['existing'] == true
               ? 'نسخة هذه المراجعة موجودة.'
               : 'تم حفظ نسخة مستقلة من سياسة المؤسسة المحفوظة.');
+        }
       } else if (action == 'preview') {
         final r = await _backupCall(
             'foundationPreviewRecognitionBackup', {'backupId': id});
@@ -321,13 +326,14 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
         });
       } else if (action == 'cleanup') {
         final r = await _backupCall('foundationCleanupRecognitionBoard', {});
-        if (mounted && _same)
+        if (mounted && _same) {
           setState(() => _message =
               'تم حذف ${r['deleted']} لقطة منتهية؛ تعذر ${r['failed']}. ${r['mayHaveMore'] == true ? 'يمكن تكرار الفحص.' : ''}');
+        }
       } else {
         final r = await _backupCall('foundationListRecognitionBackups',
             {'cursor': action == 'more' ? _backupCursor : null});
-        if (mounted && _same)
+        if (mounted && _same) {
           setState(() {
             if (action != 'more') _backups.clear();
             _backups.addAll((r['items'] as List)
@@ -335,11 +341,13 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
             _backupCursor = r['nextCursor'] as String?;
             _backupsLoaded = true;
           });
+        }
       }
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message =
             'تعذر التنفيذ؛ تحقق من الصلاحيات وسلامة النسخة، أو حدّث المراجعة الحالية.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -372,11 +380,12 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
           onChanged: _busy
               ? null
               : (v) {
-                  if (v != null)
+                  if (v != null) {
                     setState(() {
                       style['icon'] = v;
                       row['style'] = style;
                     });
+                  }
                 }),
       DropdownButtonFormField<String>(
           initialValue: style['color'] as String,
@@ -388,11 +397,12 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
           onChanged: _busy
               ? null
               : (v) {
-                  if (v != null)
+                  if (v != null) {
                     setState(() {
                       style['color'] = v;
                       row['style'] = style;
                     });
+                  }
                 }),
       if (additional.isNotEmpty)
         DropdownButtonFormField<String>(
@@ -419,11 +429,12 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
                   onChanged: _busy
                       ? null
                       : (v) {
-                          if (v != null)
+                          if (v != null) {
                             setState(() {
                               additional[i]['metric'] = v;
                               saveConditions();
                             });
+                          }
                         })),
           Expanded(
               child: TextFormField(

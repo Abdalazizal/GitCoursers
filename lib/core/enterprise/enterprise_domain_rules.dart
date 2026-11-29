@@ -62,8 +62,9 @@ class EnterpriseDomainRules {
             hi != null && initial != null && initial > hi) {
           issues.add('القيمة الافتراضية يجب أن تكون داخل مجال المتغير');
         }
-        if (step != null && step <= 0)
+        if (step != null && step <= 0) {
           issues.add('خطوة المتغير يجب أن تكون موجبة');
+        }
         break;
       case 'section_21_item_06':
         decimal('reference_value');

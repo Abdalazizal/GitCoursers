@@ -66,8 +66,9 @@ class LearningHallPdfNotes {
 
   static List<String> validate(List<Map<String, dynamic>> records) {
     final errors = <String>[];
-    if (records.length > maxRecords)
+    if (records.length > maxRecords) {
       return ['تجاوز عدد ملفات دفتر PDF الحد المسموح'];
+    }
     final ids = <String>{};
     for (final row in records) {
       final id = row['id'], lessonId = row['lessonId'], digest = row['digest'];
@@ -174,8 +175,9 @@ class LearningHallPdfNotes {
         .whereType<Map>()
         .map((x) => Map<String, dynamic>.from(x))
         .toList();
-    if (page < 0 || page >= r['pageCount'])
+    if (page < 0 || page >= r['pageCount']) {
       throw const FormatException('صفحة غير صالحة');
+    }
     final existing = marks.any((m) => m['page'] == page);
     final next = {
       ...r,
@@ -230,8 +232,9 @@ class LearningHallPdfNotes {
           ? {...m, 'archived': archived, 'updatedAt': stamp}
           : m;
     }).toList();
-    if (!entries.any((m) => m['id'] == id))
+    if (!entries.any((m) => m['id'] == id)) {
       throw StateError('ملاحظة غير موجودة');
+    }
     final next = {...r, 'notes': entries, 'updatedAt': stamp};
     final err = validate([next]);
     if (err.isNotEmpty) throw FormatException(err.first);

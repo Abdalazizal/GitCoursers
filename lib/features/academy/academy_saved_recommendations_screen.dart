@@ -44,8 +44,9 @@ class _SavedState
       });
   Future<void> _clear() async {
     if (await confirm(
-        'حذف نتائج الجولة المحفوظة نهائيًا؟ يجب أن تكون الجولة منتهية أو ملغاة. لن تتغير التسجيلات أو الدرجات.'))
+        'حذف نتائج الجولة المحفوظة نهائيًا؟ يجب أن تكون الجولة منتهية أو ملغاة. لن تتغير التسجيلات أو الدرجات.')) {
       await _request('clear');
+    }
   }
 
   Future<void> _archive() async {
@@ -53,11 +54,14 @@ class _SavedState
     if (snapshot == null ||
         !await confirm(
             'حفظ نسخة من الجولة المنتهية؟ ستنتهي صلاحيتها في تاريخ النتائج الأصلي.') ||
-        _data?.snapshot != snapshot) return;
+        _data?.snapshot != snapshot) {
+      return;
+    }
     await run(() async {
       await AcademyRecommendationArchiveCloud(cloud).save(snapshot);
-      if (mounted && same)
+      if (mounted && same) {
         setState(() => _notice = 'تم حفظ الجولة في الأرشيف.');
+      }
     });
   }
 

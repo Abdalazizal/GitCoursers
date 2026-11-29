@@ -67,11 +67,12 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
         });
       }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           error = '$e';
           busy = false;
         });
+      }
     }
   }
 

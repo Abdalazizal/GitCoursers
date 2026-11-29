@@ -34,8 +34,9 @@ class LibraryCatalog {
     final output = <String>[];
     for (final raw in input) {
       final tag = raw.trim();
-      if (tag.isNotEmpty && seen.add(SectionRecords.normalized(tag)))
+      if (tag.isNotEmpty && seen.add(SectionRecords.normalized(tag))) {
         output.add(tag);
+      }
     }
     return output;
   }
@@ -108,8 +109,9 @@ class LibraryCatalog {
 
   static Map<String, dynamic> setProgress(Map<String, dynamic> old, int value,
       {DateTime? now}) {
-    if (value < 0 || value > 100)
+    if (value < 0 || value > 100) {
       throw const FormatException('نسبة القراءة خارج المجال');
+    }
     final updated = <String, dynamic>{
       ...old,
       'progress': value,
@@ -224,10 +226,12 @@ class LibraryCatalog {
           (row['title'] as String).length > 200) {
         errors.add('عنوان مادة غير صالح: $id');
       }
-      if (!types.containsKey(row['type']))
+      if (!types.containsKey(row['type'])) {
         errors.add('نوع مادة غير معروف: $id');
-      if (!licenses.containsKey(row['license']))
+      }
+      if (!licenses.containsKey(row['license'])) {
         errors.add('حالة ترخيص غير معروفة: $id');
+      }
       for (final field in ['author', 'description', 'text', 'collection']) {
         if (row[field] is! String) errors.add('حقل غير صالح $field: $id');
       }
@@ -278,8 +282,9 @@ class LibraryCatalog {
   static List<String> validateAnnotations(
       List<Map<String, dynamic>> annotations,
       {List<Map<String, dynamic>>? items}) {
-    if (annotations.length > maxAnnotations)
+    if (annotations.length > maxAnnotations) {
       return ['عدد التعليقات يتجاوز الحد'];
+    }
     final errors = <String>[];
     final seen = <String>{};
     final itemIds = items?.map((e) => e['id']).toSet();
@@ -356,10 +361,12 @@ class LibraryCatalog {
       return SectionRecords.normalized(searchable).contains(needle);
     }).toList();
     found.sort((a, b) {
-      if (sort == 'title')
+      if (sort == 'title') {
         return (a['title'] as String).compareTo(b['title'] as String);
-      if (sort == 'progress')
+      }
+      if (sort == 'progress') {
         return (b['progress'] as int).compareTo(a['progress'] as int);
+      }
       return (b['updatedAt'] as String).compareTo(a['updatedAt'] as String);
     });
     return found;

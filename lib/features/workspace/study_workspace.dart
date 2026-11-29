@@ -178,9 +178,10 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
   int get pendingTasks =>
       data['stage3_tasks']!.where((e) => e['done'] != true).length;
   void _notify(String message) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   void _openDueReview() {
@@ -551,9 +552,10 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
         DateTime.now().add(Duration(days: next)).toIso8601String();
     item['reviews'] = ((item['reviews'] as num?)?.toInt() ?? 0) + 1;
     await _persist(c);
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('المراجعة التالية بعد $next يوم')));
+    }
   }
 
   void _showAnswer(Map<String, dynamic> item, int index) {
@@ -806,7 +808,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
               await workspaceBackupPassword(context, creating: true);
           if (password == null ||
               !mounted ||
-              widget.store.activeAccount != account) return;
+              widget.store.activeAccount != account) {
+            return;
+          }
           output =
               await WorkspaceBackupCipher.encrypt(payload, password, account);
           if (!mounted || widget.store.activeAccount != account) return;
@@ -853,8 +857,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (_) {
-      if (mounted && widget.store.activeAccount == account)
+      if (mounted && widget.store.activeAccount == account) {
         _notify('تعذر إنشاء نسخة كاملة؛ لم تُصدر بيانات ناقصة.');
+      }
     }
   }
 
@@ -909,8 +914,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                       child: const Text('استيراد النص'))
                 ]));
     controller.dispose();
-    if (payload == null || !mounted || widget.store.activeAccount != account)
+    if (payload == null || !mounted || widget.store.activeAccount != account) {
       return;
+    }
     try {
       final envelope = jsonDecode(payload);
       if (envelope is Map &&
@@ -919,7 +925,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
             await workspaceBackupPassword(context, creating: false);
         if (password == null ||
             !mounted ||
-            widget.store.activeAccount != account) return;
+            widget.store.activeAccount != account) {
+          return;
+        }
         payload =
             await WorkspaceBackupCipher.decrypt(payload, password, account);
         if (!mounted || widget.store.activeAccount != account) return;
@@ -979,21 +987,24 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
       if (replacement.containsKey('stage3_media_projects')) {
         for (final project in replacement['stage3_media_projects']!) {
           final raw = project['cues'];
-          if (raw is! List)
+          if (raw is! List) {
             throw const FormatException('مقاطع الوسائط غير صالحة');
+          }
           final cues = raw
               .map((e) =>
                   TranscriptCue.fromJson(Map<String, dynamic>.from(e as Map)))
               .toList();
-          if (MediaTranscript.validate(cues).isNotEmpty)
+          if (MediaTranscript.validate(cues).isNotEmpty) {
             throw const FormatException('توقيت الوسائط غير صالح');
+          }
         }
       }
       if (replacement.containsKey(LessonProgress.key)) {
         final progressIssues =
             LessonProgress.validate(replacement[LessonProgress.key]!);
-        if (progressIssues.isNotEmpty)
+        if (progressIssues.isNotEmpty) {
           throw FormatException(progressIssues.first);
+        }
       }
       if (replacement.containsKey(LearningGraph.key)) {
         final issues = LearningGraph.validate(replacement[LearningGraph.key]!);
@@ -1108,7 +1119,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                   ]));
       if (confirmed != true ||
           !mounted ||
-          widget.store.activeAccount != account) return;
+          widget.store.activeAccount != account) {
+        return;
+      }
       await widget.store.writeRecordsBatch(writable,
           expectedRaw: previous, guardAccount: true, expectedAccount: account);
       if (!mounted || widget.store.activeAccount != account) return;
@@ -1117,9 +1130,10 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
       }
       if (mounted) setState(() {});
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('نسخة غير صالحة أو غير متوافقة')));
+      }
     }
   }
 
@@ -1355,11 +1369,12 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                         MaterialPageRoute<void>(
                             builder: (_) =>
                                 BookPublishingStudio(store: widget.store)));
-                    if (mounted)
+                    if (mounted) {
                       setState(() {
                         data['stage3_restored_books'] =
                             _safeRead('stage3_restored_books');
                       });
+                    }
                   },
                   icon: const Icon(Icons.auto_stories),
                   label: const Text('استوديو نشر الكتب V3.10')),

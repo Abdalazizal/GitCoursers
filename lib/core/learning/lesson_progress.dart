@@ -44,8 +44,9 @@ class LessonProgress {
             if (previousTo != null && event['from'] != previousTo) {
               errors.add('سلسلة انتقالات غير متصلة: $id');
             }
-            if (event['from'] == event['to'])
+            if (event['from'] == event['to']) {
               errors.add('انتقال بلا تغيير: $id');
+            }
             previousTo = event['to'] as int;
           }
           if (event is! Map ||
@@ -77,8 +78,9 @@ class LessonProgress {
   /// Saving it does not change updatedAt, so browsing a lesson never counts as new activity.
   static List<Map<String, dynamic>> setPosition(
       List<Map<String, dynamic>> records, String id, int percent) {
-    if (percent < 0 || percent > 100)
+    if (percent < 0 || percent > 100) {
       throw const FormatException('Position must be 0-100');
+    }
     final index = records.indexWhere((r) => r['id'] == id);
     if (index < 0 || records[index]['status'] != 1) {
       throw const FormatException(
@@ -96,8 +98,9 @@ class LessonProgress {
       throw const FormatException('Invalid progress update');
     }
     final at = (now ?? DateTime.now()).toUtc().toIso8601String();
-    if (validate(records).isNotEmpty)
+    if (validate(records).isNotEmpty) {
       throw const FormatException('Invalid existing progress');
+    }
     final next = records.map((r) => Map<String, dynamic>.from(r)).toList();
     final index = next.indexWhere((r) => r['id'] == id);
     // Repeated status writes are idempotent: they do not fabricate activity.

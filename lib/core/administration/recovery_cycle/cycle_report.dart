@@ -36,8 +36,9 @@ class RecoveryCycleReport {
     if (bytes.length > maxBytes ||
         !RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(institution) ||
         RegExp(r'^__.*__$').hasMatch(institution) ||
-        !RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$').hasMatch(source))
+        !RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$').hasMatch(source)) {
       throw const FormatException('invalid report scope');
+    }
     final d = jsonDecode(utf8.decode(bytes));
     const keys = [
       'scope',
@@ -70,16 +71,20 @@ class RecoveryCycleReport {
         !ReplicaEntry.hex.hasMatch(d['approval'] as String) ||
         !const ['failed', 'verified', 'review_required']
             .contains(d['status']) ||
-        !stages.contains(d['stage']))
+        !stages.contains(d['stage'])) {
       throw const FormatException('invalid cycle report');
+    }
     DateTime date(String key) {
       final v = d[key];
       if (v is! String ||
-          !RegExp(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$').hasMatch(v))
+          !RegExp(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$')
+              .hasMatch(v)) {
         throw const FormatException('invalid clock');
+      }
       final parsed = DateTime.tryParse(v);
-      if (parsed == null || parsed.toIso8601String() != v)
+      if (parsed == null || parsed.toIso8601String() != v) {
         throw const FormatException('invalid clock');
+      }
       return parsed;
     }
 
@@ -111,8 +116,9 @@ class RecoveryCycleReport {
         (index != 4 && coverage != null) ||
         (index == 4 &&
             ((status == 'review_required') !=
-                (p!.hold || s!.hold || coverage!.requiresReview))))
+                (p!.hold || s!.hold || coverage!.requiresReview)))) {
       throw const FormatException('inconsistent cycle stages');
+    }
     return RecoveryCycleReport(
         runId: d['runId'] as String,
         approval: d['approval'] as String,

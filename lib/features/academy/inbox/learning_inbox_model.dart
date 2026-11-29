@@ -83,8 +83,9 @@ class LearningInboxCounts {
         consistent = data['consistent'] as bool {
     if (data['scope'] != learningInboxScope ||
         [total, unread, read].any((v) => v < 0) ||
-        consistent != (total == unread + read))
+        consistent != (total == unread + read)) {
       throw const FormatException('invalid inbox counts');
+    }
   }
   final int total, unread, read;
   final bool consistent;

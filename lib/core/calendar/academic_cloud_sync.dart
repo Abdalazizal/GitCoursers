@@ -62,8 +62,9 @@ class AcademicCloudSync {
     if (userId == null) throw StateError('المزامنة تتطلب تسجيل الدخول');
     if (_applying) return;
     final rows = store.readRecords(AcademicCalendar.key);
-    if (AcademicCalendar.validate(rows).isNotEmpty)
+    if (AcademicCalendar.validate(rows).isNotEmpty) {
       throw const FormatException('بيانات المواعيد غير سليمة');
+    }
     _writing = true;
     try {
       await _document.set(

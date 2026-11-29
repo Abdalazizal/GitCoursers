@@ -35,12 +35,13 @@ class _AssistantControlState extends State<FoundationAssistantControlScreen> {
   void initState() {
     super.initState();
     _sub = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _clear();
           _institution.clear();
         });
+      }
     });
   }
 
@@ -120,8 +121,9 @@ class _AssistantControlState extends State<FoundationAssistantControlScreen> {
         if (revision == null ||
             revision < 1 ||
             _history == null ||
-            (_history!['policy'] as Map)['revision'] != revision)
+            (_history!['policy'] as Map)['revision'] != revision) {
           throw const FormatException();
+        }
         name = 'foundationRestoreAssistantPolicy';
         data.addAll({
           'expectedRevision': _policy!.revision,
@@ -157,9 +159,10 @@ class _AssistantControlState extends State<FoundationAssistantControlScreen> {
         _message = 'تم تنفيذ الطلب.';
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message =
             'تعذر تنفيذ العملية. أعد تحميل السياسة وتحقق من الصلاحيات.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

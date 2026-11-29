@@ -88,7 +88,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     if (error != null ||
         busy ||
         (expectedAccount != null &&
-            widget.store.activeAccount != expectedAccount)) return false;
+            widget.store.activeAccount != expectedAccount)) {
+      return false;
+    }
     if (!StudioCardMedia.withinBudget(next['dynamicCards'])) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
@@ -558,9 +560,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                   context: dialog,
                                   initialTime: TimeOfDay(
                                       hour: start ~/ 60, minute: start % 60));
-                              if (time != null)
+                              if (time != null) {
                                 update(
                                     () => start = time.hour * 60 + time.minute);
+                              }
                             },
                             child: const Text('اختيار وقت البداية')),
                         Text(
@@ -572,9 +575,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                   initialTime: TimeOfDay(
                                       hour: (end ~/ 60).clamp(0, 23),
                                       minute: end % 60));
-                              if (time != null)
+                              if (time != null) {
                                 update(
                                     () => end = time.hour * 60 + time.minute);
+                              }
                             },
                             child: const Text('اختيار وقت النهاية')),
                         if (selected.isEmpty ||
@@ -1148,8 +1152,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                     child: const Text('إخفاء البطاقات')),
               ],
             ));
-    if (approved == true && mounted)
+    if (approved == true && mounted) {
       await _save({...prefs, 'layoutCards': <String>[]});
+    }
   }
 
   Future<void> _editCustomCard(String id) async {
@@ -1197,8 +1202,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                         child: Text('اقتباس ملهم')),
                                   ],
                                   onChanged: (value) {
-                                    if (value != null)
+                                    if (value != null) {
                                       refresh(() => kind = value);
+                                    }
                                   }),
                               const SizedBox(height: 10),
                               TextField(
@@ -1590,8 +1596,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                 value: h, child: Text('$h:00'))
                                         ],
                                         onChanged: (v) {
-                                          if (v != null)
+                                          if (v != null) {
                                             refresh(() => startHour = v);
+                                          }
                                         })),
                                 const SizedBox(width: 12),
                                 Expanded(
@@ -1605,8 +1612,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                 value: h, child: Text('$h:00'))
                                         ],
                                         onChanged: (v) {
-                                          if (v != null)
+                                          if (v != null) {
                                             refresh(() => endHour = v);
+                                          }
                                         }))
                               ]),
                               const SizedBox(height: 8),
@@ -1622,8 +1630,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                 value: m, child: Text('$m'))
                                         ],
                                         onChanged: (v) {
-                                          if (v != null)
+                                          if (v != null) {
                                             refresh(() => startMinute = v);
+                                          }
                                         })),
                                 const SizedBox(width: 8),
                                 Expanded(
@@ -1637,8 +1646,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                 value: m, child: Text('$m'))
                                         ],
                                         onChanged: (v) {
-                                          if (v != null)
+                                          if (v != null) {
                                             refresh(() => endMinute = v);
+                                          }
                                         }))
                               ]),
                               const SizedBox(height: 8),
@@ -1709,8 +1719,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                         child: Text('عند وجود نتائج اختبارات')),
                                   ],
                                   onChanged: (v) {
-                                    if (v != null)
+                                    if (v != null) {
                                       refresh(() => cardContext = v);
+                                    }
                                   }),
                               const SizedBox(height: 8),
                               const Text('أيام الظهور'),
@@ -2006,8 +2017,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                         child: Text('ثلاثة أعمدة متجاوبة')),
                                   ],
                                   onChanged: (value) {
-                                    if (value != null)
+                                    if (value != null) {
                                       refresh(() => componentLayout = value);
+                                    }
                                   }),
                               const SizedBox(height: 8),
                               const SizedBox(height: 10),
@@ -2029,8 +2041,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                         child: Text('الكمبيوتر'))
                                   ],
                                   onChanged: (v) {
-                                    if (v != null)
+                                    if (v != null) {
                                       refresh(() => canvasDevice = v);
+                                    }
                                   }),
                               SwitchListTile(
                                   dense: true,
@@ -2183,10 +2196,11 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                               child: Text(type))
                                                       ],
                                                       onChanged: (v) {
-                                                        if (v != null)
+                                                        if (v != null) {
                                                           refresh(() =>
                                                               draftComponents[i]
                                                                   ['type'] = v);
+                                                        }
                                                       })),
                                               IconButton(
                                                   tooltip: 'أعلى',
@@ -2327,7 +2341,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                                   withData:
                                                                       true);
                                                       if (result == null ||
-                                                          !ctx.mounted) return;
+                                                          !ctx.mounted) {
+                                                        return;
+                                                      }
                                                       final bytes = result
                                                           .files.single.bytes;
                                                       final encoded = bytes ==
@@ -2412,7 +2428,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                                           'إلغاء'))
                                                                 ]));
                                                     if (chosen == null ||
-                                                        !ctx.mounted) return;
+                                                        !ctx.mounted) {
+                                                      return;
+                                                    }
                                                     try {
                                                       final bytes =
                                                           await StudioMediaLibrary(
@@ -2422,14 +2440,16 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                       final encoded =
                                                           StudioCardMedia
                                                               .encode(bytes);
-                                                      if (encoded == null)
+                                                      if (encoded == null) {
                                                         throw const FormatException(
                                                             'صورة غير مدعومة');
-                                                      if (ctx.mounted)
+                                                      }
+                                                      if (ctx.mounted) {
                                                         refresh(() =>
                                                             draftComponents[i]
                                                                     ['data'] =
                                                                 encoded);
+                                                      }
                                                     } catch (_) {
                                                       _studioMessage(
                                                           'تعذر تحميل الصورة من المكتبة المحلية.');
@@ -2563,10 +2583,11 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                           'الدورات النشطة')),
                                                 ],
                                                 onChanged: (v) {
-                                                  if (v != null)
+                                                  if (v != null) {
                                                     refresh(() =>
                                                         draftComponents[i]
                                                             ['source'] = v);
+                                                  }
                                                 },
                                               ),
                                             ],
@@ -2611,10 +2632,11 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                           'متوسط نتائج الاختبارات')),
                                                 ],
                                                 onChanged: (v) {
-                                                  if (v != null)
+                                                  if (v != null) {
                                                     refresh(() =>
                                                         draftComponents[i]
                                                             ['source'] = v);
+                                                  }
                                                 },
                                               ),
                                             const SizedBox(height: 6),
@@ -4644,7 +4666,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                       a < 0 ||
                       a >= visible.length ||
                       b < 0 ||
-                      b >= visible.length) return;
+                      b >= visible.length) {
+                    return;
+                  }
                   _save({
                     ...prefs,
                     'layoutCards': HomeLayout.reorderAdjusted(visible, a, b)

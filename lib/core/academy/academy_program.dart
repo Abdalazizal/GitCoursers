@@ -23,8 +23,9 @@ class AcademyProgram {
     for (final value in raw) {
       if (value is! String) continue;
       final text = value.trim();
-      if (text.isEmpty || text.length > maxNameLength || out.contains(text))
+      if (text.isEmpty || text.length > maxNameLength || out.contains(text)) {
         continue;
+      }
       out.add(text);
       if (out.length == maxInstructors) break;
     }
@@ -35,8 +36,9 @@ class AcademyProgram {
   /// Missing values remain valid for older draft curriculum records.
   static bool validDate(Object? raw) {
     if (raw == null || raw == '') return true;
-    if (raw is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(raw))
+    if (raw is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(raw)) {
       return false;
+    }
     final year = int.parse(raw.substring(0, 4));
     final month = int.parse(raw.substring(5, 7));
     final day = int.parse(raw.substring(8, 10));
@@ -148,8 +150,9 @@ class AcademyProgram {
     if (threshold == null) return 'حدد نسبة الإتمام أولاً';
     if (certificateTitle.trim().isEmpty) return 'لم يُحدد عنوان الشهادة';
     final percent = progress['percent'] ?? 0;
-    if (percent < threshold)
+    if (percent < threshold) {
       return 'لم يصل إلى نسبة الإتمام بعد: $percent% من $threshold%';
+    }
     return 'مؤهل للشهادة: $percent%';
   }
 

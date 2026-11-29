@@ -22,8 +22,9 @@ class AcademyRecommendationPolicyRevision {
         reason.trim().length < 12 ||
         reason.length > 500 ||
         digest is! String ||
-        !RegExp(r'^[0-9a-f]{64}$').hasMatch(digest))
+        !RegExp(r'^[0-9a-f]{64}$').hasMatch(digest)) {
       throw const FormatException('policy revision');
+    }
     return AcademyRecommendationPolicyRevision(p, at, actor, reason, digest);
   }
 }

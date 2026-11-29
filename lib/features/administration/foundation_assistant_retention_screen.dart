@@ -32,7 +32,7 @@ class _RetentionState extends State<FoundationAssistantRetentionScreen> {
   void initState() {
     super.initState();
     _subscription = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _preview = null;
@@ -40,6 +40,7 @@ class _RetentionState extends State<FoundationAssistantRetentionScreen> {
           _reason.clear();
           _message = null;
         });
+      }
     });
   }
 
@@ -83,7 +84,9 @@ class _RetentionState extends State<FoundationAssistantRetentionScreen> {
           _busy ||
           _institution.text.trim() != id ||
           _collection != collection ||
-          !identical(_preview, preview)) return;
+          !identical(_preview, preview)) {
+        return;
+      }
     }
     setState(() {
       _busy = true;
@@ -102,7 +105,9 @@ class _RetentionState extends State<FoundationAssistantRetentionScreen> {
       if (!mounted ||
           !_same ||
           _institution.text.trim() != id ||
-          _collection != collection) return;
+          _collection != collection) {
+        return;
+      }
       setState(() {
         if (!remove) _preview = r;
         _message = remove
@@ -110,9 +115,10 @@ class _RetentionState extends State<FoundationAssistantRetentionScreen> {
             : null;
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(
             () => _message = 'تعذرت العملية أو تغيرت المعاينة. أعد تحميلها.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

@@ -29,7 +29,9 @@ class AssessmentTrends {
           recalled == null ||
           total <= 0 ||
           recalled < 0 ||
-          recalled > total) continue;
+          recalled > total) {
+        continue;
+      }
       points.add({
         'date': date,
         'total': total,

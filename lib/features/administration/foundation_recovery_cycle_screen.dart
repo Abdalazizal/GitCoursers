@@ -55,11 +55,12 @@ class _CycleState
             active: active);
         if (picked == null || !active()) return;
         final parsed = RecoveryCycleTimeline.parse(picked, inst, source);
-        if (mounted && same)
+        if (mounted && same) {
           setState(() {
             timeline = parsed;
             report = parsed.rows.first;
           });
+        }
       });
   Future<void> export() => run(() async {
         final t = timeline;

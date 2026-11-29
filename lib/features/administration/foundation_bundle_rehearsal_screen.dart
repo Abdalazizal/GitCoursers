@@ -41,9 +41,10 @@ class _RehearsalState
             maxBytes: BundleRehearsalReport.maxBytes, active: active);
         if (files == null || !active()) return;
         final parsed = BundleRehearsalReport.parse(files.single, i, s, t);
-        if (parsed.preview != preview)
+        if (parsed.preview != preview) {
           throw const FormatException('wrong report');
-        if (active())
+        }
+        if (active()) {
           setState(() {
             if (preview) {
               plan = parsed;
@@ -51,6 +52,7 @@ class _RehearsalState
               result = parsed;
             }
           });
+        }
       });
   Widget details(BundleRehearsalReport r) => Card(
       child: Padding(

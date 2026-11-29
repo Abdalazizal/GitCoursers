@@ -22,13 +22,14 @@ class _DirectoryState extends State<KnowledgeShareDirectoryDialog> {
   void initState() {
     super.initState();
     accountChanges = FirebaseAuth.instance.authStateChanges().listen((user) {
-      if (mounted && user?.uid != widget.client.uid)
+      if (mounted && user?.uid != widget.client.uid) {
         setState(() {
           invalid = true;
           rows.clear();
           cursor = null;
           error = null;
         });
+      }
     });
     _load();
   }
@@ -108,9 +109,10 @@ class _DirectoryState extends State<KnowledgeShareDirectoryDialog> {
                             onTap: item['revoked'] == true
                                 ? null
                                 : () {
-                                    if (active)
+                                    if (active) {
                                       Navigator.pop(
                                           context, item['id'] as String);
+                                    }
                                   }),
                       if (loaded && rows.isEmpty && cursor == null)
                         const ListTile(title: Text('لا توجد مشاركات.')),

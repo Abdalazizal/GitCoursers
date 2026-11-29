@@ -59,8 +59,9 @@ class AcademyDomainSchemaEditor {
 
   static List<Map<String, dynamic>> remove(List<Map<String, dynamic>> fields,
       int index, List<Map<String, dynamic>> nodes) {
-    if (index < 0 || index >= fields.length)
+    if (index < 0 || index >= fields.length) {
       throw RangeError.index(index, fields);
+    }
     final next = [
       for (var i = 0; i < fields.length; i++)
         if (i != index) Map<String, dynamic>.from(fields[i])

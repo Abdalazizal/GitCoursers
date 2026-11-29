@@ -154,19 +154,23 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
   }
 
   String? _issue() {
-    if (_title.text.trim().isEmpty || _title.text.trim().length > 240)
+    if (_title.text.trim().isEmpty || _title.text.trim().length > 240) {
       return 'أدخل عنوان الاختبار في حدود 240 حرفًا.';
-    if (_cohort == null || _course == null)
+    }
+    if (_cohort == null || _course == null) {
       return 'اختر الشعبة المرتبطة بالمقرر.';
+    }
     if (_room == null) return 'اختر قاعة الاختبار.';
-    if (_proctors.isEmpty || _proctors.length > 20)
+    if (_proctors.isEmpty || _proctors.length > 20) {
       return 'اختر من مراقب واحد إلى عشرين مراقبًا.';
+    }
     final duration = _end.difference(_start);
     if (duration <= Duration.zero || duration > const Duration(days: 1)) {
       return 'اجعل النهاية بعد البداية، ومدة الاختبار في حدود 24 ساعة.';
     }
-    if (_questions.isEmpty || _questions.length > 200)
+    if (_questions.isEmpty || _questions.length > 200) {
       return 'أضف من سؤال واحد إلى 200 سؤال.';
+    }
     final ids = <String>{};
     for (var i = 0; i < _questions.length; i++) {
       final q = _questions[i];
@@ -174,12 +178,14 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
       final problem = examQuestionIssue(q);
       if (problem != null) return 'السؤال ${i + 1} • $problem';
     }
-    if (_linkedOutcomes.isEmpty)
+    if (_linkedOutcomes.isEmpty) {
       return 'اربط سؤالًا واحدًا على الأقل بناتج تعلم.';
+    }
     if (_maxPoints > 10000) return 'الحد الأعلى لمجموع درجات الاختبار 10000.';
     final pass = parseExamPoints(_pass.text);
-    if (pass == null || pass < 0 || pass > _maxPoints)
+    if (pass == null || pass < 0 || pass > _maxPoints) {
       return 'حدد درجة اجتياز من صفر إلى $_maxPoints.';
+    }
     return null;
   }
 
@@ -343,7 +349,9 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
         slot == null ||
         _stale ||
         _cohort != cohort ||
-        slot['cohortId'] != cohort) return;
+        slot['cohortId'] != cohort) {
+      return;
+    }
     _change(() {
       _start = DateTime.parse(slot['startAt'] as String).toLocal();
       _end = DateTime.parse(slot['endAt'] as String).toLocal();
@@ -662,9 +670,10 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
                         onChanged: _stale
                             ? null
                             : (value) {
-                                if (value != null)
+                                if (value != null) {
                                   _change(() =>
                                       _answerKeys[q['id'] as String] = value);
+                                }
                               }),
                   Wrap(spacing: 4, children: [
                     IconButton(

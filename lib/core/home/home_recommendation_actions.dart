@@ -50,14 +50,16 @@ class HomeRecommendationActions {
       {required Map<String, dynamic> row,
       required DateTime now,
       DateTime? scheduledAt}) {
-    if (row['type'] != 'lesson')
+    if (row['type'] != 'lesson') {
       throw const FormatException('لا يُقبل هذا النوع من الاقتراح هنا');
+    }
     final lessonId = row['id']?.toString() ?? '';
     if (lessonId.isEmpty) throw const FormatException('اقتراح بلا مرجع درس');
     final exists =
         plan.any((t) => t['nodeId'] == lessonId && t['done'] != true);
-    if (exists)
+    if (exists) {
       throw const FormatException('هذا الدرس موجود في خطتك غير المكتملة');
+    }
     final rawMinutes = row['minutes'];
     final rawSeconds = row['durationSeconds'];
     final seconds = rawSeconds is int && rawSeconds > 0
@@ -126,12 +128,15 @@ class HomeRecommendationActions {
       String priority = 'all',
       required List<Map<String, dynamic>> plan,
       required List<Map<String, dynamic>> nodes}) {
-    if (!priorities.containsKey(priority))
+    if (!priorities.containsKey(priority)) {
       throw ArgumentError('Unknown priority');
+    }
     return rows.where((row) {
       if (type != 'all' && row['type'] != type) return false;
       if (subject != null &&
-          subjectOf(row, plan: plan, nodes: nodes) != subject) return false;
+          subjectOf(row, plan: plan, nodes: nodes) != subject) {
+        return false;
+      }
       if (priority == 'all') return true;
       final score = row['score'] is int ? row['score'] as int : 0;
       return switch (priority) {
@@ -181,10 +186,12 @@ class HomeRecommendationActions {
   static List<Map<String, dynamic>> acceptedInPeriod(
       List<Map<String, dynamic>> plan, String period, DateTime now,
       {String status = 'all'}) {
-    if (!HomeActivityView.periods.containsKey(period))
+    if (!HomeActivityView.periods.containsKey(period)) {
       throw ArgumentError('Unknown period');
-    if (!acceptedStatuses.containsKey(status))
+    }
+    if (!acceptedStatuses.containsKey(status)) {
       throw ArgumentError('Unknown status');
+    }
     final records = acceptedRecords(plan, completedOnly: status == 'completed')
         .where((r) => status != 'open' || r['done'] != true)
         .toList();

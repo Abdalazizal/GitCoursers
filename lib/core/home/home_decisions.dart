@@ -89,8 +89,9 @@ class HomeDecisions {
     for (final t in tasks) {
       if (t['done'] == true) continue;
       final date = HomeHub.validDate(t['date']);
-      if (date == null || date.isAfter(end))
+      if (date == null || date.isAfter(end)) {
         continue; // Overdue tasks count too.
+      }
       final estimate = StudyDuration.seconds(t);
       if (estimate <= 0 || estimate > 28800) continue;
       requiredSeconds += estimate;

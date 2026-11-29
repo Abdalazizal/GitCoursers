@@ -170,8 +170,9 @@ class _CourseDirectoryViewState extends State<_CourseDirectoryView> {
         _hasMore = page.docs.length == pageSize;
       });
     } catch (error) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر تحميل الدورات المنشورة: $error');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }

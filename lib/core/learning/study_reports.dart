@@ -15,8 +15,9 @@ class StudyReports {
       final repeat = session['repeat']?.toString() ?? 'none';
       if (repeat != 'daily' && repeat != 'weekly') {
         final date = StudyPlanner.parseTime(session['startsAt']);
-        if (date == null || date.isBefore(from) || date.isAfter(until))
+        if (date == null || date.isBefore(from) || date.isAfter(until)) {
           continue;
+        }
         if (session['done'] == true) completed++;
         if (session['cancelled'] == true) cancelled++;
       }

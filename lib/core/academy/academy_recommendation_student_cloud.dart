@@ -15,7 +15,9 @@ class AcademyRecommendationStudentCloud {
         (await FirebaseAuth.instance.currentUser!.getIdTokenResult()).claims;
     if (!same ||
         claims?['institutionId'] != institutionId ||
-        claims?['role'] != 'student') throw StateError('scope');
+        claims?['role'] != 'student') {
+      throw StateError('scope');
+    }
     final r = await FirebaseFunctions.instanceFor(region: 'us-central1')
         .sessionCallable(name,
             options:

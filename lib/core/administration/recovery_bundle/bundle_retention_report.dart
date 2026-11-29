@@ -25,8 +25,9 @@ class BundleRetentionRow {
           'bytes',
           'decision'
         }) ||
-        !labels.containsKey(raw['decision']))
+        !labels.containsKey(raw['decision'])) {
       throw const FormatException('Retention row');
+    }
     return BundleRetentionRow(
         BundleReportContract.run(raw['runId']),
         BundleReportContract.hash(raw['fingerprint']),
@@ -109,8 +110,9 @@ class BundleRetentionReport {
         why is! List ||
         why.any((x) => !reasonLabels.containsKey(x)) ||
         why.toSet().length != why.length ||
-        r['datesAuthenticated'] != false)
+        r['datesAuthenticated'] != false) {
       throw const FormatException('Retention contract');
+    }
     final minDistinct = BundleReportContract.count(p['minDistinct'], 2, 20),
         minRuns = BundleReportContract.count(p['minRuns'], minDistinct, 20),
         minDays = BundleReportContract.count(p['minDays'], 1, 3650),
@@ -131,23 +133,26 @@ class BundleRetentionReport {
             candidates ||
         ((catalog == 0 || catalog > 20)
             ? (matched != 0 || unmatched != 0 || !hold)
-            : matched + unmatched != catalog))
+            : matched + unmatched != catalog)) {
       throw const FormatException('Retention totals');
+    }
     if (!hold &&
         (invalid != 0 ||
             unmatched != 0 ||
             distinct < minDistinct ||
             matched < minRuns ||
-            rows.any((x) => x.finished.isAfter(checked))))
+            rows.any((x) => x.finished.isAfter(checked)))) {
       throw const FormatException('Retention safeguards');
+    }
     final seen = <String>{};
     for (var i = 0; i < rows.length; i++) {
       final x = rows[i];
       if (i > 0 &&
           (x.finished.isAfter(rows[i - 1].finished) ||
               (x.finished == rows[i - 1].finished &&
-                  x.runId.compareTo(rows[i - 1].runId) < 0)))
+                  x.runId.compareTo(rows[i - 1].runId) < 0))) {
         throw const FormatException('Retention ordering');
+      }
       final protect = seen.length < minDistinct && seen.add(x.fingerprint);
       final decision = hold
           ? 'hold'
@@ -159,8 +164,9 @@ class BundleRetentionReport {
                           minDays * 86400000
                       ? 'keep_recent'
                       : 'review_candidate';
-      if (x.decision != decision)
+      if (x.decision != decision) {
         throw const FormatException('Retention decision');
+      }
     }
     return BundleRetentionReport._(
         checked,

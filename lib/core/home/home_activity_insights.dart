@@ -69,8 +69,9 @@ class HomeActivityInsights {
         if (instant(e) case final DateTime t) day(t)
     };
     var cursor = DateTime(now.year, now.month, now.day);
-    if (!days.contains(day(cursor)))
+    if (!days.contains(day(cursor))) {
       cursor = DateTime(cursor.year, cursor.month, cursor.day - 1);
+    }
     var count = 0;
     while (days.contains(day(cursor))) {
       count++;
@@ -138,8 +139,9 @@ class HomeActivityInsights {
               .difference(DateTime.utc(start.year, start.month, start.day))
               .inDays +
           1;
-      if (count > 0)
+      if (count > 0) {
         result.add({'from': day(start), 'through': day(end), 'days': count});
+      }
     }
     result.sort((a, b) => (b['days'] as int).compareTo(a['days'] as int));
     return result.take(limit).toList();

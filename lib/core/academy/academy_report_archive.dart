@@ -18,7 +18,9 @@ class AcademyReportArchiveEntry {
         raw['toMs'] is! int ||
         raw['toMs'] < 0 ||
         raw['createdAtMs'] < raw['toMs'] ||
-        raw['partial'] is! bool) throw const FormatException('archive entry');
+        raw['partial'] is! bool) {
+      throw const FormatException('archive entry');
+    }
     return AcademyReportArchiveEntry._(
         raw['id'] as String,
         raw['reason'] as String,
@@ -46,7 +48,9 @@ class AcademyReportArchiveSnapshot {
         s is! Map ||
         s['schema'] != 1 ||
         s['institutionId'] != inst ||
-        s['report'] is! Map) throw const FormatException('archive snapshot');
+        s['report'] is! Map) {
+      throw const FormatException('archive snapshot');
+    }
     final report = AcademyEnterpriseReport.parse(
         Map<String, dynamic>.from(s['report'] as Map), inst, days);
     final entry = AcademyReportArchiveEntry.parse(

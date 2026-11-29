@@ -12,14 +12,16 @@ class PrivateDraftCheckpoint {
       title.length <= 180 && utf8.encode(markdown).length <= 300000;
   static PrivateDraftCheckpoint start(KnowledgePrivateDraftState state,
       int base, String title, String markdown) {
-    if (!validContent(title, markdown) || state.current?.canEdit != true)
+    if (!validContent(title, markdown) || state.current?.canEdit != true) {
       throw const FormatException('Invalid draft checkpoint');
+    }
     final draft = state.draft;
     if (draft != null &&
         (draft.baseRevision != base ||
             draft.title != title ||
-            draft.markdown != markdown))
+            draft.markdown != markdown)) {
       throw const FormatException('Review existing private draft first');
+    }
     return PrivateDraftCheckpoint(state.version, base, title, markdown);
   }
 
@@ -32,8 +34,9 @@ class PrivateDraftCheckpoint {
         draft == null ||
         draft.baseRevision != revision ||
         draft.title != nextTitle ||
-        draft.markdown != nextBody)
+        draft.markdown != nextBody) {
       throw const FormatException('Unconfirmed private checkpoint');
+    }
     return PrivateDraftCheckpoint(state.version, revision, nextTitle, nextBody);
   }
 }

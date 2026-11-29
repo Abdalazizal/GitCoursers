@@ -32,8 +32,9 @@ Future<T> runSessionBound<T>(
     changed = true;
   });
   void check() {
-    if (changed || currentUid() != uid)
+    if (changed || currentUid() != uid) {
       throw StateError('academy_session_changed');
+    }
   }
 
   try {

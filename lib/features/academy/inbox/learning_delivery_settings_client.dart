@@ -40,18 +40,21 @@ class LearningDeliverySettingsClient {
   Future<String> registerCurrent() async {
     if (!kIsWeb &&
         !const {TargetPlatform.android, TargetPlatform.iOS}
-            .contains(defaultTargetPlatform))
+            .contains(defaultTargetPlatform)) {
       throw StateError('هذا الجهاز لا يدعم التسجيل الحالي');
+    }
     if (kIsWeb && _vapid.isEmpty) throw StateError('لم يهيأ مفتاح VAPID');
     final service = FirebaseMessaging.instance;
     final consent =
         await service.requestPermission(alert: true, badge: true, sound: true);
     if (!const {AuthorizationStatus.authorized, AuthorizationStatus.provisional}
-        .contains(consent.authorizationStatus))
+        .contains(consent.authorizationStatus)) {
       throw StateError('لم تمنح إذن الإشعارات');
+    }
     final token = await service.getToken(vapidKey: kIsWeb ? _vapid : null);
-    if (token == null || token.isEmpty || !session.current)
+    if (token == null || token.isEmpty || !session.current) {
       throw StateError('تعذر التسجيل');
+    }
     return registerToken(token);
   }
 

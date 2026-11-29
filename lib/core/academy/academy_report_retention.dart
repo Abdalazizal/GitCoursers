@@ -32,8 +32,9 @@ class AcademyReportRetentionPlan {
         p['more'] is! bool ||
         p['items'] is! List ||
         p['protectedId'] != null &&
-            !AcademyReportArchiveEntry.validId(p['protectedId']))
+            !AcademyReportArchiveEntry.validId(p['protectedId'])) {
       throw const FormatException('retention plan');
+    }
     final rows = <AcademyReportRetentionItem>[];
     for (final raw in p['items'] as List) {
       if (raw is! Map ||
@@ -42,13 +43,16 @@ class AcademyReportRetentionPlan {
           !validDigest(raw['digest']) ||
           raw['createdAtMs'] is! int ||
           raw['createdAtMs'] < 0 ||
-          raw['createdAtMs'] > p['cutoffMs'])
+          raw['createdAtMs'] > p['cutoffMs']) {
         throw const FormatException('retention item');
+      }
       rows.add(AcademyReportRetentionItem._(raw['id'] as String,
           raw['digest'] as String, raw['createdAtMs'] as int));
     }
-    if (rows.length > 20 || rows.map((r) => r.id).toSet().length != rows.length)
+    if (rows.length > 20 ||
+        rows.map((r) => r.id).toSet().length != rows.length) {
       throw const FormatException('retention items');
+    }
     return AcademyReportRetentionPlan._(
         p['digest'] as String,
         p['protectedId'] as String?,

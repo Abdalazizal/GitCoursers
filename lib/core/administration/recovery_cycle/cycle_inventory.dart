@@ -25,12 +25,14 @@ class CycleInventory {
           'hold',
           'verifiedDays',
           'newestNamedDay'
-        ].every(value.containsKey))
+        ].every(value.containsKey)) {
       throw const FormatException('invalid inventory');
+    }
     int n(String key) {
       final v = value[key];
-      if (v is! int || v < 0 || v > 500)
+      if (v is! int || v < 0 || v > 500) {
         throw const FormatException('invalid inventory count');
+      }
       return v;
     }
 
@@ -48,14 +50,17 @@ class CycleInventory {
         hold is! bool ||
         (hold && candidates != 0) ||
         (unverified > 0 && !hold) ||
-        (days == 0) != (day == null))
+        (days == 0) != (day == null)) {
       throw const FormatException('inconsistent inventory');
+    }
     if (day != null) {
-      if (day is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day))
+      if (day is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day)) {
         throw const FormatException('invalid day');
+      }
       final date = DateTime.tryParse(day);
-      if (date == null || date.toIso8601String().substring(0, 10) != day)
+      if (date == null || date.toIso8601String().substring(0, 10) != day) {
         throw const FormatException('invalid day');
+      }
     }
     return CycleInventory(
         verified: verified,

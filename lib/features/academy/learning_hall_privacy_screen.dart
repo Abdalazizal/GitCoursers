@@ -35,8 +35,9 @@ class _PrivacyState extends State<LearningHallPrivacyScreen> {
     final v = LearningHallVideoObservation.validate(
         rows[LearningHallVideoObservation.key]!);
     final p = LearningHallPdfNotes.validate(rows[LearningHallPdfNotes.key]!);
-    if (v.isNotEmpty || p.isNotEmpty)
+    if (v.isNotEmpty || p.isNotEmpty) {
       throw FormatException(v.isNotEmpty ? v.first : p.first);
+    }
     final audioKeys = <String>{};
     final audios = rows[AudioListening.storageKey]!;
     if (audios.length > AudioListening.maxRecords ||
@@ -98,8 +99,9 @@ class _PrivacyState extends State<LearningHallPrivacyScreen> {
             const SnackBar(content: Text('حُفظ ملف السجلات الشخصية المحددة.')));
       }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر التصدير دون تغيير السجلات: $e');
+      }
     } finally {
       if (mounted) setState(() => _working = false);
     }

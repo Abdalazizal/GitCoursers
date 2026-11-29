@@ -54,8 +54,9 @@ class KnowledgeVersions {
   static VersionDiff compare(Map<String, dynamic> doc, int a, int b) {
     final left = snapshot(doc, a);
     final right = snapshot(doc, b);
-    if (left == null || right == null)
+    if (left == null || right == null) {
       throw StateError('الإصدار المطلوب غير موجود');
+    }
     final changed = <String>[];
     for (final f in compareFields) {
       final same = f == 'tags'
@@ -88,8 +89,9 @@ class KnowledgeVersions {
       Map<String, dynamic> doc, int a, int b, Set<String> takeOld) {
     final from = snapshot(doc, a);
     final to = snapshot(doc, b);
-    if (from == null || to == null)
+    if (from == null || to == null) {
       throw StateError('الإصدار المطلوب غير موجود');
+    }
     return {
       for (final f in compareFields) f: takeOld.contains(f) ? from[f] : to[f]
     };

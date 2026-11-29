@@ -30,12 +30,14 @@ class SyncRunEventCodec {
         raw['atMs'] > 8640000000000000 ||
         raw['cloudWriteAttempted'] is! bool ||
         !raw.containsKey('revision') ||
-        !raw.containsKey('added'))
+        !raw.containsKey('added')) {
       throw const FormatException('Invalid sync event');
+    }
     int? number(Object? v) {
       if (v == null) return null;
-      if (v is! int || v < 0 || v > 9007199254740990)
+      if (v is! int || v < 0 || v > 9007199254740990) {
         throw const FormatException('Invalid sync event number');
+      }
       return v;
     }
 
@@ -50,17 +52,20 @@ class SyncRunEventCodec {
 
   static List<SyncRunEvent> decode(String? raw) {
     if (raw == null) return [];
-    if (raw.length > 64000)
+    if (raw.length > 64000) {
       throw const FormatException('Sync history too large');
+    }
     final rows = jsonDecode(raw);
-    if (rows is! List || rows.length > maxEvents)
+    if (rows is! List || rows.length > maxEvents) {
       throw const FormatException('Invalid sync history');
+    }
     return rows.map(decodeEvent).toList();
   }
 
   static String encode(List<SyncRunEvent> rows) {
-    if (rows.length > maxEvents)
+    if (rows.length > maxEvents) {
       throw const FormatException('Sync history too large');
+    }
     final data = rows.map(encodeEvent).toList();
     for (final row in data) {
       decodeEvent(row);

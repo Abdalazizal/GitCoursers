@@ -51,8 +51,9 @@ class CatalogEditHistory {
     }
     if (after == expected) return;
     final history = _decode(raw).where((e) => e['undone'] == false).toList();
-    if (history.isNotEmpty && history.last['after'] != expected)
+    if (history.isNotEmpty && history.last['after'] != expected) {
       history.clear();
+    }
     history.add({
       'before': expected,
       'after': after,

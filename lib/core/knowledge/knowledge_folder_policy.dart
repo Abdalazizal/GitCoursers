@@ -19,8 +19,9 @@ class FolderViews {
   /// [template] names a built-in summary template used when a new summary opens in the folder.
   /// The id equals the normalised path, so one folder has at most one row.
   static List<String> validate(List<Map<String, dynamic>> rows) {
-    if (rows.length > maxRecords)
+    if (rows.length > maxRecords) {
       return ['العدد الأقصى لتخصيصات المجلدات هو $maxRecords'];
+    }
     final seen = <String>{};
     for (final row in rows) {
       final path = row['path'];
@@ -46,8 +47,9 @@ class FolderViews {
               KnowledgeTemplates.builtIns.containsKey(template))) {
         return ['قالب غير معروف: $template'];
       }
-      if (layout == null && density == null && template == null)
+      if (layout == null && density == null && template == null) {
         return ['تخصيص فارغ للمجلد: $path'];
+      }
     }
     return [];
   }
@@ -92,10 +94,12 @@ class FolderViews {
       {String? layout, String? density, String? template, DateTime? now}) {
     final issue = KnowledgeFolders.validatePath(path);
     if (issue != null) throw FormatException(issue);
-    if (layout != null && !layouts.contains(layout))
+    if (layout != null && !layouts.contains(layout)) {
       throw FormatException('تخطيط غير معروف');
-    if (density != null && !densities.contains(density))
+    }
+    if (density != null && !densities.contains(density)) {
       throw FormatException('كثافة غير معروفة');
+    }
     if (template != null &&
         !KnowledgeTemplates.builtIns.containsKey(template)) {
       throw FormatException('قالب غير معروف');

@@ -51,8 +51,9 @@ class KnowledgeStudio {
       throw StateError('الملخص مؤرشف؛ استعده قبل تغيير حالته');
     }
     if (!statuses.contains(to)) throw StateError('حالة غير معروفة');
-    if (from == to)
+    if (from == to) {
       throw StateError('الملخص في حالة "${statusLabels[to]}" بالفعل');
+    }
     if (!allowedNext(doc).contains(to)) {
       final options =
           [for (final s in allowedNext(doc)) statusLabels[s]].join('، ');
@@ -101,8 +102,9 @@ class KnowledgeStudio {
     final used = <String>{};
     for (final raw in tags) {
       final tag = raw.trim();
-      if (tag.isNotEmpty && used.add(SectionRecords.normalized(tag)))
+      if (tag.isNotEmpty && used.add(SectionRecords.normalized(tag))) {
         result.add(tag);
+      }
     }
     return result;
   }
@@ -130,8 +132,9 @@ class KnowledgeStudio {
       'updatedAt': old['updatedAt'],
       'editor': old['editor'] ?? '',
     });
-    if (history.length > maxRevisions)
+    if (history.length > maxRevisions) {
       history.removeRange(0, history.length - maxRevisions);
+    }
     // Editing text that was under review or shared makes that review or share stale.
     final status = statusOf(old);
     final nextStatus =
@@ -172,8 +175,9 @@ class KnowledgeStudio {
   }
 
   static List<String> validate(List<Map<String, dynamic>> documents) {
-    if (documents.length > maxDocuments)
+    if (documents.length > maxDocuments) {
       return ['تجاوز الحد المسموح من الملخصات'];
+    }
     final issues = <String>[];
     final ids = <String>{};
     for (final doc in documents) {
@@ -273,7 +277,9 @@ class KnowledgeStudio {
     return documents.where((d) {
       if (d['archived'] != archived) return false;
       if (folder.isNotEmpty &&
-          !KnowledgeFolders.isWithin('${d['folder']}', folder)) return false;
+          !KnowledgeFolders.isWithin('${d['folder']}', folder)) {
+        return false;
+      }
       if (status.isNotEmpty && statusOf(d) != status) return false;
       if (wantedTags.isNotEmpty) {
         final own = {

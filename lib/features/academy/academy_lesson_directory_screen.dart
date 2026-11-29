@@ -97,8 +97,9 @@ class _LessonDirectoryState extends State<AcademyLessonDirectoryScreen> {
         throw StateError('تغيّرت المؤسسة، أعد فتح الدروس');
       }
       if (_role == 'student') {
-        if (_cohortId == null)
+        if (_cohortId == null) {
           throw StateError('اختر شعبة مسجلة ومعتمدة قبل قراءة الدروس');
+        }
         // A Firestore query with hidden lessons would fail as rules are not filters.
         // This callable returns only currently accessible, published lessons.
         final result =
@@ -163,8 +164,9 @@ class _LessonDirectoryState extends State<AcademyLessonDirectoryScreen> {
         _hasMore = page.docs.length == _pageSize;
       });
     } catch (error) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر تحميل الدروس المنشورة: $error');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }

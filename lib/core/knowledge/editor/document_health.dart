@@ -21,22 +21,26 @@ class DocumentHealth {
     int total = 0;
     void add(String code, String message, int offset) {
       total++;
-      if (issues.length < 200)
+      if (issues.length < 200) {
         issues.add(DocumentHealthIssue(code, message, offset));
+      }
     }
 
     if (text.trim().isEmpty) add('empty', 'المحتوى فارغ.', 0);
-    if (!scan.balanced)
+    if (!scan.balanced) {
       add('unclosed', 'يوجد سياج كود أو كتلة معادلة غير مغلقة.', 0);
+    }
     final seen = <String>{};
     int level = 0;
     for (final h in scan.headings) {
-      if (h.level > level + 1)
+      if (h.level > level + 1) {
         add('heading_gap', 'انتقال غير متدرج إلى عنوان من المستوى ${h.level}.',
             h.offset);
+      }
       final key = h.title.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
-      if (!seen.add(key))
+      if (!seen.add(key)) {
         add('duplicate_heading', 'عنوان مكرر؛ راجع تنظيم الأقسام.', h.offset);
+      }
       level = h.level;
     }
     return DocumentHealth(DocumentStatistics.fromText(text),

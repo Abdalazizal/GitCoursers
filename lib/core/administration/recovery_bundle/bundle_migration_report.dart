@@ -70,8 +70,9 @@ class BundleMigrationReport {
         });
     if (!RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$').hasMatch(target) ||
         r['targetProject'] != target ||
-        r['productionApproved'] != false)
+        r['productionApproved'] != false) {
       throw const FormatException('Migration scope');
+    }
     final rows = BundleMigrationCounts.parse(r['records'], max: 6000),
         media = BundleMigrationCounts.parse(r['media'], max: 1200),
         raw = r['sections'],
@@ -89,27 +90,32 @@ class BundleMigrationReport {
         }) ||
         dep['valid'] is! bool ||
         dep['mediaConsistent'] is! bool ||
-        dep['ready'] is! bool)
+        dep['ready'] is! bool) {
       throw const FormatException('Migration breakdown');
+    }
     final sections = {
       for (final s in sectionLabels.keys)
         s: BundleMigrationCounts.parse(raw[s], max: 1200)
     };
     for (var i = 0; i < 4; i++) {
       if (sections.values.fold<int>(0, (n, x) => n + x.values[i]) !=
-          rows.values[i]) throw const FormatException('Migration totals');
+          rows.values[i]) {
+        throw const FormatException('Migration totals');
+      }
     }
     if (media.source > sections['assets']!.source ||
-        media.target > sections['assets']!.target)
+        media.target > sections['assets']!.target) {
       throw const FormatException('Migration assets');
+    }
     final valid = dep['valid'] == true;
     if (!valid &&
         (dep['issues'] != null ||
             dep['blocked'] != null ||
             dep['waves'] != null ||
             dep['mediaConsistent'] != false ||
-            dep['ready'] != false))
+            dep['ready'] != false)) {
       throw const FormatException('Migration dependencies');
+    }
     final issues = valid
             ? BundleReportContract.count(dep['issues'], 0, 10000000)
             : null,
@@ -121,12 +127,14 @@ class BundleMigrationReport {
         (valid &&
             issues == 0 &&
             blocked == 0 &&
-            dep['mediaConsistent'] == true))
+            dep['mediaConsistent'] == true)) {
       throw const FormatException('Migration dependencies status');
+    }
     final ready =
         rows.conflict == 0 && media.conflict == 0 && dep['ready'] == true;
-    if (r['readyForOfflineReview'] != ready)
+    if (r['readyForOfflineReview'] != ready) {
       throw const FormatException('Migration status');
+    }
     return BundleMigrationReport._(
         source,
         target,

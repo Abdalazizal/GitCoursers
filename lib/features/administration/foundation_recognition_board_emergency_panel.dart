@@ -28,13 +28,14 @@ class _State extends State<FoundationRecognitionBoardEmergencyPanel> {
   void initState() {
     super.initState();
     _subscription = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _state = null;
           _reason.clear();
           _message = null;
         });
+      }
     });
   }
 
@@ -72,7 +73,9 @@ class _State extends State<FoundationRecognitionBoardEmergencyPanel> {
           !_same ||
           _busy ||
           widget.institutionId != institution ||
-          _state != old) return;
+          _state != old) {
+        return;
+      }
     }
     setState(() {
       _busy = true;
@@ -96,19 +99,22 @@ class _State extends State<FoundationRecognitionBoardEmergencyPanel> {
       final p = Map<String, dynamic>.from(r.data as Map);
       if (p['institutionId'] != institution ||
           p['epoch'] is! int ||
-          p['frozen'] is! bool) throw StateError('response');
+          p['frozen'] is! bool) {
+        throw StateError('response');
+      }
       setState(() {
         _state = p;
         _reason.clear();
         _message = 'تم تحميل حالة الخصوصية الحالية.';
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() {
           _state = null;
           _message =
               'تعذر التنفيذ؛ أعد تحميل الحالة للتحقق من المراجعة الحالية.';
         });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

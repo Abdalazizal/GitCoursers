@@ -134,8 +134,9 @@ class StudioMediaLibrary {
 
   List<Map<String, dynamic>> listing() {
     final records = store.readRecords(storageKey);
-    if (records.length > maxCount)
+    if (records.length > maxCount) {
       throw const FormatException('مكتبة وسائط غير صالحة.');
+    }
     return records;
   }
 

@@ -15,23 +15,27 @@ String backupGrantLabel(String value) => switch (value) {
       _ => 'غير معروف',
     };
 int _integer(Object? value, {int minimum = 0}) {
-  if (value is! int || value < minimum || value > 9007199254740991)
+  if (value is! int || value < minimum || value > 9007199254740991) {
     throw const FormatException('grant integer');
+  }
   return value;
 }
 
 String _uid(Object? value) {
   if (value is! String ||
       !RegExp(r'^[A-Za-z0-9_-]{1,128}$').hasMatch(value) ||
-      RegExp(r'^__.*__$').hasMatch(value))
+      RegExp(r'^__.*__$').hasMatch(value)) {
     throw const FormatException('grant uid');
+  }
   return value;
 }
 
 String _status(Object? value, {bool own = false}) {
   if (value is! String ||
       !backupGrantStatuses.contains(value) ||
-      (!own && value == 'missing')) throw const FormatException('grant status');
+      (!own && value == 'missing')) {
+    throw const FormatException('grant status');
+  }
   return value;
 }
 
@@ -48,8 +52,9 @@ class BackupGrantRow {
         _integer(data['issuedAtMs'], minimum: 1),
         _integer(data['expiresAtMs'], minimum: 1));
     if (row.expiresAtMs < row.issuedAtMs ||
-        row.expiresAtMs - row.issuedAtMs > 30 * 86400000)
+        row.expiresAtMs - row.issuedAtMs > 30 * 86400000) {
       throw const FormatException('grant duration');
+    }
     final expected = row.expiresAtMs == row.issuedAtMs
         ? 'revoked'
         : observed < row.issuedAtMs
@@ -57,8 +62,9 @@ class BackupGrantRow {
             : observed >= row.expiresAtMs
                 ? 'expired'
                 : 'active';
-    if (row.status != expected)
+    if (row.status != expected) {
       throw const FormatException('grant inconsistent status');
+    }
     return row;
   }
 }
@@ -71,7 +77,9 @@ class BackupGrantPage {
   factory BackupGrantPage.parse(Map data, String institution, String? after) {
     if (data['scope'] != 'backup_write_grant_directory' ||
         data['institutionId'] != institution ||
-        data['items'] is! List) throw const FormatException('grant scope');
+        data['items'] is! List) {
+      throw const FormatException('grant scope');
+    }
     final observed = _integer(data['observedAtMs'], minimum: 1),
         items = data['items'] as List;
     if (items.length > 25) throw const FormatException('grant page');
@@ -79,14 +87,16 @@ class BackupGrantPage {
     var previous = after;
     for (final item in items) {
       final row = BackupGrantRow.parse(item as Map, observed);
-      if (previous != null && row.uid.compareTo(previous) <= 0)
+      if (previous != null && row.uid.compareTo(previous) <= 0) {
         throw const FormatException('grant cursor');
+      }
       rows.add(row);
       previous = row.uid;
     }
     final next = data['nextCursor'] == null ? null : _uid(data['nextCursor']);
-    if (next != null && (rows.length != 25 || next != rows.last.uid))
+    if (next != null && (rows.length != 25 || next != rows.last.uid)) {
       throw const FormatException('grant next cursor');
+    }
     return BackupGrantPage(List.unmodifiable(rows), next, observed);
   }
 }
@@ -100,7 +110,9 @@ class OwnBackupGrant {
   factory OwnBackupGrant.parse(Map data, String institution, String uid) {
     if (data['scope'] != 'own_backup_write_grant' ||
         data['institutionId'] != institution ||
-        data['uid'] != uid) throw const FormatException('grant scope');
+        data['uid'] != uid) {
+      throw const FormatException('grant scope');
+    }
     final s = _status(data['status'], own: true),
         rev = _integer(data['revision']),
         observed = _integer(data['observedAtMs'], minimum: 1),
@@ -109,11 +121,13 @@ class OwnBackupGrant {
             : _integer(data['expiresAtMs'], minimum: 1);
     if (s == 'missing'
         ? (rev != 0 || expires != null)
-        : (rev < 1 || expires == null))
+        : (rev < 1 || expires == null)) {
       throw const FormatException('grant missing');
+    }
     if ((s == 'active' && expires! <= observed) ||
-        (s == 'expired' && expires! > observed))
+        (s == 'expired' && expires! > observed)) {
       throw const FormatException('grant expiry');
+    }
     return OwnBackupGrant(s, rev, observed, expires);
   }
 }

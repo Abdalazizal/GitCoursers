@@ -43,8 +43,9 @@ class TemplateFieldRule {
         raw['name'] is! String ||
         !kinds.containsKey(raw['kind']) ||
         raw['required'] is! bool ||
-        raw['options'] is! List)
+        raw['options'] is! List) {
       throw const FormatException('تعريف حقل غير صالح.');
+    }
     final name = raw['name'] as String,
         kind = raw['kind'] as String,
         values = raw['options'] as List;
@@ -60,8 +61,9 @@ class TemplateFieldRule {
             v.trim() != v ||
             v.contains(RegExp(r'[{}\r\n]'))) ||
         values.toSet().length != values.length ||
-        (kind == 'choice') != values.isNotEmpty)
+        (kind == 'choice') != values.isNotEmpty) {
       throw const FormatException('نوع الحقل أو خياراته غير صالحة.');
+    }
     final condition = raw.containsKey('requiredWhen')
         ? TemplateRequiredCondition.parse(raw['requiredWhen'])
         : null;
@@ -71,8 +73,9 @@ class TemplateFieldRule {
     if ((condition != null &&
             (raw['required'] == true ||
                 condition.atoms.any((t) => t.field == name))) ||
-        visibility?.atoms.any((t) => t.field == name) == true)
+        visibility?.atoms.any((t) => t.field == name) == true) {
       throw const FormatException('شرط إلزامية متعارض.');
+    }
     return TemplateFieldRule(name, kind, raw['required'] as bool,
         List.unmodifiable(values.cast<String>()),
         requiredWhen: condition, visibleWhen: visibility);
@@ -81,8 +84,9 @@ class TemplateFieldRule {
     if (!visibleFor(values)) return null;
     final v = value.trim();
     if (v.isEmpty) return requiredFor(values) ? 'هذا الحقل إلزامي.' : null;
-    if (v.length > 200 || v.contains(RegExp(r'[{}\r\n]')))
+    if (v.length > 200 || v.contains(RegExp(r'[{}\r\n]'))) {
       return 'القيمة تتجاوز الحدود أو تحتوي رموزًا غير مدعومة.';
+    }
     switch (kind) {
       case 'integer':
         return RegExp(r'^-?(0|[1-9][0-9]{0,14})$').hasMatch(v)
@@ -114,15 +118,17 @@ class TemplateFieldRules {
           .toList();
   static List<TemplateFieldRule> read(Object? raw, String markdown) {
     if (raw == null) return const [];
-    if (raw is! List || raw.length > 100)
+    if (raw is! List || raw.length > 100) {
       throw const FormatException('عدد قواعد الحقول غير صالح.');
+    }
     final available = names(markdown).toSet(),
         seen = <String>{},
         rules = <TemplateFieldRule>[];
     for (final item in raw) {
       final rule = TemplateFieldRule.parse(item);
-      if (!available.contains(rule.name) || !seen.add(rule.name))
+      if (!available.contains(rule.name) || !seen.add(rule.name)) {
         throw const FormatException('تعريف حقل مكرر أو غير موجود في القالب.');
+      }
       rules.add(rule);
     }
     final byName = {for (final r in rules) r.name: r};
@@ -133,9 +139,10 @@ class TemplateFieldRules {
           final source = byName[term.field];
           if (source == null ||
               source.kind != 'choice' ||
-              !source.options.contains(term.equals))
+              !source.options.contains(term.equals)) {
             throw const FormatException(
                 'الشروط تحتاج حقل خيارات وقيمة موجودة.');
+          }
         }
       }
     }

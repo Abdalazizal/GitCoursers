@@ -21,10 +21,13 @@ class StudentDashboardIntegrity {
     var stepsDone = 0;
     var stepsTotal = 0;
     for (final journey in journeys) {
-      if (journey['goalId'] != null && !goalIds.contains(journey['goalId']))
+      if (journey['goalId'] != null && !goalIds.contains(journey['goalId'])) {
         brokenLinks++;
+      }
       if (journey['planTaskId'] != null &&
-          !taskIds.contains(journey['planTaskId'])) brokenLinks++;
+          !taskIds.contains(journey['planTaskId'])) {
+        brokenLinks++;
+      }
       final steps = journey['steps'];
       if (steps is List) {
         for (final step in steps) {
@@ -40,7 +43,9 @@ class StudentDashboardIntegrity {
     for (final session in sessions) {
       if (!StudyPlanner.validSession(session) ||
           session['done'] == true ||
-          session['cancelled'] == true) continue;
+          session['cancelled'] == true) {
+        continue;
+      }
       final start = StudyPlanner.parseTime(session['startsAt'])!;
       if (start.isBefore(now)) {
         overdue++;

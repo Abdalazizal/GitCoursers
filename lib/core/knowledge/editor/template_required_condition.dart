@@ -26,29 +26,34 @@ class TemplateRequiredCondition {
   factory TemplateRequiredCondition.parse(Object? raw) {
     final seen = <String>{};
     TemplateRequiredCondition visit(Object? item, int depth) {
-      if (item is! Map || item.length != 2)
+      if (item is! Map || item.length != 2) {
         throw const FormatException('شرط غير صالح.');
+      }
       if (item.containsKey('mode')) {
         if (depth >= maxDepth ||
             !const ['all', 'any'].contains(item['mode']) ||
-            item['terms'] is! List)
+            item['terms'] is! List) {
           throw const FormatException(
               'مجموعة شروط غير صالحة أو متداخلة أكثر من الحد.');
+        }
         final list = item['terms'] as List;
-        if (list.length < 2 || list.length > maxTerms)
+        if (list.length < 2 || list.length > maxTerms) {
           throw const FormatException('اختر شرطين إلى خمسة شروط لكل مجموعة.');
+        }
         return TemplateRequiredCondition._(item['mode'] as String,
             list.map((t) => visit(t, depth + 1)).toList());
       }
-      if (item['field'] is! String || item['equals'] is! String)
+      if (item['field'] is! String || item['equals'] is! String) {
         throw const FormatException('شرط غير صالح.');
+      }
       final field = item['field'] as String, value = item['equals'] as String;
       if (!_valid(field) ||
           !_valid(value) ||
           seen.length >= maxAtoms ||
-          !seen.add(field))
+          !seen.add(field)) {
         throw const FormatException(
             'قيمة غير صالحة أو حقل محفز مكرر أو تجاوز الحد.');
+      }
       return TemplateRequiredCondition(field, value);
     }
 

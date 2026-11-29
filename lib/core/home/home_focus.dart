@@ -16,12 +16,15 @@ class HomeFocus {
         errors.add('معرف جلسة مفقود أو مكرر');
       }
       final seconds = row['seconds'];
-      if (seconds is! int || seconds < 1 || seconds > 86400)
+      if (seconds is! int || seconds < 1 || seconds > 86400) {
         errors.add('مدة جلسة غير صحيحة');
-      if (row['title'] is! String || (row['title'] as String).trim().isEmpty)
+      }
+      if (row['title'] is! String || (row['title'] as String).trim().isEmpty) {
         errors.add('عنوان جلسة مفقود');
-      if (DateTime.tryParse(row['endedAt']?.toString() ?? '') == null)
+      }
+      if (DateTime.tryParse(row['endedAt']?.toString() ?? '') == null) {
         errors.add('تاريخ جلسة غير صحيح');
+      }
       errors.addAll(validateIntervals(row));
     }
     return errors;
@@ -72,8 +75,9 @@ class HomeFocus {
   static List<String> validateIntervals(Map<String, dynamic> session) {
     final value = session['intervals'];
     if (value == null) return const [];
-    if (value is! List || value.length > 10000)
+    if (value is! List || value.length > 10000) {
       return ['سجل فترات التركيز غير صالح'];
+    }
     DateTime? lastEnd;
     var total = 0;
     for (final segment in intervals(session)) {
@@ -88,8 +92,9 @@ class HomeFocus {
       total += end.difference(start).inSeconds;
       lastEnd = end;
     }
-    if (intervals(session).length != value.length || total > 86400)
+    if (intervals(session).length != value.length || total > 86400) {
       return ['فترات التركيز غير صالحة'];
+    }
     return const [];
   }
 

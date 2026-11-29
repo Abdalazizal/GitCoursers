@@ -15,8 +15,9 @@ class HomeShortcutProfiles {
     if (raw is! List) return <String>[];
     final result = <String>[];
     for (final id in raw) {
-      if (id is String && known.contains(id) && !result.contains(id))
+      if (id is String && known.contains(id) && !result.contains(id)) {
         result.add(id);
+      }
     }
     return result;
   }

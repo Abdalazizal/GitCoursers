@@ -11,8 +11,9 @@ class CodeSnippetMeta {
   static const maxChangeLog = 20;
 
   static List<String> validate(List<Map<String, dynamic>> rows) {
-    if (rows.length > maxRecords)
+    if (rows.length > maxRecords) {
       return ['العدد الأقصى لأولويات المقتطفات هو $maxRecords'];
+    }
     final errors = <String>[];
     final ids = <String>{};
     for (final row in rows) {

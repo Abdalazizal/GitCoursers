@@ -48,7 +48,9 @@ class AcademySavedRecommendationItem {
         rem + ret < 1 ||
         rem + ret > 65 ||
         at is! int ||
-        at < 0) throw const FormatException('saved recommendation');
+        at < 0) {
+      throw const FormatException('saved recommendation');
+    }
     return AcademySavedRecommendationItem(
         r['courseId'] as String,
         r['cohortId'] as String,

@@ -35,11 +35,12 @@ class _InventoryState
             maxBytes: RecoveryInventoryReport.maxBytes, active: active);
         if (selection == null || !active()) return;
         final next = RecoveryInventoryReport.parse(selection.single, scope);
-        if (mounted && same && scope == institution.text.trim())
+        if (mounted && same && scope == institution.text.trim()) {
           setState(() {
             clearData();
             report = next;
           });
+        }
       });
   @override
   Widget build(BuildContext context) {

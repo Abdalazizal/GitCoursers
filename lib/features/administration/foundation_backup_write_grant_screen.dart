@@ -51,7 +51,9 @@ class _GrantState
     if (!mounted ||
         !same ||
         inst != institution.text.trim() ||
-        selected == null) return;
+        selected == null) {
+      return;
+    }
     setState(() {
       target.text = selected;
       clearData();
@@ -85,7 +87,9 @@ class _GrantState
         id != institution.text.trim() ||
         who != target.text.trim() ||
         revision != (grant?['revision'] ?? 0) ||
-        period != days) return;
+        period != days) {
+      return;
+    }
     await run(() async {
       setState(clearData);
       apply(await call('foundationBackupWriteGrant', {

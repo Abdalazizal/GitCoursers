@@ -58,12 +58,13 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
         (_role != null && _role != role)) {
       throw StateError('ليست لديك صلاحية مؤسسية لعرض متابعة الدورة');
     }
-    if (mounted)
+    if (mounted) {
       setState(() {
         _uid = user.uid;
         _institution = institution;
         _role = role as String;
       });
+    }
   }
 
   Future<void> _chooseCohort() async {
@@ -177,15 +178,17 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
         if (mode == 'student') 'recognitionPolicyVersion': 1,
         if (cursor != null) 'cursor': cursor,
       });
-      if (!mounted || generation != _generation || selected != _cohortId)
+      if (!mounted || generation != _generation || selected != _cohortId) {
         return;
+      }
       final parsed = AcademyCourseProgressCloud.parse(reply.data,
           courseId: widget.courseId,
           mode: mode,
           cohortId: selected,
           requestedCursor: cursor);
-      if (parsed == null)
+      if (parsed == null) {
         throw StateError('بيانات التقدم غير متوافقة مع عقد الأمان');
+      }
       if (mode == 'student' &&
           _pages.isNotEmpty &&
           !AcademyCourseProgressCloud.samePolicy(_pages.first, parsed)) {
@@ -326,8 +329,9 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
                                   } catch (e) {
                                     message = 'تعذر الاشتراك: $e';
                                   }
-                                  if (dialog.mounted)
+                                  if (dialog.mounted) {
                                     update(() => working = false);
+                                  }
                                 },
                           child: const Text('تحقق واشترك'))
                     ],
@@ -559,7 +563,9 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
     if (_loading ||
         _role != 'student' ||
         _cohortId == null ||
-        _institution == null) return;
+        _institution == null) {
+      return;
+    }
     final uid = _uid, generation = _generation, cohort = _cohortId;
     bool same() =>
         mounted &&
@@ -586,7 +592,9 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
       if (preview['scope'] != 'verified_lesson_participation_backfill' ||
           preview['eligible'] is! int ||
           preview['points'] is! int ||
-          preview['previewDigest'] is! String) throw StateError('preview');
+          preview['previewDigest'] is! String) {
+        throw StateError('preview');
+      }
       if (!mounted) return;
       final yes = await showDialog<bool>(
           context: context,
@@ -612,15 +620,17 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
         'previewDigest': preview['previewDigest']
       }))
           .data as Map);
-      if (same() && mounted)
+      if (same() && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(
                 'تم ترحيل ${result['claimed']} مشاركة؛ ${result['points']} نقطة.')));
+      }
     } catch (_) {
-      if (same() && mounted)
+      if (same() && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text(
                 'تعذر الترحيل؛ أعد المعاينة وتحقق من التسجيل والأدلة. إذا تجاوزت المحفظة 2000 إيصال فراجع جاهزية التدقيق الممتد.')));
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -734,8 +744,9 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
                       const SizedBox(height: 10),
                     ]);
                   }
-                  if (index <= _lessons.length)
+                  if (index <= _lessons.length) {
                     return _lessonCard(_lessons[index - 1]);
+                  }
                   return Padding(
                       padding: const EdgeInsets.all(12),
                       child: _hasMore &&

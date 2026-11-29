@@ -59,7 +59,9 @@ class HomeAlerts {
       if (date == null ||
           date.isBefore(now) ||
           date.isAfter(end) ||
-          suppress.contains(id)) continue;
+          suppress.contains(id)) {
+        continue;
+      }
       result.add({
         'id': id,
         'sourceId': row['id'],

@@ -35,10 +35,11 @@ class _QrPainter extends CustomPainter {
           ..isAntiAlias = false;
     for (var y = 0; y < n; y++) {
       for (var x = 0; x < n; x++) {
-        if (image.isDark(y, x))
+        if (image.isDark(y, x)) {
           canvas.drawRect(
               Rect.fromLTWH(offset + x * step, offset + y * step, step, step),
               paint);
+        }
       }
     }
   }

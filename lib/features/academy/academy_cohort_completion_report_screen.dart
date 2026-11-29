@@ -79,8 +79,9 @@ class _CohortReportState extends State<AcademyCohortCompletionReportScreen> {
         throw StateError('استجابة غير متوافقة مع نطاق التقرير');
       }
       final next = data['nextCursor'];
-      if (next != null && next is! String)
+      if (next != null && next is! String) {
         throw StateError('مؤشر صفحة غير صالح');
+      }
       final incoming = <Map<String, dynamic>>[];
       for (final raw in data['items'] as List) {
         if (raw is! Map) throw StateError('سجل تقرير غير صالح');

@@ -45,9 +45,10 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
 
   Future<void> _syncNotifications() async {
     if (!LocalReminders.instance.supported) {
-      if (mounted)
+      if (mounted) {
         setState(() => notificationStatus =
             'إشعارات الهاتف متاحة على Android فقط؛ التذكيرات داخل التطبيق مستمرة.');
+      }
       return;
     }
     try {
@@ -63,12 +64,14 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       final states = widget.store.readRecords(SpacedReview.key);
       await LocalReminders.instance.syncReview(
           questions: questions, states: states, preferences: preferences);
-      if (mounted)
+      if (mounted) {
         setState(() => notificationStatus =
             'تمت مزامنة تنبيهات الدراسة والاختبارات والمراجعة');
+      }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => notificationStatus = 'تعذر تفعيل إشعارات الهاتف: $e');
+      }
     }
   }
 
@@ -145,9 +148,10 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       await _syncNotifications();
       return true;
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(const SnackBar(content: Text('تعذر حفظ الجلسات')));
+      }
       return false;
     }
   }
@@ -163,9 +167,10 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       ]);
       await _syncNotifications();
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('تعذر حفظ إعدادات التذكير')));
+      }
     }
   }
 
@@ -322,13 +327,14 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                                         context: ctx,
                                         initialTime:
                                             TimeOfDay.fromDateTime(start));
-                                    if (time != null)
+                                    if (time != null) {
                                       update(() => start = DateTime(
                                           day.year,
                                           day.month,
                                           day.day,
                                           time.hour,
                                           time.minute));
+                                    }
                                   }),
                               AcademySelectField<String>(
                                   label: 'نوع الموعد',
@@ -339,8 +345,9 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                                     'exam': 'اختبار'
                                   },
                                   onChanged: (value) {
-                                    if (value != null)
+                                    if (value != null) {
                                       update(() => category = value);
+                                    }
                                   }),
                               AcademySelectField<String>(
                                   label: 'التكرار',
@@ -352,8 +359,9 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                                     'weekly': 'أسبوعي'
                                   },
                                   onChanged: (value) {
-                                    if (value != null)
+                                    if (value != null) {
                                       update(() => repeat = value);
+                                    }
                                   }),
                               AcademySelectField<String>(
                                   label: 'الأولوية',
@@ -365,8 +373,9 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                                     'high': 'عالية'
                                   },
                                   onChanged: (value) {
-                                    if (value != null)
+                                    if (value != null) {
                                       update(() => priority = value);
+                                    }
                                   }),
                               SwitchListTile.adaptive(
                                   title: const Text('تذكير لهذه الجلسة'),
@@ -507,9 +516,10 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                             final time = await horizonShowTimePicker(
                                 context: ctx,
                                 initialTime: TimeOfDay.fromDateTime(start));
-                            if (time != null)
+                            if (time != null) {
                               update(() => start = DateTime(day.year, day.month,
                                   day.day, time.hour, time.minute));
+                            }
                           }),
                     ]),
                     actions: [

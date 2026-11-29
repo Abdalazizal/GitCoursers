@@ -24,8 +24,9 @@ class TemplatePackEntry {
         keys.any((k) => raw[k] is! String) ||
         raw.keys.any(
             (k) => !keys.contains(k) && !(allowRules && k == 'fieldRules')) ||
-        raw.containsKey('fieldRules') && raw['fieldRules'] is! List)
+        raw.containsKey('fieldRules') && raw['fieldRules'] is! List) {
       throw const FormatException('بنية قالب غير صالحة');
+    }
     final title = raw['title'] as String,
         markdown = raw['markdown'] as String,
         description = raw['description'] as String,
@@ -41,8 +42,9 @@ class TemplatePackEntry {
         description != description.trim() ||
         !KnowledgeTemplates.priorities.contains(priority) ||
         !KnowledgeTemplates.icons.contains(icon) ||
-        !KnowledgeTemplates.colors.contains(color))
+        !KnowledgeTemplates.colors.contains(color)) {
       throw const FormatException('حقول قالب خارج الحدود المسموحة');
+    }
     return TemplatePackEntry._(title, markdown, description, priority, icon,
         color, TemplateFieldRules.read(raw['fieldRules'], markdown));
   }

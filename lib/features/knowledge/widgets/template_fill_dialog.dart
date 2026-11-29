@@ -35,7 +35,7 @@ class _FillState extends State<TemplateFillDialog> {
   Widget field(String name, Map<String, String> errors, Set<String> required) {
     final rule = ruleMap[name],
         label = required.contains(name) ? '$name *' : name;
-    if (rule?.kind == 'choice')
+    if (rule?.kind == 'choice') {
       return DropdownButtonFormField<String>(
           key: ValueKey(name),
           initialValue: values[name]?.isEmpty == false ? values[name] : null,
@@ -50,6 +50,7 @@ class _FillState extends State<TemplateFillDialog> {
                   child: Text(option, overflow: TextOverflow.ellipsis))
           ],
           onChanged: (v) => setState(() => values[name] = v ?? ''));
+    }
     return TextFormField(
         key: ValueKey(name),
         initialValue: values[name] ?? '',

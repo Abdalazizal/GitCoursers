@@ -49,8 +49,9 @@ class PerformanceAudit {
     }
     for (final row in assessments) {
       final id = row['id']?.toString();
-      if (id != null && id.isNotEmpty && !seen.add('assessment:$id'))
+      if (id != null && id.isNotEmpty && !seen.add('assessment:$id')) {
         duplicates++;
+      }
       if (_date(row['completedAt']) == null) invalidAssessmentTimes++;
       final score = row['percent'];
       if (score != null &&

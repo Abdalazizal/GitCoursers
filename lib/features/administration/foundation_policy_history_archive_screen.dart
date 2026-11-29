@@ -61,9 +61,10 @@ class _ArchiveState extends FoundationInstitutionAdminState<
   Future<void> copy(String text) async {
     if (!same) return;
     await Clipboard.setData(ClipboardData(text: text));
-    if (mounted && same)
+    if (mounted && same) {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('تم النسخ')));
+    }
   }
 
   @override

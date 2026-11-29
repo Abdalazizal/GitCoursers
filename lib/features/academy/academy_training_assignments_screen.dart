@@ -171,9 +171,10 @@ class _TrainingAssignmentsState
   }
 
   void _notice(String message) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   Future<String?> _input(

@@ -43,15 +43,17 @@ class StudioRemoteMedia {
         at(b.length - 12, [0, 0, 0, 0, 73, 69, 78, 68])) {
       return 'image/png';
     }
-    if (at(0, [255, 216, 255]) && at(b.length - 2, [255, 217]))
+    if (at(0, [255, 216, 255]) && at(b.length - 2, [255, 217])) {
       return 'image/jpeg';
+    }
     if (at(0, [37, 80, 68, 70, 45]) &&
         String.fromCharCodes(b.sublist(b.length > 1024 ? b.length - 1024 : 0))
             .contains('%%EOF')) {
       return 'application/pdf';
     }
-    if (at(0, [73, 68, 51]) || (b[0] == 255 && (b[1] & 224) == 224))
+    if (at(0, [73, 68, 51]) || (b[0] == 255 && (b[1] & 224) == 224)) {
       return 'audio/mpeg';
+    }
     if (at(0, [82, 73, 70, 70]) && at(8, [87, 65, 86, 69])) return 'audio/wav';
     if (at(4, [102, 116, 121, 112]) && b.length >= 16) return 'video/mp4';
     return null;
@@ -187,8 +189,9 @@ class StudioRemoteMedia {
     final owner = _owner;
     final doc = await _collection(owner.uid).doc(id).get();
     final item = fromDocument(id, doc.data(), owner.uid);
-    if (item == null)
+    if (item == null) {
       throw const FormatException('الوسيط محذوف أو غير مصرح به.');
+    }
     return item;
   }
 

@@ -68,7 +68,9 @@ class AcademyLessons {
     final value = raw.trim();
     if (value.isEmpty ||
         value.length > maxVideoUrl ||
-        value.contains(RegExp(r'\s'))) return null;
+        value.contains(RegExp(r'\s'))) {
+      return null;
+    }
     final uri = Uri.tryParse(value);
     if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) return null;
     return value;
@@ -195,8 +197,9 @@ class AcademyLessons {
       issues.add('المستوى غير صالح: $id');
     }
     final skill = node['linkedSkillId'];
-    if (skill != null && skill is! String)
+    if (skill != null && skill is! String) {
       issues.add('المهارة المرتبطة غير صالحة: $id');
+    }
     return issues;
   }
 

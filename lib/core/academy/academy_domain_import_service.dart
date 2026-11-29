@@ -27,8 +27,9 @@ class AcademyDomainImportService {
           title: row['title'] as String,
           description:
               row['description'] is String ? row['description'] as String : '');
-      if (row['scientificOwner'] is String)
+      if (row['scientificOwner'] is String) {
         node['scientificOwner'] = row['scientificOwner'];
+      }
       additions.add(node);
     }
     final combined = [...existing, ...additions];
@@ -47,13 +48,15 @@ class AcademyDomainImportService {
       {required bool canEdit, required String? expectedNodesRaw}) async {
     if (!canEdit) throw StateError('ليس لديك صلاحية التحرير المحلي');
     final current = store.read(AcademyCurriculum.nodesKey);
-    if (current != expectedNodesRaw)
+    if (current != expectedNodesRaw) {
       throw StateError('تغير المنهج؛ أعد المعاينة');
+    }
     final nodes = store.readRecords(AcademyCurriculum.nodesKey);
     final links = store.readRecords(AcademyCurriculum.linksKey);
     final plan = prepare(payload, nodes, links);
-    if (plan['ready'] != true)
+    if (plan['ready'] != true) {
       throw StateError('فشل التحقق؛ لن يتم استيراد أي سجل');
+    }
     await store.writeRecordsBatch({
       AcademyCurriculum.nodesKey:
           (plan['combined'] as List).cast<Map<String, dynamic>>(),

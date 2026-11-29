@@ -85,9 +85,10 @@ class _HealthState
                               e.value.attention == null ||
                               e.value.attention! > 0)
                           .toList();
-                      if (entries.isEmpty)
+                      if (entries.isEmpty) {
                         return const Text(
                             'لا توجد مجموعات تحتاج مراجعة وفق العدادات الحالية.');
+                      }
                       final width = c.maxWidth >= 760
                           ? (c.maxWidth - 12) / 2
                           : c.maxWidth;

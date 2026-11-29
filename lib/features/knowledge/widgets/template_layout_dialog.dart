@@ -102,8 +102,9 @@ class _LayoutState extends State<TemplateLayoutDialog> {
                         onPressed: () => Navigator.pop(ctx, c.text),
                         child: const Text('حفظ القسم'))
                   ])));
-      if (mounted && next != null && next.trim().isNotEmpty)
+      if (mounted && next != null && next.trim().isNotEmpty) {
         update(() => blocks[i] = TemplateLayoutBlock(b.id, b.title, next));
+      }
     } finally {
       c.dispose();
     }
@@ -192,8 +193,9 @@ class _LayoutState extends State<TemplateLayoutDialog> {
                   sections: sections,
                   limit: widget.limit,
                   account: widget.account)));
-      if (mounted && next != null && next != before && original == before)
+      if (mounted && next != null && next != before && original == before) {
         update(() => original = next);
+      }
     } on FormatException catch (e) {
       if (mounted) setState(() => error = e.message);
     }

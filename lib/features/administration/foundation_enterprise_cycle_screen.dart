@@ -85,8 +85,9 @@ class _CycleState
         final next = <String, BundleCycleReport>{};
         for (final f in files) {
           final r = BundleCycleReport.parse(f, inst, source);
-          if (next.containsKey(r.runId))
+          if (next.containsKey(r.runId)) {
             throw const FormatException('Duplicate academic run');
+          }
           next[r.runId] = r;
         }
         if (active()) setState(() => academic = next);
@@ -114,10 +115,12 @@ class _CycleState
               old = next[r.runId];
           if (old != null &&
               r.checkedAt == old.checkedAt &&
-              r.planDigest != old.planDigest)
+              r.planDigest != old.planDigest) {
             throw const FormatException('Conflicting audit reports');
-          if (old == null || r.checkedAt.isAfter(old.checkedAt))
+          }
+          if (old == null || r.checkedAt.isAfter(old.checkedAt)) {
             next[r.runId] = r;
+          }
         }
         if (active()) setState(() => audits = next);
       });

@@ -48,14 +48,16 @@ class _AlertsState
             _days,
             _unread);
         if (more &&
-            p.items.any((r) => _rows.any((old) => old.run.id == r.run.id)))
+            p.items.any((r) => _rows.any((old) => old.run.id == r.run.id))) {
           throw const FormatException('duplicate');
-        if (mounted && same)
+        }
+        if (mounted && same) {
           setState(() {
             if (!more) clearData();
             _rows.addAll(p.items);
             _next = p.next;
           });
+        }
       });
   Future<void> _ack(AcademyReportAlert r) async {
     final reason = await reasonDialog(
@@ -66,16 +68,20 @@ class _AlertsState
           'ack', {'id': r.run.id, 'digest': r.digest, 'reason': reason});
       if (data['scope'] != 'institution_report_alerts' ||
           data['institutionId'] != institution.text.trim() ||
-          data['days'] != _days) throw const FormatException('alert result');
+          data['days'] != _days) {
+        throw const FormatException('alert result');
+      }
       final item = AcademyReportAlert.parse(
           data['item'] as Map, institution.text.trim(), _days);
-      if (item.run.id != r.run.id || !item.acknowledged)
+      if (item.run.id != r.run.id || !item.acknowledged) {
         throw const FormatException('ack');
-      if (mounted && same)
+      }
+      if (mounted && same) {
         setState(() {
           clearData();
           message = 'سُجل الاطلاع. أعد تحميل القائمة.';
         });
+      }
     });
   }
 

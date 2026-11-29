@@ -31,8 +31,9 @@ class PublishedBookContent {
         chapters.first.body.contains('قالب:')) {
       chapters.removeAt(0);
     }
-    if (chapters.isNotEmpty && chapters.first.heading == 'الفهرس')
+    if (chapters.isNotEmpty && chapters.first.heading == 'الفهرس') {
       chapters.removeAt(0);
+    }
     return chapters;
   }
 }

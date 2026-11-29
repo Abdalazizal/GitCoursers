@@ -452,8 +452,9 @@ class _AcademyProgramAdmissionsViewState
                                                 'تعذر تحميل المزيد: $error');
                                           }
                                         } finally {
-                                          if (ctx.mounted)
+                                          if (ctx.mounted) {
                                             updateDialog(() => loading = false);
+                                          }
                                         }
                                       },
                                 icon: const Icon(Icons.expand_more_outlined),
@@ -661,8 +662,9 @@ class _AcademyProgramAdmissionsViewState
         });
       }
     } catch (error) {
-      if (mounted)
+      if (mounted) {
         setState(() => _message = 'تعذر تحديد التنبيه كمقروء: $error');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -702,8 +704,9 @@ class _AcademyProgramAdmissionsViewState
         'studentUid': candidate['studentUid'],
         'expectedRevision': candidate['expectedRevision']
       });
-      if (mounted)
+      if (mounted) {
         setState(() => _message = 'تم اعتماد الطالب وفق أولوية الانتظار.');
+      }
     } catch (error) {
       if (mounted) setState(() => _message = 'تعذر اعتماد أقدم طلب: $error');
     } finally {
@@ -812,9 +815,10 @@ class _AcademyProgramAdmissionsViewState
                                               'تعذر تحميل بقية الشعب: $error');
                                         }
                                       } finally {
-                                        if (ctx.mounted)
+                                        if (ctx.mounted) {
                                           updateDialog(
                                               () => loadingMore = false);
+                                        }
                                       }
                                     },
                               icon: loadingMore

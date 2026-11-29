@@ -62,8 +62,9 @@ class _RightsState extends State<LearningHallStudentRightsScreen> {
         'action': 'get'
       });
       final policy = LearningHallPolicyCloud.parseEffective(response.data);
-      if (policy == null)
+      if (policy == null) {
         throw StateError('رفض قراءة سياسة غير مطابقة لعقد البيانات');
+      }
       if (mounted) setState(() => _policy = policy);
     } catch (e) {
       if (mounted) setState(() => _error = 'تعذر تحميل السياسة: $e');

@@ -161,13 +161,15 @@ class ProgressTracking {
       for (final n in nodes)
         if (n['level'] == 5) n['id']?.toString() ?? ''
     };
-    if (!lessons.contains(lessonId))
+    if (!lessons.contains(lessonId)) {
       throw const FormatException('Lesson not found');
+    }
     final unique = <String>{...requiredIds};
     final prereqs = LearningGraph.prerequisiteMap(nodes);
     for (final req in unique) {
-      if (req == lessonId)
+      if (req == lessonId) {
         throw const FormatException('A lesson cannot require itself');
+      }
       if (!lessons.contains(req)) throw FormatException('Unknown lesson: $req');
       final trial = {...prereqs, lessonId: unique.toList()};
       if (LearningGraph.reachesPrerequisite(trial, req, lessonId)) {
@@ -239,9 +241,13 @@ class ProgressTracking {
         total++;
         final record = statusById[id];
         if (isComplete(record,
-            requirePosition: requirePosition, minPosition: minPosition)) done++;
+            requirePosition: requirePosition, minPosition: minPosition)) {
+          done++;
+        }
         if (record?['status'] != 2 &&
-            unmetPrerequisites(n, nodes, statusById).isNotEmpty) locked++;
+            unmetPrerequisites(n, nodes, statusById).isNotEmpty) {
+          locked++;
+        }
         if (record?['status'] == 1) {
           final at = DateTime.tryParse(record?['updatedAt']?.toString() ?? '');
           if (at != null && (lastAt == null || at.isAfter(lastAt))) {

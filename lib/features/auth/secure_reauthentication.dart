@@ -32,7 +32,9 @@ Future<bool> confirmAccountPassword(BuildContext context) async {
   try {
     if (accepted != true ||
         password.isEmpty ||
-        FirebaseAuth.instance.currentUser?.uid != user.uid) return false;
+        FirebaseAuth.instance.currentUser?.uid != user.uid) {
+      return false;
+    }
     await user.reauthenticateWithCredential(
         EmailAuthProvider.credential(email: user.email!, password: password));
     await user.getIdToken(true);

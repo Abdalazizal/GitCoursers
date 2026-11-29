@@ -15,18 +15,21 @@ abstract final class InstitutionVisualPortable {
       Uint8List.fromList(utf8.encode(jsonEncode(
           {'format': format, 'profile': p.toJson(), 'sha256': _digest(p)})));
   static InstitutionVisualProfile decode(List<int> bytes) {
-    if (bytes.isEmpty || bytes.length > maxBytes)
+    if (bytes.isEmpty || bytes.length > maxBytes) {
       throw const FormatException('Visual file limit');
+    }
     final raw = BoundedJson.decode(utf8.decode(bytes),
         maxBytes: maxBytes, maxDepth: 5, maxNodes: 30);
     if (raw is! Map ||
         raw.length != 3 ||
         raw['format'] != format ||
-        raw['sha256'] is! String)
+        raw['sha256'] is! String) {
       throw const FormatException('Visual file format');
+    }
     final p = InstitutionVisualProfile.parse(raw['profile']);
-    if (raw['sha256'] != _digest(p))
+    if (raw['sha256'] != _digest(p)) {
       throw const FormatException('Visual file digest');
+    }
     return p;
   }
 }

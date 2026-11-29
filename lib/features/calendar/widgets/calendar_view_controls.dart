@@ -71,8 +71,9 @@ class CalendarViewControls extends StatelessWidget {
                       9: 'المنطقة الزمنية',
                     },
                     onChanged: (tab) {
-                      if (tab != null)
+                      if (tab != null) {
                         onChanged(value.copyWith(initialTab: tab));
+                      }
                     },
                   )),
             ]),

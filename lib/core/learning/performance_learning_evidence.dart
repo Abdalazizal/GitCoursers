@@ -11,8 +11,9 @@ class PerformanceLearningEvidence {
   }
 
   static num? _score(Object? value) {
-    if (value is num && value.isFinite && value >= 0 && value <= 100)
+    if (value is num && value.isFinite && value >= 0 && value <= 100) {
       return value;
+    }
     return null;
   }
 
@@ -81,8 +82,9 @@ class PerformanceLearningEvidence {
     required DateTime end,
     int buckets = 8,
   }) {
-    if (!end.isAfter(start) || buckets < 1 || buckets > 48)
+    if (!end.isAfter(start) || buckets < 1 || buckets > 48) {
       throw ArgumentError('Invalid timeline');
+    }
     final span = end.microsecondsSinceEpoch - start.microsecondsSinceEpoch;
     final result = List.generate(
         buckets,

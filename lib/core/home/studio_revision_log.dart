@@ -59,8 +59,9 @@ class StudioRevisionLog {
       'action': replay ? 'undo_redo' : 'edit',
       'category': category
     });
-    if (records.length > maxEntries)
+    if (records.length > maxEntries) {
       records.removeRange(0, records.length - maxEntries);
+    }
     return records;
   }
 }

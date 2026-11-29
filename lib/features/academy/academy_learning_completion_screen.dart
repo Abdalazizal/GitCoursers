@@ -77,12 +77,13 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
         (_role != null && _role != role)) {
       throw StateError('صلاحية المؤسسة لا تطابق طلب التوثيق');
     }
-    if (mounted)
+    if (mounted) {
       setState(() {
         _uid = user.uid;
         _inst = inst;
         _role = role as String;
       });
+    }
   }
 
   Future<void> _chooseCohort() async {
@@ -193,8 +194,9 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
           cohortId: cohort,
           studentUid: student,
           lessonId: widget.lessonId);
-      if (parsed == null)
+      if (parsed == null) {
         throw StateError('استجابة غير متوافقة مع عقد سلامة الإنجاز');
+      }
       Map<String, dynamic>? snapshot;
       if (_course && _role == 'admin' && parsed['largeCourse'] == true) {
         try {
@@ -291,7 +293,9 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
     if (_busy ||
         _report == null ||
         _role != 'admin' ||
-        _report!['largeCourse'] != true) return;
+        _report!['largeCourse'] != true) {
+      return;
+    }
     final cohort = _selectedCohort, student = _selectedStudent;
     if (cohort != _loadedCohort || student != _loadedStudent) {
       setState(() => _error = 'تغيّر الطالب أو الشعبة، أعد تحميل السجل.');

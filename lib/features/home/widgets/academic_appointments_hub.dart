@@ -82,8 +82,9 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
       await service.start();
       _cloud = service;
       await widget.store.write(_cloudKey, '1');
-      if (!silent)
+      if (!silent) {
         _message('تم تفعيل المزامنة بين أجهزتك المرتبطة بالحساب الأكاديمي.');
+      }
     } catch (e) {
       _message('تعذر تفعيل المزامنة: $e');
     } finally {
@@ -732,7 +733,9 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
       final start = _start(item);
       if (start != null &&
           start.year == first.year &&
-          start.month == first.month) marked.add(start.day);
+          start.month == first.month) {
+        marked.add(start.day);
+      }
     }
     const weekdays = [
       'السبت',
@@ -911,9 +914,10 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
   bool _busy = false;
 
   void _message(String value) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(value)));
+    }
   }
 
   Future<void> _commit(
@@ -925,8 +929,9 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
       final raw = widget.store.read(AcademicCalendar.key);
       final current = widget.store.readRecords(AcademicCalendar.key);
       final existingErrors = AcademicCalendar.validate(current);
-      if (existingErrors.isNotEmpty)
+      if (existingErrors.isNotEmpty) {
         throw FormatException(existingErrors.first);
+      }
       final next = change(current);
       final errors = AcademicCalendar.validate(next);
       if (errors.isNotEmpty) throw FormatException(errors.first);
@@ -1089,13 +1094,14 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                                   final time = await horizonShowTimePicker(
                                       context: ctx,
                                       initialTime: TimeOfDay.fromDateTime(end));
-                                  if (time != null)
+                                  if (time != null) {
                                     update(() => end = DateTime(
                                         day.year,
                                         day.month,
                                         day.day,
                                         time.hour,
                                         time.minute));
+                                  }
                                 },
                                 icon: const Icon(Icons.schedule),
                                 label: Text('النهاية: ${format(end)}')),
@@ -1145,10 +1151,13 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                                     label: Text(entry.value),
                                     selected: reminders.contains(entry.key),
                                     onSelected: (selected) => update(() {
-                                          if (selected && reminders.length < 3)
+                                          if (selected &&
+                                              reminders.length < 3) {
                                             reminders.add(entry.key);
-                                          if (!selected)
+                                          }
+                                          if (!selected) {
                                             reminders.remove(entry.key);
+                                          }
                                         })),
                             ]),
                             TextField(

@@ -15,10 +15,12 @@ class KnowledgePreferencesSnapshot {
       throw const FormatException('Invalid preference revision');
     }
     final revision = raw['revision'] as int;
-    if (revision == 0 && raw['payload'] == null)
+    if (revision == 0 && raw['payload'] == null) {
       return KnowledgePreferencesSnapshot(0, [], null);
-    if (revision == 0 || raw['payload'] is! String)
+    }
+    if (revision == 0 || raw['payload'] is! String) {
       throw const FormatException('Invalid preference payload');
+    }
     final value = BoundedJson.decode(raw['payload'] as String);
     if (value is! Map ||
         value['format'] != 'knowledge_preferences_v1' ||
@@ -29,21 +31,24 @@ class KnowledgePreferencesSnapshot {
     final rows = (value['templates'] as List)
         .map((e) => Map<String, dynamic>.from(e as Map))
         .toList();
-    if (KnowledgeTemplates.validate(rows).isNotEmpty)
+    if (KnowledgeTemplates.validate(rows).isNotEmpty) {
       throw const FormatException('Invalid template data');
+    }
     return KnowledgePreferencesSnapshot(
         revision, rows, value['view'] as String?);
   }
   static String encode(List<Map<String, dynamic>> templates, String? view) {
-    if (KnowledgeTemplates.validate(templates).isNotEmpty)
+    if (KnowledgeTemplates.validate(templates).isNotEmpty) {
       throw const FormatException('Invalid local templates');
+    }
     final result = jsonEncode({
       'format': 'knowledge_preferences_v1',
       'templates': templates,
       'view': view
     });
-    if (utf8.encode(result).length > 500000)
+    if (utf8.encode(result).length > 500000) {
       throw const FormatException('Preference payload limit');
+    }
     return result;
   }
 
@@ -72,8 +77,9 @@ class KnowledgePreferencesSnapshot {
         throw const FormatException('Conflicting template');
       }
     }
-    if (KnowledgeTemplates.validate(result).isNotEmpty)
+    if (KnowledgeTemplates.validate(result).isNotEmpty) {
       throw const FormatException('Combined template limit');
+    }
     return result;
   }
 }

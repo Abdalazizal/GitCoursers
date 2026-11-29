@@ -51,8 +51,9 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
     });
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يلزم حساب مسؤول موثق');
+      }
       final claims = (await user.getIdTokenResult()).claims;
       final institution = claims?['institutionId'];
       if (claims?['role'] != 'admin' ||
@@ -70,8 +71,9 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
         'lessonId': lesson,
         'assetSha256': hash,
       });
-      if (response.data is! Map)
+      if (response.data is! Map) {
         throw const FormatException('استجابة غير صالحة');
+      }
       final result = Map<String, dynamic>.from(response.data as Map);
       if (result['scope'] != 'private_non_official_cohort' ||
           result['suppressed'] is! bool ||
@@ -122,8 +124,9 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
     });
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يلزم حساب مسؤول موثق');
+      }
       final claims = (await user.getIdTokenResult()).claims;
       final institution = claims?['institutionId'];
       if (claims?['role'] != 'admin' ||

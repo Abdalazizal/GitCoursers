@@ -66,12 +66,13 @@ class _ShareResolutionState extends State<ShareResolutionDialog> {
     final selected = Map<String, String>.from(choices);
     try {
       final next = await widget.client.planResolution(widget.request, selected);
-      if (active)
+      if (active) {
         setState(() {
           plan = next;
           showResult = next.ready;
           page = 0;
         });
+      }
     } catch (e) {
       _fail(e);
     } finally {
@@ -114,7 +115,9 @@ class _ShareResolutionState extends State<ShareResolutionDialog> {
         ok != true ||
         plan != p ||
         choices.length != before.length ||
-        before.entries.any((e) => choices[e.key] != e.value)) return;
+        before.entries.any((e) => choices[e.key] != e.value)) {
+      return;
+    }
     final next =
         ShareResolutionSelection.chooseMissing(p.conflicts, before, side);
     setState(() {
@@ -134,7 +137,9 @@ class _ShareResolutionState extends State<ShareResolutionDialog> {
         p == null ||
         !p.ready ||
         !showResult ||
-        p.conflicts.any((r) => choices[r.id] != r.choice)) return;
+        p.conflicts.any((r) => choices[r.id] != r.choice)) {
+      return;
+    }
     setState(() => busy = true);
     try {
       final saved = await widget.client.commitResolution(
@@ -144,8 +149,9 @@ class _ShareResolutionState extends State<ShareResolutionDialog> {
       if (saved.title != p.title ||
           saved.markdown != p.markdown ||
           saved.revision < widget.request.current.revision ||
-          saved.revision > widget.request.current.revision + 1)
+          saved.revision > widget.request.current.revision + 1) {
         throw const FormatException('Unexpected result');
+      }
       if (!mounted) return;
       Navigator.pop(context, saved);
     } catch (e) {

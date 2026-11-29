@@ -13,16 +13,18 @@ class AssistantResultModel {
                 : 'generated_assistance_not_verified_academic_evidence') ||
         m['sources'] is! List ||
         m['quota'] is! Map ||
-        (!local && m['answer'] is! String))
+        (!local && m['answer'] is! String)) {
       throw const FormatException('Invalid assistant result');
+    }
     final sources = <Map<String, dynamic>>[];
     for (final raw in m['sources'] as List) {
       if (raw is! Map ||
           raw['id'] is! String ||
           raw['title'] is! String ||
           raw['excerpt'] is! String ||
-          raw['paragraph'] is! int)
+          raw['paragraph'] is! int) {
         throw const FormatException('Invalid source');
+      }
       sources.add(Map<String, dynamic>.from(raw));
     }
     return AssistantResultModel(

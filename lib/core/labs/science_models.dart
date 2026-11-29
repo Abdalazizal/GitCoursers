@@ -111,8 +111,9 @@ class ScienceModels {
     required Map<String, double> parameters,
     required DateTime now,
   }) {
-    if (id.isEmpty || !modes.contains(mode))
+    if (id.isEmpty || !modes.contains(mode)) {
       throw ArgumentError('تجربة غير معروفة');
+    }
     final result = resultFor(mode, parameters);
     return <String, dynamic>{
       'id': id,
@@ -164,8 +165,9 @@ class ScienceModels {
         final raw = Map<String, dynamic>.from(row['parameters'] as Map);
         final params = <String, double>{};
         for (final entry in raw.entries) {
-          if (entry.value is! num)
+          if (entry.value is! num) {
             throw const FormatException('متغير غير عددي');
+          }
           params[entry.key] = (entry.value as num).toDouble();
         }
         final expected = resultFor(row['mode'] as String, params);

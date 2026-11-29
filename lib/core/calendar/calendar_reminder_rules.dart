@@ -62,8 +62,9 @@ class CalendarReminderRules {
   static List<CalendarReminder> upcoming(
       List<Map<String, dynamic>> occurrences, DateTime now,
       {int maxCount = 40, int? horizonDays}) {
-    if (maxCount <= 0 || (horizonDays != null && horizonDays <= 0))
+    if (maxCount <= 0 || (horizonDays != null && horizonDays <= 0)) {
       return const [];
+    }
     final until = horizonDays == null
         ? null
         : now.toUtc().add(Duration(days: horizonDays));

@@ -7,8 +7,9 @@ class BundleAuditRow {
   final String runId, status;
   final BundleAuditSide primary, replica;
   static String compare(BundleAuditSide a, BundleAuditSide b) {
-    if (a.status == 'verified' && b.status == 'verified')
+    if (a.status == 'verified' && b.status == 'verified') {
       return a.bundleDigest == b.bundleDigest ? 'matched' : 'different';
+    }
     if (a.status == 'verified' && b.status == 'missing') return 'primary_only';
     if (a.status == 'missing' && b.status == 'verified') return 'replica_only';
     if (a.status == 'missing' && b.status == 'missing') return 'missing';
@@ -18,8 +19,9 @@ class BundleAuditRow {
   factory BundleAuditRow.parse(Object? raw) {
     if (raw is! Map ||
         !BundleReportContract.exact(
-            raw, {'runId', 'primary', 'replica', 'status'}))
+            raw, {'runId', 'primary', 'replica', 'status'})) {
       throw const FormatException('audit row');
+    }
     final a = BundleAuditSide.parse(raw['primary']),
         b = BundleAuditSide.parse(raw['replica']),
         status = compare(a, b);
@@ -28,8 +30,9 @@ class BundleAuditRow {
         (a.fingerprint != b.fingerprint ||
             a.records != b.records ||
             a.assets != b.assets ||
-            a.bytes != b.bytes))
+            a.bytes != b.bytes)) {
       throw const FormatException('matched data mismatch');
+    }
     return BundleAuditRow(BundleReportContract.run(raw['runId']), status, a, b);
   }
 }
@@ -65,19 +68,24 @@ class BundleAuditReport {
           'checkedAt'
         });
     final data = r['rows'];
-    if (data is! List || data.isEmpty || data.length > 20)
+    if (data is! List || data.isEmpty || data.length > 20) {
       throw const FormatException('audit rows');
+    }
     final rows = data.map(BundleAuditRow.parse).toList();
-    if (rows.map((v) => v.runId).toSet().length != rows.length)
+    if (rows.map((v) => v.runId).toSet().length != rows.length) {
       throw const FormatException('duplicate runs');
+    }
     final counts = r['counts'];
     if (counts is! Map ||
         !BundleReportContract.exact(counts, states.toSet()) ||
-        states.any((s) => counts[s] != rows.where((r) => r.status == s).length))
+        states
+            .any((s) => counts[s] != rows.where((r) => r.status == s).length)) {
       throw const FormatException('audit summary');
+    }
     final review = rows.any((v) => v.status != 'matched');
-    if (r['reviewRequired'] != review)
+    if (r['reviewRequired'] != review) {
       throw const FormatException('audit review status');
+    }
     return BundleAuditReport._(List.unmodifiable(rows),
         BundleReportContract.date(r['checkedAt']), review);
   }

@@ -24,7 +24,9 @@ class AcademyLearningDirectoryPage {
             (next is! String ||
                 !AcademyRecommendationCourse.validId(next) ||
                 next.compareTo(cursor ?? '') <= 0 ||
-                scanned != 10)) fail();
+                scanned != 10)) {
+      fail();
+    }
     final ids = switch (action) {
       'cohorts' => ['cohortId', 'departmentId', 'trackId', 'disciplineId'],
       'programs' => ['programId'],
@@ -39,7 +41,9 @@ class AcademyLearningDirectoryPage {
           ids.any((k) =>
               row[k] is! String ||
               !AcademyRecommendationCourse.validId(row[k] as String)) ||
-          !seen.add(row[ids.first] as String)) fail();
+          !seen.add(row[ids.first] as String)) {
+        fail();
+      }
       rows.add(Map.unmodifiable(Map<String, dynamic>.from(row)));
     }
     return AcademyLearningDirectoryPage._(

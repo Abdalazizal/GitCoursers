@@ -28,7 +28,9 @@ class _PolicyState extends FoundationInstitutionAdminState<
         !mounted ||
         !same ||
         id != institution.text.trim() ||
-        !identical(p, policy)) return;
+        !identical(p, policy)) {
+      return;
+    }
     await run(() async {
       final r = await call('foundationCalendarPushPolicy',
           {'institutionId': id, 'action': 'save', 'policy': p, 'reason': why});

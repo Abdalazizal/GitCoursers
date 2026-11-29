@@ -8,8 +8,9 @@ class LessonPresentation {
       String lessonId, List<Map<String, dynamic>> nodes) {
     final lesson = LessonReading.lesson(lessonId, nodes);
     final paragraphs = LessonReading.paragraphs(lesson);
-    if (paragraphs.isEmpty)
+    if (paragraphs.isEmpty) {
       throw const FormatException('لا يوجد محتوى دراسي للعرض');
+    }
     return List.unmodifiable(paragraphs);
   }
 

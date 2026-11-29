@@ -68,8 +68,9 @@ class AcademyLearningAnalytics {
       final state = progressById[id];
       if (state == null) continue;
       if (state['status'] == 1) row['started'] = (row['started'] as int) + 1;
-      if (state['status'] == 2)
+      if (state['status'] == 2) {
         row['completed'] = (row['completed'] as int) + 1;
+      }
       final events = state['transitions'];
       var completedFromEvent = false;
       if (events is List) {

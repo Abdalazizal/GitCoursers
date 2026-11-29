@@ -29,11 +29,12 @@ class InstitutionVisualSyncCard extends StatelessWidget {
           final u = snapshot.data;
           if (u == null ||
               !u.emailVerified ||
-              FirebaseAuth.instance.currentUser?.uid != u.uid)
+              FirebaseAuth.instance.currentUser?.uid != u.uid) {
             return const Card(
                 child: ListTile(
                     title: Text('مزامنة المظهر المؤسسي'),
                     subtitle: Text('تتطلب حسابًا موثقًا واتصالًا بالخادم.')));
+          }
           return _VisualSync(
               key: ValueKey(u.uid),
               uid: u.uid,
@@ -81,7 +82,7 @@ class _VisualSyncState extends State<_VisualSync> {
     try {
       await action();
     } catch (_) {
-      if (live)
+      if (live) {
         setState(() {
           remote = null;
           history = [];
@@ -93,6 +94,7 @@ class _VisualSyncState extends State<_VisualSync> {
           message =
               'تعذر إتمام العملية؛ أعد قراءة النسخة السحابية. لم تُطبق نسخة على الجهاز تلقائيًا.';
         });
+      }
     } finally {
       if (live) setState(() => busy = false);
     }
@@ -103,9 +105,10 @@ class _VisualSyncState extends State<_VisualSync> {
     final latest = await api.read();
     if (latest.revision != r.revision ||
         latest.digest != r.digest ||
-        h.rows.any((row) => row.revision >= r.revision))
+        h.rows.any((row) => row.revision >= r.revision)) {
       throw StateError('remote changed');
-    if (live)
+    }
+    if (live) {
       setState(() {
         remote = r;
         history = h.rows;
@@ -115,6 +118,7 @@ class _VisualSyncState extends State<_VisualSync> {
           ..clear()
           ..add(null);
       });
+    }
   }
 
   Future<void> page({required bool next}) async {
@@ -126,9 +130,10 @@ class _VisualSyncState extends State<_VisualSync> {
                 : null;
     if (next && c == null || !next && pageCursors.length < 2) return;
     final h = await api.history(beforeRevision: c), latest = await api.read();
-    if (latest.revision != r.revision || latest.digest != r.digest)
+    if (latest.revision != r.revision || latest.digest != r.digest) {
       throw StateError('remote changed');
-    if (live)
+    }
+    if (live) {
       setState(() {
         history = h.rows;
         cursor = h.nextCursor;
@@ -139,6 +144,7 @@ class _VisualSyncState extends State<_VisualSync> {
           pageCursors.removeLast();
         }
       });
+    }
   }
 
   Future<void> prune() async {
@@ -147,14 +153,16 @@ class _VisualSyncState extends State<_VisualSync> {
     final p = await api.previewPrune(r.revision, ids);
     if (!live) return;
     if (!await confirm('حذف المراجعات البصرية المحددة؟',
-        'المراجعات: ${p.revisions.join('، ')}\nسيُحذف سجل هذه المراجعات فقط، ولن يتغير المظهر الحالي أو البيانات الأكاديمية. العملية غير قابلة للتراجع.'))
+        'المراجعات: ${p.revisions.join('، ')}\nسيُحذف سجل هذه المراجعات فقط، ولن يتغير المظهر الحالي أو البيانات الأكاديمية. العملية غير قابلة للتراجع.')) {
       return;
+    }
     if (!live) return;
     final result = await api.commitPrune(p);
     if (!live) return;
     await load();
-    if (live)
+    if (live) {
       setState(() => message = 'حُذفت ${result.deleted} مراجعات بصرية محددة.');
+    }
   }
 
   Future<bool> confirm(String title, String detail) async =>
@@ -188,10 +196,12 @@ class _VisualSyncState extends State<_VisualSync> {
   Future<void> upload() async {
     final r = remote!, local = widget.readLocal();
     if (!await confirm('حفظ نسخة المظهر في حسابك',
-        'سيُحفظ المظهر الحالي: ${describe(local)}\nبدل المراجعة ${r.revision}: ${describe(r.profile)}'))
+        'سيُحفظ المظهر الحالي: ${describe(local)}\nبدل المراجعة ${r.revision}: ${describe(r.profile)}')) {
       return;
-    if (!live || widget.readLocal().fingerprint != local.fingerprint)
+    }
+    if (!live || widget.readLocal().fingerprint != local.fingerprint) {
       throw StateError('local changed');
+    }
     final next = await api.write(local, r.revision);
     if (!live) return;
     setState(() {
@@ -205,12 +215,14 @@ class _VisualSyncState extends State<_VisualSync> {
     final r = remote!, local = widget.readLocal();
     if (r.profile == null) return;
     if (!await confirm('تطبيق المظهر السحابي على هذا الجهاز',
-        'الحالي: ${describe(local)}\nالسحابي: ${describe(r.profile)}\nهذا يغير إعدادات المظهر المشتركة على الجهاز.'))
+        'الحالي: ${describe(local)}\nالسحابي: ${describe(r.profile)}\nهذا يغير إعدادات المظهر المشتركة على الجهاز.')) {
       return;
+    }
     if (!live) return;
     final latest = await api.read();
-    if (!live || latest.revision != r.revision || latest.digest != r.digest)
+    if (!live || latest.revision != r.revision || latest.digest != r.digest) {
       throw StateError('remote changed');
+    }
     await widget.applyLocal(widget.uid, r.profile!, local);
     if (live) setState(() => message = 'تم تطبيق المظهر على الجهاز');
   }
@@ -228,16 +240,19 @@ class _VisualSyncState extends State<_VisualSync> {
     if (next == null || !live) return;
     if (!await confirm(
         cloud ? 'حفظ الاختيارات في السحابة' : 'تطبيق الاختيارات على الجهاز',
-        'النتيجة: ${describe(next)}\n${cloud ? 'سيبقى الجهاز كما هو.' : 'ستبقى النسخة السحابية كما هي.'}'))
+        'النتيجة: ${describe(next)}\n${cloud ? 'سيبقى الجهاز كما هو.' : 'ستبقى النسخة السحابية كما هي.'}')) {
       return;
-    if (!live || widget.readLocal().fingerprint != local.fingerprint)
+    }
+    if (!live || widget.readLocal().fingerprint != local.fingerprint) {
       throw StateError('local changed');
+    }
     final latest = await api.read();
     if (!live ||
         latest.revision != r.revision ||
         latest.digest != r.digest ||
-        widget.readLocal().fingerprint != local.fingerprint)
+        widget.readLocal().fingerprint != local.fingerprint) {
       throw StateError('changed');
+    }
     if (cloud) {
       await api.write(next, r.revision);
       if (!live) return;
@@ -245,17 +260,19 @@ class _VisualSyncState extends State<_VisualSync> {
     } else {
       await widget.applyLocal(widget.uid, next, local);
     }
-    if (live)
+    if (live) {
       setState(() => message = cloud
           ? 'تم حفظ الاختيارات سحابيًا'
           : 'تم تطبيق الاختيارات على الجهاز');
+    }
   }
 
   Future<void> restore(InstitutionVisualRevision old) async {
     final r = remote!;
     if (!await confirm('استرجاع مراجعة سحابية',
-        'المراجعة ${old.revision}: ${describe(old.profile)}\nتُحفظ كمراجعة جديدة دون تطبيقها محليًا.'))
+        'المراجعة ${old.revision}: ${describe(old.profile)}\nتُحفظ كمراجعة جديدة دون تطبيقها محليًا.')) {
       return;
+    }
     if (!live) return;
     await api.restore(old.revision, r.revision);
     if (!live) return;

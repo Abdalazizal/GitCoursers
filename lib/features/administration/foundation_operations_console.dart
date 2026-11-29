@@ -67,7 +67,7 @@ class _FoundationOperationsConsoleState
   void initState() {
     super.initState();
     _authChanges = FirebaseAuth.instance.authStateChanges().listen((user) {
-      if (mounted && user?.uid != _openedUid)
+      if (mounted && user?.uid != _openedUid) {
         setState(() {
           _invalidSession = true;
           _summary = {};
@@ -80,6 +80,7 @@ class _FoundationOperationsConsoleState
           _operationsCursor = null;
           _error = 'تغير الحساب؛ أعد فتح لوحة الإدارة.';
         });
+      }
     });
     _refresh();
   }
@@ -112,8 +113,9 @@ class _FoundationOperationsConsoleState
     } on FirebaseFunctionsException catch (e) {
       if (mounted) setState(() => _error = '${e.code}: ${e.message ?? ''}');
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'تعذر تنفيذ العملية. راجع الاتصال والصلاحيات.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -273,8 +275,9 @@ class _FoundationOperationsConsoleState
                 ],
               ));
       if (confirmed == true && mounted) {
-        if (preview['currentSha256'] is! String)
+        if (preview['currentSha256'] is! String) {
           throw StateError('Preview checksum required');
+        }
         await _call('foundationRestoreSettingsBackup', {
           'snapshotId': item['id'],
           'expectedSha256': preview['sha256'],

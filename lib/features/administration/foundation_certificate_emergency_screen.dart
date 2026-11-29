@@ -34,7 +34,9 @@ class _EmergencyState extends FoundationInstitutionAdminState<
         !mounted ||
         !same ||
         inst != institution.text.trim() ||
-        c != control) return;
+        c != control) {
+      return;
+    }
     await run(() async {
       final r = await call('foundationCertificateEmergency', {
         'institutionId': inst,

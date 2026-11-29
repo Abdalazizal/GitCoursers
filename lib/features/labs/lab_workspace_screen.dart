@@ -509,8 +509,9 @@ class _EditorTabState extends State<_EditorTab> {
 
   Widget _preview() {
     final code = controller.text;
-    if (code.trim().isEmpty)
+    if (code.trim().isEmpty) {
       return const Text('المعاينة الملوّنة تظهر بعد كتابة الكود.');
+    }
     final shown =
         code.length > _previewChars ? code.substring(0, _previewChars) : code;
     final tokens = CodeHighlight.tokenize(shown, language);
@@ -543,8 +544,9 @@ class _EditorTabState extends State<_EditorTab> {
             expectedRevision: last['revision'] as int, at: now);
       }
       await widget.store.writeRecords(_draftsKey, next);
-      if (mounted)
+      if (mounted) {
         _snack(context, 'تم حفظ المسودة (للكتابة فقط، لا يُشغَّل الكود).');
+      }
     } catch (error) {
       if (mounted) _snack(context, 'تعذر الحفظ: $error');
     }

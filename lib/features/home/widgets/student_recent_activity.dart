@@ -30,10 +30,12 @@ class StudentRecentActivity extends StatelessWidget {
     if (at == null) return 'بدون تاريخ';
     final now = DateTime.now();
     final elapsed = now.difference(at);
-    if (!elapsed.isNegative && elapsed.inMinutes < 60)
+    if (!elapsed.isNegative && elapsed.inMinutes < 60) {
       return 'منذ ${elapsed.inMinutes} دقيقة';
-    if (!elapsed.isNegative && elapsed.inHours < 24)
+    }
+    if (!elapsed.isNegative && elapsed.inHours < 24) {
       return 'منذ ${elapsed.inHours} ساعة';
+    }
     return '${at.year}/${at.month}/${at.day}';
   }
 

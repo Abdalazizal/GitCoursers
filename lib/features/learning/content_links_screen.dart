@@ -79,11 +79,12 @@ class _ContentLinksScreenState extends State<ContentLinksScreen> {
                         value: section,
                         options: sections,
                         onChanged: (value) {
-                          if (value != null)
+                          if (value != null) {
                             refresh(() {
                               section = value;
                               recordId = null;
                             });
+                          }
                         },
                       ),
                       const SizedBox(height: 12),
@@ -134,11 +135,12 @@ class _ContentLinksScreenState extends State<ContentLinksScreen> {
     }
     try {
       await widget.store.writeRecords(ContentLinks.key, proposed);
-      if (mounted)
+      if (mounted) {
         setState(() {
           links = proposed;
           issue = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => issue = 'فشل الحفظ: $e');
     }
@@ -149,11 +151,12 @@ class _ContentLinksScreenState extends State<ContentLinksScreen> {
     final proposed = links.where((l) => l['id'] != link['id']).toList();
     try {
       await widget.store.writeRecords(ContentLinks.key, proposed);
-      if (mounted)
+      if (mounted) {
         setState(() {
           links = proposed;
           issue = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => issue = 'فشل الحفظ: $e');
     }

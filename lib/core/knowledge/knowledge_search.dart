@@ -39,8 +39,9 @@ class KnowledgeSearch {
     final shown = <String, String>{};
     for (final d in docs) {
       final name = subjectOf(d);
-      if (name.isNotEmpty)
+      if (name.isNotEmpty) {
         shown.putIfAbsent(SectionRecords.normalized(name), () => name);
+      }
     }
     return shown.values.toList()..sort();
   }
@@ -87,10 +88,12 @@ class KnowledgeSearch {
     final since = updatedSince?.toUtc();
     final kept = docs.where((d) {
       if (src.isNotEmpty &&
-          !SectionRecords.normalized('${d['sourceRef']}').contains(src))
+          !SectionRecords.normalized('${d['sourceRef']}').contains(src)) {
         return false;
-      if (subj.isNotEmpty && SectionRecords.normalized(subjectOf(d)) != subj)
+      }
+      if (subj.isNotEmpty && SectionRecords.normalized(subjectOf(d)) != subj) {
         return false;
+      }
       if (since != null) {
         final edited = DateTime.tryParse('${d['updatedAt']}');
         if (edited == null || edited.toUtc().isBefore(since)) return false;
@@ -103,45 +106,55 @@ class KnowledgeSearch {
   /// Rules for saved searches: bounded count, unique ids, unique names after normalisation,
   /// and only known sort, date and status values. The subject is optional.
   static List<String> validateSaved(List<Map<String, dynamic>> rows) {
-    if (rows.length > maxSavedSearches)
+    if (rows.length > maxSavedSearches) {
       return ['العدد الأقصى للبحوث المحفوظة هو $maxSavedSearches'];
+    }
     final ids = <String>{};
     final names = <String>{};
     for (final r in rows) {
       final id = r['id'];
-      if (id is! String || id.isEmpty || !ids.add(id))
+      if (id is! String || id.isEmpty || !ids.add(id)) {
         return ['معرّف بحث محفوظ مكرر أو غير صالح'];
+      }
       final name = r['name'];
       if (name is! String || name.trim().isEmpty || name.length > 60) {
         return ['اسم البحث المحفوظ فارغ أو أطول من 60 حرفًا'];
       }
-      if (!names.add(SectionRecords.normalized(name)))
+      if (!names.add(SectionRecords.normalized(name))) {
         return ['اسم بحث محفوظ مكرر: $name'];
+      }
       final query = r['query'];
-      if (query is! String || query.length > 200)
+      if (query is! String || query.length > 200) {
         return ['نص بحث محفوظ غير صالح: $name'];
+      }
       final sort = r['sort'];
-      if (sort is! String || !sortModes.containsKey(sort))
+      if (sort is! String || !sortModes.containsKey(sort)) {
         return ['ترتيب محفوظ غير معروف: $name'];
+      }
       final date = r['date'];
-      if (date is! String || !dateRanges.containsKey(date))
+      if (date is! String || !dateRanges.containsKey(date)) {
         return ['مدة محفوظة غير معروفة: $name'];
+      }
       final status = r['status'];
       if (status is! String ||
           !(status.isEmpty || KnowledgeStudio.statuses.contains(status))) {
         return ['حالة محفوظة غير معروفة: $name'];
       }
       final folder = r['folder'];
-      if (folder is! String || (folder.isNotEmpty && folder.length > 80))
+      if (folder is! String || (folder.isNotEmpty && folder.length > 80)) {
         return ['مجلد محفوظ غير صالح: $name'];
-      if (r['archived'] is! bool)
+      }
+      if (r['archived'] is! bool) {
         return ['حالة الأرشيف المحفوظة غير صالحة: $name'];
+      }
       final tags = r['tags'];
-      if (tags is! List || tags.any((t) => t is! String))
+      if (tags is! List || tags.any((t) => t is! String)) {
         return ['وسوم محفوظة غير صالحة: $name'];
+      }
       final source = r['source'];
-      if (source is! String || source.length > 100)
+      if (source is! String || source.length > 100) {
         return ['مصدر محفوظ غير صالح: $name'];
+      }
       final subject = r['subject'];
       if (subject != null && (subject is! String || subject.length > 80)) {
         return ['مادة محفوظة غير صالحة: $name'];
@@ -157,8 +170,9 @@ class KnowledgeSearch {
       required Map<String, dynamic> filters,
       DateTime? now}) {
     final clean = name.trim();
-    if (clean.isEmpty || clean.length > 60)
+    if (clean.isEmpty || clean.length > 60) {
       throw const FormatException('اكتب اسمًا للبحث لا يزيد على 60 حرفًا');
+    }
     final key = SectionRecords.normalized(clean);
     final existing = rows
         .where((r) => SectionRecords.normalized('${r['name']}') == key)

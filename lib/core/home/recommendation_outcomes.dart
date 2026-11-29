@@ -75,8 +75,9 @@ class RecommendationOutcomes {
   static List<Map<String, dynamic>> adaptiveRank(
       List<Map<String, dynamic>> suggestions, List<Map<String, dynamic>> tasks,
       {int maxAdjustment = 12}) {
-    if (maxAdjustment < 0 || maxAdjustment > 20)
+    if (maxAdjustment < 0 || maxAdjustment > 20) {
       throw ArgumentError('Invalid adjustment');
+    }
     final outcomes = <String, List<bool>>{};
     for (final task in tasks) {
       if (task['source'] != 'home_recommendation') continue;

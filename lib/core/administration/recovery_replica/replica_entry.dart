@@ -11,8 +11,9 @@ class ReplicaEntry {
         data['fingerprint'] is! String ||
         data['sha256'] is! String ||
         data['bytes'] is! int ||
-        !const ['missing', 'identical'].contains(data['state']))
+        !const ['missing', 'identical'].contains(data['state'])) {
       throw const FormatException('invalid replica entry');
+    }
     final name = data['name'] as String,
         fp = data['fingerprint'] as String,
         sha = data['sha256'] as String,
@@ -23,11 +24,13 @@ class ReplicaEntry {
         m.group(2) != fp ||
         !hex.hasMatch(sha) ||
         bytes < 1 ||
-        bytes > 46 * 1024 * 1024)
+        bytes > 46 * 1024 * 1024) {
       throw const FormatException('invalid replica entry');
+    }
     final day = m.group(1)!, date = DateTime.tryParse(day);
-    if (date == null || date.toIso8601String().substring(0, 10) != day)
+    if (date == null || date.toIso8601String().substring(0, 10) != day) {
       throw const FormatException('invalid replica date');
+    }
     return ReplicaEntry(name, fp, sha, bytes, data['state'] as String);
   }
 }

@@ -11,8 +11,9 @@ class AcademySchedulePlacement {
   static List<dynamic> _daySlots(Map<String, dynamic> plan, int day) {
     if (day < 0 || day > 6) throw StateError('اليوم غير صالح');
     final days = plan['days'] as List?;
-    if (days == null || days.length != 7)
+    if (days == null || days.length != 7) {
       throw StateError('خطة الأيام غير صالحة');
+    }
     final row = days[day] as Map;
     if (row['enabled'] != true) throw StateError('اليوم المستهدف غير مفعّل');
     return row['slots'] as List;
@@ -51,8 +52,9 @@ class AcademySchedulePlacement {
           'يجب تأكيد فصل الحصة الرسمية قبل تغيير موعدها أو مسارها');
     }
     for (final entry in target) {
-      if (entry is! Map || entry['id'] == id || entry['track'] != track)
+      if (entry is! Map || entry['id'] == id || entry['track'] != track) {
         continue;
+      }
       final a = (entry['startSecond'] as num).toInt();
       final b = (entry['endSecond'] as num).toInt();
       if (startSecond < b && a < startSecond + duration) {
@@ -139,8 +141,11 @@ class AcademySchedulePlacement {
       throw StateError('تغيير مدة حصة رسمية يتطلب فصل ارتباطها أولًا');
     }
     for (final other in rows) {
-      if (other is! Map || other['id'] == id || other['track'] != item['track'])
+      if (other is! Map ||
+          other['id'] == id ||
+          other['track'] != item['track']) {
         continue;
+      }
       if (start < (other['endSecond'] as num).toInt() &&
           (other['startSecond'] as num).toInt() < end) {
         throw StateError('التمديد يتداخل مع نشاط آخر في المسار');

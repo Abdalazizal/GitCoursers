@@ -278,8 +278,9 @@ class KnowledgeTemplates {
       final fields = <String>[];
       if (saved is List) {
         for (final f in saved) {
-          if (f is String && fieldKeys.contains(f) && !fields.contains(f))
+          if (f is String && fieldKeys.contains(f) && !fields.contains(f)) {
             fields.add(f);
+          }
         }
       } else if (decoded['showDetails'] == false) {
         fields.addAll(['priority', 'version']);
@@ -342,8 +343,9 @@ class KnowledgeTemplates {
   }
 
   static List<String> validate(List<Map<String, dynamic>> rows) {
-    if (rows.length > maxTemplates)
+    if (rows.length > maxTemplates) {
       return ['العدد الأقصى للقوالب هو $maxTemplates'];
+    }
     final errors = <String>[];
     final ids = <String>{};
     for (final row in rows) {
@@ -360,8 +362,9 @@ class KnowledgeTemplates {
       final description = row['description'];
       if (row.containsKey('fieldRules')) {
         try {
-          if (row['fieldRules'] == null || markdown is! String)
+          if (row['fieldRules'] == null || markdown is! String) {
             throw const FormatException('قواعد الحقول غير صالحة');
+          }
           TemplateFieldRules.read(row['fieldRules'], markdown);
         } on FormatException {
           errors.add('قواعد حقول قالب غير صالحة: $id');
@@ -388,11 +391,13 @@ class KnowledgeTemplates {
         errors.add('أولوية قالب غير صالحة: $id');
       }
       final icon = row['icon'];
-      if (icon != null && !icons.contains(icon))
+      if (icon != null && !icons.contains(icon)) {
         errors.add('أيقونة قالب غير صالحة: $id');
+      }
       final color = row['color'];
-      if (color != null && !colors.contains(color))
+      if (color != null && !colors.contains(color)) {
         errors.add('لون قالب غير صالح: $id');
+      }
       final log = row['changeLog'];
       if (log != null &&
           (log is! List ||

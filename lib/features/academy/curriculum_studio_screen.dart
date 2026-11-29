@@ -195,8 +195,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       final l = widget.store.readRecords(AcademyCurriculum.linksKey);
       final p = widget.store.readRecords(LessonProgress.key);
       final progressErrors = LessonProgress.validate(p);
-      if (progressErrors.isNotEmpty)
+      if (progressErrors.isNotEmpty) {
         throw FormatException(progressErrors.first);
+      }
       final errors = AcademyCurriculum.validateAll(n, l);
       if (errors.isNotEmpty) throw FormatException(errors.first);
       final versions = widget.store.readRecords(CurriculumRevisions.key);
@@ -222,9 +223,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
   }
 
   void _notice(String message) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   Future<AcademyVerifiedAnalyticsReport> _loadOfficialEvidence() async =>
@@ -244,11 +246,13 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                   child: FutureBuilder<AcademyVerifiedAnalyticsReport>(
                     future: request,
                     builder: (context, snapshot) {
-                      if (snapshot.hasError)
+                      if (snapshot.hasError) {
                         return Text(
                             'تعذر التحقق من السجلات المؤسسية: ${snapshot.error}\nلن يُستعاض عنها بالأدلة المحلية.');
-                      if (!snapshot.hasData)
+                      }
+                      if (!snapshot.hasData) {
                         return const Center(child: CircularProgressIndicator());
+                      }
                       final report = snapshot.data!;
                       final rows = specializations
                           ? report.specializations
@@ -266,10 +270,12 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                             title: Text(row['title'] as String),
                             subtitle: Text(() {
                               final status = row['status'];
-                              if (status == 'unavailable')
+                              if (status == 'unavailable') {
                                 return 'لا توجد أدلة خادمية';
-                              if (status == 'suppressed')
+                              }
+                              if (status == 'suppressed') {
                                 return 'العدد أقل من 5: البيانات محجوبة';
+                              }
                               final m = row['metrics'] as Map<String, dynamic>;
                               final average = m['averageScore'];
                               return 'طلاب: ${m['students']} • تقييمات: ${m['assessments']} • نجاحات: ${m['passedAssessments']}\n'
@@ -1014,8 +1020,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
           if (n['id'] == draft['id']) draft else n,
         if (item == null) draft
       ];
-      if (await _commit(next, links, reason: 'تحرير: ${draft['title']}'))
+      if (await _commit(next, links, reason: 'تحرير: ${draft['title']}')) {
         _notice('تم حفظ المسودة وإعادة المراجعة');
+      }
     } finally {
       title.dispose();
       titleEn.dispose();
@@ -1117,8 +1124,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
     if (!widget.canEdit || saving) return;
     try {
       final next = AcademyUnits.shift(nodes, unit['id'].toString(), delta);
-      if (await _commit(next, links, reason: 'ترتيب وحدة: ${unit['title']}'))
+      if (await _commit(next, links, reason: 'ترتيب وحدة: ${unit['title']}')) {
         _notice('تم تحديث ترتيب الوحدات');
+      }
     } catch (e) {
       _notice(e is FormatException ? e.message : 'تعذر تغيير الترتيب: $e');
     }
@@ -1194,7 +1202,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       final result = AcademyTree.move(
           nodes: nodes, links: links, nodeId: id, newParentId: picked);
       if (await _commit(result.nodes, result.links,
-          reason: 'نقل: ${item['title']}')) _notice('تم نقل العنصر');
+          reason: 'نقل: ${item['title']}')) {
+        _notice('تم نقل العنصر');
+      }
     } catch (e) {
       _notice(e is FormatException ? e.message : 'تعذر النقل: $e');
     }
@@ -1237,8 +1247,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         else
           n
     ];
-    if (await _commit(next, links))
+    if (await _commit(next, links)) {
       _notice(toArchive ? 'تمت الأرشفة' : 'تمت الاستعادة');
+    }
   }
 
   Future<void> _addLink() async {
@@ -1516,8 +1527,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         final List<List<String>> rows;
         if (isXlsx) {
           final sheets = AcademyXlsxReader.sheetNumbers(file.bytes!);
-          if (sheets.isEmpty)
+          if (sheets.isEmpty) {
             throw const FormatException('ملف Excel بلا أوراق');
+          }
           var selected = sheets.first;
           if (sheets.length > 1) {
             if (!mounted) return;
@@ -1666,8 +1678,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       if (fresh.newNodes + fresh.newLinks + fresh.updatedDrafts == 0) {
         throw StateError('لم يُضف أو يُعدّل أي عنصر؛ لم تتغير البيانات');
       }
-      if (rejectWarnings && warnings.isNotEmpty)
+      if (rejectWarnings && warnings.isNotEmpty) {
         throw StateError('التحذيرات تتطلب إصلاحًا');
+      }
       final runId = 'import:${DateTime.now().toUtc().microsecondsSinceEpoch}';
       final nextAudit = CurriculumImportGovernance.appendAudit(oldAudit, {
         'id': runId,
@@ -2245,8 +2258,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                         ? const <String>[]
                         : AcademySkills.unknownProjects(
                             n['linkedProjects'], known);
-                    if (missing.isNotEmpty)
+                    if (missing.isNotEmpty) {
                       lines.add('غير موجودة في مشاريعك: ${missing.join('، ')}');
+                    }
                     return lines.join('\n');
                   }())),
             if (n['type'] == 'lesson' || n['type'] == 'skill') ...[
@@ -2303,8 +2317,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                         },
                         enabled: !saving,
                         onChanged: (v) {
-                          if (v != null)
+                          if (v != null) {
                             _updateLessonProgress(n['id'].toString(), v);
+                          }
                         },
                       ))),
             if (n['type'] == 'lesson' &&
@@ -2635,8 +2650,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
           'الملخصات'
         ),
       ]) {
-        if (pair.$1.isNotEmpty)
+        if (pair.$1.isNotEmpty) {
           throw FormatException('${pair.$2}: ${pair.$1.first}');
+        }
       }
       ExtendedBackupValidation.validate(
           ObjectiveQuiz.attemptsKey, references[ObjectiveQuiz.attemptsKey]!);
@@ -2714,9 +2730,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         final done = await _commit(candidate.nodes, candidate.links,
             reason: 'استعادة إصدار ${selected['id']} بعد مقارنة التبعيات',
             expectedUnchanged: originalRaw);
-        if (done)
+        if (done) {
           _notice(
               'استُعيد المنهج مع حفظ نسخة الحالة السابقة وحماية مراجع التعلم');
+        }
       }
     } catch (e) {
       _notice('تعذّر معاينة الاستعادة بأمان؛ لم تتغير البيانات: $e');
@@ -2980,13 +2997,16 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                               'xlsx'
                                             ],
                                             withData: true);
-                                    if (file == null || !dialogContext.mounted)
+                                    if (file == null ||
+                                        !dialogContext.mounted) {
                                       return;
+                                    }
                                     final picked = file.files.single;
                                     final bytes = picked.bytes;
-                                    if (bytes == null)
+                                    if (bytes == null) {
                                       throw StateError(
                                           'لم تتوفر بيانات الملف للمعاينة');
+                                    }
                                     final normalized =
                                         AcademySpecializationImportFormats
                                             .normalize(picked.name, bytes);
@@ -3074,8 +3094,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                                 expectedLinksRaw: expectedLinks,
                                                 expectedRevisionsRaw:
                                                     expectedRevisions);
-                                    if (!mounted || !dialogContext.mounted)
+                                    if (!mounted || !dialogContext.mounted) {
                                       return;
+                                    }
                                     Navigator.pop(dialogContext);
                                     setState(_load);
                                     _notice(

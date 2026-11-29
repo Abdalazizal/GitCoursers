@@ -51,8 +51,9 @@ void main() {
       (tester) async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
-      if (call.method == 'open')
+      if (call.method == 'open') {
         throw PlatformException(code: 'PDF_READER_ERROR');
+      }
       return true;
     });
     await tester.pumpWidget(MaterialApp(

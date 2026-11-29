@@ -87,8 +87,9 @@ class CurriculumImportGovernance {
     }
     final original =
         AcademyCurriculum.validateAll(current.nodes, current.links);
-    if (original.isNotEmpty)
+    if (original.isNotEmpty) {
       throw FormatException('المنهج الحالي غير سليم: ${original.first}');
+    }
     final indexed = {for (final n in current.nodes) n['id'].toString(): n};
     final existingLinks = {
       for (final l in current.links) l['id'].toString(): l
@@ -150,8 +151,9 @@ class CurriculumImportGovernance {
       if (old['beforeId'] != link['beforeId'] ||
           old['afterId'] != link['afterId']) {
         conflicts.add('رابط: $id');
-        if (policy != CurriculumImportPolicy.addOnly)
+        if (policy != CurriculumImportPolicy.addOnly) {
           blockers.add('لا يجوز استبدال رابط موجود بالاستيراد: $id');
+        }
       }
       ignored++;
     }
@@ -197,8 +199,9 @@ class CurriculumImportGovernance {
 
   static List<Map<String, dynamic>> appendAudit(
       List<Map<String, dynamic>> old, Map<String, dynamic> entry) {
-    if (old.any((row) => row['id'] == entry['id']))
+    if (old.any((row) => row['id'] == entry['id'])) {
       throw StateError('عملية استيراد مكررة');
+    }
     final rows = [
       ...old,
       {...entry, 'at': DateTime.now().toUtc().toIso8601String()}

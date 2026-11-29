@@ -29,11 +29,13 @@ class KnowledgeShare {
     final terms = [for (final p in raw.split(RegExp(r'[,،]'))) p.trim()]
         .where((t) => t.isNotEmpty)
         .toList();
-    if (terms.length > maxTerms)
+    if (terms.length > maxTerms) {
       throw FormatException('العدد الأقصى للعبارات المنقَّحة هو $maxTerms');
+    }
     for (final t in terms) {
-      if (t.length < minTermLength)
+      if (t.length < minTermLength) {
         throw FormatException('العبارة «$t» أقصر من $minTermLength حروف');
+      }
     }
     return terms;
   }
@@ -52,8 +54,9 @@ class KnowledgeShare {
     final merged = <({int start, int end})>[];
     for (final s in spans) {
       if (merged.isNotEmpty && s.start < merged.last.end) {
-        if (s.end > merged.last.end)
+        if (s.end > merged.last.end) {
           merged[merged.length - 1] = (start: merged.last.start, end: s.end);
+        }
       } else {
         merged.add(s);
       }

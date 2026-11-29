@@ -42,8 +42,9 @@ class AcademySpecializationImportFormats {
             ? AcademyXlsxReader.readFirstSheet(bytes)
             : throw const FormatException('الصيغ المتاحة: JSON وCSV وXLSX');
     if (rows.isEmpty) throw const FormatException('لا توجد صفوف في الملف');
-    if (rows.length - 1 > maxRows)
+    if (rows.length - 1 > maxRows) {
       throw const FormatException('تجاوز 1000 تخصص');
+    }
     final header = rows.first.map((v) => v.trim()).toList();
     final known = <String>{};
     for (final column in header) {

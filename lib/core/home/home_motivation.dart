@@ -27,8 +27,9 @@ class HomeMotivation {
     for (final r in focus) {
       final stamp =
           DateTime.tryParse(r['endedAt']?.toString() ?? '')?.toLocal();
-      if (stamp != null && !stamp.isAfter(now))
+      if (stamp != null && !stamp.isAfter(now)) {
         validDays.add(HomeHub.day(stamp));
+      }
     }
     final activeDays = validDays.length;
     final inputs = <(String, String, int, int)>[

@@ -45,13 +45,15 @@ class _OptionsState extends State<InstitutionVisualOptionsCard> {
     setState(() => saving = true);
     try {
       await widget.onSave(draft);
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('تم حفظ التخصيص المؤسسي محليًا')));
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(const SnackBar(content: Text('تعذر حفظ التخصيص')));
+      }
     } finally {
       if (mounted) setState(() => saving = false);
     }

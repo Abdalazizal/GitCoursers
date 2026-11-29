@@ -165,12 +165,14 @@ class _StudentCustomizationStudioState
     });
     try {
       await widget.onRefresh!();
-      if (mounted)
+      if (mounted) {
         setState(() =>
             _refreshNotice = 'تم تحديث بيانات لوحة الطالب من السجلات المحفوظة');
+      }
     } catch (error) {
-      if (mounted)
+      if (mounted) {
         setState(() => _refreshNotice = 'تعذّر تحديث البيانات: $error');
+      }
     } finally {
       if (mounted) setState(() => _refreshing = false);
     }

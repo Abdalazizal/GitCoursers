@@ -190,8 +190,9 @@ class _StudioFreeCanvasBoardState extends State<StudioFreeCanvasBoard> {
                                       final dh = (delta.dy /
                                               StudioFreeCanvas.rowPixels)
                                           .round();
-                                      if (dw != 0 || dh != 0)
+                                      if (dw != 0 || dh != 0) {
                                         widget.onResize!(id, dw, dh);
+                                      }
                                     },
                                     onPanCancel: () => _resizing.remove(id),
                                     child: Container(

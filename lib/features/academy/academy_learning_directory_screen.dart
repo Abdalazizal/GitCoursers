@@ -31,7 +31,7 @@ class _DirectoryState extends State<AcademyLearningDirectoryScreen> {
   void initState() {
     super.initState();
     _sub = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _generation++;
@@ -41,6 +41,7 @@ class _DirectoryState extends State<AcademyLearningDirectoryScreen> {
           _next = null;
           _error = null;
         });
+      }
     });
     _load();
   }
@@ -75,8 +76,9 @@ class _DirectoryState extends State<AcademyLearningDirectoryScreen> {
         _next = page.nextCursor;
       });
     } catch (_) {
-      if (mounted && _same && gen == _generation)
+      if (mounted && _same && gen == _generation) {
         setState(() => _error = 'تعذر التحقق من التسجيلات؛ أعد المحاولة.');
+      }
     } finally {
       if (mounted && gen == _generation) setState(() => _busy = false);
     }

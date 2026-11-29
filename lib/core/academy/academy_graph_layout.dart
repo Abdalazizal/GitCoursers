@@ -14,7 +14,9 @@ class AcademyGraphLayout {
       final after = l['afterId'].toString();
       if (before == after ||
           !titles.containsKey(before) ||
-          !titles.containsKey(after)) continue;
+          !titles.containsKey(after)) {
+        continue;
+      }
       prerequisites.putIfAbsent(after, () => <String>{}).add(before);
       involved
         ..add(before)
@@ -24,8 +26,9 @@ class AcademyGraphLayout {
     int depth(String id, Set<String> visiting) {
       final known = layer[id];
       if (known != null) return known;
-      if (!visiting.add(id))
+      if (!visiting.add(id)) {
         return 0; // Cycles are refused on save; guard anyway.
+      }
       var d = 0;
       for (final p in prerequisites[id] ?? const <String>{}) {
         final candidate = depth(p, visiting) + 1;

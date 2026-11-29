@@ -14,8 +14,9 @@ class AcademyTree {
     for (final value in raw) {
       if (value is! String) continue;
       final text = value.trim();
-      if (text.isEmpty || text.length > maxTagLength || out.contains(text))
+      if (text.isEmpty || text.length > maxTagLength || out.contains(text)) {
         continue;
+      }
       out.add(text);
       if (out.length == maxTags) break;
     }
@@ -61,12 +62,15 @@ class AcademyTree {
     final byId = {for (final n in nodes) n['id'].toString(): n};
     final node = byId[nodeId];
     if (node == null) throw const FormatException('عنصر غير موجود');
-    if (node['archived'] == true)
+    if (node['archived'] == true) {
       throw const FormatException('لا يُنقل عنصر مؤرشف');
-    if (node['status'] == 'published')
+    }
+    if (node['status'] == 'published') {
       throw const FormatException('اسحب العنصر المنشور إلى المراجعة أولاً');
-    if (newParentId == node['parentId'])
+    }
+    if (newParentId == node['parentId']) {
       throw const FormatException('هذا هو الأب الحالي للعنصر');
+    }
     if (newParentId != null && wouldCycle(nodeId, newParentId, byId)) {
       throw const FormatException(
           'منع دورة مرجعية: لا يصبح العنصر أباً لنفسه أو لأحد أسلافه');

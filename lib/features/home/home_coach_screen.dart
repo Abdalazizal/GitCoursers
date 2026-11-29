@@ -59,10 +59,12 @@ class _HomeCoachScreenState extends State<HomeCoachScreen> {
       final nodes = widget.store.readRecords(LearningGraph.key);
       final progress = widget.store.readRecords(LessonProgress.key);
       final assessments = widget.store.readRecords(AssessmentEngine.historyKey);
-      if (StudyPlan.validate(plan).isNotEmpty)
+      if (StudyPlan.validate(plan).isNotEmpty) {
         throw const FormatException('Plan invalid');
-      if (LessonProgress.validate(progress).isNotEmpty)
+      }
+      if (LessonProgress.validate(progress).isNotEmpty) {
         throw const FormatException('Progress invalid');
+      }
       final rows = HomeDecisions.withGoals(
           ranked: HomeIntelligence.rank(
               tasks: plan,
@@ -335,8 +337,9 @@ class _HomeCoachScreenState extends State<HomeCoachScreen> {
                               onSubmitted: (_) {
                                 final next =
                                     int.tryParse(availableTime.text.trim());
-                                if (next == null || next < 1 || next > 480)
+                                if (next == null || next < 1 || next > 480) {
                                   return;
+                                }
                                 minutes = next;
                                 _evaluate();
                               }),

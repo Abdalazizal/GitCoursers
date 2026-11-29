@@ -29,8 +29,9 @@ class DashboardShortcuts {
     final result = <String>[];
     for (final record in records) {
       final id = record['id']?.toString();
-      if (_known(id) && record['hidden'] != true && !result.contains(id))
+      if (_known(id) && record['hidden'] != true && !result.contains(id)) {
         result.add(id!);
+      }
     }
     final recorded = {
       for (final r in records)

@@ -113,9 +113,10 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
           expectedRaw: original,
           additionalExpected: {AcademyCurriculum.nodesKey: expectedNodes});
       original = encoded;
-      if (mounted)
+      if (mounted) {
         setState(() =>
             message = 'حُفظت الإعدادات محليًا. لا تمثل موافقة نشر خادمية.');
+      }
     } catch (e) {
       if (mounted) setState(() => message = 'لم تُحفظ البيانات: $e');
     }
@@ -250,8 +251,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
         throw StateError('اسحب المجال المنشور إلى المراجعة قبل تعديل قيمه');
       }
       final existing = domain['customFields'];
-      if (existing != null && existing is! Map)
+      if (existing != null && existing is! Map) {
         throw StateError('قيم المجال الحالية غير صالحة');
+      }
       if (!mounted) return;
       final values = await showDialog<Map<String, dynamic>>(
           context: context,
@@ -283,9 +285,10 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
         CurriculumRevisions.key: rawRevisions,
         key: savedConfig,
       });
-      if (mounted)
+      if (mounted) {
         setState(() => message =
             'حُفظت قيم $domainId محليًا مع سجل استعادة. لا تمثل اعتمادًا خادميًا.');
+      }
     } catch (e) {
       if (mounted) setState(() => message = 'لم تُحفظ قيم المجال: $e');
     }
@@ -335,8 +338,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
         message = 'تم استيراد $count مجالًا كمسودات محلية';
       });
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => message = 'أُلغي الاستيراد دون تغيير السجلات: $e');
+      }
     }
   }
 
@@ -551,8 +555,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                 await Clipboard.setData(ClipboardData(
                     text: jsonEncode(
                         {'domainWorkspace': widget.store.read(key)})));
-                if (mounted)
+                if (mounted) {
                   setState(() => message = 'نُسخت نسخة إعدادات محلية');
+                }
               },
               icon: const Icon(Icons.copy_all),
               label: const Text('تصدير الإعدادات')),
@@ -575,8 +580,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                   final data = AcademyDomainImportService.exportFields(
                       widget.store.readRecords(AcademyCurriculum.nodesKey));
                   await Clipboard.setData(ClipboardData(text: data));
-                  if (mounted)
+                  if (mounted) {
                     setState(() => message = 'نُسخت المجالات بصيغة JSON');
+                  }
                 } catch (e) {
                   if (mounted) setState(() => message = 'تعذر التصدير: $e');
                 }

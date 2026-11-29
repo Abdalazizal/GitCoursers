@@ -63,9 +63,10 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
   }
 
   void _toast(String message) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   Future<bool> _save(List<Map<String, dynamic>> nextProjects,
@@ -377,8 +378,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                               ];
                               final issues =
                                   ProjectTracker.validateAll(projects, next);
-                              if (issues.isNotEmpty)
+                              if (issues.isNotEmpty) {
                                 throw FormatException(issues.first);
+                              }
                               Navigator.pop(ctx, item);
                             } catch (e) {
                               refresh(() => validation = e.toString());

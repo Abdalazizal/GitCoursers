@@ -6,33 +6,38 @@ abstract final class PolicyRestoreRegistry {
   static String identifier(Object? value) {
     if (value is! String ||
         !RegExp(r'^[A-Za-z0-9_-]{1,128}$').hasMatch(value) ||
-        RegExp(r'^__.*__$').hasMatch(value))
+        RegExp(r'^__.*__$').hasMatch(value)) {
       throw const FormatException('Invalid identifier');
+    }
     return value;
   }
 
   static int time(Object? value) {
-    if (value is! int || value <= 0 || value >= 9007199254740991)
+    if (value is! int || value <= 0 || value >= 9007199254740991) {
       throw const FormatException('Invalid time');
+    }
     return value;
   }
 
   static int revision(Object? value) {
-    if (value is! int || value < 1 || value >= 9007199254740991)
+    if (value is! int || value < 1 || value >= 9007199254740991) {
       throw const FormatException('Invalid revision');
+    }
     return value;
   }
 
   static String hash(Object? value) {
-    if (value is! String || !RegExp(r'^[0-9a-f]{64}$').hasMatch(value))
+    if (value is! String || !RegExp(r'^[0-9a-f]{64}$').hasMatch(value)) {
       throw const FormatException('Invalid fingerprint');
+    }
     return value;
   }
 
   static String? cursor(Object? value, List<String> ids) {
     if (value == null) return null;
-    if (value is! String || ids.length != 20 || ids.last != value)
+    if (value is! String || ids.length != 20 || ids.last != value) {
       throw const FormatException('Invalid cursor');
+    }
     return value;
   }
 }
@@ -57,12 +62,15 @@ class PolicyRestoreDirectoryRow {
           'expiresAtMs',
           'resolvedAtMs'
         }) ||
-        raw['scope'] != 'restore_exact_policy_bundle')
+        raw['scope'] != 'restore_exact_policy_bundle') {
       throw const FormatException('Directory row');
+    }
     final status = raw['status'];
     if (status is! String ||
         !PolicyRestoreDelegation.statuses.contains(status) ||
-        status == 'missing') throw const FormatException('Directory status');
+        status == 'missing') {
+      throw const FormatException('Directory status');
+    }
     final issued = PolicyRestoreRegistry.time(raw['issuedAtMs']),
         expires = PolicyRestoreRegistry.time(raw['expiresAtMs']),
         resolved = raw['resolvedAtMs'] == null
@@ -72,8 +80,9 @@ class PolicyRestoreDirectoryRow {
         expires - issued > 3600000 ||
         (resolved != null) != const {'consumed', 'revoked'}.contains(status) ||
         resolved != null && resolved < issued ||
-        status == 'consumed' && resolved! >= expires)
+        status == 'consumed' && resolved! >= expires) {
       throw const FormatException('Directory timing');
+    }
     return PolicyRestoreDirectoryRow(
         PolicyRestoreRegistry.identifier(raw['uid']),
         PolicyRestoreRegistry.hash(raw['backupId']),
@@ -102,24 +111,27 @@ class PolicyRestoreDirectoryPage {
         raw['scope'] != 'institution_policy_restore_directory_v1' ||
         raw['institutionId'] != institution ||
         raw['items'] is! List ||
-        (raw['items'] as List).length > 20)
+        (raw['items'] as List).length > 20) {
       throw const FormatException('Directory page');
+    }
     final items = <PolicyRestoreDirectoryRow>[];
     var last = after;
     final observed = PolicyRestoreRegistry.time(raw['observedAtMs']);
     for (final x in raw['items'] as List) {
       if (x is! Map) throw const FormatException('Directory row');
       final row = PolicyRestoreDirectoryRow.parse(x);
-      if (last != null && row.uid.compareTo(last) <= 0)
+      if (last != null && row.uid.compareTo(last) <= 0) {
         throw const FormatException('Directory order');
+      }
       if (row.resolvedAt == null) {
         final expected = observed < row.issuedAt
             ? 'not_yet_active'
             : observed >= row.expiresAt
                 ? 'expired'
                 : 'active';
-        if (row.status != expected)
+        if (row.status != expected) {
           throw const FormatException('Directory status');
+        }
       }
       last = row.uid;
       items.add(row);
@@ -163,12 +175,16 @@ class PolicyRestoreEvent {
       'expiresAtMs',
       'resolvedAtMs',
       if (!own) ...{'issuedBy', 'resolvedBy', 'reason'}
-    })) throw const FormatException('Event fields');
+    })) {
+      throw const FormatException('Event fields');
+    }
     final event = raw['event'],
         r = PolicyRestoreRegistry.revision(raw['revision']);
     if (event is! String ||
         !const {'issued', 'revoked', 'consumed'}.contains(event) ||
-        raw['id'] != '$r-$event') throw const FormatException('Event identity');
+        raw['id'] != '$r-$event') {
+      throw const FormatException('Event identity');
+    }
     final i = PolicyRestoreRegistry.time(raw['issuedAtMs']),
         e = PolicyRestoreRegistry.time(raw['expiresAtMs']),
         x = raw['resolvedAtMs'] == null
@@ -178,14 +194,19 @@ class PolicyRestoreEvent {
         e - i > 3600000 ||
         (event == 'issued') != (x == null) ||
         x != null && x < i ||
-        event == 'consumed' && x! >= e)
+        event == 'consumed' && x! >= e) {
       throw const FormatException('Event timing');
+    }
     final reason = own ? null : raw['reason'];
     if (!own &&
-        (reason is! String || reason.trim().length < 12 || reason.length > 500))
+        (reason is! String ||
+            reason.trim().length < 12 ||
+            reason.length > 500)) {
       throw const FormatException('Event reason');
-    if (!own && (event == 'issued') != (raw['resolvedBy'] == null))
+    }
+    if (!own && (event == 'issued') != (raw['resolvedBy'] == null)) {
       throw const FormatException('Event actor');
+    }
     return PolicyRestoreEvent(
         '$r-$event',
         r,
@@ -222,21 +243,24 @@ class PolicyRestoreHistoryPage {
         raw['uid'] != uid ||
         raw['own'] != own ||
         raw['items'] is! List ||
-        (raw['items'] as List).length > 20)
+        (raw['items'] as List).length > 20) {
       throw const FormatException('History page');
+    }
     PolicyRestoreRegistry.time(raw['observedAtMs']);
     final items = <PolicyRestoreEvent>[];
     var last = after;
     var revision = after == null ? null : int.tryParse(after.split('-').first);
-    if (after != null && revision == null)
+    if (after != null && revision == null) {
       throw const FormatException('History cursor');
+    }
     for (final x in raw['items'] as List) {
       if (x is! Map) throw const FormatException('Event');
       final row = PolicyRestoreEvent.parse(x, own);
       if (revision != null &&
           (row.revision > revision ||
-              row.revision == revision && row.id.compareTo(last!) >= 0))
+              row.revision == revision && row.id.compareTo(last!) >= 0)) {
         throw const FormatException('History order');
+      }
       revision = row.revision;
       last = row.id;
       items.add(row);

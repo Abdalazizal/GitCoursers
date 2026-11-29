@@ -146,8 +146,9 @@ class _HistoryState extends State<AcademyCompetencyHistoryScreen> {
           return;
         }
         cursor = data['nextCursor'] as String?;
-        if (cursor == null || !seen.add(cursor))
+        if (cursor == null || !seen.add(cursor)) {
           throw StateError('مؤشر الصفحات غير صالح');
+        }
       }
       throw StateError('بلغ التصدير حد 1000 لقطة؛ استخدم دفعات منفصلة');
     } catch (e) {

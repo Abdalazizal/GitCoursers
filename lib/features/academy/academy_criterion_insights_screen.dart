@@ -60,8 +60,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
   Future<Map<String, dynamic>> call(String action,
       [Map<String, dynamic> extra = const {}]) async {
     final user = FirebaseAuth.instance.currentUser;
-    if (user == null || !user.emailVerified)
+    if (user == null || !user.emailVerified) {
       throw StateError('تتطلب العملية تسجيل دخول موثقًا');
+    }
     final token = await user.getIdTokenResult();
     if (token.claims?['institutionId'] != widget.institutionId ||
         token.claims?['role'] != widget.role) {
@@ -308,8 +309,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
       }
       if (action == 'cohortGapStart' && threshold.text.trim().isNotEmpty) {
         final value = int.tryParse(threshold.text.trim());
-        if (value == null || value < 1 || value > 100)
+        if (value == null || value < 1 || value > 100) {
           throw const FormatException('الحد بين 1 و100');
+        }
         args['threshold'] = value;
       }
       final response = await call(action, args);
@@ -375,7 +377,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
     if (busy ||
         cohort.text.trim().isEmpty ||
         exam.text.trim().isEmpty ||
-        student.text.trim().isEmpty) return;
+        student.text.trim().isEmpty) {
+      return;
+    }
     setState(() {
       busy = true;
       error = null;
@@ -418,8 +422,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => error = 'تعذر التحقق من السجلات المعتمدة: $e');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }

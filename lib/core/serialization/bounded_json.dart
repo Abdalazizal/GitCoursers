@@ -5,8 +5,9 @@ import 'dart:convert';
 abstract final class BoundedJson {
   static Object? decode(String raw,
       {int maxBytes = 500000, int maxDepth = 24, int maxNodes = 120000}) {
-    if (utf8.encode(raw).length > maxBytes)
+    if (utf8.encode(raw).length > maxBytes) {
       throw const FormatException('JSON size');
+    }
     var depth = 0;
     bool quoted = false, escaped = false;
     for (final c in raw.codeUnits) {
@@ -35,15 +36,17 @@ abstract final class BoundedJson {
       final item = stack.removeLast();
       if (++nodes > maxNodes) throw const FormatException('JSON nodes');
       if (item is List) {
-        if (nodes + stack.length + item.length > maxNodes)
+        if (nodes + stack.length + item.length > maxNodes) {
           throw const FormatException('JSON nodes');
+        }
         stack.addAll(item);
       } else if (item is Map) {
         if (item.length > 128 ||
             nodes + stack.length + item.length > maxNodes ||
-            item.keys
-                .any((k) => k is! String || k.length > 160 || k == '__proto__'))
+            item.keys.any(
+                (k) => k is! String || k.length > 160 || k == '__proto__')) {
           throw const FormatException('JSON keys');
+        }
         stack.addAll(item.values);
       } else if (item is num &&
           (!item.isFinite ||

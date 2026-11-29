@@ -394,8 +394,9 @@ class HomeHub {
   }
 
   static DateTime? validDate(Object? raw) {
-    if (raw is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(raw))
+    if (raw is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(raw)) {
       return null;
+    }
     final date = DateTime.tryParse(raw);
     if (date == null || day(date) != raw) return null;
     return date;

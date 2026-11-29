@@ -135,8 +135,9 @@ class AcademyCurriculum {
           errors.add('نص غير صالح ($key): $id');
         }
       }
-      if (!states.contains(item['status']))
+      if (!states.contains(item['status'])) {
         errors.add('حالة نشر غير صالحة: $id');
+      }
       errors.addAll(AcademyProgram.fieldIssues(item));
       errors.addAll(AcademyUnits.fieldIssues(item));
       errors.addAll(AcademyWeeks.fieldIssues(item));
@@ -265,8 +266,9 @@ class AcademyCurriculum {
       return false;
     }
 
-    if (edges.keys.any(cycle))
+    if (edges.keys.any(cycle)) {
       errors.add('دورة اعتماد دائرية بين الدروس أو المهارات');
+    }
     return errors;
   }
 
@@ -365,11 +367,14 @@ class AcademyCurriculum {
       if (language == 'translated' && !hasEnglish) return false;
       if (language == 'untranslated' && hasEnglish) return false;
       if (fieldId != 'all' &&
-          AcademyLessons.fieldOf(node['id'].toString(), byId) != fieldId)
+          AcademyLessons.fieldOf(node['id'].toString(), byId) != fieldId) {
         return false;
+      }
       if (duration != 'all' &&
           !AcademyLessons.inDurationSecondsBand(
-              AcademyDuration.seconds(node), duration)) return false;
+              AcademyDuration.seconds(node), duration)) {
+        return false;
+      }
       if (author.trim().isNotEmpty &&
           !_normalize(node['author']?.toString() ?? '')
               .contains(_normalize(author.trim()))) {
@@ -476,8 +481,9 @@ class AcademyCurriculum {
 
   static AcademyImport readBundle(String source,
       {int maxChars = 4 * 1024 * 1024}) {
-    if (source.length > maxChars)
+    if (source.length > maxChars) {
       throw const FormatException('حجم ملف الاستيراد كبير جداً');
+    }
     final raw = jsonDecode(source);
     if (raw is! Map ||
         raw['kind'] != 'smart_horizons_academy_curriculum' ||

@@ -175,8 +175,9 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
   /// another screen changes the reader data while a dialog is open.
   Future<void> _changeNote(String noteId,
       {String? text, bool? archived}) async {
-    if (busy || changed || readingsChanged || error != null || record == null)
+    if (busy || changed || readingsChanged || error != null || record == null) {
       return;
+    }
     setState(() => busy = true);
     try {
       final row = LessonReading.changeNote(record!, noteId,

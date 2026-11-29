@@ -76,21 +76,24 @@ class _ArchiveState
             data['institutionId'] != institution.text.trim() ||
             data['items'] is! List ||
             data['nextCursor'] != null &&
-                !AcademyReportArchiveEntry.validId(data['nextCursor']))
+                !AcademyReportArchiveEntry.validId(data['nextCursor'])) {
           throw const FormatException('archive list');
+        }
         final rows = (data['items'] as List)
             .map((r) => AcademyReportArchiveEntry.parse(r as Map, _days))
             .toList();
         if (rows.length > 20 ||
             rows.map((e) => e.id).toSet().length != rows.length ||
-            more && rows.any((e) => _rows.any((old) => old.id == e.id)))
+            more && rows.any((e) => _rows.any((old) => old.id == e.id))) {
           throw const FormatException('archive list');
-        if (mounted && same)
+        }
+        if (mounted && same) {
           setState(() {
             if (!more) clearData();
             _rows.addAll(rows);
             _next = data['nextCursor'] as String?;
           });
+        }
       });
   Future<void> _save() async {
     final reason = await reasonDialog('حفظ تقرير جديد',
@@ -101,12 +104,13 @@ class _ArchiveState
           await _request('save', {'days': _days, 'reason': reason}),
           institution.text.trim(),
           _days);
-      if (mounted && same)
+      if (mounted && same) {
         setState(() {
           clearData();
           _snapshot = result;
           message = 'حُفظ التقرير؛ حمّل السجل لاستعراضه.';
         });
+      }
     });
   }
 
@@ -114,8 +118,9 @@ class _ArchiveState
         final s = AcademyReportArchiveSnapshot.parse(
             await _request('get', {'id': e.id}), institution.text.trim(), _days,
             delegated: delegated);
-        if (s.entry.id != e.id || s.entry.digest != e.digest)
+        if (s.entry.id != e.id || s.entry.digest != e.digest) {
           throw const FormatException('archive identity');
+        }
         if (mounted && same) setState(() => _snapshot = s);
       });
   Future<void> _compare() => run(() async {
@@ -247,10 +252,11 @@ class _ArchiveState
                           onPressed: busy
                               ? null
                               : () async {
-                                  if (same)
+                                  if (same) {
                                     await Clipboard.setData(ClipboardData(
                                         text: AcademyEnterpriseReportCsv.render(
                                             s.report)));
+                                  }
                                 },
                           child: const Text('نسخ CSV للقطة')),
                       for (final k in AcademyEnterpriseReport.groupLabels.keys)

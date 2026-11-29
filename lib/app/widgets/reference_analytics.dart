@@ -363,8 +363,9 @@ class _ReferenceTrendChartState extends State<ReferenceTrendChart> {
   @override
   void didUpdateWidget(covariant ReferenceTrendChart previous) {
     super.didUpdateWidget(previous);
-    if (selection != null && selection! >= widget.points.length)
+    if (selection != null && selection! >= widget.points.length) {
       selection = null;
+    }
   }
 
   @override

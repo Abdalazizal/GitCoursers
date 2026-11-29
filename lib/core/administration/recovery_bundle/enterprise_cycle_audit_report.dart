@@ -7,12 +7,15 @@ class EnterpriseCycleAuditSide {
   final String academic, policy;
   bool get verified => academic == 'verified' && policy == 'verified';
   factory EnterpriseCycleAuditSide.parse(Object? raw) {
-    if (raw is! Map || !BundleReportContract.exact(raw, {'academic', 'policy'}))
+    if (raw is! Map ||
+        !BundleReportContract.exact(raw, {'academic', 'policy'})) {
       throw const FormatException('Audit side');
+    }
     String status(Object? v) {
       if (v is! String ||
-          !const {'verified', 'different', 'invalid', 'missing'}.contains(v))
+          !const {'verified', 'different', 'invalid', 'missing'}.contains(v)) {
         throw const FormatException('Audit status');
+      }
       return v;
     }
 
@@ -56,8 +59,9 @@ class EnterpriseCycleAuditReport {
         });
     final a = EnterpriseCycleAuditSide.parse(r['primary']),
         b = EnterpriseCycleAuditSide.parse(r['replica']);
-    if (r['matches'] is! bool || r['matches'] != (a.verified && b.verified))
+    if (r['matches'] is! bool || r['matches'] != (a.verified && b.verified)) {
       throw const FormatException('Audit totals');
+    }
     return EnterpriseCycleAuditReport._(
         BundleReportContract.run(r['runId']),
         BundleReportContract.hash(r['cycleDigest']),

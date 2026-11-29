@@ -19,8 +19,9 @@ class RecoveryBundleReport {
   static const maxBytes = 16384;
   static RecoveryBundleReport parse(
       Uint8List raw, String institution, String project) {
-    if (raw.isEmpty || raw.length > maxBytes)
+    if (raw.isEmpty || raw.length > maxBytes) {
       throw const FormatException('report size');
+    }
     final r = jsonDecode(utf8.decode(raw));
     const keys = {
       'scope',
@@ -49,15 +50,17 @@ class RecoveryBundleReport {
     }
     String hash(String key) {
       final v = r[key];
-      if (v is! String || !RegExp(r'^[a-f0-9]{64}$').hasMatch(v))
+      if (v is! String || !RegExp(r'^[a-f0-9]{64}$').hasMatch(v)) {
         throw const FormatException('report fingerprint');
+      }
       return v;
     }
 
     int count(String key, int min, int max) {
       final v = r[key];
-      if (v is! int || v < min || v > max)
+      if (v is! int || v < min || v > max) {
         throw const FormatException('report count');
+      }
       return v;
     }
 
@@ -65,12 +68,16 @@ class RecoveryBundleReport {
         assets = count('assets', 0, 1200),
         files = count('files', 3, 1203),
         bytes = count('bytes', 1, 180 * 1024 * 1024);
-    if (files != assets + 3 || assets > records)
+    if (files != assets + 3 || assets > records) {
       throw const FormatException('report counts');
+    }
     final value = r['checkedAt'];
     final checked = value is String ? DateTime.tryParse(value) : null;
-    if (checked == null || !checked.isUtc || checked.toIso8601String() != value)
+    if (checked == null ||
+        !checked.isUtc ||
+        checked.toIso8601String() != value) {
       throw const FormatException('report date');
+    }
     return RecoveryBundleReport._(institution, project, hash('fingerprint'),
         hash('bundleDigest'), records, assets, files, bytes, checked);
   }

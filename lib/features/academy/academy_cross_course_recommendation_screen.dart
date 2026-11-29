@@ -121,7 +121,9 @@ class _RecommendationState
       final token = await FirebaseAuth.instance.currentUser!.getIdTokenResult();
       if (!_same ||
           token.claims?['institutionId'] != widget.institutionId ||
-          token.claims?['role'] != 'student') throw StateError('scope');
+          token.claims?['role'] != 'student') {
+        throw StateError('scope');
+      }
       final response = await FirebaseFunctions.instanceFor(
               region: 'us-central1')
           .sessionCallable('academyCrossCourseRecommendations',
@@ -141,9 +143,10 @@ class _RecommendationState
         _round++;
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(
             () => _error = 'تعذر تحميل التوصيات؛ تحقق من التسجيل والاتصال.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

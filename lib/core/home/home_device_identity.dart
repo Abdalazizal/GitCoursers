@@ -26,8 +26,9 @@ class HomeDeviceIdentity {
 
   /// A new identity from [random]. Pass a seeded Random in tests.
   static Map<String, String> create(Random random, String platform) {
-    if (!platforms.contains(platform))
+    if (!platforms.contains(platform)) {
       throw const FormatException('منصة غير معروفة');
+    }
     final buffer = StringBuffer();
     for (var i = 0; i < 16; i++) {
       buffer.write(random.nextInt(256).toRadixString(16).padLeft(2, '0'));

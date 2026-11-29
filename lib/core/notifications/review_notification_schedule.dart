@@ -27,8 +27,9 @@ class ReviewNotificationSchedule {
     if (!day.isAfter(now)) day = day.add(const Duration(days: 1));
     for (var i = 0; i < 90; i++) {
       final adjusted = NotificationPreferences.applyQuietHours(day, prefs);
-      if (adjusted.isAfter(now) && !adjusted.isBefore(earliest))
+      if (adjusted.isAfter(now) && !adjusted.isBefore(earliest)) {
         return adjusted;
+      }
       day = day.add(const Duration(days: 1));
     }
     return null;

@@ -6,8 +6,9 @@ import 'performance_skill_evidence.dart';
 /// No UI frame-time or device-performance claims are made here.
 class PerformanceReferenceBenchmark {
   static List<Map<String, dynamic>> attempts(int count, DateTime start) {
-    if (count < 0 || count > 100000)
+    if (count < 0 || count > 100000) {
       throw ArgumentError('Invalid fixture size');
+    }
     return List.generate(
         count,
         (i) => <String, dynamic>{

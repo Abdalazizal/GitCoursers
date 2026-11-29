@@ -141,8 +141,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
     final h = int.parse(m[1]!),
         min = int.parse(m[2]!),
         sec = int.parse(m[3] ?? '0');
-    if (h > 24 || (h == 24 && (min > 0 || sec > 0)) || min > 59 || sec > 59)
+    if (h > 24 || (h == 24 && (min > 0 || sec > 0)) || min > 59 || sec > 59) {
       return null;
+    }
     return h * 3600 + min * 60 + sec;
   }
 
@@ -193,8 +194,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
   Future<void> _identity() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يلزم حساب مؤسسي مؤكد');
+      }
       final token = await user.getIdTokenResult();
       final inst = token.claims?['institutionId'], role = token.claims?['role'];
       if (inst is! String ||
@@ -832,8 +834,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
         p.clear();
         p.addAll(updated);
       });
-      if (mounted && newDay != _selectedDay)
+      if (mounted && newDay != _selectedDay) {
         setState(() => _selectedDay = newDay);
+      }
     } catch (e) {
       if (mounted) setState(() => _error = 'لم يُنفذ النقل: $e');
     }
@@ -845,8 +848,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
     if (found.isEmpty) return;
     final official =
         deltaSeconds != 0 && '${found.first['sessionId'] ?? ''}'.isNotEmpty;
-    if (official && !await _officialDetachWarning('تمديد أو تقليص النشاط'))
+    if (official && !await _officialDetachWarning('تمديد أو تقليص النشاط')) {
       return;
+    }
     try {
       final updated = AcademySchedulePlacement.resize(_plan,
           id: id,
@@ -1067,9 +1071,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                 'أُرسل المقترح للمراجعة. لن يتغير جدول الطلاب حتى الاعتماد.')));
       }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(
             () => _error = 'تعذر إرسال الخطة؛ تحقق من التعارضات والحقول: $e');
+      }
     } finally {
       if (mounted) {
         setState(() => _busy = false);
@@ -1209,8 +1214,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'فشل فحص الصلاحيات أو التعارضات: $e');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1226,8 +1232,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
     try {
       final response = await _call('report', {'format': format});
       final payload = response[format == 'xlsx' ? 'xlsxBase64' : format];
-      if (payload is! String || payload.isEmpty)
+      if (payload is! String || payload.isEmpty) {
         throw StateError('التقرير المعتمد فارغ');
+      }
       final extension =
           format == 'ics' ? 'ics' : (format == 'xlsx' ? 'xlsx' : 'csv');
       final bytes = format == 'xlsx'
@@ -1242,8 +1249,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
           allowedExtensions: [extension],
           bytes: bytes);
       if (!mounted) return;
-      if (path == null)
+      if (path == null) {
         return; // User cancelled; never report a successful export.
+      }
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(
               'تم إرسال ملف $extension المعتمد للحفظ. ملفات ICS للتصدير الأحادي، وليست مزامنة تلقائية.')));
@@ -1341,8 +1349,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
         end = DateTime.tryParse(widget.endOn);
     if (start == null || end == null) return null;
     for (var d = start; d.isBefore(end); d = d.add(const Duration(days: 1))) {
-      if (d.weekday - 1 == _selectedDay)
+      if (d.weekday - 1 == _selectedDay) {
         return d.toIso8601String().substring(0, 10);
+      }
     }
     return null;
   }
@@ -1745,9 +1754,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                                                                       : 'ساعة')))
                                                       .toList(),
                                                   onChanged: (v) {
-                                                    if (v != null)
+                                                    if (v != null) {
                                                       setState(() =>
                                                           _gridStepSeconds = v);
+                                                    }
                                                   }),
                                               FilterChip(
                                                   label:

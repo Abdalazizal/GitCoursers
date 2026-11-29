@@ -38,8 +38,9 @@ class BundleRehearsalReport {
         v['sourceProject'] != source ||
         v['targetProject'] != target ||
         v['plaintextLocalMedia'] != true ||
-        v['productionWrites'] != 0)
+        v['productionWrites'] != 0) {
       throw const FormatException('rehearsal scope');
+    }
     for (final key in ['bundleDigest', 'fingerprint', 'approval']) {
       BundleReportContract.hash(v[key]);
     }
@@ -54,14 +55,17 @@ class BundleRehearsalReport {
             'invalidValues',
             'ready'
           }) ||
-          v['ready'] is! bool) throw const FormatException('rehearsal preview');
+          v['ready'] is! bool) {
+        throw const FormatException('rehearsal preview');
+      }
       BundleReportContract.count(v['batches'], 0, 6000);
       for (final key in ['issues', 'blocked', 'invalidValues']) {
         BundleReportContract.count(v[key], 0, 1000000);
       }
       if (v['ready'] == true &&
-          (v['issues'] != 0 || v['blocked'] != 0 || v['invalidValues'] != 0))
+          (v['issues'] != 0 || v['blocked'] != 0 || v['invalidValues'] != 0)) {
         throw const FormatException('rehearsal readiness');
+      }
     } else if (v['scope'] == 'academic_media_bundle_rehearsal_result_v1') {
       if (!BundleReportContract.exact(v, {
             ...common,
@@ -73,16 +77,19 @@ class BundleRehearsalReport {
             'databaseStatus',
             'matches'
           }) ||
-          v['matches'] is! bool)
+          v['matches'] is! bool) {
         throw const FormatException('rehearsal result');
+      }
       final total = BundleReportContract.count(v['totalBatches'], 0, 6000),
           completed =
               BundleReportContract.count(v['completedBatches'], 0, total),
           vr = BundleReportContract.count(v['verifiedRecords'], 0, records),
           va = BundleReportContract.count(v['verifiedAssets'], 0, assets);
       if (!['absent', 'in_progress', 'verified'].contains(v['mediaStatus']) ||
-          !['absent', 'in_progress', 'verified'].contains(v['databaseStatus']))
+          !['absent', 'in_progress', 'verified']
+              .contains(v['databaseStatus'])) {
         throw const FormatException('rehearsal status');
+      }
       final matches = v['mediaStatus'] == 'verified' &&
           v['databaseStatus'] == 'verified' &&
           vr == records &&
@@ -91,8 +98,9 @@ class BundleRehearsalReport {
       if (v['matches'] != matches ||
           (v['mediaStatus'] == 'verified' && va != assets) ||
           (v['databaseStatus'] == 'verified' &&
-              (vr != records || completed != total)))
+              (vr != records || completed != total))) {
         throw const FormatException('rehearsal consistency');
+      }
     } else {
       throw const FormatException('rehearsal format');
     }

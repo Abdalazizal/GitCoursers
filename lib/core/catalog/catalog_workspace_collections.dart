@@ -27,9 +27,10 @@ class CatalogWorkspaceCollections {
           keys.add('enterprise_drafts_v1_$id');
           keys.add('enterprise_field_settings_v1_$id');
         }
-        if (keys.length > maxChildren - 2)
+        if (keys.length > maxChildren - 2) {
           throw const FormatException(
               'عدد أقسام النسخ أكبر من الحد؛ لم تُنشأ نسخة ناقصة');
+        }
       }
     }
     keys.add(RequirementTracker.key);

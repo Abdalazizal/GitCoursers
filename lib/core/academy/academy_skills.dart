@@ -35,7 +35,9 @@ class AcademySkills {
       if (text.isEmpty ||
           text.length > maxLevelTitle ||
           threshold < 1 ||
-          threshold > 100) continue;
+          threshold > 100) {
+        continue;
+      }
       out.add({'title': text, 'threshold': threshold});
       if (out.length == maxLevels) break;
     }
@@ -124,10 +126,12 @@ class AcademySkills {
   static List<String> publishIssues(Map<String, dynamic> node) {
     if (node['type'] != 'skill') return const [];
     final levels = cleanLevels(node['masteryLevels']);
-    if (levels.isEmpty)
+    if (levels.isEmpty) {
       return const ['أضف مستوى إتقان واحداً على الأقل قبل نشر المهارة'];
-    if (levels.last['threshold'] != 100)
+    }
+    if (levels.last['threshold'] != 100) {
       return const ['يجب أن ينتهي آخر مستوى إتقان عند 100%'];
+    }
     return const [];
   }
 
@@ -157,7 +161,9 @@ class AcademySkills {
       if (i.isEmpty ||
           t.isEmpty ||
           i.length > maxProjectId ||
-          t.length > maxProjectTitle) continue;
+          t.length > maxProjectTitle) {
+        continue;
+      }
       if (!seen.add(i)) continue;
       out.add({'id': i, 'title': t});
       if (out.length == maxProjects) break;

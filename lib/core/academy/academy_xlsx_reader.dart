@@ -27,8 +27,9 @@ class AcademyXlsxReader {
       throw const FormatException('ورقة Excel المطلوبة غير موجودة');
     }
     final sheet = files['xl/worksheets/sheet$sheetNumber.xml'];
-    if (sheet == null)
+    if (sheet == null) {
       throw const FormatException('ورقة Excel المطلوبة غير موجودة');
+    }
     final shared = _sharedStrings(files['xl/sharedStrings.xml']);
     final rows = _rows(_xml(sheet), shared);
     return rows.where((r) => r.any((c) => c.trim().isNotEmpty)).toList();
@@ -45,8 +46,9 @@ class AcademyXlsxReader {
       }
     }
     numbers.sort();
-    if (numbers.length > maxSheets)
+    if (numbers.length > maxSheets) {
       throw const FormatException('عدد أوراق Excel يتجاوز الحد المسموح');
+    }
     return numbers;
   }
 
@@ -55,8 +57,9 @@ class AcademyXlsxReader {
       throw const FormatException('حجم ملف Excel غير مسموح');
     }
     final archive = _decode(bytes);
-    if (archive.files.length > maxEntries)
+    if (archive.files.length > maxEntries) {
       throw const FormatException('ملف Excel يحتوي مرفقات كثيرة');
+    }
     final out = <String, ArchiveFile>{};
     var size = 0;
     for (final file in archive.files) {
@@ -109,8 +112,9 @@ class AcademyXlsxReader {
     if (file == null) return const [];
     final items = RegExp(r'<si\b[^>]*>(.*?)</si>', dotAll: true);
     final matches = items.allMatches(_xml(file)).toList();
-    if (matches.length > 10000)
+    if (matches.length > 10000) {
       throw const FormatException('جدول سلاسل Excel كبير جداً');
+    }
     return [for (final m in matches) _textRuns(m.group(1)!)];
   }
 
@@ -128,16 +132,18 @@ class AcademyXlsxReader {
     final out = <List<String>>[];
     var count = 0;
     for (final row in rowRe.allMatches(xml)) {
-      if (++count > 2001)
+      if (++count > 2001) {
         throw const FormatException('عدد صفوف Excel يتجاوز الحد');
+      }
       final cells = <int, String>{};
       var last = -1;
       for (final cell in cellRe.allMatches(row.group(1)!)) {
         final attrs = cell.group(1)!;
         final ref = refRe.firstMatch(attrs)?.group(1);
         final col = ref == null ? last + 1 : _columnIndex(ref);
-        if (col > 100 || col < 0)
+        if (col > 100 || col < 0) {
           throw const FormatException('عدد أعمدة Excel غير مقبول');
+        }
         final type = typeRe.firstMatch(attrs)?.group(1);
         cells[col] = _cellValue(cell.group(2) ?? '', type, shared);
         if (col > last) last = col;

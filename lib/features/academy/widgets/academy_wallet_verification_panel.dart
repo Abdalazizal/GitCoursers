@@ -30,11 +30,12 @@ class _WalletVerificationPanelState
   void initState() {
     super.initState();
     _subscription = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _data = null;
         });
+      }
     });
   }
 
@@ -74,7 +75,9 @@ class _WalletVerificationPanelState
           data['revision'] is! int ||
           data['directLimit'] is! int ||
           data['maxEvents'] is! int ||
-          !_labels.containsKey(data['status'])) throw StateError('status');
+          !_labels.containsKey(data['status'])) {
+        throw StateError('status');
+      }
       setState(() => _data = data);
     } catch (_) {
       if (mounted && _same) setState(() => _failed = true);

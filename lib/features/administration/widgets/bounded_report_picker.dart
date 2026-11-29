@@ -16,9 +16,10 @@ Future<List<Uint8List>?> pickBoundedReports(
   if (selected == null || !active()) return null;
   if (selected.files.isEmpty ||
       selected.files.length > maxFiles ||
-      selected.files
-          .any((f) => f.size < 1 || f.size > maxBytes || f.readStream == null))
+      selected.files.any(
+          (f) => f.size < 1 || f.size > maxBytes || f.readStream == null)) {
     throw const FormatException('Report limit or stream unavailable');
+  }
   final result = <Uint8List>[];
   for (final f in selected.files) {
     result.add(await readBoundedFile(f.readStream!,

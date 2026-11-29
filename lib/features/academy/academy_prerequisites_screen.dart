@@ -202,8 +202,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         _units
           ..clear()
           ..addAll(units);
-        if (cursor != null)
+        if (cursor != null) {
           _error = 'دليل الدروس جزئي؛ استخدم المعرّف المباشر للعناصر الأخرى';
+        }
       });
     } catch (e) {
       if (mounted) setState(() => _error = 'تعذر تحميل دليل الدروس: $e');
@@ -233,9 +234,10 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
   }
 
   void _notice(String message) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   Future<String?> _reason(String title) async {
@@ -830,8 +832,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                         child: const Text('فحص الملف على الخادم'))
                   ]));
       if (raw == null) return;
-      if (raw.length > 120000)
+      if (raw.length > 120000) {
         throw StateError('ملف ضخم؛ الحد الأقصى 120 ألف حرف');
+      }
       final value = jsonDecode(raw);
       if (value is! Map) throw FormatException('صيغة الملف غير صحيحة');
       final map = Map<String, dynamic>.from(value);
@@ -874,8 +877,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       setState(() => _busy = true);
       for (final group in chunks) {
         final bytes = jsonEncode({'items': group}).length;
-        if (bytes > 12500)
+        if (bytes > 12500) {
           throw StateError('تجاوزت دفعة حد الطلب؛ اختصر الأوصاف أو الشروط');
+        }
         await _call('batchPreview', {'items': group});
       }
       if (!mounted) return;
@@ -1325,8 +1329,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                                     } catch (e) {
                                       failure = '$e';
                                     }
-                                    if (ctx.mounted)
+                                    if (ctx.mounted) {
                                       update(() => working = false);
+                                    }
                                   },
                             child: const Text('قراءة المقارنة')),
                         FilledButton(
@@ -1347,8 +1352,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                                     } catch (e) {
                                       failure = '$e';
                                     }
-                                    if (ctx.mounted)
+                                    if (ctx.mounted) {
                                       update(() => working = false);
+                                    }
                                   },
                             child: const Text('حفظ Excel')),
                       ])));
@@ -1977,10 +1983,11 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
         .whereType<Map>()
         .map((r) => Map<String, dynamic>.from(r))
         .toList();
-    if (_conditions.isEmpty)
+    if (_conditions.isEmpty) {
       _conditions = [
         {'type': 'lesson', 'id': '', 'minScore': 100}
       ];
+    }
   }
 
   @override
@@ -2157,8 +2164,9 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
                                 }),
                             child: const Text('اعتماد الشرط في المسودة'))
                       ])));
-      if (result != null && mounted)
+      if (result != null && mounted) {
         setState(() => _conditions[index] = result);
+      }
     } finally {
       id.dispose();
       score.dispose();
@@ -2189,8 +2197,9 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
                 const {'lesson': 'درس', 'unit': 'وحدة', 'course': 'دورة'},
                 (v) => setState(() {
                       _targetType = v ?? _targetType;
-                      if (_targetType == 'course')
+                      if (_targetType == 'course') {
                         _target.text = widget.courseId;
+                      }
                     })),
             const SizedBox(height: 9),
             if (_targetType == 'lesson' && widget.lessons.isNotEmpty)

@@ -145,13 +145,14 @@ class _DocumentPreviewPanelState extends State<DocumentPreviewPanel> {
                           Text(blocks[i].text, overflow: TextOverflow.ellipsis))
               ],
               onChanged: (i) {
-                if (i != null)
+                if (i != null) {
                   setState(() {
                     search.clear();
                     query = '';
                     kind = 'all';
                     page = i ~/ size;
                   });
+                }
               }),
         Text('النتائج: ${matches.length} من ${blocks.length} كتلة'),
       ],

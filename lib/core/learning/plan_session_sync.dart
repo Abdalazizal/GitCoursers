@@ -42,8 +42,9 @@ class PlanSessionSync {
     final after = {for (final row in updated) row['id']?.toString(): row};
     return sessions.map((s) {
       final id = s['sourcePlanId'];
-      if (id is! String || !before.containsKey(id) || !after.containsKey(id))
+      if (id is! String || !before.containsKey(id) || !after.containsKey(id)) {
         return s;
+      }
       final oldTask = before[id]!;
       final newTask = after[id]!;
       final copy = Map<String, dynamic>.from(s);
@@ -55,8 +56,9 @@ class PlanSessionSync {
         copy['durationMinutes'] =
             StudyDuration.roundedMinutes(StudyDuration.seconds(newTask));
       }
-      if (oldTask['done'] != true && newTask['done'] == true)
+      if (oldTask['done'] != true && newTask['done'] == true) {
         copy['done'] = true;
+      }
       final originalSession =
           DateTime.tryParse(s['startsAt']?.toString() ?? '');
       final oldDate = HomeHub.validDate(oldTask['date']);

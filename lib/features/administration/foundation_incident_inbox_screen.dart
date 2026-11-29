@@ -29,7 +29,7 @@ class _InboxState extends State<FoundationIncidentInboxScreen> {
   void initState() {
     super.initState();
     _authSubscription = FirebaseAuth.instance.authStateChanges().listen((user) {
-      if (mounted && user?.uid != _uid)
+      if (mounted && user?.uid != _uid) {
         setState(() {
           _invalidated = true;
           _rows.clear();
@@ -38,6 +38,7 @@ class _InboxState extends State<FoundationIncidentInboxScreen> {
           _unread = null;
           _error = 'تغير الحساب؛ أعد فتح الصندوق.';
         });
+      }
     });
     _load(true);
   }
@@ -68,9 +69,10 @@ class _InboxState extends State<FoundationIncidentInboxScreen> {
     try {
       await task();
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(
             () => _error = 'تعذر تنفيذ العملية. تحقق من الاتصال والصلاحيات.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -101,8 +103,10 @@ class _InboxState extends State<FoundationIncidentInboxScreen> {
           _unread = summary['unread'] as int;
           if (reset) _rows.clear();
           for (final row in rows) {
-            if (!_rows.any((r) => r['notificationId'] == row['notificationId']))
+            if (!_rows
+                .any((r) => r['notificationId'] == row['notificationId'])) {
               _rows.add(row);
+            }
           }
           _cursor = data['nextCursor'] as String?;
         });

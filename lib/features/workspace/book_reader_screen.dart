@@ -37,8 +37,9 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
       name = item['title']?.toString() ?? 'كتاب';
       if (chapters.isEmpty) throw const FormatException('Book has no chapters');
       final points = widget.store.readRecords(HomeResume.key);
-      if (HomeResume.validate(points).isNotEmpty)
+      if (HomeResume.validate(points).isNotEmpty) {
         throw const FormatException('Invalid bookmarks');
+      }
       final matching =
           points.where((r) => r['id'] == 'book::${widget.bookId}').toList();
       final saved = matching.isEmpty ? 1 : (matching.single['position'] as int);
@@ -61,8 +62,9 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
     try {
       final beforeRaw = widget.store.read(HomeResume.key);
       final before = widget.store.readRecords(HomeResume.key);
-      if (HomeResume.validate(before).isNotEmpty)
+      if (HomeResume.validate(before).isNotEmpty) {
         throw const FormatException('Invalid existing bookmarks');
+      }
       final after = HomeResume.upsert(before,
           kind: 'book',
           contentId: widget.bookId,

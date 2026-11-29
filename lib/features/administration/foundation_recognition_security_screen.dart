@@ -36,13 +36,14 @@ class _SecurityState extends State<FoundationRecognitionSecurityScreen> {
   void initState() {
     super.initState();
     _subscription = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _clear();
           _institution.clear();
           _student.clear();
         });
+      }
     });
   }
 
@@ -147,9 +148,10 @@ class _SecurityState extends State<FoundationRecognitionSecurityScreen> {
                 : 'تم تحميل السياسة.';
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message =
             'تعذر تنفيذ السياسة؛ أعد تحميلها وتحقق من الصلاحيات والبيانات.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -179,9 +181,10 @@ class _SecurityState extends State<FoundationRecognitionSecurityScreen> {
         _message = 'تم تحميل سجل الجوائز.';
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(
             () => _message = 'تعذر تحميل السجل؛ تحقق من المعرفات والصلاحيات.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -247,9 +250,10 @@ class _SecurityState extends State<FoundationRecognitionSecurityScreen> {
         }
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message =
             'تعذر تنفيذ إجراء الرموز؛ أعد المعاينة وتحقق من المعرفات والصلاحيات.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -302,8 +306,9 @@ class _SecurityState extends State<FoundationRecognitionSecurityScreen> {
             : 'سُجل طلب الإلغاء؛ يحتاج موافقة مستقلة.';
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message = 'تعذر الإلغاء؛ أعد تحميل سجل الطالب.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

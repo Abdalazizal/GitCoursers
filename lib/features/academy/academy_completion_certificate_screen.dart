@@ -57,7 +57,7 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
   void initState() {
     super.initState();
     _subscription = FirebaseAuth.instance.authStateChanges().listen((user) {
-      if (mounted && user?.uid != _uid)
+      if (mounted && user?.uid != _uid) {
         setState(() {
           _invalid = true;
           _items.clear();
@@ -71,6 +71,7 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
           _claimant.clear();
           _reason.clear();
         });
+      }
     });
     if (!widget.rootAdmin && !widget.verificationOnly) _run('list');
   }
@@ -100,7 +101,9 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
         ![
           'internal_completion_certificate_not_accreditation',
           'private_certificate_verification_grant'
-        ].contains(output['scope'])) throw StateError('scope');
+        ].contains(output['scope'])) {
+      throw StateError('scope');
+    }
     return output;
   }
 
@@ -244,17 +247,20 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
         });
       }
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message =
             'تعذر التنفيذ. تحقق من الصلاحيات والاتصال وصحة اعتماد الدورة والرمز.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
   Future<void> _confirmRevocation() async {
-    if (_result?['code'] != _code.text.trim() || _result?['status'] != 'active')
+    if (_result?['code'] != _code.text.trim() ||
+        _result?['status'] != 'active') {
       return;
+    }
     final yes = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
@@ -286,8 +292,9 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
         _issuanceEnabled = p['enabled'] == true && r['emergencyFrozen'] != true;
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message = 'تعذر تحميل سياسة المشاركة.');
+      }
       return;
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -381,9 +388,10 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message =
             'تعذر إنشاء رمز صالح؛ تحقق من سريان الإفادة وسياسة الإصدار والحصة اليومية (UTC).');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -411,12 +419,13 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
     try {
       await _call('academyRevokeAllCertificateGrants',
           {'institutionId': _institution.text.trim()});
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() {
           _grants.clear();
           _grantCursor = null;
           _message = 'أُبطلت جميع الرموز السابقة.';
         });
+      }
     } catch (_) {
       if (mounted && _same) setState(() => _message = 'تعذر إبطال الرموز.');
     } finally {
@@ -461,7 +470,9 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
         !_same ||
         widget.rootAdmin ||
         widget.verificationOnly ||
-        row['code'] is! String) return;
+        row['code'] is! String) {
+      return;
+    }
     final institution = _institution.text.trim();
     final accepted = await showDialog<bool>(
         context: context,
@@ -496,9 +507,10 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
           },
           name: 'academy_completion_statement');
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() =>
             _message = 'تعذر تصدير الإفادة؛ تحقق من السريان ودعم الطباعة.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -560,10 +572,11 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
                       await Clipboard.setData(ClipboardData(
                           text:
                               'رمز الإفادة: ${row['code']}\nمعرف صاحب الإفادة: $_uid\nالمؤسسة: ${widget.institutionId}'));
-                      if (mounted && _same)
+                      if (mounted && _same) {
                         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
                             content: Text(
                                 'تم نسخ الرمز ومعرف حسابك للمشاركة الاختيارية.')));
+                      }
                     },
                     icon: const Icon(Icons.copy),
                     label:
@@ -613,12 +626,13 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
                     onChanged: _busy
                         ? null
                         : (v) {
-                            if (v != null)
+                            if (v != null) {
                               setState(() {
                                 _registryStatus = v;
                                 _items.clear();
                                 _cursor = null;
                               });
+                            }
                           }),
                 OutlinedButton(
                     onPressed: _busy ? null : () => _run('registry'),

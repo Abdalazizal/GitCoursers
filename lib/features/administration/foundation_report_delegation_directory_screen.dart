@@ -39,7 +39,9 @@ class _DirectoryState extends FoundationInstitutionAdminState<
         });
         if (data['scope'] != 'institution_report_delegation_directory' ||
             data['institutionId'] != widget.institutionId ||
-            data['items'] is! List) throw const FormatException('directory');
+            data['items'] is! List) {
+          throw const FormatException('directory');
+        }
         final items = (data['items'] as List)
             .map((r) => Map<String, dynamic>.from(r as Map))
             .toList();
@@ -51,8 +53,9 @@ class _DirectoryState extends FoundationInstitutionAdminState<
                     .contains(r['status']) ||
                 r['groups'] is! List ||
                 r['expiresAtMs'] is! int) ||
-            data['nextCursor'] != null && data['nextCursor'] is! String)
+            data['nextCursor'] != null && data['nextCursor'] is! String) {
           throw const FormatException('directory');
+        }
         setState(() {
           if (!more) clearData();
           rows.addAll(items);

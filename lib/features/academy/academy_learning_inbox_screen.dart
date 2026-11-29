@@ -96,8 +96,9 @@ class _LearningInboxState extends State<AcademyLearningInboxScreen> {
         if (_active(g)) setState(() => _counts = null);
       }
     } catch (_) {
-      if (_active(g))
+      if (_active(g)) {
         setState(() => _error = 'تعذر تحميل الإشعارات؛ حدّث الصفحة.');
+      }
     } finally {
       if (_active(g)) setState(() => _busy = false);
     }
@@ -127,12 +128,15 @@ class _LearningInboxState extends State<AcademyLearningInboxScreen> {
           updated.asMap().entries.any((e) =>
               e.value.id != rows[e.key].id ||
               e.value.revision != rows[e.key].revision + 1 ||
-              e.value.unread)) throw const FormatException('invalid receipt');
+              e.value.unread)) {
+        throw const FormatException('invalid receipt');
+      }
       success = true;
     } catch (_) {
-      if (_active(g))
+      if (_active(g)) {
         setState(() => _error =
             'تعذر إقرار القراءة؛ قد تكون البيانات تغيرت. حدّث القائمة.');
+      }
     } finally {
       if (_active(g)) setState(() => _busy = false);
     }

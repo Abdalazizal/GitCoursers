@@ -89,8 +89,9 @@ class _AcademyCloudGovernanceScreenState
       'lesson'
     ].contains(widget.initialType)) {
       _kind = widget.initialType;
-      if (const ['program', 'course', 'lesson'].contains(_kind))
+      if (const ['program', 'course', 'lesson'].contains(_kind)) {
         _listType = _kind;
+      }
     }
     _loadIdentity();
   }
@@ -158,8 +159,9 @@ class _AcademyCloudGovernanceScreenState
         _reviewMonths.text = row['reviewCycleMonths']?.toString() ?? '12';
         _departmentColor.text = row['departmentColor']?.toString() ?? '#234E70';
         _keywords.text = (row['departmentKeywords'] as List?)?.join('، ') ?? '';
-        if (const ['ar', 'en', 'bilingual'].contains(row['language']))
+        if (const ['ar', 'en', 'bilingual'].contains(row['language'])) {
           _language = row['language'] as String;
+        }
       }
       if (_kind == 'track') {
         _entry.text = row['entryRequirements']?.toString() ?? '';
@@ -167,10 +169,12 @@ class _AcademyCloudGovernanceScreenState
         _hours.text = row['plannedHours']?.toString() ?? '';
         final level = row['level']?.toString();
         final mode = row['deliveryMode']?.toString();
-        if (const ['beginner', 'intermediate', 'advanced'].contains(level))
+        if (const ['beginner', 'intermediate', 'advanced'].contains(level)) {
           _level = level!;
-        if (const ['self_paced', 'blended', 'instructor_led'].contains(mode))
+        }
+        if (const ['self_paced', 'blended', 'instructor_led'].contains(mode)) {
           _deliveryMode = mode!;
+        }
       }
       if (_kind == 'program') {
         _programInstructors.text =
@@ -182,8 +186,9 @@ class _AcademyCloudGovernanceScreenState
         _programPercent.text = row['completionPercent']?.toString() ?? '';
         _programCertificate.text = row['certificateTitle']?.toString() ?? '';
         final mode = row['deliveryMode']?.toString();
-        if (AcademyProgram.deliveryModes.containsKey(mode))
+        if (AcademyProgram.deliveryModes.containsKey(mode)) {
           _programMode = mode!;
+        }
       }
       if (_kind == 'course') {
         _courseCode.text = row['courseCode']?.toString() ?? '';
@@ -218,8 +223,9 @@ class _AcademyCloudGovernanceScreenState
   Future<void> _loadIdentity() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يلزم تسجيل دخول ببريد مؤكد');
+      }
       final token = await user.getIdTokenResult();
       if (!mounted) return;
       setState(() {
@@ -382,9 +388,10 @@ class _AcademyCloudGovernanceScreenState
         },
         'expectedRevision': revision,
       });
-      if (mounted)
+      if (mounted) {
         setState(() =>
             _message = 'حُفظت المسودة على الخادم. راجع الحالة قبل المتابعة.');
+      }
     } catch (e) {
       if (mounted) setState(() => _message = 'فشل الحفظ دون تعديل محلي: $e');
     } finally {
@@ -588,19 +595,22 @@ class _AcademyCloudGovernanceScreenState
                             .limit(250)
                             .snapshots(),
                         builder: (context, snapshot) {
-                          if (snapshot.hasError)
+                          if (snapshot.hasError) {
                             return Text(
                                 'تعذر قراءة المستويات العليا: ${snapshot.error}');
-                          if (!snapshot.hasData)
+                          }
+                          if (!snapshot.hasData) {
                             return const Text(
                                 'جارٍ قراءة المستويات العليا المنشورة...');
+                          }
                           final parents = snapshot.data!.docs
                               .where(
                                   (doc) => doc.data()['status'] == 'published')
                               .toList();
-                          if (parents.isEmpty)
+                          if (parents.isEmpty) {
                             return const Text(
                                 'لا توجد مستويات عليا منشورة. يجب اعتماد الأب أولاً.');
+                          }
                           return Wrap(spacing: 6, runSpacing: 6, children: [
                             for (final parent in parents.take(15))
                               ActionChip(
@@ -627,20 +637,23 @@ class _AcademyCloudGovernanceScreenState
                             .limit(250)
                             .snapshots(),
                         builder: (context, snapshot) {
-                          if (snapshot.hasError)
+                          if (snapshot.hasError) {
                             return Text(
                                 'تعذر قراءة الأقسام: ${snapshot.error}');
-                          if (!snapshot.hasData)
+                          }
+                          if (!snapshot.hasData) {
                             return const Text(
                                 'جارٍ قراءة الأقسام التعليمية...');
+                          }
                           final available = snapshot.data!.docs
                               .where((doc) =>
                                   doc.data()['status'] == 'published' &&
                                   doc.data()['parentId'] == _parent.text.trim())
                               .toList();
-                          if (available.isEmpty)
+                          if (available.isEmpty) {
                             return const Text(
                                 'لا يوجد قسم منشور في المجال المحدد. الربط اختياري للتخصص القديم.');
+                          }
                           return Wrap(spacing: 6, runSpacing: 6, children: [
                             for (final item in available.take(15))
                               ActionChip(
@@ -917,9 +930,10 @@ class _AcademyCloudGovernanceScreenState
                             ? null
                             : _catalog.doc(_parent.text.trim()).snapshots(),
                         builder: (context, snapshot) {
-                          if (snapshot.hasError)
+                          if (snapshot.hasError) {
                             return Text(
                                 'تعذر قراءة وحدات الدورة: ${snapshot.error}');
+                          }
                           final row = snapshot.data?.data();
                           if (row?['type'] != 'course' ||
                               row?['status'] != 'published') {
@@ -927,8 +941,9 @@ class _AcademyCloudGovernanceScreenState
                                 'أدخل معرف دورة منشورة لاختيار الوحدة.');
                           }
                           final units = row?['outline'];
-                          if (units is! List)
+                          if (units is! List) {
                             return const Text('لا توجد وحدات في خطة الدورة.');
+                          }
                           return Wrap(spacing: 6, runSpacing: 6, children: [
                             for (final unit in units.whereType<Map>().take(100))
                               if (unit['id'] is String)
@@ -1055,16 +1070,21 @@ class _AcademyCloudGovernanceScreenState
                               .limit(_pageSize))
                       .snapshots(),
                   builder: (context, snapshot) {
-                    if (snapshot.hasError)
+                    if (snapshot.hasError) {
                       return Text('تعذر قراءة السجلات: ${snapshot.error}');
-                    if (!snapshot.hasData)
+                    }
+                    if (!snapshot.hasData) {
                       return const LinearProgressIndicator();
+                    }
                     final docs = snapshot.data!.docs.where((doc) {
                       final row = doc.data();
-                      if (_listType != 'all' && row['type'] != _listType)
+                      if (_listType != 'all' && row['type'] != _listType) {
                         return false;
-                      if (_listStatus != 'all' && row['status'] != _listStatus)
+                      }
+                      if (_listStatus != 'all' &&
+                          row['status'] != _listStatus) {
                         return false;
+                      }
                       return _listSearch.isEmpty ||
                           doc.id.toLowerCase().contains(_listSearch) ||
                           (row['title']?.toString().toLowerCase() ?? '')
@@ -1187,8 +1207,9 @@ class _AcademyCloudGovernanceScreenState
                             onPressed: snapshot.data!.docs.length < _pageSize
                                 ? null
                                 : () => setState(() {
-                                      if (_pageAfter != null)
+                                      if (_pageAfter != null) {
                                         _previousPages.add(_pageAfter!);
+                                      }
                                       _pageAfter = snapshot.data!.docs.last;
                                     }),
                             icon: const Icon(Icons.chevron_left),

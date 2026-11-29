@@ -19,16 +19,20 @@ class NotificationPreferences {
     for (final category in categories) {
       if (raw[category] is bool) result[category] = raw[category];
     }
-    if (raw['quietEnabled'] is bool)
+    if (raw['quietEnabled'] is bool) {
       result['quietEnabled'] = raw['quietEnabled'];
+    }
     for (final key in ['quietStart', 'quietEnd']) {
       final value = raw[key];
       if (value is int && value >= 0 && value < 1440) result[key] = value;
     }
     for (final key in ['reviewHour', 'reviewMinute']) {
       final value = raw[key];
-      if (value is int && value >= 0 && value < (key == 'reviewHour' ? 24 : 60))
+      if (value is int &&
+          value >= 0 &&
+          value < (key == 'reviewHour' ? 24 : 60)) {
         result[key] = value;
+      }
     }
     return result;
   }

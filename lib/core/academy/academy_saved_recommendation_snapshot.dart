@@ -35,20 +35,23 @@ class AcademySavedRecommendationSnapshot {
         rows is! List ||
         rows.length > 200 ||
         counts is! Map ||
-        counts.length != 4)
+        counts.length != 4) {
       throw const FormatException('saved recommendation snapshot');
+    }
     final items = <AcademySavedRecommendationItem>[], keys = <String>{};
     for (final row in rows) {
       final item = AcademySavedRecommendationItem.parse(row as Map);
       if (!keys.add(item.key) ||
           item.observedAtMs < created ||
-          item.observedAtMs >= expires)
+          item.observedAtMs >= expires) {
         throw const FormatException('saved recommendation item');
+      }
       items.add(item);
     }
     for (final state in AcademySavedRecommendationItem.states) {
-      if (counts[state] != items.where((i) => i.state == state).length)
+      if (counts[state] != items.where((i) => i.state == state).length) {
         throw const FormatException('saved recommendation counts');
+      }
     }
     return AcademySavedRecommendationSnapshot(
         r['jobId'] as String,

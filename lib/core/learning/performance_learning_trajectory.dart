@@ -25,8 +25,9 @@ class PerformanceLearningTrajectory {
       for (final row in records) {
         if (!valid(row)) continue;
         final at = _time(row['completedAt']);
-        if (at != null && !at.isBefore(start) && !at.isAfter(end))
+        if (at != null && !at.isBefore(start) && !at.isAfter(end)) {
           timestamps.add(at);
+        }
       }
     }
 

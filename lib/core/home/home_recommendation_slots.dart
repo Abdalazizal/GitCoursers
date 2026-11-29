@@ -79,7 +79,9 @@ class HomeRecommendationSlots {
           '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
       if (blockedWeekdays.contains(date.weekday) &&
           !RecommendationStudyWindows.normalizeExceptions(dateExceptions)
-              .containsKey(dateKey)) continue;
+              .containsKey(dateKey)) {
+        continue;
+      }
       if (dailyCapacityMinutes != null &&
           (plannedByDay[dayKey(date)] ?? 0) + durationSeconds >
               dailyCapacityMinutes * 60) {
@@ -98,13 +100,16 @@ class HomeRecommendationSlots {
           final candidate = DateTime(
               date.year, date.month, date.day, minute ~/ 60, minute % 60);
           if (exactCandidate != null &&
-              !candidate.isAtSameMomentAs(exactCandidate)) continue;
+              !candidate.isAtSameMomentAs(exactCandidate)) {
+            continue;
+          }
           if (candidate.isBefore(now)) continue;
           final end = candidate.add(Duration(seconds: durationSeconds));
           if (end.isAfter(close)) continue;
           if (occupied.any((slot) =>
-              candidate.isBefore(slot.end) && end.isAfter(slot.start)))
+              candidate.isBefore(slot.end) && end.isAfter(slot.start))) {
             continue;
+          }
           result.add(candidate);
         }
       }
@@ -128,7 +133,9 @@ class HomeRecommendationSlots {
     if (!at.isAfter(now) ||
         at.second != 0 ||
         at.millisecond != 0 ||
-        at.microsecond != 0) return false;
+        at.microsecond != 0) {
+      return false;
+    }
     // Check the exact selected minute; never truncate the search to the first
     // hundred suggestions, which could silently reject valid evening slots.
     return suggest(

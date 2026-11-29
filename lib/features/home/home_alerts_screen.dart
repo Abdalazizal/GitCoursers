@@ -68,8 +68,9 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
     setState(() => syncing = true);
     try {
       final settings = widget.store.readRecords(StudyPlanner.settingsKey);
-      if (settings.length > 1)
+      if (settings.length > 1) {
         throw const FormatException('إعدادات تنبيه غير صالحة');
+      }
       final prefs = NotificationPreferences.normalize(
           settings.isEmpty ? null : settings.single);
       final enabled = settings.isEmpty || settings.single['enabled'] != false;
@@ -117,14 +118,16 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
           lastDate: DateTime.now().add(const Duration(days: 365)));
       if (until == null) return;
       final updated = HomeAlerts.snooze(snoozes, id, until);
-      if (HomeAlerts.validateSnoozes(updated).isNotEmpty)
+      if (HomeAlerts.validateSnoozes(updated).isNotEmpty) {
         throw const FormatException('invalid snooze');
+      }
       await widget.store.writeRecords(HomeAlerts.key, updated);
       if (mounted) setState(() => snoozes = updated);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text('تعذر تأجيل العرض: $e')));
+      }
     }
   }
 
@@ -151,15 +154,17 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
           before: plan,
           after: updated,
           sessions: sessions);
-      if (mounted)
+      if (mounted) {
         setState(() {
           plan = updated;
           sessions = result.sessions;
         });
+      }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text('لم تُحفظ حالة المهمة: $e')));
+      }
     }
   }
 
@@ -203,8 +208,9 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
                     tooltip: 'إجراءات',
                     onSelected: (choice) {
                       if (choice == 'snooze') _snooze(row['id'].toString());
-                      if (choice == 'complete')
+                      if (choice == 'complete') {
                         _complete(row['sourceId'].toString());
+                      }
                       if (choice == 'calendar') {
                         Navigator.of(context)
                             .push(MaterialPageRoute(

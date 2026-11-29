@@ -101,9 +101,10 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
   }
 
   void _toast(String message) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   Future<void> _persistActive(Map<String, dynamic>? next) async {
@@ -346,8 +347,9 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
       final next = saved.any((r) => r['id'] == record['id'])
           ? saved
           : [...saved, record];
-      if (HomeFocus.validateHistory(next).isNotEmpty)
+      if (HomeFocus.validateHistory(next).isNotEmpty) {
         throw const FormatException('invalid history');
+      }
       // History and active checkpoint are committed as one guarded operation.
       await widget.store.writeRecordsBatch({
         HomeFocus.historyKey: next,
@@ -386,8 +388,9 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
     if (markDone != true) return;
     try {
       final plan = widget.store.readRecords(StudyPlan.key);
-      if (StudyPlan.validate(plan).isNotEmpty)
+      if (StudyPlan.validate(plan).isNotEmpty) {
         throw const FormatException('invalid plan');
+      }
       final updated = HomeHub.completeTask(plan, id, true, now);
       final sessions = widget.store.readRecords(StudyPlanner.sessionsKey);
       await HomePlanCoordinator.commit(

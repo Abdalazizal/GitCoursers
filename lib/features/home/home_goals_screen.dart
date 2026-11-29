@@ -43,8 +43,9 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
   void _load() {
     try {
       goals = widget.store.readRecords(HomeGoals.key);
-      if (HomeGoals.validate(goals).isNotEmpty)
+      if (HomeGoals.validate(goals).isNotEmpty) {
         throw const FormatException('invalid goals');
+      }
       tasks = widget.store.readRecords(StudyPlan.key);
       progress = widget.store.readRecords(LessonProgress.key);
       focus = widget.store.readRecords(HomeFocus.historyKey);
@@ -64,8 +65,9 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
   }
 
   void _toast(String msg) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    }
   }
 
   Future<void> _save(List<Map<String, dynamic>> next) async {
@@ -214,8 +216,9 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('تأكيد الحذف'))
                 ]));
-    if (confirmed == true && mounted)
+    if (confirmed == true && mounted) {
       await _save(HomeGoals.delete(goals, goal['id'].toString()));
+    }
   }
 
   @override
@@ -263,8 +266,9 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
         final br = measured[b['id'].toString()]?['ratio'] as double? ?? 0;
         return br.compareTo(ar);
       }
-      if (sortBy == 'title')
+      if (sortBy == 'title') {
         return a['title'].toString().compareTo(b['title'].toString());
+      }
       return a['dueDate'].toString().compareTo(b['dueDate'].toString());
     });
     return Scaffold(

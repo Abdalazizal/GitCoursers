@@ -531,9 +531,10 @@ class _PaperState extends State<_Paper> {
             exam['editorUid'] != widget.api.actor.uid;
       });
     } catch (error) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error =
             [if (message != null) message, _problem(error)].join('\n'));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -606,7 +607,9 @@ class _PaperState extends State<_Paper> {
     if (_busy ||
         !_canReview ||
         exam['status'] != 'submitted' ||
-        !examUsesAnswerKey(exam)) return;
+        !examUsesAnswerKey(exam)) {
+      return;
+    }
     setState(() {
       _busy = true;
       _reviewedKeyRevision = null;
@@ -660,7 +663,9 @@ class _PaperState extends State<_Paper> {
     if (_busy || exam == null) return;
     if (action == 'approve' &&
         examUsesAnswerKey(exam) &&
-        _reviewedKeyRevision != exam['revision']) return;
+        _reviewedKeyRevision != exam['revision']) {
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;

@@ -16,8 +16,9 @@ class AcademyRecommendationWalkCloud {
     final token = await FirebaseAuth.instance.currentUser!.getIdTokenResult();
     if (!same ||
         token.claims?['role'] != 'student' ||
-        token.claims?['institutionId'] != institutionId)
+        token.claims?['institutionId'] != institutionId) {
       throw StateError('scope');
+    }
     final r = await FirebaseFunctions.instanceFor(region: 'us-central1')
         .sessionCallable('academyRecommendationWalk',
             options:
@@ -37,8 +38,9 @@ class AcademyRecommendationWalkCloud {
       if (result.job == null ||
           result.job!.revision != 1 ||
           result.job!.id == job?.id ||
-          result.job!.status != 'scanning')
+          result.job!.status != 'scanning') {
         throw const FormatException('walk start');
+      }
     } else if (action != 'get' &&
         (job == null ||
             result.job?.id != job.id ||

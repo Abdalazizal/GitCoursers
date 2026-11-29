@@ -20,21 +20,23 @@ abstract class FoundationInstitutionAdminState<T extends StatefulWidget>
   void initState() {
     super.initState();
     _subscription = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != uid)
+      if (mounted && u?.uid != uid) {
         setState(() {
           invalid = true;
           institution.clear();
           clearData();
           message = null;
         });
+      }
     }, onError: (Object _) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           invalid = true;
           institution.clear();
           clearData();
           message = null;
         });
+      }
     });
   }
 
@@ -69,13 +71,15 @@ abstract class FoundationInstitutionAdminState<T extends StatefulWidget>
     try {
       await action();
     } on FirebaseFunctionsException catch (e) {
-      if (mounted && same)
+      if (mounted && same) {
         setState(
             () => message = 'تعذر الإجراء (${e.code}): ${e.message ?? ''}');
+      }
     } catch (_) {
-      if (mounted && same)
+      if (mounted && same) {
         setState(() =>
             message = 'تعذر الإجراء؛ أعد تحميل البيانات وتحقق من الصلاحيات.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }

@@ -44,12 +44,13 @@ class _FoundationIdentityScreenState extends State<FoundationIdentityScreen> {
       final status = await _call('foundationIdentityStatus', {});
       if (mounted) setState(() => _status = status);
     } on FirebaseFunctionsException catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = e.message == 'foundation_recent_auth_required'
             ? 'أعد تسجيل الدخول ثم حاول مجددًا.'
             : e.message == 'foundation_verified_email_required'
                 ? 'وثّق بريدك الإلكتروني أولًا.'
                 : 'تعذر تنفيذ العملية الأمنية.');
+      }
     } catch (_) {
       if (mounted) setState(() => _error = 'تعذر الاتصال أو تنفيذ العملية.');
     } finally {
@@ -109,11 +110,12 @@ class _FoundationIdentityScreenState extends State<FoundationIdentityScreen> {
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('إزالة'))
                 ]));
-    if (ok == true && mounted)
+    if (ok == true && mounted) {
       await _run(() async {
         if (!await confirmAccountPassword(context)) return;
         await _call('foundationRemoveDevice', {'id': id});
       });
+    }
   }
 
   @override
@@ -144,8 +146,9 @@ class _FoundationIdentityScreenState extends State<FoundationIdentityScreen> {
                           ? null
                           : () => _run(() async {
                                 final user = FirebaseAuth.instance.currentUser;
-                                if (user == null)
+                                if (user == null) {
                                   throw StateError('signed out');
+                                }
                                 await user.sendEmailVerification();
                               }),
                       child: const Text('إرسال رسالة التحقق')),

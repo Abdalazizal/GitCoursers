@@ -30,8 +30,9 @@ class Subnet {
   factory Subnet.of(String ip, int prefix) {
     final octets = Ipv4.parse(ip);
     if (octets == null) throw ArgumentError('عنوان IPv4 غير صالح: $ip');
-    if (prefix < 0 || prefix > 32)
+    if (prefix < 0 || prefix > 32) {
       throw ArgumentError('طول البادئة يجب أن يكون بين 0 و32');
+    }
     return Subnet._(Ipv4.toInt(octets) & _mask(prefix), prefix);
   }
 
@@ -96,10 +97,12 @@ class NetworkTopology {
   static const int maxLinks = 60;
 
   NetworkTopology({required this.nodes, required this.links}) {
-    if (nodes.length > maxNodes)
+    if (nodes.length > maxNodes) {
       throw ArgumentError('عدد العقد يتجاوز $maxNodes');
-    if (links.length > maxLinks)
+    }
+    if (links.length > maxLinks) {
       throw ArgumentError('عدد الوصلات يتجاوز $maxLinks');
+    }
     final ids = <String>{};
     for (final n in nodes) {
       if (n.id.trim().isEmpty) throw ArgumentError('معرّف العقدة مطلوب');
@@ -108,8 +111,9 @@ class NetworkTopology {
         throw ArgumentError('نوع العقدة غير معروف: ${n.kind}');
       }
       if (n.ip != null) {
-        if (n.prefix == null)
+        if (n.prefix == null) {
           throw ArgumentError('البادئة مطلوبة مع العنوان: ${n.id}');
+        }
         Subnet.of(n.ip!, n.prefix!);
       }
     }

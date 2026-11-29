@@ -68,8 +68,9 @@ class _CatalogInsightsScreenState extends State<CatalogInsightsScreen> {
             final raw = widget.store.read(key);
             if (raw == null) continue;
             final parsed = jsonDecode(raw);
-            if (parsed is! List)
+            if (parsed is! List) {
               throw const FormatException('Wrong record type');
+            }
             next[key] =
                 parsed.map((e) => Map<String, dynamic>.from(e as Map)).toList();
           } catch (_) {
@@ -131,11 +132,12 @@ class _CatalogInsightsScreenState extends State<CatalogInsightsScreen> {
         });
       }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           loading = false;
           error = e.toString();
         });
+      }
     }
   }
 

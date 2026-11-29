@@ -61,8 +61,9 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
     final expanded = AcademicCalendar.occurrences(events, start, end);
     // Avoid retaining huge repeated-event windows when a catalogue is large.
     if (expanded.length <= 5000) {
-      if (_occurrenceCache.length >= 4)
+      if (_occurrenceCache.length >= 4) {
         _occurrenceCache.remove(_occurrenceCache.keys.first);
+      }
       _occurrenceCache[key] = expanded;
     }
     return expanded;
@@ -125,11 +126,12 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
     try {
       await widget.store.write(CalendarViewPreferences.key, value.encode());
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _view = previous;
           showMiniMap = previous.showMiniMap;
         });
+      }
       _notice('تعذر حفظ شكل التقويم؛ لم تُمس سجلات المواعيد.');
     } finally {
       if (mounted) setState(() => _displayBusy = false);
@@ -190,11 +192,12 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
         initialDate: anchor,
         firstDate: DateTime(2000),
         lastDate: DateTime(2100));
-    if (date != null && mounted)
+    if (date != null && mounted) {
       setState(() {
         anchor = date;
         tab = 0;
       });
+    }
   }
 
   Future<void> _exportIcsFile() async {
@@ -248,9 +251,10 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
   }
 
   void _notice(String message) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   Future<bool> _save(List<Map<String, dynamic>> next) async {
@@ -264,12 +268,13 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
     try {
       await widget.store.writeRecordsBatch({AcademicCalendar.key: next},
           expectedRaw: {AcademicCalendar.key: raw});
-      if (mounted)
+      if (mounted) {
         setState(() {
           events = next;
           raw = widget.store.read(AcademicCalendar.key);
           _occurrenceCache.clear();
         });
+      }
       // Native notification scheduling can take seconds on Android. Do not
       // block the save button/route while the plugin schedules alarms.
       unawaited(_syncRemindersAfterSave());
@@ -695,9 +700,10 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                                 });
                                               }
                                             } catch (e) {
-                                              if (ctx.mounted)
+                                              if (ctx.mounted) {
                                                 update(() =>
                                                     attachmentError = '$e');
+                                              }
                                             }
                                           }),
                                       for (final id in linkedIds)
@@ -801,8 +807,9 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                   trailing: const Icon(Icons.edit_calendar),
                                   onTap: () async {
                                     final value = await _pickDateTime(end);
-                                    if (value != null)
+                                    if (value != null) {
                                       update(() => end = value);
+                                    }
                                   }),
                               if (!rescheduleOnly)
                                 AcademySelectField<String>(
@@ -812,8 +819,9 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                     options: AcademicCalendar.repeats,
                                     onChanged: (v) => update(() {
                                           repeat = v ?? repeat;
-                                          if (repeat == 'none')
+                                          if (repeat == 'none') {
                                             repeatUntil = null;
+                                          }
                                         })),
                               if (!rescheduleOnly && repeat != 'none')
                                 Container(
@@ -863,10 +871,11 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                                                       days:
                                                                           30)));
                                                       if (value != null &&
-                                                          ctx.mounted)
+                                                          ctx.mounted) {
                                                         update(() =>
                                                             repeatUntil =
                                                                 value);
+                                                      }
                                                     }),
                                                 if (repeatUntil != null)
                                                   TextButton.icon(

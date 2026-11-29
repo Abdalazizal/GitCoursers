@@ -44,12 +44,13 @@ class _DirectoryState extends FoundationInstitutionAdminState<
                 {'institutionId': widget.institutionId, 'cursor': after}),
             widget.institutionId,
             after);
-        if (mounted && same)
+        if (mounted && same) {
           setState(() {
             rows = [...rows, ...page.items];
             cursor = page.next;
             loaded = true;
           });
+        }
       });
   @override
   Widget build(BuildContext context) {

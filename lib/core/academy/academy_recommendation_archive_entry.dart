@@ -26,7 +26,9 @@ class AcademyRecommendationArchiveEntry {
         items > 200 ||
         omitted is! int ||
         omitted < 0 ||
-        omitted > 10000) throw const FormatException('archive entry');
+        omitted > 10000) {
+      throw const FormatException('archive entry');
+    }
     return AcademyRecommendationArchiveEntry(
         id as String, status as String, digest, at, expiry, items, omitted);
   }

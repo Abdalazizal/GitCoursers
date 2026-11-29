@@ -76,15 +76,17 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
   Future<void> _identity() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يلزم تسجيل الدخول ببريد مؤكد');
+      }
       final claims = (await user.getIdTokenResult()).claims;
       if (claims?['institutionId'] is! String ||
           !const {'admin', 'teacher', 'student'}.contains(claims?['role'])) {
         throw StateError('هذا الحساب لا يملك عضوية أكاديمية مؤسسية');
       }
-      if (!mounted || FirebaseAuth.instance.currentUser?.uid != user.uid)
+      if (!mounted || FirebaseAuth.instance.currentUser?.uid != user.uid) {
         return;
+      }
       setState(() {
         _inst = claims!['institutionId'] as String;
         _uid = user.uid;
@@ -105,8 +107,9 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
       throw StateError('انتهت صلاحية حساب المستخدم');
     }
     await ensureAcademyAppCheck();
-    if (_invalid || FirebaseAuth.instance.currentUser?.uid != _uid)
+    if (_invalid || FirebaseAuth.instance.currentUser?.uid != _uid) {
       throw StateError('account changed');
+    }
     final result = await FirebaseFunctions.instanceFor(region: 'us-central1')
         .sessionCallable(fn)
         .call(<String, dynamic>{
@@ -115,8 +118,9 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
       'weekId': widget.weekId,
       ...data
     });
-    if (_invalid || FirebaseAuth.instance.currentUser?.uid != _uid)
+    if (_invalid || FirebaseAuth.instance.currentUser?.uid != _uid) {
       throw StateError('account changed');
+    }
     return Map<String, dynamic>.from(result.data as Map);
   }
 
@@ -141,8 +145,9 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
       for (final provider in const ['google', 'microsoft']) {
         final data = await _call('academyCalendarConnect',
             {'action': 'status', 'provider': provider});
-        if (mounted)
+        if (mounted) {
           setState(() => _connected[provider] = data['connected'] == true);
+        }
       }
     });
   }
@@ -159,9 +164,10 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
         }
         if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
           await Clipboard.setData(ClipboardData(text: uri.toString()));
-          if (mounted)
+          if (mounted) {
             setState(
                 () => _error = 'تعذر فتح المتصفح؛ تم نسخ رابط الربط للحافظة.');
+          }
         }
       });
 
@@ -260,8 +266,9 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
   }
 
   Future<void> _enablePush() async => _do(() async {
-        if (kIsWeb && _webVapid.isEmpty)
+        if (kIsWeb && _webVapid.isEmpty) {
           throw StateError('يجب ضبط مفتاح Firebase VAPID العام للويب');
+        }
         final messaging = FirebaseMessaging.instance;
         final permission = await messaging.requestPermission(
             alert: true, badge: true, sound: true);
@@ -271,8 +278,9 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
         }
         final token =
             await messaging.getToken(vapidKey: kIsWeb ? _webVapid : null);
-        if (token == null || token.isEmpty)
+        if (token == null || token.isEmpty) {
           throw StateError('تعذر الحصول على رمز FCM');
+        }
         await _register(token);
         final result = await _call('academyCalendarPush', {
           'action': 'subscribe',
@@ -287,13 +295,16 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
           });
         }
         _refreshSubscription ??= messaging.onTokenRefresh.listen((newToken) {
-          if (_pushEnabled && mounted)
+          if (_pushEnabled && mounted) {
             _register(newToken).catchError((Object _) {});
+          }
         });
         _messageSubscription ??= FirebaseMessaging.onMessage.listen((message) {
           if (!mounted ||
               _invalid ||
-              FirebaseAuth.instance.currentUser?.uid != _uid) return;
+              FirebaseAuth.instance.currentUser?.uid != _uid) {
+            return;
+          }
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               content:
                   Text(message.notification?.title ?? 'تنبيه أكاديمي جديد')));
@@ -307,9 +318,10 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
           'cohortId': _role == 'student' ? _cohort.text.trim() : null,
           'enabled': false
         });
-        if (_deviceId != null)
+        if (_deviceId != null) {
           await _call('academyCalendarPush',
               {'action': 'unregister', 'deviceId': _deviceId});
+        }
         _deviceId = null;
         if (mounted) setState(() => _pushEnabled = false);
       });
@@ -317,11 +329,12 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
   Future<void> _loadPushPolicy() async {
     try {
       final r = await _call('academyCalendarPush', {'action': 'policy'});
-      if (mounted && !_invalid)
+      if (mounted && !_invalid) {
         setState(() {
           _pushAllowed = r['allowed'] == true;
           _deviceCap = r['maxDevices'] as int;
         });
+      }
     } catch (_) {
       if (mounted && !_invalid) setState(() => _pushAllowed = null);
     }
@@ -329,7 +342,7 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
 
   Future<void> _loadDevices() async {
     final r = await _call('academyCalendarPush', {'action': 'listDevices'});
-    if (mounted && !_invalid)
+    if (mounted && !_invalid) {
       setState(() {
         _devices
           ..clear()
@@ -338,6 +351,7 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
               Map<String, dynamic>.from(x as Map)
           ]);
       });
+    }
   }
 
   Future<void> _removeDevice(String recordId) async => _do(() async {

@@ -21,18 +21,24 @@ class HomeGoals {
       final target = goal['target'];
       final start = HomeHub.validDate(goal['startDate']);
       final end = HomeHub.validDate(goal['dueDate']);
-      if (id is! String || id.trim().isEmpty || !seen.add(id))
+      if (id is! String || id.trim().isEmpty || !seen.add(id)) {
         errors.add('معرّف هدف مفقود أو مكرر');
-      if (title is! String || title.trim().isEmpty || title.length > 140)
+      }
+      if (title is! String || title.trim().isEmpty || title.length > 140) {
         errors.add('عنوان هدف غير صالح');
-      if (!metrics.containsKey(goal['metric']))
+      }
+      if (!metrics.containsKey(goal['metric'])) {
         errors.add('مقياس هدف غير معروف');
-      if (target is! int || target < 1 || target > 100000)
+      }
+      if (target is! int || target < 1 || target > 100000) {
         errors.add('قيمة هدف خارج النطاق');
-      if (start == null || end == null || end.isBefore(start))
+      }
+      if (start == null || end == null || end.isBefore(start)) {
         errors.add('فترة الهدف غير صالحة');
-      if (goal['archived'] != null && goal['archived'] is! bool)
+      }
+      if (goal['archived'] != null && goal['archived'] is! bool) {
         errors.add('حالة أرشفة غير صالحة');
+      }
     }
     return errors;
   }
@@ -71,8 +77,9 @@ class HomeGoals {
       required int target,
       required DateTime start,
       required DateTime due}) {
-    if (!current.any((g) => g['id'] == id))
+    if (!current.any((g) => g['id'] == id)) {
       throw const FormatException('Goal not found');
+    }
     final updated = [
       for (final g in current)
         if (g['id'] == id)
@@ -94,8 +101,9 @@ class HomeGoals {
 
   static List<Map<String, dynamic>> delete(
       List<Map<String, dynamic>> current, String id) {
-    if (!current.any((g) => g['id'] == id))
+    if (!current.any((g) => g['id'] == id)) {
       throw const FormatException('Goal not found');
+    }
     return [
       for (final g in current)
         if (g['id'] != id) Map<String, dynamic>.from(g)
@@ -104,8 +112,9 @@ class HomeGoals {
 
   static List<Map<String, dynamic>> archive(
       List<Map<String, dynamic>> current, String id, bool archived) {
-    if (!current.any((e) => e['id'] == id))
+    if (!current.any((e) => e['id'] == id)) {
       throw const FormatException('Goal not found');
+    }
     final updated = [
       for (final e in current)
         e['id'] == id
@@ -146,8 +155,9 @@ class HomeGoals {
         case 'journey_steps':
           final counted = <String>{};
           for (final journey in journeys) {
-            if (journey['goalId'] != goal['id'] || journey['steps'] is! List)
+            if (journey['goalId'] != goal['id'] || journey['steps'] is! List) {
               continue;
+            }
             for (final raw in journey['steps'] as List) {
               if (raw is! Map ||
                   raw['done'] != true ||

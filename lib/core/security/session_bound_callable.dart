@@ -24,8 +24,9 @@ class SessionBoundCallable {
         changes: _auth.authStateChanges().map((u) => u?.uid),
         readIdentity: () async {
           final current = _auth.currentUser;
-          if (current == null || current.uid != user.uid)
+          if (current == null || current.uid != user.uid) {
             throw StateError('academy_session_changed');
+          }
           final token = await current.getIdTokenResult();
           return SessionRequestIdentity(
               current.uid,

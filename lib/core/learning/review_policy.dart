@@ -13,8 +13,9 @@ class ReviewPolicy {
   }
 
   static List<String> validate(List<Map<String, dynamic>> records) {
-    if (records.length > 1)
+    if (records.length > 1) {
       return ['يجب أن تحتوي سياسة المراجعة على سجل واحد فقط'];
+    }
     if (records.isEmpty) return [];
     final item = records.single;
     final value = item['multiplier'];

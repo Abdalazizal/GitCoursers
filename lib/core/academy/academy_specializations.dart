@@ -74,8 +74,9 @@ class AcademySpecializations {
       final parent = fields[n['parentId']];
       final issues = <String>[];
       if (parent == null) issues.add('missing_parent_field');
-      if (parent?['archived'] == true && n['archived'] != true)
+      if (parent?['archived'] == true && n['archived'] != true) {
         issues.add('active_under_archived_field');
+      }
       if (groups['${n['parentId']}|${normalizedTitle(n['title'])}']?.length !=
               null &&
           groups['${n['parentId']}|${normalizedTitle(n['title'])}']!.length >

@@ -15,18 +15,21 @@ class WorkspaceBackupCipher {
   }
 
   static Future<SecretKey> _key(String password, List<int> salt) {
-    if (password.length < 12 || password.length > 128)
+    if (password.length < 12 || password.length > 128) {
       throw const FormatException('كلمة المرور من 12 إلى 128 حرفًا');
+    }
     return Pbkdf2(macAlgorithm: Hmac.sha256(), iterations: 600000, bits: 256)
         .deriveKeyFromPassword(password: password, nonce: salt);
   }
 
   static void _validatePayload(String payload) {
-    if (utf8.encode(payload).length > maxPlainBytes)
+    if (utf8.encode(payload).length > maxPlainBytes) {
       throw const FormatException('النسخة أكبر من الحد');
+    }
     final v = jsonDecode(payload);
-    if (v is! Map || v['schemaVersion'] != 3 || v['collections'] is! Map)
+    if (v is! Map || v['schemaVersion'] != 3 || v['collections'] is! Map) {
       throw const FormatException('نسخة مساحة العمل غير صالحة');
+    }
   }
 
   static Future<String> encrypt(
@@ -34,8 +37,9 @@ class WorkspaceBackupCipher {
     _validatePayload(payload);
     final plain =
         utf8.encode(jsonEncode({'account': account, 'payload': payload}));
-    if (plain.length > maxPlainBytes)
+    if (plain.length > maxPlainBytes) {
       throw const FormatException('النسخة أكبر من الحد');
+    }
     final salt = _random(16), nonce = _random(12);
     final box = await AesGcm.with256bits().encrypt(plain,
         secretKey: await _key(password, salt), nonce: nonce, aad: _aad);
@@ -50,11 +54,13 @@ class WorkspaceBackupCipher {
 
   static Future<String> decrypt(
       String raw, String password, String? account) async {
-    if (utf8.encode(raw).length > maxFileBytes)
+    if (utf8.encode(raw).length > maxFileBytes) {
       throw const FormatException('الملف أكبر من الحد');
+    }
     final v = jsonDecode(raw);
-    if (v is! Map || v.length != 5 || v['format'] != format)
+    if (v is! Map || v.length != 5 || v['format'] != format) {
       throw const FormatException('صيغة غير مدعومة');
+    }
     final salt = base64Decode(v['salt'] as String),
         nonce = base64Decode(v['nonce'] as String),
         body = base64Decode(v['body'] as String),
@@ -62,8 +68,9 @@ class WorkspaceBackupCipher {
     if (salt.length != 16 ||
         nonce.length != 12 ||
         tag.length != 16 ||
-        body.length > maxPlainBytes)
+        body.length > maxPlainBytes) {
       throw const FormatException('بيانات تشفير غير صالحة');
+    }
     final bytes = await AesGcm.with256bits().decrypt(
         SecretBox(body, nonce: nonce, mac: Mac(tag)),
         secretKey: await _key(password, salt),
@@ -73,8 +80,9 @@ class WorkspaceBackupCipher {
         plain.length != 2 ||
         !plain.containsKey('account') ||
         plain['account'] != account ||
-        plain['payload'] is! String)
+        plain['payload'] is! String) {
       throw const FormatException('النسخة تخص حسابًا مختلفًا أو غير صالحة');
+    }
     final payload = plain['payload'] as String;
     _validatePayload(payload);
     return payload;

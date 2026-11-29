@@ -41,12 +41,14 @@ class _OfficialSystemOrderScreenState extends State<OfficialSystemOrderScreen> {
             child: FutureBuilder<List<Map<String, dynamic>>>(
           future: _systems,
           builder: (context, state) {
-            if (state.hasError)
+            if (state.hasError) {
               return const Center(
                   child: Text('تعذرت قراءة دليل أنظمة الأكاديمية.'));
+            }
             final systems = state.data;
-            if (systems == null)
+            if (systems == null) {
               return const Center(child: CircularProgressIndicator());
+            }
             final phases = systems.map((row) => row['phase']).toSet().length;
             final total = systems.fold<int>(
                 0, (sum, row) => sum + (row['items'] as List).length);

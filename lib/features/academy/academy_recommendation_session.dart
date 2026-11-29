@@ -19,12 +19,13 @@ abstract class AcademyRecommendationSession<T extends StatefulWidget>
   void initState() {
     super.initState();
     _sub = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != uid)
+      if (mounted && u?.uid != uid) {
         setState(() {
           invalid = true;
           clearData();
           error = null;
         });
+      }
     });
   }
 
@@ -43,11 +44,12 @@ abstract class AcademyRecommendationSession<T extends StatefulWidget>
     try {
       await action();
     } catch (_) {
-      if (mounted && same)
+      if (mounted && same) {
         setState(() {
           clearData();
           error = 'تعذر تنفيذ العملية أو تغيرت البيانات؛ أعد التحميل.';
         });
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }

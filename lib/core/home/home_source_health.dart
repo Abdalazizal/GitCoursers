@@ -83,8 +83,9 @@ class HomeSourceHealth {
             (totalQuestions != total || totalRecalled != correct)) {
           return false;
         }
-        if (total > 0 && (100 * correct / total).round() != percent)
+        if (total > 0 && (100 * correct / total).round() != percent) {
           return false;
+        }
       }
     }
     return true;

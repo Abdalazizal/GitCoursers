@@ -64,9 +64,10 @@ class _AcademyDepartmentOperationsScreenState
   }
 
   void _notice(String value) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(value)));
+    }
   }
 
   Future<bool> _commit(List<Map<String, dynamic>> next, String reason) async {
@@ -165,12 +166,15 @@ class _AcademyDepartmentOperationsScreenState
     String staff = defaults['staffId']?.toString() ?? '';
     String resource = defaults['resourceId']?.toString() ?? '';
     String specialization = defaults['specializationId']?.toString() ?? '';
-    if (!team.any((r) => r['id'] == staff) && team.isNotEmpty)
+    if (!team.any((r) => r['id'] == staff) && team.isNotEmpty) {
       staff = team.first['id'].toString();
-    if (!rooms.any((r) => r['id'] == resource) && rooms.isNotEmpty)
+    }
+    if (!rooms.any((r) => r['id'] == resource) && rooms.isNotEmpty) {
       resource = rooms.first['id'].toString();
-    if (!specs.any((r) => r['id'] == specialization) && specs.isNotEmpty)
+    }
+    if (!specs.any((r) => r['id'] == specialization) && specs.isNotEmpty) {
       specialization = specs.first['id'].toString();
+    }
     if (!team.any((r) => r['id'] == owner)) owner = '';
     String? error;
     Widget input(String key, String label,

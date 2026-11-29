@@ -38,11 +38,12 @@ class _ArchiveState
 
   Future<void> _load() => run(() async {
         final rows = await api.list();
-        if (mounted && same)
+        if (mounted && same) {
           setState(() {
             clearData();
             _rows = rows;
           });
+        }
       });
   Future<void> _open(AcademyRecommendationArchiveEntry row) => run(() async {
         final s = await api.get(row);
@@ -50,15 +51,18 @@ class _ArchiveState
       });
   Future<void> _remove(AcademyRecommendationArchiveEntry row) async {
     if (!await confirm(
-        'حذف هذه النسخة المؤرشفة نهائيًا؟ لا تتغير الجولة الحالية.')) return;
+        'حذف هذه النسخة المؤرشفة نهائيًا؟ لا تتغير الجولة الحالية.')) {
+      return;
+    }
     await run(() async {
       await api.remove(row);
       final rows = await api.list();
-      if (mounted && same)
+      if (mounted && same) {
         setState(() {
           clearData();
           _rows = rows;
         });
+      }
     });
   }
 
@@ -66,16 +70,18 @@ class _ArchiveState
     final entries = List<AcademyRecommendationArchiveEntry>.of(_rows);
     if (entries.isEmpty ||
         !await confirm(
-            'حذف النسخ المعروضة (${entries.length}) نهائيًا؟ لا تتغير الجولة الحالية.'))
+            'حذف النسخ المعروضة (${entries.length}) نهائيًا؟ لا تتغير الجولة الحالية.')) {
       return;
+    }
     await run(() async {
       await api.removeMany(entries);
       final rows = await api.list();
-      if (mounted && same)
+      if (mounted && same) {
         setState(() {
           clearData();
           _rows = rows;
         });
+      }
     });
   }
 

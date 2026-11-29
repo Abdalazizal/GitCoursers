@@ -25,12 +25,14 @@ class WorkspaceFieldMerge {
   };
   static String key(String section, String id) => jsonEncode([section, id]);
   static bool _equals(Object? a, Object? b) {
-    if (a is Map && b is Map)
+    if (a is Map && b is Map) {
       return a.length == b.length &&
           a.keys.every((k) => b.containsKey(k) && _equals(a[k], b[k]));
-    if (a is List && b is List)
+    }
+    if (a is List && b is List) {
       return a.length == b.length &&
           List.generate(a.length, (i) => i).every((i) => _equals(a[i], b[i]));
+    }
     return a == b;
   }
 
@@ -38,7 +40,9 @@ class WorkspaceFieldMerge {
       String section, Map<String, dynamic> local, Map<String, dynamic> remote) {
     if (!sections.contains(section) ||
         local['id'] is! String ||
-        local['id'] != remote['id']) return [];
+        local['id'] != remote['id']) {
+      return [];
+    }
     final result = <String>[];
     for (final field in fields) {
       // Select only existing simple values; never delete a field implicitly.
@@ -58,8 +62,9 @@ class WorkspaceFieldMerge {
   static Map<String, dynamic> apply(String section, Map<String, dynamic> local,
       Map<String, dynamic> remote, Set<String> cloudFields) {
     final allowed = differences(section, local, remote);
-    if (cloudFields.any((f) => !allowed.contains(f)))
+    if (cloudFields.any((f) => !allowed.contains(f))) {
       throw const FormatException('Invalid workspace field selection');
+    }
     return {...local, for (final field in cloudFields) field: remote[field]};
   }
 }

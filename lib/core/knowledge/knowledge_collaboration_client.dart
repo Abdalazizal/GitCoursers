@@ -48,8 +48,9 @@ class KnowledgeCollaborationClient {
         data['status'] == 'ready' &&
             (data['approval'] is! String ||
                 !RegExp(r'^[a-f0-9]{64}$')
-                    .hasMatch(data['approval'] as String)))
+                    .hasMatch(data['approval'] as String))) {
       throw const FormatException('Invalid preview');
+    }
     return data;
   }
 
@@ -86,8 +87,9 @@ class KnowledgeCollaborationClient {
       {required bool Function() guard}) {
     if (!plan.ready ||
         plan.baseRevision != request.base.revision ||
-        plan.currentRevision != request.current.revision)
+        plan.currentRevision != request.current.revision) {
       throw StateError('invalid_resolution_plan');
+    }
     return _approved('knowledgeCommitShareResolution', request.id,
         {...request.payload(choices), 'approval': plan.approval}, guard);
   }
@@ -110,8 +112,9 @@ class KnowledgeCollaborationClient {
     if (!sameAccount) throw StateError('academy_session_changed');
     final value = Map<String, dynamic>.from(result.data as Map);
     if (value['changed'] == true) return KnowledgeSharedRevision.parse(value);
-    if (value['changed'] != false || value['revision'] != base.revision)
+    if (value['changed'] != false || value['revision'] != base.revision) {
       throw const FormatException('Invalid poll response');
+    }
     return KnowledgeSharedRevision.parse(
         {...value, 'title': base.title, 'markdown': base.markdown});
   }
@@ -212,8 +215,9 @@ class KnowledgeCollaborationClient {
         {...raw, 'currentRevision': result.revision});
     if (receipt.operationId != operationId ||
         receipt.sequence != sequence + 1 ||
-        receipt.resultRevision != result.revision)
+        receipt.resultRevision != result.revision) {
       throw const FormatException('Unexpected receipt');
+    }
     await pending.clear(id, operationId, valid);
     return result;
   }

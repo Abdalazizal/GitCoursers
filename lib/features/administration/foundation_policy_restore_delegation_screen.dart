@@ -64,11 +64,12 @@ class _State extends FoundationInstitutionAdminState<
         setState(clearData);
         final result = PolicyRestoreDelegation.parse(await call(
             'foundationPolicyRestoreDelegation', request('get', uid)));
-        if (same && mounted && uid == target.text.trim())
+        if (same && mounted && uid == target.text.trim()) {
           setState(() {
             grant = result;
             loadedTarget = uid;
           });
+        }
       });
   Future<void> issue() async {
     final previous = grant, uid = loadedTarget, duration = minutes;
@@ -76,7 +77,9 @@ class _State extends FoundationInstitutionAdminState<
         previous == null ||
         uid == null ||
         widget.backupId == null ||
-        widget.expectedDigest == null) return;
+        widget.expectedDigest == null) {
+      return;
+    }
     final reason = await reasonDialog('تفويض استعادة نسخة محددة',
         'يُسمح لهذا المدير فقط باستعادة النسخة التي عاينتها، مرة واحدة خلال $duration دقيقة. إذا تغيرت أي سياسة أو إعداد منصة مؤثر سيرفض الخادم التنفيذ. لا يمنح حق الاطلاع على محتوى النسخة.');
     if (reason == null ||
@@ -84,7 +87,9 @@ class _State extends FoundationInstitutionAdminState<
         !mounted ||
         !matching ||
         grant != previous ||
-        minutes != duration) return;
+        minutes != duration) {
+      return;
+    }
     await run(() async {
       setState(clearData);
       final result = PolicyRestoreDelegation.parse(
@@ -96,12 +101,13 @@ class _State extends FoundationInstitutionAdminState<
         'minutes': duration,
         'reason': reason
       }));
-      if (same && mounted)
+      if (same && mounted) {
         setState(() {
           grant = result;
           loadedTarget = uid;
           message = 'تم إصدار التفويض المحدد.';
         });
+      }
     });
   }
 
@@ -122,19 +128,21 @@ class _State extends FoundationInstitutionAdminState<
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('إلغاء التفويض'))
                 ]));
-    if (yes != true || !mounted || !same || !matching || grant != previous)
+    if (yes != true || !mounted || !same || !matching || grant != previous) {
       return;
+    }
     await run(() async {
       setState(clearData);
       final r = PolicyRestoreDelegation.parse(await call(
           'foundationPolicyRestoreDelegation',
           {...request('revoke', uid), 'expectedRevision': previous.revision}));
-      if (mounted && same)
+      if (mounted && same) {
         setState(() {
           grant = r;
           loadedTarget = uid;
           message = 'تم إلغاء التفويض.';
         });
+      }
     });
   }
 

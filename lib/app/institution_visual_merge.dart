@@ -12,8 +12,9 @@ class InstitutionVisualMerge {
   }
 
   InstitutionVisualProfile resolve(Set<String> fromRemote) {
-    if (fromRemote.any((k) => !fields.contains(k)))
+    if (fromRemote.any((k) => !fields.contains(k))) {
       throw const FormatException('unknown visual field');
+    }
     final a = local.toJson(), b = remote.toJson();
     for (final k in fromRemote) {
       a[k] = b[k];

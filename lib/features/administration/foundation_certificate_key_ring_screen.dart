@@ -28,12 +28,13 @@ class _KeyRingState extends State<FoundationCertificateKeyRingScreen> {
   void initState() {
     super.initState();
     _subscription = FirebaseAuth.instance.authStateChanges().listen((u) {
-      if (mounted && u?.uid != _uid)
+      if (mounted && u?.uid != _uid) {
         setState(() {
           _invalid = true;
           _clear();
           _institution.clear();
         });
+      }
     });
   }
 
@@ -87,7 +88,9 @@ class _KeyRingState extends State<FoundationCertificateKeyRingScreen> {
           !mounted ||
           !_same ||
           _busy ||
-          _institution.text.trim() != id) return;
+          _institution.text.trim() != id) {
+        return;
+      }
       data.addAll({
         'expectedRevision': _ring?['revision'] ?? 0,
         'key': keyId ?? _key.text.trim(),
@@ -114,9 +117,10 @@ class _KeyRingState extends State<FoundationCertificateKeyRingScreen> {
         _message = 'تم تنفيذ الطلب.';
       });
     } catch (_) {
-      if (mounted && _same)
+      if (mounted && _same) {
         setState(() => _message =
             'تعذرت العملية. تحقق من المفتاح العام والمراجعة الحالية وصلاحياتك.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -195,9 +199,10 @@ class _KeyRingState extends State<FoundationCertificateKeyRingScreen> {
                           onPressed: _busy
                               ? null
                               : () async {
-                                  if (_same)
+                                  if (_same) {
                                     await Clipboard.setData(ClipboardData(
                                         text: _ring!['activeKeyId'] as String));
+                                  }
                                 },
                           icon: const Icon(Icons.copy),
                           label: const Text('نسخ بصمة المفتاح النشط')),

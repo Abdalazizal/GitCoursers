@@ -52,8 +52,9 @@ class StudyPlanner {
       {bool enabled = true, int minutesBefore = 15, int? secondsBefore}) {
     if (!enabled) return [];
     final leadSeconds = secondsBefore ?? minutesBefore * 60;
-    if (leadSeconds < 0)
+    if (leadSeconds < 0) {
       throw const FormatException('Invalid reminder lead time');
+    }
     return items.where((item) {
       if (!validSession(item) || item['done'] == true) return false;
       final start = parseTime(item['startsAt'])!;

@@ -14,14 +14,16 @@ class BatchRecoveryJournal {
       throw const FormatException('Invalid recovery journal keys');
     }
     final raw = jsonEncode({'version': 1, 'previous': previous});
-    if (utf8.encode(raw).length > maxBytes)
+    if (utf8.encode(raw).length > maxBytes) {
       throw const FormatException('Recovery journal too large');
+    }
     return raw;
   }
 
   static Map<String, String?> decode(String raw) {
-    if (utf8.encode(raw).length > maxBytes)
+    if (utf8.encode(raw).length > maxBytes) {
       throw const FormatException('Recovery journal too large');
+    }
     final value = jsonDecode(raw);
     if (value is! Map ||
         value.length != 2 ||
@@ -36,8 +38,9 @@ class BatchRecoveryJournal {
 
   static Future<void> begin(
       Box<String> box, Map<String, String?> previous) async {
-    if (box.containsKey(key))
+    if (box.containsKey(key)) {
       throw StateError('Unresolved local recovery journal');
+    }
     await box.put(key, encode(previous));
     await box.flush();
   }

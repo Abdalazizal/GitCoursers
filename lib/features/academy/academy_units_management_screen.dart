@@ -70,8 +70,9 @@ class _AcademyUnitsManagementScreenState
   Future<void> _loadIdentity() async {
     try {
       final user = FirebaseAuth.instance.currentUser;
-      if (user == null || !user.emailVerified)
+      if (user == null || !user.emailVerified) {
         throw StateError('يلزم تسجيل الدخول ببريد مؤكد');
+      }
       final token = await user.getIdTokenResult();
       final inst = token.claims?['institutionId'];
       final role = token.claims?['role'];
@@ -468,8 +469,9 @@ class _AcademyUnitsManagementScreenState
             .limit(30)
             .snapshots(),
         builder: (context, snapshot) {
-          if (snapshot.hasError)
+          if (snapshot.hasError) {
             return Text('تعذر عرض طلبات المراجعة: ${snapshot.error}');
+          }
           if (!snapshot.hasData) return const LinearProgressIndicator();
           final docs = snapshot.data!.docs.toList()
             ..sort((a, b) => a.id.compareTo(b.id));
@@ -578,8 +580,9 @@ class _AcademyUnitsManagementScreenState
         stream:
             _catalog.where('type', isEqualTo: 'course').limit(50).snapshots(),
         builder: (context, snapshot) {
-          if (snapshot.hasError)
+          if (snapshot.hasError) {
             return Text('تعذر عرض قائمة الدورات: ${snapshot.error}');
+          }
           if (!snapshot.hasData) return const LinearProgressIndicator();
           return Wrap(spacing: 6, runSpacing: 6, children: [
             for (final doc in snapshot.data!.docs)
@@ -709,8 +712,9 @@ class _AcademyUnitsManagementScreenState
                         enabled: !_busy,
                         onSelected: (action) {
                           if (action == 'edit') _editUnit(index: i);
-                          if (action == 'duplicate')
+                          if (action == 'duplicate') {
                             _editUnit(index: i, duplicate: true);
+                          }
                           if (action == 'up') _move(i, -1);
                           if (action == 'down') _move(i, 1);
                           if (action == 'delete') _remove(i);

@@ -42,8 +42,9 @@ class _HistoryState extends State<ShareReceiptHistoryDialog> {
         if (back) cursors.removeLast();
       });
     } catch (_) {
-      if (active)
+      if (active) {
         setState(() => error = 'تعذر قراءة السجل؛ تحقق من الصلاحية والاتصال.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }

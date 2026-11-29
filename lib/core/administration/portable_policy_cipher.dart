@@ -10,8 +10,9 @@ class PortablePolicyCipher {
   static const iterations = 600000;
   static final _aad = utf8.encode(format);
   static void _password(String p) {
-    if (p.length < 12 || p.length > 128)
+    if (p.length < 12 || p.length > 128) {
       throw const FormatException('كلمة المرور من 12 إلى 128 حرفًا');
+    }
   }
 
   static Future<SecretKey> _key(String p, List<int> salt) =>
@@ -44,8 +45,9 @@ class PortablePolicyCipher {
       Map<String, dynamic> backup, String password) async {
     _password(password);
     final bytes = utf8.encode(jsonEncode(portable(backup)));
-    if (bytes.length > maxPlainBytes)
+    if (bytes.length > maxPlainBytes) {
       throw const FormatException('النسخة أكبر من الحد');
+    }
     final salt = _random(16), nonce = _random(12);
     final box = await AesGcm.with256bits().encrypt(bytes,
         secretKey: await _key(password, salt), nonce: nonce, aad: _aad);
@@ -61,11 +63,13 @@ class PortablePolicyCipher {
   static Future<Map<String, dynamic>> decrypt(
       String raw, String password, String institution) async {
     _password(password);
-    if (utf8.encode(raw).length > maxFileBytes)
+    if (utf8.encode(raw).length > maxFileBytes) {
       throw const FormatException('ملف أكبر من الحد');
+    }
     final e = jsonDecode(raw);
-    if (e is! Map || e.length != 5 || e['format'] != format)
+    if (e is! Map || e.length != 5 || e['format'] != format) {
       throw const FormatException('صيغة غير معتمدة');
+    }
     final salt = base64Decode(e['salt'] as String),
         nonce = base64Decode(e['nonce'] as String),
         body = base64Decode(e['body'] as String),
@@ -87,8 +91,9 @@ class PortablePolicyCipher {
       throw const FormatException('صيغة المحتوى غير معتمدة');
     }
     final result = portable(decoded);
-    if (result['institutionId'] != institution)
+    if (result['institutionId'] != institution) {
       throw const FormatException('النسخة تخص مؤسسة أخرى');
+    }
     return result;
   }
 }

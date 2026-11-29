@@ -276,10 +276,12 @@ class HomeDoctor {
         if (steps is! List) continue;
         for (final step in steps) {
           if (step is! Map || step['sourceId'] is! String) continue;
-          if (step['type'] == 'task' && !tasks.contains(step['sourceId']))
+          if (step['type'] == 'task' && !tasks.contains(step['sourceId'])) {
             missingTasks++;
-          if (step['type'] == 'lesson' && !lessons.contains(step['sourceId']))
+          }
+          if (step['type'] == 'lesson' && !lessons.contains(step['sourceId'])) {
             missingLessons++;
+          }
         }
       }
       results.add({

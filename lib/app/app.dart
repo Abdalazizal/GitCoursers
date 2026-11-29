@@ -66,7 +66,9 @@ class _SmartHorizonsAppState extends State<SmartHorizonsApp>
         !_firebaseReady ||
         !mounted ||
         !_appActive ||
-        _offlineGuest) return;
+        _offlineGuest) {
+      return;
+    }
     try {
       await KnowledgePreferencesCoordinator.of(store)
           .tick(foreground: () => mounted && _appActive && _syncStore == store);
@@ -81,12 +83,15 @@ class _SmartHorizonsAppState extends State<SmartHorizonsApp>
         !_appActive ||
         store == null ||
         !_firebaseReady ||
-        _offlineGuest) return;
+        _offlineGuest) {
+      return;
+    }
     _syncInFlight = true;
     try {
       final key = await CurriculumWorkspaceSync.currentAutoSettingKey();
-      if (store.read(key) == 'true')
+      if (store.read(key) == 'true') {
         await CurriculumWorkspaceSync(store).sync();
+      }
     } catch (_) {
       /* Fail closed. Never erase local data when network/auth fails. */
     } finally {
@@ -106,8 +111,9 @@ class _SmartHorizonsAppState extends State<SmartHorizonsApp>
     final result = Completer<LocalStore>();
     _storageTimer?.cancel();
     final timer = Timer(const Duration(seconds: 18), () {
-      if (!result.isCompleted)
+      if (!result.isCompleted) {
         result.completeError(TimeoutException('انتهت مهلة فتح التخزين'));
+      }
     });
     _storageTimer = timer;
     (_openingStore ??=
@@ -147,8 +153,9 @@ class _SmartHorizonsAppState extends State<SmartHorizonsApp>
       _firebaseReady = false;
     });
     // The listener is replaced on the next frame before disposing the old object.
-    if (previous != null)
+    if (previous != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => previous.dispose());
+    }
     _syncStore?.revision.removeListener(_onCurriculumDataChange);
     _syncStore = store;
     _observedNodes = store.read('academy_curriculum_nodes_v1');
@@ -157,8 +164,9 @@ class _SmartHorizonsAppState extends State<SmartHorizonsApp>
     // Paint the local login first; cloud configuration is not a prerequisite
     // for painting the UI. No automatic guest entry on cloud failure.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && generation == _startupGeneration)
+      if (mounted && generation == _startupGeneration) {
         unawaited(_connectCloud());
+      }
     });
     return store;
   }
@@ -259,8 +267,9 @@ class _SmartHorizonsAppState extends State<SmartHorizonsApp>
                       onRetry: () => setState(() => _storage = _initialize()),
                       details: 'تعذر فتح التخزين المحلي. لم تُحذف البيانات.');
                 }
-                if (!snapshot.hasData || _appearance == null)
+                if (!snapshot.hasData || _appearance == null) {
                   return const _StartupLoading();
+                }
                 if (_offlineGuest && _canOpenGuest) {
                   return HomeScreen(
                       store: snapshot.data!,

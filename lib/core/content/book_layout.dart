@@ -36,8 +36,9 @@ class BookLayout {
       String author = '',
       String template = 'أكاديمي'}) {
     final output = StringBuffer('# ${title.trim()}\n\n');
-    if (author.trim().isNotEmpty)
+    if (author.trim().isNotEmpty) {
       output.writeln('**المؤلف:** ${author.trim()}\n');
+    }
     output.writeln('> قالب: $template — راجع المحتوى قبل النشر.\n');
     output.writeln('## الفهرس\n');
     for (var i = 0; i < chapters.length; i++) {

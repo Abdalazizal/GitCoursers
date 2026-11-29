@@ -123,11 +123,12 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
         };
       }
       final result = await widget.saveLayout!(payload, _revision);
-      if (mounted)
+      if (mounted) {
         setState(() {
           _revision = (result['revision'] as num).toInt();
           _error = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => _error = 'لم يُحفظ الرسم: $e');
     } finally {
@@ -201,7 +202,9 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
       keys.add(target);
       for (final c in (policy['conditions'] as List? ?? const [])) {
         if (c is! Map ||
-            !const {'lesson', 'unit', 'course'}.contains(c['type'])) continue;
+            !const {'lesson', 'unit', 'course'}.contains(c['type'])) {
+          continue;
+        }
         final source = '${c['type']}:${c['id']}';
         keys.add(source);
         links.add(_GraphEdge(source, target));

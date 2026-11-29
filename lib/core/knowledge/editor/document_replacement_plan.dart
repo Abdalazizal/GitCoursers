@@ -15,11 +15,13 @@ class DocumentReplacementPlan {
   final String source, query;
   final List<DocumentReplacementHit> hits;
   factory DocumentReplacementPlan.build(String source, String query) {
-    if (source.length > 300000 || query.isEmpty || query.length > maxQuery)
+    if (source.length > 300000 || query.isEmpty || query.length > maxQuery) {
       throw const FormatException('حدود البحث غير صالحة.');
+    }
     final offsets = DocumentSearch.offsets(source, query);
-    if (offsets.length > maxMatches)
+    if (offsets.length > maxMatches) {
       throw const FormatException('نتائج كثيرة جدًا؛ حدد عبارة بحث أطول.');
+    }
     var cursor = 0, line = 1;
     final result = <DocumentReplacementHit>[];
     for (final offset in offsets) {
@@ -55,11 +57,13 @@ class DocumentReplacementPlan {
         replacement.length > maxReplacement ||
         limit < 0 ||
         source.length + selected.length * (replacement.length - query.length) >
-            limit)
+            limit) {
       throw const FormatException('التحديد أو حجم النتيجة غير صالح.');
+    }
     final allowed = hits.map((h) => h.offset).toSet();
-    if (!allowed.containsAll(selected))
+    if (!allowed.containsAll(selected)) {
       throw const FormatException('تحديد قديم أو خارج نتائج البحث.');
+    }
     final out = StringBuffer();
     var cursor = 0;
     for (final hit in hits) {

@@ -49,9 +49,10 @@ class _LocalDraftState extends State<LocalShareDraftDialog> {
       }
       setState(() => unlocked = session);
     } catch (_) {
-      if (mounted && widget.guard())
+      if (mounted && widget.guard()) {
         setState(() => error =
             'تعذر فتح المسودة أو اشتقاق المفتاح؛ تحقق من كلمة المرور والحجم.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -79,8 +80,9 @@ class _LocalDraftState extends State<LocalShareDraftDialog> {
           .replace(widget.share, widget.existing, null, widget.guard);
       if (mounted && widget.guard()) Navigator.pop(context);
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() => error = 'تغيرت المسودة أو الحساب؛ أعد فتح النافذة.');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }

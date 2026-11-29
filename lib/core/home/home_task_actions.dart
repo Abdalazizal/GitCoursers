@@ -58,8 +58,9 @@ class HomeTaskActions {
     final index = tasks.indexWhere((e) => e['id'] == id);
     if (index < 0) throw const FormatException('Unknown task');
     final original = tasks[index];
-    if (original['done'] == true)
+    if (original['done'] == true) {
       throw const FormatException('Only an unfinished task can be postponed');
+    }
     final edited = tasks.map((e) => Map<String, dynamic>.from(e)).toList();
     edited[index] = {
       ...original, 'date': targetDay,

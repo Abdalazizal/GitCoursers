@@ -39,14 +39,16 @@ class _StudioCloudMetricTileState extends State<StudioCloudMetricTile> {
     return StreamBuilder<StudioCloudMetricValue?>(
         stream: _stream,
         builder: (ctx, snapshot) {
-          if (snapshot.hasError)
+          if (snapshot.hasError) {
             return const Text('تعذر قراءة المؤشر: تحقق من الصلاحيات والاتصال');
+          }
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const LinearProgressIndicator();
           }
           final result = snapshot.data;
-          if (result == null)
+          if (result == null) {
             return const Text('المؤشر غير متاح أو يحتاج تحديثًا من الخادم');
+          }
           return Semantics(
               label: 'مؤشر مؤسسي مُحدّث',
               child: Text('${result.value}',

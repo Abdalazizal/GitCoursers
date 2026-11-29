@@ -280,8 +280,9 @@ class _TransferState extends State<DocumentTableTransferDialog> {
       final raw = await Clipboard.getData(Clipboard.kTextPlain);
       if (!mounted || raw?.text == null) return;
       final text = raw!.text!;
-      if (text.length > DocumentTableTransfer.maxChars)
+      if (text.length > DocumentTableTransfer.maxChars) {
         throw const FormatException('بيانات الحافظة كبيرة جدًا.');
+      }
       setState(() {
         input.text = text;
         parsed = null;

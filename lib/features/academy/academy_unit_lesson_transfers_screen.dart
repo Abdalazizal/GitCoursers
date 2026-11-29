@@ -251,8 +251,9 @@ class _AcademyUnitLessonTransfersScreenState
         'expectedRevision': request['revision'],
         if (action == 'reject') 'decisionReason': reason,
       });
-      if (mounted)
+      if (mounted) {
         setState(() => _notice = 'تم تنفيذ قرار $action وحفظ سجل التدقيق.');
+      }
     } catch (error) {
       if (mounted) setState(() => _notice = 'تعذر تنفيذ القرار: $error');
     } finally {

@@ -43,8 +43,9 @@ class AcademyWeeks {
     required String nextWeekId,
     DateTime? now,
   }) {
-    if (delayedWeekId == nextWeekId)
+    if (delayedWeekId == nextWeekId) {
       throw const FormatException('اختر أسبوعاً آخر للتوزيع');
+    }
     final byId = {for (final n in nodes) n['id'].toString(): n};
     final delayed = byId[delayedWeekId];
     final next = byId[nextWeekId];
@@ -63,8 +64,9 @@ class AcademyWeeks {
             n['status'] != 'published')
         .map((n) => n['id'].toString())
         .toSet();
-    if (movable.isEmpty)
+    if (movable.isEmpty) {
       throw const FormatException('لا توجد دروس غير منشورة للتوزيع');
+    }
     final time = (now ?? DateTime.now()).toUtc().toIso8601String();
     final nextNodes = [
       for (final n in nodes)

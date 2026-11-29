@@ -308,11 +308,12 @@ class _AcademyDepartmentEnterpriseScreenState
   Future<void> _loadGrants() => _execute(() async {
         if (!_admin) throw StateError('إدارة الصلاحيات مخصصة لمدير المؤسسة.');
         final data = await _call('academyDepartmentGrantList', {});
-        if (mounted)
+        if (mounted) {
           setState(() {
             _grants = _maps(data['grants']);
             _message = 'تم تحميل منح الصلاحيات.';
           });
+        }
       });
   void _edit(Map<String, dynamic> row) {
     setState(() {
@@ -342,7 +343,9 @@ class _AcademyDepartmentEnterpriseScreenState
     for (final name in fields[_type] ?? const <String>[]) {
       if (cancel &&
           const ['startMinute', 'endMinute', 'resourceId', 'newDate']
-              .contains(name)) continue;
+              .contains(name)) {
+        continue;
+      }
       final raw = _field(name).text.trim();
       if (raw.isEmpty) {
         if (const ['ownerStaffId', 'trackId', 'planId'].contains(name) ||
@@ -355,8 +358,9 @@ class _AcademyDepartmentEnterpriseScreenState
       }
       if (numericFields.contains(name)) {
         final parsed = int.tryParse(raw);
-        if (parsed == null)
+        if (parsed == null) {
           throw StateError('${fieldNames[name]} يجب أن يكون عددًا صحيحًا');
+        }
         data[name] = parsed;
       } else {
         data[name] = raw;
@@ -371,8 +375,9 @@ class _AcademyDepartmentEnterpriseScreenState
           ? 'schedule'
           : 'edit';
   Future<void> _save({bool retire = false}) => _execute(() async {
-        if (!_rights.contains(_writeRight))
+        if (!_rights.contains(_writeRight)) {
           throw StateError('لا تملك صلاحية $_writeRight في هذا القسم.');
+        }
         final id = _recordId.text.trim();
         if (!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(id)) {
           throw StateError('معرّف السجل يجب أن يكون لاتينيًا فريدًا.');
@@ -395,8 +400,9 @@ class _AcademyDepartmentEnterpriseScreenState
       });
   void _stageDraft() {
     try {
-      if (!_rights.contains(_writeRight))
+      if (!_rights.contains(_writeRight)) {
         throw StateError('ليس لديك حق التعديل لهذا النوع.');
+      }
       final id = _recordId.text.trim();
       if (!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(id)) {
         throw StateError('أدخل معرّف سجل صحيحًا قبل إضافته إلى الدفعة.');
@@ -410,8 +416,9 @@ class _AcademyDepartmentEnterpriseScreenState
       };
       setState(() {
         _batchQueue.removeWhere((row) => row['recordId'] == id);
-        if (_batchQueue.length >= 12)
+        if (_batchQueue.length >= 12) {
           throw StateError('الدفعة الواحدة لا تتجاوز 12 سجلًا.');
+        }
         _batchQueue.add(item);
         _batchPreview = {};
         _message = 'أُضيفت مسودة $id إلى قائمة الدفعة دون كتابة على الخادم.';
@@ -434,8 +441,9 @@ class _AcademyDepartmentEnterpriseScreenState
 
   Future<void> _batch({required bool preview}) => _execute(() async {
         final items = _batchItems();
-        if (items.isEmpty || items.length > 12)
+        if (items.isEmpty || items.length > 12) {
           throw StateError('الدفعة تتطلب 1 إلى 12 سجلًا.');
+        }
         final result = await _call(
             'academyDepartmentBatchSave', {'items': items, 'preview': preview});
         if (mounted) {
@@ -487,13 +495,15 @@ class _AcademyDepartmentEnterpriseScreenState
           'action': action,
           'expectedRevision': row['revision']
         });
-        if (mounted)
+        if (mounted) {
           setState(() => _message =
               'قرار $action: ${result['status']} — حدث السجلات للمتابعة.');
+        }
       });
   Future<void> _saveGrant() => _execute(() async {
-        if (!_admin)
+        if (!_admin) {
           throw StateError('تعيين الصلاحيات حق حصري للإدارة المؤسسية.');
+        }
         final rights = _grantRights.toList()..sort();
         final result = await _call('academyDepartmentGrant', {
           'userUid': _grantUid.text.trim(),
@@ -827,8 +837,9 @@ class _AcademyDepartmentEnterpriseScreenState
         } catch (_) {
           throw StateError('محتوى JSON الموقّع غير صحيح.');
         }
-        if (decoded is! Map)
+        if (decoded is! Map) {
           throw StateError('أدخل مظروفًا رسميًا يحوي statement وsignature.');
+        }
         final result = await _call('academyDepartmentExternalImport',
             {'envelope': Map<String, dynamic>.from(decoded)});
         if (mounted) {
@@ -986,8 +997,9 @@ class _AcademyDepartmentEnterpriseScreenState
                       : (value) => setState(() {
                             _type = value ?? 'staff';
                             _blankForm();
-                            if (_type == 'review')
+                            if (_type == 'review') {
                               _field('progress').text = 'open';
+                            }
                           })),
               TextField(
                   controller: _recordId,

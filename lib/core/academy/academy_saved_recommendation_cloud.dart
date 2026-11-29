@@ -23,8 +23,9 @@ class AcademySavedRecommendationCloud {
     final r = AcademySavedRecommendationResponse.parse(
         await cloud.call('academySavedRecommendations', fields),
         cloud.institutionId);
-    if (action == 'clear' && r.snapshot != null)
+    if (action == 'clear' && r.snapshot != null) {
       throw const FormatException('clear result');
+    }
     if (action == 'state') {
       final next = r.snapshot, before = snapshot;
       if (next == null ||
@@ -33,8 +34,9 @@ class AcademySavedRecommendationCloud {
           next.jobId != before.jobId ||
           next.revision < before.revision ||
           next.revision > before.revision + 1 ||
-          !next.items.any((x) => x.key == item.key && x.state == state))
+          !next.items.any((x) => x.key == item.key && x.state == state)) {
         throw const FormatException('state result');
+      }
     }
     return r;
   }

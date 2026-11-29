@@ -46,8 +46,9 @@ class PolicyHistoryArchiveReport {
           'planDigest'
         });
     final c = r['counts'];
-    if (c is! Map || !BundleReportContract.exact(c, sections))
+    if (c is! Map || !BundleReportContract.exact(c, sections)) {
       throw const FormatException('Policy archive sections');
+    }
     final counts = {
       for (final key in sections)
         key: BundleReportContract.count(
@@ -57,8 +58,9 @@ class PolicyHistoryArchiveReport {
         size =
             BundleReportContract.count(r['encodedBytes'], 0, 32 * 1024 * 1024);
     if (counts.values.fold<int>(0, (a, b) => a + b) != records ||
-        (records == 0) != (size == 0))
+        (records == 0) != (size == 0)) {
       throw const FormatException('Policy archive totals');
+    }
     return PolicyHistoryArchiveReport._(
         Map.unmodifiable(counts),
         records,

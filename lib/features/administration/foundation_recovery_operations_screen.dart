@@ -64,9 +64,10 @@ class _RecoveryState extends State<FoundationRecoveryOperationsScreen> {
 
   Future<void> _copy(String value) async {
     await Clipboard.setData(ClipboardData(text: value));
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('تم نسخ الأمر فقط؛ لم يتم تنفيذه.')));
+    }
   }
 
   Widget _field(TextEditingController c, String label) => Padding(

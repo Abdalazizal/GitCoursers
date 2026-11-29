@@ -15,8 +15,9 @@ abstract final class BundleReportContract {
         bytes.length > maxBytes ||
         !RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(institution) ||
         RegExp(r'^__.*__$').hasMatch(institution) ||
-        !RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$').hasMatch(project))
+        !RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$').hasMatch(project)) {
       throw const FormatException('report scope');
+    }
     final raw = BoundedJson.decode(utf8.decode(bytes), maxBytes: maxBytes);
     if (raw is! Map<String, dynamic> ||
         !exact(raw, keys) ||
@@ -24,37 +25,44 @@ abstract final class BundleReportContract {
         raw['institutionId'] != institution ||
         raw['sourceProject'] != project ||
         raw['remoteWrites'] != 0 ||
-        raw['deleted'] != 0) throw const FormatException('report scope');
+        raw['deleted'] != 0) {
+      throw const FormatException('report scope');
+    }
     return raw;
   }
 
   static bool exact(Map data, Set<String> keys) =>
       data.length == keys.length && keys.every(data.containsKey);
   static String hash(Object? v) {
-    if (v is! String || !hex.hasMatch(v))
+    if (v is! String || !hex.hasMatch(v)) {
       throw const FormatException('report digest');
+    }
     return v;
   }
 
   static String run(Object? v) {
-    if (v is! String || !uuid.hasMatch(v))
+    if (v is! String || !uuid.hasMatch(v)) {
       throw const FormatException('report run');
+    }
     return v;
   }
 
   static int count(Object? v, int min, int max) {
-    if (v is! int || v < min || v > max)
+    if (v is! int || v < min || v > max) {
       throw const FormatException('report count');
+    }
     return v;
   }
 
   static DateTime date(Object? v) {
     if (v is! String ||
-        !RegExp(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$').hasMatch(v))
+        !RegExp(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$').hasMatch(v)) {
       throw const FormatException('report clock');
+    }
     final d = DateTime.tryParse(v);
-    if (d == null || !d.isUtc || d.toIso8601String() != v)
+    if (d == null || !d.isUtc || d.toIso8601String() != v) {
       throw const FormatException('report clock');
+    }
     return d;
   }
 }

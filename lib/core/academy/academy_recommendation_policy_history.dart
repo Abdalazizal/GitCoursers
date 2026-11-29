@@ -11,20 +11,23 @@ class AcademyRecommendationPolicyHistory {
         r['institutionId'] != inst ||
         rows is! List ||
         rows.length > 20 ||
-        next != null && (next is! int || next < 1))
+        next != null && (next is! int || next < 1)) {
       throw const FormatException('policy history');
+    }
     final items = rows
         .map((x) => AcademyRecommendationPolicyRevision.parse(x as Map, inst))
         .toList();
     int? previous = cursor;
     for (final x in items) {
-      if (previous != null && x.policy.revision >= previous)
+      if (previous != null && x.policy.revision >= previous) {
         throw const FormatException('policy order');
+      }
       previous = x.policy.revision;
     }
     if (next != null &&
-        (items.length != 20 || next != items.last.policy.revision))
+        (items.length != 20 || next != items.last.policy.revision)) {
       throw const FormatException('policy cursor');
+    }
     return AcademyRecommendationPolicyHistory(
         List.unmodifiable(items), next as int?);
   }

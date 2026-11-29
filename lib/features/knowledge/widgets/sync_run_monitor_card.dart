@@ -52,9 +52,10 @@ class _MonitorState extends State<SyncRunMonitorCard> {
       await widget.monitor.clearDurable(widget.uid, stillValid: () => active);
       if (active) setState(() => page = 0);
     } catch (_) {
-      if (active && mounted)
+      if (active && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('تعذر مسح السجل؛ أعد المحاولة.')));
+      }
     } finally {
       if (mounted) setState(() => clearing = false);
     }

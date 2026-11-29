@@ -29,8 +29,9 @@ class _MediaViewingHistoryScreenState extends State<MediaViewingHistoryScreen> {
   String _duration(int ms) => MediaViewingHistory.formatDuration(ms);
 
   void _notice(String text) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    }
   }
 
   Future<void> _update(String id, {bool? archived, bool remove = false}) async {
@@ -128,13 +129,15 @@ class _MediaViewingHistoryScreenState extends State<MediaViewingHistoryScreen> {
                 widget.store.readRecords(LearningHallVideoObservation.key);
             final videoIssues =
                 LearningHallVideoObservation.validate(lessonVideos);
-            if (videoIssues.isNotEmpty)
+            if (videoIssues.isNotEmpty) {
               throw FormatException(videoIssues.first);
+            }
             final catalog =
                 widget.store.readRecords(AcademyCurriculum.nodesKey);
             final catalogIssues = AcademyCurriculum.validateNodes(catalog);
-            if (catalogIssues.isNotEmpty)
+            if (catalogIssues.isNotEmpty) {
               throw FormatException(catalogIssues.first);
+            }
             lessonVideos.sort((a, b) =>
                 (b['updatedAt'] as String).compareTo(a['updatedAt'] as String));
             final lessonMatches = lessonVideos

@@ -35,8 +35,9 @@ class HomeMetricsTrends {
     var due = 0, completed = 0, selfTests = 0;
     for (final task in tasks) {
       if (dueWithin(HomeHub.validDate(task['date']))) due++;
-      if (task['done'] == true && within(when(task['completedAt'])))
+      if (task['done'] == true && within(when(task['completedAt']))) {
         completed++;
+      }
     }
     for (final record in assessments) {
       if (subject != null &&

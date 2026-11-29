@@ -12,8 +12,9 @@ class ProgressEnterpriseAnalytics {
     required DateTime end,
     DateTime? now,
   }) {
-    if (end.isBefore(start))
+    if (end.isBefore(start)) {
       throw const FormatException('Invalid analysis window');
+    }
     final today = now ?? DateTime.now();
     final nodeById = <String, Map<String, dynamic>>{};
     var duplicateNodes = 0;
@@ -57,10 +58,12 @@ class ProgressEnterpriseAnalytics {
                     'active': 0,
                   });
           group['total'] = (group['total'] as int) + 1;
-          if (state[lessonId]?['status'] == 2)
+          if (state[lessonId]?['status'] == 2) {
             group['done'] = (group['done'] as int) + 1;
-          if (state[lessonId]?['status'] == 1)
+          }
+          if (state[lessonId]?['status'] == 1) {
             group['active'] = (group['active'] as int) + 1;
+          }
         }
         parent = ancestor['parentId']?.toString() ?? '';
       }
@@ -92,8 +95,9 @@ class ProgressEnterpriseAnalytics {
       final nodeId = item['nodeId']?.toString() ?? '';
       final target = nodeById[nodeId];
       if (target == null) missingPlanNodes++;
-      if (target != null && target['level'] != 5 && target['level'] != 6)
+      if (target != null && target['level'] != 5 && target['level'] != 6) {
         invalidPlanTargets++;
+      }
       if (target != null &&
           target['level'] == 5 &&
           item['done'] == true &&
@@ -172,12 +176,14 @@ class ProgressEnterpriseAnalytics {
     }
     historical.sort((a, b) => (b['at'] as String).compareTo(a['at'] as String));
     final recommendations = <String>[];
-    if (overdue > 0)
+    if (overdue > 0) {
       recommendations
           .add('راجع $overdue مهمة متأخرة وفق تواريخ الخطة المحفوظة.');
-    if (regressions > 0)
+    }
+    if (regressions > 0) {
       recommendations.add(
           'راجع $regressions انتقالًا لحالة أقل تقدمًا؛ لا يُفترض سبب التراجع.');
+    }
     if (missingPlanNodes > 0 || brokenAncestors > 0) {
       recommendations
           .add('راجع روابط المنهج والخطة قبل الاعتماد على المقارنات.');
@@ -186,8 +192,9 @@ class ProgressEnterpriseAnalytics {
       recommendations.add(
           'تحقق من $inconsistentPlanCompletion مهمة مكتملة في الخطة بينما الدرس المرتبط غير مكتمل؛ قد يختلف تعريف إكمال المهمة عن إكمال الدرس.');
     }
-    if (planned == 0)
+    if (planned == 0) {
       recommendations.add('لا توجد مهام مؤرخة ضمن الفترة المختارة.');
+    }
     return {
       'groups': groups,
       'planned': planned,
