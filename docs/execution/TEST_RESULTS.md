@@ -13,10 +13,20 @@
 | اختبارات الخادم | `node --test test/*.test.cjs` | **2639/2639** | `backend_test_p3.log` |
 | قواعد Firestore وStorage وخدمات المحاكي | `npm run test:rules` | **47/47** في تشغيلين متتاليين | `emulator_rules_p3_run1.log`، `emulator_rules_p3_run2.log` |
 | بناء الويب | `flutter build web --release` | ناجح | `build_web_p3.log` |
-| بناء أندرويد | `flutter build apk` | انظر «بناء أندرويد بعد إضافة local_auth» أدناه | `build_apk_p3*.log` |
-| تفقد كل عناصر القائمة في المتصفح | `sweep.cjs` + `classify.py` | انظر `functional_sweep_p3/` | `functional_sweep_p3/` |
+| بناء أندرويد | `flutter build apk --release --split-per-abi` | **تعذّر في هذه البيئة** (16 محاولة)، والتفصيل أدناه | `build_apk_p3/attempts.txt` |
+| تفقد كل عناصر القائمة في المتصفح | `sweep.cjs` + `classify.py` | **134/134** تفتح، 0 قالب عام، 0 أخطاء، 0 شاشات رمادية، و14 تعرض شرح الحاجة لحساب سحابي | `functional_sweep_p3/` |
 
 نتائج المرحلة 2 للمقارنة: Flutter 2670، الخادم 2628، المحاكي 45/45، تفقد 134/134.
+
+### بناء أندرويد بعد إضافة `local_auth`
+
+| المرحلة | النتيجة |
+|---|---|
+| ترجمة Dart للإصدار (AOT) | **نجحت** لثلاث معماريات (`libapp.so` لـ arm64-v8a وarmeabi-v7a وx86_64) |
+| تنزيل تبعيات Gradle | **فشل** في 16 محاولة: الملفان `kotlinx-coroutines-android-1.9.0.jar` و`kotlinx-coroutines-play-services-1.9.0.jar` (من Maven Central، تطلبهما تبعيات `local_auth_android`) يعودان 404 عبر خادم الحزم في البيئة (طلب واحد من كل 10 ينجح يدويًا) |
+| ترجمة Kotlin لـ `local_auth_android` والتغليف | **لم تُنفَّذ**، لأنها تحتاج الملفين أعلاه |
+
+لم يُعدَّل المشروع لتجاوز ذلك: لا تخفيض لإصدار المكتبات، ولا مستودع بديل. التحقق يحتاج بيئة يصل فيها Gradle إلى Maven Central. حزم أندرويد المرفقة في التسليم من المرحلة 2، أي قبل هذه المرحلة، وموسومة بذلك.
 
 ## الاختبارات المضافة في المرحلة 3
 

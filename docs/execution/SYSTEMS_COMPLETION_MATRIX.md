@@ -1,5 +1,5 @@
 # مصفوفة اكتمال الأنظمة (القائمة الرئيسية)
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `e617f34`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `d059002`. أعد تشغيله بعد أي تعديل.
 
 - المصدر: `assets/data/sections_seed.json` (عناصر القائمة)، ونتيجة التفقد في المتصفح `delivery/v6206/phase2/functional_sweep_p3/results.json`، وجدول الربط `lib/features/home/home_section_links.dart`.
 - **يفتح بلا أخطاء** = فُتح في المتصفح دون أخطاء صفحة أو كونسول ودون شاشة رمادية.

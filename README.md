@@ -16,7 +16,7 @@
 | اختبارات الخادم `node --test backend/test/*.test.cjs` | **2639 ناجحًا، صفر فاشل** |
 | قواعد Firestore وStorage وخدمات المحاكي (`npm run test:rules`) | **47/47 في تشغيلين** |
 | `flutter build web --release` | **ناجح** |
-| `flutter build apk --release` / `--split-per-abi` | **ناجح** |
+| `flutter build apk --release` / `--split-per-abi` | ناجح حتى المرحلة 2. بعد إضافة `local_auth` في المرحلة 3 تعذّر التنزيل من Maven Central في بيئة التطوير، والتفصيل في `docs/execution/TEST_RESULTS.md` |
 | تفقّد عناصر القائمة الـ134 في المتصفح | كل العناصر تفتح وظيفتها أو مدخلًا حقيقيًا إليها (`delivery/v6206/phase2/functional_sweep_p3/`) |
 
 السجلات الكاملة في `delivery/v6206/` (الأمر الأول) و`delivery/v6206/phase2/` (الأمر الثاني). المصفوفات المطلوبة في `docs/execution/`.

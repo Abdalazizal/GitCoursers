@@ -1,0 +1,16 @@
+attempt 2 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar 
+attempt 3 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar 
+attempt 4 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar 
+attempt 5 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 6 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 7 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 8 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 9 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 10 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 11 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 12 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 13 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 14 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 15 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+attempt 16 exit=1 Could not find kotlinx-coroutines-android-1.9.0.jar Could not find kotlinx-coroutines-play-services-1.9.0.jar 
+DONE
