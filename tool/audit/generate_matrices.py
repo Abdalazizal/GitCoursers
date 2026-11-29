@@ -108,17 +108,11 @@ SERVER_ONLY_NOTES = {
     'knowledgeListShareComments': 'قديمة؛ التطبيق يستخدم knowledgePageShareComments',
     'foundationRevokePermanentBadge': 'مغلقة عمدًا: ترفض دائمًا وتحيل إلى مسار الاعتماد المستقل للسحب',
     'foundationReadIncidentNotification': 'المفردة؛ التطبيق يستخدم foundationReadIncidentNotifications للدفعات',
-    'academyAssistantPolicy': 'قراءة سياسة المساعد؛ شاشة التحكم تستخدم مسار الإدارة foundationAssistant*',
-    'foundationGetSettings': 'إعدادات المنصة العامة: لا توجد شاشة لها في التطبيق',
-    'foundationSetSetting': 'إعدادات المنصة العامة: لا توجد شاشة لها في التطبيق',
-    'foundationRequestAdminApproval': 'طلب اعتماد مدير (شخصان): متاح من الخادم فقط، لا واجهة',
-    'foundationApproveAdminRole': 'اعتماد مدير (شخصان): متاح من الخادم فقط، لا واجهة',
-    'foundationUpdateMyPrivacy': 'تحديث الخصوصية: لا تستدعيه شاشة «أماني وخصوصيتي» الحالية',
-    'academyLearningHallRetention': 'تنظيف احتفاظ قاعات التعلم يدويًا: لا واجهة',
-    'labEditTemplate': 'تعديل قالب مختبر: لا واجهة (الإنشاء والعرض موجودان)',
-    'knowledgeComparePrivateSnapshot': 'مقارنة لقطة المعرفة الخاصة: لا واجهة',
-    'knowledgeMergePrivateSnapshot': 'دمج لقطة المعرفة الخاصة: لا واجهة',
-    'knowledgeRestoreShareRevision': 'استعادة نسخة مشاركة: لا واجهة (التطبيق يستخدم معاينة/تنفيذ الاستعادة)',
+    'academyAssistantPolicy': 'بديلها academyAssistantQuotaStatus الذي يعيد السياسة مع الحصة لشاشة المساعد',
+    'foundationUpdateMyPrivacy': 'بديلها foundationReviseMyConsent (مراجعات موافقة مؤرخة منذ V6.98) في «أماني وخصوصيتي»',
+    'knowledgeComparePrivateSnapshot': 'بديلها: الاستوديو يقرأ النسخة السحابية ويحسب المقارنة محليًا قبل الاختيار',
+    'knowledgeMergePrivateSnapshot': 'بديلها knowledgeUnionPrivateSnapshot (الدمج نفسه دون حذف) في الاستوديو',
+    'knowledgeRestoreShareRevision': 'بديلها معاينة/تنفيذ الاستعادة knowledgePreviewShareRestore/CommitShareRestore',
 }
 
 # --------------------------------------------------------------- database --
