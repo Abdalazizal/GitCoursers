@@ -12,12 +12,19 @@ import '../../core/projects/project_workflow.dart';
 import '../../core/notifications/local_reminders.dart';
 import '../../core/storage/local_store.dart';
 
+/// Where a menu entry points inside the project board.
+enum ProjectFocus { team, submissions, peerReview, supervisorReview, showcase }
+
 /// Device-local project board; assignee labels are NOT real team permissions.
 class ProjectTrackerScreen extends StatefulWidget {
   const ProjectTrackerScreen(
-      {super.key, required this.store, this.initialTab = 0});
+      {super.key, required this.store, this.initialTab = 0, this.focus});
   final LocalStore store;
   final int initialTab;
+
+  /// Opens the board with a short guide to that part of the project card;
+  /// [ProjectFocus.showcase] opens the gallery of published projects.
+  final ProjectFocus? focus;
   @override
   State<ProjectTrackerScreen> createState() => _ProjectTrackerScreenState();
 }
@@ -27,11 +34,36 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
   String? projectsRaw, tasksRaw, loadError, selectedProject;
   String query = '';
   bool archived = false, saving = false;
-  late int mode = widget.initialTab == 1
-      ? 1
-      : widget.initialTab == 6
-          ? 2
-          : 0;
+  late int mode = widget.focus == ProjectFocus.showcase
+      ? 3
+      : widget.initialTab == 1
+          ? 1
+          : widget.initialTab == 6
+              ? 2
+              : 0;
+
+  static const _focusGuide = <ProjectFocus, (IconData, String, String)>{
+    ProjectFocus.team: (
+      Icons.groups_outlined,
+      'الفرق',
+      'أعضاء كل فريق يُدارون من بطاقة المشروع عبر زر «أعضاء الفريق»: إضافة عضو وتحديد دوره أو إزالته. الأسماء محلية على هذا الجهاز وليست عضويات أو صلاحيات خادمية.'
+    ),
+    ProjectFocus.submissions: (
+      Icons.upload_file_outlined,
+      'ملفات التسليم',
+      'كل تسليم يُسجَّل من بطاقة المشروع عبر «نسخة تسليم» مع مرجع الملف أو الرابط ووصفه، وتُحفظ النسخ كلها ويمكن اختيار النسخة المعتمدة للمراجعة.'
+    ),
+    ProjectFocus.peerReview: (
+      Icons.reviews_outlined,
+      'مراجعة الأقران',
+      'من بطاقة المشروع اختر «مراجعة زميل» لتقييم المشروع حسب معاييره، مع خيار المراجعة مجهولة الاسم. يظهر عدد المراجعات ومتوسطها على البطاقة.'
+    ),
+    ProjectFocus.supervisorReview: (
+      Icons.grading_outlined,
+      'تقييم المشرف',
+      'حدد معايير التقييم وأوزانها من «المعايير»، ثم سجّل تقييم المشرف من «تسجيل المراجعة». الدرجة الموزونة تُحسب من المعايير، وهي تقييم محلي لا يغيّر درجات رسمية.'
+    ),
+  };
   int _counter = 0;
   String _id(String label) =>
       '${label}_${DateTime.now().microsecondsSinceEpoch}_${_counter++}';
@@ -1180,6 +1212,16 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                 ])));
   }
 
+  /// Completed projects published to the showcase.
+  static List<Map<String, dynamic>> _showcased(
+          List<Map<String, dynamic>> list) =>
+      [
+        for (final p in list)
+          if (p['showcase'] == true &&
+              ProjectWorkflow.stateOf(p) == 'completed')
+            p
+      ];
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -1221,12 +1263,13 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
         floatingActionButton: loadError != null || saving
             ? null
             : FloatingActionButton.extended(
-                onPressed: usable != null && mode != 0
+                onPressed: usable != null && (mode == 1 || mode == 2)
                     ? () => _editTask(usable)
                     : () => _editProject(),
                 icon: const Icon(Icons.add),
-                label: Text(
-                    usable != null && mode != 0 ? 'مهمة جديدة' : 'مشروع جديد')),
+                label: Text(usable != null && (mode == 1 || mode == 2)
+                    ? 'مهمة جديدة'
+                    : 'مشروع جديد')),
         body: loadError != null
             ? Center(
                 child: Padding(
@@ -1292,6 +1335,10 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                           label: const Text('المواعيد'),
                           selected: mode == 2,
                           onSelected: (_) => setState(() => mode = 2)),
+                      ChoiceChip(
+                          label: const Text('معرض الأعمال'),
+                          selected: mode == 3,
+                          onSelected: (_) => setState(() => mode = 3)),
                     ]),
                     TextField(
                         decoration: const InputDecoration(
@@ -1302,8 +1349,27 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                         title: const Text('عرض المشاريع المؤرشفة'),
                         value: archived,
                         onChanged: (v) => setState(() => archived = v)),
+                    if (_focusGuide[widget.focus] case final guide?)
+                      HorizonPanel(
+                          variant: HorizonPanelVariant.outlined,
+                          child: HorizonListRow(
+                              leading: Icon(guide.$1),
+                              title: Text(guide.$2),
+                              subtitle: Text(guide.$3))),
                     _upcomingPanel(),
-                    if (mode == 0) ...[
+                    if (mode == 3) ...[
+                      Text('معرض الأعمال', style: theme.textTheme.titleMedium),
+                      const Text(
+                          'المشاريع المكتملة التي وافق أصحابها على عرضها ونُشرت في المعرض. النشر والإخفاء من قائمة «معرض المشاريع» في بطاقة المشروع المكتمل.'),
+                      if (_showcased(list).isEmpty)
+                        HorizonEmptyState(
+                            icon: Icons.collections_bookmark_outlined,
+                            title: 'لا توجد أعمال منشورة في المعرض بعد',
+                            body:
+                                'أكمل مشروعًا، ثم سجّل موافقة العرض وانشره من بطاقته.'),
+                      for (final p in _showcased(list).take(80))
+                        _projectCard(p),
+                    ] else if (mode == 0) ...[
                       if (list.isEmpty)
                         HorizonEmptyState(
                             icon: Icons.folder_open_outlined,

@@ -55,6 +55,7 @@ import '../../core/home/home_deep_link.dart';
 import 'section_content_screen.dart';
 import '../assessments/objective_quiz_screen.dart';
 import '../assessments/academy_exam_desk_screen.dart';
+import '../settings/app_info_screen.dart';
 import '../../core/assessments/quiz_practice.dart';
 import '../academy/curriculum_studio_screen.dart';
 import '../labs/lab_workspace_screen.dart';
@@ -402,6 +403,21 @@ class _HomeScreenState extends State<HomeScreen> {
             store: widget.store, practice: QuizPracticeMode.mistakes),
         LinkedScreen.quizRetry => ObjectiveQuizScreen(
             store: widget.store, practice: QuizPracticeMode.retry),
+        LinkedScreen.projectTeams =>
+          ProjectTrackerScreen(store: widget.store, focus: ProjectFocus.team),
+        LinkedScreen.projectSubmissions => ProjectTrackerScreen(
+            store: widget.store, focus: ProjectFocus.submissions),
+        LinkedScreen.projectPeerReview => ProjectTrackerScreen(
+            store: widget.store, focus: ProjectFocus.peerReview),
+        LinkedScreen.projectSupervisorReview => ProjectTrackerScreen(
+            store: widget.store, focus: ProjectFocus.supervisorReview),
+        LinkedScreen.projectShowcase => ProjectTrackerScreen(
+            store: widget.store, focus: ProjectFocus.showcase),
+        LinkedScreen.appLanguage => AppInfoScreen(
+            store: widget.store, initialTab: AppInfoScreen.languageTab),
+        LinkedScreen.appSupport => AppInfoScreen(
+            store: widget.store, initialTab: AppInfoScreen.supportTab),
+        LinkedScreen.appAbout => AppInfoScreen(store: widget.store),
         LinkedScreen.recognition => InstitutionScoped(
             title: child['title'].toString(),
             builder: (_, id) => AcademyRecognitionScreen(institutionId: id)),

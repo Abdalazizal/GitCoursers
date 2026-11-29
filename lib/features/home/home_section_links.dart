@@ -59,6 +59,18 @@ enum LinkedScreen {
   quizMistakes,
   quizRetry,
 
+  /// Project board parts (`ProjectTrackerScreen.focus`).
+  projectTeams,
+  projectSubmissions,
+  projectPeerReview,
+  projectSupervisorReview,
+  projectShowcase,
+
+  /// Settings → language, support and about (`AppInfoScreen` tabs).
+  appLanguage,
+  appSupport,
+  appAbout,
+
   /// Completion statements and electronic verification
   /// (`AcademyCompletionCertificateScreen`, cloud account with an institution).
   certificates,
@@ -91,6 +103,12 @@ abstract final class HomeSectionLinks {
     'section_11_item_05': LinkedScreen.certificates, // الشهادات
     'section_11_item_06': LinkedScreen.recognition, // لوحة الشرف
     'section_11_item_07': LinkedScreen.activityLog, // سجل التعلم
+    // المشاريع
+    'section_13_item_03': LinkedScreen.projectTeams, // الفرق
+    'section_13_item_04': LinkedScreen.projectSubmissions, // ملفات التسليم
+    'section_13_item_05': LinkedScreen.projectPeerReview, // مراجعة الأقران
+    'section_13_item_06': LinkedScreen.projectSupervisorReview, // تقييم المشرف
+    'section_13_item_08': LinkedScreen.projectShowcase, // معرض الأعمال
     // الملف الشخصي (حساب سحابي)
     'section_14_item_01': LinkedScreen.mySecurity, // بيانات الحساب
     'section_14_item_03': LinkedScreen.mySecurity, // الأجهزة (إنهاء الجلسات)
@@ -105,6 +123,9 @@ abstract final class HomeSectionLinks {
     'section_15_item_06': LinkedScreen.workspaceBackup, // النسخ الاحتياطي
     'section_15_item_07': LinkedScreen.workspaceRestore, // الاستعادة
     'section_15_item_08': LinkedScreen.notifications, // الإشعارات
+    'section_15_item_02': LinkedScreen.appLanguage, // اللغة
+    'section_15_item_09': LinkedScreen.appSupport, // الدعم
+    'section_15_item_10': LinkedScreen.appAbout, // حول التطبيق
   };
 
   static LinkedScreen? forChild(Object? childId) => byChild[childId];

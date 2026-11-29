@@ -34,6 +34,11 @@ void main() {
       'section_11_item_05': 'الشهادات',
       'section_11_item_06': 'لوحة الشرف',
       'section_11_item_07': 'سجل التعلم',
+      'section_13_item_03': 'الفرق',
+      'section_13_item_04': 'ملفات التسليم',
+      'section_13_item_05': 'مراجعة الأقران',
+      'section_13_item_06': 'تقييم المشرف',
+      'section_13_item_08': 'معرض الأعمال',
       'section_14_item_01': 'بيانات الحساب',
       'section_14_item_03': 'الأجهزة',
       'section_14_item_04': 'الأمان',
@@ -46,6 +51,9 @@ void main() {
       'section_15_item_06': 'النسخ الاحتياطي',
       'section_15_item_07': 'الاستعادة',
       'section_15_item_08': 'الإشعارات',
+      'section_15_item_02': 'اللغة',
+      'section_15_item_09': 'الدعم',
+      'section_15_item_10': 'حول التطبيق',
     };
     expect(HomeSectionLinks.byChild.keys.toSet(), expected.keys.toSet());
     for (final entry in expected.entries) {
