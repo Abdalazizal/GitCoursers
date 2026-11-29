@@ -13,6 +13,7 @@
 | `dart format --set-exit-if-changed lib test integration_test` | **ناجح** |
 | `flutter test` (653 ملفًا) | **2618 ناجحًا، صفر فاشل** |
 | اختبارات الخادم `node --test backend/test/*.test.cjs` | **2624 ناجحًا، صفر فاشل** |
+| قواعد Firestore وStorage على المحاكي (`npm run test:rules`) | **45/45** (مع اختبار تزامن متقطع موثق) |
 | `flutter build web --release` | **ناجح** |
 | `flutter build apk --debug` / `--release` / `--split-per-abi` | **ناجح** |
 
