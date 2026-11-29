@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../app/institution_visual_theme.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -126,7 +127,7 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                 (r) => '${r['examId']}@${r['examRevision']}:${r['questionId']}')
             .join(', '));
     try {
-      final updated = await showDialog<bool>(
+      final updated = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text('مصادر المعيار: ${link['criterionId']}'),
@@ -205,7 +206,7 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
     if (action == 'criterionLinksReject') {
       final c = TextEditingController();
       try {
-        reason = await showDialog<String>(
+        reason = await showSettledDialog<String>(
             context: context,
             builder: (ctx) => AlertDialog(
                     title: const Text('سبب رفض ربط المعايير'),
@@ -340,7 +341,7 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
           {'cohortId': cohort.text.trim(), 'examId': exam.text.trim()});
       if (!mounted) return;
       final items = normalized(result['criteria']);
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('تغطية المعايير في امتحان منشور'),
@@ -393,7 +394,7 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
       if (!mounted) return;
       final formative = Map<String, dynamic>.from(res['formative'] as Map),
           official = Map<String, dynamic>.from(res['official'] as Map);
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('مقارنة منفصلة: التدريب والنتيجة الرسمية'),

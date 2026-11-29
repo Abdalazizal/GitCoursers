@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import 'foundation_recovery_operations_screen.dart';
 import 'foundation_design.dart';
 import 'widgets/foundation_metric_grid.dart';
@@ -177,7 +178,7 @@ class _FoundationOperationsConsoleState
       });
   Future<void> _review(Map<String, dynamic> item, String status) async {
     _reason.clear();
-    final reason = await showDialog<String>(
+    final reason = await showSettledDialog<String>(
         context: context,
         builder: (context) => AlertDialog(
               title: Text('مراجعة طلب ${item['kind']}'),
@@ -244,7 +245,7 @@ class _FoundationOperationsConsoleState
           'foundationPreviewSettingsRestore', {'snapshotId': item['id']});
       if (!mounted) return;
       final changes = preview['changes'] as List? ?? [];
-      final confirmed = await showDialog<bool>(
+      final confirmed = await showSettledDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
                 title: const Text('تأكيد استعادة الإعدادات'),
@@ -294,7 +295,7 @@ class _FoundationOperationsConsoleState
         final data = await _call(
             'foundationInspectOperation', {'operationId': operation['id']});
         if (!mounted) return;
-        await showDialog<void>(
+        await showSettledDialog<void>(
             context: context,
             builder: (context) => AlertDialog(
                   title: const Text('فحص سجل العملية — للقراءة فقط'),
@@ -316,7 +317,7 @@ class _FoundationOperationsConsoleState
     var enabled = item?['enabled'] == true;
     Map<String, dynamic>? plan;
     try {
-      plan = await showDialog<Map<String, dynamic>>(
+      plan = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, setLocal) => AlertDialog(
@@ -374,7 +375,7 @@ class _FoundationOperationsConsoleState
     var maintenance = _release?['maintenance'] == true;
     Map<String, dynamic>? plan;
     try {
-      plan = await showDialog<Map<String, dynamic>>(
+      plan = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, setLocal) => AlertDialog(
@@ -449,7 +450,7 @@ class _FoundationOperationsConsoleState
     String? problem;
     Map<String, dynamic>? plan;
     try {
-      plan = await showDialog<Map<String, dynamic>>(
+      plan = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, update) => AlertDialog(

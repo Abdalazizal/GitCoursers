@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/export/safe_csv.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -185,7 +186,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
     bool requiresPreviousWeek = from?['requiresPreviousWeek'] == true;
     String? previousWeekId = '${from?['previousWeekId'] ?? ''}';
     if (previousWeekId.isEmpty) previousWeekId = null;
-    final saved = await showDialog<Map<String, dynamic>>(
+    final saved = await showSettledDialog<Map<String, dynamic>>(
         context: context,
         builder: (dialogContext) => StatefulBuilder(
               builder: (context, refresh) => AlertDialog(
@@ -441,7 +442,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
     if (action == 'reject') {
       final c = TextEditingController();
       try {
-        final result = await showDialog<String>(
+        final result = await showSettledDialog<String>(
             context: context,
             builder: (ctx) => AlertDialog(
                     title: const Text('سبب الرفض المؤسسي'),
@@ -461,7 +462,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
         c.dispose();
       }
     } else if (action == 'approve') {
-      final approved = await showDialog<bool>(
+      final approved = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('اعتماد خطة الأسبوع؟'),
@@ -502,7 +503,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
       final groups = _rows(summary['byUnit']);
       final csv = '${result['csv'] ?? ''}';
       if (!mounted) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                 title: const Text('المحفظة المؤسسية لخطة أسابيع الدورة'),
@@ -566,7 +567,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
       if (!mounted) return;
       if (action == 'history') {
         final items = _rows(result['items']);
-        await showDialog<void>(
+        await showSettledDialog<void>(
             context: context,
             builder: (ctx) => AlertDialog(
                     title: const Text('سجل الإجراءات الأسبوعية'),
@@ -604,7 +605,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
         ];
         final csv =
             '\uFEFF${csvRows.map((cells) => cells.map(_safeCsv).join(',')).join('\r\n')}';
-        await showDialog<void>(
+        await showSettledDialog<void>(
             context: context,
             builder: (ctx) => AlertDialog(
                   title: Text('تقرير المحتوى: ${week['title']}'),
@@ -655,7 +656,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
       if (!mounted) return;
       final progress =
           Map<String, dynamic>.from(result['progress'] as Map? ?? {});
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text('${week['title']}'),

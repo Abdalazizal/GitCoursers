@@ -277,13 +277,21 @@ class HorizonReorderableListView extends StatelessWidget {
 
 /// Dialog on the shared route transition. The container itself follows the
 /// app-wide style and timing; the dialog's own widget is unchanged.
+/// Shows a dialog and returns its result only after the closing animation
+/// has finished and the dialog's widgets are gone.
+///
+/// Callers commonly create a TextEditingController, await this, then dispose
+/// it in `finally`. Returning when the route is merely popped (as
+/// showGeneralDialog does) disposed the controller while the dialog was still
+/// animating out, which Flutter reports as "used after being disposed"
+/// (found by the V6.207 community tests).
 Future<T?> horizonShowDialog<T>(
     {required BuildContext context,
     required WidgetBuilder builder,
-    bool barrierDismissible = true}) {
+    bool barrierDismissible = true}) async {
   final prefs = MotionScope.of(context);
-  return showGeneralDialog<T>(
-      context: context,
+  final navigator = Navigator.of(context, rootNavigator: true);
+  final route = RawDialogRoute<T>(
       barrierDismissible: barrierDismissible,
       barrierColor: Colors.black54,
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
@@ -294,6 +302,29 @@ Future<T?> horizonShowDialog<T>(
                   !PerformanceScope.of(ctx).animateEntrance),
       pageBuilder: (ctx, animation, secondary) =>
           SafeArea(child: Center(child: builder(ctx))));
+  final result = await navigator.push<T>(route);
+  await route.completed;
+  return result;
+}
+
+/// [showDialog] that returns only after the closing animation (see
+/// [horizonShowDialog] for why).
+Future<T?> showSettledDialog<T>(
+    {required BuildContext context,
+    required WidgetBuilder builder,
+    bool barrierDismissible = true,
+    bool useRootNavigator = true}) async {
+  final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
+  final route = DialogRoute<T>(
+      context: context,
+      builder: builder,
+      barrierDismissible: barrierDismissible,
+      barrierColor: DialogTheme.of(context).barrierColor ?? Colors.black54,
+      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      themes: InheritedTheme.capture(from: context, to: navigator.context));
+  final result = await navigator.push<T>(route);
+  await route.completed;
+  return result;
 }
 
 /// The native modal sheet owns its barrier, back button, ESC and swipe-down

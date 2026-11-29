@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -137,7 +138,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
         if (items.length >= 100 || ++pages >= 10) break;
       } while (cursor != null);
       if (!mounted) return;
-      final selected = await showDialog<String>(
+      final selected = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => SimpleDialog(
               title: const Text('اختر شعبة بتسجيل معتمد'),
@@ -172,7 +173,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
   Future<String?> _reason(String title) async {
     final controller = TextEditingController();
     try {
-      return await showDialog<String>(
+      return await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text(title),
@@ -213,7 +214,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
 
   Future<void> _edit([Map<String, dynamic>? existing]) async {
     if (!_staff || _busy) return;
-    final draft = await showDialog<Map<String, dynamic>>(
+    final draft = await showSettledDialog<Map<String, dynamic>>(
         context: context,
         builder: (_) => _QuizEditorDialog(existing: existing));
     if (draft == null || !mounted) return;
@@ -263,7 +264,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
     final prior = row['attempt'] is Map
         ? Map<String, dynamic>.from(row['attempt'] as Map)
         : null;
-    final outcome = await showDialog<List<int>>(
+    final outcome = await showSettledDialog<List<int>>(
         context: context,
         builder: (ctx) => StatefulBuilder(
             builder: (ctx, update) => AlertDialog(
@@ -352,7 +353,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
           .whereType<Map>()
           .map((e) => Map<String, dynamic>.from(e))
           .toList();
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('ملخص المحاولات التدريبية'),

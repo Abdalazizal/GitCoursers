@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -180,7 +181,7 @@ class _AcademyUnitAvailabilityState
     if (action == 'reject') {
       final controller = TextEditingController();
       try {
-        final value = await showDialog<String>(
+        final value = await showSettledDialog<String>(
             context: context,
             builder: (context) => AlertDialog(
                   title: const Text('سبب رفض طلب الإتاحة'),
@@ -206,7 +207,7 @@ class _AcademyUnitAvailabilityState
         controller.dispose();
       }
     } else if (action == 'approve') {
-      final confirmed = await showDialog<bool>(
+      final confirmed = await showSettledDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
                 title: const Text('تأكيد سياسة الإتاحة الجديدة؟'),

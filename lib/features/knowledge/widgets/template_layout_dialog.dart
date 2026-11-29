@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/material.dart';
 import 'knowledge_account_fence.dart';
 import '../../../core/knowledge/editor/template_layout.dart';
@@ -72,7 +73,7 @@ class _LayoutState extends State<TemplateLayoutDialog> {
   Future<void> sample() async {
     try {
       final full = compose();
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (_) => KnowledgeAccountFence(
               account: widget.account,
@@ -86,7 +87,7 @@ class _LayoutState extends State<TemplateLayoutDialog> {
   Future<void> edit(int i) async {
     final b = blocks[i], c = TextEditingController(text: b.markdown);
     try {
-      final next = await showDialog<String>(
+      final next = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => KnowledgeAccountFence(
               account: widget.account,
@@ -113,7 +114,7 @@ class _LayoutState extends State<TemplateLayoutDialog> {
   Future<void> rename(String old) async {
     final c = TextEditingController(text: old);
     try {
-      final name = await showDialog<String>(
+      final name = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => KnowledgeAccountFence(
               account: widget.account,
@@ -158,7 +159,7 @@ class _LayoutState extends State<TemplateLayoutDialog> {
   Future<void> bulkRename() async {
     try {
       final before = compose();
-      final changes = await showDialog<Map<String, String>>(
+      final changes = await showSettledDialog<Map<String, String>>(
           context: context,
           builder: (_) => KnowledgeAccountFence(
               account: widget.account,
@@ -185,7 +186,7 @@ class _LayoutState extends State<TemplateLayoutDialog> {
   Future<void> reorderOriginal() async {
     try {
       final before = original, sections = TemplateSections.parse(before);
-      final next = await showDialog<String>(
+      final next = await showSettledDialog<String>(
           context: context,
           builder: (_) => KnowledgeAccountFence(
               account: widget.account,
@@ -205,7 +206,7 @@ class _LayoutState extends State<TemplateLayoutDialog> {
     try {
       final full = compose();
       final names = KnowledgeTemplates.placeholders(full);
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => KnowledgeAccountFence(
               account: widget.account,

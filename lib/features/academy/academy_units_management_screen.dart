@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -210,7 +211,7 @@ class _AcademyUnitsManagementScreenState
         text: (previous?['durationSeconds'] as int? ?? 3600).toString());
     final edit = previous != null && !duplicate;
     try {
-      final result = await showDialog<Map<String, dynamic>>(
+      final result = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (context) => AlertDialog(
                 title: Text(edit
@@ -316,7 +317,7 @@ class _AcademyUnitsManagementScreenState
           'لا يمكن حذف وحدة مرتبطة بدروس. انقل الدروس بطريقة معتمدة أولًا.');
       return;
     }
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showSettledDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
               title: const Text('حذف الوحدة من الخطة؟'),
@@ -382,7 +383,7 @@ class _AcademyUnitsManagementScreenState
     if (_busy || _institution == null) return;
     String reason = '';
     if (action == 'approve') {
-      final confirmed = await showDialog<bool>(
+      final confirmed = await showSettledDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
                 title: const Text('اعتماد خطة الوحدات؟'),
@@ -403,7 +404,7 @@ class _AcademyUnitsManagementScreenState
     if (action == 'reject') {
       final ctl = TextEditingController();
       try {
-        final result = await showDialog<String>(
+        final result = await showSettledDialog<String>(
             context: context,
             builder: (context) => AlertDialog(
                   title: const Text('سبب رفض خطة الوحدات'),

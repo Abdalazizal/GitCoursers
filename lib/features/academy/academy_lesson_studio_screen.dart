@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -192,7 +193,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
   Future<void> _decide(Map<String, dynamic> row, String action) async {
     if (_busy) return;
     if (action == 'approve') {
-      final yes = await showDialog<bool>(
+      final yes = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('اعتماد نشر الدرس'),
@@ -228,7 +229,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         text: 'lesson_copy_${DateTime.now().millisecondsSinceEpoch}');
     String? id;
     try {
-      id = await showDialog<String>(
+      id = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('نسخ درس إلى مسودة جديدة'),
@@ -273,7 +274,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       final data = await _call('impact', {'lessonId': row['id']});
       final counters = Map<String, dynamic>.from(data['linkedRecords'] as Map);
       if (!mounted) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text('تحليل ارتباطات: ${row['title']}'),
@@ -317,7 +318,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
 
       await read();
       if (!mounted) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, refresh) => AlertDialog(
@@ -365,7 +366,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       final data = await _call('versions', {'lessonId': lesson['id']});
       final rows = _rows(data['items']);
       if (!mounted) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text('الإصدارات الموثقة — ${lesson['title']}'),
@@ -416,7 +417,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       final fields = (detail['changedFields'] as List? ?? const []).join('، ');
       final old = Map<String, dynamic>.from(detail['version'] as Map);
       if (!mounted) return;
-      final confirm = await showDialog<bool>(
+      final confirm = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text('مقارنة مع الإصدار $revision'),
@@ -453,7 +454,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       final reason = TextEditingController();
       String? why;
       try {
-        why = await showDialog<String>(
+        why = await showSettledDialog<String>(
             context: context,
             builder: (ctx) => AlertDialog(
                     title: const Text('سبب استعادة النسخة'),
@@ -509,7 +510,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       final end = TextEditingController(text: '${current['endOn'] ?? ''}');
       final reason = TextEditingController();
       try {
-        await showDialog<void>(
+        await showSettledDialog<void>(
             context: context,
             builder: (ctx) => StatefulBuilder(
                 builder: (ctx, refresh) => AlertDialog(
@@ -681,7 +682,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         }
       });
       if (!mounted) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text('فحص جودة: ${lesson['title']}'),
@@ -788,7 +789,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       }
       if (state['complete'] == true) {
         final metrics = Map<String, dynamic>.from(state['summary'] as Map);
-        await showDialog<void>(
+        await showSettledDialog<void>(
             context: context,
             builder: (ctx) => AlertDialog(
                     title: const Text('المحفظة المؤسسية المكتملة'),
@@ -883,7 +884,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       final groups = _rows(result['byUnit']);
       final csv = '${result['csv'] ?? ''}';
       if (!mounted) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                 title: const Text('محفظة الدروس المؤسسية الكاملة'),
@@ -968,7 +969,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         throw StateError('اختر قائمة من 1 إلى 20 درسًا في دفعة واحدة');
       }
       if (!mounted) return;
-      final yes = await showDialog<bool>(
+      final yes = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('معاينة الاستيراد المؤسسي'),
@@ -1021,7 +1022,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
     final controller = TextEditingController(text: _importBatchId ?? '');
     String? id;
     try {
-      id = await showDialog<String>(
+      id = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('استكمال استيراد الدروس'),
@@ -1097,7 +1098,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
           {if (_cursors[_page] != null) 'cursor': _cursors[_page]});
       final items = _rows(data['items']);
       if (!mounted) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text('مراجعة جودة الصفحة ${_page + 1}'),

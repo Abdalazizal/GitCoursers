@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -136,7 +137,7 @@ class _TrainingAssignmentsState
         if (options.length >= 100 || ++pages >= 10) break;
       } while (cursor != null);
       if (!mounted) return;
-      final selected = await showDialog<String>(
+      final selected = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => SimpleDialog(
               title: const Text('اختر تسجيلك المعتمد في الشعبة'),
@@ -181,7 +182,7 @@ class _TrainingAssignmentsState
       {required String title, String initial = '', int lines = 3}) async {
     final controller = TextEditingController(text: initial);
     try {
-      return await showDialog<String>(
+      return await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text(title),
@@ -245,7 +246,7 @@ class _TrainingAssignmentsState
         'cancelled' => 'ملغي',
         _ => 'غير مشترك',
       };
-      final accepted = await showDialog<bool>(
+      final accepted = await showSettledDialog<bool>(
           context: context,
           builder: (dialog) => AlertDialog(
                 title: const Text('تذكير بموعد تسليم الواجب'),
@@ -303,7 +304,7 @@ class _TrainingAssignmentsState
     if (due == null || !mounted) return;
     final attemptValue = editing?['maxAttempts'];
     final currentAttempts = attemptValue is int ? attemptValue : 2;
-    final attempts = await showDialog<int>(
+    final attempts = await showSettledDialog<int>(
         context: context,
         builder: (ctx) => SimpleDialog(
                 title: const Text('عدد محاولات التسليم المسموح'),
@@ -432,7 +433,7 @@ class _TrainingAssignmentsState
       if (mounted) setState(() => _busy = false);
     }
     if (!mounted) return;
-    await showDialog<void>(
+    await showSettledDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
                 title: const Text('تسليمات الواجب التدريبي'),

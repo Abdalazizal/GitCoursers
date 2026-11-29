@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 
@@ -373,7 +374,7 @@ class _AcademyProgramAdmissionsViewState
     String? cursor = first['nextCursor'] as String?;
     bool loading = false;
     String? errorText;
-    return showDialog<String>(
+    return showSettledDialog<String>(
         context: context,
         builder: (dialogContext) => StatefulBuilder(
             builder: (ctx, updateDialog) => AlertDialog(
@@ -520,7 +521,7 @@ class _AcademyProgramAdmissionsViewState
         revision is! int) {
       return;
     }
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showSettledDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
                 title: const Text('إلغاء طلب الشعبة'),
@@ -565,7 +566,7 @@ class _AcademyProgramAdmissionsViewState
     }
     final reasonController = TextEditingController();
     try {
-      final confirmed = await showDialog<bool>(
+      final confirmed = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text(stage
@@ -680,7 +681,7 @@ class _AcademyProgramAdmissionsViewState
         _queueSeats <= 0) {
       return;
     }
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showSettledDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
               title: const Text('اعتماد أقدم طلب في قائمة الانتظار'),
@@ -734,7 +735,7 @@ class _AcademyProgramAdmissionsViewState
     String? cursor = first['nextCursor'] as String?;
     bool loadingMore = false;
     String? pageError;
-    return showDialog<String>(
+    return showSettledDialog<String>(
         context: context,
         builder: (dialogContext) => StatefulBuilder(
             builder: (ctx, updateDialog) => AlertDialog(
@@ -877,7 +878,7 @@ class _AcademyProgramAdmissionsViewState
         },
       });
       if (!mounted || _selected?['id'] != programId) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                 title: const Text('تم التحقق من التسجيل الداخلي'),
@@ -955,7 +956,7 @@ class _AcademyProgramAdmissionsViewState
     final id = _selected?['id'];
     if (_busy || id is! String || _role != 'student') return;
     if (action == 'apply' || action == 'cancel') {
-      final proceed = await showDialog<bool>(
+      final proceed = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                 title: Text(action == 'apply'
@@ -1007,7 +1008,7 @@ class _AcademyProgramAdmissionsViewState
   Future<String?> _askReason(String label) async {
     final controller = TextEditingController();
     try {
-      return await showDialog<String>(
+      return await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                 title: Text(label),

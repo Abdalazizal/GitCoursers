@@ -51,11 +51,15 @@ class WidgetHive {
 /// Screens that show an indeterminate progress animation never "settle":
 /// pass `settle: false` to finish with bounded frames instead.
 Future<void> settleStorage(WidgetTester tester,
-    {int rounds = 10, bool settle = true}) async {
+    {int rounds = 16, bool settle = true}) async {
   for (var i = 0; i < rounds; i++) {
     await tester
         .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
-    await tester.pump();
+    // Advance fake time too, so route transitions finish within the rounds:
+    // dialogs return their result only after their closing animation
+    // (horizonShowDialog / showSettledDialog), and the write that follows
+    // must start while real I/O is still being pumped.
+    await tester.pump(const Duration(milliseconds: 40));
   }
   if (settle) {
     await tester.pumpAndSettle();

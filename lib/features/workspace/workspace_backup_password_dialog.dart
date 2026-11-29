@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/material.dart';
 
 /// Password stays in memory; the caller must not log it or send it to Firebase.
@@ -5,7 +6,7 @@ Future<String?> workspaceBackupPassword(BuildContext context,
     {required bool creating}) async {
   final first = TextEditingController(), second = TextEditingController();
   try {
-    return await showDialog<String>(
+    return await showSettledDialog<String>(
         context: context,
         builder: (ctx) => StatefulBuilder(
             builder: (ctx, refresh) => AlertDialog(

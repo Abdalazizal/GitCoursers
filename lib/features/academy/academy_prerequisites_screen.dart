@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
 import 'dart:math';
@@ -243,7 +244,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
   Future<String?> _reason(String title) async {
     final ctl = TextEditingController();
     try {
-      return await showDialog<String>(
+      return await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text(title),
@@ -275,7 +276,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
           action == 'retire' ? 'إيقاف سياسة منشورة' : 'إعادة السياسة للتعديل');
       if (why == null || why.length < 8) return;
     } else if (action == 'approve') {
-      final ok = await showDialog<bool>(
+      final ok = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('اعتماد ونشر سياسة المتطلبات'),
@@ -381,7 +382,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     try {
       final data = await _call('history', {'policyId': row['policyId']});
       if (!mounted) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('سجل المراجعة غير القابل للكتابة من العميل'),
@@ -425,7 +426,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
           {'targetType': row['targetType'], 'targetId': row['targetId']});
       if (!mounted) return;
       final affected = _rows(response['affected']);
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('معاينة تأثير التعديل — دون نشر'),
@@ -458,7 +459,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
   Future<void> _simulate(Map<String, dynamic> row) async {
     final conditions = _rows(row['conditions']);
     final facts = List<bool>.filled(conditions.length, false);
-    await showDialog<void>(
+    await showSettledDialog<void>(
         context: context,
         builder: (ctx) => StatefulBuilder(
             builder: (ctx, update) => AlertDialog(
@@ -522,7 +523,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       final reply = await _call('exemptionList', {'policyId': row['policyId']});
       if (!mounted) return;
       final entries = _rows(reply['items']);
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text('استثناءات: ${row['title']}'),
@@ -584,7 +585,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         reason = TextEditingController(),
         expires = TextEditingController();
     try {
-      final input = await showDialog<Map<String, String>>(
+      final input = await showSettledDialog<Map<String, String>>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('طلب إعفاء قابل للمراجعة'),
@@ -681,7 +682,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       return;
     }
     final valid = grouped.entries.where((e) => e.value.length <= 16).toList();
-    final approved = await showDialog<bool>(
+    final approved = await showSettledDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
                 title: const Text('معاينة ترحيل الروابط المحلية'),
@@ -766,7 +767,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       _notice(
           'أُنشئت $success مسودة من ${valid.length} مجموعة؛ الفشل ${failures.length}');
       if (failures.isNotEmpty && mounted) {
-        await showDialog<void>(
+        await showSettledDialog<void>(
             context: context,
             builder: (ctx) => AlertDialog(
                     title: const Text('روابط تحتاج معالجة'),
@@ -805,7 +806,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     final controller = TextEditingController(text: clipboard?.text ?? '');
     try {
       if (!mounted) return;
-      final raw = await showDialog<String>(
+      final raw = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('استيراد السياسات بصيغة JSON'),
@@ -884,7 +885,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       }
       if (!mounted) return;
       setState(() => _busy = false);
-      final proceed = await showDialog<bool>(
+      final proceed = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('مراجعة الاستيراد الجماعي'),
@@ -918,7 +919,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         _notice(
             'نجح $success من ${batch.length}، وتعذّر إنشاء ${batch.length - success}');
         if (failed.isNotEmpty && mounted) {
-          await showDialog<void>(
+          await showSettledDialog<void>(
               context: context,
               builder: (ctx) => AlertDialog(
                       title: const Text('تفاصيل الدفعات غير المنفذة'),
@@ -961,7 +962,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       if (!mounted) return;
       setState(() => _busy = false);
       final items = _rows(preview['items']);
-      final confirmation = await showDialog<bool>(
+      final confirmation = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('مراجعة استيراد Excel'),
@@ -1028,7 +1029,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     var type = 'certificate', decision = 'recognitionRequest', problem = '';
     var working = false;
     try {
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, update) => AlertDialog(
@@ -1178,7 +1179,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     final why = await _reason('إيقاف ${target.length} سياسات منشورة معًا');
     if (why == null || why.length < 8) return;
     if (!mounted) return;
-    final accepted = await showDialog<bool>(
+    final accepted = await showSettledDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
                 title: const Text('تأكيد إيقاف جماعي'),
@@ -1235,7 +1236,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
   Future<void> _compareCohorts(Map<String, dynamic> policy) async {
     final controller = TextEditingController();
     try {
-      final raw = await showDialog<String>(
+      final raw = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('مقارنة استيفاء المتطلبات بين الشعب'),
@@ -1277,7 +1278,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       String? failure;
       Map<String, dynamic>? comparison;
       if (!mounted) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, update) => AlertDialog(
@@ -1366,7 +1367,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
   Future<void> _cohortReport(Map<String, dynamic> policy) async {
     final cohort = TextEditingController(text: '${policy['cohortId'] ?? ''}');
     try {
-      final cohortId = await showDialog<String>(
+      final cohortId = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('تقرير استيفاء جميع طلاب الشعبة'),
@@ -1389,7 +1390,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       Future<void> Function(
           void Function(void Function()) update, String action)? execute;
       if (!mounted) return;
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => StatefulBuilder(builder: (ctx, update) {
                 execute = (u, action) async {
@@ -2088,7 +2089,7 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
     final score = TextEditingController(text: '${previous['minScore']}');
     String type = '${previous['type']}';
     try {
-      final result = await showDialog<Map<String, dynamic>>(
+      final result = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, update) => AlertDialog(

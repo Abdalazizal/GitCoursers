@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -224,7 +225,7 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
 
   Future<void> _delete() async {
     if (_busy || _revision == 0) return;
-    final confirmation = await showDialog<bool>(
+    final confirmation = await showSettledDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
                 title: const Text('إزالة دفتر الوسيط من السحابة؟'),
@@ -260,7 +261,7 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
     }
     final entry = TextEditingController();
     try {
-      final title = await showDialog<String>(
+      final title = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('إضافة علامة شخصية'),

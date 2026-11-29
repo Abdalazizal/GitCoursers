@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -193,7 +194,7 @@ class _AcademyUnitLessonTransfersScreenState
     if (_busy) return;
     String reason = '';
     if (action == 'approve') {
-      final ok = await showDialog<bool>(
+      final ok = await showSettledDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
                 title: const Text('اعتماد نقل الدرس'),
@@ -215,7 +216,7 @@ class _AcademyUnitLessonTransfersScreenState
     if (action == 'reject') {
       final controller = TextEditingController();
       try {
-        final result = await showDialog<String>(
+        final result = await showSettledDialog<String>(
             context: context,
             builder: (context) => AlertDialog(
                   title: const Text('سبب رفض النقل'),

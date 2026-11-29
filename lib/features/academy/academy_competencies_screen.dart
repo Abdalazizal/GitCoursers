@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'academy_prerequisites_screen.dart';
 import 'dart:convert';
@@ -166,7 +167,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
       });
       final rows = _rows(Map<String, dynamic>.from(reply.data as Map)['items']);
       if (!mounted) return;
-      final choice = await showDialog<Map<String, dynamic>>(
+      final choice = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (dialog) => SimpleDialog(
               title: const Text('اختر شعبة مسجلًا فيها رسميًا'),
@@ -211,7 +212,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
     if (action == 'reject') {
       final ctrl = TextEditingController();
       try {
-        reason = await showDialog<String>(
+        reason = await showSettledDialog<String>(
             context: context,
             builder: (ctx) => AlertDialog(
                     title: const Text('سبب رفض طلب اعتماد المهارة'),
@@ -235,7 +236,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
     }
     if (action == 'approve' || action == 'retireDecide') {
       if (!mounted) return;
-      accepted = await showDialog<bool>(
+      accepted = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text(action == 'approve'
@@ -281,7 +282,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
   Future<void> _clone(Map<String, dynamic> row) async {
     if (_busy) return;
     final newId = 'comp_copy_${DateTime.now().millisecondsSinceEpoch}';
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showSettledDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
                 title: const Text('نسخ كفاءة إلى مسودة مستقلة'),
@@ -347,7 +348,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
             });
       if (!mounted) return;
       final differences = _rows(compare?['changes']);
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text('نسخة موثقة رقم $revision'),
@@ -412,7 +413,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
       final data = await _call('history', {'competencyId': row['id']});
       if (!mounted) return;
       final entries = _rows(data['items']);
-      await showDialog<void>(
+      await showSettledDialog<void>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('سجل مراجعات الكفاءة'),

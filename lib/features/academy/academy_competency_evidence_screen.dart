@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
 import 'dart:math';
@@ -102,7 +103,7 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
             'cohortDirectory', {if (cursor != null) 'cursor': cursor});
         if (!mounted) return;
         final page = _rows(data['items']);
-        final chosen = await showDialog<Map<String, dynamic>>(
+        final chosen = await showSettledDialog<Map<String, dynamic>>(
             context: context,
             builder: (ctx) =>
                 SimpleDialog(title: const Text('اختر شعبة معتمدة'), children: [
@@ -410,7 +411,7 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
     if (!accept) {
       final c = TextEditingController();
       try {
-        reason = await showDialog<String>(
+        reason = await showSettledDialog<String>(
             context: context,
             builder: (ctx) => AlertDialog(
                     title: const Text('سبب رفض الدليل'),
@@ -450,7 +451,7 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
 
   Future<void> _withdraw(Map<String, dynamic> item) async {
     if (!_student || _busy || _cohortId == null) return;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showSettledDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
                 title: const Text('إلغاء دليل الأداء وحذف الملف'),
@@ -491,7 +492,7 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
     if (widget.role != 'admin' || _busy) return;
     final ctrl = TextEditingController();
     try {
-      final entered = await showDialog<String>(
+      final entered = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text(action == 'evidenceRetentionApprove'
@@ -573,7 +574,7 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
         throw StateError('بصمة الملف لا تطابق السجل الموثق');
       }
       if (mounted && '${item['mimeType']}'.startsWith('image/')) {
-        await showDialog<void>(
+        await showSettledDialog<void>(
             context: context,
             builder: (ctx) => Dialog(
                 child: Padding(

@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -74,7 +75,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     String? policyError;
     Map<String, dynamic>? result;
     try {
-      result = await showDialog<Map<String, dynamic>>(
+      result = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, update) => AlertDialog(
@@ -373,7 +374,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     String? error;
     Map<String, dynamic>? input;
     try {
-      input = await showDialog<Map<String, dynamic>>(
+      input = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, update) => AlertDialog(
@@ -460,7 +461,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     final controller = TextEditingController();
     String? reason;
     try {
-      reason = await showDialog<String>(
+      reason = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                 title: Text('الانتقال إلى ${_statuses[status]}'),
@@ -502,7 +503,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     final reason = TextEditingController();
     String? value;
     try {
-      value = await showDialog<String>(
+      value = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text(const {
@@ -554,7 +555,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     final reason = TextEditingController();
     Map<String, dynamic>? plan;
     try {
-      plan = await showDialog<Map<String, dynamic>>(
+      plan = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: const Text('إعادة تعيين معتمدي القرار'),
@@ -625,7 +626,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     int? due = row['dueAtMs'] as int?, likelihood = row['likelihood'] as int?;
     Map<String, dynamic>? input;
     try {
-      input = await showDialog<Map<String, dynamic>>(
+      input = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, update) => AlertDialog(

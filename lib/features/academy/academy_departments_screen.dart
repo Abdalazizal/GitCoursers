@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'dart:convert';
 
@@ -144,7 +145,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
     String language = old?['language']?.toString() ?? 'ar';
     String? error;
     try {
-      final candidate = await showDialog<Map<String, dynamic>>(
+      final candidate = await showSettledDialog<Map<String, dynamic>>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, update) => AlertDialog(
@@ -411,7 +412,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
     }
     String specId = specs.first['id'].toString();
     String? deptId = specs.first['departmentId']?.toString();
-    final result = await showDialog<(String, String?)>(
+    final result = await showSettledDialog<(String, String?)>(
         context: context,
         builder: (ctx) => StatefulBuilder(builder: (ctx, update) {
               final spec = specs.firstWhere((n) => n['id'] == specId);
@@ -494,7 +495,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
     String? error;
     List<Map<String, dynamic>> preview = [];
     try {
-      final source = await showDialog<String>(
+      final source = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, update) => AlertDialog(
@@ -612,7 +613,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
         .where(
             (n) => n['type'] == 'discipline' && n['departmentId'] == row['id'])
         .toList();
-    await showDialog<void>(
+    await showSettledDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
               title: Text('${row['title']} — ملف القسم الأكاديمي'),

@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'dart:async';
 import 'dart:typed_data';
@@ -171,7 +172,7 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
     if (current == null || _pages < 1) return;
     final ctl = TextEditingController();
     try {
-      final text = await showDialog<String>(
+      final text = await showSettledDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
                   title: Text('ملاحظة الصفحة ${_currentPage + 1}'),
@@ -204,7 +205,7 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
   Future<void> _review() async {
     final old = _record;
     if (old == null) return;
-    final approve = await showDialog<bool>(
+    final approve = await showSettledDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
                 title: const Text('إصدار الدرس تغير'),

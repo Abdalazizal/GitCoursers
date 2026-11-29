@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_motion_list.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:typed_data';
@@ -108,7 +109,7 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
         .map((row) => Map<String, dynamic>.from(row))
         .toList();
     if (!mounted) return;
-    final row = await showDialog<Map<String, dynamic>>(
+    final row = await showSettledDialog<Map<String, dynamic>>(
         context: context,
         builder: (dialog) => SimpleDialog(
             title: const Text('اختر الشعبة المعتمدة'),
@@ -324,7 +325,7 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
     if (action != 'approve') {
       final controller = TextEditingController();
       try {
-        final result = await showDialog<String>(
+        final result = await showSettledDialog<String>(
             context: context,
             builder: (context) => AlertDialog(
                     title: Text(action == 'reject'
