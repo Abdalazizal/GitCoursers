@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'foundation_design.dart';
 import 'foundation_operations_console.dart';
 import 'foundation_my_security_screen.dart';
+import 'foundation_platform_panels.dart';
 
 /// Root console: client controls are advisory; every mutation is authorized server-side.
 class FoundationAdminScreen extends StatefulWidget {
@@ -509,6 +510,23 @@ class _FoundationAdminScreenState extends State<FoundationAdminScreen> {
                                                                 'إبطال الجلسات')),
                                                       ]),
                                                 ]))),
+                                  const SizedBox(height: 20),
+                                  AdminApprovalsPanel(
+                                      call: _call,
+                                      selectedUid: _selectedUid,
+                                      selectedEmail: _selectedEmail,
+                                      onExecuteTicket: (ticket, uid) {
+                                        final user = _users
+                                            .where((u) => u['uid'] == uid)
+                                            .firstOrNull;
+                                        _select(user ?? {'uid': uid});
+                                        setState(() {
+                                          _role = 'admin';
+                                          _ticket.text = ticket;
+                                        });
+                                      }),
+                                  const SizedBox(height: 12),
+                                  PlatformSettingsPanel(call: _call),
                                   const SizedBox(height: 20),
                                   Text('أحدث أحداث التدقيق',
                                       style: Theme.of(context)

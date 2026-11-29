@@ -57,8 +57,21 @@ function validateAuditPage(input){
     throw Error('invalid_audit_cursor');
   return {limit,cursor:cursor||null};
 }
+// Pending or approved, unexpired admin approvals for the root console. The
+// requester cannot approve their own request; the approver later executes it.
+function approvalQueue(rows,{actorUid,nowMs=Date.now()}={}){
+  if(!Array.isArray(rows))throw Error('invalid_approval_rows');
+  return rows.filter(r=>r&&/^SHCA-[a-f0-9]{32}$/.test(r.ticket||'')&&r.role==='admin'&&
+      ['pending','approved'].includes(r.status)&&Number.isSafeInteger(r.expiresAtMs)&&r.expiresAtMs>nowMs)
+    .map(r=>({ticket:r.ticket,targetUid:r.targetUid,role:r.role,status:r.status,
+      reason:String(r.reason||'').slice(0,500),requestedBy:r.requestedBy,approvedBy:r.approvedBy||null,
+      createdAtMs:r.createdAtMs,expiresAtMs:r.expiresAtMs,
+      canApprove:r.status==='pending'&&r.requestedBy!==actorUid,
+      canExecute:r.status==='approved'&&r.approvedBy===actorUid}))
+    .sort((a,b)=>b.createdAtMs-a.createdAtMs);
+}
 module.exports={assertRoot,assertId,roleChange,accountChange,validateSetting,sanitizeUser,
-  validateApprovalRequest,assertApproval,validateAuditPage,APPROVAL_TTL_MS};
+  validateApprovalRequest,assertApproval,validateAuditPage,approvalQueue,APPROVAL_TTL_MS};
 
 // Exact-match lookup avoids misleading local-only filtering in large academies.
 function validateUserLookup(input){

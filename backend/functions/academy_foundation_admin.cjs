@@ -50,6 +50,14 @@ exports.foundationRequestAdminApproval=callable(async(data,auth)=>{
   await audit(auth.uid,'admin_approval_requested',plan.uid,{ticket});
   return {ticket,expiresAtMs:now+L.APPROVAL_TTL_MS};
 });
+// Root console queue: the second root sees requests to approve; the approver
+// sees what they may now execute with foundationSetRole.
+exports.foundationListAdminApprovals=callable(async(_data,auth)=>{
+  const uid=L.assertRoot(auth);
+  const snap=await getFirestore().collection('foundation_admin_approvals')
+    .orderBy('createdAtMs','desc').limit(100).get();
+  return {approvals:L.approvalQueue(snap.docs.map(d=>({ticket:d.id,...d.data()})),{actorUid:uid})};
+});
 exports.foundationApproveAdminRole=callable(async(data,auth)=>{
   L.assertRoot(auth);
   const ticket=String(data.ticket||'');
