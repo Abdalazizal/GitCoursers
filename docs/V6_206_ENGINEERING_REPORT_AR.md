@@ -76,11 +76,11 @@
 
 | المخرج | الحجم | الزمن | SHA-256 (أول 16 خانة) |
 |---|---:|---:|---|
-| `app-arm64-v8a-release.apk` (معظم الهواتف الحديثة) | 40.6 MB | 89 ث (الثلاثة معًا) | `5bdb68e25cc0d259` |
-| `app-armeabi-v7a-release.apk` (الهواتف الأقدم) | 40.0 MB | | `a49efbbbc49227fc` |
-| `app-x86_64-release.apk` (المحاكيات) | 42.7 MB | | `1f5cd4349aab3ba8` |
-| `app-release.apk` (شامل لكل المعماريات) | 116.2 MB | 204 ث | `a1eca8f2ecdeba9a` |
-| `app-debug.apk` | 190.0 MB | 140 ث | `28729b800055cf0b` |
+| `app-arm64-v8a-release.apk` (معظم الهواتف الحديثة) | 40.6 MB | 89 ث (الثلاثة معًا) | `ffa3ed46ff4a1fed` |
+| `app-armeabi-v7a-release.apk` (الهواتف الأقدم) | 40.0 MB | | `ad7b1cfe65f59b90` |
+| `app-x86_64-release.apk` (المحاكيات) | 42.7 MB | | `556f4344bad31d15` |
+| `app-release.apk` (شامل لكل المعماريات) | 116.2 MB | 204 ث | `93e5bd458229f85c` |
+| `app-debug.apk` | 190.0 MB | 140 ث | `8c019dd7993e5dee` |
 | `build/web` (Web release) | 56 MB، منها `main.dart.js` بحجم 13.4 MB | 114 ث | — |
 
 ملاحظة: حزم الإصدار موقعة بمفتاح التصحيح الافتراضي لأنه لا يوجد مفتاح توقيع في المصدر، وهذا مقصود. للنشر على المتجر يلزم إعداد `android/key.properties` بمفتاحكم.
