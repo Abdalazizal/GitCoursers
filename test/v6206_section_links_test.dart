@@ -19,6 +19,11 @@ void main() {
 
   test('every linked entry exists in the menu with the expected title', () {
     const expected = {
+      'section_06_item_03': 'الاختبارات النهائية',
+      'section_06_item_04': 'الأسئلة العشوائية',
+      'section_06_item_05': 'مستويات الصعوبة',
+      'section_06_item_07': 'تحليل الأخطاء',
+      'section_06_item_08': 'إعادة المحاولة',
       'section_09_item_05': 'قنوات الإرسال',
       'section_09_item_06': 'البريد',
       'section_09_item_07': 'واتساب',

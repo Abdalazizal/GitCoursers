@@ -49,6 +49,16 @@ enum LinkedScreen {
   /// (`AcademyParticipationWalletScreen`, cloud account with an institution).
   participationWallet,
 
+  /// Institution exams desk: sitting, marking, official results, appeals
+  /// (`AcademyExamDeskScreen`, cloud account).
+  institutionExams,
+
+  /// Local objective quiz practice modes (`ObjectiveQuizScreen.practice`).
+  quizRandom,
+  quizDifficulty,
+  quizMistakes,
+  quizRetry,
+
   /// Completion statements and electronic verification
   /// (`AcademyCompletionCertificateScreen`, cloud account with an institution).
   certificates,
@@ -62,6 +72,12 @@ abstract final class HomeSectionLinks {
   static const notificationsTab = 0, channelsTab = 2;
 
   static const byChild = <String, LinkedScreen>{
+    // الاختبارات
+    'section_06_item_03': LinkedScreen.institutionExams, // الاختبارات النهائية
+    'section_06_item_04': LinkedScreen.quizRandom, // الأسئلة العشوائية
+    'section_06_item_05': LinkedScreen.quizDifficulty, // مستويات الصعوبة
+    'section_06_item_07': LinkedScreen.quizMistakes, // تحليل الأخطاء
+    'section_06_item_08': LinkedScreen.quizRetry, // إعادة المحاولة
     // التنبيهات: قنوات الإرسال، البريد، واتساب
     'section_09_item_05': LinkedScreen.notificationChannels,
     'section_09_item_06': LinkedScreen.notificationChannels,

@@ -34,6 +34,12 @@ class ObjectiveQuiz {
             (skillId.isNotEmpty && skillId.trim() != skillId))) {
       return 'معرّف المهارة المرتبطة غير صالح';
     }
+    // Optional difficulty level: 1 easy, 2 medium, 3 hard (QuizPractice).
+    final difficulty = question['difficulty'];
+    if (difficulty != null &&
+        (difficulty is! int || difficulty < 1 || difficulty > 3)) {
+      return 'مستوى الصعوبة غير صالح';
+    }
     return null;
   }
 

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'academy_exam_desk_screen.dart';
 import '../../app/widgets/academy_select_field.dart';
 import '../../app/widgets/dashboard_visual_scope.dart';
@@ -6,6 +8,7 @@ import '../../app/widgets/horizon_motion_list.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/premium_analytics.dart';
 import '../../core/assessments/objective_quiz.dart';
+import '../../core/assessments/quiz_practice.dart';
 import '../../core/academy/academy_curriculum.dart';
 import '../../core/learning/learning_graph.dart';
 import '../../core/storage/local_store.dart';
@@ -19,10 +22,19 @@ class ObjectiveQuizScreen extends StatefulWidget {
       {super.key,
       required this.store,
       this.startWithBank = false,
-      this.initialSkillId});
+      this.initialSkillId,
+      this.practice,
+      this.random});
   final LocalStore store;
   final bool startWithBank;
   final String? initialSkillId;
+
+  /// Opens a practice mode (random, by difficulty, mistakes, retry) on top of
+  /// the same bank, grading and attempt log.
+  final QuizPracticeMode? practice;
+
+  /// Test seam for random selection.
+  final Random? random;
   @override
   State<ObjectiveQuizScreen> createState() => _ObjectiveQuizScreenState();
 }
@@ -43,6 +55,11 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
   List<Map<String, dynamic>> quiz = [];
   List<int?> selections = [];
   Map<String, dynamic>? result;
+  // Practice settings and the mode of the running attempt.
+  int _randomCount = 10;
+  String? _subject;
+  int? _level;
+  String? _runningMode;
 
   @override
   void initState() {
@@ -110,6 +127,8 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
             text: i < oldOptions.length ? oldOptions[i].toString() : ''));
     var correctIndex =
         original?['correctIndex'] is int ? original!['correctIndex'] as int : 0;
+    var difficulty =
+        original == null ? 0 : QuizPractice.difficultyOf(original) ?? 0;
     String? validation;
     // Only currently published and visible skills can be linked to new
     // questions. Existing questions remain usable as unlinked quizzes.
@@ -184,6 +203,17 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                             },
                             onChanged: (v) =>
                                 update(() => correctIndex = v ?? 0)),
+                        AcademySelectField<int>(
+                            label: 'مستوى الصعوبة',
+                            icon: Icons.signal_cellular_alt_outlined,
+                            value: difficulty,
+                            options: {
+                              0: 'غير محدد',
+                              for (final e in QuizPractice.levels.entries)
+                                e.key: e.value
+                            },
+                            onChanged: (v) =>
+                                update(() => difficulty = v ?? 0)),
                         TextField(
                             controller: explanation,
                             maxLines: 2,
@@ -214,6 +244,7 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                                 options.map((o) => o.text.trim()).toList(),
                             'correctIndex': correctIndex,
                             'explanation': explanation.text.trim(),
+                            if (difficulty != 0) 'difficulty': difficulty,
                             'archived': original?['archived'] == true,
                             'updatedAt': DateTime.now().toIso8601String(),
                           };
@@ -276,7 +307,14 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
     ]);
   }
 
-  void _start() {
+  /// Starts an attempt. Without arguments it is the full test; practice
+  /// modes narrow the same validated pool (ids, subject, level, random count).
+  void _start(
+      {Set<String>? onlyIds,
+      String? subject,
+      int? level,
+      int? randomCount,
+      String? mode}) {
     try {
       final nodes = widget.store.readRecords(AcademyCurriculum.nodesKey);
       final problems = AcademyCurriculum.validateNodes(nodes);
@@ -291,6 +329,11 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
         }
         if (question['archived'] == true ||
             ObjectiveQuiz.validate(question) != null) {
+          continue;
+        }
+        if (onlyIds != null && !onlyIds.contains(question['id'])) continue;
+        if (QuizPractice.filter([question], subject: subject, difficulty: level)
+            .isEmpty) {
           continue;
         }
         if (!ids.add(question['id'].toString())) {
@@ -318,17 +361,24 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
         valid.add(copy);
       }
       if (valid.isEmpty) {
-        _message('أضف سؤالاً صالحاً أولاً إلى بنك الأسئلة');
+        _message(mode == null
+            ? 'أضف سؤالاً صالحاً أولاً إلى بنك الأسئلة'
+            : 'لا توجد أسئلة نشطة مطابقة لهذا التدريب');
         return;
       }
+      final picked = randomCount == null
+          ? valid
+          : QuizPractice.pickRandom(valid,
+              count: randomCount, random: widget.random ?? Random());
       if (widget.initialSkillId != null && valid.length < 3) {
         _message('الاختبار المخصص يحتاج ثلاثة أسئلة مرتبطة بالمهارة على الأقل');
         return;
       }
       _curriculumRaw = widget.store.read(AcademyCurriculum.nodesKey);
       setState(() {
-        quiz = valid;
-        selections = List<int?>.filled(valid.length, null);
+        quiz = picked;
+        _runningMode = mode;
+        selections = List<int?>.filled(picked.length, null);
         position = 0;
         result = null;
         takingQuiz = true;
@@ -348,6 +398,7 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
         answers: selections.cast<int>(),
         completedAt: DateTime.now(),
         trackId: trackId);
+    if (_runningMode != null) attempt['practice'] = _runningMode;
     setState(() => saving = true);
     try {
       await widget.store.writeRecordsBatch({
@@ -372,6 +423,201 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
     }
   }
 
+  String? get _practiceTitle => switch (widget.practice) {
+        QuizPracticeMode.random => 'الأسئلة العشوائية',
+        QuizPracticeMode.difficulty => 'مستويات الصعوبة',
+        QuizPracticeMode.mistakes => 'تحليل الأخطاء',
+        QuizPracticeMode.retry => 'إعادة المحاولة',
+        null => null,
+      };
+
+  Widget _tallyRow(String label, PracticeTally t, IconData icon) =>
+      HorizonListRow(
+          leading: Icon(icon),
+          title: Text(label),
+          subtitle: Text('صحيح ${t.correct} من ${t.answered} • خطأ ${t.wrong}'),
+          trailing: Text(t.percent == null ? '—' : '${t.percent}٪'));
+
+  List<Widget> _practicePanel(ThemeData theme) {
+    final pool = QuizPractice.active(bank);
+    switch (widget.practice!) {
+      case QuizPracticeMode.random:
+        final subjects = QuizPractice.subjects(bank);
+        final matching =
+            QuizPractice.filter(pool, subject: _subject, difficulty: _level)
+                .length;
+        return [
+          Text('اختبار عشوائي من بنك الأسئلة',
+              style: theme.textTheme.titleLarge),
+          const Text(
+              'تُسحب الأسئلة عشوائيًا وبترتيب عشوائي من الأسئلة النشطة، وتُصحَّح وتُحفظ كأي محاولة.'),
+          const SizedBox(height: 8),
+          AcademySelectField<int>(
+              label: 'عدد الأسئلة',
+              icon: Icons.format_list_numbered,
+              value: _randomCount,
+              options: const {5: '5', 10: '10', 20: '20', 50: '50'},
+              onChanged: (v) => setState(() => _randomCount = v ?? 10)),
+          AcademySelectField<String>(
+              label: 'المادة',
+              icon: Icons.category_outlined,
+              value: _subject ?? '',
+              options: {'': 'كل المواد', for (final s in subjects) s: s},
+              onChanged: (v) =>
+                  setState(() => _subject = (v ?? '').isEmpty ? null : v)),
+          AcademySelectField<int>(
+              label: 'مستوى الصعوبة',
+              icon: Icons.signal_cellular_alt_outlined,
+              value: _level ?? -1,
+              options: {
+                -1: 'كل المستويات',
+                0: 'غير محدد',
+                for (final e in QuizPractice.levels.entries) e.key: e.value
+              },
+              onChanged: (v) =>
+                  setState(() => _level = v == null || v < 0 ? null : v)),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+              onPressed: matching == 0
+                  ? null
+                  : () => _start(
+                      subject: _subject,
+                      level: _level,
+                      randomCount: _randomCount,
+                      mode: 'random'),
+              icon: const Icon(Icons.shuffle),
+              label: Text(
+                  'ابدأ اختبارًا عشوائيًا (${matching < _randomCount ? matching : _randomCount} من $matching)')),
+          const Divider(height: 28),
+        ];
+      case QuizPracticeMode.difficulty:
+        final counts = QuizPractice.levelCounts(bank);
+        final report = QuizPractice.analyse(attempts, bank);
+        return [
+          Text('التدريب حسب مستوى الصعوبة', style: theme.textTheme.titleLarge),
+          const Text(
+              'يُحدَّد مستوى كل سؤال من محرر بنك الأسئلة. الدقة محسوبة من المحاولات المحفوظة.'),
+          const SizedBox(height: 8),
+          for (final level in [
+            QuizPractice.easy,
+            QuizPractice.medium,
+            QuizPractice.hard,
+            0
+          ])
+            HorizonListRow(
+                leading: const Icon(Icons.signal_cellular_alt_outlined),
+                title: Text(
+                    '${QuizPractice.levelLabel(level)} — ${counts[level]} سؤال نشط'),
+                subtitle: Text(report.byDifficulty[level] == null
+                    ? 'لا توجد إجابات مسجلة بعد'
+                    : 'الدقة ${report.byDifficulty[level]!.percent}٪ في ${report.byDifficulty[level]!.answered} إجابة'),
+                trailing: FilledButton.tonal(
+                    onPressed: counts[level] == 0
+                        ? null
+                        : () => _start(level: level, mode: 'difficulty'),
+                    child: const Text('ابدأ'))),
+          const Divider(height: 28),
+        ];
+      case QuizPracticeMode.mistakes:
+        final report = QuizPractice.analyse(attempts, bank);
+        final again =
+            QuizPractice.retrySet(attempts, bank, RetryScope.stillWrong);
+        return [
+          Text('تحليل الأخطاء', style: theme.textTheme.titleLarge),
+          Wrap(spacing: 8, runSpacing: 6, children: [
+            Chip(label: Text('محاولات محللة: ${report.attemptsAnalysed}')),
+            Chip(label: Text('أسئلة أُخطئ فيها: ${report.questions.length}')),
+            Chip(label: Text('ما زالت خاطئة: ${again.length}')),
+          ]),
+          if (report.legacyAttempts > 0)
+            Text(
+                '${report.legacyAttempts} محاولة قديمة بلا دليل لكل سؤال: احتُسبت أخطاؤها فقط.'),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+              onPressed: again.isEmpty
+                  ? null
+                  : () => _start(onlyIds: again, mode: 'retry'),
+              icon: const Icon(Icons.replay),
+              label: Text(
+                  'تدرّب على الأسئلة التي ما زالت خاطئة (${again.length})')),
+          if (report.attemptsAnalysed == 0)
+            const HorizonListRow(
+                title: Text('لا توجد محاولات بعد'),
+                subtitle: Text('أدِّ اختبارًا أولًا ليظهر تحليل أخطائك هنا.')),
+          if (report.bySubject.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text('الدقة حسب المادة', style: theme.textTheme.titleMedium),
+            for (final e in report.bySubject.entries.toList()
+              ..sort((a, b) =>
+                  (a.value.percent ?? 0).compareTo(b.value.percent ?? 0)))
+              _tallyRow(e.key, e.value, Icons.category_outlined),
+          ],
+          if (report.byDifficulty.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text('الدقة حسب الصعوبة', style: theme.textTheme.titleMedium),
+            for (final e
+                in report.byDifficulty.entries.toList()
+                  ..sort((a, b) => a.key.compareTo(b.key)))
+              _tallyRow(QuizPractice.levelLabel(e.key), e.value,
+                  Icons.signal_cellular_alt_outlined),
+          ],
+          if (report.questions.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text('الأسئلة الأكثر خطأ', style: theme.textTheme.titleMedium),
+            for (final h in report.questions.take(30))
+              HorizonListRow(
+                  leading: Icon(h.lastCorrect == false
+                      ? Icons.error_outline
+                      : Icons.check_circle_outline),
+                  title: Text(h.prompt.isEmpty ? h.questionId : h.prompt),
+                  subtitle: Text([
+                    'أخطأت ${h.tally.wrong} من ${h.tally.answered}',
+                    if (h.subject.isNotEmpty) h.subject,
+                    h.lastCorrect == false
+                        ? 'آخر إجابة خاطئة'
+                        : 'صُحّحت لاحقًا',
+                    if (h.correctAnswer.isNotEmpty)
+                      'الصحيح: ${h.correctAnswer}',
+                  ].join(' • '))),
+          ],
+          const Divider(height: 28),
+        ];
+      case QuizPracticeMode.retry:
+        final last =
+            QuizPractice.retrySet(attempts, bank, RetryScope.lastAttempt);
+        final still =
+            QuizPractice.retrySet(attempts, bank, RetryScope.stillWrong);
+        return [
+          Text('إعادة المحاولة', style: theme.textTheme.titleLarge),
+          const Text(
+              'أعد الأسئلة التي أخطأت فيها. كل إعادة محاولة جديدة تُصحَّح وتُحفظ ولا تُعدّل المحاولات السابقة.'),
+          const SizedBox(height: 8),
+          HorizonListRow(
+              leading: const Icon(Icons.history),
+              title: Text('أخطاء آخر محاولة (${last.length})'),
+              trailing: FilledButton.tonal(
+                  onPressed: last.isEmpty
+                      ? null
+                      : () => _start(onlyIds: last, mode: 'retry_last'),
+                  child: const Text('ابدأ'))),
+          HorizonListRow(
+              leading: const Icon(Icons.replay),
+              title: Text('كل ما زالت آخر إجابة عنه خاطئة (${still.length})'),
+              trailing: FilledButton.tonal(
+                  onPressed: still.isEmpty
+                      ? null
+                      : () => _start(onlyIds: still, mode: 'retry'),
+                  child: const Text('ابدأ'))),
+          if (last.isEmpty && still.isEmpty)
+            const HorizonListRow(
+                title: Text('لا توجد أسئلة لإعادتها'),
+                subtitle: Text(
+                    'تظهر هنا الأسئلة التي أخطأت فيها في المحاولات المحفوظة.')),
+          const Divider(height: 28),
+        ];
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -383,7 +629,7 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
         .length;
     return Scaffold(
       appBar: AppBar(
-          title: const Text('الاختبارات الموضوعية'),
+          title: Text(_practiceTitle ?? 'الاختبارات الموضوعية'),
           bottom: const HorizonAppBarAccent(),
           actions: [
             IconButton(
@@ -504,6 +750,7 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
             !takingQuiz &&
             result == null) ...[
           const SizedBox(height: 12),
+          if (widget.practice != null) ..._practicePanel(theme),
           if (widget.initialSkillId != null)
             HorizonPanel(
                 padding: EdgeInsets.zero,

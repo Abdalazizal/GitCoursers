@@ -54,6 +54,8 @@ import '../../core/home/home_hub.dart';
 import '../../core/home/home_deep_link.dart';
 import 'section_content_screen.dart';
 import '../assessments/objective_quiz_screen.dart';
+import '../assessments/academy_exam_desk_screen.dart';
+import '../../core/assessments/quiz_practice.dart';
 import '../academy/curriculum_studio_screen.dart';
 import '../labs/lab_workspace_screen.dart';
 import '../labs/science_lab_screen.dart';
@@ -389,6 +391,17 @@ class _HomeScreenState extends State<HomeScreen> {
         LinkedScreen.mySecurity => CloudRequired(
             title: child['title'].toString(),
             builder: (_) => const FoundationMySecurityScreen()),
+        LinkedScreen.institutionExams => CloudRequired(
+            title: child['title'].toString(),
+            builder: (_) => const AcademyExamDeskScreen()),
+        LinkedScreen.quizRandom => ObjectiveQuizScreen(
+            store: widget.store, practice: QuizPracticeMode.random),
+        LinkedScreen.quizDifficulty => ObjectiveQuizScreen(
+            store: widget.store, practice: QuizPracticeMode.difficulty),
+        LinkedScreen.quizMistakes => ObjectiveQuizScreen(
+            store: widget.store, practice: QuizPracticeMode.mistakes),
+        LinkedScreen.quizRetry => ObjectiveQuizScreen(
+            store: widget.store, practice: QuizPracticeMode.retry),
         LinkedScreen.recognition => InstitutionScoped(
             title: child['title'].toString(),
             builder: (_, id) => AcademyRecognitionScreen(institutionId: id)),
