@@ -36,6 +36,7 @@ import '../../core/learning/dashboard_focus.dart';
 import '../../core/learning/assessment_engine.dart';
 import 'home_module_screen.dart';
 import 'home_section_links.dart';
+import '../administration/foundation_my_security_screen.dart';
 import 'navigation/home_route_keys.dart';
 import 'navigation/home_navigation_policy.dart';
 import 'navigation/home_catalog_cache.dart';
@@ -76,6 +77,7 @@ import '../../app/widgets/horizon_motion_surface.dart';
 import '../../core/storage/local_store.dart';
 import '../../core/catalog/section_repository.dart';
 import '../../app/appearance.dart';
+import '../../app/widgets/cloud_required.dart';
 import '../../app/performance_profile.dart';
 import 'dart:async';
 import '../../app/widgets/performance_diagnostics_screen.dart';
@@ -381,6 +383,9 @@ class _HomeScreenState extends State<HomeScreen> {
         LinkedScreen.notificationChannels => NotificationCenter(
             store: widget.store, initialTab: HomeSectionLinks.channelsTab),
         LinkedScreen.studyPlanner => StudyPlannerScreen(store: widget.store),
+        LinkedScreen.mySecurity => CloudRequired(
+            title: child['title'].toString(),
+            builder: (_) => const FoundationMySecurityScreen()),
         LinkedScreen.activityLog => HomeModuleScreen(
             store: widget.store,
             appearance: widget.appearance,

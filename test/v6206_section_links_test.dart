@@ -24,6 +24,10 @@ void main() {
       'section_09_item_07': 'واتساب',
       'section_10_item_05': 'خطة المذاكرة',
       'section_11_item_07': 'سجل التعلم',
+      'section_14_item_01': 'بيانات الحساب',
+      'section_14_item_03': 'الأجهزة',
+      'section_14_item_04': 'الأمان',
+      'section_14_item_07': 'الخصوصية',
       'section_15_item_01': 'المظهر',
       'section_15_item_03': 'إمكانية الوصول',
       'section_15_item_04': 'التخزين',
@@ -70,7 +74,7 @@ void main() {
     for (final id in [
       'section_10_item_01',
       'section_12_item_01',
-      'section_14_item_04'
+      'section_14_item_05'
     ]) {
       expect(HomeSectionLinks.forChild(id), isNull, reason: id);
     }

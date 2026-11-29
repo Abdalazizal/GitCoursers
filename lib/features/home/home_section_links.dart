@@ -36,6 +36,10 @@ enum LinkedScreen {
 
   /// Activity log (home module `section_01_item_06`).
   activityLog,
+
+  /// My security and privacy centre (cloud account): sessions, privacy
+  /// preferences, personal-data requests, consent log, account summary.
+  mySecurity,
 }
 
 abstract final class HomeSectionLinks {
@@ -54,6 +58,11 @@ abstract final class HomeSectionLinks {
     'section_10_item_05': LinkedScreen.studyPlanner,
     // الإنجازات: سجل التعلم
     'section_11_item_07': LinkedScreen.activityLog,
+    // الملف الشخصي (حساب سحابي)
+    'section_14_item_01': LinkedScreen.mySecurity, // بيانات الحساب
+    'section_14_item_03': LinkedScreen.mySecurity, // الأجهزة (إنهاء الجلسات)
+    'section_14_item_04': LinkedScreen.mySecurity, // الأمان
+    'section_14_item_07': LinkedScreen.mySecurity, // الخصوصية
     // الإعدادات
     'section_15_item_01': LinkedScreen.appearance, // المظهر
     'section_15_item_03': LinkedScreen.appearance, // إمكانية الوصول
