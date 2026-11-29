@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph Client["Client trust boundary — not authoritative"]
+    Browser["Flutter web / Android"]
+    Catalog["Local Section Manager"]
+    Hive["Hive local content"]
+    Browser --> Catalog
+    Browser --> Hive
+  end
+  subgraph External["Remote trust boundary — optional"]
+    Auth["Firebase Auth identity"]
+    Rules["Firestore security rules (backup path only)"]
+    Cloud["User backup document"]
+    Auth --> Rules --> Cloud
+  end
+  Browser -. "authenticated user; validate by rules" .-> Rules
+  Backend["Enterprise role authorization — not implemented"]:::missing
+  classDef missing stroke-dasharray:5 5,color:#888

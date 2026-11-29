@@ -1,0 +1,25 @@
+sequenceDiagram
+  actor Editor
+  participant UI as Curriculum Studio
+  participant Domain as AcademyCurriculum
+  participant Storage as LocalStore
+  participant Hive
+  Editor->>UI: Create/edit node or prerequisite
+  UI->>Domain: validateAll(nodes, links)
+  alt invalid
+    Domain-->>UI: error with reason
+    UI-->>Editor: explain and preserve draft
+  else valid
+    UI->>Storage: writeRecordsBatch(expectedRaw)
+    Storage->>Hive: compare revisions / raw values
+    alt stale data
+      Hive-->>Storage: mismatch
+      Storage-->>UI: fail without overwrite
+      UI-->>Editor: reload recommended
+    else valid
+      Storage->>Hive: save both keys
+      Hive-->>Storage: persisted
+      Storage-->>UI: revision increment
+      UI-->>Editor: success and updated view
+    end
+  end

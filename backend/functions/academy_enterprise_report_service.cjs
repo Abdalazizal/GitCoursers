@@ -1,0 +1,6 @@
+'use strict';
+const Q=require('./academy_enterprise_report_query.cjs');
+const domains={wallets:require('./academy_enterprise_report_wallets.cjs'),jobs:require('./academy_enterprise_report_jobs.cjs'),certificates:require('./academy_enterprise_report_certificates.cjs'),approvals:require('./academy_enterprise_report_approvals.cjs'),backfill:require('./academy_enterprise_report_backfill.cjs')};
+async function run({db,auth,input,now=Date.now()}){return aggregate({db,range:Q.request(auth,input,now)});}
+async function aggregate({db,range,allowedGroups=null}){const root=db.collection('institutions').doc(range.institutionId);const snapshot=await root.get();if(!snapshot.exists)throw Error('invalid_enterprise_report_institution');const groups={};await Promise.all(Object.entries(domains).map(async([name,domain])=>{if(allowedGroups!==null&&!allowedGroups.includes(name)){groups[name]={status:'unavailable'};return;}try{groups[name]={status:'available',...await domain.report(root,range,db)};}catch(_){groups[name]={status:'unavailable'};}}));return {scope:'institution_stored_operational_counts_not_verified_records',...range,groups,partial:Object.values(groups).some(g=>g.status!=='available'||g.inconsistent)};}
+module.exports={run,aggregate};

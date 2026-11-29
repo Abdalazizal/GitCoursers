@@ -1,0 +1,8 @@
+'use strict';
+const {test}=require('node:test'),A=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),C=require('../scripts/recovery-cycle/config.cjs'),F=require('./helpers/recovery_fixture.cjs');
+const {fixture}=require('./helpers/recovery_cycle_fixture.cjs');
+test('cycle approval binds normalized paths and policy, no directory writes',t=>{const {raw}=fixture(t);const p=C.preview(raw);A.equal(C.approved(raw,p.approval).approval,p.approval);A.throws(()=>C.approved({...raw,days:31},p.approval),/stale/);A.equal(fs.readdirSync(raw.reportDirectory).length,0);});
+test('cycle rejects unknown keys, relative paths, invalid policy and scopes',t=>{const {raw}=fixture(t);for(const patch of [{password:'secret'},{primaryDirectory:'relative'},{keep:1},{sourceProject:'x'},{institutionId:'../bad'},{version:2}])A.throws(()=>C.config({...raw,...patch}));});
+test('cycle rejects overlapping paths and symlink directories',t=>{const {raw,root}=fixture(t);const nested=path.join(raw.primaryDirectory,'nested');fs.mkdirSync(nested);const link=path.join(root,'link');fs.symlinkSync(raw.replicaDirectory,link,'dir');for(const patch of [{reportDirectory:raw.primaryDirectory},{replicaDirectory:nested},{replicaDirectory:link}])A.throws(()=>C.config({...raw,...patch}));});
+test('config file rejects symlink and oversized input',t=>{const {raw,root}=fixture(t);const file=path.join(root,'config.json');fs.writeFileSync(file,JSON.stringify(raw));A.deepEqual(C.load(file),C.config(raw));const link=path.join(root,'link');fs.symlinkSync(file,link);A.throws(()=>C.load(link));fs.writeFileSync(file,'x'.repeat(16385));A.throws(()=>C.load(file));});
+

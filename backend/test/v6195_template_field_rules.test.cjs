@@ -1,0 +1,15 @@
+'use strict';
+const {test}=require('node:test'),A=require('node:assert/strict');
+const F=require('../functions/knowledge_validation/template_fields.cjs');
+const P=require('../functions/knowledge_preferences_logic.cjs');
+const M=require('../functions/knowledge_preferences_merge.cjs');
+const markdown='# {{اسم}}\n{{عدد}} {{تاريخ}} {{اختيار}} {{ اسم }}';
+const rule=(name='اسم',kind='text',required=true,options=[])=>({name,kind,required,options});
+const rules=[rule(),rule('عدد','integer'),rule('تاريخ','date',false),rule('اختيار','choice',true,['أ','ب'])];
+const base={id:'t',title:'قالب',markdown,version:1,changeLog:[]};
+const pref=t=>P.validate({payload:JSON.stringify({format:'knowledge_preferences_v1',templates:[t],view:null}),expectedRevision:0});
+test('legacy template without rules stays valid',()=>A.equal(pref(base).expectedRevision,0));
+test('Arabic typed definitions pass preference validation',()=>{A.equal(F.rules(rules,markdown),true);A.equal(pref({...base,fieldRules:rules}).expectedRevision,0);});
+test('repeated occurrences are one definition',()=>A.deepEqual([...F.names(markdown)],['اسم','عدد','تاريخ','اختيار']));
+for(const [label,value] of [['duplicate',[rule(),rule()]],['orphan',[rule('مفقود')]],['unknown kind',[rule('اسم','email')]],['choice empty',[rule('اسم','choice')]],['nonchoice options',[rule('اسم','text',true,['أ'])]],['duplicate options',[rule('اسم','choice',true,['أ','أ'])]],['oversize options',[rule('اسم','choice',true,Array.from({length:21},(_,i)=>String(i)))]],['unsafe newline',[rule('اسم','choice',true,['أ\nب'])]],['empty option',[rule('اسم','choice',true,[''])]],['incorrect bool',[rule('اسم','text',1)]],['extra property',[{...rule(),extra:true}]],['null',null],['missing property',[{name:'اسم',kind:'text',required:true}]],['nonarray',{}]])test(`rejects ${label} in cloud preferences`,()=>{A.equal(F.rules(value,markdown),false);A.throws(()=>pref({...base,fieldRules:value}),/invalid/);});
+test('field rule modifications are distinct for merge comparison',()=>{A.equal(M.equal({...base,fieldRules:rules},{...base,fieldRules:[...rules.slice(0,3),rule('اختيار','choice',true,['أ','ج'])]}),false);A.equal(M.equal({...base,fieldRules:rules},{...base,fieldRules:JSON.parse(JSON.stringify(rules))}),true);});

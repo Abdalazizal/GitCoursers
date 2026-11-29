@@ -1,0 +1,25 @@
+'use strict';
+const {checkInstitutionSession}=require('./academy_institution_live_session.cjs');
+const {onCall,HttpsError}=require('firebase-functions/v2/https');
+const {getFirestore}=require('firebase-admin/firestore');
+const {getAuth}=require('firebase-admin/auth');
+const {assertTrustedIdentity}=require('./academy_training_assignments_logic.cjs');
+const {runLearningActivity}=require('./academy_learning_activity_transaction.cjs');
+exports.academyLearningActivity=onCall({region:'us-central1',enforceAppCheck:true,
+  maxInstances:10,timeoutSeconds:60},async request=>{
+  try{
+    if(!request.auth?.uid)throw new Error('permission_denied');
+    const identity=await getAuth().getUser(request.auth.uid);
+    checkInstitutionSession(request.auth,identity);
+    assertTrustedIdentity(identity,request.auth,request.data?.institutionId);
+    return await runLearningActivity({db:getFirestore(),auth:request.auth,
+      input:request.data||{}});
+  }catch(err){
+    const message=String(err?.message||'learning_activity_failed');
+    if(['permission_denied','program_admission_required',
+      'active_course_enrollment_required','course_record_audit_failed'].includes(message))
+      throw new HttpsError('permission-denied',message);
+    throw new HttpsError('failed-precondition',
+      /^[a-z][a-z_]+$/.test(message)?message:'learning_activity_failed');
+  }
+});

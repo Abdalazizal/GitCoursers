@@ -1,0 +1,6 @@
+'use strict';const fs=require('node:fs'),path=require('node:path'),M=require('./manifest.cjs'),E=require('./crypto.cjs'),IO=require('../workspace-archive-io.cjs');
+// One execution, suitable for an OS scheduler. No archive is overwritten or deleted.
+function save({manifest,inst,types,password,directory,clock=()=>new Date()}){const summary=M.validate(manifest,inst,types),stat=fs.lstatSync(directory);if(!stat.isDirectory()||stat.isSymbolicLink())throw Error('recovery_invalid_destination');const day=clock().toISOString().slice(0,10),file=`academic-${day}-${summary.fingerprint}.shcaenc`,target=path.join(fs.realpathSync(directory),file);let created=false;
+ if(!fs.existsSync(target)){const raw=E.seal(manifest,password,inst,types);try{IO.writeNew(target,raw);created=true;}catch(e){if(e.code!=='EEXIST')throw e;}}
+ const current=fs.lstatSync(target);if(!current.isFile()||current.isSymbolicLink())throw Error('recovery_invalid_destination');const check=M.validate(E.open(IO.read(target,E.MAX_FILE),password,inst,types),inst,types);if(check.fingerprint!==summary.fingerprint)throw Error('recovery_existing_archive_mismatch');return {status:created?'created_verified':'existing_verified',file,...summary};}
+module.exports={save};

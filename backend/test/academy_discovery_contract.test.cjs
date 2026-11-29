@@ -1,0 +1,5 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),C=require('../functions/academy_discovery_contract.cjs');
+const auth={uid:'s1',token:{institutionId:'instA',role:'student',email_verified:true}},input={institutionId:'instA',action:'cohorts',cursor:null};
+test('directory validates exact action shapes and student institution',()=>{assert.deepEqual(C.request(auth,input),input);for(const x of [{...input,uid:'other'},{...input,institutionId:'instB'},{...input,cursor:'__reserved__'},{...input,action:'courses'}])assert.throws(()=>C.request(auth,x));assert.throws(()=>C.request({...auth,token:{...auth.token,role:'teacher'}},input));});
+test('sparse page advances on scanned rather than returned row',async()=>{const docs=Array.from({length:11},(_,i)=>({id:`row_${String(i).padStart(2,'0')}`}));let after;const q={orderBy(){return this;},startAfter(c){after=c;return this;},limit(n){assert.equal(n,11);return this;}};const r=await C.page({get:async()=>({docs})},q,'row_previous',async()=>null);assert.equal(after,'row_previous');assert.deepEqual(r,{items:[],scanned:10,nextCursor:'row_09'});});

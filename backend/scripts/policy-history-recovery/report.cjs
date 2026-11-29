@@ -1,0 +1,7 @@
+'use strict';
+const path=require('node:path'),M=require('./manifest.cjs'),E=require('./crypto.cjs'),IO=require('../workspace-archive-io.cjs'),{digest}=require('../../functions/institution_readiness/digest.cjs');
+function load({file,inst,source,password,types}){const m=E.open(IO.read(file,E.MAX_FILE),password,inst,types);if(m.sourceProject!==source)throw Error('policy_archive_project_scope');return m;}
+function report(m,inst,types){const x=M.validate(m,inst,types),body={scope:'institution_policy_history_archive_report_v1',institutionId:inst,sourceProject:x.sourceProject,counts:x.counts,records:x.records,encodedBytes:x.encodedBytes,fingerprint:x.fingerprint,checkedAt:new Date().toISOString(),remoteWrites:0,deleted:0};return {...body,planDigest:digest(body)};}
+function save(o,m){const expected=M.validate(m,o.inst,o.types);if(m.sourceProject!==o.source)throw Error('policy_archive_project_scope');IO.writeNew(o.file,E.seal(m,o.password,o.inst,o.types));const checked=load(o);if(M.validate(checked,o.inst,o.types).fingerprint!==expected.fingerprint)throw Error('policy_archive_verify_failed');return report(checked,o.inst,o.types);}
+function write(o,destination){if(path.resolve(o.file)===path.resolve(destination))throw Error('policy_archive_report_overlap');const result=report(load(o),o.inst,o.types);IO.writeNew(destination,JSON.stringify(result,null,2));return result;}
+module.exports={load,report,save,write};

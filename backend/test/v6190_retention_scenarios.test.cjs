@@ -1,0 +1,7 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const F=require('./helpers/inventory_fixture.cjs'),S=require('../scripts/recovery-inventory/scenarios.cjs');
+const base={keep:2,days:10},proposed={keep:3,days:60};
+test('policy comparison checks the same inventory and never deletes archives',t=>{const f=F.fixture(t);f.save('2026-01-01',1);f.save('2026-02-01',2);f.save('2026-03-20',3);const before=fs.readdirSync(f.directory).sort();const r=S.compare({...f,baseline:base,proposed});a.equal(r.baseline.reviewCandidates,1);a.equal(r.proposed.reviewCandidates,0);a.equal(r.deleted,0);a.ok(r.changes.length>0);a.deepEqual(fs.readdirSync(f.directory).sort(),before);});
+test('policy comparison holds on corrupt or future archives',t=>{const f=F.fixture(t);f.save('2026-01-01',1);f.save('2026-05-01',2);const r=S.compare({...f,baseline:base,proposed});a.equal(r.baseline.hold,true);a.equal(r.proposed.hold,true);a.equal(r.baseline.future,1);fs.writeFileSync(path.join(f.directory,'academic-invalid.shcaenc'),'bad');const x=S.compare({...f,baseline:base,proposed});a.equal(x.proposed.unverified,1);a.equal(x.proposed.reviewCandidates,0);});
+test('invalid comparison policies rejected before scan',t=>{const f=F.fixture(t);a.throws(()=>S.compare({...f,baseline:{keep:1,days:10},proposed}),/policy/);a.throws(()=>S.compare({...f,baseline:base,proposed:{keep:3,days:0}}),/policy/);});

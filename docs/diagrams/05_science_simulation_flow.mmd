@@ -1,0 +1,11 @@
+flowchart TB
+  Controls["Slider variables (bounded)"] --> Validate["Numeric domain validation"]
+  Validate --> Choice{"Model type"}
+  Choice -->|motion| Motion["x=v0*t+0.5*a*t^2; v=v0+a*t"]
+  Choice -->|linear| Linear["y=m*x+b"]
+  Motion --> Graph["51 sampled points + computed values"]
+  Linear --> Graph
+  Graph --> View["Plot, units, limitations"]
+  View --> Save["Confirm save: expectedRaw compare & store"]
+  Save --> History["Replay/compare saved parameter sets"]
+  History --> Controls

@@ -1,0 +1,193 @@
+=== New backfill tests ===
+TAP version 13
+# Subtest: plan preview excludes capacity-blocked and failed rows, marks partial and counts only eligible awards
+ok 1 - plan preview excludes capacity-blocked and failed rows, marks partial and counts only eligible awards
+  ---
+  duration_ms: 3.368523
+  type: 'test'
+  ...
+# Subtest: skipping a pending page records skip without claiming preview values
+ok 2 - skipping a pending page records skip without claiming preview values
+  ---
+  duration_ms: 0.357927
+  type: 'test'
+  ...
+# Subtest: v6178 discovers published lessons and approved cohorts, then previews and claims verified roster evidence
+ok 3 - v6178 discovers published lessons and approved cohorts, then previews and claims verified roster evidence
+  ---
+  duration_ms: 44.007189
+  type: 'test'
+  ...
+# Subtest: v6178 paginates sparse roster without exposing foreign or forged memberships
+ok 4 - v6178 paginates sparse roster without exposing foreign or forged memberships
+  ---
+  duration_ms: 8.681041
+  type: 'test'
+  ...
+# Subtest: v6178 refuses forged cohort audit, unknown course, non-root and malformed actions
+ok 5 - v6178 refuses forged cohort audit, unknown course, non-root and malformed actions
+  ---
+  duration_ms: 7.219848
+  type: 'test'
+  ...
+# Subtest: v6178 directory rechecks root authorization before returning results
+ok 6 - v6178 directory rechecks root authorization before returning results
+  ---
+  duration_ms: 4.423781
+  type: 'test'
+  ...
+# Subtest: v6178 persistent plan previews before award, resumes from storage, and completes verified course scan
+ok 7 - v6178 persistent plan previews before award, resumes from storage, and completes verified course scan
+  ---
+  duration_ms: 14.837456
+  type: 'test'
+  ...
+# Subtest: v6178 skip and cancellation do not award points, another root cannot access the job
+ok 8 - v6178 skip and cancellation do not award points, another root cannot access the job
+  ---
+  duration_ms: 6.37644
+  type: 'test'
+  ...
+# Subtest: v6178 concurrent approval is single winner, stale plan scope and invalid start rejected
+ok 9 - v6178 concurrent approval is single winner, stale plan scope and invalid start rejected
+  ---
+  duration_ms: 7.863312
+  type: 'test'
+  ...
+# Subtest: v6178 interrupted execution can recover only after lease expiry, no automatic award
+ok 10 - v6178 interrupted execution can recover only after lease expiry, no automatic award
+  ---
+  duration_ms: 7.850329
+  type: 'test'
+  ...
+# Subtest: v6178 expired job refuses approval and allows cancellation
+ok 11 - v6178 expired job refuses approval and allows cancellation
+  ---
+  duration_ms: 6.475351
+  type: 'test'
+  ...
+# Subtest: v6178 guard is rechecked inside the actual award transaction before writes
+ok 12 - v6178 guard is rechecked inside the actual award transaction before writes
+  ---
+  duration_ms: 4.277062
+  type: 'test'
+  ...
+# Subtest: v6178 plan checks updated evidence rather than blindly issuing previewed points
+ok 13 - v6178 plan checks updated evidence rather than blindly issuing previewed points
+  ---
+  duration_ms: 10.219394
+  type: 'test'
+  ...
+# Subtest: v6178 institution course directory rejects courses with invalid ancestry and supports sparse pages
+ok 14 - v6178 institution course directory rejects courses with invalid ancestry and supports sparse pages
+  ---
+  duration_ms: 6.08894
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 248.090394
+
+=== Delegation, report and plan unit tests ===
+TAP version 13
+# Subtest: plan preview excludes capacity-blocked and failed rows, marks partial and counts only eligible awards
+ok 1 - plan preview excludes capacity-blocked and failed rows, marks partial and counts only eligible awards
+  ---
+  duration_ms: 4.095451
+  type: 'test'
+  ...
+# Subtest: skipping a pending page records skip without claiming preview values
+ok 2 - skipping a pending page records skip without claiming preview values
+  ---
+  duration_ms: 0.688508
+  type: 'test'
+  ...
+# Subtest: report scope requires verified platform root and a known window
+ok 3 - report scope requires verified platform root and a known window
+  ---
+  duration_ms: 2.646035
+  type: 'test'
+  ...
+# Subtest: aggregation invalid counts are rejected and inconsistent partitions are not clamped
+ok 4 - aggregation invalid counts are rejected and inconsistent partitions are not clamped
+  ---
+  duration_ms: 2.086231
+  type: 'test'
+  ...
+# Subtest: full report isolates institutions and counts administrative backfill operations only
+ok 5 - full report isolates institutions and counts administrative backfill operations only
+  ---
+  duration_ms: 11.681965
+  type: 'test'
+  ...
+# Subtest: failing section is explicitly unavailable, others remain usable
+ok 6 - failing section is explicitly unavailable, others remain usable
+  ---
+  duration_ms: 1.728146
+  type: 'test'
+  ...
+# Subtest: unauthorized root or missing institution fails before aggregation
+ok 7 - unauthorized root or missing institution fails before aggregation
+  ---
+  duration_ms: 1.25671
+  type: 'test'
+  ...
+# Subtest: grant permits only aggregate report in the same institution, audit is written and root API remains protected
+ok 8 - grant permits only aggregate report in the same institution, audit is written and root API remains protected
+  ---
+  duration_ms: 8.681962
+  type: 'test'
+  ...
+# Subtest: expiry, revocation and stale concurrent revisions fail closed
+ok 9 - expiry, revocation and stale concurrent revisions fail closed
+  ---
+  duration_ms: 1.292801
+  type: 'test'
+  ...
+# Subtest: rejects a changed grant during aggregate execution, and revoked session before return
+ok 10 - rejects a changed grant during aggregate execution, and revoked session before return
+  ---
+  duration_ms: 2.855966
+  type: 'test'
+  ...
+# Subtest: only verified non-root admins in matching institution are eligible; malformed keys and self grants rejected
+ok 11 - only verified non-root admins in matching institution are eligible; malformed keys and self grants rejected
+  ---
+  duration_ms: 1.521351
+  type: 'test'
+  ...
+# Subtest: tampered delegation digest, wrong role and time before issuance are rejected
+ok 12 - tampered delegation digest, wrong role and time before issuance are rejected
+  ---
+  duration_ms: 0.744211
+  type: 'test'
+  ...
+# Subtest: callable wiring and direct Firestore denial
+ok 13 - callable wiring and direct Firestore denial
+  ---
+  duration_ms: 0.573671
+  type: 'test'
+  ...
+# Subtest: group and time window limits are enforced before any unauthorized aggregate query
+ok 14 - group and time window limits are enforced before any unauthorized aggregate query
+  ---
+  duration_ms: 1.793814
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 238.041974
+
+Note: 2 plan unit tests overlap. 26 distinct focused cases; 21 new in the full suite.

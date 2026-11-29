@@ -1,0 +1,460 @@
+TAP version 13
+# Subtest: course overview is private and empty activities do not imply completion
+ok 1 - course overview is private and empty activities do not imply completion
+  ---
+  duration_ms: 13.498776
+  type: 'test'
+  ...
+# Subtest: three published lessons are returned in bounded, nonoverlapping pages
+ok 2 - three published lessons are returned in bounded, nonoverlapping pages
+  ---
+  duration_ms: 10.644436
+  type: 'test'
+  ...
+# Subtest: only audited student formative evidence is counted and no answers leak
+ok 3 - only audited student formative evidence is counted and no answers leak
+  ---
+  duration_ms: 13.680064
+  type: 'test'
+  ...
+# Subtest: teacher report is published-workload only, and staff never receive student activity
+ok 4 - teacher report is published-workload only, and staff never receive student activity
+  ---
+  duration_ms: 4.573986
+  type: 'test'
+  ...
+# Subtest: bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+ok 5 - bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+  ---
+  duration_ms: 1.088718
+  type: 'test'
+  ...
+# Subtest: course ancestry, lesson unit and damaged activity audits fail closed
+ok 6 - course ancestry, lesson unit and damaged activity audits fail closed
+  ---
+  duration_ms: 4.621818
+  type: 'test'
+  ...
+# Subtest: independent page summaries reject forged pagination and do not claim full course
+ok 7 - independent page summaries reject forged pagination and do not claim full course
+  ---
+  duration_ms: 0.316728
+  type: 'test'
+  ...
+# Subtest: opt-in configured recognition uses audited activity and keeps legacy contract separate
+ok 8 - opt-in configured recognition uses audited activity and keeps legacy contract separate
+  ---
+  duration_ms: 5.399786
+  type: 'test'
+  ...
+# Subtest: v6161 historical audited participation preview and atomic claim across both kinds
+ok 9 - v6161 historical audited participation preview and atomic claim across both kinds
+  ---
+  duration_ms: 9.526243
+  type: 'test'
+  ...
+# Subtest: v6161 concurrent claims reject stale preview and do not double count
+ok 10 - v6161 concurrent claims reject stale preview and do not double count
+  ---
+  duration_ms: 9.408004
+  type: 'test'
+  ...
+# Subtest: v6161 wrong institution, role, course, and nonmember reject historical claim
+ok 11 - v6161 wrong institution, role, course, and nonmember reject historical claim
+  ---
+  duration_ms: 8.942534
+  type: 'test'
+  ...
+# Subtest: v6161 damaged source receipt rejects migration before writes
+ok 12 - v6161 damaged source receipt rejects migration before writes
+  ---
+  duration_ms: 3.595542
+  type: 'test'
+  ...
+# Subtest: v6161 policy change and failed transaction prevent stale or partial credit
+ok 13 - v6161 policy change and failed transaction prevent stale or partial credit
+  ---
+  duration_ms: 10.580607
+  type: 'test'
+  ...
+# Subtest: v6161 normal first-participation rewards are not granted again by migration
+ok 14 - v6161 normal first-participation rewards are not granted again by migration
+  ---
+  duration_ms: 3.558743
+  type: 'test'
+  ...
+# Subtest: v6163 local policy is used by verified training transactions and course progress while legacy score remains stable
+ok 15 - v6163 local policy is used by verified training transactions and course progress while legacy score remains stable
+  ---
+  duration_ms: 4.320263
+  type: 'test'
+  ...
+# Subtest: v6163 historical preview invalidated by local policy change and new receipts use exact local policy
+ok 16 - v6163 historical preview invalidated by local policy change and new receipts use exact local policy
+  ---
+  duration_ms: 6.439701
+  type: 'test'
+  ...
+# Subtest: internal certificate requires actual approved course and lessons, issues exactly once concurrently
+ok 17 - internal certificate requires actual approved course and lessons, issues exactly once concurrently
+  ---
+  duration_ms: 10.201513
+  type: 'test'
+  ...
+# Subtest: reject missing, revoked and corrupt course evidence
+ok 18 - reject missing, revoked and corrupt course evidence
+  ---
+  duration_ms: 2.088903
+  type: 'test'
+  ...
+# Subtest: reject stale lesson approval and course revision
+ok 19 - reject stale lesson approval and course revision
+  ---
+  duration_ms: 0.975927
+  type: 'test'
+  ...
+# Subtest: verification becomes stale when lesson or source changed
+ok 20 - verification becomes stale when lesson or source changed
+  ---
+  duration_ms: 11.410481
+  type: 'test'
+  ...
+# Subtest: verification requires claimant and institution and does not expose student uid
+ok 21 - verification requires claimant and institution and does not expose student uid
+  ---
+  duration_ms: 6.545915
+  type: 'test'
+  ...
+# Subtest: student list isolates certificates by uid and does not allow forged owner input
+ok 22 - student list isolates certificates by uid and does not allow forged owner input
+  ---
+  duration_ms: 2.037311
+  type: 'test'
+  ...
+# Subtest: root inspection and revocation, no reissue for same approval, revision conflict
+ok 23 - root inspection and revocation, no reissue for same approval, revision conflict
+  ---
+  duration_ms: 5.186534
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back certificate, link and revocation
+ok 24 - audit failure rolls back certificate, link and revocation
+  ---
+  duration_ms: 1.767185
+  type: 'test'
+  ...
+# Subtest: certificate tampering fails closed
+ok 25 - certificate tampering fails closed
+  ---
+  duration_ms: 2.117222
+  type: 'test'
+  ...
+# Subtest: student cannot issue for another institution or role; malformed code rejected
+ok 26 - student cannot issue for another institution or role; malformed code rejected
+  ---
+  duration_ms: 0.870907
+  type: 'test'
+  ...
+# Subtest: large course proof depends on both catalog and learner epochs
+ok 27 - large course proof depends on both catalog and learner epochs
+  ---
+  duration_ms: 36.028621
+  type: 'test'
+  ...
+# Subtest: new approval revision can issue new certificate, old remains stale
+ok 28 - new approval revision can issue new certificate, old remains stale
+  ---
+  duration_ms: 2.54772
+  type: 'test'
+  ...
+# Subtest: compound badge all versus any and detailed progress
+ok 29 - compound badge all versus any and detailed progress
+  ---
+  duration_ms: 2.954583
+  type: 'test'
+  ...
+# Subtest: reject duplicate conditions, unexpected icon, invalid color or incomplete compound
+ok 30 - reject duplicate conditions, unexpected icon, invalid color or incomplete compound
+  ---
+  duration_ms: 1.491185
+  type: 'test'
+  ...
+# Subtest: backup idempotence and preview current version, restore as new revision with provenance
+ok 31 - backup idempotence and preview current version, restore as new revision with provenance
+  ---
+  duration_ms: 5.065723
+  type: 'test'
+  ...
+# Subtest: backup integrity and institution isolation
+ok 32 - backup integrity and institution isolation
+  ---
+  duration_ms: 1.151735
+  type: 'test'
+  ...
+# Subtest: backup rejects student and atomically fails when audit cannot write
+ok 33 - backup rejects student and atomically fails when audit cannot write
+  ---
+  duration_ms: 0.956071
+  type: 'test'
+  ...
+# Subtest: backup list returns scoped summaries, no catalog until preview
+ok 34 - backup list returns scoped summaries, no catalog until preview
+  ---
+  duration_ms: 1.129475
+  type: 'test'
+  ...
+# Subtest: cleanup excludes current week and rechecks refreshed publication
+ok 35 - cleanup excludes current week and rechecks refreshed publication
+  ---
+  duration_ms: 0.327054
+  type: 'test'
+  ...
+# Subtest: cleanup bounds batches and never removes current institution snapshots
+ok 36 - cleanup bounds batches and never removes current institution snapshots
+  ---
+  duration_ms: 40.171135
+  type: 'test'
+  ...
+# Subtest: new collections denied directly and cleanup collection group index defined
+ok 37 - new collections denied directly and cleanup collection group index defined
+  ---
+  duration_ms: 0.801076
+  type: 'test'
+  ...
+# Subtest: v6160 grant contains no raw secret in database and verification does not reveal owner
+ok 38 - v6160 grant contains no raw secret in database and verification does not reveal owner
+  ---
+  duration_ms: 3.892639
+  type: 'test'
+  ...
+# Subtest: v6160 grant expiration is exclusive and invalid lifetime rejected
+ok 39 - v6160 grant expiration is exclusive and invalid lifetime rejected
+  ---
+  duration_ms: 1.323363
+  type: 'test'
+  ...
+# Subtest: v6160 grant owner isolation, revocation and idempotent retry
+ok 40 - v6160 grant owner isolation, revocation and idempotent retry
+  ---
+  duration_ms: 2.496335
+  type: 'test'
+  ...
+# Subtest: v6160 grants cannot be created by non-owner and honor certificate revocation and stale proof
+ok 41 - v6160 grants cannot be created by non-owner and honor certificate revocation and stale proof
+  ---
+  duration_ms: 2.342401
+  type: 'test'
+  ...
+# Subtest: v6160 grant list scoped to owner and no raw token; rollback on audit failure
+ok 42 - v6160 grant list scoped to owner and no raw token; rollback on audit failure
+  ---
+  duration_ms: 1.818763
+  type: 'test'
+  ...
+# Subtest: v6160 certificate registry is root-only and filters stored status
+ok 43 - v6160 certificate registry is root-only and filters stored status
+  ---
+  duration_ms: 1.060021
+  type: 'test'
+  ...
+# Subtest: v6160 history verifies original issuance and revocation receipts, not only latest
+ok 44 - v6160 history verifies original issuance and revocation receipts, not only latest
+  ---
+  duration_ms: 1.390256
+  type: 'test'
+  ...
+# Subtest: v6160 expired grant cleanup preserves certificate and active grants
+ok 45 - v6160 expired grant cleanup preserves certificate and active grants
+  ---
+  duration_ms: 1.232815
+  type: 'test'
+  ...
+# Subtest: v6160 expired grant sweep scoped to institution and retains other grants
+ok 46 - v6160 expired grant sweep scoped to institution and retains other grants
+  ---
+  duration_ms: 1.189828
+  type: 'test'
+  ...
+# Subtest: v6161 concurrent grant creation observes daily quota and rolls into next UTC day
+ok 47 - v6161 concurrent grant creation observes daily quota and rolls into next UTC day
+  ---
+  duration_ms: 10.44661
+  type: 'test'
+  ...
+# Subtest: v6161 all-grant revocation invalidates legacy and current grants, preserves new tokens and quota
+ok 48 - v6161 all-grant revocation invalidates legacy and current grants, preserves new tokens and quota
+  ---
+  duration_ms: 2.736998
+  type: 'test'
+  ...
+# Subtest: v6161 bulk revocation is private and rolls back when audit fails
+ok 49 - v6161 bulk revocation is private and rolls back when audit fails
+  ---
+  duration_ms: 2.525775
+  type: 'test'
+  ...
+# Subtest: v6162 policy defaults, scoped customization and revision history
+ok 50 - v6162 policy defaults, scoped customization and revision history
+  ---
+  duration_ms: 1.467538
+  type: 'test'
+  ...
+# Subtest: v6162 policy rejects unauthorized writes, malformed settings and audit failure
+ok 51 - v6162 policy rejects unauthorized writes, malformed settings and audit failure
+  ---
+  duration_ms: 0.98282
+  type: 'test'
+  ...
+# Subtest: v6162 lower daily quota and disable issuance preserve previously issued grants
+ok 52 - v6162 lower daily quota and disable issuance preserve previously issued grants
+  ---
+  duration_ms: 3.279192
+  type: 'test'
+  ...
+# Subtest: v6162 increased quota allows count above old default without invalidating controls
+ok 53 - v6162 increased quota allows count above old default without invalidating controls
+  ---
+  duration_ms: 7.255158
+  type: 'test'
+  ...
+# Subtest: v6162 share history tampering rejected and cross institution student reads denied
+ok 54 - v6162 share history tampering rejected and cross institution student reads denied
+  ---
+  duration_ms: 0.829028
+  type: 'test'
+  ...
+# Subtest: v6162 root incident response revokes prior grants without resetting quota or certificate
+ok 55 - v6162 root incident response revokes prior grants without resetting quota or certificate
+  ---
+  duration_ms: 3.770497
+  type: 'test'
+  ...
+# Subtest: v6162 root grant control denies non-root and foreign target; failure leaves token valid
+ok 56 - v6162 root grant control denies non-root and foreign target; failure leaves token valid
+  ---
+  duration_ms: 1.153941
+  type: 'test'
+  ...
+# Subtest: v6163 both verification modes deny disabled, moved, deleted or unverified certificate owner
+ok 57 - v6163 both verification modes deny disabled, moved, deleted or unverified certificate owner
+  ---
+  duration_ms: 1.350895
+  type: 'test'
+  ...
+# Subtest: institution policy inherits platform, override is independent and persists revisions
+ok 58 - institution policy inherits platform, override is independent and persists revisions
+  ---
+  duration_ms: 4.874213
+  type: 'test'
+  ...
+# Subtest: institution policy applied to actual wallet grant, subsequent changes do not reprice existing receipts
+ok 59 - institution policy applied to actual wallet grant, subsequent changes do not reprice existing receipts
+  ---
+  duration_ms: 4.702132
+  type: 'test'
+  ...
+# Subtest: institution policy rejects stale global and local digest, non-root and malformed values
+ok 60 - institution policy rejects stale global and local digest, non-root and malformed values
+  ---
+  duration_ms: 1.154187
+  type: 'test'
+  ...
+# Subtest: institution policy write rollback on failed audit and history integrity check
+ok 61 - institution policy write rollback on failed audit and history integrity check
+  ---
+  duration_ms: 0.850334
+  type: 'test'
+  ...
+# Subtest: bundle backup contains exactly three settings, no student information, deduplicates
+ok 62 - bundle backup contains exactly three settings, no student information, deduplicates
+  ---
+  duration_ms: 3.425216
+  type: 'test'
+  ...
+# Subtest: bundle restores three independent policies atomically as new revisions
+ok 63 - bundle restores three independent policies atomically as new revisions
+  ---
+  duration_ms: 6.216933
+  type: 'test'
+  ...
+# Subtest: bundle stale preview after global change cannot restore; no partial mutation
+ok 64 - bundle stale preview after global change cannot restore; no partial mutation
+  ---
+  duration_ms: 1.186475
+  type: 'test'
+  ...
+# Subtest: bundle restore rolls back all settings if final audit fails
+ok 65 - bundle restore rolls back all settings if final audit fails
+  ---
+  duration_ms: 1.994614
+  type: 'test'
+  ...
+# Subtest: bundle denies student and foreign institution, verifies checksum
+ok 66 - bundle denies student and foreign institution, verifies checksum
+  ---
+  duration_ms: 1.043256
+  type: 'test'
+  ...
+# Subtest: bundle inherited settings restore current platform inheritance, not frozen global points
+ok 67 - bundle inherited settings restore current platform inheritance, not frozen global points
+  ---
+  duration_ms: 2.211578
+  type: 'test'
+  ...
+# Subtest: award revocation request alone does not revoke; retries idempotent, independent approval revokes
+ok 68 - award revocation request alone does not revoke; retries idempotent, independent approval revokes
+  ---
+  duration_ms: 6.512874
+  type: 'test'
+  ...
+# Subtest: award request rejects bad hash, non-root, other pending requester and stale decision
+ok 69 - award request rejects bad hash, non-root, other pending requester and stale decision
+  ---
+  duration_ms: 2.070593
+  type: 'test'
+  ...
+# Subtest: award requester account must remain eligible for approval
+ok 70 - award requester account must remain eligible for approval
+  ---
+  duration_ms: 2.222142
+  type: 'test'
+  ...
+# Subtest: award rejection and requester cancellation preserve original and support a new request
+ok 71 - award rejection and requester cancellation preserve original and support a new request
+  ---
+  duration_ms: 5.295031
+  type: 'test'
+  ...
+# Subtest: award approval simultaneous requests result in one transition and one revocation
+ok 72 - award approval simultaneous requests result in one transition and one revocation
+  ---
+  duration_ms: 2.815786
+  type: 'test'
+  ...
+# Subtest: award approval transaction rolls back request transition and revocation if audit fails
+ok 73 - award approval transaction rolls back request transition and revocation if audit fails
+  ---
+  duration_ms: 2.26803
+  type: 'test'
+  ...
+# Subtest: award workflow isolated by institution, filtered and detects tampering
+ok 74 - award workflow isolated by institution, filtered and detects tampering
+  ---
+  duration_ms: 2.075213
+  type: 'test'
+  ...
+# Subtest: new collections denied directly and deprecated direct revoke callable cannot bypass approval
+ok 75 - new collections denied directly and deprecated direct revoke callable cannot bypass approval
+  ---
+  duration_ms: 0.763069
+  type: 'test'
+  ...
+1..75
+# tests 75
+# suites 0
+# pass 75
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 320.216043

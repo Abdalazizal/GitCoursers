@@ -1,0 +1,292 @@
+{
+  "base": "SHCA_V6.190_FULL.zip",
+  "base_sha256": "03b87aaedd667c6bd52ccaeada86eb8478fe550b7babaa62fd723cd18fe34b9f",
+  "version": "6.191.0+397",
+  "added": [
+    {
+      "path": "START_V6191_HERE_AR.md",
+      "sha256": "7a4d2f0323f1f6fba4033c44f79948db8d6636cc9e294608292d88f47f6c4221"
+    },
+    {
+      "path": "V6_191_ENGINEERING_REPORT_AR.md",
+      "sha256": "21853719d2419fc20969c599697a543c42469a97896b6fa129803e724bd3bb30"
+    },
+    {
+      "path": "backend/functions/institution_visual_profile_callable.cjs",
+      "sha256": "5445ade25c6a554e8d47243b57a553520b04f2221b47e9bc229f708c03a552d0"
+    },
+    {
+      "path": "backend/functions/institution_visual_profile_logic.cjs",
+      "sha256": "305d15c73459f89dd6e5c4835ea6cd2b82eb1bd79e7eed6fb06c03f91ee500a0"
+    },
+    {
+      "path": "backend/functions/institution_visual_profile_store.cjs",
+      "sha256": "684dafff948f6e0bc73fa884a1c9335aab53d67aeeb0f1a11ffb31605c35d1ea"
+    },
+    {
+      "path": "backend/functions/knowledge_private_callable_guard.cjs",
+      "sha256": "1ae6cbf7e710c146f3d7a91fad0bb198bc6a08be607f78552ade2dc7e8a24403"
+    },
+    {
+      "path": "backend/integration/v6191_visual_profile_rules.emulator.cjs",
+      "sha256": "2c8662020e502e999d296032947146d05e4299536ba1775bf853f8a59fecf5b1"
+    },
+    {
+      "path": "backend/scripts/recovery-replica/copy.cjs",
+      "sha256": "208a77be19efe20c17531ad4aee7942bd54730c805268e4a719ffb89c60b48e6"
+    },
+    {
+      "path": "backend/scripts/recovery-replica/paths.cjs",
+      "sha256": "cb97ac2950745a20aae23d9dff7f8b3dec2bf5dc93ca09d3cbe0649d2c0dd447"
+    },
+    {
+      "path": "backend/scripts/recovery-replica/plan.cjs",
+      "sha256": "9add377ca5af13f0a1376d2b368abab53f49373e4da3a264cb9863506847596f"
+    },
+    {
+      "path": "backend/scripts/recovery-replica/report.cjs",
+      "sha256": "5172370e32cfb659c96f3a96a9aad8c7b19b604a0dff771271d5197ed29061c5"
+    },
+    {
+      "path": "backend/scripts/recovery-replica/verify.cjs",
+      "sha256": "544856b41c50a9cb3083d9612b4a958725926ca3efcfc00dddb84e25ae044153"
+    },
+    {
+      "path": "backend/test/v6191_private_guard.test.cjs",
+      "sha256": "83a83fe635b16a857038da7850a36b20c9a2fb283f2018518edcbbe7ae6d2a93"
+    },
+    {
+      "path": "backend/test/v6191_private_transaction_guard.test.cjs",
+      "sha256": "88de580ba9dd0d31e6c6fbb1a37f749635a0c8dbe567c1d18ad63ff75d466f6a"
+    },
+    {
+      "path": "backend/test/v6191_replica_copy.test.cjs",
+      "sha256": "0cc80143368c2de96922b0a9e94ec17f616e5f32db530a16f8e1b802057f36c2"
+    },
+    {
+      "path": "backend/test/v6191_replica_paths.test.cjs",
+      "sha256": "8f7bd0de0bfe2a3d286c00a9825089bb7a0414ff035653d3440d09e5f5c212f4"
+    },
+    {
+      "path": "backend/test/v6191_replica_report.test.cjs",
+      "sha256": "b6891ef2c83ee6b114862abde59fc624612aaed86676bb1f946f77bbe2739da4"
+    },
+    {
+      "path": "backend/test/v6191_visual_profile_contract.test.cjs",
+      "sha256": "90a25060e4d02f9b9b6358e51babdaf59b4e990bf94c57ba89a2c55243955721"
+    },
+    {
+      "path": "backend/test/v6191_visual_profile_transactions.test.cjs",
+      "sha256": "6c99216f2b4376e8bc0c3612f1873ddaefba5dc169a00b1a3bc8272606345c0f"
+    },
+    {
+      "path": "lib/app/institution_visual_profile.dart",
+      "sha256": "f0ae3740a5c28d331f0e99f21f391d9b7f9efd66f83a4aa7f5de0daf8943b75b"
+    },
+    {
+      "path": "lib/app/institution_visual_profile_client.dart",
+      "sha256": "2b6e81641655cc34a1f65fad7791879b7d6878aa92300e51db8b9f8ed0affc8a"
+    },
+    {
+      "path": "lib/app/widgets/institution_visual_sync_card.dart",
+      "sha256": "97b95204a7785058dcc9450f928ee79c3719653d2792e78807b3714a3df9f416"
+    },
+    {
+      "path": "lib/core/administration/recovery_replica/replica_entry.dart",
+      "sha256": "b524ecf0a9982aa72ae4de29e0dfcf1246492ca0bf508bec4783eabb65163ca3"
+    },
+    {
+      "path": "lib/core/administration/recovery_replica/replica_report.dart",
+      "sha256": "e3e7570308ccc1a95fc0535feb7c4bd133225956a14fa98132379a89779a0620"
+    },
+    {
+      "path": "lib/core/knowledge/editor/template_layout.dart",
+      "sha256": "e1d3c91777f3c94f56759a8f1460db1b43280aa11e4d0e69670f48eb60746e2a"
+    },
+    {
+      "path": "lib/core/knowledge/sync_attempt_fence.dart",
+      "sha256": "8973e639eccd08a63e5ec230961e20409b64dc02212027183d43e7c6df6748b8"
+    },
+    {
+      "path": "lib/features/administration/foundation_recovery_replica_screen.dart",
+      "sha256": "047b903e42dfcfa4e9ff1845e72e07b0a83dae8dec552343a36674830c35af24"
+    },
+    {
+      "path": "lib/features/knowledge/widgets/template_layout_action.dart",
+      "sha256": "0890a545ca65eac332ffd19da76fa4f104e95dab29152dda7313aafa266f155b"
+    },
+    {
+      "path": "lib/features/knowledge/widgets/template_layout_dialog.dart",
+      "sha256": "56b23e2b6b3d88477f46e217eb605badcb80d71e07aab136e43f319e5c90a170"
+    },
+    {
+      "path": "test/v6191_replica_report_test.dart",
+      "sha256": "c38068c38add8e9127211e7e826cfd9baf318d9f06d881ff25f39ebfe4c30145"
+    },
+    {
+      "path": "test/v6191_snow_tokens_test.dart",
+      "sha256": "a356c9cee11f50f1dc4521f194a098b08af7ab93150f91019c7689af59604834"
+    },
+    {
+      "path": "test/v6191_sync_attempt_fence_test.dart",
+      "sha256": "872426e248e9b2028d00f8ce500782dc1d5fc5f22ef57f56d7392411a6e69b94"
+    },
+    {
+      "path": "test/v6191_template_layout_test.dart",
+      "sha256": "8ba2d5284de5156c41bcf04b4dc0232098c1761a078bde2dfdc1610dafa40138"
+    },
+    {
+      "path": "test/v6191_visual_local_transaction_test.dart",
+      "sha256": "ad93e6d96890874a83cb8dd528951f1e67d7bab8759a919c52642d4c35a302a4"
+    },
+    {
+      "path": "test/v6191_visual_profile_test.dart",
+      "sha256": "eac22d74c4b4e8d9b1bfd48085437e7b3ba4dc460574ef7480d4da3089117404"
+    },
+    {
+      "path": "tools/VERIFY_V6191_WINDOWS.ps1",
+      "sha256": "9defed9a5b2d0197d8499897859cd0674478ff99dbb5e4cf325deb20b1a386b6"
+    }
+  ],
+  "modified": [
+    {
+      "path": "backend/functions/index.cjs",
+      "old_sha256": "c552e3b5f4823b1df6e90f80531a48706407d9d6fe963ace9fe55b9dca847347",
+      "sha256": "10542f58f532d822a5e160bd6d1f0e3ce641d4cf6a95b6e791adb7fd638f3cdf"
+    },
+    {
+      "path": "backend/functions/knowledge_document_resolution_transaction.cjs",
+      "old_sha256": "778cf7a8234bbf05a9f21ac6723d825faa57c7afee0342638a3d52988f3c2217",
+      "sha256": "63b963f4c833df48171ee9f66a0eea5dfca5dc67ee255463591b47af43380177"
+    },
+    {
+      "path": "backend/functions/knowledge_preferences.cjs",
+      "old_sha256": "1eead8ae3b77c4183cee1b3be1b9e6b1008c7de59a5cb5d052b1efe54aec89a7",
+      "sha256": "3ae8e97f68f01683237faedf17372342971a7ded70dc038ec101e2bba5b1ff86"
+    },
+    {
+      "path": "backend/functions/knowledge_snapshot.cjs",
+      "old_sha256": "fb6c968c572707bcc35c2abfb88d150f9263e2eec2a6fb65e82cf25640e326cf",
+      "sha256": "6943aa5ad01ed26cc6f321cf64e50dcc6ad01a8350ee67ec940262b79e9523e2"
+    },
+    {
+      "path": "backend/functions/knowledge_sync_transactions.cjs",
+      "old_sha256": "823349f54bdf201ed54648467c6796d937f6a97a4bdf3e99539ea74e17af166e",
+      "sha256": "7caca0f72661e842ad8f5b1e49317ce89f0f56d304e0800207d3588819c3db42"
+    },
+    {
+      "path": "backend/package.json",
+      "old_sha256": "ec84bbeb63a66823541565214c9921dde2a50faa5e2bbaff4170b34058ba45b8",
+      "sha256": "b4418d09e246b2a20196f5ba2eeb724bc61626018434473649af9563b0aae6cd"
+    },
+    {
+      "path": "backend/scripts/institution-recovery.cjs",
+      "old_sha256": "9219f8cf28956d4d4471d259af369dd3f12c6e2ac434818105e4d4b97890b885",
+      "sha256": "d72adeb372b271c34c81606ee71f120e8710b12b3c5d27f441fd3ce665a05802"
+    },
+    {
+      "path": "firestore.rules",
+      "old_sha256": "fb55d5c2a4b67e4c7c1548a1ce3998528b78f9d586e259754cdc03a03b67c2f7",
+      "sha256": "023970cdb7764f666b167b80706965c86c3d07c349e7cf3c8488cac799cdf336"
+    },
+    {
+      "path": "lib/app/appearance.dart",
+      "old_sha256": "6e0816d253500d9c00929c44b33f9f616161e0bc4c360c38529fba2b9b7b3025",
+      "sha256": "8a0c0cb9a6b114b8d14b0b52ba6aed28e9b3f29b618ef9b21ebdc65b953fe74a"
+    },
+    {
+      "path": "lib/core/knowledge/knowledge_document_sync_coordinator.dart",
+      "old_sha256": "d1261865641dc282f9231bfbeabf326af78e97e5babd87da5419d4227698bd1b",
+      "sha256": "62d55ac9482737d335144a73309340f4445101fea04f068254253377227b1953"
+    },
+    {
+      "path": "lib/core/knowledge/knowledge_preferences_coordinator.dart",
+      "old_sha256": "8abc00f74079bb80e709d25ab4417ebfac94f0a1e280575450622365e9fcf788",
+      "sha256": "73c1102292dec60bf8c28525dd12e6040ec156634bf6cc2aa78d37ed32f3596f"
+    },
+    {
+      "path": "lib/core/storage/local_store.dart",
+      "old_sha256": "b560ec0c054d7e8b65e3676de5cd14748d30ff93bfc47ae233cecf7a231c233d",
+      "sha256": "8a0f3d90d04719ff012f3ca15d3722c77a9e5a4f325843880af5f9079ab615a3"
+    },
+    {
+      "path": "lib/features/academy/academy_competencies_screen.dart",
+      "old_sha256": "6b7939c1a35db49ae7c518db48179dcacd8d76f9251c4071984b80436807093f",
+      "sha256": "5ca712498440198ec4e1affdd5d3c8921c9c4ddd0a80a92639f452baebd4cc2f"
+    },
+    {
+      "path": "lib/features/academy/academy_competency_cohort_rate_screen.dart",
+      "old_sha256": "bc465212f1e93b993b7d9534413a07e058bfef2de436b50e28f26fa0c8c5726f",
+      "sha256": "bb18c78036b5ae53a314dc2b228489844d19e899bf93d1138c375b5eef184f95"
+    },
+    {
+      "path": "lib/features/academy/academy_competency_evidence_screen.dart",
+      "old_sha256": "9797eb0e8803a39a608e230dfcf2d183f764cd67114d69b7702f00ef26b9212a",
+      "sha256": "a2b2183538fc9db6173fccbd8d4e155d0b3fc470dbf781404957e4c80011cfdb"
+    },
+    {
+      "path": "lib/features/academy/academy_competency_history_screen.dart",
+      "old_sha256": "08709ac1c7dd75527fc4390e8ff81cbcfa80c165d78261b0571b80fc7163de3e",
+      "sha256": "ef9379eff476927494f4dc89448409980d083e3b40bc97df6516d9c3b3b2240a"
+    },
+    {
+      "path": "lib/features/academy/academy_course_directory_screen.dart",
+      "old_sha256": "fa84b80ea311dcde4466afb2004e39f8bc1ddb03061496efd4f6d3f2b60af3ae",
+      "sha256": "fb00b5ed95dc762f48f486e12a8ea30ce9ddac088224ceadf681ca016a98ff13"
+    },
+    {
+      "path": "lib/features/academy/academy_course_progress_screen.dart",
+      "old_sha256": "3775fd0f32201f51b556313c6fd9d673eebd406025102a5b8a53fac9a7b5f0c1",
+      "sha256": "324db8ce195a42affa6664dfc21393b02c6acf5e7faf928631397257fc19a3a8"
+    },
+    {
+      "path": "lib/features/academy/academy_learning_activity_screen.dart",
+      "old_sha256": "caecae251f10b609dc461e0fde68d2cc9f5366544190fa6c1e0f6da9d2b38eeb",
+      "sha256": "72df9b3afc9b4b61a164fe53a14eea209ac7680bb3601ef0bae75b14d47cb40d"
+    },
+    {
+      "path": "lib/features/academy/academy_lesson_directory_screen.dart",
+      "old_sha256": "603214104bac89c53a6a4c2361215abe1c364e94d46782ffa4196dca4376a863",
+      "sha256": "4e823add1d81c634588e9cab024b25a192220f0dd4d5d0b03c9f69c3260d080d"
+    },
+    {
+      "path": "lib/features/academy/academy_program_admissions_screen.dart",
+      "old_sha256": "dc44962b80da253fca4d75da94724f0ede176b617f637ecdf861134afa1e2706",
+      "sha256": "865eb1b49cb6a5c33615e05d16f76eb89bb23b10a678e6cb8aeb601119cbdba2"
+    },
+    {
+      "path": "lib/features/academy/academy_program_week_screen.dart",
+      "old_sha256": "c47a6ee33238664a504cc90728100be108320decbdd5b57f5c77edac243edf86",
+      "sha256": "9e8056a17746cee7cea380f1d5c14ce9c6642b1e955d1d14662892570a281861"
+    },
+    {
+      "path": "lib/features/academy/widgets/academy_program_visual_identity.dart",
+      "old_sha256": "0d9c30c281c8f6d40b8b19f7c903621ac3335150735e98d1f49fbe58ef3544c3",
+      "sha256": "a7c10b318af30ecbe70721ff03b3e2888cd0c3a840f7ae28e5194c3443b1578d"
+    },
+    {
+      "path": "lib/features/administration/foundation_recovery_operations_screen.dart",
+      "old_sha256": "7ede9766052b5743eaf221fd32663a3b52ce8b8306987f74441b4454ee60b368",
+      "sha256": "31307c83758453ac0e94f5bd7e51e53716f6943e153b65ece871e841eb9513b9"
+    },
+    {
+      "path": "lib/features/knowledge/knowledge_studio_screen.dart",
+      "old_sha256": "9cb374315f105d33acaa95fd1db34a965733d7d30099513002514f4bfdf35f2f",
+      "sha256": "9420bde46b0d5511d0cdaa055aee0e713c42aa9b58d4b56288f88fc37d1a03f4"
+    },
+    {
+      "path": "pubspec.yaml",
+      "old_sha256": "04f0e0e938dd15c1d05ceb45e7adb3205f61325eaf3e75b9a3026ee84bb82b66",
+      "sha256": "ad8d713854372bd5c01eec3b4dd05740c647a4a166226536bdec5b054f839968"
+    }
+  ],
+  "deleted": [],
+  "counts": {
+    "implementation_added_including_tool": 34,
+    "source_test_added": 33,
+    "existing_modified_including_rules_config": 26,
+    "all_added_excluding_manifest": 36,
+    "all_files_including_manifest": 5745
+  },
+  "notes": "Manifest excludes its own hash. Reports and test logs are not implementation."
+}

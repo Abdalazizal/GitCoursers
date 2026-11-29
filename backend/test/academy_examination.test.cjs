@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const E=require('../functions/academy_examination_logic.cjs');
+const input=()=>({institutionId:'org1',departmentId:'dep1',examId:'exam1',cohortId:'cohort1',courseId:'course1',title:'اختبار الفصل',resourceId:'room1',startAt:'2026-12-01T09:00:00Z',endAt:'2026-12-01T10:00:00Z',proctorUids:['staff1'],passPoints:5,outcomeIds:['out1'],questions:[{id:'q1',kind:'multiple_choice',stem:'السؤال الأول',points:10,options:['A','B'],outcomeIds:['out1']} ]});
+const teacher={uid:'staff1',token:{institutionId:'org1',role:'teacher'}};
+const admin={uid:'manager2',token:{institutionId:'org1',role:'manager'}};
+test('create and independent approval',()=>{const d=E.saveDraft(teacher,{...input(),expectedRevision:0});assert.equal(d.status,'draft');const s=E.decide(teacher,d,'submit',1);const a=E.decide(admin,s,'approve',2);assert.equal(a.status,'approved');assert.equal(E.gradePolicy(a,{q1:5}).passed,true)});
+test('self approval is rejected',()=>{let d=E.saveDraft({...teacher,token:{institutionId:'org1',role:'admin'}},{...input(),expectedRevision:0});d=E.decide({...teacher,token:{institutionId:'org1',role:'admin'}},d,'submit',1);assert.throws(()=>E.decide({...teacher,token:{institutionId:'org1',role:'admin'}},d,'approve',2),/separation_of_duties/)});
+test('reject overlap in room, cohort and proctor',()=>{const e=E.buildExam(input());assert.equal(E.conflicts(e,[{...e,examId:'exam2'}]).length,1);assert.equal(E.conflicts(e,[{...e,examId:'exam2',status:'cancelled'}]).length,0)});
+test('question bank and outcome coverage enforced',()=>{assert.throws(()=>E.buildExam({...input(),questions:[{...input().questions[0],outcomeIds:['missing']}]}),/unknown_outcome/);assert.throws(()=>E.buildExam({...input(),questions:[...input().questions,...input().questions]}),/duplicate_question/)});
+test('unapproved exam cannot grade',()=>{assert.throws(()=>E.gradePolicy({...E.buildExam(input()),status:'draft'},{q1:5}),/unapproved_exam/)});
+test('reject marks beyond question maximum',()=>{assert.throws(()=>E.gradePolicy({...E.buildExam(input()),status:'approved'},{q1:11}),/invalid_mark/)});
+test('revision conflict blocks overwrite',()=>{const d=E.saveDraft(teacher,{...input(),expectedRevision:0});assert.throws(()=>E.saveDraft(teacher,{...input(),expectedRevision:0},d),/revision_conflict/)});
+test('cancel approved exam requires reason',()=>{let d=E.saveDraft(teacher,{...input(),expectedRevision:0});d=E.decide(teacher,d,'submit',1);d=E.decide(admin,d,'approve',2);assert.throws(()=>E.decide(admin,d,'cancel',3,''),/invalid_text/);assert.equal(E.decide(admin,d,'cancel',3,'إلغاء رسمي').status,'cancelled')});

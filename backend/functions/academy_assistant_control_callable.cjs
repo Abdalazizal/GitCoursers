@@ -1,0 +1,21 @@
+'use strict';
+const {onCall,HttpsError}=require('firebase-functions/v2/https');
+const {getFirestore,FieldValue}=require('firebase-admin/firestore');
+const {verifyLiveAuth}=require('./academy_foundation_live_auth.cjs');
+const {requireInstitutionSession}=require('./academy_institution_live_session.cjs');
+const {assertTrustedIdentity}=require('./academy_training_assignments_logic.cjs');
+const P=require('./academy_assistant_policy.cjs');
+const U=require('./academy_assistant_usage.cjs');
+const T=require('./academy_learning_hall_assistant_transaction.cjs');
+function call(fn,admin=false){return onCall({region:'us-central1',enforceAppCheck:true,maxInstances:5,timeoutSeconds:60},async req=>{try{if(admin)await verifyLiveAuth(req.auth);else assertTrustedIdentity(await requireInstitutionSession(req.auth),req.auth,req.data?.institutionId);return await fn({db:getFirestore(),auth:req.auth,input:req.data,timestamp:()=>FieldValue.serverTimestamp(),revalidate:async()=>{if(admin)await verifyLiveAuth(req.auth);else assertTrustedIdentity(await requireInstitutionSession(req.auth),req.auth,req.data?.institutionId);}});}catch(e){const m=String(e?.message||'');throw new HttpsError(m==='permission_denied'||m.startsWith('foundation_')||m==='assistant_disabled_by_policy'?'permission-denied':m.endsWith('daily_limit')?'resource-exhausted':'failed-precondition',/^(invalid_assistant_|assistant_)[a-z_]+$/.test(m)?m:'assistant_operation_failed');}});}
+exports.foundationAssistantPolicy=call(a=>P.get({...a,admin:true}),true);
+exports.foundationSaveAssistantPolicy=call(P.save,true);
+exports.foundationAssistantPolicyHistory=call(P.history,true);
+exports.foundationRestoreAssistantPolicy=call(a=>P.save({...a,restore:true}),true);
+exports.foundationAssistantUsage=call(U.read,true);
+exports.academyAssistantPolicy=call(P.get);
+exports.academyLearningHallSourceSearch=call(a=>T.runLearningHallAssistant({...a,local:true}));
+const Q=require('./academy_assistant_quota_status.cjs');
+const Retention=require('./academy_assistant_retention.cjs');
+exports.academyAssistantQuotaStatus=call(Q.read);
+exports.foundationAssistantRetention=call(Retention.run,true);

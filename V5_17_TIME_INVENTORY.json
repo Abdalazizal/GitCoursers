@@ -1,0 +1,147 @@
+[
+  {
+    "file": "lib/features/home/performance_indicators_screen.dart",
+    "line": 90,
+    "code": "final date = await showDatePicker(context: context,"
+  },
+  {
+    "file": "lib/features/home/performance_indicators_screen.dart",
+    "line": 94,
+    "code": "final time = await horizonShowTimePicker(context: context,"
+  },
+  {
+    "file": "lib/features/home/progress_tracking_screen.dart",
+    "line": 55,
+    "code": "final date = await showDatePicker(context: context,"
+  },
+  {
+    "file": "lib/features/home/progress_tracking_screen.dart",
+    "line": 58,
+    "code": "final time = await horizonShowTimePicker(context: context,"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 1294,
+    "code": "now.subtract(const Duration(hours: 2)), now.add(const Duration(days: 30)));"
+  },
+  {
+    "file": "lib/features/home/home_alerts_screen.dart",
+    "line": 63,
+    "code": "now.subtract(const Duration(hours: 2)), now.add(const Duration(days: 30)));"
+  },
+  {
+    "file": "lib/features/home/home_alerts_screen.dart",
+    "line": 80,
+    "code": "final until = await HorizonDateTimeControl.pick(context, initial: DateTime.now().add(const Duration(hours: 2)), firstDate: DateTime.now(), lastDate: DateTime.now().add(co"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 234,
+    "code": "final time = await horizonShowTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(original));"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 336,
+    "code": "? DateTime.now().add(const Duration(hours: 1))"
+  },
+  {
+    "file": "lib/features/notifications/notification_center.dart",
+    "line": 60,
+    "code": "now.subtract(const Duration(hours: 24)), maxCount: 80);"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 52,
+    "code": "await LocalReminders.instance.sync(RecurringSessions.expand(sessions, DateTime.now().subtract(const Duration(hours: 2)), DateTime.now().add(const Duration(days: 30))), en"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 192,
+    "code": "final selected = await horizonShowTimePicker(context: context,"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 193,
+    "code": "initialTime: TimeOfDay(hour: current ~/ 60, minute: current % 60));"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 207,
+    "code": "var start = StudyPlanner.parseTime(old['startsAt']) ?? DateTime.now().add(const Duration(hours: 1));"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 227,
+    "code": "final time = await horizonShowTimePicker(context: ctx, initialTime: TimeOfDay.fromDateTime(start));"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 317,
+    "code": "final time = await horizonShowTimePicker(context: ctx, initialTime: TimeOfDay.fromDateTime(start));"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 376,
+    "code": "final notificationOccurrences = RecurringSessions.expand(sessions, now.subtract(const Duration(hours: 2)), now.add(const Duration(days: 30)));"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 436,
+    "code": "final picked = await horizonShowTimePicker(context: context, initialTime: TimeOfDay("
+  },
+  {
+    "file": "lib/features/home/widgets/academic_appointments_hub.dart",
+    "line": 560,
+    "code": "var end = source == null ? start.add(const Duration(hours: 1))"
+  },
+  {
+    "file": "lib/features/home/widgets/academic_appointments_hub.dart",
+    "line": 586,
+    "code": "final day = await showDatePicker(context: ctx, initialDate: start,"
+  },
+  {
+    "file": "lib/features/home/widgets/academic_appointments_hub.dart",
+    "line": 589,
+    "code": "final time = await horizonShowTimePicker(context: ctx, initialTime: TimeOfDay.fromDateTime(start));"
+  },
+  {
+    "file": "lib/features/home/widgets/academic_appointments_hub.dart",
+    "line": 595,
+    "code": "final day = await showDatePicker(context: ctx, initialDate: end,"
+  },
+  {
+    "file": "lib/features/home/widgets/academic_appointments_hub.dart",
+    "line": 598,
+    "code": "final time = await horizonShowTimePicker(context: ctx, initialTime: TimeOfDay.fromDateTime(end));"
+  },
+  {
+    "file": "lib/features/home/widgets/day_plan_design.dart",
+    "line": 13,
+    "code": "return showDatePicker("
+  },
+  {
+    "file": "lib/app/widgets/horizon_motion_list.dart",
+    "line": 271,
+    "code": "Future<TimeOfDay?> horizonShowTimePicker({required BuildContext context,"
+  },
+  {
+    "file": "lib/app/widgets/horizon_datetime_control.dart",
+    "line": 14,
+    "code": "final date = await showDatePicker(context: context,"
+  },
+  {
+    "file": "lib/app/widgets/horizon_datetime_control.dart",
+    "line": 18,
+    "code": "final time = await horizonShowTimePicker(context: context,"
+  },
+  {
+    "file": "lib/core/learning/performance_learning_evidence.dart",
+    "line": 99,
+    "code": "{'completedAt': start.add(const Duration(hours: 1)).toIso8601String(), 'grading': 'objective_auto', 'percent': 40, 'bySubject': {'Math': 40}},"
+  },
+  {
+    "file": "lib/core/learning/performance_learning_evidence.dart",
+    "line": 100,
+    "code": "{'completedAt': start.add(const Duration(hours: 2)).toIso8601String(), 'grading': 'objective_auto', 'percent': 60, 'bySubject': {'Math': 60}},"
+  }
+]

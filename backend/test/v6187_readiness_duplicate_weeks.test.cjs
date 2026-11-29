@@ -1,0 +1,2 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),F=require('./fixtures/readiness.cjs'),{audit}=require('../functions/institution_readiness/audit.cjs');
+test('duplicate composite week identities cannot produce a ready report',()=>{const d=F.data(),row={id:'w1',revision:1,courseId:'course',weekId:'week',unitId:'u',lessonIds:['lesson'],previousWeekId:null,mode:'active',order:1};d.weeks=[row,{...row,id:'w2'}];const r=audit(d);A.equal(r.ready,false);A.equal(r.byCode.duplicate_week_identity,1);});

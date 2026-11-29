@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily SHCA backup cycle independent of login
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+Unit=shca-enterprise-recovery.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,13 @@
+'use strict';
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {summarize}=require('../functions/academy_learning_hall_cohort_analytics_logic.cjs');
+const hash='a'.repeat(64),ids=['s1','s2','s3','s4','s5'];
+const record=(over={})=>({ownerUid:'s1',lessonId:'lesson1',cohortId:'cohort1',assetSha256:hash,scope:'unverified_private_playback',checkpoint:{studentId:'s1',lessonId:'lesson1',assetSha256:hash,positionMs:50,durationMs:100,updatedAtMs:100},...over});
+const run=(records)=>summarize({enrolledStudentIds:ids,playbackRecords:records,lessonId:'lesson1',cohortId:'cohort1',assetSha256:hash});
+test('verified cohort and asset are aggregated',()=>assert.equal(run([record()]).startedStudents,1));
+test('other cohort is rejected',()=>assert.throws(()=>run([record({cohortId:'cohort2'})]),/invalid_playback_record/));
+test('other asset is rejected',()=>assert.throws(()=>run([record({assetSha256:'b'.repeat(64)})]),/invalid_playback_record/));
+test('checkpoint asset mismatch is rejected',()=>assert.throws(()=>run([record({checkpoint:{...record().checkpoint,assetSha256:'b'.repeat(64)}})]),/invalid_playback_record/));
+test('invalid requested asset digest is rejected',()=>assert.throws(()=>summarize({enrolledStudentIds:ids,playbackRecords:[],lessonId:'lesson1',assetSha256:'fake'}),/invalid_analytics_input/));
+test('future timestamps rejected',()=>assert.throws(()=>run([record({checkpoint:{...record().checkpoint,updatedAtMs:Date.now()+600000}})]),/future_playback_timestamp/));
+test('privacy suppression still enforced',()=>assert.equal(summarize({enrolledStudentIds:ids.slice(0,4),playbackRecords:[],lessonId:'lesson1',cohortId:'cohort1',assetSha256:hash}).suppressed,true));

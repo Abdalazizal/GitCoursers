@@ -1,0 +1,25 @@
+PASS version
+PASS nine image-matched themes
+PASS old designs retained
+PASS live theme miniature preview
+PASS wave canvas shared across sections
+PASS color scheme drives hero waves
+PASS lab banner hooked to real workspace
+PASS lab values from local store
+PASS lab state respects storage revision
+PASS lab chart uses counted outcomes
+PASS small phones fallback
+PASS corrupt read does not fabricate statistics
+PASS tests authored
+PASS all nine references included
+PASS reference limitations documented
+PASS relative Dart imports resolve
+PASS delimiter balance lib/app/appearance.dart
+PASS delimiter balance lib/app/widgets/horizon_surfaces.dart
+PASS delimiter balance lib/features/labs/lab_workspace_screen.dart
+PASS delimiter balance lib/features/labs/lab_overview_banner.dart
+PASS delimiter balance test/reference_visual_v385_test.dart
+STATIC RESULTS 21 / 21 (not Dart analysis or widget execution)
+
+Legacy V3.84 gate: 32/33; its only mismatch is the literal V3.84 pubspec version, now V3.85.
+Flutter SDK/Dart unavailable: analyze/test/build NOT RUN.

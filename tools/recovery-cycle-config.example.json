@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "institutionId": "SCHOOL_ID",
+  "sourceProject": "your-firebase-project",
+  "primaryDirectory": "D:\\SHCA\\primary",
+  "replicaDirectory": "E:\\SHCA\\replica",
+  "reportDirectory": "D:\\SHCA\\reports",
+  "keep": 3,
+  "days": 90
+}

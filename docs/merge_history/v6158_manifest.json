@@ -1,0 +1,54 @@
+{
+  "base": "SHCA_V6157.zip",
+  "base_sha256": "1b259f1460ba399aafebb5e491f690f8663a673bbcd7c6ad526fc644ff8d0ff4",
+  "base_files": 4867,
+  "modified": {
+    "backend/functions/academy_foundation_incident_search.cjs": {
+      "before": "639a23d048c01b594586ca797b3fbcfd13dac0dc1e2633e9f09287923c299cb6",
+      "after": "b3d0a11335bdfd7b10abd9ca96e173e439b435f7e928b24a498459b8adf55255"
+    },
+    "backend/functions/index.cjs": {
+      "before": "61e20add1683c5e483b3a624705c6d09e37982574179b695eac98ac55b3dde12",
+      "after": "698d0e0d05dd92e5b6f1f5b4a7242a62f1020456c047d17d696443686b4e80d1"
+    },
+    "firestore.indexes.json": {
+      "before": "9ab47e5a0e1de32a259d5d3fe8249079a92834ba84c462a836292bc1712e38e0",
+      "after": "9072d0eaee3c019f8c4767544ec674c303e7d90663f1c1d1ce544311bd6cd11e"
+    },
+    "firestore.rules": {
+      "before": "822237dac5067153a0bfcd56d35c105351743a2a6473836839910ff0e9660a76",
+      "after": "55a3e82fcffab9427270c1e11a0a1ea945c9c6edb96faa99728645cd41832533"
+    },
+    "lib/features/academy/academy_participation_wallet_screen.dart": {
+      "before": "82c3a4768f83735f203df90cf696a13443bb25a180c1ce6ccab8c78908f4c750",
+      "after": "3a983505ffef419c25e5422e392f250acf436be134bac340ace25e3a3b6fc4c6"
+    },
+    "lib/features/administration/foundation_incidents_screen.dart": {
+      "before": "7ffd9b453aa9a48b4baec2d1d4d12c6cb8905105c017b2a36d47f791af0a5231",
+      "after": "c0b9dc088d11c3ed4ba4fae6117cfcbb0c9b73b2c085223258f8a35533398bb3"
+    },
+    "lib/features/administration/foundation_operations_console.dart": {
+      "before": "d8b3974e65360cf3a0424201aafe77299eba1c326fc18f3f90ede914ef1ef125",
+      "after": "e53c4e44dbae55a32491471d3bd3ece1e3f010bb1f5e48ad973b2e17b7a04393"
+    },
+    "pubspec.yaml": {
+      "before": "6626b16e527321446eed8aed0f93207f5d26612572a7474f0214ca436493bfb8",
+      "after": "dcde98af88a1aac16af25e14cdc7a90b494af84929e2826bfb16fe0ebec7edb0"
+    }
+  },
+  "unchanged_count": 4859,
+  "new_files": [
+    "backend/functions/academy_recognition_catalog.cjs",
+    "backend/functions/academy_recognition_catalog_callable.cjs",
+    "backend/test/phase_9_10_v6158.test.cjs",
+    "lib/features/academy/academy_recognition_screen.dart",
+    "lib/features/administration/foundation_recognition_catalog_screen.dart",
+    "docs/merge_history/v6158_replaced_originals.zip",
+    "V6_158_ENGINEERING_REPORT_AR.md",
+    "docs/merge_history/v6158_manifest.json",
+    "docs/verification/v6_158/full_tests.log",
+    "docs/verification/v6_158/focused_tests.log",
+    "docs/verification/v6_158/backend_check.log"
+  ],
+  "removed": []
+}

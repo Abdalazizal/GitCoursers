@@ -1,0 +1,21 @@
+'use strict';
+const M=require('./manifest.cjs'),E=require('./stage-crypto.cjs'),{digest}=require('../../functions/institution_readiness/digest.cjs');
+const COLLECTION='shca_recovery_staging',ROWS='shca_recovery_rows_v1',CHUNK_BYTES=4*1024*1024;
+function chunks(records){const result=[];let part=[],bytes=0;for(const r of records){const n=Buffer.byteLength(JSON.stringify(r));if(part.length>=20||bytes+n>CHUNK_BYTES){result.push(part);part=[];bytes=0;}part.push(r);bytes+=n;}if(part.length)result.push(part);return result;}
+function guard(m,target,confirmation){M.project(target);if(target===m.sourceProject||confirmation!==`STAGE:${target}:${m.institutionId}`)throw Error('recovery_target_not_isolated');}
+function same(actual,expected){return actual&&expected&&Object.keys(actual).length===Object.keys(expected).length&&Object.keys(expected).every(k=>actual[k]===expected[k]);}
+const rowId=r=>digest([r.section,r.id]);
+function rowMeta(r){return {section:r.section,recordId:r.id,fingerprint:digest(r)};}
+const aad=(fp,r)=>JSON.stringify([M.FORMAT,fp,r.section,r.id,digest(r)]);
+function docValue(r,key,fp){return {...rowMeta(r),...E.seal(key,JSON.stringify(r.value),aad(fp,r))};}
+function matches(actual,r,key,fp){if(!actual||Object.keys(actual).length!==6||!Object.entries(rowMeta(r)).every(([k,v])=>actual[k]===v))return false;try{return E.open(key,actual,aad(fp,r))===JSON.stringify(r.value);}catch{return false;}}
+function validHeader(value,header){return value&&typeof value.salt==='string'&&/^[a-f0-9]{32}$/.test(value.salt)&&typeof value.keyCheck==='string'&&/^[a-f0-9]{64}$/.test(value.keyCheck)&&['staging','verified'].some(status=>same(value,{...header,status,salt:value.salt,keyCheck:value.keyCheck}));}
+async function stage({db,m,inst,types,target,confirmation,password}){guard(m,target,confirmation);const summary=M.validate(m,inst,types),fp=summary.fingerprint,root=db.collection(COLLECTION).doc(fp),header={format:M.FORMAT,sourceProject:m.sourceProject,targetProject:target,institutionId:inst,fingerprint:fp,count:summary.records};
+ const salt=E.salt(),initialKey=E.key(password,salt);let saved;try{saved=await db.runTransaction(async tx=>{const snap=await tx.get(root);if(!snap.exists){const value={...header,salt,keyCheck:E.check(initialKey,fp),status:'staging'};tx.create(root,value);return value;}const value=snap.data();if(!validHeader(value,header))throw Error('recovery_stage_header_conflict');return value;});}finally{initialKey.fill(0);}
+ const key=E.key(password,saved.salt);try{if(E.check(key,fp)!==saved.keyCheck)throw Error('recovery_stage_password_mismatch');
+ const checkHeader=head=>{const v=head.data();if(!validHeader(v,header)||v.salt!==saved.salt||v.keyCheck!==saved.keyCheck)throw Error('recovery_stage_header_conflict');return v;};
+ let written=0;for(const part of chunks(m.records)){written+=await db.runTransaction(async tx=>{const head=checkHeader(await tx.get(root));const refs=part.map(r=>root.collection(ROWS).doc(rowId(r))),snaps=await Promise.all(refs.map(r=>tx.get(r)));let n=0;for(let i=0;i<part.length;i++){if(snaps[i].exists){if(!matches(snaps[i].data(),part[i],key,fp))throw Error('recovery_stage_record_conflict');}else{if(head.status==='verified')throw Error('recovery_stage_verified_missing');tx.create(refs[i],docValue(part[i],key,fp));n++;}}return n;});}
+ // Re-read every encrypted record, including unexpected additions, before marking verified.
+ await db.runTransaction(async tx=>{const head=checkHeader(await tx.get(root));const expected=new Map(m.records.map(r=>[rowId(r),r]));let cursor=null,count=0;for(;;){let q=root.collection(ROWS).orderBy('__name__');if(cursor!==null)q=q.startAfter(cursor);const page=await tx.get(q.limit(100));for(const d of page.docs){if(!expected.has(d.id)||!matches(d.data(),expected.get(d.id),key,fp))throw Error('recovery_stage_verification_failed');expected.delete(d.id);count++;}if(page.size<100)break;const next=page.docs.at(-1).id;if(cursor===next)throw Error('recovery_cursor_stalled');cursor=next;}if(expected.size||count!==summary.records)throw Error('recovery_stage_verification_failed');if(head.status!=='verified')tx.update(root,{status:'verified'});});
+ return {...summary,targetProject:target,stageId:fp,created:written,status:'verified',operationalWrites:0};}finally{key.fill(0);}}
+module.exports={stage,chunks,guard,COLLECTION,ROWS};

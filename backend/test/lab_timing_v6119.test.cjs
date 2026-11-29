@@ -1,0 +1,12 @@
+const {test}=require('node:test');const a=require('node:assert/strict');const L=require('../functions/lab_institution_logic.cjs');
+const d={title:'x',description:'x',steps:['x'],criteria:[{title:'x',points:100}],timeSeconds:2,attemptLimit:1};const draft=L.design(d,'t'),lab=L.publish(draft,'t'),active=L.start(lab,'s',0,null,1000),payload={labId:'x',text:'x'};
+test('deadline seconds',()=>a.equal(active.deadline,3000));
+test('resume same deadline',()=>a.deepEqual(L.start(lab,'s',0,active,2000),active));
+test('late submission denied',()=>a.throws(()=>L.timedSubmit(lab,'s',payload,0,active,3001)));
+test('missing session denied',()=>a.throws(()=>L.timedSubmit(lab,'s',payload,0,null,2000)));
+test('elapsed recorded',()=>a.equal(L.timedSubmit(lab,'s',payload,0,active,2500).elapsedSeconds,1));
+test('attempt cap at start',()=>a.throws(()=>L.start(lab,'s',1,null,1000)));
+test('draft update CAS',()=>a.equal(L.update(draft,'t',{...d,expectedRevision:1}).revision,2));
+test('published immutable',()=>a.throws(()=>L.update(lab,'t',{...d,expectedRevision:2})));
+test('stale draft denied',()=>a.throws(()=>L.update(draft,'t',{...d,expectedRevision:0})));
+test('expired session cannot reset clock',()=>a.throws(()=>L.start(lab,'s',0,active,4000)));

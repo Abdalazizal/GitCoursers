@@ -1,0 +1,5 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),Q=require('../functions/academy_enterprise_report_query.cjs');
+const root={uid:'root',token:{email_verified:true,platformRoot:true}},now=1800000000000;
+test('report scope requires verified platform root and a known window',()=>{assert.throws(()=>Q.request({uid:'student',token:{email_verified:true}}, {institutionId:'instA',days:30},now),/root_required/);assert.throws(()=>Q.request(root,{institutionId:'instA',days:365},now));assert.throws(()=>Q.request(root,{institutionId:'__reserved__',days:7},now));assert.throws(()=>Q.request(root,{institutionId:'instA',days:30,studentUid:'victim'},now));assert.equal(Q.request(root,{institutionId:'instA',days:7},now).fromMs,now-604800000);});
+test('aggregation invalid counts are rejected and inconsistent partitions are not clamped',async()=>{for(const count of [-1,1.5,Infinity,undefined,'7'])await assert.rejects(Q.count({count:()=>({get:async()=>({data:()=>({count})})})}));assert.deepEqual(Q.partition(8,[2,3]),{unclassified:3,inconsistent:false});assert.deepEqual(Q.partition(4,[2,3]),{unclassified:null,inconsistent:true});});

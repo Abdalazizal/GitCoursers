@@ -1,0 +1,4 @@
+'use strict';
+const L=require('./knowledge_snapshot_logic.cjs'),R=require('./knowledge_document_resolution.cjs');
+async function resolve({db,ref,data,timestamp,authorize=async()=>{}}){return db.runTransaction(async tx=>{const s=await tx.get(ref),current=s.exists?s.data():null,p=R.commit(current,data);if(p.unchanged)return {revision:p.revision,payload:p.payload,summary:p.summary,unchanged:true};const next=L.nextSnapshot(current,L.validateSnapshot({payload:p.payload,expectedRevision:p.revision}));await authorize();if(current){tx.set(ref.collection('history').doc(String(current.revision)),current);if(current.revision>10)tx.delete(ref.collection('history').doc(String(current.revision-10)));}tx.set(ref,{...next,updatedAt:timestamp()});return {revision:next.revision,payload:p.payload,summary:p.summary,unchanged:false};});}
+module.exports={resolve};

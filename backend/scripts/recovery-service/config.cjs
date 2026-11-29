@@ -1,0 +1,5 @@
+'use strict';
+const path=require('node:path'),IO=require('../institution-media-backup/io.cjs'),C=require('../recovery-bundle-cycle/config.cjs'),{inside}=require('../recovery-bundle-stage/location.cjs');
+function readText(file,max){if(typeof file!=='string'||!path.isAbsolute(file))throw Error('recovery_service_absolute_path_required');return new TextDecoder('utf-8',{fatal:true}).decode(IO.read(IO.root(path.dirname(file)),path.basename(file),max)).replace(/\r?\n$/,'');}
+function prepare(configFile,approvalFile,storageRoot){const root=IO.root(storageRoot),config=C.load(configFile),plan=C.preview(config);for(const key of ['workDirectory','primaryDirectory','replicaDirectory','reportDirectory'])if(config[key]===root||!inside(root,config[key]))throw Error('recovery_service_storage_outside_root');if(approvalFile!==null){const approved=readText(approvalFile,128);if(approved!==plan.approval)throw Error('recovery_bundle_cycle_stale_approval');}return {...plan,storageRoot:root};}
+module.exports={prepare,readText};

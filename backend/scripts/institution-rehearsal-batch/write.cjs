@@ -1,0 +1,4 @@
+'use strict';
+const {sections}=require('../../functions/institution_readiness/registry.cjs'),V=require('../institution-rehearsal/firestore-values.cjs'),{header,parse}=require('./checkpoint.cjs');
+async function writeBatch(db,root,report,batches,types,target,index){return db.runTransaction(async tx=>{const snap=await tx.get(root);if(!snap.exists)throw Error('recovery_batch_checkpoint_missing');const h=parse(snap.data(),report,target);if(h.completed!==index||h.status!=='in_progress')throw Error('recovery_batch_checkpoint_changed');const refs=batches[index].map(r=>root.collection(sections[r.section].collection).doc(r.id));for(const ref of refs){if((await tx.get(ref)).exists)throw Error('recovery_batch_target_conflict');}for(let i=0;i<refs.length;i++)tx.create(refs[i],V.decode(batches[index][i],types));tx.update(root,header(report,target,index+1));return refs.length;});}
+module.exports={writeBatch};

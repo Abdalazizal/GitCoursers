@@ -1,0 +1,3 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),C=require('../scripts/recovery-inventory/contract.cjs');const fp='a'.repeat(64),name=d=>`academic-${d}-${fp}.shcaenc`;
+test('inventory names require canonical UTC calendar date and fingerprint',()=>{A.equal(C.parse(name('2024-02-29')).fingerprint,fp);for(const d of ['2026-02-29','2026-04-31','2026-13-01','2026-1-01'])A.equal(C.parse(name(d)),null);A.equal(C.parse('academic-2026-01-01-X.shcaenc'),null);});
+test('retention policy bounds prevent zero copies or unbounded values',()=>{A.deepEqual(C.policy(2,30),{keep:2,days:30});for(const args of [[1,30],[101,30],[2,0],[2,3651],[2.5,30]])A.throws(()=>C.policy(...args),/policy/);});

@@ -1,0 +1,35 @@
+digraph SH {
+  graph [fontname="DejaVu Sans", rankdir=LR, label="Smart Horizons V3.62 — implemented modules and boundaries", labelloc="t", fontsize=20, pad=0.2];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#edf5ff", color="#356da8"];
+  edge [fontname="DejaVu Sans", color="#486581"];
+  User [label="Student / Local Editor"];
+  Client [label="Flutter client\nWeb + Android"];
+  subgraph cluster_app {
+    label="On-device / Browser context"; color="#9cc0e3"; style="rounded,dashed";
+    Registry [label="Section Registry\n15 main / 134 child routes"];
+    Academy [label="Academy Curriculum\n9 node types + prerequisites\nreview workflow + search"];
+    Lab [label="Science Labs\nnetwork / motion / linear"];
+    Quizzes [label="Objective Quizzes"];
+    Home [label="Home and Appearance Studio"];
+    Local [label="Hive local persistence\nJSON per collection", fillcolor="#e0ffef", color="#269977"];
+    Client -> Registry;
+    Registry -> Academy;
+    Registry -> Lab;
+    Registry -> Quizzes;
+    Registry -> Home;
+    Academy -> Local;
+    Lab -> Local;
+    Quizzes -> Local;
+    Home -> Local;
+  }
+  User -> Client;
+  subgraph cluster_external {
+    label="OPTIONAL remote integration"; color="#e6ad66"; style="rounded,dashed";
+    FirebaseAuth [label="Firebase Auth"];
+    Firestore [label="Firestore backup doc\nRules required"];
+    FirebaseAuth -> Firestore;
+  }
+  Client -> FirebaseAuth [style=dashed,label="if configured"];
+  Client -> Firestore [style=dashed,label="user-confirmed backup"];
+  Missing [label="Not implemented\nenterprise API/AI/OCR/WhatsApp",fillcolor="#f9e2e2",color="#bd6262"];
+}

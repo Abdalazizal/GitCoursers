@@ -1,0 +1,3 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),C=require('../functions/academy_recommendation_walk_contract.cjs'),F=require('./helpers/recommendation_walk_fixture.cjs');
+test('walk input requires student scope and strict CAS fields',()=>{const req={institutionId:'instA',action:'start',jobId:null,expectedRevision:0};a.equal(C.request(F.auth,req).institutionId,'instA');for(const r of [{...req,expectedRevision:1},{...req,studentUid:'another'},{...req,institutionId:'instB'},{...req,jobId:'wrong'},{...req,action:'constructor'}])a.throws(()=>C.request(F.auth,r));a.throws(()=>C.request({...F.auth,token:{...F.auth.token,role:'admin'}},req));});

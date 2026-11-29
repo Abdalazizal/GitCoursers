@@ -1,0 +1,16 @@
+'use strict';
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {runRetention}=require('../functions/academy_learning_hall_retention_executor.cjs');
+const policy={category:'private_journal',retentionDays:30,legalHold:false,deleteAfterExpiry:true,policyVersion:1};
+const request={institutionId:'school',category:'private_journal',mode:'dry_run',limit:10};
+const old={institutionId:'school',category:'private_journal',updatedAtMs:0,version:'v1'};
+function fixture({record=old,auditFails=false,approval=true,deleteResult=true}={}){const calls=[];return {calls,adapter:{async listCandidates(){return [{id:'one'}]},async readCurrent(){return record},async verifyApproval(){return approval},async appendAudit(x){calls.push(['audit',x]);if(auditFails)throw Error('audit_failed');return {id:'audit1'}},async deleteIfVersion(x){calls.push(['delete',x]);return deleteResult}}};}
+test('dry run never deletes or audits',async()=>{const f=fixture();const r=await runRetention({request,policy,adapter:f.adapter,nowMs:40*86400000});assert.equal(r.eligible,1);assert.equal(r.deleted,0);assert.equal(f.calls.length,0)});
+test('execute requires explicit approval',async()=>{const f=fixture();await assert.rejects(runRetention({request:{...request,mode:'execute'},policy,adapter:f.adapter,nowMs:40*86400000}),/approval/);assert.equal(f.calls.length,0)});
+test('audit is durable before conditional delete',async()=>{const f=fixture();const r=await runRetention({request:{...request,mode:'execute',approvalId:'approved'},policy,adapter:f.adapter,nowMs:40*86400000});assert.equal(r.deleted,1);assert.deepEqual(f.calls.map(x=>x[0]),['audit','delete']);assert.equal(f.calls[1][1].auditReceiptId,'audit1')});
+test('failed audit prevents deletion',async()=>{const f=fixture({auditFails:true});await assert.rejects(runRetention({request:{...request,mode:'execute',approvalId:'approved'},policy,adapter:f.adapter,nowMs:40*86400000}),/audit_failed/);assert.equal(f.calls.length,1)});
+test('legal hold always retains',async()=>{const f=fixture({record:{...old,legalHold:true}});const r=await runRetention({request:{...request,mode:'execute',approvalId:'approved'},policy,adapter:f.adapter,nowMs:40*86400000});assert.equal(r.retained,1);assert.equal(f.calls.length,0)});
+test('invalid approval blocks deletion',async()=>{const f=fixture({approval:false});await assert.rejects(runRetention({request:{...request,mode:'execute',approvalId:'approved'},policy,adapter:f.adapter,nowMs:40*86400000}),/approval_invalid/)});
+test('version conflict counted without claiming deletion',async()=>{const f=fixture({deleteResult:false});const r=await runRetention({request:{...request,mode:'execute',approvalId:'approved'},policy,adapter:f.adapter,nowMs:40*86400000});assert.equal(r.conflicts,1);assert.equal(r.deleted,0)});
+test('reject duplicate candidates',async()=>{const f=fixture();f.adapter.listCandidates=async()=>[{id:'one'},{id:'one'}];await assert.rejects(runRetention({request,policy,adapter:f.adapter,nowMs:40*86400000}),/candidates_invalid/)});
+test('reject cross-tenant record',async()=>{const f=fixture({record:{...old,institutionId:'other'}});const r=await runRetention({request,policy,adapter:f.adapter,nowMs:40*86400000});assert.equal(r.review,1);assert.equal(r.eligible,0)});

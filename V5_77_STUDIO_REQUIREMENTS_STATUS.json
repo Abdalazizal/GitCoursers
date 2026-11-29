@@ -1,0 +1,484 @@
+{
+  "version": "V5.77",
+  "basedOn": "V5.76",
+  "scope": "student-home-card-studio",
+  "statusCounts": {
+    "codePresent": 42,
+    "inProgress": 10,
+    "blocked": 4,
+    "needsDecision": 0
+  },
+  "productionApproved": false,
+  "approvedRequirementCount": 0,
+  "nodeTestEvidence": {
+    "passed": 61,
+    "failed": 0,
+    "testedBackendModules": [
+      "verified-records",
+      "official-import-transaction",
+      "role-change-journal",
+      "metrics-health",
+      "media-integrity",
+      "role-policy"
+    ]
+  },
+  "runtimeEvidence": {
+    "flutterAnalyze": null,
+    "flutterTests": null,
+    "androidBuild": null,
+    "webBuild": null,
+    "firebaseEmulator": null,
+    "firebaseDeployed": false,
+    "realDevices": null
+  },
+  "requirements": [
+    {
+      "id": "ST-01",
+      "title": "منشئ بطاقات ديناميكي مع مكونات متعددة",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/home_dynamic_cards.dart'",
+      "acceptancePending": "'تحليل Flutter واختبار إنشاء/تعديل/حفظ البطاقة وإعادة التشغيل.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-02",
+      "title": "المكونات والرسوم والمؤشرات من بيانات محلية",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/features/home/home_module_screen.dart'",
+      "acceptancePending": "'اختبار صحة مصادر البيانات وعرض المكونات بجميع مقاسات الشاشة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-03",
+      "title": "ترتيب مستقل بالسحب للهاتف واللوحي والحاسوب",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/home_dynamic_cards.dart'",
+      "acceptancePending": "'اختبار حفظ الترتيب عبر الإغلاق مع حماية البطاقات المقفلة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-04",
+      "title": "المجموعات والمفضلة والقفل والإجراءات الجماعية",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/features/home/home_layout_editor_screen.dart'",
+      "acceptancePending": "'اختبارات عمليات المجموعة، والتراجع، والتعارض، وحفظ البيانات.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-05",
+      "title": "النسخ الاحتياطي واستيراد إعدادات التصميم",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/features/home/home_layout_editor_screen.dart'",
+      "acceptancePending": "'اختبار round-trip لنسخة صحيحة ورفض ملف غير مدعوم.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-06",
+      "title": "جدولة الظهور وقواعد سياق التعلم",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/home_dynamic_cards.dart'",
+      "acceptancePending": "'اختبارات التوقيت والتاريخ والتوقيت الليلي وحالات اختفاء البيانات.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-07",
+      "title": "تخصيص الهوية والألوان والتدرجات والتباين",
+      "state": "inProgress",
+      "sourceEvidence": "'studio_appearance_engine.dart + studio_accessibility_audit.dart (فحص ساكن لا يمثل شهادة WCAG)'",
+      "acceptancePending": "'فحص تباين WCAG لكل مكون في الوضعين الفاتح والداكن.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-08",
+      "title": "تخطيط شبكي مرن حسب مقاس الجهاز",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/features/home/home_module_screen.dart'",
+      "acceptancePending": "'اختبارات عرض أبعاد وأحجام حقيقية بدون overflow.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-09",
+      "title": "تموضع حر مطلق للمكونات مع قيود التخطيط",
+      "state": "inProgress",
+      "sourceEvidence": "'studio_component_canvas.dart + canvas_view.dart (تموضع نسبي داخل البطاقة، لم يكتمل المحرر المطلق للمنصة)'",
+      "acceptancePending": "'تصميم وإثبات تخطيط حر آمن من تداخل العناصر؛ الترتيب وحده لا يكفي.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-10",
+      "title": "إضافة صور وملفات ووسائط محلية إلى البطاقة",
+      "state": "inProgress",
+      "sourceEvidence": "'studio_card_media.dart + studio_remote_media.dart (محلي وسحابي حتى 30MiB؛ البث الكبير خارج النطاق الحالي)'",
+      "acceptancePending": "'تخزين محلي آمن واختبارات الاستيراد والحذف والمسارات والنسخ الاحتياطي.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-11",
+      "title": "ربط البطاقات بمصادر بيانات حية موثوقة",
+      "state": "inProgress",
+      "sourceEvidence": "'studio_cloud_metrics.dart + backend/functions/index.cjs + verified_records.cjs (مولد البيانات وبرنامج الاستيراد موجودان ولم يُنشرا)'",
+      "acceptancePending": "'اشتراك بيانات موثق مع تحديثات وتطبيع وحدود الصلاحيات.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-12",
+      "title": "صلاحيات الطالب والمعلم والمدير في الخادم",
+      "state": "blocked",
+      "sourceEvidence": "'firestore.rules + studio_role_policy.dart (تحتاج نشر القواعد وتوفير custom claims آمنة)'",
+      "acceptancePending": "'هوية موثوقة وسياسات قواعد بيانات واختبارات رفض الوصول.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-13",
+      "title": "اختبارات Flutter وتحليل الكود والبناء Android/Web",
+      "state": "blocked",
+      "sourceEvidence": "'.github/workflows/studio_v577_quality.yml + tools/verify_v577_release.py؛ يحتاج تشغيل Flutter'",
+      "acceptancePending": "'flutter analyze ثم flutter test ثم build web وAPK واختبارات الأجهزة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-14",
+      "title": "إطلاق إنتاجي مع سجلات تدقيق وأدلة قبول",
+      "state": "inProgress",
+      "sourceEvidence": "'اعتمد المستخدم سياسة القرار: إنجاز القسم أولًا دون قبول غير مختبر، ولا نشر بلا تحقق'",
+      "acceptancePending": "'تحديد جهة الاعتماد وسجل نتائج الاختبارات وسياسة إطلاق الإنتاج.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-15",
+      "title": "مساحة إحداثيات متجاوبة لا تسمح بتداخل البطاقات",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_free_canvas.dart + lib/features/home/widgets/studio_free_canvas_board.dart'",
+      "acceptancePending": "'اختبار السحب وتعديل الأبعاد على الهاتف واللوحي والحاسوب، دون أي overflow.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-16",
+      "title": "استيراد صور PNG/JPEG صغيرة للعمل بلا إنترنت",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_card_media.dart + lib/features/home/home_layout_editor_screen.dart'",
+      "acceptancePending": "'اختبار اختيار الصور الفعلي، حدود الحجم، عرض الصورة، وحفظها بعد إعادة التشغيل.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-17",
+      "title": "مؤشرات إضافية من بيانات الطالب المحلية",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/home_dynamic_cards.dart + lib/features/home/home_module_screen.dart'",
+      "acceptancePending": "'مطابقة القيم الظاهرة مع مهام الطالب وتقييماته، واختبار عدم وجود بيانات.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-18",
+      "title": "هويات ألوان متسقة وخلفيات مستقلة للمكونات",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_appearance_engine.dart + lib/features/home/home_module_screen.dart'",
+      "acceptancePending": "'فحص تباين واجهة النصوص يدويًا وتقنيًا عبر أوضاع الجهاز وإمكانية الوصول.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-19",
+      "title": "تصدير واستيراد بيانات التموضع عبر نسخة التصميم",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/features/home/home_layout_editor_screen.dart + lib/core/home/home_hub.dart'",
+      "acceptancePending": "'اختبار round-trip والحماية من نسخ JSON الخاطئة دون تغيير بيانات الدراسة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-20",
+      "title": "حدود التخزين الآمن للصور المضمنة والتكرار",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_card_media.dart'",
+      "acceptancePending": "'اختبار حدود 96KiB/صورة و2MiB إجمالًا عند الإضافة والتكرار والاستيراد.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-21",
+      "title": "فحص محلي لمخاطر التباين والصور والمواضع والتصاميم",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_design_diagnostics.dart + lib/features/home/home_layout_editor_screen.dart'",
+      "acceptancePending": "'تشغيل الاختبارات وفحص تحذيرات التصميم والتصحيح الاختياري عمليًا.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-22",
+      "title": "نقاط استعادة محلية دائمة للتصميم مع مقارنة قبل الإرجاع",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_design_versions.dart + lib/core/home/home_hub.dart'",
+      "acceptancePending": "'اختبارات الحفظ والعودة بعد إعادة تشغيل التطبيق وحالة امتلاء السعة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-23",
+      "title": "مجموعات تعليمية جاهزة متعددة البطاقات بإضافة ذرية",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_template_collections.dart'",
+      "acceptancePending": "'اختبار كل مجموعة والتحقق من عدم تغيير بطاقات الطالب السابقة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-24",
+      "title": "نسخ ولصق المكونات المرئية بين البطاقات بأمان",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_component_transfer.dart'",
+      "acceptancePending": "'اختبارات حدود المكونات والصور والقفل أثناء النسخ واللصق.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-25",
+      "title": "تنظيم تخطيط الأجهزة مع تثبيت البطاقات المقفلة",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_canvas_organizer.dart'",
+      "acceptancePending": "'اختبارات التعارضات والسحب والتراجع وتثبيت مواضع المقفلة على الأجهزة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-26",
+      "title": "نسخ مشفرة خارج الجهاز ومزامنة النسخ بين الأجهزة",
+      "state": "inProgress",
+      "sourceEvidence": "'studio_encrypted_design_backup.dart + studio_design_sync.dart (دمج آمن يدوي متاح، مزامنة خلفية غير مكتملة)'",
+      "acceptancePending": "'هوية وصلاحيات ونسخ مشفرة واختبارات تعارض واسترجاع على أجهزة حقيقية.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-27",
+      "title": "تخطيط متجاوب حقيقي للمكونات داخل البطاقة مع مساحة مستقلة",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_component_layout.dart + lib/features/home/widgets/studio_component_layout_view.dart'",
+      "acceptancePending": "'تشغيل اختبارات العرض على الهاتف واللوحي والويب مع حالات النص الطويل والصور.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-28",
+      "title": "إظهار وإخفاء المكونات وتخصيص عرض كل مكون",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/home_dynamic_cards.dart + lib/features/home/home_layout_editor_screen.dart'",
+      "acceptancePending": "'تحقق من الحفظ وإعادة فتح المحرر ومن عدم إخفاء مكونات أخرى خطأً.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-29",
+      "title": "نقل واستيراد التصاميم بإصدار مُتحقق منه ومقارنة قبل التطبيق",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_design_transfer.dart + lib/features/home/home_layout_editor_screen.dart'",
+      "acceptancePending": "'اختبار سلامة الفحص ورفض البيانات التالفة والتوافق مع V1 وحماية بيانات الدراسة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-30",
+      "title": "سياسات التعديل الجماعي مع معاينة وتثبيت البطاقات المقفلة",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_bulk_policy.dart + lib/features/home/home_layout_editor_screen.dart'",
+      "acceptancePending": "'اختبار عدم تعديل المقفلة وذرية الحفظ والنتيجة الصفرية والتراجع.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-31",
+      "title": "تموضع مكونات مستقل بالسحب وتغيير المقاس لكل جهاز",
+      "state": "codePresent",
+      "sourceEvidence": "'studio_component_canvas.dart + studio_component_canvas_view.dart + home_layout_editor_screen.dart'",
+      "acceptancePending": "'تشغيل واجهة السحب على الأجهزة الثلاثة واختبار تناسق الحفظ والاستعادة وإعادة الترتيب.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-32",
+      "title": "فهرس وسائط محلي بفحص بصمة ومحتوى وقيود السعة",
+      "state": "codePresent",
+      "sourceEvidence": "'studio_media_library.dart + home_layout_editor_screen.dart'",
+      "acceptancePending": "'تشغيل اختبارات الاستيراد والحذف والفساد وقياس استهلاك الذاكرة؛ البث الكبير ما زال مفتوحًا.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-33",
+      "title": "مؤشرات مؤسسية من مستند سحابي مقيّد بمالك الحساب",
+      "state": "inProgress",
+      "sourceEvidence": "'studio_cloud_metrics.dart + studio_cloud_metric_tile.dart + backend/functions/index.cjs'",
+      "acceptancePending": "'نشر خدمة إنتاج المؤشرات في الخادم واختبار المصادقة والاستماع والفشل والحالات القديمة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-34",
+      "title": "نسخة تصميم مشفرة AES-GCM سحابية بمفتاح مشتق من كلمة سر",
+      "state": "codePresent",
+      "sourceEvidence": "'studio_encrypted_design_backup.dart + firestore.rules + editor controls'",
+      "acceptancePending": "'تشغيل التشفير والاسترجاع متعدد الأجهزة وفشل كلمة سر خاطئة ونشر قواعد Firestore.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-35",
+      "title": "سياسات وصول مؤسسية للأدوار بإنكار افتراضي",
+      "state": "codePresent",
+      "sourceEvidence": "'studio_role_policy.dart + firestore.rules (تحتاج نشر وصلاحيات custom claims من خادم موثوق)'",
+      "acceptancePending": "'إعداد خادم منح الادوار واختبارات Firebase Emulator لرفض الطالب ومنع التلاعب بالمالك.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-36",
+      "title": "فحص نصوص البطاقات والتباين وأوصاف الصور ومناطق لمس",
+      "state": "codePresent",
+      "sourceEvidence": "'studio_accessibility_audit.dart + studio_design_diagnostics.dart'",
+      "acceptancePending": "'اختبار شاشات قارئ الشاشة ونسب التباين وتكبير النص على Android والويب.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-37",
+      "title": "بوابة اختبارات تشغيل ومراجعة آلية مع CI",
+      "state": "codePresent",
+      "sourceEvidence": "'.github/workflows/studio_v574_quality.yml + tools/verify_studio_v574.sh'",
+      "acceptancePending": "'تشغيل workflow فعليًا بنجاح وإرفاق السجلات وملفات APK/Web الناتجة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-38",
+      "title": "مكتبة تخزين سحابي منفصلة عن Hive حتى 30 ميجابايت للملف",
+      "state": "codePresent",
+      "sourceEvidence": "'studio_remote_media.dart + storage.rules + firestore.rules + home_layout_editor_screen.dart'",
+      "acceptancePending": "'نشر القواعد وتجربة الرفع/الرفض/الحذف وقيود الحساب والحجم على Android/Web.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-39",
+      "title": "تشغيل الصوت والفيديو وصور السحابة داخل مكونات البطاقات",
+      "state": "codePresent",
+      "sourceEvidence": "'studio_remote_media_player.dart + home_module_screen.dart + home_dynamic_cards.dart'",
+      "acceptancePending": "'اختبارات فيديو MP4 وصوت MP3/WAV عبر Android وChrome مع إيقاف التشغيل وتسرب الروابط.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-40",
+      "title": "نشر مجاميع المؤشرات عبر وظائف خادم موثوقة عند تحديث البيانات",
+      "state": "inProgress",
+      "sourceEvidence": "'backend/functions/index.cjs + metrics_logic.cjs + verified_records.cjs (إنتاج البيانات يتطلب سجل مدرسة رسميًا)'",
+      "acceptancePending": "'ربط السجلات الحقيقية بالخادم واختبارات Cloud Functions/Firestore ومراقبة التحديث والفشل.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-41",
+      "title": "منح أدوار الطالب والمعلم والمدير من بيئة إدارية موثوقة",
+      "state": "inProgress",
+      "sourceEvidence": "'backend/scripts/set-role.cjs + firestore.rules (الأدوار تتطلب تهيئة خادم)'",
+      "acceptancePending": "'اعتماد الإجراء الإداري ونشره واختبارات قواعد Firebase Emulator وتبديل الأدوار.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-42",
+      "title": "منع الكتابة المتعارضة لنسخة التصميم بين جهازين",
+      "state": "codePresent",
+      "sourceEvidence": "'studio_encrypted_design_backup.dart + home_layout_editor_screen.dart + firestore.rules'",
+      "acceptancePending": "'رفع متزامن من جهازين واختبار رفض الكتابة بإصدار قديم واستعادة النسخة المشفرة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-43",
+      "title": "قواعد وصول مستقلة لملفات الوسائط مع بصمة نوع وحجم ومالك",
+      "state": "codePresent",
+      "sourceEvidence": "'storage.rules + firestore.rules + firebase.json'",
+      "acceptancePending": "'اختبارات Firebase Storage Emulator للمستخدم والطالب الآخر وتلاعب الحجم ونوع الملف.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-44",
+      "title": "ترحيل بيانات المؤسسة الموثقة من ملف رسمي بمراجعة واعتماد",
+      "state": "codePresent",
+      "sourceEvidence": "'backend/functions/verified_records.cjs + backend/scripts/import-verified-records.cjs'",
+      "acceptancePending": "'اختبار رفض البيانات المزورة، واستيراد مصدر رسمي بتوقيع ومراجعة وخادم موثوق.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-45",
+      "title": "تدقيق سلامة مكتبة الوسائط السحابية دون حذف تلقائي",
+      "state": "codePresent",
+      "sourceEvidence": "'backend/functions/media_integrity.cjs + backend/scripts/audit-media.cjs'",
+      "acceptancePending": "'فحص جرد Storage/Firestore الحقيقي من حساب موثوق؛ التحقق من الأيتام وتطابق الحجم والبصمة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-46",
+      "title": "تنظيم حر ومحاذاة المكونات مع منع التداخل",
+      "state": "codePresent",
+      "sourceEvidence": "'studio_component_canvas.dart + home_layout_editor_screen.dart'",
+      "acceptancePending": "'اختبارات واجهة السحب والحفظ والمواضع على هاتف/لوحي/ويب.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-47",
+      "title": "قوالب عالية التباين مع فحص طرفي التدرجات",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_appearance_engine.dart'",
+      "acceptancePending": "'اختبار فحص التباين وتكبير النص وقارئات الشاشة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-48",
+      "title": "رفض تلقائي لتزوير السجلات المؤسسية قبل نشر المؤشرات",
+      "state": "codePresent",
+      "sourceEvidence": "'backend/test/verified_records.test.cjs + Firestore write denial rules'",
+      "acceptancePending": "'اجتياز اختبارات Node وEmulator وإثبات صلاحية المدخلات من النظام الإداري الرسمي.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-49",
+      "title": "جسر نشر فعلي إلى Firebase مع أسرار محمية وسجل اعتماد",
+      "state": "blocked",
+      "sourceEvidence": "'backend/scripts/import-verified-records.cjs + firebase.json'",
+      "acceptancePending": "'بيئة Firebase فعلية، حساب إدارة مفوض، ميزانية ونشر ناجح واختبارات أمن.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-50",
+      "title": "اعتماد تشغيلي Android/Web وFirebase على أجهزة حقيقية",
+      "state": "blocked",
+      "sourceEvidence": "'backend/test + test/v577_design_sync_test.dart + CI'",
+      "acceptancePending": "'flutter analyze/test وWeb/APK وFirebase emulator واختبارات الأجهزة وسجلات النجاح.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-51",
+      "title": "دمج آمن ثلاثي الاتجاهات لتغييرات تصميم جهازين",
+      "state": "codePresent",
+      "sourceEvidence": "'lib/core/home/studio_design_sync.dart + home_layout_editor_screen.dart'",
+      "acceptancePending": "'Flutter tests + Firebase Emulator + جهازين: تعديلان مستقلان، تعارض، حذف وتعديل، ورفض الكتابة القديمة.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-52",
+      "title": "منع مزامنة تصميم حساب مع حساب آخر",
+      "state": "codePresent",
+      "sourceEvidence": "'studio_design_sync.dart + studio_encrypted_design_backup.dart + home_hub.dart'",
+      "acceptancePending": "'اختبار تبديل الحساب ومراجع المزامنة وإعادة التشغيل وإعادة تسجيل الدخول.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-53",
+      "title": "استيراد السجلات الرسمية بمعاملة ذرية وسجل تدقيق مضمون",
+      "state": "codePresent",
+      "sourceEvidence": "'backend/functions/official_import_transaction.cjs + backend/test/official_import_transaction.test.cjs'",
+      "acceptancePending": "'اختبار Firestore Emulator لتراجع المعاملة وحماية البيانات السابقة واختبار استيراد فعلي مفوض.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-54",
+      "title": "سجل أدوار مسبق يمنع تغيير الصلاحية دون أثر تدقيقي",
+      "state": "codePresent",
+      "sourceEvidence": "'backend/functions/role_change_journal.cjs + backend/scripts/set-role.cjs'",
+      "acceptancePending": "'اختبار الانقطاع بعد منح الدور وتذاكر الاعتماد والإصلاح اليدوي وإبطال الجلسات.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-55",
+      "title": "فحص حداثة المؤشرات المدرسية واتساقها مع السجلات",
+      "state": "codePresent",
+      "sourceEvidence": "'backend/functions/metrics_health.cjs + backend/scripts/audit-metrics.cjs'",
+      "acceptancePending": "'إجراء جرد حقيقي للسجلات المعتمدة مع إثبات المصدر وعدم تسريب الدرجات أو عرض صفر مزيف.'",
+      "productionApproved": false
+    },
+    {
+      "id": "ST-56",
+      "title": "اختبارات Firestore/Storage Emulator للحقوق والعزل الأمني",
+      "state": "inProgress",
+      "sourceEvidence": "'backend/emulator-tests/*.test.cjs + .github/workflows/studio_v577_quality.yml'",
+      "acceptancePending": "'تشغيل Emulator بنجاح وإثبات رفض الوصول العابر للحسابات ورفض الكتابة المخالفة.'",
+      "productionApproved": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+'use strict';
+const test=require('node:test');const assert=require('node:assert/strict');
+const L=require('../functions/academy_foundation_privacy_logic.cjs');
+const auth={uid:'student_123'};
+test('privacy request requires sign-in',()=>assert.throws(()=>L.request({kind:'access'},null),/foundation_auth_required/));
+test('privacy request restricts kind',()=>assert.throws(()=>L.request({kind:'grant_admin'},auth),/invalid_privacy_kind/));
+test('privacy request rejects extra fields',()=>assert.throws(()=>L.request({kind:'access',uid:'other'},auth),/invalid_privacy_payload/));
+test('privacy request trims note',()=>assert.deepEqual(L.request({kind:'correction',note:'  fix  '},auth),{uid:'student_123',kind:'correction',note:'fix'}));
+test('privacy request rejects oversized note',()=>assert.throws(()=>L.request({kind:'deletion',note:'a'.repeat(1001)},auth),/invalid_privacy_note/));
+test('privacy pagination limits pages',()=>assert.throws(()=>L.page({limit:1000}),/invalid_privacy_limit/));
+test('privacy pagination rejects injection cursor',()=>assert.throws(()=>L.page({cursor:'../bad'}),/invalid_privacy_cursor/));
+test('privacy decisions require reason',()=>assert.throws(()=>L.decision({id:'abc123',status:'resolved',reason:'ok'},auth),/invalid_privacy_reason/));
+test('privacy decisions cannot use unknown status',()=>assert.throws(()=>L.decision({id:'abc123',status:'deleted',reason:'verified request'},auth),/invalid_privacy_status/));
+test('privacy lifecycle permits review',()=>assert.equal(L.canTransition('submitted','in_review'),true));
+test('privacy lifecycle disallows direct resolve',()=>assert.equal(L.canTransition('submitted','resolved'),false));
+test('privacy lifecycle disallows terminal modification',()=>assert.equal(L.canTransition('resolved','in_review'),false));

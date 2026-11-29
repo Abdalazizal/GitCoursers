@@ -1,0 +1,54 @@
+name: SHCA V6.192 recovery cycle validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: find backend/functions backend/scripts backend/test backend/integration -name '*.cjs' -print0 | xargs -0 -n1 node --check
+      - run: node --test --test-concurrency=4 backend/test/*.test.cjs
+  isolated-firestore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm --prefix backend ci --no-audit --no-fund
+      - name: Read-only snapshot and external archive cycle on demo emulator
+        env:
+          GCLOUD_PROJECT: demo-shca-cycle-v6192
+          GOOGLE_CLOUD_PROJECT: demo-shca-cycle-v6192
+        run: ./backend/node_modules/.bin/firebase emulators:exec --only firestore --project demo-shca-cycle-v6192 "node --test backend/integration/v6192_recovery_cycle.emulator.cjs"
+  windows-script-syntax:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: .\tools\CHECK_RECOVERY_CYCLE_WINDOWS.ps1
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: python3 tools/verify_flutter_imports.py
+      - run: flutter pub get
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub
+      - run: flutter build apk --debug --no-pub

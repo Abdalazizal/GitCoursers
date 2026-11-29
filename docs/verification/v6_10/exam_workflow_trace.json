@@ -1,0 +1,100 @@
+{
+  "release": "6.10.0",
+  "execution": "production transaction functions with in-memory Firestore test double, synthetic users, fixture clock",
+  "fixtureClock": "2026-11-17T06:20:00.000Z",
+  "steps": [
+    {
+      "action": "start",
+      "actor": "learner_one",
+      "attemptRevision": 1,
+      "status": "in_progress",
+      "studentVisiblePercent": null,
+      "registerCurrentPercent": null,
+      "appealStatus": null
+    },
+    {
+      "action": "saveAnswers",
+      "actor": "learner_one",
+      "attemptRevision": 2,
+      "status": "in_progress",
+      "studentVisiblePercent": null,
+      "registerCurrentPercent": null,
+      "appealStatus": null
+    },
+    {
+      "action": "submit",
+      "actor": "learner_one",
+      "attemptRevision": 3,
+      "status": "submitted",
+      "studentVisiblePercent": null,
+      "registerCurrentPercent": null,
+      "appealStatus": null
+    },
+    {
+      "action": "mark",
+      "actor": "teacher_original",
+      "attemptRevision": 4,
+      "status": "marked",
+      "studentVisiblePercent": null,
+      "registerCurrentPercent": null,
+      "appealStatus": null
+    },
+    {
+      "action": "approve",
+      "actor": "admin_reviewer",
+      "attemptRevision": 5,
+      "status": "approved",
+      "studentVisiblePercent": 50,
+      "registerCurrentPercent": 50,
+      "appealStatus": null
+    },
+    {
+      "action": "appeal",
+      "actor": "learner_one",
+      "attemptRevision": 6,
+      "status": "approved",
+      "studentVisiblePercent": 50,
+      "registerCurrentPercent": 50,
+      "appealStatus": "submitted"
+    },
+    {
+      "action": "acceptAppeal",
+      "actor": "admin_appeals",
+      "attemptRevision": 7,
+      "status": "recheck_required",
+      "studentVisiblePercent": 50,
+      "registerCurrentPercent": 50,
+      "appealStatus": "recheck_required"
+    },
+    {
+      "action": "mark",
+      "actor": "teacher_recheck",
+      "attemptRevision": 8,
+      "status": "marked",
+      "studentVisiblePercent": 50,
+      "registerCurrentPercent": 50,
+      "appealStatus": "recheck_required"
+    },
+    {
+      "action": "approve",
+      "actor": "admin_final",
+      "attemptRevision": 9,
+      "status": "approved",
+      "studentVisiblePercent": 80,
+      "registerCurrentPercent": 80,
+      "appealStatus": "rechecked"
+    }
+  ],
+  "published": [
+    {
+      "revision": 3,
+      "percent": 50,
+      "actor": "admin_reviewer"
+    },
+    {
+      "revision": 6,
+      "percent": 80,
+      "actor": "admin_final"
+    }
+  ]
+}

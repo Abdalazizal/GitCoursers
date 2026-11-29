@@ -1,0 +1,15 @@
+PASS: version V3.82
+PASS: all 270 requirement IDs remain
+PASS: 15 original + 17 extra sections remain
+PASS: standalone restore preview with explicit blocking
+PASS: learner links include progress/reading/attachments/summary/questions/attempts
+PASS: restore confirmation disabled when blocked
+PASS: restore shows impact counts and block reasons
+PASS: guarded compare-and-set of dependent resources
+PASS: invalid dependent data refuses operation
+PASS: focused unit tests committed
+PASS: all lib relative Dart imports exist
+PASS: lexical balance lib/core/academy/curriculum_restore_guard.dart
+PASS: lexical balance lib/features/academy/curriculum_studio_screen.dart
+PASS: lexical balance test/curriculum_restore_guard_v382_test.dart
+14/14 structural checks — NOT Dart analysis, tests or runtime

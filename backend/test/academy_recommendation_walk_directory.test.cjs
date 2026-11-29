@@ -1,0 +1,4 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),D=require('../functions/academy_recommendation_walk_directory.cjs'),T=require('../functions/academy_recommendation_walk_tree.cjs'),F=require('./helpers/recommendation_walk_fixture.cjs');
+test('sparse directory page advances cursor and keeps path private',()=>{const t=T.empty(),p=D.input('instA','cohorts',t);D.consume(t,'cohorts',F.directory(p,[],'membershipA',11),'instA');a.equal(t.cohortDone,false);a.equal(t.cohortCursor,'membershipA');a.throws(()=>D.consume(t,'cohorts',F.directory(p,[],'membershipA',11),'instA'));});
+test('course directory validates cohort scope and duplicate IDs',()=>{const t=T.empty();t.cohort=F.cohort;t.program='p1';const p=D.input('instA','courses',t);a.throws(()=>D.consume(t,'courses',F.directory(p,[F.course('c1','wrong')]),'instA'));a.throws(()=>D.consume(t,'courses',F.directory(p,[F.course('c1'),F.course('c1')]),'instA'));});

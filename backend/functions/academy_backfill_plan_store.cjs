@@ -1,0 +1,12 @@
+'use strict';
+const C=require('./academy_backfill_plan_contract.cjs');
+const ref=(db,inst,actor)=>db.collection('institutions').doc(inst).collection('academy_backfill_plans').doc(C.hash(actor));
+async function read(tx,db,inst,actor){const snap=await tx.get(ref(db,inst,actor));return snap.exists?C.validate(snap.data(),inst,actor):null;}
+async function get(db,inst,actor){return db.runTransaction(tx=>read(tx,db,inst,actor));}
+function expected(row,p){if((row?.id??null)!==p.jobId||(row?.revision??0)!==p.expectedRevision)throw Error('backfill_plan_conflict');}
+const terminal=r=>['complete','cancelled','capped'].includes(r.status);
+async function start({db,auth,p,clock,timestamp}){return db.runTransaction(async tx=>{const root=db.collection('institutions').doc(p.institutionId);if(!(await tx.get(root)).exists)throw Error('invalid_backfill_plan_institution');const prior=await read(tx,db,p.institutionId,auth.uid);expected(prior,p);const now=clock();if(prior&&!terminal(prior)&&(prior.expiresAtMs>now||prior.status==='executing'&&prior.leaseUntilMs>now))throw Error('backfill_plan_active');const row=C.create(p,auth.uid,now);C.validate(row,p.institutionId,auth.uid);tx.set(ref(db,p.institutionId,auth.uid),row);audit(tx,db,row,'start',timestamp);return row;});}
+function audit(tx,db,row,action,timestamp){tx.create(db.collection('foundation_audit').doc(),{action:'wallet_backfill_plan_'+action,actor:row.actor,institutionId:row.institutionId,courseId:row.courseId,cohortId:row.cohortId,recordId:row.id,revision:row.revision,status:row.status,counts:row.counts,createdAt:timestamp()});}
+async function commit({db,old,next,clock,timestamp,action,allowExpired=false}){return db.runTransaction(async tx=>{const current=await read(tx,db,old.institutionId,old.actor);if(!current||current.digest!==old.digest||(!allowExpired&&current.expiresAtMs<=clock()))throw Error('backfill_plan_conflict');const row=C.seal({...next,revision:old.revision+1});C.validate(row,old.institutionId,old.actor);tx.set(ref(db,row.institutionId,row.actor),row);audit(tx,db,row,action,timestamp);return row;});}
+async function guard(tx,db,lease,clock){const current=await read(tx,db,lease.institutionId,lease.actor),now=clock();if(!current||current.digest!==lease.digest||current.status!=='executing'||current.expiresAtMs<=now||current.leaseUntilMs<=now)throw Error('backfill_plan_lease_lost');}
+module.exports={get,expected,terminal,start,commit,guard};

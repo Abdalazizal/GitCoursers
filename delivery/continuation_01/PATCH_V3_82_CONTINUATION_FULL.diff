@@ -1,0 +1,247 @@
+--- a/lib/core/learning/home_overview.dart
++++ b/lib/core/learning/home_overview.dart
+@@ -1,5 +1,17 @@
+ /// Read-only snapshot for the learner's home dashboard.
+ class HomeOverview {
++  /// Accept only real calendar dates; DateTime.parse may normalize overflow days.
++  static DateTime? _dateOnly(Object? value) {
++    if (value is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)) {
++      return null;
++    }
++    final parsed = DateTime.tryParse(value);
++    if (parsed == null || parsed.toIso8601String().substring(0, 10) != value) {
++      return null;
++    }
++    return DateTime(parsed.year, parsed.month, parsed.day);
++  }
++
+   static Map<String, int> summary({
+     required List<Map<String, dynamic>> nodes,
+     required List<Map<String, dynamic>> progress,
+@@ -8,14 +20,16 @@
+     DateTime? now,
+   }) {
+     final date = now ?? DateTime.now();
+-    final today = '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
++    final today = DateTime(date.year, date.month, date.day);
+     final nodeIds = nodes.map((e) => e['id']?.toString()).toSet();
+     final completedIds = progress.where((e) => e['status'] == 2)
+         .map((e) => e['id']?.toString()).where(nodeIds.contains).toSet();
+     final completedTasks = plan.where((e) => e['done'] == true).length;
+-    final overdue = plan.where((e) => e['done'] != true &&
+-        e['date'] is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(e['date'] as String) &&
+-        (e['date'] as String).compareTo(today) < 0).length;
++    final overdue = plan.where((e) {
++      if (e['done'] == true) return false;
++      final due = _dateOnly(e['date']);
++      return due != null && due.isBefore(today);
++    }).length;
+     return {
+       'lessons': nodes.length,
+       'lessonsDone': completedIds.length,
+--- a/lib/core/learning/dashboard_activity.dart
++++ b/lib/core/learning/dashboard_activity.dart
+@@ -1,6 +1,17 @@
+ /// Read-only dashboard activity computed from local study plan records.
+ class DashboardActivity {
+   static DateTime _day(DateTime value) => DateTime(value.year, value.month, value.day);
++
++  static DateTime? _dateOnly(Object? value) {
++    if (value is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)) {
++      return null;
++    }
++    final parsed = DateTime.tryParse(value);
++    if (parsed == null || parsed.toIso8601String().substring(0, 10) != value) {
++      return null;
++    }
++    return _day(parsed);
++  }
+ 
+   /// Completion counts use recorded completion timestamps, not scheduled dates.
+   static List<int> completionsThisWeek(List<Map<String, dynamic>> plan, {DateTime? now}) {
+@@ -23,8 +34,8 @@
+     final today = _day(now ?? DateTime.now());
+     final tasks = plan.where((row) {
+       if (row['done'] == true) return false;
+-      final date = DateTime.tryParse(row['date']?.toString() ?? '');
+-      return date != null && !_day(date).isBefore(today);
++      final date = _dateOnly(row['date']);
++      return date != null && !date.isBefore(today);
+     }).map((row) => Map<String, dynamic>.from(row)).toList();
+     tasks.sort((a, b) => a['date'].toString().compareTo(b['date'].toString()));
+     return tasks.take(limit < 0 ? 0 : limit).toList();
+--- a/lib/core/learning/study_plan.dart
++++ b/lib/core/learning/study_plan.dart
+@@ -39,6 +39,20 @@
+     return result;
+   }
+ 
++  /// Accepts only a real calendar day in the canonical YYYY-MM-DD form.
++  /// DateTime.parse alone may normalize overflow dates on some runtimes.
++  static DateTime? parseDateOnly(Object? raw) {
++    if (raw is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(raw)) {
++      return null;
++    }
++    final parsed = DateTime.tryParse(raw);
++    if (parsed == null) return null;
++    final canonical = '${parsed.year.toString().padLeft(4, '0')}-'
++        '${parsed.month.toString().padLeft(2, '0')}-'
++        '${parsed.day.toString().padLeft(2, '0')}';
++    return canonical == raw ? parsed : null;
++  }
++
+   static List<String> validate(List<Map<String, dynamic>> records) {
+     final errors = <String>[];
+     final ids = <String>{};
+@@ -48,8 +62,7 @@
+       final minutes = row['minutes'];
+       if (id is! String || id.isEmpty || !ids.add(id)) errors.add('معرّف خطة مكرر أو مفقود');
+       if (row['nodeId'] is! String || (row['nodeId'] as String).isEmpty) errors.add('عنصر تعليمي غير صالح');
+-      if (date is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(date) ||
+-          DateTime.tryParse(date) == null) errors.add('تاريخ غير صالح');
++      if (parseDateOnly(date) == null) errors.add('تاريخ غير صالح');
+       if (minutes is! int || minutes < 5 || minutes > 480) errors.add('مدة غير صالحة');
+       if (row['done'] is! bool) errors.add('حالة إنجاز غير صالحة');
+     }
+--- a/lib/features/home/home_module_screen.dart
++++ b/lib/features/home/home_module_screen.dart
+@@ -81,6 +81,7 @@
+   final Set<String> unreadable = <String>{};
+   bool saving = false;
+   bool refreshQueued = false;
++  bool refreshPending = false;
+   String? settingsRaw;
+   DateTime selectedDate = DateTime.now();
+ 
+@@ -97,10 +98,32 @@
+   }
+ 
+   void _onLocalWrite() {
+-    if (!mounted || saving || refreshQueued) return;
++    if (!mounted) return;
++    // A revision emitted during a save must not be dropped: the write may
++    // have changed another source collection used by this dashboard.
++    if (saving) {
++      refreshPending = true;
++      return;
++    }
++    if (refreshQueued) return;
+     refreshQueued = true;
+     WidgetsBinding.instance.addPostFrameCallback((_) {
+       refreshQueued = false;
++      if (!mounted) return;
++      if (saving) {
++        refreshPending = true;
++      } else {
++        setState(_load);
++      }
++    });
++  }
++
++  void _finishSaving() {
++    if (!mounted) return;
++    setState(() => saving = false);
++    if (!refreshPending) return;
++    refreshPending = false;
++    WidgetsBinding.instance.addPostFrameCallback((_) {
+       if (mounted && !saving) setState(_load);
+     });
+   }
+@@ -172,7 +195,7 @@
+       settingsRaw = widget.store.read(HomeHub.settingsKey);
+       if (mounted) setState(() => preferences = valid);
+     } catch (e) { _message('تعذر حفظ تفضيلات الرئيسية: $e'); }
+-    finally { if (mounted) setState(() => saving = false); }
++    finally { _finishSaving(); }
+   }
+ 
+   /// Checked optimistic edit; calendar and audit are committed together.
+@@ -196,7 +219,7 @@
+       _message('تعذر حفظ تحديث مترابط: $e');
+       if (mounted) setState(_load);
+       return false;
+-    } finally { if (mounted) setState(() => saving = false); }
++    } finally { _finishSaving(); }
+   }
+ 
+   Future<void> _complete(Map<String, dynamic> task, bool done) async {
+@@ -277,7 +300,7 @@
+       await widget.store.writeRecords(LessonProgress.key, next);
+       if (mounted) setState(() => progress = next);
+     } catch (e) { _message('تعذر تحديث تقدم الدرس: $e'); }
+-    finally { if (mounted) setState(() => saving = false); }
++    finally { _finishSaving(); }
+   }
+ 
+   @override Widget build(BuildContext context) {
+--- a/test/home_overview_test.dart
++++ b/test/home_overview_test.dart
+@@ -10,12 +10,14 @@
+         {'date': '2026-01-01', 'done': false},
+         {'date': '2026-01-01', 'done': true},
+         {'date': '2026-12-01', 'done': false},
++        {'date': '2026-02-31', 'done': false},
++        {'date': '2026-00-10', 'done': false},
+       ],
+       assessments: [{}], now: DateTime(2026, 11, 13),
+     );
+     expect(result['lessonsDone'], 1);
+     expect(result['tasksDone'], 1);
+-    expect(result['overdue'], 1);
++    expect(result['overdue'], 1, reason: 'invalid calendar dates must not be counted');
+     expect(result['assessments'], 1);
+   });
+ 
+--- a/test/dashboard_activity_test.dart
++++ b/test/dashboard_activity_test.dart
+@@ -21,9 +21,12 @@
+       {'id': 'today', 'date': '2026-11-13', 'done': false},
+       {'id': 'done', 'date': '2026-11-14', 'done': true},
+       {'id': 'bad', 'date': 'bad', 'done': false},
++      {'id': 'overflow', 'date': '2026-02-31', 'done': false},
+     ];
+     expect(DashboardActivity.upcoming(rows, now: DateTime(2026, 11, 13))
+         .map((e) => e['id']).toList(), ['today', 'later']);
++    expect(DashboardActivity.upcoming(rows, now: DateTime(2026, 11, 13))
++        .any((e) => e['id'] == 'overflow'), isFalse);
+     expect(DashboardActivity.ratio(2, 4), 0.5);
+     expect(DashboardActivity.ratio(0, 0), 0);
+   });
+--- a/test/study_plan_test.dart
++++ b/test/study_plan_test.dart
+@@ -17,6 +17,13 @@
+     expect(result.any((r) => r['nodeId'] == 'b'), false);
+     expect(StudyPlan.validate(result), isEmpty);
+   });
++  test('rejects impossible calendar dates instead of normalizing them', () {
++    final row = StudyPlan.generate(nodes, [], start: DateTime(2026, 11, 13)).first;
++    expect(StudyPlan.validate([{...row, 'date': '2026-02-31'}]), isNotEmpty);
++    expect(StudyPlan.validate([{...row, 'date': '2026-00-10'}]), isNotEmpty);
++    expect(StudyPlan.validate([{...row, 'date': '2024-02-29'}]), isEmpty);
++    expect(StudyPlan.parseDateOnly('2025-02-29'), isNull);
++  });
+   test('rejects invalid planning settings and duplicate records', () {
+     expect(() => StudyPlan.generate(nodes, [], start: DateTime.now(), days: 0), throwsFormatException);
+     final row = StudyPlan.generate(nodes, [], start: DateTime(2026, 11, 13)).first;
+--- a/CHANGELOG_AR.md
++++ b/CHANGELOG_AR.md
+@@ -56,3 +56,19 @@
+ - حراسة استعادة نسخ مخططات أحدث، وروابط ويب صريحة وآمنة للرئيسية وفروعها الثمانية.
+ - ستة اختبارات Dart/Widget جديدة (غير منفذة بدون Flutter SDK)، مخططات ورسومات SVG وDOT قابلة للتعديل، ومصفوفة تتبع 134+6.
+ - الرقم في pubspec بقي V3.64.0+64 حتى إثبات اختبارات القبول على Android/Chrome.
++
++## متابعة V3.82 — تشديد صحة مؤشرات لوحة الطالب
++- منع احتساب مواعيد غير صحيحة تقويمياً (مثل 31 فبراير) ضمن المهام المتأخرة أو القادمة.
++- توحيد تحقق التاريخ اليومي بين ملخص لوحة الطالب وقائمة المهام القادمة، مع الحفاظ على البيانات المخزنة كما هي.
++- إضافة حالات اختبار تغطي التواريخ المتجاوزة وغير الصالحة.
++- هذه متابعة مصدرية صغيرة ضمن النظام `section_01_item_01`؛ لا تعني اعتماد النظام أو الدفعة الأولى. لم تُشغّل اختبارات Dart لغياب Flutter/Dart SDK.
++
++
++## متابعة التنفيذ — الدفعة الأولى (2026-11-15)
++
++- **حماية مصدر الخطة:** أضيف محلل تاريخ موحد وصار `StudyPlan.validate` يرفض أيام التقويم المستحيلة مثل `2026-02-31` و`2026-00-10` بدلاً من قبولها اعتماداً على تحليل تاريخ قد يطبّع تجاوز اليوم/الشهر.
++- **الأثر:** تُطبق الحماية على عمليات التحقق التي تعتمد على `StudyPlan.validate`، بما فيها مزامنة الخطة مع جلسات التقويم وتعديلات مهام الرئيسية.
++- **الاختبارات المضافة:** تاريخ صحيح في سنة كبيسة، يوم مستحيل، شهر صفر، وسنة غير كبيسة ليوم 29 فبراير.
++- **حدود التحقق:** لم تتوفر Flutter/Dart SDK في بيئة التنفيذ؛ لم يُدّع تشغيل `flutter test` أو `flutter analyze`.
++
++- **تحديث الرئيسية أثناء الحفظ:** عولج إسقاط إشعار `LocalStore.revision` إذا وصل أثناء عملية حفظ؛ تحفظ الشاشة طلب التحديث وتعيد تحميل مصادرها بعد انتهاء الحفظ، حتى لا تبقى بعض المؤشرات/البطاقات على لقطة قديمة عند حدوث كتابة متزامنة من شاشة أخرى.

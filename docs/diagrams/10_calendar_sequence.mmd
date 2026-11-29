@@ -1,0 +1,22 @@
+sequenceDiagram
+  actor User
+  participant Screen as AcademicCalendarScreen
+  participant Engine as AcademicCalendar
+  participant DB as LocalStore / Hive
+  User->>Screen: Create / edit time and recurrence
+  Screen->>Engine: create / reschedule / validate
+  Engine-->>Screen: Validated calendar record
+  Screen->>Engine: conflicts(existing, candidate)
+  Engine-->>Screen: Overlapping occurrences (90-day window)
+  alt Overlap exists
+    Screen->>User: Explain overlap and request explicit approval
+  end
+  User->>Screen: Confirm save
+  Screen->>DB: writeRecordsBatch(events, expectedRaw)
+  alt Current persisted version unchanged
+    DB-->>Screen: Success + revision event
+    Screen-->>User: Visible update
+  else Another screen changed data
+    DB-->>Screen: StateError, no overwrite
+    Screen-->>User: Reload and retry
+  end

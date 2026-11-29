@@ -1,0 +1,5 @@
+'use strict';
+const Revisions=require('./academy_report_policy_revision.cjs');
+const C=require('./academy_report_schedule_contract.cjs'),S=require('./academy_report_schedule_store.cjs'),M=require('./academy_report_scheduler_monitor.cjs');
+async function run({db,auth,input,now=Date.now,timestamp,verifyActor}){const p=C.request(auth,input);await verifyActor(auth);if(!(await db.collection('institutions').doc(p.institutionId).get()).exists)throw Error('invalid_report_schedule_institution');let result;if(p.action==='save'||p.action==='restorePolicy')result={policy:await S.save({db,auth,p,now:now(),timestamp})};else if(p.action==='runNow')result={policy:await S.runNow({db,auth,p,now:now(),timestamp})};else if(p.action==='get')result={policy:C.publicRow(await S.read(db,p.institutionId,p.days))};else if(p.action==='monitor')result={monitor:M.publicRow(await M.read(db))};else if(p.action==='policyHistory')result=await Revisions.list(db,p);else result=await S.listHistory(db,p);await verifyActor(auth);return {scope:'institution_report_schedule',institutionId:p.institutionId,days:p.days,...result};}
+module.exports={run};

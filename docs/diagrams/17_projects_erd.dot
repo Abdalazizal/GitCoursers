@@ -1,0 +1,8 @@
+digraph Projects {
+  graph [label="Smart Horizons V3.64 | Project and task domain",labelloc=t,fontsize=20,rankdir=RL,pad=.3,bgcolor="transparent"];
+  node [shape=record,fontname="DejaVu Sans",style="filled,rounded",fillcolor="#F6F3FF",color="#7050AA"];
+  project [label="{Project|id PK|title / description / priority|status / dueUtc|archived / timestamps}"];
+  task [label="{Task|id PK|projectId FK|title / description|status / priority / dueUtc|assignee label / evidence|dependsOn [task ids]|timestamps}"];
+  task -> project [label="belongs to 1",color="#10857C",penwidth=2];
+  task -> task [label="acyclic dependencies",color="#B36733",style=dashed];
+}

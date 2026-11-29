@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const L=require('../functions/knowledge_collaboration_logic.cjs'),R=require('../functions/knowledge_share_revision.cjs');
+const base=L.create({recipient:'b',role:'edit',title:'t',markdown:'a\nb\nc'},'a');
+const edit=(row,markdown)=>L.edit(row,{title:row.title,markdown,expectedRevision:row.revision},'a');
+const input=(markdown,expectedRevision=1)=>({title:'t',markdown,expectedRevision});
+test('authoritative merged result includes remote changes',()=>{const r=R.update(edit(base,'A\nb\nc'),input('a\nb\nC'),'b',base);a.equal(r.row.markdown,'A\nb\nC');a.equal(r.row.revision,3);a.equal(r.merged,true);a.equal(R.view(r.row,'b').canEdit,true);});
+test('overlapping edits are not overwritten',()=>a.throws(()=>R.update(edit(base,'A\nb\nc'),input('X\nb\nc'),'b',base),/conflict/));
+test('retry matching current content is a no-op',()=>{const current=edit(base,'updated');const r=R.update(current,input('updated'),'b');a.equal(r.row,current);a.equal(r.unchanged,true);});
+test('stale no-op proposal after remote edit preserves remote revision',()=>{const current=edit(base,'updated');const r=R.update(current,input(base.markdown),'b',base);a.equal(r.row,current);a.equal(r.unchanged,true);});
+test('read-only, revoked, outsider cannot use no-op path',()=>{for(const [row,uid] of [[{...base,role:'read'},'b'],[{...base,revoked:true},'a'],[base,'c']])a.throws(()=>R.update(row,input(base.markdown),uid),/denied/);});
+test('future, malformed and overflow revisions fail closed',()=>{for(const v of [0,-1,1.5,'1',Number.MAX_SAFE_INTEGER])a.throws(()=>R.update(base,input(base.markdown,v),'a'),/invalid/);a.throws(()=>R.update(base,input(base.markdown,2),'a'),/conflict/);});
+test('missing history cannot silently replace content',()=>a.throws(()=>R.update(edit(base,'A'),input('B'),'b'),/conflict/));
+test('view does not return owner/recipient identifiers',()=>{const v=R.view(base,'b');a.equal(v.owner,undefined);a.equal(v.recipient,undefined);a.equal(v.isOwner,false);});

@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: course overview is private and empty activities do not imply completion
+ok 1 - course overview is private and empty activities do not imply completion
+  ---
+  duration_ms: 16.316368
+  type: 'test'
+  ...
+# Subtest: three published lessons are returned in bounded, nonoverlapping pages
+ok 2 - three published lessons are returned in bounded, nonoverlapping pages
+  ---
+  duration_ms: 11.236874
+  type: 'test'
+  ...
+# Subtest: only audited student formative evidence is counted and no answers leak
+ok 3 - only audited student formative evidence is counted and no answers leak
+  ---
+  duration_ms: 15.069252
+  type: 'test'
+  ...
+# Subtest: teacher report is published-workload only, and staff never receive student activity
+ok 4 - teacher report is published-workload only, and staff never receive student activity
+  ---
+  duration_ms: 5.462519
+  type: 'test'
+  ...
+# Subtest: bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+ok 5 - bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+  ---
+  duration_ms: 1.62482
+  type: 'test'
+  ...
+# Subtest: course ancestry, lesson unit and damaged activity audits fail closed
+ok 6 - course ancestry, lesson unit and damaged activity audits fail closed
+  ---
+  duration_ms: 5.328751
+  type: 'test'
+  ...
+# Subtest: independent page summaries reject forged pagination and do not claim full course
+ok 7 - independent page summaries reject forged pagination and do not claim full course
+  ---
+  duration_ms: 0.548738
+  type: 'test'
+  ...
+# Subtest: opt-in configured recognition uses audited activity and keeps legacy contract separate
+ok 8 - opt-in configured recognition uses audited activity and keeps legacy contract separate
+  ---
+  duration_ms: 15.141714
+  type: 'test'
+  ...
+# Subtest: v6161 historical audited participation preview and atomic claim across both kinds
+ok 9 - v6161 historical audited participation preview and atomic claim across both kinds
+  ---
+  duration_ms: 20.062936
+  type: 'test'
+  ...
+# Subtest: v6161 concurrent claims reject stale preview and do not double count
+ok 10 - v6161 concurrent claims reject stale preview and do not double count
+  ---
+  duration_ms: 8.94885
+  type: 'test'
+  ...
+# Subtest: v6161 wrong institution, role, course, and nonmember reject historical claim
+ok 11 - v6161 wrong institution, role, course, and nonmember reject historical claim
+  ---
+  duration_ms: 5.650446
+  type: 'test'
+  ...
+# Subtest: v6161 damaged source receipt rejects migration before writes
+ok 12 - v6161 damaged source receipt rejects migration before writes
+  ---
+  duration_ms: 9.836742
+  type: 'test'
+  ...
+# Subtest: v6161 policy change and failed transaction prevent stale or partial credit
+ok 13 - v6161 policy change and failed transaction prevent stale or partial credit
+  ---
+  duration_ms: 9.660734
+  type: 'test'
+  ...
+# Subtest: v6161 normal first-participation rewards are not granted again by migration
+ok 14 - v6161 normal first-participation rewards are not granted again by migration
+  ---
+  duration_ms: 4.384143
+  type: 'test'
+  ...
+# Subtest: v6163 local policy is used by verified training transactions and course progress while legacy score remains stable
+ok 15 - v6163 local policy is used by verified training transactions and course progress while legacy score remains stable
+  ---
+  duration_ms: 3.260872
+  type: 'test'
+  ...
+# Subtest: v6163 historical preview invalidated by local policy change and new receipts use exact local policy
+ok 16 - v6163 historical preview invalidated by local policy change and new receipts use exact local policy
+  ---
+  duration_ms: 5.831645
+  type: 'test'
+  ...
+# Subtest: v6166 administrative batch previews verified student and excludes foreign member, then attributes claim to administrator
+ok 17 - v6166 administrative batch previews verified student and excludes foreign member, then attributes claim to administrator
+  ---
+  duration_ms: 7.132957
+  type: 'test'
+  ...
+# Subtest: v6166 preview bound to actor, reason and evidence; replay cannot award twice
+ok 18 - v6166 preview bound to actor, reason and evidence; replay cannot award twice
+  ---
+  duration_ms: 9.363507
+  type: 'test'
+  ...
+# Subtest: v6166 batch rejects duplicate, malformed, over-limit and non-root payloads before writes
+ok 19 - v6166 batch rejects duplicate, malformed, over-limit and non-root payloads before writes
+  ---
+  duration_ms: 3.675559
+  type: 'test'
+  ...
+# Subtest: v6166 live student movement after preview prevents administrative claim
+ok 20 - v6166 live student movement after preview prevents administrative claim
+  ---
+  duration_ms: 13.972867
+  type: 'test'
+  ...
+# Subtest: v6166 stale evidence or transaction abort cannot create partial wallet or audit
+ok 21 - v6166 stale evidence or transaction abort cannot create partial wallet or audit
+  ---
+  duration_ms: 4.402983
+  type: 'test'
+  ...
+# Subtest: cross-course recommendation service integrates verified training evidence and excludes an unauthorized context
+ok 22 - cross-course recommendation service integrates verified training evidence and excludes an unauthorized context
+  ---
+  duration_ms: 3.984687
+  type: 'test'
+  ...
+# Subtest: rejects wrong identity, duplicate courses, extra input, excess scope and reserved IDs
+ok 23 - rejects wrong identity, duplicate courses, extra input, excess scope and reserved IDs
+  ---
+  duration_ms: 2.057467
+  type: 'test'
+  ...
+# Subtest: ranks returned work before unstarted work and excludes completed lessons
+ok 24 - ranks returned work before unstarted work and excludes completed lessons
+  ---
+  duration_ms: 1.040843
+  type: 'test'
+  ...
+# Subtest: rejects mismatched course, corrupt counts, duplicated lessons and non-advancing cursors
+ok 25 - rejects mismatched course, corrupt counts, duplicated lessons and non-advancing cursors
+  ---
+  duration_ms: 0.265359
+  type: 'test'
+  ...
+# Subtest: sparse pages advance even with no eligible lesson; unauthorized course remains unavailable
+ok 26 - sparse pages advance even with no eligible lesson; unauthorized course remains unavailable
+  ---
+  duration_ms: 0.42241
+  type: 'test'
+  ...
+# Subtest: live identity loss after first course aborts entire response
+ok 27 - live identity loss after first course aborts entire response
+  ---
+  duration_ms: 0.706045
+  type: 'test'
+  ...
+# Subtest: certificate counts distinguish stored state from expiration; no token is returned
+ok 28 - certificate counts distinguish stored state from expiration; no token is returned
+  ---
+  duration_ms: 3.814888
+  type: 'test'
+  ...
+# Subtest: approval counts use seven-day deadline for pending only and exact range endpoints
+ok 29 - approval counts use seven-day deadline for pending only and exact range endpoints
+  ---
+  duration_ms: 0.943618
+  type: 'test'
+  ...
+# Subtest: report scope requires verified platform root and a known window
+ok 30 - report scope requires verified platform root and a known window
+  ---
+  duration_ms: 1.378787
+  type: 'test'
+  ...
+# Subtest: aggregation invalid counts are rejected and inconsistent partitions are not clamped
+ok 31 - aggregation invalid counts are rejected and inconsistent partitions are not clamped
+  ---
+  duration_ms: 1.194608
+  type: 'test'
+  ...
+# Subtest: full report isolates institutions and counts administrative backfill operations only
+ok 32 - full report isolates institutions and counts administrative backfill operations only
+  ---
+  duration_ms: 6.416586
+  type: 'test'
+  ...
+# Subtest: failing section is explicitly unavailable, others remain usable
+ok 33 - failing section is explicitly unavailable, others remain usable
+  ---
+  duration_ms: 0.839241
+  type: 'test'
+  ...
+# Subtest: unauthorized root or missing institution fails before aggregation
+ok 34 - unauthorized root or missing institution fails before aggregation
+  ---
+  duration_ms: 0.574299
+  type: 'test'
+  ...
+# Subtest: wallet indicators use full collection and exact boundaries, without loading student data
+ok 35 - wallet indicators use full collection and exact boundaries, without loading student data
+  ---
+  duration_ms: 3.23128
+  type: 'test'
+  ...
+# Subtest: job counts distinguish running automation, elapsed deadline and unknown stored states
+ok 36 - job counts distinguish running automation, elapsed deadline and unknown stored states
+  ---
+  duration_ms: 1.997447
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 298.934195

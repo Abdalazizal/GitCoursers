@@ -1,0 +1,2183 @@
+
+> smart-horizons-trusted-backend@6.12.0 test
+> node --test test/*.test.cjs
+
+TAP version 13
+# Subtest: calendar, full cohort and membership proofs produce an independently reviewed sheet
+ok 1 - calendar, full cohort and membership proofs produce an independently reviewed sheet
+  ---
+  duration_ms: 16.835636
+  type: 'test'
+  ...
+# Subtest: teacher cannot record another teacher session or include non-member and partial roster
+ok 2 - teacher cannot record another teacher session or include non-member and partial roster
+  ---
+  duration_ms: 2.094201
+  type: 'test'
+  ...
+# Subtest: holiday, canceled class and date that is not a teaching day block attendance
+ok 3 - holiday, canceled class and date that is not a teaching day block attendance
+  ---
+  duration_ms: 2.969763
+  type: 'test'
+  ...
+# Subtest: rescheduling uses stable original lesson key and protects against moved-inconsistent approval
+ok 4 - rescheduling uses stable original lesson key and protects against moved-inconsistent approval
+  ---
+  duration_ms: 1.835693
+  type: 'test'
+  ...
+# Subtest: separation of duties, optimistic revisions, correction and revocation remain auditable
+ok 5 - separation of duties, optimistic revisions, correction and revocation remain auditable
+  ---
+  duration_ms: 13.099213
+  type: 'test'
+  ...
+# Subtest: tampered latest audit and removed roster membership block approval atomically
+ok 6 - tampered latest audit and removed roster membership block approval atomically
+  ---
+  duration_ms: 2.797074
+  type: 'test'
+  ...
+# Subtest: aggregates suppress cohorts with fewer than five students and never report grades
+ok 7 - aggregates suppress cohorts with fewer than five students and never report grades
+  ---
+  duration_ms: 1.077376
+  type: 'test'
+  ...
+# Subtest: duplicate student and unsupported status are rejected before write
+ok 8 - duplicate student and unsupported status are rejected before write
+  ---
+  duration_ms: 0.837085
+  type: 'test'
+  ...
+# Subtest: cross-institution actor cannot mutate attendance or replay a foreign sheet
+ok 9 - cross-institution actor cannot mutate attendance or replay a foreign sheet
+  ---
+  duration_ms: 1.266989
+  type: 'test'
+  ...
+# Subtest: independent revocation remains possible after a previously approved class is canceled
+ok 10 - independent revocation remains possible after a previously approved class is canceled
+  ---
+  duration_ms: 3.735662
+  type: 'test'
+  ...
+# Subtest: coverage identifies unrecorded, pending, approved and moved lesson evidence
+ok 11 - coverage identifies unrecorded, pending, approved and moved lesson evidence
+  ---
+  duration_ms: 0.599369
+  type: 'test'
+  ...
+# Subtest: coverage flags an old approval when schedule or room changes after approval
+ok 12 - coverage flags an old approval when schedule or room changes after approval
+  ---
+  duration_ms: 0.153149
+  type: 'test'
+  ...
+# Subtest: draft correction does not hide already approved attendance in reporting
+ok 13 - draft correction does not hide already approved attendance in reporting
+  ---
+  duration_ms: 0.195614
+  type: 'test'
+  ...
+# Subtest: independent bucket must be a separately provisioned bucket
+ok 14 - independent bucket must be a separately provisioned bucket
+  ---
+  duration_ms: 1.274641
+  type: 'test'
+  ...
+# Subtest: backup scope is strictly enumerated, unique, and bounded
+ok 15 - backup scope is strictly enumerated, unique, and bounded
+  ---
+  duration_ms: 0.95368
+  type: 'test'
+  ...
+# Subtest: backup seal is reproducible and alteration is detected before any restore
+ok 16 - backup seal is reproducible and alteration is detected before any restore
+  ---
+  duration_ms: 1.436424
+  type: 'test'
+  ...
+# Subtest: v1 department archives stay verifiable without pretending to contain attendance
+ok 17 - v1 department archives stay verifiable without pretending to contain attendance
+  ---
+  duration_ms: 0.357486
+  type: 'test'
+  ...
+# Subtest: v2 backup sealing includes attendance evidence and detects malicious amendments
+ok 18 - v2 backup sealing includes attendance evidence and detects malicious amendments
+  ---
+  duration_ms: 0.386379
+  type: 'test'
+  ...
+# Subtest: a backup cannot mix institutions or exceed bounded collections
+ok 19 - a backup cannot mix institutions or exceed bounded collections
+  ---
+  duration_ms: 0.205408
+  type: 'test'
+  ...
+# Subtest: health alerts distinguish opt-out, failure, never-succeeded and stale backups
+ok 20 - health alerts distinguish opt-out, failure, never-succeeded and stale backups
+  ---
+  duration_ms: 0.209655
+  type: 'test'
+  ...
+# Subtest: department payloads validate dates, times and unexpected writes
+ok 21 - department payloads validate dates, times and unexpected writes
+  ---
+  duration_ms: 28.301544
+  type: 'test'
+  ...
+# Subtest: grant is per department and cannot elevate teachers to reviewers
+ok 22 - grant is per department and cannot elevate teachers to reviewers
+  ---
+  duration_ms: 1.247971
+  type: 'test'
+  ...
+# Subtest: draft, submission, independent review, correction and final retirement
+ok 23 - draft, submission, independent review, correction and final retirement
+  ---
+  duration_ms: 2.150174
+  type: 'test'
+  ...
+# Subtest: approved enrollment identities cannot silently move to another student or cohort
+ok 24 - approved enrollment identities cannot silently move to another student or cohort
+  ---
+  duration_ms: 0.427421
+  type: 'test'
+  ...
+# Subtest: calendar filters holidays and cancellations, reschedules and detects collisions
+ok 25 - calendar filters holidays and cancellations, reschedules and detects collisions
+  ---
+  duration_ms: 0.97993
+  type: 'test'
+  ...
+# Subtest: moved lesson appears on a new weekday even when source is outside requested window
+ok 26 - moved lesson appears on a new weekday even when source is outside requested window
+  ---
+  duration_ms: 0.363095
+  type: 'test'
+  ...
+# Subtest: admin grants per-department rights with revision control and append-only audits
+ok 27 - admin grants per-department rights with revision control and append-only audits
+  ---
+  duration_ms: 6.429621
+  type: 'test'
+  ...
+# Subtest: sensitive ACL grants are ineffective until a different institutional admin approves
+ok 28 - sensitive ACL grants are ineffective until a different institutional admin approves
+  ---
+  duration_ms: 21.361512
+  type: 'test'
+  ...
+# Subtest: institution-approved terms, staff, cohorts, enrollments and room-safe schedules
+ok 29 - institution-approved terms, staff, cohorts, enrollments and room-safe schedules
+  ---
+  duration_ms: 12.740625
+  type: 'test'
+  ...
+# Subtest: student identity, uniqueness, correction and retirement all respect capacity
+ok 30 - student identity, uniqueness, correction and retirement all respect capacity
+  ---
+  duration_ms: 4.833889
+  type: 'test'
+  ...
+# Subtest: holidays and rescheduling validate term boundaries and dependent record retirement
+ok 31 - holidays and rescheduling validate term boundaries and dependent record retirement
+  ---
+  duration_ms: 6.66852
+  type: 'test'
+  ...
+# Subtest: cross-institution, missing department, role spoofing and self-approval are blocked
+ok 32 - cross-institution, missing department, role spoofing and self-approval are blocked
+  ---
+  duration_ms: 0.996234
+  type: 'test'
+  ...
+# Subtest: live staff, room and semester corrections cannot invalidate already-approved classes
+ok 33 - live staff, room and semester corrections cannot invalidate already-approved classes
+  ---
+  duration_ms: 5.019036
+  type: 'test'
+  ...
+# Subtest: multi-editor dry-run and committed draft batch remain atomic, audited and unapproved
+ok 34 - multi-editor dry-run and committed draft batch remain atomic, audited and unapproved
+  ---
+  duration_ms: 1.962383
+  type: 'test'
+  ...
+# Subtest: batch rejects duplicates, unverified identities and any invalid item without partial writes
+ok 35 - batch rejects duplicates, unverified identities and any invalid item without partial writes
+  ---
+  duration_ms: 1.201652
+  type: 'test'
+  ...
+# Subtest: academic track is pinned to a published specialization, and cannot change with students
+ok 36 - academic track is pinned to a published specialization, and cannot change with students
+  ---
+  duration_ms: 4.052246
+  type: 'test'
+  ...
+# Subtest: department plan and quality review bind to approved cohort, term and owner
+ok 37 - department plan and quality review bind to approved cohort, term and owner
+  ---
+  duration_ms: 4.778145
+  type: 'test'
+  ...
+# Subtest: a forged prior approved record cannot be edited by single or bulk drafting
+ok 38 - a forged prior approved record cannot be edited by single or bulk drafting
+  ---
+  duration_ms: 1.011617
+  type: 'test'
+  ...
+# Subtest: one cohort, course, enrolled student and independently audited-result projection reconcile
+ok 39 - one cohort, course, enrolled student and independently audited-result projection reconcile
+  ---
+  duration_ms: 2.291256
+  type: 'test'
+  ...
+# Subtest: pinned course results match one approved enrollment and never resolve heuristically
+ok 40 - pinned course results match one approved enrollment and never resolve heuristically
+  ---
+  duration_ms: 1.304726
+  type: 'test'
+  ...
+# Subtest: five different students enable privacy-safe cohort outcome aggregates
+ok 41 - five different students enable privacy-safe cohort outcome aggregates
+  ---
+  duration_ms: 0.955543
+  type: 'test'
+  ...
+# Subtest: unmatched official results, drifted counters, impossible room and unpublished course alert
+ok 42 - unmatched official results, drifted counters, impossible room and unpublished course alert
+  ---
+  duration_ms: 0.541842
+  type: 'test'
+  ...
+# Subtest: older unpinned cohorts report course gap without pretending course linkage
+ok 43 - older unpinned cohorts report course gap without pretending course linkage
+  ---
+  duration_ms: 0.274652
+  type: 'test'
+  ...
+# Subtest: ambiguous same-specialization enrollments cannot be attributed to one cohort
+ok 44 - ambiguous same-specialization enrollments cannot be attributed to one cohort
+  ---
+  duration_ms: 0.378167
+  type: 'test'
+  ...
+# Subtest: reject cross-institution rows and unofficial result projections fail closed
+ok 45 - reject cross-institution rows and unofficial result projections fail closed
+  ---
+  duration_ms: 0.692539
+  type: 'test'
+  ...
+# Subtest: a bank question stays frozen through a scheduling conflict, independent approval, student submission and official publication
+ok 46 - a bank question stays frozen through a scheduling conflict, independent approval, student submission and official publication
+  ---
+  duration_ms: 81.496647
+  type: 'test'
+  ...
+# Subtest: students discover their verified cohorts and approved exam metadata before roll call
+ok 47 - students discover their verified cohorts and approved exam metadata before roll call
+  ---
+  duration_ms: 47.774269
+  type: 'test'
+  ...
+# Subtest: exam pagination advances over a completely filtered page and never repeats visible items
+ok 48 - exam pagination advances over a completely filtered page and never repeats visible items
+  ---
+  duration_ms: 11.051542
+  type: 'test'
+  ...
+# Subtest: discovery rejects stale identity, grant revocation, foreign institution and client-supplied student selectors
+ok 49 - discovery rejects stale identity, grant revocation, foreign institution and client-supplied student selectors
+  ---
+  duration_ms: 14.755426
+  type: 'test'
+  ...
+# Subtest: the staff roster includes only attempt headers for one exam and verifies their audit
+ok 50 - the staff roster includes only attempt headers for one exam and verifies their audit
+  ---
+  duration_ms: 21.984647
+  type: 'test'
+  ...
+# Subtest: an approved exam in a different department or track cannot leak through a valid cohort query
+ok 51 - an approved exam in a different department or track cannot leak through a valid cohort query
+  ---
+  duration_ms: 6.274279
+  type: 'test'
+  ...
+# Subtest: account switching cannot list records for a previously selected user
+ok 52 - account switching cannot list records for a previously selected user
+  ---
+  duration_ms: 12.1099
+  type: 'test'
+  ...
+# Subtest: one retired or unpublished route does not hide another confirmed cohort
+ok 53 - one retired or unpublished route does not hide another confirmed cohort
+  ---
+  duration_ms: 7.287859
+  type: 'test'
+  ...
+# Subtest: authenticated exam digest survives nested map reordering and commit timestamps
+ok 54 - authenticated exam digest survives nested map reordering and commit timestamps
+  ---
+  duration_ms: 2.404846
+  type: 'test'
+  ...
+# Subtest: legacy V6.09 approval with previous commit timestamp verifies without rewriting the source
+ok 55 - legacy V6.09 approval with previous commit timestamp verifies without rewriting the source
+  ---
+  duration_ms: 2.600049
+  type: 'test'
+  ...
+# Subtest: historical authored draft hash verifies after Firestore canonical map read order
+ok 56 - historical authored draft hash verifies after Firestore canonical map read order
+  ---
+  duration_ms: 0.564476
+  type: 'test'
+  ...
+# Subtest: attendance matches local term date and covers every second, including exclusive midnight
+ok 57 - attendance matches local term date and covers every second, including exclusive midnight
+  ---
+  duration_ms: 17.037749
+  type: 'test'
+  ...
+# Subtest: wall-clock discontinuities require distinct attendance windows
+ok 58 - wall-clock discontinuities require distinct attendance windows
+  ---
+  duration_ms: 0.444617
+  type: 'test'
+  ...
+# Subtest: cancellation checks one institution-scoped attempt including an unfinished sitting
+ok 59 - cancellation checks one institution-scoped attempt including an unfinished sitting
+  ---
+  duration_ms: 0.449294
+  type: 'test'
+  ...
+# Subtest: official item and outcome breakdown waits for closing and only changes when the recheck is approved
+ok 60 - official item and outcome breakdown waits for closing and only changes when the recheck is approved
+  ---
+  duration_ms: 124.72524
+  type: 'test'
+  ...
+# Subtest: historical clean approvals supply rounded totals and a frozen snapshot for the next appeal
+ok 61 - historical clean approvals supply rounded totals and a frozen snapshot for the next appeal
+  ---
+  duration_ms: 0.215303
+  type: 'test'
+  ...
+# Subtest: historical ongoing regrades without a published snapshot hide their unapproved item awards
+ok 62 - historical ongoing regrades without a published snapshot hide their unapproved item awards
+  ---
+  duration_ms: 0.097346
+  type: 'test'
+  ...
+# Subtest: a mismatched snapshot revision or total fails closed
+ok 63 - a mismatched snapshot revision or total fails closed
+  ---
+  duration_ms: 0.216585
+  type: 'test'
+  ...
+# Subtest: student resumes saved answers, submits once, and sees only the independently approved grade
+ok 64 - student resumes saved answers, submits once, and sees only the independently approved grade
+  ---
+  duration_ms: 82.953727
+  type: 'test'
+  ...
+# Subtest: appeal reviews and regrading preserve the published grade and original answers until a new approval
+ok 65 - appeal reviews and regrading preserve the published grade and original answers until a new approval
+  ---
+  duration_ms: 57.291155
+  type: 'test'
+  ...
+# Subtest: a rejected appeal retains the published grade and cannot be reconsidered with a stale revision
+ok 66 - a rejected appeal retains the published grade and cannot be reconsidered with a stale revision
+  ---
+  duration_ms: 19.686341
+  type: 'test'
+  ...
+# Subtest: editing and approval both require current registration and separately approved attendance
+ok 67 - editing and approval both require current registration and separately approved attendance
+  ---
+  duration_ms: 18.085329
+  type: 'test'
+  ...
+# Subtest: a score preview, a foreign attendance sheet, and an unsubmitted attempt cannot become official
+ok 68 - a score preview, a foreign attendance sheet, and an unsubmitted attempt cannot become official
+  ---
+  duration_ms: 20.811448
+  type: 'test'
+  ...
+# Subtest: a mark batch commits all candidate drafts together and rolls back both if one mark is invalid
+ok 69 - a mark batch commits all candidate drafts together and rolls back both if one mark is invalid
+  ---
+  duration_ms: 48.956413
+  type: 'test'
+  ...
+# Subtest: authorized staff cannot approve their own marks and independent rejection returns the paper for marking
+ok 70 - authorized staff cannot approve their own marks and independent rejection returns the paper for marking
+  ---
+  duration_ms: 30.592665
+  type: 'test'
+  ...
+# Subtest: server time bounds attempts and stale concurrent requests cannot replace a sealed response
+ok 71 - server time bounds attempts and stale concurrent requests cannot replace a sealed response
+  ---
+  duration_ms: 11.143951
+  type: 'test'
+  ...
+# Subtest: identity, role and per-student read access survive caller-supplied UID and invalid response attempts
+ok 72 - identity, role and per-student read access survive caller-supplied UID and invalid response attempts
+  ---
+  duration_ms: 9.405574
+  type: 'test'
+  ...
+# Subtest: the official register rejects a staged percentage that no longer matches the audited marking
+ok 73 - the official register rejects a staged percentage that no longer matches the audited marking
+  ---
+  duration_ms: 38.35802
+  type: 'test'
+  ...
+# Subtest: enrollment retirement after check-in blocks a new start even when the approved sheet still lists the learner
+ok 74 - enrollment retirement after check-in blocks a new start even when the approved sheet still lists the learner
+  ---
+  duration_ms: 17.577008
+  type: 'test'
+  ...
+# Subtest: a repeated start reuses the same attempt and read-only staff cannot alter its answers or grade
+ok 75 - a repeated start reuses the same attempt and read-only staff cannot alter its answers or grade
+  ---
+  duration_ms: 36.458
+  type: 'test'
+  ...
+# Subtest: an independently approved holiday that removes the session prevents publication from the previous attendance sheet
+ok 76 - an independently approved holiday that removes the session prevents publication from the previous attendance sheet
+  ---
+  duration_ms: 11.895809
+  type: 'test'
+  ...
+# Subtest: an audited enrollment dated after the sitting prevents marking despite active membership and present attendance
+ok 77 - an audited enrollment dated after the sitting prevents marking despite active membership and present attendance
+  ---
+  duration_ms: 37.269867
+  type: 'test'
+  ...
+# Subtest: a registered learner sees the published schedule before roll call while the questions and sitting require attendance
+ok 78 - a registered learner sees the published schedule before roll call while the questions and sitting require attendance
+  ---
+  duration_ms: 12.555888
+  type: 'test'
+  ...
+# Subtest: student portal and appeal require the published official record and its approval receipt
+ok 79 - student portal and appeal require the published official record and its approval receipt
+  ---
+  duration_ms: 14.511551
+  type: 'test'
+  ...
+# Subtest: a late switch to another authenticated student account cannot take over an open command
+ok 80 - a late switch to another authenticated student account cannot take over an open command
+  ---
+  duration_ms: 10.433766
+  type: 'test'
+  ...
+# Subtest: resuming an unfinished sitting rechecks the current approved registration
+ok 81 - resuming an unfinished sitting rechecks the current approved registration
+  ---
+  duration_ms: 11.210261
+  type: 'test'
+  ...
+# Subtest: only a salted commitment is filed on the signed paper; private key survives independent publication and is never sent to students
+ok 82 - only a salted commitment is filed on the signed paper; private key survives independent publication and is never sent to students
+  ---
+  duration_ms: 74.624648
+  type: 'test'
+  ...
+# Subtest: every objective answer must be present, exact and valid; essay answers and prototype properties cannot fill missing entries
+ok 83 - every objective answer must be present, exact and valid; essay answers and prototype properties cannot fill missing entries
+  ---
+  duration_ms: 21.064787
+  type: 'test'
+  ...
+# Subtest: an earlier client can retain unchanged objective semantics; edits to scoring content require an explicit key or manual reset
+ok 84 - an earlier client can retain unchanged objective semantics; edits to scoring content require an explicit key or manual reset
+  ---
+  duration_ms: 50.263753
+  type: 'test'
+  ...
+# Subtest: key access enforces campus, department, current authentication, revision and the independent reviewer role
+ok 85 - key access enforces campus, department, current authentication, revision and the independent reviewer role
+  ---
+  duration_ms: 16.245611
+  type: 'test'
+  ...
+# Subtest: missing, swapped and altered snapshots block scoring, submission and approval atomically
+ok 86 - missing, swapped and altered snapshots block scoring, submission and approval atomically
+  ---
+  duration_ms: 12.970239
+  type: 'test'
+  ...
+# Subtest: immutable snapshot collisions fail without changing the paper or audit
+ok 87 - immutable snapshot collisions fail without changing the paper or audit
+  ---
+  duration_ms: 12.328998
+  type: 'test'
+  ...
+# Subtest: verified historical exams use manual grading; removing a current key marker or modifying a historical paper fails closed
+ok 88 - verified historical exams use manual grading; removing a current key marker or modifying a historical paper fails closed
+  ---
+  duration_ms: 5.916662
+  type: 'test'
+  ...
+# Subtest: official exam documents submit once and publish only after independent review
+ok 89 - official exam documents submit once and publish only after independent review
+  ---
+  duration_ms: 28.086105
+  type: 'test'
+  ...
+# Subtest: approval binds the pending official payload to the audited attempt and submission receipt
+ok 90 - approval binds the pending official payload to the audited attempt and submission receipt
+  ---
+  duration_ms: 10.061608
+  type: 'test'
+  ...
+# Subtest: withdrawn membership or deactivated student blocks publication without partial writes
+ok 91 - withdrawn membership or deactivated student blocks publication without partial writes
+  ---
+  duration_ms: 0.925238
+  type: 'test'
+  ...
+# Subtest: rejected or interrupted correction keeps approved score and audit until new independent approval
+ok 92 - rejected or interrupted correction keeps approved score and audit until new independent approval
+  ---
+  duration_ms: 9.514156
+  type: 'test'
+  ...
+# Subtest: generic official APIs cannot stage, change, or approve an exam result or reserve its source
+ok 93 - generic official APIs cannot stage, change, or approve an exam result or reserve its source
+  ---
+  duration_ms: 1.625347
+  type: 'test'
+  ...
+# Subtest: manual assessment needs a verified course; a legacy submitted grade must be linked before approval
+ok 94 - manual assessment needs a verified course; a legacy submitted grade must be linked before approval
+  ---
+  duration_ms: 2.853369
+  type: 'test'
+  ...
+# Subtest: V6.09 published unlinked grade stays available while its first linked correction is pending
+ok 95 - V6.09 published unlinked grade stays available while its first linked correction is pending
+  ---
+  duration_ms: 9.545504
+  type: 'test'
+  ...
+# Subtest: exam results in the general register remain scoped to the active department grant
+ok 96 - exam results in the general register remain scoped to the active department grant
+  ---
+  duration_ms: 86.920329
+  type: 'test'
+  ...
+# Subtest: all five question kinds are normalized and round-trip through the staff bank
+ok 97 - all five question kinds are normalized and round-trip through the staff bank
+  ---
+  duration_ms: 91.369552
+  type: 'test'
+  ...
+# Subtest: archive and restore preserve every revision with its canonical digest and prior link
+ok 98 - archive and restore preserve every revision with its canonical digest and prior link
+  ---
+  duration_ms: 10.798613
+  type: 'test'
+  ...
+# Subtest: search pages retain ID order and continue across a page with no text matches
+ok 99 - search pages retain ID order and continue across a page with no text matches
+  ---
+  duration_ms: 22.714141
+  type: 'test'
+  ...
+# Subtest: a pick revalidates every current revision in one snapshot and preserves insertion order
+ok 100 - a pick revalidates every current revision in one snapshot and preserves insertion order
+  ---
+  duration_ms: 9.760476
+  type: 'test'
+  ...
+# Subtest: stale or concurrent saves cannot overwrite another editor or append duplicate history
+ok 101 - stale or concurrent saves cannot overwrite another editor or append duplicate history
+  ---
+  duration_ms: 10.344852
+  type: 'test'
+  ...
+# Subtest: same local question ID in two departments remains distinct and ungranted staff cannot list or pick it
+ok 102 - same local question ID in two departments remains distinct and ungranted staff cannot list or pick it
+  ---
+  duration_ms: 29.582219
+  type: 'test'
+  ...
+# Subtest: student, unaffiliated and disabled staff and a changed app account cannot access bank content
+ok 103 - student, unaffiliated and disabled staff and a changed app account cannot access bank content
+  ---
+  duration_ms: 6.147298
+  type: 'test'
+  ...
+# Subtest: malformed questions, grading keys, unsafe cursor and unbounded selections are rejected
+ok 104 - malformed questions, grading keys, unsafe cursor and unbounded selections are rejected
+  ---
+  duration_ms: 7.530693
+  type: 'test'
+  ...
+# Subtest: missing or divergent audit proof blocks both content disclosure and subsequent archive
+ok 105 - missing or divergent audit proof blocks both content disclosure and subsequent archive
+  ---
+  duration_ms: 9.772144
+  type: 'test'
+  ...
+# Subtest: staff studio lists authorized departments and verified scheduling resources
+ok 106 - staff studio lists authorized departments and verified scheduling resources
+  ---
+  duration_ms: 48.965936
+  type: 'test'
+  ...
+# Subtest: published schedule preview returns totals without loading attendance or creating documents
+ok 107 - published schedule preview returns totals without loading attendance or creating documents
+  ---
+  duration_ms: 14.819472
+  type: 'test'
+  ...
+# Subtest: authoring, independent publication and opening a registered student sitting share an exam definition
+ok 108 - authoring, independent publication and opening a registered student sitting share an exam definition
+  ---
+  duration_ms: 20.166921
+  type: 'test'
+  ...
+# Subtest: students, stale actors and out-of-department staff cannot inspect or overwrite an exam
+ok 109 - students, stale actors and out-of-department staff cannot inspect or overwrite an exam
+  ---
+  duration_ms: 10.192784
+  type: 'test'
+  ...
+# Subtest: publication validates the live timetable, selected track, room and current proctor identity
+ok 110 - publication validates the live timetable, selected track, room and current proctor identity
+  ---
+  duration_ms: 12.517259
+  type: 'test'
+  ...
+# Subtest: holiday approval after preview invalidates publication; undoing a stale preview has no effect
+ok 111 - holiday approval after preview invalidates publication; undoing a stale preview has no effect
+  ---
+  duration_ms: 7.3422
+  type: 'test'
+  ...
+# Subtest: stale edits fail, review rejection is recoverable, and any previous editor stays ineligible to review
+ok 112 - stale edits fail, review rejection is recoverable, and any previous editor stays ineligible to review
+  ---
+  duration_ms: 22.645958
+  type: 'test'
+  ...
+# Subtest: separate submissions sharing a slot cannot both be approved
+ok 113 - separate submissions sharing a slot cannot both be approved
+  ---
+  duration_ms: 8.321368
+  type: 'test'
+  ...
+# Subtest: conflict detection masks foreign department exam IDs and respects the exclusive end boundary
+ok 114 - conflict detection masks foreign department exam IDs and respects the exclusive end boundary
+  ---
+  duration_ms: 6.402671
+  type: 'test'
+  ...
+# Subtest: definition list paginates over filtered states and audits each returned record
+ok 115 - definition list paginates over filtered states and audits each returned record
+  ---
+  duration_ms: 8.557071
+  type: 'test'
+  ...
+# Subtest: a stored live resource must retain its departmental approval receipt
+ok 116 - a stored live resource must retain its departmental approval receipt
+  ---
+  duration_ms: 5.746587
+  type: 'test'
+  ...
+# Subtest: preview inherits request scope; copied definitions cannot set workflow fields or cross into another institution
+ok 117 - preview inherits request scope; copied definitions cannot set workflow fields or cross into another institution
+  ---
+  duration_ms: 8.859185
+  type: 'test'
+  ...
+# Subtest: slot picker converts audited Aden lessons into the same instants accepted by exam preview
+ok 118 - slot picker converts audited Aden lessons into the same instants accepted by exam preview
+  ---
+  duration_ms: 170.826731
+  type: 'test'
+  ...
+# Subtest: slot discovery follows moves originating before the range, cancellations and holidays
+ok 119 - slot discovery follows moves originating before the range, cancellations and holidays
+  ---
+  duration_ms: 112.629703
+  type: 'test'
+  ...
+# Subtest: slot directory enforces scoped cohort, maximum week, valid range, current grants and approved dependencies
+ok 120 - slot directory enforces scoped cohort, maximum week, valid range, current grants and approved dependencies
+  ---
+  duration_ms: 5.326768
+  type: 'test'
+  ...
+# Subtest: nonexistent and repeated local clock boundaries are excluded while normal DST-zone Sundays remain selectable
+ok 121 - nonexistent and repeated local clock boundaries are excluded while normal DST-zone Sundays remain selectable
+  ---
+  duration_ms: 106.762145
+  type: 'test'
+  ...
+# Subtest: correct objective responses earn full suggestions; essays stay manual and staff may override
+ok 122 - correct objective responses earn full suggestions; essays stay manual and staff may override
+  ---
+  duration_ms: 73.795439
+  type: 'test'
+  ...
+# Subtest: wrong or omitted objective answers each earn zero; written answers never imply automatic credit
+ok 123 - wrong or omitted objective answers each earn zero; written answers never imply automatic credit
+  ---
+  duration_ms: 60.678715
+  type: 'test'
+  ...
+# Subtest: historical exam without a validated key returns every question for manual marking
+ok 124 - historical exam without a validated key returns every question for manual marking
+  ---
+  duration_ms: 12.045523
+  type: 'test'
+  ...
+# Subtest: suggestions require the current teacher identity, an edit grant, and a verified student
+ok 125 - suggestions require the current teacher identity, an edit grant, and a verified student
+  ---
+  duration_ms: 16.78507
+  type: 'test'
+  ...
+# Subtest: suggestions require a current sealed submission and refuse altered answers and stale revisions
+ok 126 - suggestions require a current sealed submission and refuse altered answers and stale revisions
+  ---
+  duration_ms: 33.588782
+  type: 'test'
+  ...
+# Subtest: suggestions re-read approved attendance and registration at scoring time
+ok 127 - suggestions re-read approved attendance and registration at scoring time
+  ---
+  duration_ms: 19.181373
+  type: 'test'
+  ...
+# Subtest: only independent recheckers can request suggestions on a reopened paper
+ok 128 - only independent recheckers can request suggestions on a reopened paper
+  ---
+  duration_ms: 23.958957
+  type: 'test'
+  ...
+# Subtest: create and independent approval
+ok 129 - create and independent approval
+  ---
+  duration_ms: 2.524295
+  type: 'test'
+  ...
+# Subtest: self approval is rejected
+ok 130 - self approval is rejected
+  ---
+  duration_ms: 0.592658
+  type: 'test'
+  ...
+# Subtest: reject overlap in room, cohort and proctor
+ok 131 - reject overlap in room, cohort and proctor
+  ---
+  duration_ms: 0.431738
+  type: 'test'
+  ...
+# Subtest: question bank and outcome coverage enforced
+ok 132 - question bank and outcome coverage enforced
+  ---
+  duration_ms: 0.309945
+  type: 'test'
+  ...
+# Subtest: unapproved exam cannot grade
+ok 133 - unapproved exam cannot grade
+  ---
+  duration_ms: 0.247191
+  type: 'test'
+  ...
+# Subtest: reject marks beyond question maximum
+ok 134 - reject marks beyond question maximum
+  ---
+  duration_ms: 0.174702
+  type: 'test'
+  ...
+# Subtest: revision conflict blocks overwrite
+ok 135 - revision conflict blocks overwrite
+  ---
+  duration_ms: 0.203025
+  type: 'test'
+  ...
+# Subtest: cancel approved exam requires reason
+ok 136 - cancel approved exam requires reason
+  ---
+  duration_ms: 0.351628
+  type: 'test'
+  ...
+# Subtest: valid enrolled grade batch yields nonofficial preview
+ok 137 - valid enrolled grade batch yields nonofficial preview
+  ---
+  duration_ms: 2.670374
+  type: 'test'
+  ...
+# Subtest: reject missing enrolled student
+ok 138 - reject missing enrolled student
+  ---
+  duration_ms: 0.649103
+  type: 'test'
+  ...
+# Subtest: reject repeated student in batch
+ok 139 - reject repeated student in batch
+  ---
+  duration_ms: 0.312198
+  type: 'test'
+  ...
+# Subtest: reject unapproved examination
+ok 140 - reject unapproved examination
+  ---
+  duration_ms: 0.207732
+  type: 'test'
+  ...
+# Subtest: student can request an appeal for approved own result
+ok 141 - student can request an appeal for approved own result
+  ---
+  duration_ms: 0.27354
+  type: 'test'
+  ...
+# Subtest: different student cannot appeal
+ok 142 - different student cannot appeal
+  ---
+  duration_ms: 0.197636
+  type: 'test'
+  ...
+# Subtest: appeal only queues recheck not change grade
+ok 143 - appeal only queues recheck not change grade
+  ---
+  duration_ms: 0.238417
+  type: 'test'
+  ...
+# Subtest: small cohort summary suppressed
+ok 144 - small cohort summary suppressed
+  ---
+  duration_ms: 0.248482
+  type: 'test'
+  ...
+# Subtest: identity proposal holds a scoped unique external ID but does not grant trust
+ok 145 - identity proposal holds a scoped unique external ID but does not grant trust
+  ---
+  duration_ms: 7.874698
+  type: 'test'
+  ...
+# Subtest: second administrator approves mapping and its immutable audit/index
+ok 146 - second administrator approves mapping and its immutable audit/index
+  ---
+  duration_ms: 5.086077
+  type: 'test'
+  ...
+# Subtest: uniqueness prevents linking the same source person to two student accounts
+ok 147 - uniqueness prevents linking the same source person to two student accounts
+  ---
+  duration_ms: 3.138737
+  type: 'test'
+  ...
+# Subtest: rejected link releases reservation and a fresh independent request can proceed
+ok 148 - rejected link releases reservation and a fresh independent request can proceed
+  ---
+  duration_ms: 6.936061
+  type: 'test'
+  ...
+# Subtest: unlink requires independent review and releases external ID on approval
+ok 149 - unlink requires independent review and releases external ID on approval
+  ---
+  duration_ms: 13.112503
+  type: 'test'
+  ...
+# Subtest: stale revisions and concurrent requests cannot silently replace verified subjects
+ok 150 - stale revisions and concurrent requests cannot silently replace verified subjects
+  ---
+  duration_ms: 15.846282
+  type: 'test'
+  ...
+# Subtest: mapping fails when source disabled, audit tampered, or policy rotates
+ok 151 - mapping fails when source disabled, audit tampered, or policy rotates
+  ---
+  duration_ms: 3.587089
+  type: 'test'
+  ...
+# Subtest: audit history verifies linked hash chain and rejects forged state
+ok 152 - audit history verifies linked hash chain and rejects forged state
+  ---
+  duration_ms: 1.419188
+  type: 'test'
+  ...
+# Subtest: invalid identity references and cross-institution roles are rejected
+ok 153 - invalid identity references and cross-institution roles are rejected
+  ---
+  duration_ms: 0.901081
+  type: 'test'
+  ...
+# Subtest: external policy is pinned, purpose-limited and department-scoped
+ok 154 - external policy is pinned, purpose-limited and department-scoped
+  ---
+  duration_ms: 6.862591
+  type: 'test'
+  ...
+# Subtest: Ed25519 signature, exact schema, time, authorization and tampering checked
+ok 155 - Ed25519 signature, exact schema, time, authorization and tampering checked
+  ---
+  duration_ms: 4.432166
+  type: 'test'
+  ...
+# Subtest: internal approval and signed SIS evidence combine without promoting local study
+ok 156 - internal approval and signed SIS evidence combine without promoting local study
+  ---
+  duration_ms: 6.68882
+  type: 'test'
+  ...
+# Subtest: signed SIS events require separately approved subject-to-external identity mapping
+ok 157 - signed SIS events require separately approved subject-to-external identity mapping
+  ---
+  duration_ms: 1.986458
+  type: 'test'
+  ...
+# Subtest: identity revocation or tampered approval audit degrades existing SIS provenance
+ok 158 - identity revocation or tampered approval audit degrades existing SIS provenance
+  ---
+  duration_ms: 3.436714
+  type: 'test'
+  ...
+# Subtest: without dual-admin approval, signed external events cannot be ingested
+ok 159 - without dual-admin approval, signed external events cannot be ingested
+  ---
+  duration_ms: 7.272605
+  type: 'test'
+  ...
+# Subtest: disabled or stale approval invalidates already stored signatures without erasing them
+ok 160 - disabled or stale approval invalidates already stored signatures without erasing them
+  ---
+  duration_ms: 2.87435
+  type: 'test'
+  ...
+# Subtest: tampered source approval audit invalidates new imports and historical correlation
+ok 161 - tampered source approval audit invalidates new imports and historical correlation
+  ---
+  duration_ms: 4.529532
+  type: 'test'
+  ...
+# Subtest: signed corrections create new immutable events and reveal conflicts
+ok 162 - signed corrections create new immutable events and reveal conflicts
+  ---
+  duration_ms: 6.505626
+  type: 'test'
+  ...
+# Subtest: source sequence, identity, reuse, replay and departmental permissions fail closed
+ok 163 - source sequence, identity, reuse, replay and departmental permissions fail closed
+  ---
+  duration_ms: 11.948887
+  type: 'test'
+  ...
+# Subtest: key loss, event tampering and changed internal claims cannot be verified
+ok 164 - key loss, event tampering and changed internal claims cannot be verified
+  ---
+  duration_ms: 3.218086
+  type: 'test'
+  ...
+# Subtest: HR staff attestations use the same restricted corroboration channel
+ok 165 - HR staff attestations use the same restricted corroboration channel
+  ---
+  duration_ms: 1.93398
+  type: 'test'
+  ...
+# Subtest: external policy alone cannot establish institutionally approved SIS trust
+ok 166 - external policy alone cannot establish institutionally approved SIS trust
+  ---
+  duration_ms: 2.422152
+  type: 'test'
+  ...
+# Subtest: a different administrator approves pinned SIS key, preserving revisions and audit
+ok 167 - a different administrator approves pinned SIS key, preserving revisions and audit
+  ---
+  duration_ms: 3.263083
+  type: 'test'
+  ...
+# Subtest: self-approval and stale revisions fail closed
+ok 168 - self-approval and stale revisions fail closed
+  ---
+  duration_ms: 3.498376
+  type: 'test'
+  ...
+# Subtest: a rejected proposal has no activation effect and may be resubmitted
+ok 169 - a rejected proposal has no activation effect and may be resubmitted
+  ---
+  duration_ms: 1.332127
+  type: 'test'
+  ...
+# Subtest: a separately approved disable removes external reliance without deleting records
+ok 170 - a separately approved disable removes external reliance without deleting records
+  ---
+  duration_ms: 6.418715
+  type: 'test'
+  ...
+# Subtest: policy change during review needs a new independent approval of exact digest
+ok 171 - policy change during review needs a new independent approval of exact digest
+  ---
+  duration_ms: 1.545768
+  type: 'test'
+  ...
+# Subtest: source cannot be activated outside pinned department, by ungranted user or with arbitrary key
+ok 172 - source cannot be activated outside pinned department, by ungranted user or with arbitrary key
+  ---
+  duration_ms: 1.162944
+  type: 'test'
+  ...
+# Subtest: governance refuses extra fields and insufficient reasons
+ok 173 - governance refuses extra fields and insufficient reasons
+  ---
+  duration_ms: 0.337807
+  type: 'test'
+  ...
+# Subtest: missing or altered source governance audit prevents the next decision
+ok 174 - missing or altered source governance audit prevents the next decision
+  ---
+  duration_ms: 1.116574
+  type: 'test'
+  ...
+# Subtest: source audit history verifies chain, review actors, reasons and final state
+ok 175 - source audit history verifies chain, review actors, reasons and final state
+  ---
+  duration_ms: 1.652188
+  type: 'test'
+  ...
+# Subtest: audit history exposes broken hash links and altered state rather than trusting displayed metadata
+ok 176 - audit history exposes broken hash links and altered state rather than trusting displayed metadata
+  ---
+  duration_ms: 1.165177
+  type: 'test'
+  ...
+# Subtest: config rejects unsafe endpoints, unknown keys and duplicate source scopes
+ok 177 - config rejects unsafe endpoints, unknown keys and duplicate source scopes
+  ---
+  duration_ms: 7.119776
+  type: 'test'
+  ...
+# Subtest: credentials and service identities never enter public status
+ok 178 - credentials and service identities never enter public status
+  ---
+  duration_ms: 0.422093
+  type: 'test'
+  ...
+# Subtest: HTTPS pull forbids redirects, giant bodies and invalid response types
+ok 179 - HTTPS pull forbids redirects, giant bodies and invalid response types
+  ---
+  duration_ms: 24.364355
+  type: 'test'
+  ...
+# Subtest: the whole remote page must be signed, fresh and scope-matched
+ok 180 - the whole remote page must be signed, fresh and scope-matched
+  ---
+  duration_ms: 6.84237
+  type: 'test'
+  ...
+# Subtest: successful sync commits attestation, checkpoint, sanitized audit and replay
+ok 181 - successful sync commits attestation, checkpoint, sanitized audit and replay
+  ---
+  duration_ms: 13.859574
+  type: 'test'
+  ...
+# Subtest: crash after multi-event write allows historical signed replay without lost cursor
+ok 182 - crash after multi-event write allows historical signed replay without lost cursor
+  ---
+  duration_ms: 15.730829
+  type: 'test'
+  ...
+# Subtest: invalid batch rejects before ingest and persists only a safe failure receipt
+ok 183 - invalid batch rejects before ingest and persists only a safe failure receipt
+  ---
+  duration_ms: 8.118463
+  type: 'test'
+  ...
+# Subtest: partial provider sequence failure keeps checkpoint and replays first accepted event
+ok 184 - partial provider sequence failure keeps checkpoint and replays first accepted event
+  ---
+  duration_ms: 9.068829
+  type: 'test'
+  ...
+# Subtest: historical replay rejects tampered archived statement after a later signed correction
+ok 185 - historical replay rejects tampered archived statement after a later signed correction
+  ---
+  duration_ms: 8.414198
+  type: 'test'
+  ...
+# Subtest: disabled source or service, busy lease, and tampered receipt fail closed
+ok 186 - disabled source or service, busy lease, and tampered receipt fail closed
+  ---
+  duration_ms: 4.162602
+  type: 'test'
+  ...
+# Subtest: multi-source polling isolates failed integration and leaves other source results
+ok 187 - multi-source polling isolates failed integration and leaves other source results
+  ---
+  duration_ms: 1.276575
+  type: 'test'
+  ...
+# Subtest: correction policy pins Ed25519 source, discipline, validity and signature
+ok 188 - correction policy pins Ed25519 source, discipline, validity and signature
+  ---
+  duration_ms: 5.920338
+  type: 'test'
+  ...
+# Subtest: teacher proposes signed correction, independent admin approves and original stays immutable
+ok 189 - teacher proposes signed correction, independent admin approves and original stays immutable
+  ---
+  duration_ms: 5.072576
+  type: 'test'
+  ...
+# Subtest: submission cannot approve itself or be rewritten at stale revision
+ok 190 - submission cannot approve itself or be rewritten at stale revision
+  ---
+  duration_ms: 2.043024
+  type: 'test'
+  ...
+# Subtest: signed revocation is approved independently and excludes imported result
+ok 191 - signed revocation is approved independently and excludes imported result
+  ---
+  duration_ms: 5.162762
+  type: 'test'
+  ...
+# Subtest: a revoked imported result can be reinstated only by a new signed and approved event
+ok 192 - a revoked imported result can be reinstated only by a new signed and approved event
+  ---
+  duration_ms: 7.68231
+  type: 'test'
+  ...
+# Subtest: rejected correction preserves previous approved result and original receipt
+ok 193 - rejected correction preserves previous approved result and original receipt
+  ---
+  duration_ms: 4.149512
+  type: 'test'
+  ...
+# Subtest: wrong source, student, receipt, prior digest and unsigned data all fail closed
+ok 194 - wrong source, student, receipt, prior digest and unsigned data all fail closed
+  ---
+  duration_ms: 3.016483
+  type: 'test'
+  ...
+# Subtest: failed transaction leaves no approval, receipt, or duplicate event marker
+ok 195 - failed transaction leaves no approval, receipt, or duplicate event marker
+  ---
+  duration_ms: 1.382854
+  type: 'test'
+  ...
+# Subtest: tampering with approval, source policy or original import invalidates analytics proof
+ok 196 - tampering with approval, source policy or original import invalidates analytics proof
+  ---
+  duration_ms: 2.517014
+  type: 'test'
+  ...
+# Subtest: analytics ignores pending changes; rejects forged audit, missing event and disabled source
+ok 197 - analytics ignores pending changes; rejects forged audit, missing event and disabled source
+  ---
+  duration_ms: 2.329513
+  type: 'test'
+  ...
+# Subtest: audit history validates every revision and detects a modified middle event
+ok 198 - audit history validates every revision and detects a modified middle event
+  ---
+  duration_ms: 3.128091
+  type: 'test'
+  ...
+# Subtest: course enrollment verifies approved institutional membership and edit/approval grants
+ok 199 - course enrollment verifies approved institutional membership and edit/approval grants
+  ---
+  duration_ms: 4.615401
+  type: 'test'
+  ...
+# Subtest: rejects revoked access, another institution, unpublished course and unverified membership
+ok 200 - rejects revoked access, another institution, unpublished course and unverified membership
+  ---
+  duration_ms: 1.661051
+  type: 'test'
+  ...
+# Subtest: rejects forged cohort revision or enrollment audit and wrong cohort track
+ok 201 - rejects forged cohort revision or enrollment audit and wrong cohort track
+  ---
+  duration_ms: 0.984937
+  type: 'test'
+  ...
+# Subtest: a changed semester without corresponding audit is not accepted
+ok 202 - a changed semester without corresponding audit is not accepted
+  ---
+  duration_ms: 4.926518
+  type: 'test'
+  ...
+# Subtest: verified teacher can draft; a different admin approves after submission
+ok 203 - verified teacher can draft; a different admin approves after submission
+  ---
+  duration_ms: 1.790645
+  type: 'test'
+  ...
+# Subtest: invalid identities, roles, and student institution are denied
+ok 204 - invalid identities, roles, and student institution are denied
+  ---
+  duration_ms: 0.376785
+  type: 'test'
+  ...
+# Subtest: correction requires a reason, revision match, and a second approver
+ok 205 - correction requires a reason, revision match, and a second approver
+  ---
+  duration_ms: 0.532228
+  type: 'test'
+  ...
+# Subtest: revocation removes active evidence, preserves old facts, and requires independent approval
+ok 206 - revocation removes active evidence, preserves old facts, and requires independent approval
+  ---
+  duration_ms: 0.276144
+  type: 'test'
+  ...
+# Subtest: approval audit detects score tampering and mismatched reviewer or revision
+ok 207 - approval audit detects score tampering and mismatched reviewer or revision
+  ---
+  duration_ms: 1.645007
+  type: 'test'
+  ...
+# Subtest: only approved active internal records enter institution report and small cohorts are suppressed
+ok 208 - only approved active internal records enter institution report and small cohorts are suppressed
+  ---
+  duration_ms: 2.463304
+  type: 'test'
+  ...
+# Subtest: validation rejects extra untrusted fields, invalid score and forged states
+ok 209 - validation rejects extra untrusted fields, invalid score and forged states
+  ---
+  duration_ms: 0.785387
+  type: 'test'
+  ...
+# Subtest: course binding is all-or-none, immutable, and requires a verified enrollment at approval
+ok 210 - course binding is all-or-none, immutable, and requires a verified enrollment at approval
+  ---
+  duration_ms: 0.376205
+  type: 'test'
+  ...
+# Subtest: draft, submit, approval and audit are atomic; revision is persisted
+ok 211 - draft, submit, approval and audit are atomic; revision is persisted
+  ---
+  duration_ms: 6.107598
+  type: 'test'
+  ...
+# Subtest: a failed transaction leaves no draft or audit; invalid course blocks both
+ok 212 - a failed transaction leaves no draft or audit; invalid course blocks both
+  ---
+  duration_ms: 0.904937
+  type: 'test'
+  ...
+# Subtest: institution and student identity checked before writes
+ok 213 - institution and student identity checked before writes
+  ---
+  duration_ms: 0.270986
+  type: 'test'
+  ...
+# Subtest: student membership is rechecked before final approval
+ok 214 - student membership is rechecked before final approval
+  ---
+  duration_ms: 0.740561
+  type: 'test'
+  ...
+# Subtest: concurrent stale revision does not overwrite approved results or append audit
+ok 215 - concurrent stale revision does not overwrite approved results or append audit
+  ---
+  duration_ms: 2.71424
+  type: 'test'
+  ...
+# Subtest: revocation is audited and excluded without erasing original score
+ok 216 - revocation is audited and excluded without erasing original score
+  ---
+  duration_ms: 1.094651
+  type: 'test'
+  ...
+# Subtest: source catalog rechecked on final approval; previously approved data stays intact
+ok 217 - source catalog rechecked on final approval; previously approved data stays intact
+  ---
+  duration_ms: 1.176103
+  type: 'test'
+  ...
+# Subtest: history preserves prior approved grades and refuses missing or modified events
+ok 218 - history preserves prior approved grades and refuses missing or modified events
+  ---
+  duration_ms: 1.765087
+  type: 'test'
+  ...
+# Subtest: official course assessment is accepted only against active audited cohort enrollment and approved separately
+ok 219 - official course assessment is accepted only against active audited cohort enrollment and approved separately
+  ---
+  duration_ms: 1.682363
+  type: 'test'
+  ...
+# Subtest: course approval denies membership withdrawn after draft; revocation still possible after withdrawal
+ok 220 - course approval denies membership withdrawn after draft; revocation still possible after withdrawal
+  ---
+  duration_ms: 1.726809
+  type: 'test'
+  ...
+# Subtest: authorized revocation remains possible after student suspension and catalog unpublication
+ok 221 - authorized revocation remains possible after student suspension and catalog unpublication
+  ---
+  duration_ms: 0.816184
+  type: 'test'
+  ...
+# Subtest: course result uses different department grants for editing and final review
+ok 222 - course result uses different department grants for editing and final review
+  ---
+  duration_ms: 0.931577
+  type: 'test'
+  ...
+# Subtest: official evidence gets stable identity and validates official assessment and achievement
+ok 223 - official evidence gets stable identity and validates official assessment and achievement
+  ---
+  duration_ms: 8.699956
+  type: 'test'
+  ...
+# Subtest: reject client-assigned record id
+ok 224 - reject client-assigned record id
+  ---
+  duration_ms: 0.30713
+  type: 'test'
+  ...
+# Subtest: reject unsupported event type
+ok 225 - reject unsupported event type
+  ---
+  duration_ms: 0.09993
+  type: 'test'
+  ...
+# Subtest: reject score outside 0..100
+ok 226 - reject score outside 0..100
+  ---
+  duration_ms: 0.207822
+  type: 'test'
+  ...
+# Subtest: reject unverified score
+ok 227 - reject unverified score
+  ---
+  duration_ms: 0.124436
+  type: 'test'
+  ...
+# Subtest: reject achievement missing completion
+ok 228 - reject achievement missing completion
+  ---
+  duration_ms: 0.082845
+  type: 'test'
+  ...
+# Subtest: reject impossible completion date
+ok 229 - reject impossible completion date
+  ---
+  duration_ms: 0.144847
+  type: 'test'
+  ...
+# Subtest: reject invalid source
+ok 230 - reject invalid source
+  ---
+  duration_ms: 0.08666
+  type: 'test'
+  ...
+# Subtest: reject unknown value
+ok 231 - reject unknown value
+  ---
+  duration_ms: 0.335433
+  type: 'test'
+  ...
+# Subtest: duplicate official source IDs are rejected
+ok 232 - duplicate official source IDs are rejected
+  ---
+  duration_ms: 0.4668
+  type: 'test'
+  ...
+# Subtest: only verified institution admins may receive aggregate evidence
+ok 233 - only verified institution admins may receive aggregate evidence
+  ---
+  duration_ms: 0.230646
+  type: 'test'
+  ...
+# Subtest: no verified evidence is unavailable, never a fabricated zero
+ok 234 - no verified evidence is unavailable, never a fabricated zero
+  ---
+  duration_ms: 1.031326
+  type: 'test'
+  ...
+# Subtest: published track profiles cannot be mistaken for official student evidence
+ok 235 - published track profiles cannot be mistaken for official student evidence
+  ---
+  duration_ms: 0.367471
+  type: 'test'
+  ...
+# Subtest: institution rollups count verified assessment and independent achievement, no local values
+ok 236 - institution rollups count verified assessment and independent achievement, no local values
+  ---
+  duration_ms: 0.981381
+  type: 'test'
+  ...
+# Subtest: small student samples are suppressed and mismapped evidence fails closed
+ok 237 - small student samples are suppressed and mismapped evidence fails closed
+  ---
+  duration_ms: 0.379669
+  type: 'test'
+  ...
+# Subtest: official index must have a matching import receipt and canonical identity
+ok 238 - official index must have a matching import receipt and canonical identity
+  ---
+  duration_ms: 0.474762
+  type: 'test'
+  ...
+# Subtest: teacher creates only draft with revision
+ok 239 - teacher creates only draft with revision
+  ---
+  duration_ms: 1.149894
+  type: 'test'
+  ...
+# Subtest: reject stale revision
+ok 240 - reject stale revision
+  ---
+  duration_ms: 0.445258
+  type: 'test'
+  ...
+# Subtest: reject cross institution
+ok 241 - reject cross institution
+  ---
+  duration_ms: 0.196765
+  type: 'test'
+  ...
+# Subtest: student cannot edit
+ok 242 - student cannot edit
+  ---
+  duration_ms: 0.195763
+  type: 'test'
+  ...
+# Subtest: submit and approve by different identities
+ok 243 - submit and approve by different identities
+  ---
+  duration_ms: 0.81367
+  type: 'test'
+  ...
+# Subtest: editor cannot approve own submission
+ok 244 - editor cannot approve own submission
+  ---
+  duration_ms: 0.20005
+  type: 'test'
+  ...
+# Subtest: reject approval without submission
+ok 245 - reject approval without submission
+  ---
+  duration_ms: 0.351246
+  type: 'test'
+  ...
+# Subtest: track draft keeps structured authoring profile and published discipline parent
+ok 246 - track draft keeps structured authoring profile and published discipline parent
+  ---
+  duration_ms: 0.778688
+  type: 'test'
+  ...
+# Subtest: incomplete track draft can be reviewed but not published
+ok 247 - incomplete track draft can be reviewed but not published
+  ---
+  duration_ms: 0.360581
+  type: 'test'
+  ...
+# Subtest: reviewer may approve a complete track, preserving independent decision
+ok 248 - reviewer may approve a complete track, preserving independent decision
+  ---
+  duration_ms: 1.010775
+  type: 'test'
+  ...
+# Subtest: invalid track missing parent rejected before saving
+ok 249 - invalid track missing parent rejected before saving
+  ---
+  duration_ms: 0.169144
+  type: 'test'
+  ...
+# Subtest: invalid track unsafe outcomes rejected before saving
+ok 250 - invalid track unsafe outcomes rejected before saving
+  ---
+  duration_ms: 0.076895
+  type: 'test'
+  ...
+# Subtest: invalid track too many outcomes rejected before saving
+ok 251 - invalid track too many outcomes rejected before saving
+  ---
+  duration_ms: 0.054592
+  type: 'test'
+  ...
+# Subtest: invalid track invalid hours rejected before saving
+ok 252 - invalid track invalid hours rejected before saving
+  ---
+  duration_ms: 0.078958
+  type: 'test'
+  ...
+# Subtest: invalid track invalid level rejected before saving
+ok 253 - invalid track invalid level rejected before saving
+  ---
+  duration_ms: 0.056425
+  type: 'test'
+  ...
+# Subtest: invalid track invalid mode rejected before saving
+ok 254 - invalid track invalid mode rejected before saving
+  ---
+  duration_ms: 0.052919
+  type: 'test'
+  ...
+# Subtest: invalid track invalid entry rejected before saving
+ok 255 - invalid track invalid entry rejected before saving
+  ---
+  duration_ms: 0.051207
+  type: 'test'
+  ...
+# Subtest: published child blocks withdrawal of a parent catalog record
+ok 256 - published child blocks withdrawal of a parent catalog record
+  ---
+  duration_ms: 0.171026
+  type: 'test'
+  ...
+# Subtest: a track cannot reference drafts, fields, or missing specializations
+ok 257 - a track cannot reference drafts, fields, or missing specializations
+  ---
+  duration_ms: 0.178918
+  type: 'test'
+  ...
+# Subtest: educational departments are independent catalog records under a published field
+ok 258 - educational departments are independent catalog records under a published field
+  ---
+  duration_ms: 0.197085
+  type: 'test'
+  ...
+# Subtest: specializations retain their field parent and optionally reference a department
+ok 259 - specializations retain their field parent and optionally reference a department
+  ---
+  duration_ms: 0.27984
+  type: 'test'
+  ...
+# Subtest: department academic profile is normalized and preserved for review
+ok 260 - department academic profile is normalized and preserved for review
+  ---
+  duration_ms: 0.202023
+  type: 'test'
+  ...
+# Subtest: incomplete department drafts cannot be approved as published departments
+ok 261 - incomplete department drafts cannot be approved as published departments
+  ---
+  duration_ms: 0.156274
+  type: 'test'
+  ...
+# Subtest: invalid department profile code is rejected
+ok 262 - invalid department profile code is rejected
+  ---
+  duration_ms: 0.095283
+  type: 'test'
+  ...
+# Subtest: invalid department profile owner is rejected
+ok 263 - invalid department profile owner is rejected
+  ---
+  duration_ms: 0.054092
+  type: 'test'
+  ...
+# Subtest: invalid department profile mission is rejected
+ok 264 - invalid department profile mission is rejected
+  ---
+  duration_ms: 0.056184
+  type: 'test'
+  ...
+# Subtest: invalid department profile objectives is rejected
+ok 265 - invalid department profile objectives is rejected
+  ---
+  duration_ms: 0.04648
+  type: 'test'
+  ...
+# Subtest: invalid department profile long objective is rejected
+ok 266 - invalid department profile long objective is rejected
+  ---
+  duration_ms: 0.04675
+  type: 'test'
+  ...
+# Subtest: invalid department profile capacity is rejected
+ok 267 - invalid department profile capacity is rejected
+  ---
+  duration_ms: 0.046489
+  type: 'test'
+  ...
+# Subtest: invalid department profile review cycle is rejected
+ok 268 - invalid department profile review cycle is rejected
+  ---
+  duration_ms: 0.119058
+  type: 'test'
+  ...
+# Subtest: invalid department profile language is rejected
+ok 269 - invalid department profile language is rejected
+  ---
+  duration_ms: 0.085999
+  type: 'test'
+  ...
+# Subtest: invalid department profile color is rejected
+ok 270 - invalid department profile color is rejected
+  ---
+  duration_ms: 0.055623
+  type: 'test'
+  ...
+# Subtest: invalid department profile keywords is rejected
+ok 271 - invalid department profile keywords is rejected
+  ---
+  duration_ms: 0.050486
+  type: 'test'
+  ...
+# Subtest: track create / submit / independent approval each commits one immutable audit event
+ok 272 - track create / submit / independent approval each commits one immutable audit event
+  ---
+  duration_ms: 2.944315
+  type: 'test'
+  ...
+# Subtest: approval checks current specialization status, not only save-time ancestry
+ok 273 - approval checks current specialization status, not only save-time ancestry
+  ---
+  duration_ms: 0.772989
+  type: 'test'
+  ...
+# Subtest: draft save refuses missing specialization and unpublished ancestry
+ok 274 - draft save refuses missing specialization and unpublished ancestry
+  ---
+  duration_ms: 0.304496
+  type: 'test'
+  ...
+# Subtest: department must match the specialization field and be published
+ok 275 - department must match the specialization field and be published
+  ---
+  duration_ms: 0.659729
+  type: 'test'
+  ...
+# Subtest: published department cannot be withdrawn while linked specialization is published
+ok 276 - published department cannot be withdrawn while linked specialization is published
+  ---
+  duration_ms: 1.116043
+  type: 'test'
+  ...
+# Subtest: track approval checks published field above the specialization
+ok 277 - track approval checks published field above the specialization
+  ---
+  duration_ms: 0.41289
+  type: 'test'
+  ...
+# Subtest: withdrawal of published specialization is denied if published track exists
+ok 278 - withdrawal of published specialization is denied if published track exists
+  ---
+  duration_ms: 0.584877
+  type: 'test'
+  ...
+# Subtest: withdrawal of field is denied while specialization is published
+ok 279 - withdrawal of field is denied while specialization is published
+  ---
+  duration_ms: 0.201422
+  type: 'test'
+  ...
+# Subtest: failed transactions and incomplete profiles produce no partial catalog or audit
+ok 280 - failed transactions and incomplete profiles produce no partial catalog or audit
+  ---
+  duration_ms: 0.627972
+  type: 'test'
+  ...
+# Subtest: cross institution and revision replay cannot mutate approved track
+ok 281 - cross institution and revision replay cannot mutate approved track
+  ---
+  duration_ms: 0.67376
+  type: 'test'
+  ...
+# Subtest: department profile follows draft submission and independent publication
+ok 282 - department profile follows draft submission and independent publication
+  ---
+  duration_ms: 0.520691
+  type: 'test'
+  ...
+# Subtest: duplicate department code and normalized title in one field are rejected atomically
+ok 283 - duplicate department code and normalized title in one field are rejected atomically
+  ---
+  duration_ms: 0.751526
+  type: 'test'
+  ...
+# Subtest: same department code may be reused in a different published field
+ok 284 - same department code may be reused in a different published field
+  ---
+  duration_ms: 0.254963
+  type: 'test'
+  ...
+# Subtest: published department cannot be approved when mission and goals are missing
+ok 285 - published department cannot be approved when mission and goals are missing
+  ---
+  duration_ms: 0.288954
+  type: 'test'
+  ...
+# {
+#   "mode": "DRY RUN ONLY",
+#   "institutionId": "school01",
+#   "collection": "verified_tasks",
+#   "recordCount": 1,
+#   "sha256": "82c5bf74e29f2c97a76b42d3190272c88cead35fafb34f28db0b154ed5afb784"
+# }
+# {
+#   "mode": "APPLY REQUESTED",
+#   "institutionId": "school01",
+#   "collection": "verified_tasks",
+#   "recordCount": 1,
+#   "sha256": "82c5bf74e29f2c97a76b42d3190272c88cead35fafb34f28db0b154ed5afb784"
+# }
+# {
+#   "mode": "APPLY REQUESTED",
+#   "institutionId": "school01",
+#   "collection": "verified_tasks",
+#   "recordCount": 1,
+#   "sha256": "82c5bf74e29f2c97a76b42d3190272c88cead35fafb34f28db0b154ed5afb784"
+# }
+# Subtest: dry run validates official data without importing and without SDK
+ok 286 - dry run validates official data without importing and without SDK
+  ---
+  duration_ms: 2.442522
+  type: 'test'
+  ...
+# Subtest: fail closed: apply requires reviewed digest and approved ticket
+ok 287 - fail closed: apply requires reviewed digest and approved ticket
+  ---
+  duration_ms: 0.601301
+  type: 'test'
+  ...
+# Subtest: fail closed: mismatched Firebase project is not accepted
+ok 288 - fail closed: mismatched Firebase project is not accepted
+  ---
+  duration_ms: 0.439149
+  type: 'test'
+  ...
+# Subtest: fail closed: no valid official file
+ok 289 - fail closed: no valid official file
+  ---
+  duration_ms: 0.217406
+  type: 'test'
+  ...
+# Subtest: media matching inventory produces zero warnings and mutations
+ok 290 - media matching inventory produces zero warnings and mutations
+  ---
+  duration_ms: 1.267781
+  type: 'test'
+  ...
+# Subtest: metadata missing binary is reported but never deleted
+ok 291 - metadata missing binary is reported but never deleted
+  ---
+  duration_ms: 0.248282
+  type: 'test'
+  ...
+# Subtest: unindexed cloud binary is reported and not made public
+ok 292 - unindexed cloud binary is reported and not made public
+  ---
+  duration_ms: 0.121593
+  type: 'test'
+  ...
+# Subtest: tampered owner, hash or MIME are flagged
+ok 293 - tampered owner, hash or MIME are flagged
+  ---
+  duration_ms: 0.244927
+  type: 'test'
+  ...
+# Subtest: invalid or duplicate ID is reported
+ok 294 - invalid or duplicate ID is reported
+  ---
+  duration_ms: 0.148242
+  type: 'test'
+  ...
+# Subtest: reject unsafe project paths and truncated inventory
+ok 295 - reject unsafe project paths and truncated inventory
+  ---
+  duration_ms: 0.882353
+  type: 'test'
+  ...
+# Subtest: rejects forged or malformed metadata without silently trusting the object
+ok 296 - rejects forged or malformed metadata without silently trusting the object
+  ---
+  duration_ms: 0.224136
+  type: 'test'
+  ...
+# Subtest: rejects nested storage paths and forged object metadata
+ok 297 - rejects nested storage paths and forged object metadata
+  ---
+  duration_ms: 0.118307
+  type: 'test'
+  ...
+# Subtest: rejects unsupported MIME and invalid object sizes
+ok 298 - rejects unsupported MIME and invalid object sizes
+  ---
+  duration_ms: 0.29367
+  type: 'test'
+  ...
+# Subtest: healthy aggregate preserves verified data
+ok 299 - healthy aggregate preserves verified data
+  ---
+  duration_ms: 1.228953
+  type: 'test'
+  ...
+# Subtest: detect changed totals without emitting private values as defects
+ok 300 - detect changed totals without emitting private values as defects
+  ---
+  duration_ms: 0.220741
+  type: 'test'
+  ...
+# Subtest: staleness and clock skew are explicit
+ok 301 - staleness and clock skew are explicit
+  ---
+  duration_ms: 0.133901
+  type: 'test'
+  ...
+# Subtest: no evidence never publishes fabricated zero
+ok 302 - no evidence never publishes fabricated zero
+  ---
+  duration_ms: 0.101953
+  type: 'test'
+  ...
+# Subtest: missing published document is observable
+ok 303 - missing published document is observable
+  ---
+  duration_ms: 0.144437
+  type: 'test'
+  ...
+# Subtest: unverifiable clock and invalid aggregates fail closed
+ok 304 - unverifiable clock and invalid aggregates fail closed
+  ---
+  duration_ms: 0.241783
+  type: 'test'
+  ...
+# Subtest: Firestore timestamps can be read without Firebase library
+ok 305 - Firestore timestamps can be read without Firebase library
+  ---
+  duration_ms: 0.189565
+  type: 'test'
+  ...
+# Subtest: metrics from a different student are marked mismatched
+ok 306 - metrics from a different student are marked mismatched
+  ---
+  duration_ms: 0.170906
+  type: 'test'
+  ...
+# Subtest: unverified/absent source is unavailable, not zero
+ok 307 - unverified/absent source is unavailable, not zero
+  ---
+  duration_ms: 0.705548
+  type: 'test'
+  ...
+# Subtest: valid canonical metrics include only evidenced scores
+ok 308 - valid canonical metrics include only evidenced scores
+  ---
+  duration_ms: 0.525238
+  type: 'test'
+  ...
+# Subtest: reject negative, excessive and inconsistent aggregate values
+ok 309 - reject negative, excessive and inconsistent aggregate values
+  ---
+  duration_ms: 0.40013
+  type: 'test'
+  ...
+# Subtest: official import records and audit commit atomically
+ok 310 - official import records and audit commit atomically
+  ---
+  duration_ms: 1.870906
+  type: 'test'
+  ...
+# Subtest: replaying an approved export is idempotent
+ok 311 - replaying an approved export is idempotent
+  ---
+  duration_ms: 0.442954
+  type: 'test'
+  ...
+# Subtest: a failed transaction leaves neither records nor audit
+ok 312 - a failed transaction leaves neither records nor audit
+  ---
+  duration_ms: 0.367471
+  type: 'test'
+  ...
+# Subtest: conflicting existing verified record blocks the whole import
+ok 313 - conflicting existing verified record blocks the whole import
+  ---
+  duration_ms: 0.52647
+  type: 'test'
+  ...
+# Subtest: identical existing record is retained, not overwritten
+ok 314 - identical existing record is retained, not overwritten
+  ---
+  duration_ms: 0.310316
+  type: 'test'
+  ...
+# Subtest: audit impersonation stops idempotent replay
+ok 315 - audit impersonation stops idempotent replay
+  ---
+  duration_ms: 0.296374
+  type: 'test'
+  ...
+# Subtest: malformed or missing evidence is rejected before database access
+ok 316 - malformed or missing evidence is rejected before database access
+  ---
+  duration_ms: 0.474782
+  type: 'test'
+  ...
+# Subtest: partial record match is not enough for a trusted import
+ok 317 - partial record match is not enough for a trusted import
+  ---
+  duration_ms: 0.992879
+  type: 'test'
+  ...
+# Subtest: verified import may not masquerade as an internally approved source
+ok 318 - verified import may not masquerade as an internally approved source
+  ---
+  duration_ms: 0.523916
+  type: 'test'
+  ...
+# Subtest: approved plan cannot be applied to another user or mutated records
+ok 319 - approved plan cannot be applied to another user or mutated records
+  ---
+  duration_ms: 0.431767
+  type: 'test'
+  ...
+# Subtest: receipt metadata must match the approved collection and change ticket
+ok 320 - receipt metadata must match the approved collection and change ticket
+  ---
+  duration_ms: 0.229144
+  type: 'test'
+  ...
+# Subtest: trusted academic import atomically indexes source, catalog parent, and receipt
+ok 321 - trusted academic import atomically indexes source, catalog parent, and receipt
+  ---
+  duration_ms: 0.485087
+  type: 'test'
+  ...
+# Subtest: draft or orphan catalog refuses entire official evidence transaction
+ok 322 - draft or orphan catalog refuses entire official evidence transaction
+  ---
+  duration_ms: 0.343755
+  type: 'test'
+  ...
+# Subtest: index mismatch and incomplete imported evidence fail closed
+ok 323 - index mismatch and incomplete imported evidence fail closed
+  ---
+  duration_ms: 0.317577
+  type: 'test'
+  ...
+# Subtest: excessively large institutional dual-index import cannot exceed transaction budget
+ok 324 - excessively large institutional dual-index import cannot exceed transaction budget
+  ---
+  duration_ms: 4.3145
+  type: 'test'
+  ...
+# Subtest: write-ahead receipt precedes any Auth change
+ok 325 - write-ahead receipt precedes any Auth change
+  ---
+  duration_ms: 6.374539
+  type: 'test'
+  ...
+# Subtest: same ticket may not be silently replayed
+ok 326 - same ticket may not be silently replayed
+  ---
+  duration_ms: 0.478938
+  type: 'test'
+  ...
+# Subtest: interrupted role change leaves a recoverable receipt
+ok 327 - interrupted role change leaves a recoverable receipt
+  ---
+  duration_ms: 0.247972
+  type: 'test'
+  ...
+# Subtest: single-use ticket cannot be repurposed for another user or role
+ok 328 - single-use ticket cannot be repurposed for another user or role
+  ---
+  duration_ms: 0.23386
+  type: 'test'
+  ...
+# Subtest: invalid finalization states fail closed
+ok 329 - invalid finalization states fail closed
+  ---
+  duration_ms: 0.237146
+  type: 'test'
+  ...
+# Subtest: teacher role preserves unrelated signed claims
+ok 330 - teacher role preserves unrelated signed claims
+  ---
+  duration_ms: 1.657235
+  type: 'test'
+  ...
+# Subtest: admin elevation requires an independent second approver
+ok 331 - admin elevation requires an independent second approver
+  ---
+  duration_ms: 0.428763
+  type: 'test'
+  ...
+# Subtest: existing institution cannot be changed silently
+ok 332 - existing institution cannot be changed silently
+  ---
+  duration_ms: 0.1395
+  type: 'test'
+  ...
+# Subtest: reject mismatched Auth user
+ok 333 - reject mismatched Auth user
+  ---
+  duration_ms: 0.108603
+  type: 'test'
+  ...
+# Subtest: reject unverified user
+ok 334 - reject unverified user
+  ---
+  duration_ms: 0.131026
+  type: 'test'
+  ...
+# Subtest: reject disabled user
+ok 335 - reject disabled user
+  ---
+  duration_ms: 0.877156
+  type: 'test'
+  ...
+# Subtest: reject missing ticket
+ok 336 - reject missing ticket
+  ---
+  duration_ms: 0.14686
+  type: 'test'
+  ...
+# Subtest: reject missing operator
+ok 337 - reject missing operator
+  ---
+  duration_ms: 0.074201
+  type: 'test'
+  ...
+# Subtest: reject invalid institution
+ok 338 - reject invalid institution
+  ---
+  duration_ms: 0.232698
+  type: 'test'
+  ...
+# Subtest: reject invalid UID
+ok 339 - reject invalid UID
+  ---
+  duration_ms: 0.462103
+  type: 'test'
+  ...
+# Subtest: reject unknown role
+ok 340 - reject unknown role
+  ---
+  duration_ms: 0.142043
+  type: 'test'
+  ...
+# Subtest: trusted task record: canonical normalisation and digest
+ok 341 - trusted task record: canonical normalisation and digest
+  ---
+  duration_ms: 1.596995
+  type: 'test'
+  ...
+# Subtest: digests are order independent for official records
+ok 342 - digests are order independent for official records
+  ---
+  duration_ms: 6.141659
+  type: 'test'
+  ...
+# Subtest: canonical verified assessment and enrollment validated
+ok 343 - canonical verified assessment and enrollment validated
+  ---
+  duration_ms: 0.193761
+  type: 'test'
+  ...
+# Subtest: reject duplicate record IDs
+ok 344 - reject duplicate record IDs
+  ---
+  duration_ms: 0.273239
+  type: 'test'
+  ...
+# Subtest: reject invalid UID
+ok 345 - reject invalid UID
+  ---
+  duration_ms: 0.114271
+  type: 'test'
+  ...
+# Subtest: reject invalid institution
+ok 346 - reject invalid institution
+  ---
+  duration_ms: 0.078387
+  type: 'test'
+  ...
+# Subtest: reject invalid schema
+ok 347 - reject invalid schema
+  ---
+  duration_ms: 0.065087
+  type: 'test'
+  ...
+# Subtest: reject unknown collection
+ok 348 - reject unknown collection
+  ---
+  duration_ms: 0.068593
+  type: 'test'
+  ...
+# Subtest: reject empty records
+ok 349 - reject empty records
+  ---
+  duration_ms: 0.249364
+  type: 'test'
+  ...
+# Subtest: reject unknown field
+ok 350 - reject unknown field
+  ---
+  duration_ms: 0.322864
+  type: 'test'
+  ...
+# Subtest: reject float task status
+ok 351 - reject float task status
+  ---
+  duration_ms: 0.132219
+  type: 'test'
+  ...
+# Subtest: reject unverified assessment
+ok 352 - reject unverified assessment
+  ---
+  duration_ms: 0.075443
+  type: 'test'
+  ...
+# Subtest: reject out of bounds score
+ok 353 - reject out of bounds score
+  ---
+  duration_ms: 0.059899
+  type: 'test'
+  ...
+# Subtest: reject invalid enrollment
+ok 354 - reject invalid enrollment
+  ---
+  duration_ms: 0.053981
+  type: 'test'
+  ...
+# Subtest: reject path traversal record ID
+ok 355 - reject path traversal record ID
+  ---
+  duration_ms: 0.050145
+  type: 'test'
+  ...
+# Subtest: reject unknown top-level field
+ok 356 - reject unknown top-level field
+  ---
+  duration_ms: 0.049545
+  type: 'test'
+  ...
+# Subtest: reject overly large source import
+ok 357 - reject overly large source import
+  ---
+  duration_ms: 1.0405
+  type: 'test'
+  ...
+# Subtest: reject more than 400 records
+ok 358 - reject more than 400 records
+  ---
+  duration_ms: 0.293349
+  type: 'test'
+  ...
+1..358
+# tests 358
+# suites 0
+# pass 358
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1857.622453

@@ -1,0 +1,38 @@
+{
+  "base": "SHCA_V6.181_FULL.zip",
+  "base_sha256": "09db23eab424c25f9885918ad7a0c7136a5fc36370d5ba554e36678e8bdf955c",
+  "target": "6.182.0+388",
+  "added": [
+    "backend/functions/knowledge_preferences_resolution.cjs",
+    "backend/test/knowledge_preferences_resolution.test.cjs",
+    "lib/core/knowledge/knowledge_preferences_resolution.dart",
+    "test/v6182_knowledge_local_preferences_batch_test.dart",
+    "test/v6182_knowledge_preferences_resolution_test.dart",
+    "tools/VERIFY_V6182_WINDOWS.ps1"
+  ],
+  "modified": [
+    "backend/functions/knowledge_preferences.cjs",
+    "backend/functions/knowledge_preferences_merge.cjs",
+    "backend/functions/knowledge_sync_transactions.cjs",
+    "lib/core/storage/local_store.dart",
+    "lib/features/knowledge/knowledge_preferences_sync_screen.dart",
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "pubspec.yaml"
+  ],
+  "removed": [],
+  "sha256": {
+    "backend/functions/knowledge_preferences_resolution.cjs": "9f105d575d351b2cc862c57be00a5660dfad239c20ef69aee4865bde4a9b132a",
+    "backend/test/knowledge_preferences_resolution.test.cjs": "29a4cfbfa0038ef31aa7561349610538826e13f6c27e1cbbc15c7688a588ecbc",
+    "lib/core/knowledge/knowledge_preferences_resolution.dart": "8f0837203df4efe7d13009cef7e84627a302641ee0cf3d0746639d7b9074e7fb",
+    "test/v6182_knowledge_local_preferences_batch_test.dart": "1c3b5ff6576357866aa9aa8f53cb35598c4439ff6fcf2810c298bccf67d7881c",
+    "test/v6182_knowledge_preferences_resolution_test.dart": "25e2f6a361873b1d77bff46c32f3068187d6e5bd6bb7bbeb1acc714fa607ab01",
+    "tools/VERIFY_V6182_WINDOWS.ps1": "da9834b139633e243cc2c35f3d2d75e6c63b9567af32560e11d00f932bd0e020",
+    "backend/functions/knowledge_preferences.cjs": "1eead8ae3b77c4183cee1b3be1b9e6b1008c7de59a5cb5d052b1efe54aec89a7",
+    "backend/functions/knowledge_preferences_merge.cjs": "8c00e964c97a0c591d9e8f2698087140f0f291f31d949119c9598c9e6145a8b6",
+    "backend/functions/knowledge_sync_transactions.cjs": "823349f54bdf201ed54648467c6796d937f6a97a4bdf3e99539ea74e17af166e",
+    "lib/core/storage/local_store.dart": "057142f44782cbcf90f771aed56b7c3b024c1e1b4e735051e9323581d2c04101",
+    "lib/features/knowledge/knowledge_preferences_sync_screen.dart": "334ce73699a6c39b08933bbc07eba93001152b7953f1fb9af75455b8b123e701",
+    "lib/features/knowledge/knowledge_studio_screen.dart": "61a8fff4e10ac401344f37978bed76fea1751d2c266f6aa1454527e1933731f9",
+    "pubspec.yaml": "dad4488f5ab732453180ae871f087437a9479bdade7f8233313ea7db875fe83b"
+  }
+}

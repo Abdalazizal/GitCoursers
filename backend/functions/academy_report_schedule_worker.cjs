@@ -1,0 +1,8 @@
+'use strict';
+const C=require('./academy_report_schedule_contract.cjs'),S=require('./academy_report_schedule_store.cjs'),L=require('./academy_report_schedule_lease.cjs'),A=require('./academy_report_archive_store.cjs');
+const reporter=require('./academy_enterprise_report_service.cjs').run;
+const M=require('./academy_report_scheduler_monitor.cjs');
+const LIMIT=M.LIMIT;
+async function execute({db,inst,days,now=Date.now,verifyActor,timestamp,report=reporter}){const lease=await L.claim(db,inst,days,now());if(!lease)return 'skipped';try{const auth=C.liveActor(lease.actor),root=db.collection('institutions').doc(inst);await verifyActor(auth);await A.preflight(root,days,now());const r=await report({db,auth,input:{institutionId:inst,days},now:now()});await verifyActor(auth);const at=now();await A.save({db,root,auth,p:{days,reason:'Scheduled institutional operational report'},report:r,now:at,timestamp,guard:tx=>L.guard(tx,db,lease,now()),afterWrite:(tx,state,row)=>L.finish(tx,db,state,at,row.report.partial?'partial':'saved',row,timestamp)});return r.partial?'partial':'saved';}catch(_){return await L.fail(db,lease,now(),timestamp)?'failed':'stale';}}
+async function tick({db,now=Date.now,verifyActor,timestamp,report=reporter}){const before=await M.read(db),docs=await M.page(db,now(),before.cursor);const stats={...M.zero(),scanned:docs.length};await Promise.all(docs.map(async d=>{try{const r=d.data();if(d.id!==C.key(r.institutionId,r.days)||!C.validDays(r.days))throw Error('invalid_schedule_key');const result=await execute({db,inst:r.institutionId,days:r.days,now,verifyActor,timestamp,report});stats[result]++;}catch(_){stats.invalid++;}}));await M.record(db,before,docs,stats,now());return stats;}
+module.exports={LIMIT,execute,tick};

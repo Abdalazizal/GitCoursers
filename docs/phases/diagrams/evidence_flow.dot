@@ -1,0 +1,15 @@
+digraph Evidence {
+ graph [rankdir=LR,bgcolor="#FAFCFF",pad=.4,fontname="Noto Sans Arabic"];
+ node [shape=box,style="rounded,filled",fontname="Noto Sans Arabic",fillcolor="#EAF1FA",color="#A1B4CD",margin=".2,.1"];
+ edge [fontname="Noto Sans Arabic",color="#416E9F"];
+ user [label="إجراء مستخدم\nإكمال / إعادة جدولة",fillcolor="#C9DAF9"];
+ validate [label="HomeHub / validate\nتأكيد + تحقق إدخال"];
+ storage [label="writeRecordsBatch CAS\nHive + revision",fillcolor="#D5F2E3"];
+ home [label="HomeModuleScreen + HomePreview\nقائمة ValueNotifier"];
+ evidence [label="HomeMetricEvidence\nصيغة + sourceKey + تفسير"];
+ chart [label="MetricEvidenceCard\nقيمة / غير متاح / تفاصيل المصدر",fillcolor="#E4E5FD"];
+ corrupt [label="مصدر تالف / تعارض\nلا يُظهر صفراً زائفاً",fillcolor="#FFE2E0"];
+ user->validate->storage->home->evidence->chart;
+ storage->corrupt [style=dashed,label="رفض عملية"];
+ corrupt->chart [style=dashed,label="حالة غير متاحة"];
+}

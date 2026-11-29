@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "legacy_dropdown": 43,
+    "form_dropdown": 66,
+    "modern_dropdown": 0,
+    "popup_menu": 37,
+    "menu_anchor": 0,
+    "premium_action": 17,
+    "shared_select": 2
+  },
+  "total_occurrences": 165,
+  "scope": "source tokens (not exercised/rendered widgets)",
+  "not_verified": "runtime visuals and screens with explicit non-theme colors"
+}

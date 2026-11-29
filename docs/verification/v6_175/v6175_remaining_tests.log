@@ -1,0 +1,55 @@
+TAP version 13
+# Subtest: self audit disabled by default; policy CAS, scope and validation
+ok 1 - self audit disabled by default; policy CAS, scope and validation
+  ---
+  duration_ms: 170.903735
+  type: 'test'
+  ...
+# Subtest: student can start and resume manual large audit; direct repair impossible and no private admin metadata
+ok 2 - student can start and resume manual large audit; direct repair impossible and no private admin metadata
+  ---
+  duration_ms: 6750.350123
+  type: 'test'
+  ...
+# Subtest: policy change disables new work and invalidates existing student authorization
+ok 3 - policy change disables new work and invalidates existing student authorization
+  ---
+  duration_ms: 197.318312
+  type: 'test'
+  ...
+# Subtest: daily quota cannot be reset by cancelling a job; next UTC day allows new start
+ok 4 - daily quota cannot be reset by cancelling a job; next UTC day allows new start
+  ---
+  duration_ms: 209.857305
+  type: 'test'
+  ...
+# Subtest: student cannot replace active admin job or advance it even with digest
+ok 5 - student cannot replace active admin job or advance it even with digest
+  ---
+  duration_ms: 95.681685
+  type: 'test'
+  ...
+# Subtest: admin taking over a student audit prevents later self advancement even after automation paused
+ok 6 - admin taking over a student audit prevents later self advancement even after automation paused
+  ---
+  duration_ms: 151.198173
+  type: 'test'
+  ...
+# Subtest: live eligibility, student ownership and maximum enforced before a new job
+ok 7 - live eligibility, student ownership and maximum enforced before a new job
+  ---
+  duration_ms: 42.771508
+  type: 'test'
+  ...
+# Subtest: quota and job roll back together when audit write fails
+ok 8 - quota and job roll back together when audit write fails
+  ---
+  duration_ms: 59.510153
+  type: 'test'
+  ...
+# Subtest: concurrent self steps use digest and cannot double-count a page
+ok 9 - concurrent self steps use digest and cannot double-count a page
+  ---
+  duration_ms: 343.44094
+  type: 'test'
+  ...

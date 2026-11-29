@@ -1,0 +1,8 @@
+'use strict';
+const M=require('../institution-recovery/manifest.cjs'),P=require('../institution-recovery/metadata.cjs'),V=require('../institution-rehearsal/firestore-values.cjs'),{graph,key}=require('../../functions/institution_migration_plan/dependencies.cjs'),{order}=require('../../functions/institution_migration_plan/order.cjs'),{digest}=require('../../functions/institution_readiness/digest.cjs'),{partition}=require('./partition.cjs'),limits=require('./limits.cjs');
+function build(m,inst,types){const s=M.validate(m,inst,types),projected=P.project(m,inst,types);let waves=[],blocked=0;try{const o=order(graph(projected.data));waves=o.waves;blocked=o.blocked.length;}catch{blocked=s.records||1;}
+ let invalidValues=0;for(const r of m.records){try{V.decode(r,types);}catch{invalidValues++;}}
+ const rows=new Map(m.records.map(r=>[key(r.section,r.id),r]));const ordered=waves.flat().map(k=>rows.get(k));const valid=projected.summary.ready&&!blocked&&!invalidValues&&ordered.length===s.records&&s.records>0&&ordered.every(Boolean);
+ const batches=valid?partition(ordered):[];const report={scope:'emulator_batch_rehearsal_only',institutionId:inst,sourceProject:m.sourceProject,fingerprint:s.fingerprint,records:s.records,encodedBytes:s.encodedBytes,counts:s.counts,issues:projected.summary.issueCount,blocked,invalidValues,waves:waves.length,batches:batches.map((b,i)=>({index:i+1,records:b.length,encodedBytes:b.reduce((n,r)=>n+Buffer.byteLength(JSON.stringify(r)),0)})),maxBatchRecords:limits.MAX_BATCH_RECORDS,maxBatchBytes:limits.MAX_BATCH_BYTES,canRehearse:valid,productionWrites:0};
+ return {report:{...report,approval:digest(report)},batches};}
+module.exports={build};

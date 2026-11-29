@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor User as طالب على هذا الجهاز
+    participant Screen as واجهة المكتبة أو المشاريع
+    participant Domain as منطق التحقق
+    participant Store as LocalStore CAS queue
+    participant Hive as Hive / IndexedDB
+    User->>Screen: إنشاء / تعديل
+    Screen->>Domain: تحقق من المدخلات والعلاقات
+    Domain-->>Screen: حالة صالحة أو خطأ واضح
+    Screen->>Store: writeRecordsBatch(expectedRaw)
+    Store->>Hive: مقارنة النسخ وحفظ المجموعتين
+    alt النجاح
+       Hive-->>Store: تم الحفظ
+       Store-->>Screen: تحديث الحالة والتقدم
+    else تعارض أو فشل
+       Store->>Hive: محاولة استرجاع القيم الأصلية
+       Store-->>Screen: خطأ وعدم اعتماد التعديل
+    end
+    Note over User,Hive: لا توجد صلاحية خادم ولا ضمان تزامن متعدد الأجهزة

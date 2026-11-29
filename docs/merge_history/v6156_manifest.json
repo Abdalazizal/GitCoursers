@@ -1,0 +1,94 @@
+{
+  "release": "6.156.0+362",
+  "base": "Smart_Horizons_V6_155_Unified_Full_Source.zip",
+  "base_sha256": "1701f48804e22f7b05a1755db90dbab6c6e457a482968227c4549968030c14ce",
+  "base_count": 4846,
+  "modified": [
+    {
+      "path": "backend/functions/academy_foundation_incident_notifications.cjs",
+      "before": "70e5a6a64a87a238397e813e7ebef378a88271a36fcd4a9f6e31f07dd1765bc8",
+      "after": "202b8c8c7a8098da31b33fba971cca4e4bf5d4c07df7e6c0d03572942f9f3360"
+    },
+    {
+      "path": "backend/functions/academy_foundation_operations.cjs",
+      "before": "6d502d8e1600548b2813d27dcb3370423e100aea613a029ebb31ed2e30756a24",
+      "after": "ba1b8b3df624174fe6c44b67d074e358f1e9e524a8356f199ef9c5110aaf34ae"
+    },
+    {
+      "path": "backend/functions/academy_practice_quizzes_transaction.cjs",
+      "before": "b3fe8fa9fea893b18ef7ab50df33887861515292dd6a0ccab1d2a9fb4b4d9199",
+      "after": "09e94ac2d8e3dec19de639624b1c282da538f61a3af2c9fae676ba6d99abe8c0"
+    },
+    {
+      "path": "backend/functions/academy_training_assignments_transaction.cjs",
+      "before": "ec9b71c5504a409e6493392a5de3cb6a35ff217dab6048fd5644ab66db09b380",
+      "after": "89f1b5a4849166b3e616931151589ffdf1ef6fd3aff8c6154fa7c45a7dc73114"
+    },
+    {
+      "path": "backend/functions/index.cjs",
+      "before": "5501b1409ac45012b6302a1489584231bbcf2e46b1255a3af76e0272fa49e0c4",
+      "after": "61e20add1683c5e483b3a624705c6d09e37982574179b695eac98ac55b3dde12"
+    },
+    {
+      "path": "backend/test/academy_practice_quizzes.test.cjs",
+      "before": "e4e4df5a1bbf8b7d2fd11444c90b77e737b63c23a3511149c7b945cc6d0710ae",
+      "after": "0a61153265357193e324b5748b75de86154d08b16b6edc412a14f313b41d1c27"
+    },
+    {
+      "path": "backend/test/academy_training_assignments.test.cjs",
+      "before": "4e48a459a6e4899e44dec5c96eaf67f8d3c7d8f65eed1c38dcfc947f23511c6f",
+      "after": "3ff237aafbf195bc82cb748d2d6d296410770847bb7c19c047366c70c05330d2"
+    },
+    {
+      "path": "firestore.indexes.json",
+      "before": "e6f510ab3ac7ef7226eae1df9506f1aa25b28eedbc9b7bf4e5c5ed40c0d3b994",
+      "after": "f48d0c356949fb0e30d467bc773c8cf8e7debe8963cb85f850f8b699b99a4df8"
+    },
+    {
+      "path": "firestore.rules",
+      "before": "379828aa9bbf4838f81224ed18d620c54f364e679944e26ac2f6d9620b1fd730",
+      "after": "822237dac5067153a0bfcd56d35c105351743a2a6473836839910ff0e9660a76"
+    },
+    {
+      "path": "lib/features/academy/academy_course_directory_screen.dart",
+      "before": "a788cfd1d29063cd55b3d7044a865c2c39c09fa63d4b2cbcfd3b2be4cc5a7350",
+      "after": "c52889b776920caac6579b3f4c7e00a6d7f69dc4e187e7e9dab4b5cccfc5844d"
+    },
+    {
+      "path": "lib/features/administration/foundation_incident_inbox_screen.dart",
+      "before": "43239f6d9746235ed761ea0939507d3a54d866ea01b9e787806316f8501554a6",
+      "after": "450e7db98c8a3f54a4f79ff5fb6041486d533ab5e0d0c066785b789a8ec354f6"
+    },
+    {
+      "path": "lib/features/administration/foundation_incidents_screen.dart",
+      "before": "30dd1aa7aaee68cb449448fc295fd93ad1d5916b05dc8e3c5a8bc431cbc30a6b",
+      "after": "2c1d10e7b3ca3208a838f30202c89e4b1db531fa99a8639202cc97ea7c44869d"
+    },
+    {
+      "path": "pubspec.yaml",
+      "before": "1f18b0f540663b2e8f9a00ce3907a14ec6b3784ba43215d3e535e50c77ddac43",
+      "after": "68217ecbcc76c25e5270839c4f52610b2ea6702b767009fdc9cd0748c128424e"
+    }
+  ],
+  "added": [
+    "backend/functions/academy_foundation_risk_analytics.cjs",
+    "backend/functions/academy_participation_wallet.cjs",
+    "backend/functions/academy_participation_wallet_callable.cjs",
+    "backend/test/phase_9_10_v6156.test.cjs",
+    "lib/features/academy/academy_participation_wallet_screen.dart",
+    "docs/merge_history/v6156_replaced_originals.zip",
+    "docs/merge_history/v6156_manifest.json",
+    "V6_156_ENGINEERING_REPORT_AR.md",
+    "docs/verification/v6_156/backend_tests.log",
+    "docs/verification/v6_156/backend_check.log",
+    "docs/verification/v6_156/focused_tests.log"
+  ],
+  "deleted": [],
+  "tests": {
+    "passed": 1562,
+    "failed": 0,
+    "syntax_files": 268,
+    "focused_passed": 49
+  },
+  "backup": "docs/merge_history/v6156_replaced_originals.zip"
+}

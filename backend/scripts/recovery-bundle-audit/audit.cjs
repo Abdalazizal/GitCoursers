@@ -1,0 +1,10 @@
+'use strict';
+const path=require('node:path'),C=require('./catalog.cjs'),S=require('./measure.cjs'),V=require('../recovery-bundle/verify.cjs'),P=require('../recovery-replica/paths.cjs'),I=require('../../functions/institution_readiness/contract.cjs'),M=require('../institution-recovery/manifest.cjs');
+function compare(a,b){if(a.status==='verified'&&b.status==='verified')return a.bundleDigest===b.bundleDigest?'matched':'different';if(a.status==='verified'&&b.status==='missing')return 'primary_only';if(a.status==='missing'&&b.status==='verified')return 'replica_only';if(a.status==='missing'&&b.status==='missing')return 'missing';return 'review';}
+function summary(rows){const counts={matched:0,different:0,primary_only:0,replica_only:0,missing:0,review:0};for(const r of rows)counts[r.status]++;return counts;}
+function audit(o){I.institution(o.inst);M.project(o.source);if([o.password,o.mediaPassword].some(v=>typeof v!=='string'||v.length<12||v.length>128))throw Error('recovery_invalid_password');const ids=C.selection(o.ids),{from,to}=P.roots(o.primary,o.replica);let budget=0;
+ function side(root,id){const presence=C.inspectPath(root,id);if(presence!=='present')return {status:presence};const directory=path.join(root,`bundle-${id}`);let bytes;try{bytes=S.measure(directory);}catch{return {status:'invalid'};}if(budget+bytes>S.MAX_BATCH)return {status:'budget'};budget+=bytes;
+  try{const checked=V.verify({...o,directory});return {status:'verified',bundleDigest:checked.bundleDigest,fingerprint:checked.fingerprint,records:checked.records,assets:checked.assets,bytes:checked.bytes};}catch{return {status:'invalid'};}}
+ const rows=ids.map(runId=>{const primary=side(from,runId),replica=side(to,runId);return {runId,primary,replica,status:compare(primary,replica)};});const counts=summary(rows);
+ return {scope:'academic_media_bundle_pair_audit_v1',institutionId:o.inst,sourceProject:o.source,rows,counts,reviewRequired:counts.matched!==rows.length,deleted:0,remoteWrites:0,checkedAt:new Date().toISOString()};}
+module.exports={audit,compare,summary};

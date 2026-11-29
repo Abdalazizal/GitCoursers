@@ -1,0 +1,32 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const P=require('../functions/academy_policy_portable_backup.cjs');
+const B=require('../functions/academy_institution_policy_bundle.cjs');
+const C=require('../functions/academy_recognition_catalog.cjs');
+const S=require('../functions/academy_certificate_share_policy.cjs');
+const A=require('../functions/academy_assistant_policy.cjs');
+const CP=require('../functions/academy_calendar_push_policy.cjs');
+const R=require('../functions/academy_recommendation_policy_contract.cjs');
+const {digest}=require('../functions/academy_prerequisite_receipt.cjs');
+const {database}=require('./helpers/administrative_registry_db.cjs');
+const institutionId='school_01',root={id:institutionId},auth={uid:'admin_1',token:{platformRoot:true,email_verified:true}},reason='Verified offline backup recovery';
+const settings=()=>({catalog:C.defaults(),share:S.DEFAULT,participation:{revision:0,override:null}});
+function portable(patch={}){const s=B.validate(settings(),1);return {...{format:'shca_policy_portable_v1',schema:1,institutionId,settings:s,id:digest({schema:1,institutionId,settings:s})},...patch};}
+const args=(f,patch={})=>({db:f.db,auth,input:{institutionId,portable:portable(),reason},now:1800000000000,timestamp:()=>1800000000000,...patch});
+const init=()=>database({'institutions/school_01':{name:'School'}});
+test('valid portable schema one retains all validated policy values without actor metadata',()=>{const p=portable();a.deepEqual(P.validatePortable(root,p),p);a.deepEqual(P.portableFrom(root,{...p,actor:'old',createdAtMs:1}),p);});
+test('portable import rejects wrong institution even with matching stored ID',()=>a.throws(()=>P.validatePortable({id:'school_02'},portable()),/portable/));
+test('portable import detects a modified policy under original checksum',()=>{const p=portable();p.settings.share={...p.settings.share,dailyLimit:2};a.throws(()=>P.validatePortable(root,p),/integrity/);});
+test('portable import rejects unknown top-level fields and unknown settings',()=>{a.throws(()=>P.validatePortable(root,{...portable(),secret:'x'}),/portable/);const p=portable();p.settings.secrets={};a.throws(()=>P.validatePortable(root,p),/bundle/);});
+test('registration preserves live policies, records actor, and is idempotent',async()=>{const f=init();const x=await P.register(args(f));a.equal(x.existing,false);const row=f.rows.get(`institutions/${institutionId}/academy_institution_policy_bundles/${x.id}`);a.equal(row.actor,auth.uid);a.equal(row.createdAtMs,1800000000000);a.equal(f.rows.size,3);const before=structuredClone(f.rows);a.equal((await P.register(args(f))).existing,true);a.deepEqual(f.rows,before);});
+test('root only and verified reasons required',async()=>{const f=init();await a.rejects(P.register(args(f,{auth:{uid:'a',token:{role:'admin',email_verified:true}}})),/root/);await a.rejects(P.register(args(f,{input:{institutionId,portable:portable(),reason:'x'}})),/request/);a.equal(f.rows.size,1);});
+test('does not create a backup under a nonexistent institution',async()=>{const f=database();await a.rejects(P.register(args(f)),/institution/);a.equal(f.rows.size,0);});
+test('transaction abort leaves no backup or audit',async()=>{const f=init();f.abort();await a.rejects(P.register(args(f)),/abort/);a.equal(f.rows.size,1);});
+test('same-ID corrupt stored row is not accepted as successful replay',async()=>{const f=init(),p=portable();f.rows.set(`institutions/${institutionId}/academy_institution_policy_bundles/${p.id}`,{...p,actor:'x',createdAtMs:1,settings:{}});await a.rejects(P.register(args(f)),/bundle/);});
+test('portable registration does not permit arbitrary schema, format or digest',()=>{for(const patch of [{schema:3},{format:'unknown'},{id:'x'}])a.throws(()=>P.validatePortable(root,portable(patch)),/portable/);});
+test('schema two preserves six policies and registers them without activating them',async()=>{
+ const schema=2,s=B.validate({...settings(),assistant:A.DEFAULT,calendarPush:CP.DEFAULT,recommendations:R.defaults()},schema);
+ const p={format:'shca_policy_portable_v1',schema,institutionId,settings:s,id:digest({schema,institutionId,settings:s})};
+ const f=init();const result=await P.register(args(f,{input:{institutionId,portable:p,reason}}));
+ a.equal(result.existing,false);a.equal(f.rows.size,3);a.equal(Object.keys(f.rows.get(`institutions/${institutionId}/academy_institution_policy_bundles/${p.id}`).settings).length,6);
+});

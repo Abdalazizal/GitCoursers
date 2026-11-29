@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const M=require('../functions/knowledge_preferences_merge.cjs');
+const t=(id,title=id)=>({id,title,markdown:'نص',version:1,changeLog:[]});
+const p=(templates=[],view=null)=>JSON.stringify({format:'knowledge_preferences_v1',templates,view});
+test('disjoint templates are kept on both sides',()=>{const r=M.plan(p([t('a')]),p([t('b')]));a.deepEqual(JSON.parse(r.payload).templates.map(t=>t.id),['b','a']);a.equal(r.summary.localOnly,1);a.equal(r.summary.remoteOnly,1);});
+test('conflicting same ID blocks all writes',()=>{const r=M.plan(p([t('a','local'),t('b')]),p([t('a','remote')]));a.deepEqual(r.summary.conflicts,['a']);a.equal(r.payload,null);});
+test('object ordering alone is not a conflict',()=>{const row=t('a');const r=M.plan(p([row]),p([Object.fromEntries(Object.entries(row).reverse())]));a.equal(r.summary.identical,1);});
+test('view choice is explicit and defaults to remote',()=>{a.equal(JSON.parse(M.plan(p([],'local'),p([],'remote')).payload).view,'remote');a.equal(JSON.parse(M.plan(p([],'local'),p([],'remote'),'local').payload).view,'local');a.throws(()=>M.plan(p(),p(),'other'),/invalid/);});
+test('first upload preserves local view',()=>a.equal(JSON.parse(M.plan(p([],'local'),null).payload).view,'local'));
+test('revision drift rejects preview or commit',()=>a.throws(()=>M.prepare({revision:2,payload:p()},{expectedRevision:1,payload:p()}),/conflict/));
+test('identical payload is unchanged',()=>a.equal(M.prepare({revision:1,payload:p([t('a')])},{expectedRevision:1,payload:p([t('a')])}).unchanged,true));
+test('combined template limit is enforced',()=>a.throws(()=>M.plan(p(Array.from({length:200},(_,i)=>t('a'+i))),p(Array.from({length:200},(_,i)=>t('b'+i)))),/invalid/));
+test('corrupt stored preference rejected',()=>a.throws(()=>M.prepare({revision:1,payload:'bad'},{expectedRevision:1,payload:p()}),/invalid/));

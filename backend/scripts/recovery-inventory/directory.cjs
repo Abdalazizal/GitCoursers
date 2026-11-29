@@ -1,0 +1,4 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),C=require('./contract.cjs');
+function scan(directory){const stat=fs.lstatSync(directory);if(!stat.isDirectory()||stat.isSymbolicLink())throw Error('recovery_invalid_destination');const root=fs.realpathSync(directory),items=[],ignored=[];let n=0;const handle=fs.opendirSync(root);try{for(let entry;(entry=handle.readSync())!==null;){if(++n>C.MAX_ENTRIES)throw Error('recovery_inventory_entry_limit');if(!entry.name.startsWith('academic-')||!entry.name.endsWith('.shcaenc')){ignored.push(entry.name);continue;}const parsed=C.parse(entry.name);items.push({name:entry.name,parsed,path:path.join(root,entry.name),regular:entry.isFile()&&!entry.isSymbolicLink()});}}finally{handle.closeSync();}return {items,ignoredCount:ignored.length};}
+module.exports={scan};

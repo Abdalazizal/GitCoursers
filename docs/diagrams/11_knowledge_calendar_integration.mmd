@@ -1,0 +1,13 @@
+flowchart TB
+  A[Navigation: section_04 10 routes] --> NS[KnowledgeStudioScreen]
+  B[Navigation: section_08 10 routes] --> CS[AcademicCalendarScreen]
+  NS --> NE[KnowledgeStudio model]
+  CS --> CE[AcademicCalendar model]
+  NE --> S[(LocalStore / Hive)]
+  CE --> S
+  S --> I[CatalogInsightsScreen: local cross-system search]
+  S --> BC[WorkspaceBackupCodec: validate, export, restore]
+  BC --> UP[Optional cloud backup via existing service]
+  SEC[No verified server RBAC or sync] -.-> UP
+  T[Unit tests: model validation, recurrence, history, backup] --> NE
+  T --> CE

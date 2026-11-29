@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "id": "section_01",
+      "title": "الرئيسية",
+      "icon": "home",
+      "order": 0,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_01_item_01",
+          "title": "لوحة الطالب",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_01_item_02",
+          "title": "مؤشرات الأداء",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_01_item_03",
+          "title": "متابعة التقدم",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_01_item_04",
+          "title": "خطة اليوم",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_01_item_05",
+          "title": "المهام العاجلة",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_01_item_06",
+          "title": "آخر نشاط",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_01_item_07",
+          "title": "توصيات التعلم",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_01_item_08",
+          "title": "اختصارات مخصصة",
+          "enabled": true,
+          "order": 7
+        }
+      ]
+    },
+    {
+      "id": "section_02",
+      "title": "الأكاديمية",
+      "icon": "school",
+      "order": 1,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_02_item_01",
+          "title": "المجالات",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_02_item_02",
+          "title": "الأقسام التعليمية",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_02_item_03",
+          "title": "المسارات",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_02_item_04",
+          "title": "البرامج",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_02_item_05",
+          "title": "الدورات",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_02_item_06",
+          "title": "الوحدات",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_02_item_07",
+          "title": "الأسابيع",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_02_item_08",
+          "title": "الدروس",
+          "enabled": true,
+          "order": 7
+        },
+        {
+          "id": "section_02_item_09",
+          "title": "المهارات",
+          "enabled": true,
+          "order": 8
+        },
+        {
+          "id": "section_02_item_10",
+          "title": "المتطلبات السابقة",
+          "enabled": true,
+          "order": 9
+        },
+        {
+          "id": "section_02_item_11",
+          "title": "استيراد المناهج",
+          "enabled": true,
+          "order": 10
+        }
+      ]
+    },
+    {
+      "id": "section_03",
+      "title": "قاعة التعلم",
+      "icon": "menu_book",
+      "order": 2,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_03_item_01",
+          "title": "مشغل الفيديو",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_03_item_02",
+          "title": "مشغل الصوت",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_03_item_03",
+          "title": "قارئ PDF",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_03_item_04",
+          "title": "العروض التفاعلية",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_03_item_05",
+          "title": "مرفقات الدروس",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_03_item_06",
+          "title": "تتبع المشاهدة",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_03_item_07",
+          "title": "الملاحظات الجانبية",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_03_item_08",
+          "title": "التعلم دون اتصال",
+          "enabled": true,
+          "order": 7
+        }
+      ]
+    },
+    {
+      "id": "section_04",
+      "title": "استوديو الملخصات",
+      "icon": "edit_note",
+      "order": 3,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_04_item_01",
+          "title": "ملخصاتي",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_04_item_02",
+          "title": "المحرر الغني",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_04_item_03",
+          "title": "القوالب",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_04_item_04",
+          "title": "مقتطفات الأكواد",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_04_item_05",
+          "title": "الوسوم",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_04_item_06",
+          "title": "المجلدات",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_04_item_07",
+          "title": "البحث",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_04_item_08",
+          "title": "المشاركة",
+          "enabled": true,
+          "order": 7
+        },
+        {
+          "id": "section_04_item_09",
+          "title": "الإصدارات",
+          "enabled": true,
+          "order": 8
+        },
+        {
+          "id": "section_04_item_10",
+          "title": "التصدير",
+          "enabled": true,
+          "order": 9
+        }
+      ]
+    },
+    {
+      "id": "section_05",
+      "title": "المختبرات",
+      "icon": "terminal",
+      "order": 4,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_05_item_01",
+          "title": "محرر الأكواد",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_05_item_02",
+          "title": "مختبر الشبكات",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_05_item_03",
+          "title": "محاكي الطرفية",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_05_item_04",
+          "title": "التحديات",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_05_item_05",
+          "title": "خطوات التدريب",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_05_item_06",
+          "title": "رفع الحلول",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_05_item_07",
+          "title": "تقييم المشاريع",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_05_item_08",
+          "title": "سجل المحاولات",
+          "enabled": true,
+          "order": 7
+        }
+      ]
+    },
+    {
+      "id": "section_06",
+      "title": "الاختبارات",
+      "icon": "quiz",
+      "order": 5,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_06_item_01",
+          "title": "بنك الأسئلة",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_06_item_02",
+          "title": "الاختبارات القصيرة",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_06_item_03",
+          "title": "الاختبارات النهائية",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_06_item_04",
+          "title": "الأسئلة العشوائية",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_06_item_05",
+          "title": "مستويات الصعوبة",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_06_item_06",
+          "title": "النتائج",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_06_item_07",
+          "title": "تحليل الأخطاء",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_06_item_08",
+          "title": "إعادة المحاولة",
+          "enabled": true,
+          "order": 7
+        }
+      ]
+    },
+    {
+      "id": "section_07",
+      "title": "المكتبة",
+      "icon": "local_library",
+      "order": 6,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_07_item_01",
+          "title": "الكتب",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_07_item_02",
+          "title": "الفيديوهات",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_07_item_03",
+          "title": "الدورات المحفوظة",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_07_item_04",
+          "title": "الملفات",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_07_item_05",
+          "title": "المفضلة",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_07_item_06",
+          "title": "التنزيلات",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_07_item_07",
+          "title": "إدارة التخزين",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_07_item_08",
+          "title": "المصادر الخارجية",
+          "enabled": true,
+          "order": 7
+        },
+        {
+          "id": "section_07_item_09",
+          "title": "الترخيص",
+          "enabled": true,
+          "order": 8
+        }
+      ]
+    },
+    {
+      "id": "section_08",
+      "title": "التقويم",
+      "icon": "calendar_month",
+      "order": 7,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_08_item_01",
+          "title": "عرض اليوم",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_08_item_02",
+          "title": "عرض الأسبوع",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_08_item_03",
+          "title": "عرض الشهر",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_08_item_04",
+          "title": "الخطط",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_08_item_05",
+          "title": "المواعيد",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_08_item_06",
+          "title": "تسليم المشاريع",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_08_item_07",
+          "title": "الاختبارات",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_08_item_08",
+          "title": "التكرار",
+          "enabled": true,
+          "order": 7
+        },
+        {
+          "id": "section_08_item_09",
+          "title": "إعادة الجدولة",
+          "enabled": true,
+          "order": 8
+        },
+        {
+          "id": "section_08_item_10",
+          "title": "المنطقة الزمنية",
+          "enabled": true,
+          "order": 9
+        }
+      ]
+    },
+    {
+      "id": "section_09",
+      "title": "التنبيهات",
+      "icon": "notifications",
+      "order": 8,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_09_item_01",
+          "title": "مركز الإشعارات",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_09_item_02",
+          "title": "قواعد التذكير",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_09_item_03",
+          "title": "الجدولة",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_09_item_04",
+          "title": "التكرار",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_09_item_05",
+          "title": "قنوات الإرسال",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_09_item_06",
+          "title": "البريد",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_09_item_07",
+          "title": "واتساب",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_09_item_08",
+          "title": "سجل التسليم",
+          "enabled": true,
+          "order": 7
+        },
+        {
+          "id": "section_09_item_09",
+          "title": "أوقات الهدوء",
+          "enabled": true,
+          "order": 8
+        },
+        {
+          "id": "section_09_item_10",
+          "title": "التفضيلات",
+          "enabled": true,
+          "order": 9
+        }
+      ]
+    },
+    {
+      "id": "section_10",
+      "title": "المساعد الذكي",
+      "icon": "smart_toy",
+      "order": 9,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_10_item_01",
+          "title": "المحادثات",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_10_item_02",
+          "title": "شرح الدروس",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_10_item_03",
+          "title": "التلخيص",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_10_item_04",
+          "title": "توليد الأسئلة",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_10_item_05",
+          "title": "خطة المذاكرة",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_10_item_06",
+          "title": "البحث الدلالي",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_10_item_07",
+          "title": "المصادر",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_10_item_08",
+          "title": "الخصوصية",
+          "enabled": true,
+          "order": 7
+        },
+        {
+          "id": "section_10_item_09",
+          "title": "مراجعة المخرجات",
+          "enabled": true,
+          "order": 8
+        }
+      ]
+    },
+    {
+      "id": "section_11",
+      "title": "الإنجازات",
+      "icon": "emoji_events",
+      "order": 10,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_11_item_01",
+          "title": "نقاط الخبرة",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_11_item_02",
+          "title": "الشارات",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_11_item_03",
+          "title": "المستويات",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_11_item_04",
+          "title": "سلسلة الالتزام",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_11_item_05",
+          "title": "الشهادات",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_11_item_06",
+          "title": "لوحة الشرف",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_11_item_07",
+          "title": "سجل التعلم",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_11_item_08",
+          "title": "خارطة المهارات",
+          "enabled": true,
+          "order": 7
+        }
+      ]
+    },
+    {
+      "id": "section_12",
+      "title": "المجتمع",
+      "icon": "groups",
+      "order": 11,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_12_item_01",
+          "title": "المنتديات",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_12_item_02",
+          "title": "المجموعات",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_12_item_03",
+          "title": "الرسائل",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_12_item_04",
+          "title": "الأسئلة والأجوبة",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_12_item_05",
+          "title": "الفعاليات",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_12_item_06",
+          "title": "التعاون",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_12_item_07",
+          "title": "الإبلاغ",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_12_item_08",
+          "title": "الإشراف",
+          "enabled": true,
+          "order": 7
+        }
+      ]
+    },
+    {
+      "id": "section_13",
+      "title": "المشاريع",
+      "icon": "work",
+      "order": 12,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_13_item_01",
+          "title": "مشاريعي",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_13_item_02",
+          "title": "المهام",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_13_item_03",
+          "title": "الفرق",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_13_item_04",
+          "title": "ملفات التسليم",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_13_item_05",
+          "title": "مراجعة الأقران",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_13_item_06",
+          "title": "تقييم المشرف",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_13_item_07",
+          "title": "المواعيد",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_13_item_08",
+          "title": "معرض الأعمال",
+          "enabled": true,
+          "order": 7
+        }
+      ]
+    },
+    {
+      "id": "section_14",
+      "title": "الملف الشخصي",
+      "icon": "person",
+      "order": 13,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_14_item_01",
+          "title": "بيانات الحساب",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_14_item_02",
+          "title": "البريد",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_14_item_03",
+          "title": "الأجهزة",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_14_item_04",
+          "title": "الأمان",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_14_item_05",
+          "title": "البصمة",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_14_item_06",
+          "title": "الوجه",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_14_item_07",
+          "title": "الخصوصية",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_14_item_08",
+          "title": "الإنجازات",
+          "enabled": true,
+          "order": 7
+        },
+        {
+          "id": "section_14_item_09",
+          "title": "التفضيلات",
+          "enabled": true,
+          "order": 8
+        }
+      ]
+    },
+    {
+      "id": "section_15",
+      "title": "الإعدادات",
+      "icon": "settings",
+      "order": 14,
+      "enabled": true,
+      "children": [
+        {
+          "id": "section_15_item_01",
+          "title": "المظهر",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "section_15_item_02",
+          "title": "اللغة",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "section_15_item_03",
+          "title": "إمكانية الوصول",
+          "enabled": true,
+          "order": 2
+        },
+        {
+          "id": "section_15_item_04",
+          "title": "التخزين",
+          "enabled": true,
+          "order": 3
+        },
+        {
+          "id": "section_15_item_05",
+          "title": "المزامنة",
+          "enabled": true,
+          "order": 4
+        },
+        {
+          "id": "section_15_item_06",
+          "title": "النسخ الاحتياطي",
+          "enabled": true,
+          "order": 5
+        },
+        {
+          "id": "section_15_item_07",
+          "title": "الاستعادة",
+          "enabled": true,
+          "order": 6
+        },
+        {
+          "id": "section_15_item_08",
+          "title": "الإشعارات",
+          "enabled": true,
+          "order": 7
+        },
+        {
+          "id": "section_15_item_09",
+          "title": "الدعم",
+          "enabled": true,
+          "order": 8
+        },
+        {
+          "id": "section_15_item_10",
+          "title": "حول التطبيق",
+          "enabled": true,
+          "order": 9
+        }
+      ]
+    }
+  ]
+}

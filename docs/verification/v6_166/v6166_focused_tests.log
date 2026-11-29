@@ -1,0 +1,280 @@
+TAP version 13
+# Subtest: course overview is private and empty activities do not imply completion
+ok 1 - course overview is private and empty activities do not imply completion
+  ---
+  duration_ms: 17.563073
+  type: 'test'
+  ...
+# Subtest: three published lessons are returned in bounded, nonoverlapping pages
+ok 2 - three published lessons are returned in bounded, nonoverlapping pages
+  ---
+  duration_ms: 14.320677
+  type: 'test'
+  ...
+# Subtest: only audited student formative evidence is counted and no answers leak
+ok 3 - only audited student formative evidence is counted and no answers leak
+  ---
+  duration_ms: 20.591884
+  type: 'test'
+  ...
+# Subtest: teacher report is published-workload only, and staff never receive student activity
+ok 4 - teacher report is published-workload only, and staff never receive student activity
+  ---
+  duration_ms: 7.582048
+  type: 'test'
+  ...
+# Subtest: bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+ok 5 - bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+  ---
+  duration_ms: 2.168075
+  type: 'test'
+  ...
+# Subtest: course ancestry, lesson unit and damaged activity audits fail closed
+ok 6 - course ancestry, lesson unit and damaged activity audits fail closed
+  ---
+  duration_ms: 6.823681
+  type: 'test'
+  ...
+# Subtest: independent page summaries reject forged pagination and do not claim full course
+ok 7 - independent page summaries reject forged pagination and do not claim full course
+  ---
+  duration_ms: 0.40921
+  type: 'test'
+  ...
+# Subtest: opt-in configured recognition uses audited activity and keeps legacy contract separate
+ok 8 - opt-in configured recognition uses audited activity and keeps legacy contract separate
+  ---
+  duration_ms: 9.445973
+  type: 'test'
+  ...
+# Subtest: v6161 historical audited participation preview and atomic claim across both kinds
+ok 9 - v6161 historical audited participation preview and atomic claim across both kinds
+  ---
+  duration_ms: 13.79519
+  type: 'test'
+  ...
+# Subtest: v6161 concurrent claims reject stale preview and do not double count
+ok 10 - v6161 concurrent claims reject stale preview and do not double count
+  ---
+  duration_ms: 12.480805
+  type: 'test'
+  ...
+# Subtest: v6161 wrong institution, role, course, and nonmember reject historical claim
+ok 11 - v6161 wrong institution, role, course, and nonmember reject historical claim
+  ---
+  duration_ms: 4.836964
+  type: 'test'
+  ...
+# Subtest: v6161 damaged source receipt rejects migration before writes
+ok 12 - v6161 damaged source receipt rejects migration before writes
+  ---
+  duration_ms: 6.610602
+  type: 'test'
+  ...
+# Subtest: v6161 policy change and failed transaction prevent stale or partial credit
+ok 13 - v6161 policy change and failed transaction prevent stale or partial credit
+  ---
+  duration_ms: 8.592088
+  type: 'test'
+  ...
+# Subtest: v6161 normal first-participation rewards are not granted again by migration
+ok 14 - v6161 normal first-participation rewards are not granted again by migration
+  ---
+  duration_ms: 3.402933
+  type: 'test'
+  ...
+# Subtest: v6163 local policy is used by verified training transactions and course progress while legacy score remains stable
+ok 15 - v6163 local policy is used by verified training transactions and course progress while legacy score remains stable
+  ---
+  duration_ms: 3.255887
+  type: 'test'
+  ...
+# Subtest: v6163 historical preview invalidated by local policy change and new receipts use exact local policy
+ok 16 - v6163 historical preview invalidated by local policy change and new receipts use exact local policy
+  ---
+  duration_ms: 5.587437
+  type: 'test'
+  ...
+# Subtest: v6166 administrative batch previews verified student and excludes foreign member, then attributes claim to administrator
+ok 17 - v6166 administrative batch previews verified student and excludes foreign member, then attributes claim to administrator
+  ---
+  duration_ms: 5.864479
+  type: 'test'
+  ...
+# Subtest: v6166 preview bound to actor, reason and evidence; replay cannot award twice
+ok 18 - v6166 preview bound to actor, reason and evidence; replay cannot award twice
+  ---
+  duration_ms: 7.909269
+  type: 'test'
+  ...
+# Subtest: v6166 batch rejects duplicate, malformed, over-limit and non-root payloads before writes
+ok 19 - v6166 batch rejects duplicate, malformed, over-limit and non-root payloads before writes
+  ---
+  duration_ms: 3.968089
+  type: 'test'
+  ...
+# Subtest: v6166 live student movement after preview prevents administrative claim
+ok 20 - v6166 live student movement after preview prevents administrative claim
+  ---
+  duration_ms: 4.726994
+  type: 'test'
+  ...
+# Subtest: v6166 stale evidence or transaction abort cannot create partial wallet or audit
+ok 21 - v6166 stale evidence or transaction abort cannot create partial wallet or audit
+  ---
+  duration_ms: 3.316674
+  type: 'test'
+  ...
+# Subtest: resumes over 2000 receipts; repairs counts without changing receipts or metadata
+ok 22 - resumes over 2000 receipts; repairs counts without changing receipts or metadata
+  ---
+  duration_ms: 2160.012086
+  type: 'test'
+  ...
+# Subtest: detects missing receipt even when revision field missing from query ordering
+ok 23 - detects missing receipt even when revision field missing from query ordering
+  ---
+  duration_ms: 0.94706
+  type: 'test'
+  ...
+# Subtest: detects malformed or duplicate revision across pages
+ok 24 - detects malformed or duplicate revision across pages
+  ---
+  duration_ms: 11.72513
+  type: 'test'
+  ...
+# Subtest: wallet change invalidates scan and repair; stale request cannot advance
+ok 25 - wallet change invalidates scan and repair; stale request cannot advance
+  ---
+  duration_ms: 43.863958
+  type: 'test'
+  ...
+# Subtest: expiry and cancellation; no repair on incomplete job
+ok 26 - expiry and cancellation; no repair on incomplete job
+  ---
+  duration_ms: 1.184498
+  type: 'test'
+  ...
+# Subtest: repair rollback when audit fails; root and institution scope enforced
+ok 27 - repair rollback when audit fails; root and institution scope enforced
+  ---
+  duration_ms: 1.396105
+  type: 'test'
+  ...
+# Subtest: job digest insensitive to Firestore field ordering; detects modified state
+ok 28 - job digest insensitive to Firestore field ordering; detects modified state
+  ---
+  duration_ms: 0.823837
+  type: 'test'
+  ...
+# Subtest: wallet directory paginates 50 rows and flags malformed identities without exposing foreign uid
+ok 29 - wallet directory paginates 50 rows and flags malformed identities without exposing foreign uid
+  ---
+  duration_ms: 6.986855
+  type: 'test'
+  ...
+# Subtest: wallet audit concurrent same digest advances only once
+ok 30 - wallet audit concurrent same digest advances only once
+  ---
+  duration_ms: 13.066038
+  type: 'test'
+  ...
+# Subtest: automatic opt-in advances an existing job and never repairs
+ok 31 - automatic opt-in advances an existing job and never repairs
+  ---
+  duration_ms: 25.612305
+  type: 'test'
+  ...
+# Subtest: manual jobs are excluded and can opt in, pause and resume
+ok 32 - manual jobs are excluded and can opt in, pause and resume
+  ---
+  duration_ms: 15.975312
+  type: 'test'
+  ...
+# Subtest: disabled or deauthorized manager pauses automatic processing
+ok 33 - disabled or deauthorized manager pauses automatic processing
+  ---
+  duration_ms: 2.19356
+  type: 'test'
+  ...
+# Subtest: student movement pauses automatic processing
+ok 34 - student movement pauses automatic processing
+  ---
+  duration_ms: 1.115771
+  type: 'test'
+  ...
+# Subtest: scheduler cannot advance paused job from stale snapshot
+ok 35 - scheduler cannot advance paused job from stale snapshot
+  ---
+  duration_ms: 0.656528
+  type: 'test'
+  ...
+# Subtest: automation validates exact boolean and digest
+ok 36 - automation validates exact boolean and digest
+  ---
+  duration_ms: 0.7054
+  type: 'test'
+  ...
+# Subtest: corrupt candidate does not block following sweep pages
+ok 37 - corrupt candidate does not block following sweep pages
+  ---
+  duration_ms: 1.700814
+  type: 'test'
+  ...
+# Subtest: job directory filters and redacts corrupt identity and restricts root
+ok 38 - job directory filters and redacts corrupt identity and restricts root
+  ---
+  duration_ms: 1.284493
+  type: 'test'
+  ...
+# Subtest: scheduler rejects expired jobs and never writes balances
+ok 39 - scheduler rejects expired jobs and never writes balances
+  ---
+  duration_ms: 1.187889
+  type: 'test'
+  ...
+# Subtest: batch starts selected eligible wallets, rejects foreign and duplicate IDs, and preserves running progress
+ok 40 - batch starts selected eligible wallets, rejects foreign and duplicate IDs, and preserves running progress
+  ---
+  duration_ms: 13.773261
+  type: 'test'
+  ...
+# Subtest: worker cursor advances past malformed job paths and clears after final page
+ok 41 - worker cursor advances past malformed job paths and clears after final page
+  ---
+  duration_ms: 1.128874
+  type: 'test'
+  ...
+# Subtest: v6166 institutional pause blocks automatic advancement, preserves job and permits manual step
+ok 42 - v6166 institutional pause blocks automatic advancement, preserves job and permits manual step
+  ---
+  duration_ms: 59.499883
+  type: 'test'
+  ...
+# Subtest: v6166 institutional pause CAS, isolation and audit rollback
+ok 43 - v6166 institutional pause CAS, isolation and audit rollback
+  ---
+  duration_ms: 0.474758
+  type: 'test'
+  ...
+# Subtest: v6166 malformed pause policy fails closed rather than advancing scheduler
+ok 44 - v6166 malformed pause policy fails closed rather than advancing scheduler
+  ---
+  duration_ms: 0.687458
+  type: 'test'
+  ...
+# Subtest: v6166 institutional migration history pages, redacts malformed rows and rejects foreign cursor
+ok 45 - v6166 institutional migration history pages, redacts malformed rows and rejects foreign cursor
+  ---
+  duration_ms: 3.040315
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2498.07646

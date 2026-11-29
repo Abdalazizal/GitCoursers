@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "institutionId": "school_1",
+  "sourceProject": "replace-with-source-project",
+  "bucket": "replace-with-source-project.firebasestorage.app",
+  "workDirectory": "/var/lib/shca-recovery/work",
+  "primaryDirectory": "/var/lib/shca-recovery/primary",
+  "replicaDirectory": "/var/lib/shca-recovery/replica",
+  "reportDirectory": "/var/lib/shca-recovery/reports"
+}

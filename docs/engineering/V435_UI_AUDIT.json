@@ -1,0 +1,17 @@
+{
+  "description": "Static source usage counts; not proof of visual or functional acceptance",
+  "dart_files": 314,
+  "counts": {
+    "PopupMenuButton": 32,
+    "DropdownButton(": 0,
+    "DropdownButtonFormField(": 0,
+    "AcademySelectField<": 105,
+    "AcademyPremiumMenu.action<": 118,
+    "AcademySectionHeader(": 3,
+    "AcademyActionToolbar(": 4,
+    "AcademyTableViewport(": 2,
+    "AcademyCard(": 16,
+    "HorizonListRow(": 186
+  },
+  "runtime_flutter_tests": "not executed by this script"
+}

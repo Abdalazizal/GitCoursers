@@ -1,0 +1,4 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),F=require('./helpers/report_archive_fixture.cjs'),{compare}=require('../functions/academy_report_archive_compare.cjs');
+test('compare preserves signed differences and unavailable groups',()=>{const a=F.snapshot(F.now,8),b=F.snapshot(F.now+300000,2,'certificates');const r=compare(a,b);assert.deepEqual(r.groups.wallets.values.wallets,{before:8,after:2,delta:-6});assert.equal(r.partial,true);assert.deepEqual(r.groups.certificates,{status:'unavailable'});});
+test('comparison rejects reversed times and mismatched reporting periods',()=>{const a=F.snapshot(F.now,1),b=F.snapshot(F.now+300000,2,null,7);assert.throws(()=>compare(a,b));assert.throws(()=>compare(a,a));assert.throws(()=>compare(F.snapshot(F.now+300000),a));});

@@ -1,0 +1,65 @@
+name: Academy curriculum V6.59 OCR and cross-device sync checks
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - 'lib/core/academy/curriculum_workspace_*'
+      - 'lib/features/academy/curriculum_workspace_sync_screen.dart'
+      - 'lib/features/academy/curriculum_import_center_screen.dart'
+      - 'lib/app/app.dart'
+      - 'firestore.rules'
+      - '.github/workflows/academy-curriculum-ocr-sync-v659-quality.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'lib/**'
+      - 'firestore.rules'
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm run check && npm run postcheck && npm run check:v659 && npm test
+        working-directory: backend
+  firestore-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+        working-directory: backend
+      - run: npx firebase emulators:exec --project demo-shca-v659 --config ../firebase.json --only firestore "npm run test:emulator:v659"
+        working-directory: backend
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test test/curriculum_workspace_merge_v659_test.dart test/curriculum_document_review_v658_test.dart
+      - run: flutter build web --release

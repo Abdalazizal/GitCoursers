@@ -1,0 +1,18 @@
+flowchart RL
+  Learner["متعلم / طالب"] --> Client["Flutter Web + Android"]
+  Teacher["معلم ومحرر محتوى"] --> Client
+  LocalOwner["مالك الجهاز المحلي"] --> Client
+  Client --> Store["Hive — IndexedDB / Device files"]
+  Client --> Academy["Curriculum authoring • hierarchy • references"]
+  Client --> Labs["Network model • motion • linear function"]
+  Client --> Assessments["Objective quiz and recall assessment"]
+  Client --> UX["Section registry + design tokens + Home Designer"]
+  Client -. "optional configured integration" .-> Auth["Firebase Authentication"]
+  Client -. "backups only, after confirmation" .-> Firestore["Firestore backup document"]
+  Store --> Academy
+  Store --> Labs
+  Store --> Assessments
+  Store --> UX
+  WhatsApp["WhatsApp / email API — not implemented"]:::missing
+  OCR["OCR / generative AI / video — not implemented"]:::missing
+  classDef missing stroke-dasharray:6 6,color:#888

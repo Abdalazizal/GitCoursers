@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_add_task">إضافة مهمة</string>
+    <string name="shortcut_search">بحث في الأكاديمية</string>
+    <string name="shortcut_open_lesson">فتح درس</string>
+</resources>

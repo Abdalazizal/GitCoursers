@@ -1,0 +1,20 @@
+digraph C4 {
+ graph [rankdir=LR, bgcolor="#F7FAFE",splines=ortho,nodesep=.45,ranksep=.8,pad=.4,fontname="Noto Sans Arabic"];
+ node [shape=box,style="rounded,filled",fontname="Noto Sans Arabic",fillcolor="#E9F2FF",color="#8099BA",fontcolor="#183153",margin=".22,.16"];
+ edge [fontname="Noto Sans Arabic",fontcolor="#344967",color="#55779C"];
+ learner [label="الطالب / المستخدم\nويب + Android", fillcolor="#C7DEF8"];
+ subgraph cluster_client {label="تطبيق Flutter — واقع V3.64 + تحسينات المرحلة 01";color="#B5C6DB";
+  app [label="App / AuthGate\nTheme + RTL"];
+  route [label="HomeScreen / Registry\n15 قسماً + 134 فرعاً"];
+  home [label="8 شاشات الرئيسية\nHomeModuleScreen / Command Center",fillcolor="#D8E6FF"];
+  designer [label="Home Designer Pro\nResponsive profiles / CAS",fillcolor="#D8E6FF"];
+  metrics [label="Evidence Metrics\nمصدر + صيغة + حدود تفسير",fillcolor="#D8E6FF"];
+  learning [label="أنظمة تعلم محلية\nخطط، تقويم، تقييم، دروس"];
+  repo [label="HomeLayoutService\nRepository boundary + schema guard"];
+  hive [label="LocalStore / Hive\nالمخزن المحلي / revision",fillcolor="#D9F4E8"];
+ }
+ learner->app; app->route; route->home; route->designer; home->learning; home->metrics; designer->repo; metrics->hive; learning->hive; repo->hive;
+ cloud [label="Firebase اختياري\nتهيئة واختبار مطلوبان",fillcolor="#FFF0D9"];
+ api [label="خادم RBAC وACL شامل\nمستهدف فقط — غير منفذ",style="rounded,filled,dashed",fillcolor="#FFE0E0"];
+ app->cloud [label="إن توفرت إعدادات",style=dashed]; app->api [label="حد ثقة مستقبلي",style=dashed];
+}

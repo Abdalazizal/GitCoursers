@@ -1,0 +1,3 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),F=require('./helpers/batch_rehearsal_fixture.cjs');
+test('bad approval and nonlocal project fail before database access',async()=>{for(const patch of [{approval:'x'},{target:'production-project'},{env:{...F.env,FIRESTORE_EMULATOR_HOST:'remote:8080'}}]){const a=F.args();await A.rejects(F.run({...a,...patch}),/approved|isolated/);A.equal(a.db.count,0);}});
+test('different archive cannot resume earlier checkpoint',async()=>{const a=F.args();a.db.failNextAt(3);await A.rejects(F.run(a),/interrupted/);const b=F.args(F.large(206));await A.rejects(F.run({...b,db:a.db}),/checkpoint_conflict/);});

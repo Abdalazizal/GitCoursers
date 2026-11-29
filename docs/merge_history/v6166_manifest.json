@@ -1,0 +1,75 @@
+{
+  "version": "6.166.0+372",
+  "source": "SHCA_V6165.zip",
+  "sourceSha256": "889ebf564fa074725c9a8432e2a9316df172201f0836844d81399ac2d56cda7f",
+  "files": {
+    "backend/functions/academy_participation_wallet_callable.cjs": {
+      "before": "7a4f067bd7e7567ce532a8dd1f01945d99c84d161c5b5a9190ad17c22be5960a",
+      "after": "c6cedbd4acde67ece37be2f74319016dd3c1b183ddb28bbe47912ec50ad0519f"
+    },
+    "backend/functions/academy_wallet_audit_jobs.cjs": {
+      "before": "61cf9a24228bb1a51f97a63ea2912625dcf3f5374abecffb390ab3c93e6d2b33",
+      "after": "480945832f4dc39d80f20ad5fcbf261f9202a92c648fec5c96ecaa0db0cbb4cc"
+    },
+    "backend/functions/academy_wallet_audit_worker.cjs": {
+      "before": "7fc84a884c4c1517c9ba8c54c27a389676dfa7bf17f488ed07b3d73220107c97",
+      "after": "7f18f594fe04b813eb52b736a2c91dbab3353622c5e850340d4600e352dd284e"
+    },
+    "backend/functions/academy_wallet_backfill.cjs": {
+      "before": "1558d53f2a0de533d83e87e9282a02514d92cf72b759bf884ed9511b7fe31610",
+      "after": "9031cfebdc6997cfaf400ed607ca55bbcd9a0032a8d40a1fbe40c8f901ab94ed"
+    },
+    "backend/test/academy_course_progress.test.cjs": {
+      "before": "f8b4e9bd53f63e053db3ef8b768a87a275cccb20f6fcdbe14bec154b65d979cf",
+      "after": "e8a80b0979f39cb7751f25a7ed0c8318b1be2feb1e6fbacfe3f8cb9c61b39d0a"
+    },
+    "backend/test/phase_9_10_v6164.test.cjs": {
+      "before": "b9b9c00300b6573f102a38a948ecdcc5466ef96f0392da02dbe6725a49621c29",
+      "after": "63f24cc16646e25155641745feacb39b36ae8e0a2626c192c13d7c5dd4c97ca9"
+    },
+    "firestore.indexes.json": {
+      "before": "f31279e4810b6240a814eef6ac37dad16d0677526f89e05fd0578d30689ef180",
+      "after": "e623d1a0f49442bdd5de1b2cb26125a62b71b56b76e596dead0ca66cd7371936"
+    },
+    "firestore.rules": {
+      "before": "f433dd8b54b96120da9411a749d0182eb644e87c485ec37c6d5911bfcfe8c069",
+      "after": "5d4a7474088f276cdbe062ecd3471e58e5d90d7f34f5bf0b6fac3040216cfb2b"
+    },
+    "lib/features/administration/foundation_institution_admin_session.dart": {
+      "before": "1647f50ba752147d6996c92361ccaaa7ad2c0bc695f0b28b80b4f6b2c4faa3f5",
+      "after": "cd493708003dad2274a3ecb3e02f5537aedf1991d5666df4eabcc77bf29d53be"
+    },
+    "lib/features/administration/foundation_operations_console.dart": {
+      "before": "fb38f3a20b693a05a35aebf33090cc5c61da461dc6c478d8723991f3538371f6",
+      "after": "2312d2820e1c2d9f38770dada2305b5eab1ca931ed09a359f8e3707cdac881a1"
+    },
+    "lib/features/administration/foundation_wallet_audit_job_screen.dart": {
+      "before": "4cdc363494562debb1f70be328e8c326e673d6c35f562d15b46601a13c82b574",
+      "after": "bda0373cd0f8a73d830ccff3e171333b6b491063ebc9613097abd9df855ed045"
+    },
+    "pubspec.yaml": {
+      "before": "699aafd2c4a8e58cf7e10cb51b53fca46bd3d4014bf72c630ab01ef1e977fadf",
+      "after": "ba91ad6753e71f14a4bf69b08fc75bcbbe2c40734a99384e4820b17d772f4fa8"
+    }
+  },
+  "added": {
+    "backend/functions/academy_wallet_automation_policy.cjs": "d4af5e7431c39bf3d3ce84f03fd1531d34ead1eea08e5391b02d3178f0b91d31",
+    "backend/functions/academy_wallet_backfill_history.cjs": "7ab194e6221d18af9e98680194297647b6cb547ea231f367fdcaeab938a5d48e",
+    "backend/functions/academy_wallet_batch_backfill.cjs": "5d092a03a04110501be72cde402f87eac15e867fa28a2da6c9cebe2b1e0230a1",
+    "lib/features/administration/foundation_wallet_backfill_screen.dart": "0017e6efa62cc4d94ae564c7cbf8bb136a7a70497e468609c588b24f7d198cca",
+    "V6_166_ENGINEERING_REPORT_AR.md": "6d3db93bc97eb4af62ae58f8406c5de4dd44717d9939ca14401a327881109515",
+    "docs/merge_history/v6166_replaced_originals.zip": "8d0c052c264c6e85662f2826a1bb8f4581dddeacb986603452eb505bd64f20dc",
+    "docs/verification/v6_166/v6166_full_tests.log": "e2ee06ad99f966945cd0fcbdb9b9f9ad4b25e7af65bd0be8dffe5182d5329c3c",
+    "docs/verification/v6_166/v6166_focused_tests.log": "080de7f81a9257ba0769cf4e52963dfc1f4bab87aa50d41ca87ad50bc558722e",
+    "docs/verification/v6_166/v6166_backend_check.log": "db00443fb2b5c33a17f176a57dbb9aafe0a4a48143442f9f5b35de177721d36e"
+  },
+  "removed": [],
+  "tests": {
+    "passed": 1714,
+    "failed": 0,
+    "focused": 45,
+    "syntaxFiles": 291
+  },
+  "flutterVerified": false,
+  "firebaseVerified": false
+}

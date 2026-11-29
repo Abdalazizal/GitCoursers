@@ -1,0 +1,3 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),C=require('../scripts/institution-media-backup/crypto.cjs');
+test('encryption binds AAD and uses random nonces',()=>{const key=Buffer.alloc(32,9),raw=Buffer.from('confidential bytes'),a=C.seal(key,raw,'asset-a'),b=C.seal(key,raw,'asset-a');A.notDeepEqual(a,b);A.deepEqual(C.open(key,a,'asset-a',raw.length),raw);A.throws(()=>C.open(key,a,'asset-b',raw.length));A.throws(()=>C.open(Buffer.alloc(32,8),a,'asset-a',raw.length));});
+test('tampering and oversize ciphertext cannot be read',()=>{const k=Buffer.alloc(32,1),a=C.seal(k,Buffer.from('secret'),'scope');a[a.length-1]^=1;A.throws(()=>C.open(k,a,'scope',6));A.throws(()=>C.open(k,a,'scope',2));});

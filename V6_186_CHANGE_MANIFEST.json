@@ -1,0 +1,251 @@
+{
+  "base": "SHCA_V6.185_FULL.zip",
+  "base_sha256": "6ee709131ddebd8b6285d94da42458a44c9b04772b054d22b03b319a0614d5f8",
+  "version": "6.186.0+392",
+  "added": [
+    {
+      "path": "V6_186_ENGINEERING_REPORT_AR.md",
+      "sha256": "43915ce3bf6b362e39c79039de0285d6e204a5d04b9f8379336f7afe938617a4"
+    },
+    {
+      "path": "backend/functions/institution_migration_plan/classify.cjs",
+      "sha256": "7fd125cbd3d07423696ef979135db2c28f5417bef70392e5a9283bf4f9d71d72"
+    },
+    {
+      "path": "backend/functions/institution_migration_plan/dependencies.cjs",
+      "sha256": "bb9a288e4ba5919a97d9adddba255b281742d21f1a7fe65b29deb9ca2e8770ae"
+    },
+    {
+      "path": "backend/functions/institution_migration_plan/order.cjs",
+      "sha256": "11b28ed02018aa0939db886ade16e3f0d67913d9d2f658f800ce4ced65378111"
+    },
+    {
+      "path": "backend/functions/institution_migration_plan/plan.cjs",
+      "sha256": "03652badb5823f659304dd4ad4818efa0d77eb8c4efc0bf0bd5fe32f222dae28"
+    },
+    {
+      "path": "backend/functions/institution_migration_plan/summary.cjs",
+      "sha256": "651756de6e8878b06e331adf5ad92cd9952a4bd5273729904fad2d64f940d3a9"
+    },
+    {
+      "path": "backend/functions/knowledge_document_resolution.cjs",
+      "sha256": "ff9e0ea8c2c75f414ce06529985aec5d354c73bda411eb5dbb473f79f3d4a587"
+    },
+    {
+      "path": "backend/functions/knowledge_document_resolution_transaction.cjs",
+      "sha256": "778cf7a8234bbf05a9f21ac6723d825faa57c7afee0342638a3d52988f3c2217"
+    },
+    {
+      "path": "backend/scripts/institution-media-backup.cjs",
+      "sha256": "f75e85f3bf689234bafc9817cc1604b5ceeac877573321c8b2679c75e00da16c"
+    },
+    {
+      "path": "backend/scripts/institution-media-backup/archive.cjs",
+      "sha256": "a8c7f73ee9dd40170f3edca7d1d1b578027f35d310c71855da60659a787bdec9"
+    },
+    {
+      "path": "backend/scripts/institution-media-backup/contract.cjs",
+      "sha256": "df2eefecd2d56f69ceb0f0bd8d95bc5f6cb9167f77662f655ca427bf8edf2495"
+    },
+    {
+      "path": "backend/scripts/institution-media-backup/crypto.cjs",
+      "sha256": "86cd416a2a797bf8d7feb70f5756c557e8445c065bd0bdb2cfd22efb579685cb"
+    },
+    {
+      "path": "backend/scripts/institution-media-backup/io.cjs",
+      "sha256": "0890781a1728e435d63ac9b48a9958b9143e55bf463c828327e4f224ff9da078"
+    },
+    {
+      "path": "backend/scripts/institution-media-backup/stream.cjs",
+      "sha256": "e3abe73df833cbd0e49f3ec8972c26f560fafda4a58b35dfc3371847b78a4078"
+    },
+    {
+      "path": "backend/scripts/institution-media.cjs",
+      "sha256": "b2de61738ce8ae240bb9f372df57e6cc7cf9bc20149a88062a43fe32a7ae91d4"
+    },
+    {
+      "path": "backend/scripts/institution-media/audit.cjs",
+      "sha256": "5acdce3395f782bfb6deba494d5d08530d30e7cda4acb56a7acdd43166f4d230"
+    },
+    {
+      "path": "backend/scripts/institution-media/contract.cjs",
+      "sha256": "b0573fdae773f5c6b1bffc3739009289ecd8f568b04549a05c7f041c614e793e"
+    },
+    {
+      "path": "backend/scripts/institution-media/hash.cjs",
+      "sha256": "575fe7d22070375f08b5ba69bad28c0a23c67ec2ed91e170200aee8b8eacc235"
+    },
+    {
+      "path": "backend/scripts/institution-media/storage.cjs",
+      "sha256": "76383d3dcc0e5663d48858306e0f31d624cf3b910c2484a88a9aa0a9bb9fbcc1"
+    },
+    {
+      "path": "backend/test/v6186_dependency_summary.test.cjs",
+      "sha256": "a88e0e43c971c7584b33f308a6198e32f15981fff741eb1231524d0cf6d3588b"
+    },
+    {
+      "path": "backend/test/v6186_document_resolution.test.cjs",
+      "sha256": "e05079c6fa70a4fce8f277062d6971e67911daee6aa88d2d2a1beaa7adc6bb55"
+    },
+    {
+      "path": "backend/test/v6186_media_audit.test.cjs",
+      "sha256": "430c8efe926a9653477c3d5b218b3f2589b4838a0292a8126f834b21280fdcc7"
+    },
+    {
+      "path": "backend/test/v6186_media_backup_archive.test.cjs",
+      "sha256": "afa993b355eecd5643249b9e8e672b4536e8cfc49560706b3e9e2b533ea4c3de"
+    },
+    {
+      "path": "backend/test/v6186_media_backup_contract.test.cjs",
+      "sha256": "a925c45a5d7ec0f261a0751b336d2a61cc25e13e95981d25ef595306bdfabc77"
+    },
+    {
+      "path": "backend/test/v6186_media_backup_crypto.test.cjs",
+      "sha256": "f1552cf073959579a42b95a3d55f2a3fd34196eb3cb281830b102b9f1cb04e67"
+    },
+    {
+      "path": "backend/test/v6186_migration_plan.test.cjs",
+      "sha256": "5eda9cba216ff596e6b9e8f500a3adc1732099b376ccee5f40b4d2f7023bb099"
+    },
+    {
+      "path": "lib/core/knowledge/editor/document_outline.dart",
+      "sha256": "7f57678eb264b71ba0b65c403523b042f2cf3398db3e85e009520bb36e0a7601"
+    },
+    {
+      "path": "lib/core/knowledge/editor/document_search.dart",
+      "sha256": "fc6dfac76c9a39bdb00a754c8a8d7e5f918f376e5e10703cdf344a8938f1432a"
+    },
+    {
+      "path": "lib/core/knowledge/editor/document_statistics.dart",
+      "sha256": "0ee2938437a77000f6f7df9b45c42a971566410db4c5c41535cb12c44ce53021"
+    },
+    {
+      "path": "lib/core/knowledge/knowledge_document_resolution.dart",
+      "sha256": "f08d73ebc86409869f5bb713b6c0cf162c7f7cd7ba6849c4b66caf35208b6757"
+    },
+    {
+      "path": "lib/core/knowledge/knowledge_document_sync_coordinator.dart",
+      "sha256": "d1261865641dc282f9231bfbeabf326af78e97e5babd87da5419d4227698bd1b"
+    },
+    {
+      "path": "lib/features/administration/foundation_dependency_panel.dart",
+      "sha256": "4e6a36819ef1a218f74207ca8f03520399bbd49c35430fae72cd98cd4c634116"
+    },
+    {
+      "path": "lib/features/knowledge/widgets/document_sync_preview.dart",
+      "sha256": "f744206e377cde8851595128ebbadf215e8a4252a34d337ab72e5e130474d240"
+    },
+    {
+      "path": "lib/features/knowledge/widgets/document_tools_action.dart",
+      "sha256": "b71fe92237985215aed9768868f9e2fd27d6f0a7e2a3f55ab7c5e5c3c0804112"
+    },
+    {
+      "path": "lib/features/knowledge/widgets/document_tools_dialog.dart",
+      "sha256": "7e259768172da4dc2e7a88312b3b335c956e4f12ce4d15cdff462173d472892d"
+    },
+    {
+      "path": "lib/features/knowledge/widgets/knowledge_account_fence.dart",
+      "sha256": "9edb7ea89cfc0b14b34205445db97774f79ec45c293f2a73f8c6878118f9519a"
+    },
+    {
+      "path": "test/v6186_document_resolution_test.dart",
+      "sha256": "08a6c10959ed4c5dfad4eb6d5b16acbbec9c95b87d2914017934e2305f3c193e"
+    },
+    {
+      "path": "test/v6186_document_tools_test.dart",
+      "sha256": "c9f30b8e81081c435314788fa9363d2f53609ef4be8901fe2a2becd4e78c39f3"
+    },
+    {
+      "path": "tools/VERIFY_V6186_WINDOWS.ps1",
+      "sha256": "72e15c3e138fff9fa0d6cedf593939610ad548df664aef02a8a42c92368f2c9b"
+    }
+  ],
+  "modified": [
+    {
+      "path": "backend/functions/institution_readiness_callable.cjs",
+      "old_sha256": "9499939e1ae6916d94ca676895358bbbfc80a15bf86969f6df33a021abeffb08",
+      "sha256": "baceb93d20e0f3814845cd81b15350d7b06e9c998b61448dcee9ff586f6af0e8"
+    },
+    {
+      "path": "backend/functions/knowledge_snapshot.cjs",
+      "old_sha256": "b3d12176dfc3f25681bc11a92e1a34cf56261477d13af7d5a85079c2271c84e3",
+      "sha256": "fb6c968c572707bcc35c2abfb88d150f9263e2eec2a6fb65e82cf25640e326cf"
+    },
+    {
+      "path": "backend/package.json",
+      "old_sha256": "731009be71e12277aa597cc81910bd7d5f5da7d65d5cb8872ba7899b183b44f4",
+      "sha256": "29e325688acde1de6c0bc545f817e0645159b2cea01aa0bec9c1c6c526f1da20"
+    },
+    {
+      "path": "backend/scripts/audit-media.cjs",
+      "old_sha256": "808c71edb310f2608e2c978432503d6f250f1a014386fc7599660f5ebe97b97a",
+      "sha256": "e1a558fa749eb42c1d67e351e59c1876f4286161e9ad947e3f7d506d524feaac"
+    },
+    {
+      "path": "backend/scripts/institution-readiness.cjs",
+      "old_sha256": "6af6479a9deb3a638a38fd9e5b7bd28f75b31625446de81a629b15ba647dd20d",
+      "sha256": "c4596d8326d0769f7f132526e1c9f4404f882641f2de330c09165e8de0a92f19"
+    },
+    {
+      "path": "backend/scripts/institution-readiness/report.cjs",
+      "old_sha256": "aeef6d7cffedf2ad4c86ebfe0b5ee136ca2c9d18cf2ee1e20c8fc2efdc106494",
+      "sha256": "a963f8542d153f14fd924d554311b35c92ee524c06ac79b217f3fc96d1f92397"
+    },
+    {
+      "path": "lib/app/app.dart",
+      "old_sha256": "b4d6ed825e3b7384ce94eef502218c198344006903890e49adebb0daa2beb8ca",
+      "sha256": "9d336238ba46ecd5b5bf70d96292507588253da99c1815c2b5b3dd3d59cf2072"
+    },
+    {
+      "path": "lib/app/appearance.dart",
+      "old_sha256": "1821bfc0613f1d6c30369e91cf74be56686b57c71cc0b6247796efe99348854e",
+      "sha256": "485ed1268af75fa105f5bc9e00bd0ba5ae37d07f87bd33d278ed75c5ccc0734e"
+    },
+    {
+      "path": "lib/core/storage/knowledge_account_scope.dart",
+      "old_sha256": "7d384fe18d32a7e2d934d15bf5e9f74d1cdbeb93b0d68e0284db0612be666b47",
+      "sha256": "dd8f04c5c681247e33b0774af93634000d3444d5a1a622689ab98d07eb7e2e35"
+    },
+    {
+      "path": "lib/core/storage/local_store.dart",
+      "old_sha256": "011ec5dc15ffffdc53efe457d6fa927496ab782b579bedd94cdcfb4b601ae7df",
+      "sha256": "b560ec0c054d7e8b65e3676de5cd14748d30ff93bfc47ae233cecf7a231c233d"
+    },
+    {
+      "path": "lib/features/administration/foundation_institution_readiness_screen.dart",
+      "old_sha256": "169c7f293f09606f610cfc6057bdd3af3620c557f34488ed3dd0bf76b22b2a9a",
+      "sha256": "90db93d24e3a8a16d4a1988eec86ad69fd6b2cbf2cd8f8b524430bbfd6f3e463"
+    },
+    {
+      "path": "lib/features/knowledge/knowledge_editor_dialog.dart",
+      "old_sha256": "008a4532b4b9eec10f67daf9e298dbc79900d10439dedc31885de2b949783611",
+      "sha256": "3d903e82dde125680504f4a1ee62fd3d48b6a9dc6a1af4060927befda08e65f7"
+    },
+    {
+      "path": "lib/features/knowledge/knowledge_shared_editor_screen.dart",
+      "old_sha256": "2f51a3313d3d4fb35ec74e74f7220c8cfdfceb5cc86f71e751258df494fd6484",
+      "sha256": "91679e55f124d9cc9683f96d57ea7deb69bf22517df710393b93ca80d936b702"
+    },
+    {
+      "path": "lib/features/knowledge/knowledge_studio_screen.dart",
+      "old_sha256": "033bb9c9fd4cbcc2bc6f3687d035fec5305eadb06d11c474a14e5e79de34fd97",
+      "sha256": "9cb374315f105d33acaa95fd1db34a965733d7d30099513002514f4bfdf35f2f"
+    },
+    {
+      "path": "pubspec.yaml",
+      "old_sha256": "e941a6493f0c178025818260fcf20118706113876f77c9abee66a713fd0efb64",
+      "sha256": "92835af805396942cf58758108c5a99169b0bf59f735e1874559c244e1df5f62"
+    }
+  ],
+  "deleted": [],
+  "counts": {
+    "implementation_added_including_ci_and_tool": 38,
+    "source_test_added": 37,
+    "existing_modified_including_rules_config": 15,
+    "source_test_modified": 13,
+    "all_added_excluding_manifest": 39,
+    "all_modified": 15,
+    "all_files_including_manifest": 5572
+  },
+  "notes": "Manifest excludes its own hash. Reports and test logs do not count as implementation."
+}

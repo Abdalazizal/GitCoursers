@@ -1,0 +1,68 @@
+{
+  "version": "6.175.0+381",
+  "sourceSha256": "57e03d90d0449eeeb674cde281c103b39e3d09b60852f0f2d545276e716a182d",
+  "files": {
+    "backend/functions/academy_completion_certificate_registry.cjs": {
+      "before": "50b3b21c6d8af2c8f46143c1af1922081e659a47c8b93686992efabbe46f4996",
+      "after": "836a8e70e9a4276e74b306cf8f1f36f7363f6534345cc03340fa538c2fb43b76"
+    },
+    "backend/functions/academy_learning_hall_assistant.cjs": {
+      "before": "c09dad0d915ea4c7d9b0f94fa67099111f0a5e15bbf0e3cc8747c82c66291767",
+      "after": "5f27635d787f7869cbcf9401a7cabff82c7ff6dd2f11b3fbafe1669d81bc8e9c"
+    },
+    "backend/functions/academy_learning_hall_assistant_transaction.cjs": {
+      "before": "01367b2290cad5b0a6596ff7f3bc937fdf4695bf68b9f54cb704fc41750d3a51",
+      "after": "841ac2390eabb8b6dda904ef6d8138d91d30db52570452b166316ebb1221d780"
+    },
+    "backend/functions/index.cjs": {
+      "before": "f5a053a9d169427e4865579ca51d4227a7d3e91c73b4cf8d98edba945c2efe2d",
+      "after": "99afca9666edac601afb40599bd7365edd682c0e155d1e81d94b34b28b3fcd3a"
+    },
+    "backend/test/academy_learning_hall_v664.test.cjs": {
+      "before": "fe29f26c345336785b3b317cc422d1af9be7ae5e7605ce316a9e2699fc7ce04f",
+      "after": "1fee4cd36e1a3d80dedb1320b63cd6ed346d63a047ba36bd7066bb4a03110790"
+    },
+    "backend/test/phase_9_10_v6159.test.cjs": {
+      "before": "178051009b79dd2c763cc51672d862a3596c39415e7b52a5f34869f01cee7d32",
+      "after": "5355c0d335cfed49e51adc996b3c39e7715c7ff10c8f2a19d9f02011f0ead060"
+    },
+    "firestore.rules": {
+      "before": "56d3a4e509175ff047a548bf8cf592eaa46d61c4ee52da7ede5fd13bbff59a45",
+      "after": "bece451aac0a67789afd51fb7e89c4ae070923af83ed9a82c6555f1fc37ffc87"
+    },
+    "lib/features/academy/academy_completion_certificate_screen.dart": {
+      "before": "3f89e6512f07ea856f517138ecbc9c7d79a9f964220e7cf9042adf2a20531405",
+      "after": "44544e3307a7e55bcb2f98711ee624869cda4d9af5eb00ca07275dca972dbe38"
+    },
+    "lib/features/academy/learning_hall_assistant_screen.dart": {
+      "before": "c46d7d4ef41b83eb7963c6aa986971fa2eba0d77be55b7a5aaec1a1e5773d9f9",
+      "after": "0d9b6656aef8a8b1562393a0e58314a813421d6c73447ba7c30ac1c6443971cc"
+    },
+    "lib/features/administration/foundation_operations_console.dart": {
+      "before": "f6af9843d364024979641fa0491d1c8c7fa4474517756b8d495d032d7f07fd6c",
+      "after": "49dd4e9731ff241d77ec4dd5c37f3c697314909f1c01176c2dd7f831efcca3df"
+    },
+    "pubspec.yaml": {
+      "before": "a0bcfcd0a7b4cf6ff8bdacf2feefbaaf78ca3b6bad69e13531bc1eb4dfef909a",
+      "after": "85730b6b0b775c6ae4c1125499df090cb175de09b3988629fcbae252948b4eb5"
+    }
+  },
+  "added": {
+    "backend/functions/academy_assistant_budget.cjs": "e1c8a8255bf1676085f406798b34732a6aed974e28ca2cf3fc4a34b1e6b1748b",
+    "backend/functions/academy_assistant_control_callable.cjs": "6191a4538573fa9b7ab65bc31dea7ee82090584d2712bd8dc1f092a043af52d4",
+    "backend/functions/academy_assistant_policy.cjs": "1d21d51f68ba83586951f6534add67d5f6461c63ca0f941ab15bc0862a53044b",
+    "backend/functions/academy_assistant_usage.cjs": "85e41b9b14d3ea7bfb09a6455b375a0e840c9d48a0fbd657c06022ebaee09b41",
+    "backend/functions/academy_certificate_signature.cjs": "0dd8877d32348760117359feaa392a4f43e03b0b0393cc90abeb6a4d0ee66b8f",
+    "backend/functions/academy_certificate_signature_callable.cjs": "776309ca540fc55a4f10307ef81e7d0f6cd9cb82219861934b46e669e05d21d6",
+    "lib/core/academy/academy_signed_certificate_payload.dart": "7c051cdb7e32333aa23e03f92a20d152c63305231cdbf0e6f347bfda6a54857b",
+    "lib/features/academy/assistant/assistant_cloud_client.dart": "7fa00b5ec3cd12784d42505cadb3293b7cb1e68e59b9eb66ba89b7c77d8315b9",
+    "lib/features/academy/assistant/assistant_policy_model.dart": "6efb0b83134a09e1691568900f5e4c9dad618c377a30d3b250c47a4a4791f94a",
+    "lib/features/academy/assistant/assistant_result_model.dart": "3c43166c400fbffe816da3395ccb36526b201bc4124442f5570fa0ebc1ebe49e",
+    "lib/features/academy/assistant/assistant_result_panel.dart": "5231d52a444385790c11068206fa938ad9f48f3b32aa1c4f124d282d072771b1",
+    "lib/features/administration/assistant/assistant_usage_panel.dart": "887e27102a32ecd8cf89c44dd9b62d65b4699ab132b138ca300828bd7633d9e1",
+    "lib/features/administration/foundation_assistant_control_screen.dart": "8ec6868c3dff44a416cd40fceb271995315bb16b8d2c5463742a7996a50433ec",
+    "test/v6175_assistant_policy_model_test.dart": "c018c731cb7d8ebb146b7ea309367b4dda0516168fec6244007b9a5c3e55fec0",
+    "test/v6175_signed_certificate_payload_test.dart": "6eb131a027ebad69fbc3bf3dc1e79ae1d1f2fa631079f7b2677ace2e6f0b2d38",
+    "tools/VERIFY_V6175_WINDOWS.ps1": "3a28dc5bfaac247d7c98b4f0e3f2b37031855d55c884f49337da2e50b2883b05"
+  }
+}

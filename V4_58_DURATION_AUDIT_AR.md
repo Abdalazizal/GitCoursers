@@ -1,0 +1,72 @@
+# V4.58 — تدقيق الحدود الزمنية وترحيل بيانات الإصدارات السابقة
+
+## التغييرات الفعلية
+- إصدار جديد للترحيل الدائم `v458` حتى تعمل المراجعة الجديدة أيضًا على الأجهزة التي أكملت ترحيل v457.
+- استرداد سجل العمليات المعلقة من v457 قبل تطبيق الترحيل الجديد، لتفادي ترك بيانات نصف محولة.
+- إضافة مجموعتين معروفتي البنية إلى مسارات الترحيل مع المحافظة على السجلات غير المؤقتة.
+- إصلاح استيراد CSV: `durationSeconds` المصدر الأساسي حتى لو كان حقل الدقائق القديم متعارضًا أو غير صالح؛ والثواني غير الصالحة ترفض.
+- تحسين تحقق جلسات الدراسة من حدود المدة الفعلية بالثواني.
+- إضافة خمسة اختبارات جديدة للحدود الزمنية، CSV، الاستقرار، والتعافي من سجل ترحيل قديم.
+
+## القيود
+- لم تتوفر أدوات Flutter/Dart؛ لم يُشغّل flutter analyze أو flutter test أو اختبار الهاتف.
+- هذا ليس إثباتًا لاكتمال كل استخدامات الوقت: حقول مواعيد الساعة والمنطقة الزمنية والتكرار بالدقائق قد تكون صحيحة ويجب عدم تحويلها عشوائيًا.
+- لا يجوز توسيع الترحيل إلى مجموعات تخزين مجهولة البنية دون فحص نموذج بياناتها أولًا.
+
+## مواضع المراجعة المتبقية (فحص نصي لا يعني وجود خطأ)
+- `lib/features/learning/learning_graph_screen.dart`: 24 إشارة
+- `lib/core/home/dashboard_settings.dart`: 21 إشارة
+- `lib/features/calendar/academic_calendar_screen.dart`: 19 إشارة
+- `lib/core/calendar/academic_calendar.dart`: 19 إشارة
+- `lib/features/home/learner_dashboard_screen.dart`: 18 إشارة
+- `lib/features/home/home_module_screen.dart`: 17 إشارة
+- `lib/features/home/home_focus_screen.dart`: 17 إشارة
+- `lib/core/learning/day_plan_budget.dart`: 17 إشارة
+- `lib/core/home/home_intelligence.dart`: 16 إشارة
+- `lib/core/learning/duration_migration.dart`: 14 إشارة
+- `lib/features/workspace/study_planner_screen.dart`: 13 إشارة
+- `lib/core/learning/plan_adherence.dart`: 13 إشارة
+- `lib/core/home/home_decisions.dart`: 13 إشارة
+- `lib/core/academy/academy_csv_import.dart`: 13 إشارة
+- `lib/core/home/home_hub.dart`: 12 إشارة
+- `lib/core/academy/academy_curriculum.dart`: 12 إشارة
+- `lib/features/home/home_coach_screen.dart`: 11 إشارة
+- `lib/core/learning/weekly_plan_report.dart`: 11 إشارة
+- `lib/core/learning/day_timeline.dart`: 11 إشارة
+- `lib/features/academy/curriculum_studio_screen.dart`: 8 إشارة
+- `lib/core/learning/study_planner.dart`: 7 إشارة
+- `lib/core/home/home_focus.dart`: 7 إشارة
+- `lib/core/academy/curriculum_learning_path.dart`: 7 إشارة
+- `lib/features/home/widgets/premium_today_summary.dart`: 6 إشارة
+- `lib/features/home/widgets/academic_appointments_hub.dart`: 6 إشارة
+- `lib/core/labs/lab_challenges.dart`: 6 إشارة
+- `lib/core/home/home_task_actions.dart`: 6 إشارة
+- `lib/core/home/home_recovery.dart`: 6 إشارة
+- `lib/core/home/home_recommendation_actions.dart`: 6 إشارة
+- `lib/features/labs/lab_workspace_screen.dart`: 5 إشارة
+- `lib/core/learning/study_plan.dart`: 5 إشارة
+- `lib/core/learning/plan_session_sync.dart`: 5 إشارة
+- `lib/core/home/home_timeline_plan.dart`: 5 إشارة
+- `lib/core/academy/curriculum_quality.dart`: 5 إشارة
+- `lib/features/home/widgets/student_recent_activity.dart`: 4 إشارة
+- `lib/features/home/widgets/premium_task_dialog.dart`: 4 إشارة
+- `lib/features/home/home_journey_screen.dart`: 4 إشارة
+- `lib/features/home/widgets/dashboard_settings_studio.dart`: 3 إشارة
+- `lib/core/notifications/reminder_schedule.dart`: 3 إشارة
+- `lib/core/learning/study_duration.dart`: 3 إشارة
+- `lib/core/learning/plan_calendar_bridge.dart`: 3 إشارة
+- `lib/core/learning/lesson_review_plan.dart`: 3 إشارة
+- `lib/core/home/home_motivation.dart`: 3 إشارة
+- `lib/core/calendar/calendar_reminder_rules.dart`: 3 إشارة
+- `lib/core/academy/academy_duration.dart`: 3 إشارة
+- `lib/features/academy/audio_lesson_screen.dart`: 2 إشارة
+- `lib/core/learning/today_agenda.dart`: 2 إشارة
+- `lib/core/learning/agenda_status.dart`: 2 إشارة
+- `lib/core/home/home_schedule_insights.dart`: 2 إشارة
+- `lib/core/home/home_journey.dart`: 2 إشارة
+- `lib/core/home/home_activity_view.dart`: 2 إشارة
+- `lib/core/academy/academy_lessons.dart`: 2 إشارة
+- `lib/features/notifications/notification_center.dart`: 1 إشارة
+- `lib/core/academy/academy_weeks.dart`: 1 إشارة
+- `lib/core/academy/academy_track.dart`: 1 إشارة
+- `lib/core/academy/academy_course.dart`: 1 إشارة

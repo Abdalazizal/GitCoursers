@@ -1,0 +1,108 @@
+{
+  "source": "SHCA_V6159.zip",
+  "sourceSHA256": "b66f2140af75df1682839c270d39687cb1207ad00fa4ab902188be55cde8501e",
+  "sourceFiles": 4891,
+  "release": "6.160.0+366",
+  "unchanged": 4871,
+  "changed": {
+    "lib/features/administration/foundation_operations_console.dart": {
+      "before": "243f2be29aa9f53de2a3edb96ae8d31213ac5058650e6bdc67e7dfd2cf32bf24",
+      "after": "90fa76a59d611225a6f5e7d4217e63276815bcf639f9aa1cc322f4388e1507ec"
+    },
+    "firestore.indexes.json": {
+      "before": "f7ea837db47631107bb5d4af23b5f114f6e6a70f25469091781117b69b294db7",
+      "after": "5e4a3bcdd4e7442c2397b780869a06936cc276af5e4923a6b98ff26e782735b2"
+    },
+    "firestore.rules": {
+      "before": "195ceceb145c90eac129264ab4fffd8933dff834d99772f4a11fc749f5e56bc9",
+      "after": "8a03ea53e3a79da5e75a6a7c7a7fef9fe7a22ba29b4d2a2169652b6d7f755541"
+    },
+    "pubspec.yaml": {
+      "before": "41c866567f07876be37468075203eae511152bd4bd65d53a9210104929896dd1",
+      "after": "104d86c03177c4252723eb1b754c320ad735bee764b701e5f8f81dc9297c125f"
+    },
+    "backend/functions/academy_foundation_backup_logic.cjs": {
+      "before": "df58fb68e61fd10c003b1494b10f7f0b175fa0277482770b83d7894558dccc7e",
+      "after": "4e9f7011d24967de08c423fb3ef7c6882db987bafa4a809eb827906ddd6fc714"
+    },
+    "backend/functions/academy_foundation_backup.cjs": {
+      "before": "ca8887fb98fbb46f1eccce08cf9a4397f4e22c6bef9e6b0840d1af0305b0abf1",
+      "after": "6e75b897a3b3d34c5957782fe84896a95fd614f16da242de1de7d4ff0b41224a"
+    },
+    "backend/functions/academy_foundation_operations.cjs": {
+      "before": "7fb36869c8be27cf24a87554935b2d4ccd8f6e65bff56abb1fcf2143cf9f1d9f",
+      "after": "748e3a7a4a64e331a054fb5cfa498b636f9de44508059a887ea1d1d6ea3d148e"
+    },
+    "backend/functions/academy_foundation_backup_transaction.cjs": {
+      "before": "d510c4c45405c7a7bb79cdd8994e089fc28af447e55842b5acb8deb4961ee994",
+      "after": "f287ad8a3dc0965dff95c7783651aab8a8c788bfff8930feae240c015deb9f69"
+    },
+    "backend/functions/academy_foundation_incident_logic.cjs": {
+      "before": "7da814d367a8723c561c5384156864413ec760102fe57508c026e33fc1739f82",
+      "after": "5c2aed3f91598ec9619c6d2f6bbfce8f09e8127acb10f12a69a391ee012ea707"
+    },
+    "backend/functions/academy_foundation_incident_transaction.cjs": {
+      "before": "a99cdf792c4782f33bb7f20ba24cb41b599466699b47ce616d0f46e2419f6841",
+      "after": "696e5557602e42a849628fbb2f8f289f873fc0aff2532af8fb81756e5f8cfdb4"
+    },
+    "lib/features/administration/foundation_incidents_screen.dart": {
+      "before": "c0b9dc088d11c3ed4ba4fae6117cfcbb0c9b73b2c085223258f8a35533398bb3",
+      "after": "57e51fa7a81ecf017d1f0d7ece1d926bf8b2f425776ebb7c2acca5c86be57268"
+    },
+    "backend/functions/academy_foundation_governance_policy.cjs": {
+      "before": "1983b4d61aee709a8e5d3020fe073427c27f374015f430a229eddbdc376cfbdf",
+      "after": "0a18184499ea6878ef7583eaa7b08fa8b054e5885750286e61b1dc3d8cf0c412"
+    },
+    "backend/test/phase_9_10_v6154.test.cjs": {
+      "before": "c43f9547b10d8d71fe202c31551c734ca4ed82fe9d626e07552b9c7abbeefa4a",
+      "after": "451079e66726f825953753aa412c6fd16f492a50bcfb27a272b9c2de2e9f02f3"
+    },
+    "backend/functions/academy_foundation_risk_analytics.cjs": {
+      "before": "02b8775e52a84e143f861bd2caf4caa4d3e5e9286b30b7f85549dc448b0370c7",
+      "after": "14b55ce4297b57d0a68e726b688ed4925ddf40f8d1505f844621ae57f961ed5f"
+    },
+    "backend/functions/academy_foundation_incident_search.cjs": {
+      "before": "b3d0a11335bdfd7b10abd9ca96e173e439b435f7e928b24a498459b8adf55255",
+      "after": "bcf7973e947e224f9ec458bfed1fd7d57bf5bdff1101cba325f77a4edcd8c53e"
+    },
+    "backend/test/phase_9_10_v6158.test.cjs": {
+      "before": "e6c5f9d8fd990f1aefe901a54cbc0ac2be9715c2f7e2e6d0a7bd0914a0759edb",
+      "after": "bf581f71f7cb3ceb11ac691d37cd7e7c31a6580ec2abcae094063c31c2d9d5a0"
+    },
+    "backend/functions/academy_completion_certificate.cjs": {
+      "before": "05739b8ec6b6b01659911f88b98f2990ab97f1a99fa457717aaf6c656c5b5dac",
+      "after": "7b2f54c27307d4a6539adfea95f6e0b746d479bb820c6fe2040e49e1f26aadab"
+    },
+    "backend/functions/academy_completion_certificate_callable.cjs": {
+      "before": "e144ac430319cc3160dc6347988824381dbfbb50e4fdfdd5ceee90300b73ae3c",
+      "after": "a86ccb5e4adb0995a4cd88cfa644939ec157197ea2fc3a10a3168a866534229f"
+    },
+    "backend/test/phase_9_10_v6159.test.cjs": {
+      "before": "83b4edf199bd2d1651c315a736a2e5f5983cc6730382c714fee7e97adfaa329f",
+      "after": "af7637f43873458957682c330450d89aea7034dff0dd0a310da0742d073f4bc8"
+    },
+    "lib/features/academy/academy_completion_certificate_screen.dart": {
+      "before": "eb810aa108d77f068e7f51dea66fbfbcfc22c5f11e1968075be3430dccbf80f1",
+      "after": "39855f96754e471895fc515ac1d594981baab6a81ae9622bbd4e90ab5eadcc77"
+    }
+  },
+  "added": {
+    "backend/functions/academy_completion_certificate_registry.cjs": "b8bb1475c496da4b24841b0962dfadc3c064447b803abb9e8a07c8d5d29c0cfc",
+    "V6_160_ENGINEERING_REPORT_AR.md": "600f1be84432a1b4d08388cb53c70ded807e8a99a48b5a83697c8902423114b6",
+    "docs/merge_history/v6160_replaced_originals.zip": "95c8fd17a7b2ec5dca557caa420a7ea1373a744e88b47be27a567164504c9067",
+    "docs/verification/v6_160/backend_tests.log": "3630388a72fe22c625159e893351d77cac9322bc2d79b80b685c45b2b6c2f2ed",
+    "docs/verification/v6_160/focused_tests.log": "caed22e031576856ac8d04d25024d6e8f4fb1dadd398f739d29c2838c3c0290c",
+    "docs/verification/v6_160/backend_check.log": "898ca0c88b2ca0cc1c58ce489fbb5a0468b160ec240175566df0ab6921b5f59d"
+  },
+  "deleted": [],
+  "test": {
+    "passed": 1635,
+    "failed": 0,
+    "new": 18,
+    "serverSyntaxFiles": 278,
+    "npmCheck": "passed",
+    "flutter": "not_run",
+    "firebase": "not_run"
+  },
+  "manifestExcludedFromOwnHash": true
+}

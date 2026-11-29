@@ -1,0 +1,5 @@
+'use strict';
+const C=require('./academy_report_archive_contract.cjs'),S=require('./academy_report_archive_store.cjs'),D=require('./academy_report_archive_compare.cjs');
+const {run:reporter}=require('./academy_enterprise_report_service.cjs');
+async function run({db,auth,input,verifyActor,now=Date.now,timestamp,report=reporter}){const p=C.request(auth,input);await verifyActor(auth);const root=db.collection('institutions').doc(p.institutionId);if(!(await root.get()).exists)throw Error('invalid_report_archive_institution');let result;if(p.action==='save'){await S.preflight(root,p.days,now());const r=await report({db,auth,input:{institutionId:p.institutionId,days:p.days},now:now()});await verifyActor(auth);result={snapshot:await S.save({db,root,auth,p,report:r,now:now(),timestamp})};}else if(p.action==='get')result={snapshot:await S.get(root,p.id)};else if(p.action==='list')result=await S.list(root,p);else result={comparison:D.compare(await S.get(root,p.beforeId),await S.get(root,p.afterId))};await verifyActor(auth);return {scope:'institution_enterprise_report_archive',institutionId:root.id,...result};}
+module.exports={run};

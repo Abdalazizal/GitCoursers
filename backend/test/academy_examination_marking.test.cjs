@@ -1,0 +1,12 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');
+const M=require('../functions/academy_examination_marking_logic.cjs');
+const exam={examId:'exam1',status:'approved',maxPoints:10,passPoints:5,questions:[{id:'q1',points:10}]};
+test('valid enrolled grade batch yields nonofficial preview',()=>{const x=M.markBatch(exam,[{studentUid:'student1',marks:{q1:6}}],new Set(['student1']));assert.equal(x.official,false);assert.equal(x.rows[0].passed,true)});
+test('reject missing enrolled student',()=>assert.throws(()=>M.markBatch(exam,[{studentUid:'student2',marks:{q1:6}}],new Set(['student1'])),/student_not_enrolled/));
+test('reject repeated student in batch',()=>assert.throws(()=>M.markBatch(exam,[{studentUid:'student1',marks:{q1:6}},{studentUid:'student1',marks:{q1:7}}],new Set(['student1'])),/duplicate_or_invalid_student/));
+test('reject unapproved examination',()=>assert.throws(()=>M.markBatch({...exam,status:'draft'},[{studentUid:'student1',marks:{q1:6}}],new Set(['student1'])),/exam_not_approved/));
+const original={studentUid:'student1',examId:'exam1',status:'approved',revision:4};
+test('student can request an appeal for approved own result',()=>{const a=M.appealPlan({auth:{uid:'student1'},exam,studentUid:'student1',original,reason:'احتاج مراجعة توزيع الدرجات',expectedRevision:4});assert.equal(a.status,'submitted')});
+test('different student cannot appeal',()=>assert.throws(()=>M.appealPlan({auth:{uid:'student2'},exam,studentUid:'student1',original,reason:'احتاج مراجعة توزيع الدرجات',expectedRevision:4}),/permission_denied/));
+test('appeal only queues recheck not change grade',()=>{const appeal={status:'submitted',studentUid:'student1'};const d=M.appealDecision({auth:{uid:'admin1',token:{role:'admin'}},appeal,action:'accept_for_recheck',reason:'المراجعة مطلوبة للنتيجة'});assert.equal(d.status,'recheck_required');assert.equal('percent' in d,false)});
+test('small cohort summary suppressed',()=>assert.equal(M.gradeSummary([{studentUid:'student1',official:true,status:'approved',percent:90}]).suppressed,true));

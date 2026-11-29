@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+set -eu
+GRADLE_VERSION="8.14.6"
+CACHE_ROOT="${HOME}/.gradle/manual"
+GRADLE_HOME="${CACHE_ROOT}/gradle-${GRADLE_VERSION}"
+if [ ! -x "${GRADLE_HOME}/bin/gradle" ]; then
+  mkdir -p "${CACHE_ROOT}"
+  ZIP="${CACHE_ROOT}/gradle-${GRADLE_VERSION}-bin.zip"
+  echo "Downloading Gradle ${GRADLE_VERSION} for the first build..."
+  curl -fL "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" -o "${ZIP}"
+  unzip -oq "${ZIP}" -d "${CACHE_ROOT}"
+fi
+exec "${GRADLE_HOME}/bin/gradle" "$@"

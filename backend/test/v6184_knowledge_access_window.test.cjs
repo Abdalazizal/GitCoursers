@@ -1,0 +1,13 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const L=require('../functions/knowledge_collaboration_logic.cjs'),W=require('../functions/knowledge_share_access_window.cjs'),R=require('../functions/knowledge_share_revision.cjs');
+const now=1700000000000;
+const make=(x={})=>L.create({recipient:'recipient',role:'edit',title:'a',markdown:'b',...x},'owner',now);
+test('legacy unlimited editing stays compatible',()=>{const row=make();a.equal(row.editExpiresAtMs,undefined);a.doesNotThrow(()=>L.access(row,'recipient',true,now+99*W.DAY));});
+test('temporary grant uses trusted server time and exact boundary',()=>{const row=make({editDays:7});a.equal(row.editExpiresAtMs,now+7*W.DAY);a.doesNotThrow(()=>L.access(row,'recipient',true,row.editExpiresAtMs-1));a.throws(()=>L.access(row,'recipient',true,row.editExpiresAtMs),/denied/);});
+test('expiry downgrades editing to read, never locks owner out',()=>{const row=make({editDays:1});a.doesNotThrow(()=>L.access(row,'recipient',false,now+2*W.DAY));a.doesNotThrow(()=>L.access(row,'owner',true,now+2*W.DAY));a.equal(R.view(row,'recipient').canEdit,false);});
+test('expired lease denies write and preview shortcut',()=>{const row=make({editDays:1});a.throws(()=>R.update(row,{expectedRevision:1,title:'a',markdown:'b'},'recipient'),/denied/);});
+test('duration is bounded and cannot be used on a read-only grant',()=>{for(const days of [0,31,1.5,'7',true])a.throws(()=>make({editDays:days}),/invalid/);a.throws(()=>make({role:'read',editDays:7}),/invalid/);});
+test('only owner can extend or remove editing deadline with current revision',()=>{const row=make({editDays:1});const change={expectedRevision:1,role:'edit',editDays:30};a.throws(()=>L.changeRole(row,change,'recipient',now),/denied/);a.throws(()=>L.changeRole(row,{...change,expectedRevision:2},'owner',now),/conflict/);const extended=L.changeRole(row,change,'owner',now);a.equal(extended.editExpiresAtMs,now+30*W.DAY);a.equal(extended.revision,2);a.equal(L.changeRole(extended,{expectedRevision:2,role:'edit',editDays:null},'owner',now).editExpiresAtMs,null);});
+test('read-only change clears old deadline, malformed stored lease fails closed',()=>{const row=make({editDays:1});a.equal(L.changeRole(row,{expectedRevision:1,role:'read'},'owner',now).editExpiresAtMs,null);a.equal(W.recipientCanEdit({...row,editExpiresAtMs:'bad'},now),false);});
+test('revocation rejects stale revision, repeat is idempotent',()=>{const row=make();a.throws(()=>L.revoke(row,'owner',2),/conflict/);const revoked=L.revoke(row,'owner',1);a.equal(revoked.revision,2);a.equal(L.revoke(revoked,'owner',1),revoked);a.throws(()=>L.access(revoked,'recipient'),/denied/);});

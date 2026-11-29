@@ -1,0 +1,454 @@
+{
+  "books": [
+    {
+      "title": "Computer Networking: A Top-Down Approach",
+      "author": "James Kurose & Keith Ross",
+      "category": "الشبكات",
+      "description": "مرجع أكاديمي لفهم بروتوكولات الشبكات من التطبيقات نزولاً إلى طبقات الاتصال."
+    },
+    {
+      "title": "CCNA 200-301 Official Cert Guide",
+      "author": "Wendell Odom وآخرون",
+      "category": "Cisco",
+      "description": "مرجع تحضيري لموضوعات CCNA. راجع مخطط الاختبار الرسمي الحالي عند موعد التسجيل."
+    },
+    {
+      "title": "The Linux Command Line",
+      "author": "William Shotts",
+      "category": "Linux",
+      "description": "دليل عملي للطرفية وأوامر Linux وإدارة الملفات والمهام."
+    },
+    {
+      "title": "How Linux Works",
+      "author": "Brian Ward",
+      "category": "Linux",
+      "description": "شرح بنية Linux وكيفية عمل مكوناته وخدماته."
+    },
+    {
+      "title": "Practical Packet Analysis",
+      "author": "Chris Sanders",
+      "category": "تحليل الشبكات",
+      "description": "مدخل عملي لقراءة حركة الشبكة وفهم الحزم باستخدام أدوات التحليل."
+    },
+    {
+      "title": "Python Crash Course",
+      "author": "Eric Matthes",
+      "category": "البرمجة",
+      "description": "تعلم Python من المبادئ إلى مشاريع تطبيقية."
+    },
+    {
+      "title": "Automate the Boring Stuff with Python",
+      "author": "Al Sweigart",
+      "category": "الأتمتة",
+      "description": "أمثلة على أتمتة مهام مكتبية وإدارية ببرامج Python."
+    },
+    {
+      "title": "CompTIA Security+ Study Guide",
+      "author": "حسب إصدار الاختبار",
+      "category": "الأمن السيبراني",
+      "description": "مرجع لمفاهيم الأمن والمخاطر والضوابط. اختر إصداراً يطابق الاختبار الساري عند الدراسة."
+    },
+    {
+      "title": "The Practice of Network Security Monitoring",
+      "author": "Richard Bejtlich",
+      "category": "المراقبة الأمنية",
+      "description": "مرجع لمبادئ مراقبة الشبكات وتحليل البيانات الأمنية من منظور دفاعي."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Cisco Packet Tracer",
+      "category": "محاكاة الشبكات",
+      "description": "إنشاء شبكات افتراضية وتجربة مفاهيم switching وrouting والخدمات.",
+      "url": "https://www.netacad.com/cisco-packet-tracer"
+    },
+    {
+      "title": "Wireshark",
+      "category": "تحليل الشبكات",
+      "description": "عرض وتحليل ملفات التقاط الشبكة التعليمية وحركة مرور المختبر.",
+      "url": "https://www.wireshark.org/"
+    },
+    {
+      "title": "VirtualBox",
+      "category": "الافتراضية",
+      "description": "تشغيل أنظمة تشغيل افتراضية لإنشاء مختبر Windows وLinux.",
+      "url": "https://www.virtualbox.org/"
+    },
+    {
+      "title": "Ubuntu Server",
+      "category": "الخوادم",
+      "description": "نظام Linux مناسب للتعلم وبناء خادم تدريبي.",
+      "url": "https://ubuntu.com/download/server"
+    },
+    {
+      "title": "GNS3",
+      "category": "محاكاة الشبكات",
+      "description": "بيئة لمحاكاة مختبرات شبكات أوسع عند توفر صور أنظمة مرخصة.",
+      "url": "https://www.gns3.com/"
+    },
+    {
+      "title": "Wazuh",
+      "category": "المراقبة الأمنية",
+      "description": "منصة مفتوحة المصدر لمراقبة الأحداث والسجلات الأمنية في المختبر.",
+      "url": "https://documentation.wazuh.com/current/"
+    },
+    {
+      "title": "Zabbix",
+      "category": "مراقبة الشبكات",
+      "description": "مراقبة توافر الأجهزة والخدمات ومؤشرات الأداء.",
+      "url": "https://www.zabbix.com/"
+    },
+    {
+      "title": "LibreNMS",
+      "category": "مراقبة الشبكات",
+      "description": "منصة لمراقبة أجهزة الشبكات ومؤشراتها.",
+      "url": "https://www.librenms.org/"
+    },
+    {
+      "title": "Python",
+      "category": "البرمجة",
+      "description": "لغة برمجة مناسبة لأتمتة المهام وتحليل البيانات.",
+      "url": "https://www.python.org/downloads/"
+    },
+    {
+      "title": "Visual Studio Code",
+      "category": "البرمجة",
+      "description": "محرر أكواد لتطوير Python وملفات التوثيق.",
+      "url": "https://code.visualstudio.com/"
+    },
+    {
+      "title": "Git",
+      "category": "إدارة المشاريع",
+      "description": "إدارة إصدارات الأكواد والوثائق وتتبع التغييرات.",
+      "url": "https://git-scm.com/"
+    },
+    {
+      "title": "Microsoft Learn",
+      "category": "إدارة الأنظمة",
+      "description": "مسارات ووثائق رسمية لتعلم Windows وWindows Server.",
+      "url": "https://learn.microsoft.com/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cisco Learning Network",
+      "category": "Cisco",
+      "description": "المصادر الرسمية للتعلم والتحضير لشهادات Cisco.",
+      "url": "https://learningnetwork.cisco.com/"
+    },
+    {
+      "title": "Cisco CCNA Exam Topics",
+      "category": "Cisco",
+      "description": "تحقق من قائمة موضوعات الاختبار والإصدار الساري قبل التسجيل.",
+      "url": "https://learningnetwork.cisco.com/s/ccna-exam-topics"
+    },
+    {
+      "title": "Microsoft Windows Server Documentation",
+      "category": "Windows Server",
+      "description": "الوثائق الرسمية لإدارة Windows Server وخدماته.",
+      "url": "https://learn.microsoft.com/en-us/windows-server/"
+    },
+    {
+      "title": "Ubuntu Server Documentation",
+      "category": "Linux Server",
+      "description": "دليل Ubuntu Server الرسمي للتثبيت والإدارة والخدمات.",
+      "url": "https://ubuntu.com/server/docs"
+    },
+    {
+      "title": "NIST Cybersecurity Framework 2.0",
+      "category": "الأمن السيبراني",
+      "description": "إطار مرجعي لإدارة مخاطر الأمن السيبراني ووظائف الحوكمة والتحديد والحماية والكشف والاستجابة والتعافي.",
+      "url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "title": "MITRE ATT&CK",
+      "category": "الدفاع الأمني",
+      "description": "قاعدة معرفة لتصنيف السلوكيات والتقنيات المرصودة واستخدامها في التحليل الدفاعي.",
+      "url": "https://attack.mitre.org/"
+    },
+    {
+      "title": "OWASP Top 10",
+      "category": "أمن التطبيقات",
+      "description": "توعية بأهم مخاطر تطبيقات الويب وممارسات تقليلها.",
+      "url": "https://owasp.org/www-project-top-ten/"
+    },
+    {
+      "title": "Python Tutorial",
+      "category": "البرمجة",
+      "description": "الدليل الرسمي للغة Python.",
+      "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+      "title": "Git Documentation",
+      "category": "إدارة المشاريع",
+      "description": "التوثيق الرسمي لنظام Git.",
+      "url": "https://git-scm.com/doc"
+    },
+    {
+      "title": "Wireshark User Guide",
+      "category": "تحليل الشبكات",
+      "description": "دليل استخدام Wireshark ومرشحات العرض وتحليل ملفات الالتقاط.",
+      "url": "https://www.wireshark.org/docs/wsug_html/"
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Network",
+      "ar": "شبكة",
+      "description": "مجموعة أجهزة متصلة لتبادل البيانات والموارد.",
+      "pronunciation": "نِتوورك"
+    },
+    {
+      "en": "Router",
+      "ar": "موجّه",
+      "description": "جهاز يمرر حزم البيانات بين شبكات IP مختلفة.",
+      "pronunciation": "راوْتَر"
+    },
+    {
+      "en": "Switch",
+      "ar": "مبدّل",
+      "description": "يربط أجهزة الشبكة المحلية ويمرر إطارات Ethernet اعتماداً على عناوين MAC.",
+      "pronunciation": "سْويتش"
+    },
+    {
+      "en": "Access Point",
+      "ar": "نقطة وصول",
+      "description": "تربط الأجهزة اللاسلكية بالشبكة المحلية.",
+      "pronunciation": "أكسِس بوينت"
+    },
+    {
+      "en": "Firewall",
+      "ar": "جدار ناري",
+      "description": "ضابط يراقب حركة المرور ويسمح بها أو يمنعها وفق قواعد محددة.",
+      "pronunciation": "فايروول"
+    },
+    {
+      "en": "IP Address",
+      "ar": "عنوان IP",
+      "description": "عنوان منطقي يستخدم لتحديد واجهة على شبكة IP.",
+      "pronunciation": "آي بي أَدريس"
+    },
+    {
+      "en": "MAC Address",
+      "ar": "عنوان MAC",
+      "description": "معرّف لواجهة شبكة في طبقة ربط البيانات.",
+      "pronunciation": "ماك أَدريس"
+    },
+    {
+      "en": "Subnet Mask",
+      "ar": "قناع الشبكة الفرعية",
+      "description": "يحدد جزء الشبكة وجزء المضيف في عنوان IPv4.",
+      "pronunciation": "سَب نت ماسك"
+    },
+    {
+      "en": "CIDR",
+      "ar": "التوجيه بين النطاقات دون فئات",
+      "description": "طريقة لتمثيل بادئة الشبكة باستخدام طول البادئة.",
+      "pronunciation": "سايدَر"
+    },
+    {
+      "en": "VLAN",
+      "ar": "شبكة محلية افتراضية",
+      "description": "تقسيم منطقي لنطاقات البث في شبكة محلية.",
+      "pronunciation": "ڤي لان"
+    },
+    {
+      "en": "Trunk",
+      "ar": "وصلة ناقلة",
+      "description": "وصلة تنقل حركة أكثر من VLAN بين أجهزة الشبكة.",
+      "pronunciation": "ترَنك"
+    },
+    {
+      "en": "Routing",
+      "ar": "التوجيه",
+      "description": "اختيار المسار المناسب لتمرير الحزم إلى شبكة الوجهة.",
+      "pronunciation": "راوتِنغ"
+    },
+    {
+      "en": "OSPF",
+      "ar": "بروتوكول أقصر مسار أولاً",
+      "description": "بروتوكول توجيه داخلي ديناميكي يعتمد حالة الوصلة.",
+      "pronunciation": "أو إس بي إف"
+    },
+    {
+      "en": "DHCP",
+      "ar": "بروتوكول التهيئة الآلية للمضيف",
+      "description": "يوزع إعدادات الشبكة مثل عنوان IP والبوابة وDNS تلقائياً.",
+      "pronunciation": "دي إتش سي بي"
+    },
+    {
+      "en": "DNS",
+      "ar": "نظام أسماء النطاقات",
+      "description": "يحوّل أسماء النطاقات إلى سجلات مثل عناوين IP.",
+      "pronunciation": "دي إن إس"
+    },
+    {
+      "en": "NAT",
+      "ar": "ترجمة عناوين الشبكة",
+      "description": "يعدّل عناوين IP في حركة المرور وفق إعدادات الشبكة.",
+      "pronunciation": "نات"
+    },
+    {
+      "en": "VPN",
+      "ar": "شبكة خاصة افتراضية",
+      "description": "اتصال منطقي خاص عبر شبكة وسيطة وقد يستخدم التشفير.",
+      "pronunciation": "ڤي بي إن"
+    },
+    {
+      "en": "Bandwidth",
+      "ar": "عرض النطاق",
+      "description": "السعة النظرية أو الاسمية لنقل البيانات خلال فترة زمنية.",
+      "pronunciation": "باندوِث"
+    },
+    {
+      "en": "Latency",
+      "ar": "زمن التأخير",
+      "description": "الوقت الذي تستغرقه البيانات للانتقال بين نقطتين.",
+      "pronunciation": "لاتِنسي"
+    },
+    {
+      "en": "Packet Loss",
+      "ar": "فقدان الحزم",
+      "description": "عدم وصول بعض الحزم إلى وجهتها.",
+      "pronunciation": "باكِت لوس"
+    },
+    {
+      "en": "Server",
+      "ar": "خادم",
+      "description": "نظام يقدم خدمة أو مورداً إلى أجهزة أو برامج أخرى.",
+      "pronunciation": "سيرڤَر"
+    },
+    {
+      "en": "Active Directory",
+      "ar": "الدليل النشط",
+      "description": "خدمة Microsoft مركزية لإدارة الهوية والأجهزة والموارد في نطاق.",
+      "pronunciation": "أكتِڤ دايركتوري"
+    },
+    {
+      "en": "Domain Controller",
+      "ar": "متحكم المجال",
+      "description": "خادم يدير خدمات المجال والمصادقة في Active Directory.",
+      "pronunciation": "دومين كنترولَر"
+    },
+    {
+      "en": "Linux",
+      "ar": "لينكس",
+      "description": "عائلة أنظمة تشغيل مبنية حول نواة Linux.",
+      "pronunciation": "لينَكس"
+    },
+    {
+      "en": "Terminal",
+      "ar": "الطرفية",
+      "description": "واجهة نصية لإدخال الأوامر والتعامل مع النظام.",
+      "pronunciation": "تِرمِنَل"
+    },
+    {
+      "en": "Permission",
+      "ar": "صلاحية",
+      "description": "قاعدة تحدد ما يمكن للمستخدم فعله على مورد معين.",
+      "pronunciation": "بِرمِشَن"
+    },
+    {
+      "en": "Process",
+      "ar": "عملية",
+      "description": "برنامج قيد التنفيذ وله موارد وحالة تشغيل.",
+      "pronunciation": "بروسِس"
+    },
+    {
+      "en": "Service",
+      "ar": "خدمة",
+      "description": "مكوّن يعمل لتقديم وظيفة للنظام أو للتطبيقات.",
+      "pronunciation": "سيرڤِس"
+    },
+    {
+      "en": "Encryption",
+      "ar": "التشفير",
+      "description": "تحويل البيانات إلى صيغة لا تُقرأ دون مفتاح مناسب.",
+      "pronunciation": "إنكْرِبشَن"
+    },
+    {
+      "en": "Hashing",
+      "ar": "التجزئة",
+      "description": "إنتاج بصمة رقمية للبيانات تستخدم للتحقق من سلامتها.",
+      "pronunciation": "هاشِنغ"
+    },
+    {
+      "en": "MFA",
+      "ar": "المصادقة متعددة العوامل",
+      "description": "استخدام أكثر من نوع عامل للتحقق من هوية المستخدم.",
+      "pronunciation": "إم إف إيه"
+    },
+    {
+      "en": "Least Privilege",
+      "ar": "أقل امتياز",
+      "description": "منح كل حساب الحد الأدنى من الصلاحيات اللازمة لأداء مهمته.",
+      "pronunciation": "ليست بريڤِلِج"
+    },
+    {
+      "en": "SIEM",
+      "ar": "إدارة معلومات وأحداث الأمن",
+      "description": "منصة تجمع السجلات وتربط الأحداث وتدعم التنبيه والتحليل.",
+      "pronunciation": "سيم"
+    },
+    {
+      "en": "SOC",
+      "ar": "مركز العمليات الأمنية",
+      "description": "فريق وعمليات وتقنيات لمراقبة الأحداث الأمنية والاستجابة لها.",
+      "pronunciation": "سوك"
+    },
+    {
+      "en": "Log",
+      "ar": "سجل",
+      "description": "بيانات توثق أحداثاً أو أنشطة حدثت في نظام أو تطبيق.",
+      "pronunciation": "لوغ"
+    },
+    {
+      "en": "Incident Response",
+      "ar": "الاستجابة للحوادث",
+      "description": "عملية منظمة للتعامل مع الحوادث الأمنية وتحليلها واحتوائها والتعافي منها.",
+      "pronunciation": "إنسِدَنت رِسبونس"
+    },
+    {
+      "en": "Blue Team",
+      "ar": "الفريق الدفاعي",
+      "description": "فريق يركز على حماية الأنظمة والمراقبة والكشف والاستجابة.",
+      "pronunciation": "بلو تيم"
+    },
+    {
+      "en": "Vulnerability",
+      "ar": "ثغرة",
+      "description": "ضعف يمكن أن يؤثر في أمن نظام أو أصل معلوماتي.",
+      "pronunciation": "ڤَلنَرَبِلِتي"
+    },
+    {
+      "en": "Risk",
+      "ar": "مخاطر",
+      "description": "احتمال وتأثير حدث قد يؤثر في الأصول أو الأهداف.",
+      "pronunciation": "رِسك"
+    },
+    {
+      "en": "Python",
+      "ar": "بايثون",
+      "description": "لغة برمجة عامة الاستخدام مناسبة للأتمتة وتحليل البيانات.",
+      "pronunciation": "بايثون"
+    },
+    {
+      "en": "API",
+      "ar": "واجهة برمجة التطبيقات",
+      "description": "واجهة تسمح للبرامج بالتواصل وتبادل البيانات أو تنفيذ وظائف محددة.",
+      "pronunciation": "إيه بي آي"
+    },
+    {
+      "en": "JSON",
+      "ar": "صيغة تبادل بيانات",
+      "description": "تنسيق نصي لتمثيل كائنات وقوائم وقيم منظمة.",
+      "pronunciation": "جَيْسَن"
+    },
+    {
+      "en": "Git",
+      "ar": "نظام إدارة الإصدارات",
+      "description": "أداة لتتبع تغييرات الملفات وإدارة تاريخ المشروع.",
+      "pronunciation": ""
+    }
+  ]
+}

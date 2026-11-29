@@ -1,0 +1,2 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),F=require('./helpers/batch_rehearsal_fixture.cjs');
+test('1200 catalog rows span 12 batches without missing records',async()=>{const a=F.args(F.large(1193));const p=F.build(a.m,a.inst,a.types);A.equal(p.report.records,1200);A.equal(p.batches.length,12);const r=await F.run(a);A.equal(r.verifiedRecords,1200);A.equal(a.db.map.size,1201);A.equal((await F.check(a)).matches,true);});

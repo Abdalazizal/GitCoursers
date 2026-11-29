@@ -1,0 +1,15 @@
+'use strict';
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {checkpoint,mergeCheckpoint}=require('../functions/academy_learning_hall_playback_sync_logic.cjs');
+const {toWebVtt}=require('../functions/academy_learning_hall_caption_vtt.cjs');
+const hash='a'.repeat(64),base={studentId:'student_1',lessonId:'lesson_1',assetSha256:hash,positionMs:2000,durationMs:10000,updatedAtMs:1000,revision:0,completed:false},ctx={authenticatedStudentId:'student_1',expectedAssetSha256:hash,serverNowMs:2000};
+test('new playback checkpoint is server timestamped',()=>{const r=mergeCheckpoint(null,base,ctx);assert.equal(r.revision,1);assert.equal(r.updatedAtMs,2000)});
+test('revision conflict does not overwrite checkpoint',()=>{const old={...base,revision:2};assert.equal(mergeCheckpoint(old,base,ctx).conflict,true)});
+test('valid revision advances and completion stays monotonic',()=>{const old={...base,revision:1,completed:true};const r=mergeCheckpoint(old,{...base,revision:1,completed:false},ctx);assert.equal(r.completed,true);assert.equal(r.revision,2)});
+test('cross student access rejected',()=>assert.throws(()=>mergeCheckpoint(null,base,{...ctx,authenticatedStudentId:'other'}),/forbidden/));
+test('asset changes rejected',()=>assert.throws(()=>mergeCheckpoint(null,base,{...ctx,expectedAssetSha256:'b'.repeat(64)}),/asset_mismatch/));
+test('position past duration rejected',()=>assert.throws(()=>checkpoint({...base,positionMs:10001}),/invalid_checkpoint/));
+test('future client clock rejected',()=>assert.throws(()=>mergeCheckpoint(null,{...base,updatedAtMs:400000},ctx),/future_checkpoint/));
+test('unrecognized fields rejected',()=>assert.throws(()=>checkpoint({...base,admin:true}),/invalid_checkpoint/));
+test('mismatched lesson rejected',()=>assert.throws(()=>mergeCheckpoint({...base,revision:1},{...base,lessonId:'other',revision:1},ctx),/identity_mismatch/));
+test('reviewed captions render WebVTT with safe text',()=>{const track={language:'ar',sourceSha256:hash,durationMs:10000,reviewedBy:'teacher',cues:[{startMs:0,endMs:1000,text:'مرحبا <script>bad</script>'}]};const vtt=toWebVtt(track);assert.match(vtt,/WEBVTT/);assert.match(vtt,/00:00:00.000 --> 00:00:01.000/);assert.doesNotMatch(vtt,/<script>/)});

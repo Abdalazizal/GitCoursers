@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" role="img" aria-label="تصور واجهة أكاديمية الآفاق الذكية desktop">
+<defs><linearGradient id="nav" x1="0" x2="1"><stop stop-color="#102b58"/><stop offset="1" stop-color="#243d86"/></linearGradient>
+<linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263b82"/><stop offset="1" stop-color="#694c93"/></linearGradient>
+<filter id="shadow"><feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#223047" flood-opacity=".09"/></filter></defs>
+<rect width="1440" height="940" fill="#f3f6fc"/>
+<rect x="1208" y="0" width="232" height="940" rx="0" fill="url(#nav)"/>
+<text x="1412" y="45" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="17" font-weight="700" fill="#fff">أكاديمية الآفاق الذكية</text>
+<text x="1410" y="77" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="12" font-weight="500" fill="#bfd6fc">مركز القيادة</text>
+<rect x="1222" y="100" width="204" height="39" rx="9" fill="#4a6daf"/>
+<text x="1413" y="125" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="600" fill="#fff">⌂  الرئيسية</text>
+<text x="1413" y="176" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="400" fill="#c9dafa">◈  الأكاديمية</text>
+<text x="1413" y="227" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="400" fill="#c9dafa">▣  قاعة التعلم</text>
+<text x="1413" y="278" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="400" fill="#c9dafa">▥  الملخصات</text>
+<text x="1413" y="329" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="400" fill="#c9dafa">⬡  المختبرات</text>
+<text x="1413" y="380" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="400" fill="#c9dafa">▤  الاختبارات</text>
+<text x="1413" y="431" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="400" fill="#c9dafa">▦  المكتبة</text>
+<text x="1413" y="482" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="400" fill="#c9dafa">▣  التقويم</text>
+<rect x="27" y="17" width="1154" height="62" rx="15" fill="#fff" filter="url(#shadow)"/>
+<text x="1159" y="57" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="21" font-weight="750" fill="#1e335b">الرئيسية • مركز القيادة التعليمية</text>
+<text x="52" y="57" text-anchor="start" font-family="Noto Sans Arabic, sans-serif" font-size="12" font-weight="400" fill="#7084a7">بحث  /  تصميم  /  تنبيهات</text>
+<rect x="27" y="98" width="1154" height="120" rx="21" fill="url(#hero)" filter="url(#shadow)"/>
+<text x="1159" y="139" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="22" font-weight="800" fill="#fff">ليلة هادئة ✨</text>
+<text x="1159" y="174" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="400" fill="#dfe9ff">مساحة تعلمك وخطتك اليوم</text>
+<text x="1159" y="199" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="10" font-weight="400" fill="#dfe9ff">البيانات ستظهر بعد إضافتها — لا قيم افتراضية مضللة</text>
+<rect x="27.0" y="236" width="279.5" height="130" rx="16" fill="#fff" filter="url(#shadow)"/>
+<text x="290.5" y="269" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="600" fill="#385478">الدروس المكتملة</text>
+<text x="290.5" y="319" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="24" font-weight="750" fill="#344b9e">— / —</text>
+<text x="290.5" y="347" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="9" font-weight="400" fill="#7b8da6">معرّفات الدروس الفعلية</text>
+<rect x="318.5" y="236" width="279.5" height="130" rx="16" fill="#fff" filter="url(#shadow)"/>
+<text x="582.0" y="269" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="600" fill="#385478">إنجاز المهام</text>
+<text x="582.0" y="319" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="24" font-weight="750" fill="#344b9e">— / —</text>
+<text x="582.0" y="347" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="9" font-weight="400" fill="#7b8da6">stage3_study_plan</text>
+<rect x="610.0" y="236" width="279.5" height="130" rx="16" fill="#fff" filter="url(#shadow)"/>
+<text x="873.5" y="269" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="600" fill="#385478">المهام المتأخرة</text>
+<text x="873.5" y="319" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="24" font-weight="750" fill="#344b9e">—</text>
+<text x="873.5" y="347" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="9" font-weight="400" fill="#7b8da6">تواريخ الخطة الفعلية</text>
+<rect x="901.5" y="236" width="279.5" height="130" rx="16" fill="#fff" filter="url(#shadow)"/>
+<text x="1165.0" y="269" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="600" fill="#385478">دقائق التركيز</text>
+<text x="1165.0" y="319" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="24" font-weight="750" fill="#344b9e">—</text>
+<text x="1165.0" y="347" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="9" font-weight="400" fill="#7b8da6">سجلات مؤقت التركيز</text>
+<rect x="27" y="386" width="1154" height="139" rx="18" fill="#fff" filter="url(#shadow)"/>
+<text x="1163" y="420" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="18" font-weight="700" fill="#233f73">خطة اليوم</text>
+<text x="1163" y="451" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#6d819f">لا توجد مهام بعد؛ أضف مهمة لبدء التخطيط</text>
+<rect x="42" y="477" width="156" height="33" rx="9" fill="#dce7ff"/>
+<text x="174" y="500" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="11" font-weight="700" fill="#254480">+  إضافة مهمة</text>
+<rect x="27" y="540" width="1154" height="140" rx="18" fill="#fff" filter="url(#shadow)"/>
+<text x="1163" y="574" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="18" font-weight="700" fill="#233f73">توصيات التعلم</text>
+<text x="1163" y="607" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="12" font-weight="500" fill="#647b9a">تُحسب من الدروس والمهام والتقييمات المحفوظة</text>
+<text x="1163" y="640" text-anchor="end" font-family="Noto Sans Arabic, sans-serif" font-size="12" font-weight="500" fill="#647b9a">الاقتراح لا يغير بياناتك دون موافقة</text>
+</svg>

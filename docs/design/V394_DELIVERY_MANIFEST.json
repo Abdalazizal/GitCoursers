@@ -1,0 +1,33 @@
+{
+  "version": "3.94.0+94",
+  "base_file_count": 883,
+  "base": "Smart_Horizons_V3_93_Design_Responsive_Flutter_Source.zip",
+  "changed_files": [
+    "CHANGELOG_AR.md",
+    "lib/app/appearance.dart",
+    "lib/app/widgets/premium_stat_grid.dart",
+    "lib/app/widgets/reference_analytics.dart",
+    "lib/app/widgets/reference_design_shell.dart",
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/features/academy/lesson_video_panel.dart",
+    "lib/features/home/home_screen.dart",
+    "lib/features/knowledge/knowledge_editor_dialog.dart",
+    "lib/features/library/library_studio_screen.dart",
+    "pubspec.yaml"
+  ],
+  "new_files": [
+    "V3_94_DESIGN_IMPLEMENTATION_AR.md",
+    "docs/design/V394_DELIVERY_MANIFEST.json",
+    "docs/design/V394_SCREEN_ACCEPTANCE_MATRIX_AR.csv",
+    "lib/app/responsive_design.dart",
+    "test/v394_responsive_ui_test.dart",
+    "tool/design_static_gate_v394.py",
+    "tool/verify_design_v394.ps1"
+  ],
+  "removed_files": [],
+  "static_checks": "23/23",
+  "flutter_analyze": "not run (SDK unavailable)",
+  "flutter_test": "not run (SDK unavailable)",
+  "device_screenshots": "not captured",
+  "source_integrity": "all original files preserved; no lib/core changes"
+}

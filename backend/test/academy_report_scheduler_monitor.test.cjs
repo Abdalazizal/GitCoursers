@@ -1,0 +1,4 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),F=require('./helpers/report_schedule_fixture.cjs'),W=require('../functions/academy_report_schedule_worker.cjs'),S=require('../functions/academy_report_schedule_service.cjs');
+test('scheduler cursor advances past malformed due rows instead of starving valid institutions',async()=>{const f=F.fixture();await f.save({},'instB');for(let i=0;i<3;i++)f.rows.set(`academy_report_schedules/bad_${i}`,{enabled:true,nextRunMs:F.now-1});a.equal((await W.tick(f.deps)).invalid,3);a.equal((await W.tick(f.deps)).saved,1);const m=(await f.call(S,'monitor')).monitor;a.equal(m.stats.saved,1);a.equal(m.lastTickMs,F.now);a.equal(m.cursor,undefined);});
+test('scheduler wraps cursor and records an empty tick when nothing is due',async()=>{const f=F.fixture();a.equal((await f.call(S,'monitor')).monitor.lastTickMs,null);await W.tick(f.deps);a.equal((await f.call(S,'monitor')).monitor.stats.scanned,0);});

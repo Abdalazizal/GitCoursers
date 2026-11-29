@@ -1,0 +1,15 @@
+{
+  "type": "STATIC_INSPECTION_NOT_RUNTIME_TEST",
+  "version": "3.62.0+62",
+  "catalog_main": 15,
+  "catalog_children": 134,
+  "traceability_rows": 134,
+  "local_imports_checked": 306,
+  "new_dart_modules_present": 4,
+  "flutter_analyze": "NOT_EXECUTED_FLUTTER_SDK_MISSING",
+  "flutter_test": "NOT_EXECUTED_FLUTTER_SDK_MISSING",
+  "flutter_build_web": "NOT_EXECUTED_FLUTTER_SDK_MISSING",
+  "flutter_build_apk": "NOT_EXECUTED_FLUTTER_SDK_MISSING",
+  "issues": [],
+  "status": "PASS_STATIC"
+}

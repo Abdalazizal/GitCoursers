@@ -1,0 +1,11 @@
+الصورة المرجعية,الواجهة المستهدفة,مصدر Flutter الفعلي,تطوير V3.92,حالة التطوير,تدقيق بصري على جهاز
+01_home_mobile_reference.png,الرئيسية على الهاتف,lib/features/home/home_screen.dart,خطة اليوم المبنية على السجلات والشعار المركزي وشبكة مؤشرات عمودين,تطوير مصدر,لم يختبر
+02_student_mobile_reference.png,لوحة الطالب والتقدم,lib/features/home/learner_dashboard_screen.dart;lib/app/widgets/premium_analytics.dart,لوحات KPI وتكديس الرسوم الصغيرة والمخططات الفعلية,تطوير مكونات مشتركة,لم يختبر
+03_admin_dashboard_reference.png,لوحة المدير,lib/features/enterprise/enterprise_workbench_screen.dart;lib/features/enterprise/enterprise_portfolio_screen.dart,مكوّن الرأس والبطاقات والأزرار الذهبية والتبويبات والجداول,تطوير مكونات مشتركة,لم يختبر
+04_academy_curriculum_reference.png,واجهات الأكاديمية,lib/features/academy/curriculum_studio_screen.dart;lib/features/home/home_screen.dart,رأس وتخصيص المظهر والتخطيط العام,تطوير مكونات مشتركة,لم يختبر
+05_learning_room_reference.png,قاعة التعلم,lib/features/workspace/media_studio.dart;lib/features/academy/lesson_video_panel.dart,تخصيص عرض المؤشرات وتحسين البطاقات والتنقل المتجاوب,تطوير مصدر,لم يختبر
+06_summaries_studio_reference.png,استوديو الملخصات والمحرر,lib/features/knowledge/knowledge_studio_screen.dart;lib/features/knowledge/knowledge_editor_dialog.dart,استجابة حوار المحرر وتحكم موحد بالمؤشرات والمخططات,تطوير مصدر,لم يختبر
+07_laboratories_reference.png,المختبرات,lib/features/labs/lab_workspace_screen.dart,الشريط الجانبي والبطاقات والأزرار الموحدة والنمط الداكن,تطوير مكونات مشتركة,لم يختبر
+08_exams_dashboard_reference.png,الاختبارات,lib/features/workspace/assessment_insights_screen.dart;lib/features/assessments/objective_quiz_screen.dart,بطاقات الإجراءات وتحسين لوحات البيانات والمخططات المتاحة,تطوير مكونات مشتركة,لم يختبر
+09_library_reference.png,المكتبة,lib/features/library/library_studio_screen.dart,التحكم بالمخططات وعرض بطاقات الإجراءات وبطاقات KPI,تطوير مصدر,لم يختبر
+10_ai_assistant_reference.png,المساعد المحلي,lib/features/home/home_coach_screen.dart,تخصيص المؤشرات وبطاقات الإجراءات وفق تصميم المرجع,تطوير مصدر,لم يختبر

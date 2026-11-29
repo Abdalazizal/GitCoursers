@@ -1,0 +1,5 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),F=require('./helpers/report_schedule_fixture.cjs'),S=require('../functions/academy_report_schedule_service.cjs');
+test('schedule defaults fail safe, institution and period independent',async()=>{const f=F.fixture();a.equal((await f.call(S,'get')).policy.enabled,false);await f.save();a.equal((await f.call(S,'get')).policy.enabled,true);a.equal((await f.call(S,'get',{},'instB')).policy.enabled,false);a.equal((await f.call(S,'get',{},'instA',7)).policy.enabled,false);await a.rejects(f.call(S,'get',{},'missing'));});
+test('schedule CAS prevents concurrent policy overwrite and audits exactly once',async()=>{const f=F.fixture(),results=await Promise.allSettled([f.save(),f.save({intervalDays:1})]);a.equal(results.filter(r=>r.status==='fulfilled').length,1);a.equal([...f.rows.keys()].filter(k=>k.startsWith('foundation_audit/')).length,1);});
+test('schedule policy transaction failure leaves no state or audit',async()=>{const f=F.fixture();f.abort(true);await a.rejects(f.save(),/forced_abort/);a.equal(f.rows.size,2);});

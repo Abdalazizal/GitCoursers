@@ -1,0 +1,4 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),F=require('./fixtures/readiness.cjs'),{summarize}=require('../functions/institution_migration_plan/summary.cjs');
+test('summaries contain counts only and are bounded',()=>{const r=summarize(F.data());A.equal(r.ordered,7);A.equal(r.blocked,0);A.equal(r.records,7);A.ok(!JSON.stringify(r).includes('catalog:'));A.equal(r.stages.flatMap(s=>Object.values(s.sections)).reduce((n,x)=>n+x,0),7);});
+test('missing dependencies and descendants are blocked',()=>{const d=F.data();d.catalog.shift();const r=summarize(d);A.equal(r.ordered,0);A.equal(r.blocked,6);A.ok(r.missingReferences>0);});
+test('duplicate week identity is reported without identifiers',()=>{const d=F.data(),w={id:'one',courseId:'course',weekId:'w'};d.weeks=[w,{...w,id:'two'}];A.deepEqual(summarize(d),{available:false,reason:'duplicate_week_identity',scope:'metadata_only'});});

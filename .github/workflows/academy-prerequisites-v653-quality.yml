@@ -1,0 +1,52 @@
+name: Academy prerequisites V6.53 verification
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - 'lib/features/academy/**'
+      - 'firestore.rules'
+      - 'firestore.indexes.json'
+      - '.github/workflows/academy-prerequisites-v653-quality.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'lib/features/academy/**'
+      - 'firestore.rules'
+      - 'firestore.indexes.json'
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm run check
+        working-directory: backend
+      - run: npm run postcheck
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+      - run: npm run test:v653
+        working-directory: backend
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build web --release

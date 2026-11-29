@@ -1,0 +1,152 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Verified owner only. Uploads are create-only, MIME and size bounded;
+    // no public read or list. Download tokens are bearer secrets: never persist
+    // their URLs in design documents or logs.
+    match /studio_media/{uid}/{assetId} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid &&
+          request.auth.token.email_verified == true &&
+          assetId.matches('^m_[A-Za-z0-9_-]{22}$');
+      }
+      function supported() {
+        return request.resource.size > 11 &&
+          request.resource.size <= 30 * 1024 * 1024 &&
+          request.resource.contentType in [
+            'image/png','image/jpeg','application/pdf',
+            'audio/mpeg','audio/wav','video/mp4'] &&
+          request.resource.metadata.ownerUid == uid &&
+          request.resource.metadata.sha256.matches('^[a-f0-9]{64}$');
+      }
+      allow read: if owner();
+      allow create: if owner() && supported();
+      allow update: if false;
+      allow delete: if owner();
+    }
+    // V6.60: large private curriculum authoring snapshots and attachments.
+    // Each upload is reserved by an App-Checked callable. Storage objects are
+    // immutable; revisions and proof of successful upload live in Firestore.
+    match /academy_curriculum_sync/{institutionId}/{uid}/snapshots/{transferId} {
+      function member() {
+        return request.auth != null && request.auth.uid == uid &&
+          request.auth.token.email_verified == true &&
+          request.auth.token.institutionId == institutionId &&
+          request.auth.token.role in ['teacher', 'admin'] &&
+          institutionId.matches('^[A-Za-z0-9_-]{3,80}$') &&
+          transferId.matches('^[A-Za-z0-9_-]{12,80}$');
+      }
+      function reserved() {
+        let row = firestore.get(/databases/(default)/documents/institutions/$(institutionId)/academy_curriculum_storage_transfers/$(transferId)).data;
+        return row.kind == 'snapshot' && row.status == 'reserved' &&
+          row.ownerUid == uid && row.institutionId == institutionId &&
+          row.objectPath == 'academy_curriculum_sync/' + institutionId + '/' + uid + '/snapshots/' + transferId &&
+          request.time < row.expiresAt &&
+          request.resource.size == row.sizeBytes &&
+          request.resource.size >= 12 && request.resource.size <= 32 * 1024 * 1024 &&
+          request.resource.contentType == 'application/json' &&
+          request.resource.metadata.ownerUid == uid &&
+          request.resource.metadata.sha256 == row.sha256;
+      }
+      allow create: if member() && reserved();
+      allow get: if member();
+      allow list, update, delete: if false;
+    }
+    match /academy_curriculum_sync/{institutionId}/{uid}/assets/{transferId} {
+      function member() {
+        return request.auth != null && request.auth.uid == uid &&
+          request.auth.token.email_verified == true &&
+          request.auth.token.institutionId == institutionId &&
+          request.auth.token.role in ['teacher', 'admin'] &&
+          institutionId.matches('^[A-Za-z0-9_-]{3,80}$') &&
+          transferId.matches('^[A-Za-z0-9_-]{12,80}$');
+      }
+      function reserved() {
+        let row = firestore.get(/databases/(default)/documents/institutions/$(institutionId)/academy_curriculum_storage_transfers/$(transferId)).data;
+        return row.kind == 'asset' && row.status == 'reserved' &&
+          row.ownerUid == uid && row.institutionId == institutionId &&
+          row.objectPath == 'academy_curriculum_sync/' + institutionId + '/' + uid + '/assets/' + transferId &&
+          request.time < row.expiresAt &&
+          request.resource.size == row.sizeBytes &&
+          request.resource.size >= 12 && request.resource.size <= 48 * 1024 * 1024 &&
+          request.resource.contentType in [
+            'application/pdf','image/png','image/jpeg','image/webp',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'audio/mpeg','video/mp4'] &&
+          request.resource.metadata.ownerUid == uid &&
+          request.resource.metadata.sha256 == row.sha256;
+      }
+      function ready() {
+        let row = firestore.get(/databases/(default)/documents/institutions/$(institutionId)/academy_curriculum_storage_assets/$(transferId)).data;
+        return row.status == 'ready' && row.ownerUid == uid &&
+          row.institutionId == institutionId;
+      }
+      allow create: if member() && reserved();
+      allow get: if member() && ready();
+      allow list, update, delete: if false;
+    }
+    // Institution-scoped lesson files are reserved through a checked callable.
+    // Firestore lookups intentionally stay within the two-read Storage Rules cap.
+    // Never offer tokenized download URLs: only authenticated SDK byte reads.
+    match /academy_lesson_assets/{institutionId}/{lessonId}/{assetId} {
+      function member() {
+        return request.auth != null && request.auth.token.email_verified == true &&
+          request.auth.token.institutionId == institutionId &&
+          request.auth.token.role in ['student','teacher','admin'] &&
+          institutionId.matches('^[A-Za-z0-9_-]{3,80}$') &&
+          lessonId.matches('^[A-Za-z0-9_-]{1,120}$') &&
+          assetId.matches('^a_[A-Za-z0-9_-]{22}$');
+      }
+      function authorizedCreate() {
+        let item = firestore.get(/databases/(default)/documents/institutions/$(institutionId)/academy_lesson_assets/$(assetId)).data;
+        return item.status == 'reserved' && item.institutionId == institutionId &&
+          item.recordId == assetId && item.lessonId == lessonId &&
+          item.ownerUid == request.auth.uid &&
+          request.resource.size >= 12 && request.resource.size <= 8 * 1024 * 1024 &&
+          request.resource.size == item.sizeBytes &&
+          request.resource.contentType == item.mimeType &&
+          request.resource.metadata.ownerUid == request.auth.uid &&
+          request.resource.metadata.sha256 == item.sha256;
+      }
+      function authorizedGet() {
+        let item = firestore.get(/databases/(default)/documents/institutions/$(institutionId)/academy_lesson_assets/$(assetId)).data;
+        let parent = firestore.get(/databases/(default)/documents/institutions/$(institutionId)/academy_catalog/$(lessonId)).data;
+        return item.status == 'published' && item.institutionId == institutionId &&
+          item.recordId == assetId && item.lessonId == lessonId &&
+          parent.type == 'lesson' && parent.institutionId == institutionId &&
+          parent.recordId == lessonId && parent.status == 'published' &&
+          request.auth.token.role in ['teacher','admin'];
+      }
+      allow create: if member() && request.auth.token.role in ['teacher','admin'] &&
+        authorizedCreate();
+      allow get: if member() && authorizedGet();
+      allow list, update, delete: if false;
+    }
+    // Performance-portfolio objects are create-only by their enrolled student
+    // after a verified callable reservation. Reading/listing is NEVER direct:
+    // use an App-Checked callable with live authorization and a 120s URL.
+    match /academy_competency_evidence/{institutionId}/{evidenceId} {
+      function eligible() {
+        return request.auth != null && request.auth.token.email_verified == true &&
+          request.auth.token.role == 'student' &&
+          request.auth.token.institutionId == institutionId &&
+          institutionId.matches('^[A-Za-z0-9_-]{3,80}$') &&
+          evidenceId.matches('^ev_[A-Za-z0-9_-]{22}$');
+      }
+      function reserved() {
+        let row = firestore.get(/databases/(default)/documents/institutions/$(institutionId)/academy_competency_evidence/$(evidenceId)).data;
+        return row.recordId == evidenceId && row.institutionId == institutionId &&
+          row.status == 'reserved' && row.studentUid == request.auth.uid &&
+          request.resource.size >= 12 &&
+          request.resource.size <= 6 * 1024 * 1024 &&
+          request.resource.size == row.sizeBytes &&
+          request.resource.contentType == row.mimeType &&
+          request.resource.metadata.ownerUid == request.auth.uid &&
+          request.resource.metadata.sha256 == row.sha256;
+      }
+      allow create: if eligible() && reserved();
+      allow get, list, update, delete: if false;
+    }
+    match /{path=**} { allow read, write: if false; }
+  }
+}

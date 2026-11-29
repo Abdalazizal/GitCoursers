@@ -1,0 +1,59 @@
+{
+  "base": "Smart_Horizons_V6_152_Unified_Full_Source.zip",
+  "base_sha256": "979553db82faf29e62c73b6b735c6be04a68b50c90b4b6933dd9ba79ebfd0807",
+  "version": "6.153.0+359",
+  "modified": [
+    {
+      "path": "backend/functions/academy_foundation_incident_logic.cjs",
+      "before": "c33d07fb140152a866f2dac2da16f35d076cd32e0e586eca51463f8a3cc54ea0",
+      "after": "4cd416200e2d66526533c3d8601e83933bd556dedde1ed5b75993e53a53e5c53"
+    },
+    {
+      "path": "backend/functions/academy_foundation_incident_transaction.cjs",
+      "before": "2bd2d8486bb30867766f22f9138cbb861ba4d13c7f08ce5caa4c00faf0c35358",
+      "after": "e036c5bafc4f6ff0ed318392067f703e3b0a79a3ef89e957aea4ef63b2af99fc"
+    },
+    {
+      "path": "backend/functions/academy_foundation_live_auth.cjs",
+      "before": "0eaa3cab749a19cf23e9e199f126d07853af8094a99e3a046e1929e1f97e1470",
+      "after": "593dd06504aad382da329942b6d41729aa3ae1d01aa5f16b0894f178705f035e"
+    },
+    {
+      "path": "backend/functions/academy_foundation_operations.cjs",
+      "before": "4c5df2af092bafac678733ff2556163ef2d30fd35c63f0f4ed77af3f9ded7e2c",
+      "after": "f8d037f0933c021cd56c2112f752c6a409024c96b53af7c320e76ec8bcba8f2b"
+    },
+    {
+      "path": "lib/features/academy/academy_course_progress_screen.dart",
+      "before": "28f6afdc7d8b74c12cff64abb47a2925c6b5d7a8545df56c09a93406a652a0e4",
+      "after": "dfa346c58df08ff90a095dab3046c35054c9cf044f6d35b528d57c7dc409bf0e"
+    },
+    {
+      "path": "lib/features/administration/foundation_incidents_screen.dart",
+      "before": "7030bd9a822646cbcccc9d1dafc2b92534f70c99175ae221020d0445e493e1d7",
+      "after": "204068c01523fa6291702c0f291bf2c26c7048f88724bd843c7ebea158664c2a"
+    },
+    {
+      "path": "pubspec.yaml",
+      "before": "fed7227bf02f50c6f7b691a8de14aabd58122bb79645fba02bafb97dcf2cd87d",
+      "after": "f1063fd5761b45c815d15d60f10ec5779213808444ff473fe1c4f6f8c881b9e1"
+    }
+  ],
+  "added": [
+    "backend/test/phase_9_10_v6153.test.cjs",
+    "docs/merge_history/v6153_replaced_originals.zip",
+    "docs/merge_history/v6153_manifest.json",
+    "docs/verification/v6_153/backend_tests.log",
+    "docs/verification/v6_153/backend_check.log",
+    "V6_153_ENGINEERING_REPORT_AR.md"
+  ],
+  "removed": [],
+  "backend_tests": {
+    "passed": 1528,
+    "failed": 0,
+    "skipped": 0
+  },
+  "syntax_checked": 262,
+  "flutter_run": false,
+  "firebase_emulator_run": false
+}

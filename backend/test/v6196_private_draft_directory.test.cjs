@@ -1,0 +1,8 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),{database}=require('./helpers/administrative_registry_db.cjs'),{page}=require('../functions/knowledge_shared_draft/directory.cjs'),C=require('../functions/knowledge_shared_draft/contract.cjs');
+const path=uid=>'knowledge_private_share_drafts/'+C.key(uid)+'/private_drafts/',row=uid=>({schema:1,uid,version:1,deleted:false,baseRevision:1,title:'secret',markdown:'private',updatedAtMs:100});
+function fixture(){const f=database({[path('a')+'a']:row('a'),[path('a')+'b']:row('a'),[path('a')+'c']:{schema:1,uid:'a',version:2,deleted:true},[path('b')+'z']:row('b')});return {...f,call:(input={},more={})=>page({db:f.db,uid:'a',input,authorize:async()=>{},...more})};}
+test('directory returns only own active draft metadata without needing share access',async()=>{const f=fixture(),r=await f.call();a.deepEqual(r.items.map(x=>x.id),['a','b']);a.equal(r.items[0].title,undefined);a.equal(r.items[0].markdown,undefined);a.equal(r.nextCursor,null);});
+test('stable page cursor and tombstone exclusion',async()=>{const f=fixture(),r=await f.call({limit:1});a.equal(r.nextCursor,'a');a.deepEqual((await f.call({limit:1,cursor:r.nextCursor})).items.map(x=>x.id),['b']);});
+test('invalid filter, cursor or oversized page rejected',async()=>{for(const input of [{uid:'b'},{limit:26},{cursor:'a/b'}])await a.rejects(fixture().call(input),/invalid/);});
+test('live account check and corrupt owner fail closed',async()=>{const f=fixture();await a.rejects(f.call({},{authorize:async()=>{throw Error('denied');}}),/denied/);f.rows.set(path('a')+'a',row('b'));await a.rejects(f.call(),/invalid/);});

@@ -1,0 +1,6 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),C=require('../scripts/institution-media-backup/contract.cjs'),M=require('../scripts/institution-media/contract.cjs');
+const inst='school_1',r={id:'a_'+'x'.repeat(22),lessonId:'lesson',sizeBytes:16,sha256:'a'.repeat(64),status:'published'},o={name:M.path(inst,r),size:16,generation:'100'};
+test('only published assets are selected, with deterministic filenames',()=>{const pending={...r,id:'a_'+'y'.repeat(22),status:'reserved'};const e=C.plan(inst,[r,pending],[o]);A.equal(e.length,1);A.equal(e[0].file,'asset_0001.enc');A.equal(e[0].generation,'100');});
+test('missing or changed published object aborts',()=>{A.throws(()=>C.plan(inst,[r],[]));A.throws(()=>C.plan(inst,[r],[{...o,size:15}]));});
+test('foreign bucket prefix and duplicate listings rejected',()=>{A.throws(()=>C.plan(inst,[r],[{...o,name:'other/path'}]));A.throws(()=>C.plan(inst,[r],[o,o]));});
+test('manifest rejects scope, traversal, duplicate identities and invalid hash',()=>{const entries=C.plan(inst,[r],[o]),m={format:C.FORMAT,institutionId:inst,entries};A.deepEqual(C.manifest(m,inst),{count:1,total:16});A.throws(()=>C.manifest(m,'school_2'));for(const patch of [{file:'../escape'},{sha256:'bad'},{generation:'0'}])A.throws(()=>C.manifest({...m,entries:[{...entries[0],...patch}]},inst));});

@@ -1,0 +1,509 @@
+{
+  "base": "SHCA_V6.184_FULL.zip",
+  "base_sha256": "c4a40c70adec2528c595462f6d3f16cc95633afec766056cb3c9f06334709c41",
+  "version": "6.185.0+391",
+  "added": [
+    {
+      "path": "START_V6185_HERE_AR.md",
+      "sha256": "9e21c443bd55ab55025b5067a9736b90c487325d054583cb3c93cfb026d02534"
+    },
+    {
+      "path": "V6_185_ENGINEERING_REPORT_AR.md",
+      "sha256": "d276d8cd34a15d9b70ba3aacbc7cc46917b09150a90b35c59fde8100026f75e2"
+    },
+    {
+      "path": "backend/functions/institution_readiness/assets.cjs",
+      "sha256": "b2387803b788c14220e4bfccb67b660f6e33dc998514cfdf052c5b1d403c9969"
+    },
+    {
+      "path": "backend/functions/institution_readiness/assignments.cjs",
+      "sha256": "22c8090cd3c4c040cadcb3c165354f4916014f035ece434e187651fae95cdf7a"
+    },
+    {
+      "path": "backend/functions/institution_readiness/audit.cjs",
+      "sha256": "582ee7e577999fd775e594d2582bb2874609efb35ed8ca4edc44e35e44929765"
+    },
+    {
+      "path": "backend/functions/institution_readiness/catalog.cjs",
+      "sha256": "d8380ee5403c7cee55c170129bdee7aabd6863cf226487af885bffe514b0ac1d"
+    },
+    {
+      "path": "backend/functions/institution_readiness/compare.cjs",
+      "sha256": "03f63609cb0955983138228445c087e1b88660ed76cc56a69f6dd3ad08144b40"
+    },
+    {
+      "path": "backend/functions/institution_readiness/competencies.cjs",
+      "sha256": "b42c2e7eb1b626db857323fcf0a04618729bc0ad09182bbd1d9fa446fd1ef6db"
+    },
+    {
+      "path": "backend/functions/institution_readiness/contract.cjs",
+      "sha256": "4100252d2b08a515262dd7c3c77353d381f89e2fa640093eb565f293e89472c9"
+    },
+    {
+      "path": "backend/functions/institution_readiness/digest.cjs",
+      "sha256": "2472736a3e8709cb676cc5ce912a53363e5b28719c7d05ef452fc073eb99c0ef"
+    },
+    {
+      "path": "backend/functions/institution_readiness/exams.cjs",
+      "sha256": "71880d0e0f9a9c0180978eaa1c35e607ad6462f76d77c497f91884ed86342842"
+    },
+    {
+      "path": "backend/functions/institution_readiness/graph.cjs",
+      "sha256": "1f1ff0d8a3326c69790f28d3046cee781402aaca4f940f7ea6f34994912d5ceb"
+    },
+    {
+      "path": "backend/functions/institution_readiness/manifest.cjs",
+      "sha256": "6bf60eee72d37199a7c2f54ffeada9a9db14120bbf482afce75e3eff7b818367"
+    },
+    {
+      "path": "backend/functions/institution_readiness/prerequisites.cjs",
+      "sha256": "9dea1becb43254c7dfcf93eb781781685a31aef7098abaea974b13e75b16b3d7"
+    },
+    {
+      "path": "backend/functions/institution_readiness/quizzes.cjs",
+      "sha256": "4936405946267353ba4bf13303efb686247662674e814c2a5657851080e9f7b8"
+    },
+    {
+      "path": "backend/functions/institution_readiness/read.cjs",
+      "sha256": "df926d8f6b23a134f4f20aabf1e6f9f090bb67289ad816967549f9479d39ddc7"
+    },
+    {
+      "path": "backend/functions/institution_readiness/registry.cjs",
+      "sha256": "cb84610bd2a1d802069245ac22b3569ced8cd7c3ee0fa5f0fcb1ef0113f27bee"
+    },
+    {
+      "path": "backend/functions/institution_readiness/schedules.cjs",
+      "sha256": "64b04cf6cb0851320744f554c49d77b953579edf2a2e1dbc756b9fcfe135d31d"
+    },
+    {
+      "path": "backend/functions/institution_readiness/unit_gates.cjs",
+      "sha256": "946a1a46af689a98d3e1e5dad96aa17f305f6dbb3bc36825ea94a226c2011799"
+    },
+    {
+      "path": "backend/functions/institution_readiness/weeks.cjs",
+      "sha256": "cfaf3fa986312f8f458588e01ae01830796e5dc34247db4ba8c8bb928dcbe311"
+    },
+    {
+      "path": "backend/functions/institution_readiness_callable.cjs",
+      "sha256": "9499939e1ae6916d94ca676895358bbbfc80a15bf86969f6df33a021abeffb08"
+    },
+    {
+      "path": "backend/functions/knowledge_share_directory.cjs",
+      "sha256": "6ed26e07826c993c9fad9501bc22a9f9f43b2dcbba84b8556d0f1109cacb65d1"
+    },
+    {
+      "path": "backend/functions/knowledge_share_poll.cjs",
+      "sha256": "90d5ebe2d2015b84a3d5e688d4184890b9d9430a86ef42a9905bc44350ba3ce6"
+    },
+    {
+      "path": "backend/functions/safe_csv.cjs",
+      "sha256": "12eb10d3f4869c8d423065c7c84e7a0c55e48329005f80783a73c9bd175b81da"
+    },
+    {
+      "path": "backend/scripts/institution-readiness.cjs",
+      "sha256": "6af6479a9deb3a638a38fd9e5b7bd28f75b31625446de81a629b15ba647dd20d"
+    },
+    {
+      "path": "backend/scripts/institution-readiness/cipher.cjs",
+      "sha256": "403351a3ece65b45f7a5593ec4ca5a4dea4df3d18340b6754a0e76c0c0e10a4b"
+    },
+    {
+      "path": "backend/scripts/institution-readiness/report.cjs",
+      "sha256": "aeef6d7cffedf2ad4c86ebfe0b5ee136ca2c9d18cf2ee1e20c8fc2efdc106494"
+    },
+    {
+      "path": "backend/test/fixtures/readiness.cjs",
+      "sha256": "177624becbd4d7fd2d65cb49267bd1882a3416110c1f4259171c753de7cef090"
+    },
+    {
+      "path": "backend/test/v6185_knowledge_directory.test.cjs",
+      "sha256": "76309e05d3fd824f36a96b928edd43fb02199fe7a70b5ed79f68df57d75ec736"
+    },
+    {
+      "path": "backend/test/v6185_knowledge_poll.test.cjs",
+      "sha256": "f251c7bf91717c674bda1c05929ba3bd9b3b07941ef8a7d35544894fd87023b6"
+    },
+    {
+      "path": "backend/test/v6185_readiness_assets.test.cjs",
+      "sha256": "51bdaf79edc702fb0295106c146cfbfb3a17b5a269c44969d3997d34ecbcd2d6"
+    },
+    {
+      "path": "backend/test/v6185_readiness_assignments.test.cjs",
+      "sha256": "22a255952b3ca9c5e2c21ec20c26512bf84163b3f6613df3ce6beb255baab247"
+    },
+    {
+      "path": "backend/test/v6185_readiness_catalog.test.cjs",
+      "sha256": "6576eb4ab79b2d49c7c143405e38f045c120ff9506ce1a512fcc337039559916"
+    },
+    {
+      "path": "backend/test/v6185_readiness_cipher.test.cjs",
+      "sha256": "c12ac5019d3057c0a21832f07dd6fccb7d43fc98c3e0bc2bddfc55d7c503958a"
+    },
+    {
+      "path": "backend/test/v6185_readiness_compare.test.cjs",
+      "sha256": "9b8a53b65173afc80ac3c38e03b8dd653b1397bd8c12faa1b28dd271d0ec59f6"
+    },
+    {
+      "path": "backend/test/v6185_readiness_competencies.test.cjs",
+      "sha256": "cd401a360df95cd16a2de5b0f513288f561effca5f85292bca0655f69ce36376"
+    },
+    {
+      "path": "backend/test/v6185_readiness_contract.test.cjs",
+      "sha256": "bbbec62c31fb1b43fc41158287a094bba76e02e6db9196fc7e78fcf6c4b07551"
+    },
+    {
+      "path": "backend/test/v6185_readiness_exams.test.cjs",
+      "sha256": "44860cb6c4390509a9e4ea7ecf02b9107f56c860a69a679e4c1525a1d3b610bd"
+    },
+    {
+      "path": "backend/test/v6185_readiness_graph.test.cjs",
+      "sha256": "61909e721644e0b8d2e5243f4cb665ed1fbefd82eddcb4793fc701c0c9499af6"
+    },
+    {
+      "path": "backend/test/v6185_readiness_manifest.test.cjs",
+      "sha256": "59256b4bda25c76fc9eb45afbe57b754208162f6c952775ce9d1ac0cf0920a71"
+    },
+    {
+      "path": "backend/test/v6185_readiness_prerequisites.test.cjs",
+      "sha256": "eaef5e8e97f506d4ddc4bc82d8f720efbf8ab1bca2e87ef25aaf0a318445c15b"
+    },
+    {
+      "path": "backend/test/v6185_readiness_quizzes.test.cjs",
+      "sha256": "8ae9e4cb22e2ec1b752b3b4b888b0e0910084d0cda68072ae748cab4104e8030"
+    },
+    {
+      "path": "backend/test/v6185_readiness_read.test.cjs",
+      "sha256": "4295bd351ba73eb17dab90f58a4e58938afaa22c531726a8137d9a67632ce04a"
+    },
+    {
+      "path": "backend/test/v6185_readiness_report.test.cjs",
+      "sha256": "d808a1e728d681ca67f8a9d1315f407564118d7204c344c4a864ac4538355fa6"
+    },
+    {
+      "path": "backend/test/v6185_readiness_schedules.test.cjs",
+      "sha256": "c80b9e9860c77ffa21a243a221ef8960fb081cc202ec39626af2043a69cac6b5"
+    },
+    {
+      "path": "backend/test/v6185_readiness_unit_gates.test.cjs",
+      "sha256": "30dab1d6103465575557636718f948571c2cac856323a21b2bb6aaab5bbfab44"
+    },
+    {
+      "path": "backend/test/v6185_readiness_weeks.test.cjs",
+      "sha256": "22d49a75addc5dac1caebe5e790989f35a7f032b85ea47377c67facc5f3e8eb9"
+    },
+    {
+      "path": "backend/test/v6185_safe_csv.test.cjs",
+      "sha256": "a1b37d364675ef0a5a430cf658a65ed64a11502442ff56d9bb99d28d11882e85"
+    },
+    {
+      "path": "delivery/v6185/node_v6185.log",
+      "sha256": "e82599ca007defa6f533d9a9a064bc53acc4daffec2d8e667913ec1670111892"
+    },
+    {
+      "path": "delivery/v6185/v6185_flutter_imports.log",
+      "sha256": "5190ddb4cb27a590d91b6f287dd207d755ec43f0442fec5ec7d8740d6020051b"
+    },
+    {
+      "path": "delivery/v6185/v6185_syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "delivery/v6185/v6185_syntax_count.txt",
+      "sha256": "19a9908e426e40a62c15171cd34233aaad3442b4ab5e3c17d40c65adf5cd2858"
+    },
+    {
+      "path": "delivery/v6185/v6185_syntax_exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "delivery/v6185/v6185_test_exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "lib/core/export/safe_csv.dart",
+      "sha256": "6653276a8d518fbabada0a14ab8ae3f1a404ea8509d883265b095c9d80ba3baa"
+    },
+    {
+      "path": "lib/core/knowledge/knowledge_share_page.dart",
+      "sha256": "34cef821fec0872050d2981e76cfbae5cfa3c1fd16825ad0be5e08ec92633284"
+    },
+    {
+      "path": "lib/features/administration/foundation_institution_readiness_screen.dart",
+      "sha256": "169c7f293f09606f610cfc6057bdd3af3620c557f34488ed3dd0bf76b22b2a9a"
+    },
+    {
+      "path": "lib/features/knowledge/knowledge_share_directory_dialog.dart",
+      "sha256": "e08c2f892741f0395fc0e1f647d309f1c80fa61d15c8478cb3c43e9c0717807d"
+    },
+    {
+      "path": "test/v6185_knowledge_share_page_test.dart",
+      "sha256": "edcc71d5ba77ff0d554716817c5b98e1c20afe5b97f8d635fae1f4378f53b827"
+    },
+    {
+      "path": "test/v6185_safe_csv_test.dart",
+      "sha256": "efe95b3e8a8fec5b4de427ed495979ad4f018c22c51e057e80e42700356c0d39"
+    },
+    {
+      "path": "tools/VERIFY_V6185_WINDOWS.ps1",
+      "sha256": "e41675881ef4cb9190c3abac2842359dee4b59d18d0e5b8d842335aa226c4dc8"
+    }
+  ],
+  "modified": [
+    {
+      "path": "backend/functions/academy_attendance_insights_logic.cjs",
+      "old_sha256": "6f07f0b2340f55b6836853b8d12689c4a9887757a5895ad97d33b270a800f70a",
+      "sha256": "010d14530076da57bc8785cefa463f53032951590faf8284e4bf508a13891cb1"
+    },
+    {
+      "path": "backend/functions/academy_competencies_logic.cjs",
+      "old_sha256": "0e880fa1d183628d87115dc9c62c1abb489dd4cfd28de741c9232ae9ee123147",
+      "sha256": "dd8e6081bdfc36a31c530f7e768fac5db0090cbdcc67f73f364f1b1dc5c2833c"
+    },
+    {
+      "path": "backend/functions/academy_competency_cohort_gaps_logic.cjs",
+      "old_sha256": "4d405f6325da69d01e84c9d3ffd3e5556653357fd550dd55895be52d02530156",
+      "sha256": "40ef537fa0ec1b6af18c2ac73a609c803e17b71b5ee577acf645075ab52996f3"
+    },
+    {
+      "path": "backend/functions/academy_competency_evidence_logic.cjs",
+      "old_sha256": "f3e095d5f14a6c1cd106ff7e959d3940849d754ae2fcdba508903b712a7fc446",
+      "sha256": "52a92231b8d1744cdf86f5962eedad69c3878255dfbf899046bda3aac23cbe63"
+    },
+    {
+      "path": "backend/functions/academy_competency_history.cjs",
+      "old_sha256": "19deaa365d4d87173d027ff2fbfb516265f917db76f7384a3f71690b86e0a06c",
+      "sha256": "7c4ee2c2dc8e41369f4131c28ccaabc2e15a8c95253d1783b255319db64ad0ec"
+    },
+    {
+      "path": "backend/functions/academy_competency_rubric_logic.cjs",
+      "old_sha256": "d8a739ce23f296ff77ac1c53fa57ca8b64df58486c068c0bb736aa9a32f63d3d",
+      "sha256": "478bcb62cacf5c95976ab5bdf6044bc79c111b9a9f6d258f348a110a4d2e9e2b"
+    },
+    {
+      "path": "backend/functions/academy_curriculum_import_jobs.cjs",
+      "old_sha256": "7f08840105ea6ec6ca76bb0b2558a84fa96df32665994e9573ad90cb2d1f73cf",
+      "sha256": "b4af366190384a0556366fddbdb23af57e6cda353ce93913e701483649aca329"
+    },
+    {
+      "path": "backend/functions/academy_daily_schedule_logic.cjs",
+      "old_sha256": "e79d4c2ff3384494fa848d03d5d63aaa929877ade142f99a5e15fce997374a67",
+      "sha256": "82e83f5c8d0405bc64ec501ecd72ca719e5f76ae390be9daf495b2edb7b0480a"
+    },
+    {
+      "path": "backend/functions/academy_lesson_studio_logic.cjs",
+      "old_sha256": "c979568eea3ab49c0d5cbf3a89d89fb7b64894967662a59642bea45b0f9104f4",
+      "sha256": "c7c250084b0484e0e0dac0b1e97e21039f7b92f99f3afbe67c85221dd61b8212"
+    },
+    {
+      "path": "backend/functions/academy_prerequisite_cohort_logic.cjs",
+      "old_sha256": "674e378c84bc3883343b4329f2ab87be4eb2c1f433f576c77ac00ba308ee78d7",
+      "sha256": "d95e6e6655bd15f554faab0ea4bb4c8a7da1dbf15ac4ae0aac267c106ca67914"
+    },
+    {
+      "path": "backend/functions/academy_week_control_transaction.cjs",
+      "old_sha256": "f97c379af5f7394bf03c63b0fbe296cb842236d5ea299705f16eeb6ee3a4d084",
+      "sha256": "fa60b199971816be4556e50dad15efd07b770f0db259b72d5df19a23aa10f0f9"
+    },
+    {
+      "path": "backend/functions/index.cjs",
+      "old_sha256": "f22894fa47099e4ed24b67477d3249616a566199b30ccd59ea3ff177ea93e945",
+      "sha256": "c552e3b5f4823b1df6e90f80531a48706407d9d6fe963ace9fe55b9dca847347"
+    },
+    {
+      "path": "backend/functions/knowledge_collaboration.cjs",
+      "old_sha256": "50aa0eb172c3a573ed8d262dc7c64e8ead1fd1fa2fe5c080a4c479d004d76f08",
+      "sha256": "3f8ef35dfc4b1199192ea025cc96eae5d387cb72d205bb279b951f95df299af0"
+    },
+    {
+      "path": "backend/package.json",
+      "old_sha256": "6371fa78d12601ab8f8342a7dbf00636a48ef9dec462a13a6a8328f186be5d52",
+      "sha256": "731009be71e12277aa597cc81910bd7d5f5da7d65d5cb8872ba7899b183b44f4"
+    },
+    {
+      "path": "lib/core/academy/academy_department_operations.dart",
+      "old_sha256": "a86eebc9787549cb2ad9c96adb6e5f1344d911ce3fa6c52263f1dda05c16e5ce",
+      "sha256": "b525701df72f51ce1ec099ed79b2d8d48b23d102e4f69ae29bee06b168c931d0"
+    },
+    {
+      "path": "lib/core/academy/academy_departments.dart",
+      "old_sha256": "d95cf7ecd5e1e7fdd813bd7c88548b4fc894d0d0d4d5d9b146390c3daa188498",
+      "sha256": "6e03d5e527b9be4c4656c0484b6beae67f390e93430a433e4c1af21d42cbe6c8"
+    },
+    {
+      "path": "lib/core/academy/academy_enterprise_report_csv.dart",
+      "old_sha256": "bb1fecc1a640e7b6aa27afa4031d1e7381bc21dd4086d8e666ea9cd0d4dc9df5",
+      "sha256": "92a253b8a8bad7e670d4006c56f77de73aa80f014644d54bb0c005e14db9fe99"
+    },
+    {
+      "path": "lib/core/academy/academy_specialization_import_service.dart",
+      "old_sha256": "09c5c261bbdca4ac596270776006928aa46281796e5c42dd308bb7507f32670b",
+      "sha256": "6260241c3e37be9ef1c8a7b734ddc0e491b226a6bd640335217bb6357a5a123c"
+    },
+    {
+      "path": "lib/core/academy/learning_hall_report_csv.dart",
+      "old_sha256": "46652431df5fbea8430b4c1e124b8f59fe565ed01bf8721877fc0a2a3b8df2be",
+      "sha256": "a1778c9796cdff20e19b3719281677779213c47bd80c81d3eb359ae36e64e24a"
+    },
+    {
+      "path": "lib/core/catalog/catalog_insights.dart",
+      "old_sha256": "174263e622a706deed7832cdee4cbe64ca991a0f500811de93581273dd2f61fe",
+      "sha256": "ea0b922cc9b8c4dabe260c8eee9ae67d0a1acebd2cb8a6bf1d9469cb5bba21b3"
+    },
+    {
+      "path": "lib/core/enterprise/enterprise_csv.dart",
+      "old_sha256": "0c02e0f4c696fcb05b7031b663fbd03da09f7781930591365dde5d46561866fd",
+      "sha256": "2a68404ad42de46caf9dc836f1f5872c05c09fd70c030d4f5ee644c188e6015a"
+    },
+    {
+      "path": "lib/core/home/home_activity_export.dart",
+      "old_sha256": "5da95a2adcaf7da18f53ab131189e4f61adfe71d0925c5ef231e7277200e4265",
+      "sha256": "6a51139cff2b73c59bc839d9ecdcdfe9e18297e402b50ce5599071591e31ce51"
+    },
+    {
+      "path": "lib/core/home/home_activity_insights.dart",
+      "old_sha256": "30a0094351d5ec7350508c419a19e268f8e9b1e5cd0f9aadf3d9df5df69b2538",
+      "sha256": "c079c5822f1bcf4d5aaced553552ccd19fd9d0e20e533c250d8c700b0390c62e"
+    },
+    {
+      "path": "lib/core/home/recommendation_outcomes.dart",
+      "old_sha256": "6ceb30de2f3553b35b52e81041a648be15998af48404a13e872a68a5dff61abd",
+      "sha256": "b0be59345a99eecc8e531b84a4a3b45ad1d18bceb7491cc036e3d12880c3a1d1"
+    },
+    {
+      "path": "lib/core/knowledge/knowledge_collaboration_client.dart",
+      "old_sha256": "93da43ccd6c8520d2d119414436bc759689dbbb625cde1f33023de7b70232846",
+      "sha256": "30c7af4998656838229de725b51aa8f84297cb5b5eec0f9e6fa9a7b39f29b517"
+    },
+    {
+      "path": "lib/core/learning/day_plan_enterprise_report.dart",
+      "old_sha256": "fe50beadb8bcc6d931e4cda21af1817aa499b1eb6f67176d642fa214c509d81b",
+      "sha256": "41a7d8482eb041d90c92d4fdea635a30b56788fdad9b5465f21bab439c27dbcb"
+    },
+    {
+      "path": "lib/core/learning/performance_comparison.dart",
+      "old_sha256": "5d51c1da11918f236b58332c56b9f12f67d28ac56ef990bddbc3c90693fa9967",
+      "sha256": "bfe597263bd816c39f37bb9b92ec77deeedcc9f99526961d24d5041e2fe94140"
+    },
+    {
+      "path": "lib/core/learning/performance_enterprise_report.dart",
+      "old_sha256": "815fbbb49164271b178793e9dad7c7affddfa53192e4e7e1cde87e66367339fe",
+      "sha256": "a00d16c01bc65cbf3d966786f03c32beeca3c39f9b5c63a2afaee556fba804e6"
+    },
+    {
+      "path": "lib/core/learning/performance_enterprise_snapshot.dart",
+      "old_sha256": "3907a712788ea15c9a09796bd423b537dbd8572707d7d6ec12f24f9eef503462",
+      "sha256": "6884aebf08dab9f1500062ed999bd680665ca12b0217687d30e3d69ab97f6b11"
+    },
+    {
+      "path": "lib/core/learning/performance_filter_assurance.dart",
+      "old_sha256": "ec99d7e263325d013493def8f1b9002f45e3be76c2e90e25d597e1e3b5117348",
+      "sha256": "47412208aa9d9ed9f6c321995afb9600281e000518e12861b8edcf2e53a3af74"
+    },
+    {
+      "path": "lib/core/learning/performance_learning_evidence.dart",
+      "old_sha256": "ce1817f5ad3abc7bcca99a0951d867a78d61cd897aadcb3a48a2c08e9fe79d80",
+      "sha256": "c40a8db46fd8519630f837eab5a3e073d9eacdbae8728c2e2dadbe3262f29467"
+    },
+    {
+      "path": "lib/core/learning/performance_learning_trajectory.dart",
+      "old_sha256": "940b2e28c3c3ac13b40809626e1809214b583196193c7ac5ba94667029cf46fc",
+      "sha256": "aab8c3548bbcd4ac461f3262b3391f780131de187e30ee335dd84cf4cfd5e8b4"
+    },
+    {
+      "path": "lib/core/learning/performance_question_integrity.dart",
+      "old_sha256": "97337dd6dbd36d7d567f9262789c8c16cf937692a39b2f4caf3d690b5e490073",
+      "sha256": "52837528895041d96d6befb13d23ac95a5ca9e9a92658a307ccdd7b3a4686374"
+    },
+    {
+      "path": "lib/core/learning/performance_reconciliation.dart",
+      "old_sha256": "15fd6ac4809fb2e897dc686e2a68f0a8f5781e8fc6b63880e4ed9a09a06f9103",
+      "sha256": "35f6b9e534a8b206d0ba449131e4285e76f73d938e647b289423eccf2193d737"
+    },
+    {
+      "path": "lib/core/learning/performance_skill_evidence.dart",
+      "old_sha256": "7c79104d7e79daae9063d6742b101b4e2120ba31b0cb6608328d3cfaea74fcfa",
+      "sha256": "7eedba9bacba66ebe5837f82592536edd13d975f1c05c20b66ef77566575f785"
+    },
+    {
+      "path": "lib/core/learning/performance_skill_guidance.dart",
+      "old_sha256": "eb8ed468fca078bae2fb3f4ffd41325c7fe8e4d32f9d65983d4bfc1868c98fdf",
+      "sha256": "65c7db11b17f5085da5b7bfb5666f358157db039f2ab6ded8d989841aae564b6"
+    },
+    {
+      "path": "lib/core/learning/progress_enterprise_analytics.dart",
+      "old_sha256": "ca64ebbecc6015f0746e124a35a90ad2324f0e9735da23324133142e2b51bcf8",
+      "sha256": "99c12c4000a05224ed5910152f0666c1fc073397462b9f6fc248a35cbb90450e"
+    },
+    {
+      "path": "lib/core/learning/progress_tracking_comparisons.dart",
+      "old_sha256": "38c7f86823794b7bc6dee0e7b9be5feebf59aa2a744c84128c539d3ca483e853",
+      "sha256": "8ce5d0a02021427e842227b383fb33cf9aed183088464c6b53ca584b5bed3714"
+    },
+    {
+      "path": "lib/core/learning/study_reports.dart",
+      "old_sha256": "c848493ed665803f12b08a2f2e7a9be288e676d87494b5599fdd274197a25527",
+      "sha256": "ec48c0af76d38269e3fadc2dc86b8911a46a048bbb9606f96115c180ca6bd884"
+    },
+    {
+      "path": "lib/core/projects/project_tracker.dart",
+      "old_sha256": "62b823f9f79e7cd60cd1bf8e1b1b5a52f8321cfa3d986f7c8ff98ed749d9338e",
+      "sha256": "f26a1ef831f544f02fc9d341d592644c8229a09a37e2ac6ce6f7be6091e5493f"
+    },
+    {
+      "path": "lib/features/academy/academy_competency_cohort_rate_screen.dart",
+      "old_sha256": "decc9990cc3cb2058106375e36af11646bbbc872bd97ae030c1aedd8cceef81f",
+      "sha256": "3926561c2617e74d00fc0ecbe15ad12a602fb52205b7652026243148286a634e"
+    },
+    {
+      "path": "lib/features/academy/academy_unit_cohort_rate_screen.dart",
+      "old_sha256": "69fb9f2499603d9c68e500bd18c3b77f2e3eb7edc966f6bc7df69adc1f0c3904",
+      "sha256": "5e80b73cf7fec56371b3f818a4534765a063478e3d2f4e40a203f441fc17d123"
+    },
+    {
+      "path": "lib/features/academy/academy_unit_report_screen.dart",
+      "old_sha256": "e49a77974f7c1c52e642d6344aacb2114bfeef9ca6c237dbc517faf14943dd8e",
+      "sha256": "8d4a6edd7b6ec2d6d5464749432d4592e31fe123b47e7ad4dd9ec898ddd965de"
+    },
+    {
+      "path": "lib/features/academy/academy_week_control_screen.dart",
+      "old_sha256": "2fb7d7e1125d65bcf33229914e8f591e10ca74c8fcec1844269ec277d499242d",
+      "sha256": "30cdd93bc8a70deb3f8a131627290b23914047315ffa7d26759f313918319945"
+    },
+    {
+      "path": "lib/features/administration/foundation_operations_console.dart",
+      "old_sha256": "e5943590e65ff7e6ae8ebbb70325f5a78a7153666db248efbcefcce6da142ba5",
+      "sha256": "0f10d0382d44ae57d4cecbcf8b01df07e6b29161f5f24e6f5ef7fdb99b2049d5"
+    },
+    {
+      "path": "lib/features/home/widgets/academic_appointments_hub.dart",
+      "old_sha256": "051a578db3f6c6ce6c79879d7c80d551966a7f990f9978c3688c2de4d127d3a8",
+      "sha256": "4345f4db73f69ffb479e083dfee1d1b96a6fa767bc76d19986eb31a2ad5f16e3"
+    },
+    {
+      "path": "lib/features/knowledge/knowledge_shared_editor_screen.dart",
+      "old_sha256": "c3c25329fa4e643d35242cf09cf6dd2928d79320682001c70ee590dc7c54212c",
+      "sha256": "2f51a3313d3d4fb35ec74e74f7220c8cfdfceb5cc86f71e751258df494fd6484"
+    },
+    {
+      "path": "lib/features/knowledge/knowledge_studio_screen.dart",
+      "old_sha256": "626f3b54b0edb70d651de7dbf1a9615c9f3458096ce907ad84d62e1092b9813d",
+      "sha256": "033bb9c9fd4cbcc2bc6f3687d035fec5305eadb06d11c474a14e5e79de34fd97"
+    },
+    {
+      "path": "pubspec.yaml",
+      "old_sha256": "8312440008c49595818506e1d45df914c81291e87bea17bea061117689ba05c4",
+      "sha256": "e941a6493f0c178025818260fcf20118706113876f77c9abee66a713fd0efb64"
+    }
+  ],
+  "deleted": [],
+  "counts": {
+    "implementation_added_including_ci_and_tool": 53,
+    "source_test_added": 52,
+    "existing_modified_including_rules_config": 49,
+    "source_test_modified": 47,
+    "all_added_excluding_manifest": 61,
+    "all_modified": 49,
+    "all_files_including_manifest": 5532
+  },
+  "notes": "Manifest excludes its own hash. Reports and test logs do not count as implementation."
+}

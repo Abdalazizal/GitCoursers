@@ -1,0 +1,11 @@
+const test=require('node:test');const assert=require('node:assert/strict');const L=require('../functions/knowledge_collaboration_logic.cjs');
+const row={owner:'a',recipient:'b',role:'read',revoked:false};
+test('default comment page',()=>assert.deepEqual(L.commentPage({}),{limit:25,after:null}));
+test('bounded page',()=>{for(const limit of [0,51,1.5,'25'])assert.throws(()=>L.commentPage({limit}));});
+test('cursor validation',()=>assert.throws(()=>L.commentPage({after:'a/b'})));
+test('owner moderation',()=>L.canDeleteComment(row,'a',{author:'b'}));
+test('reader deletes own',()=>L.canDeleteComment(row,'b',{author:'b'}));
+test('reader cannot delete owner comment',()=>assert.throws(()=>L.canDeleteComment(row,'b',{author:'a'})));
+test('outsider denied',()=>assert.throws(()=>L.canDeleteComment(row,'c',{author:'c'})));
+test('revoked denied',()=>assert.throws(()=>L.canDeleteComment({...row,revoked:true},'b',{author:'b'})));
+test('missing comment denied',()=>assert.throws(()=>L.canDeleteComment(row,'a',null)));

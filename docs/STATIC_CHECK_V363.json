@@ -1,0 +1,20 @@
+{
+  "inspection": "STATIC_ONLY_NOT_DART_PARSER_OR_RUNTIME",
+  "version": "3.63.0+63",
+  "main_sections": 15,
+  "subsections": 134,
+  "traceability_rows": 134,
+  "new_specialist_routes": 20,
+  "local_dart_imports_resolved": 400,
+  "new_test_files": 2,
+  "flutter_analyze": "NOT_EXECUTED_SDK_UNAVAILABLE",
+  "flutter_test": "NOT_EXECUTED_SDK_UNAVAILABLE",
+  "flutter_build_web": "NOT_EXECUTED_SDK_UNAVAILABLE",
+  "flutter_build_apk": "NOT_EXECUTED_SDK_UNAVAILABLE",
+  "issues": [
+    "Version must be 3.63.0+63",
+    "Missing double routing KnowledgeStudioScreen",
+    "Missing double routing AcademicCalendarScreen"
+  ],
+  "status": "FAIL_STATIC"
+}

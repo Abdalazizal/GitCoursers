@@ -1,0 +1,22 @@
+'use strict';
+const {onCall,HttpsError}=require('firebase-functions/v2/https');
+const {onSchedule}=require('firebase-functions/v2/scheduler');
+const {defineSecret}=require('firebase-functions/params');
+const {getFirestore,FieldValue}=require('firebase-admin/firestore');
+const {getAuth}=require('firebase-admin/auth');
+const {getMessaging}=require('firebase-admin/messaging');
+const {requireInstitutionSession}=require('./academy_institution_live_session.cjs');
+const {verifyLiveAuth}=require('./academy_foundation_live_auth.cjs');
+const Pref=require('./academy_learning_delivery_preferences.cjs'),Policy=require('./academy_learning_delivery_policy.cjs'),Report=require('./academy_learning_delivery_report.cjs'),Worker=require('./academy_learning_delivery_worker.cjs'),Cleanup=require('./academy_learning_delivery_cleanup.cjs');
+const key=defineSecret('SHCA_NOTIFICATION_EMAIL_API_KEY');
+const error=e=>new HttpsError(e?.message==='permission_denied'?'permission-denied':e?.message==='revision_conflict'?'aborted':'failed-precondition',/^(invalid_learning_delivery_|learning_delivery_|revision_conflict$|permission_denied$)[a-z_]*$/.test(e?.message||'')?e.message:'learning_delivery_failed');
+exports.academyLearningDeliveryPreferences=onCall({region:'us-central1',enforceAppCheck:true,maxInstances:5},async req=>{try{return await Pref.run({db:getFirestore(),auth:req.auth,user:await requireInstitutionSession(req.auth),input:req.data});}catch(e){throw error(e);}});
+function admin(fn){return onCall({region:'us-central1',enforceAppCheck:true,maxInstances:5},async req=>{try{await verifyLiveAuth(req.auth);return await fn({db:getFirestore(),auth:req.auth,input:req.data,timestamp:()=>FieldValue.serverTimestamp()});}catch(e){throw error(e);}});}
+exports.academyLearningDeliveryDevices=onCall({region:'us-central1',enforceAppCheck:true,maxInstances:5},async req=>{try{const user=await requireInstitutionSession(req.auth);return await require('./academy_learning_delivery_devices.cjs').run({db:getFirestore(),auth:req.auth,user,input:req.data});}catch(e){throw error(e);}});
+exports.foundationLearningDeliveryPolicy=admin(Policy.run);
+exports.foundationLearningDeliveryReport=admin(Report.run);
+const options={region:'us-central1',schedule:'every 2 minutes',timeZone:'Etc/UTC',maxInstances:1,timeoutSeconds:180};
+const lookupUser=uid=>getAuth().getUser(uid);
+exports.academyLearningPushWorker=onSchedule(options,async()=>console.log('learning_push_worker',JSON.stringify(await Worker.tick({db:getFirestore(),channel:'push',lookupUser,messaging:getMessaging()}))));
+exports.academyLearningEmailWorker=onSchedule({...options,secrets:[key]},async()=>console.log('learning_email_worker',JSON.stringify(await Worker.tick({db:getFirestore(),channel:'email',lookupUser,apiKey:key.value(),from:process.env.SHCA_NOTIFICATION_EMAIL_FROM||''}))));
+exports.academyLearningDeliveryCleanup=onSchedule({...options,schedule:'every 60 minutes'},async()=>console.log('learning_delivery_cleanup',JSON.stringify(await Cleanup.sweep({db:getFirestore()}))));

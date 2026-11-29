@@ -1,0 +1,43 @@
+{
+  "baseline": "V4.26",
+  "new_version": "V4.27",
+  "source_files_modified": [
+    "lib/app/widgets/horizon_surfaces.dart",
+    "lib/features/calendar/academic_calendar_screen.dart",
+    "lib/features/enterprise/enterprise_portfolio_screen.dart",
+    "lib/features/workspace/book_publishing_studio.dart",
+    "lib/features/workspace/study_workspace.dart",
+    "lib/features/home/home_journey_screen.dart",
+    "lib/features/home/home_resume_screen.dart",
+    "lib/features/home/section_content_screen.dart",
+    "lib/features/home/catalog_manager_screen.dart",
+    "lib/features/home/home_layout_editor_screen.dart",
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/features/academy/lesson_presentation_screen.dart",
+    "lib/features/labs/science_lab_screen.dart",
+    "lib/features/home/widgets/student_customization_studio.dart"
+  ],
+  "files_added": [
+    "test/v427_unified_controls_and_compact_rows_test.dart",
+    "docs/engineering/V427_UNIFIED_DESIGN_IMPLEMENTATION_AR.md",
+    "docs/engineering/V427_UI_CONTROLS_INVENTORY.csv"
+  ],
+  "deleted_from_previous": [],
+  "source_control_occurrence_counts": {
+    "PopupMenuButton<": 37,
+    "DropdownButtonFormField<": 23,
+    "AcademySelectField<": 56,
+    "DropdownButton<": 26
+  },
+  "structural_checks": {
+    "curriculum_old_dropdowns_removed": true,
+    "all_imports_present": true,
+    "compact_rows_use_layout_builder": true,
+    "selector_widget_exists": true,
+    "widget_test_added": true,
+    "no_previous_files_deleted": true
+  },
+  "flutter_analyze": "not_run",
+  "flutter_test": "not_run",
+  "notes": "Static source checks only; runtime integration must still be verified."
+}

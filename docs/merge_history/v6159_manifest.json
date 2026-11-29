@@ -1,0 +1,78 @@
+{
+  "source": "SHCA_V6158.zip",
+  "sourceSHA256": "aa784f8d744cd67ac15b16bf2ca02fdce738560f493accec5e8ae8efc145c391",
+  "sourceFiles": 4878,
+  "release": "6.159.0+365",
+  "unchanged": 4867,
+  "changed": {
+    "lib/features/academy/academy_learning_completion_screen.dart": {
+      "before": "9e0527bd216be6ac37db4a2c1a19f684ca6ddf0614b81884af3431cabf290337",
+      "after": "91039766a6fba3c0ac54862a37fe92d479de3ccd1aa7de7286980c182288a68e"
+    },
+    "lib/features/administration/foundation_operations_console.dart": {
+      "before": "e53c4e44dbae55a32491471d3bd3ece1e3f010bb1f5e48ad973b2e17b7a04393",
+      "after": "243f2be29aa9f53de2a3edb96ae8d31213ac5058650e6bdc67e7dfd2cf32bf24"
+    },
+    "firestore.indexes.json": {
+      "before": "9072d0eaee3c019f8c4767544ec674c303e7d90663f1c1d1ce544311bd6cd11e",
+      "after": "f7ea837db47631107bb5d4af23b5f114f6e6a70f25469091781117b69b294db7"
+    },
+    "firestore.rules": {
+      "before": "55a3e82fcffab9427270c1e11a0a1ea945c9c6edb96faa99728645cd41832533",
+      "after": "195ceceb145c90eac129264ab4fffd8933dff834d99772f4a11fc749f5e56bc9"
+    },
+    "pubspec.yaml": {
+      "before": "dcde98af88a1aac16af25e14cdc7a90b494af84929e2826bfb16fe0ebec7edb0",
+      "after": "41c866567f07876be37468075203eae511152bd4bd65d53a9210104929896dd1"
+    },
+    "backend/functions/index.cjs": {
+      "before": "698d0e0d05dd92e5b6f1f5b4a7242a62f1020456c047d17d696443686b4e80d1",
+      "after": "fc7365467167c887b31b3e9a8684fcb3c93bcf10e09544c4d14f5b8be9662908"
+    },
+    "lib/features/academy/academy_participation_wallet_screen.dart": {
+      "before": "3a983505ffef419c25e5422e392f250acf436be134bac340ace25e3a3b6fc4c6",
+      "after": "0c580aceb6764c727912eb6aa5c13ba9035a139381b5b090168b7534eb5c3f18"
+    },
+    "backend/functions/academy_recognition_catalog.cjs": {
+      "before": "a9c2aa1f8e124c465e4fd5735b79171662bb28bde741bff79652e13ec78ed06d",
+      "after": "3d6c5affdde9472799527b8d7cb3ad3d3b66c0a4a68fbdb03eea9e6ec2dddd6e"
+    },
+    "backend/functions/academy_recognition_catalog_callable.cjs": {
+      "before": "9e895870983d50bf7c450c7e0524040067060c13c34b4233eeaeb8a11691ae75",
+      "after": "ef823568438d33566759192524cde63b8775b20642357b685db16a6d9b0b6558"
+    },
+    "lib/features/academy/academy_recognition_screen.dart": {
+      "before": "7459fea853613130eb21538fb575e7dbd59f6ac7f3997eac70d5727491c24893",
+      "after": "64ddf498bd49c5f2ca06b6870a35eaaf1f096c101ace595fe28de8ceb4ea280b"
+    },
+    "lib/features/administration/foundation_recognition_catalog_screen.dart": {
+      "before": "371e86d360cfba2a9248919b0e36c4822662dd22e448d22c5181454041891eca",
+      "after": "7c259d1932d098519061ddf3e8b58771478df69acbbe5fc9eb7461d22f68a687"
+    }
+  },
+  "added": {
+    "backend/functions/academy_completion_certificate.cjs": "05739b8ec6b6b01659911f88b98f2990ab97f1a99fa457717aaf6c656c5b5dac",
+    "backend/functions/academy_completion_certificate_callable.cjs": "e144ac430319cc3160dc6347988824381dbfbb50e4fdfdd5ceee90300b73ae3c",
+    "backend/functions/academy_recognition_cleanup.cjs": "a4bade0030599be6c2f7056a91f6f6a299fb3ec069f7157670db401734d40f85",
+    "backend/functions/academy_recognition_cleanup_callable.cjs": "631a29d2d90c9159a12e6fe78fe88c4fefe3facf8f300acb4ab2145a4a5c1cc1",
+    "backend/functions/academy_recognition_backup.cjs": "3868e90a52d4f55362d380cdbefaabc189426cc8a4aa0e2604c8cb6329aae7a9",
+    "backend/test/phase_9_10_v6159.test.cjs": "83b4edf199bd2d1651c315a736a2e5f5983cc6730382c714fee7e97adfaa329f",
+    "lib/features/academy/academy_completion_certificate_screen.dart": "eb810aa108d77f068e7f51dea66fbfbcfc22c5f11e1968075be3430dccbf80f1",
+    "V6_159_ENGINEERING_REPORT_AR.md": "c33559d24bbea7963422a008659f8862a87917427bdcbbb1296999ff647e3f6d",
+    "docs/merge_history/v6159_replaced_originals.zip": "beb9fedc423c8238eaf389de4ba66df83c9cd35b01945044a299cf41e816d1ba",
+    "docs/verification/v6_159/backend_tests.log": "d1c51e377c3afceb932807ff8a4b3ae4c8bff82eff59179880eda294b0e1ee7d",
+    "docs/verification/v6_159/focused_tests.log": "8639fe02c4891f0d494d0ab2d6e7bfbecac432f90856637d06daad5420a6a544",
+    "docs/verification/v6_159/backend_check.log": "8d1b675f714178e8afe94db7b6080f3f958fc52f6f4d95d029240d74eede537c"
+  },
+  "deleted": [],
+  "test": {
+    "passed": 1617,
+    "failed": 0,
+    "new": 21,
+    "serverSyntaxFiles": 277,
+    "npmCheck": "passed",
+    "flutter": "not_run",
+    "firebase": "not_run"
+  },
+  "manifestExcludedFromOwnHash": true
+}

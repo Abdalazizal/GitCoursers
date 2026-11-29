@@ -1,0 +1,34 @@
+{
+  "release": "4.1.0+101",
+  "baseline": "Smart_Horizons_V4_00_Royal_Blue_Calendar_Navigation_Flutter_Full_Source.zip",
+  "baseline_files": 947,
+  "delivery_files": 956,
+  "modified_files": [
+    "CHANGELOG_AR.md",
+    "lib/core/catalog/section_view_preferences.dart",
+    "lib/features/calendar/academic_calendar_screen.dart",
+    "lib/features/calendar/widgets/calendar_pro_ui.dart",
+    "lib/features/home/home_screen.dart",
+    "lib/features/home/widgets/section_view_designer.dart",
+    "pubspec.yaml"
+  ],
+  "new_files": [
+    "V4_01_IMPLEMENTATION_REPORT_AR.md",
+    "docs/design/V401_APPROVED_UI_MAPPING_AR.md",
+    "docs/design/approved_v401/01_student_main_approved.jpg",
+    "docs/design/approved_v401/02_academic_calendar_approved.jpg",
+    "docs/design/approved_v401/03_section_customizer_approved.jpg",
+    "docs/design/approved_v401/04_new_appointment_approved.jpg",
+    "test/v401_section_calendar_interactions_test.dart",
+    "tool/v401_static_gate.py",
+    "tool/verify_v401.ps1"
+  ],
+  "deleted_files": [],
+  "core_changes": [
+    "lib/core/catalog/section_view_preferences.dart"
+  ],
+  "source_checks": "19/19",
+  "dart_analyze": "not run; Dart SDK unavailable",
+  "flutter_test": "not run; Flutter SDK unavailable",
+  "chrome_android_screenshots": "not captured"
+}

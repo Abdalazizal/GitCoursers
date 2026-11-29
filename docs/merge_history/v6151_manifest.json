@@ -1,0 +1,72 @@
+{
+  "release": "6.151.0+357",
+  "source": "Smart_Horizons_V6_150_Unified_Full_Source.zip",
+  "source_sha256": "78408d72ac8cedd351d6fab5cb1050174e867a2cd02106b6b71f49cb72d527dd",
+  "removed": [],
+  "changed": [
+    {
+      "path": "backend/functions/academy_foundation_backup.cjs",
+      "before": "1d2c0b4460f032ebebb9fc728c3dac45e378b108b56c05dcb83da3daa5a43901",
+      "after": "c127ee807b033db0f36ff7cf0a276d41c5a73c6fe04c48cbefc3d2df6c5e58f5"
+    },
+    {
+      "path": "backend/functions/academy_foundation_backup_logic.cjs",
+      "before": "309de30f0d1e4f9fc9c88a7fca4886227f700cf9626235cc59e706dc854a4b99",
+      "after": "4a54dc07a0a27c5a8cbeecdaa82b2045d55ad28f64f6bd388ecd733fbadd7d6f"
+    },
+    {
+      "path": "backend/functions/academy_foundation_backup_transaction.cjs",
+      "before": "0020eff5532ee85e45636f97d8c1a253512c9f5108c86a70cf8c733e065b27ac",
+      "after": "cf236e3fce7fd83e822964a5e35e1c730b2b3e8f0e2c2d08bd93f6a9a2d07ff2"
+    },
+    {
+      "path": "backend/functions/academy_foundation_operations.cjs",
+      "before": "6cbe482797d85faf05301e4af1177747403998689b9b79b186797ce3fee7dfcb",
+      "after": "a5d664e4307a0507a6fdd99591574f7b119b09ebbdb04bdff54f8d5f3b1e3467"
+    },
+    {
+      "path": "firestore.rules",
+      "before": "93e4fe3967d2f29ca7e7b706fe44ee726474279893fab1fabb8ea14c10baaa28",
+      "after": "a7f50368d72481e4543259ed4eef2bba7e7c247c769efb4e2249f3a5ae8c75a7"
+    },
+    {
+      "path": "lib/core/academy/academy_course_progress_cloud.dart",
+      "before": "b02b1229632011fab34a13fdd840bcc5cfc7ee4bded1538ea3c1c509aa5abf60",
+      "after": "7db6e5bfaccd57128fb2413bd34ad530307092ed723ae81af0699040c1726921"
+    },
+    {
+      "path": "lib/features/academy/academy_course_progress_screen.dart",
+      "before": "a27f54a98b7cf2604bfc0bdee656a0dbcf6afda9bf1adc360449f83bf15bfe88",
+      "after": "246c7666b4c21a58fa2d59e55d0663504d5acfabf2722fe3ab6230cfd7223641"
+    },
+    {
+      "path": "lib/features/administration/foundation_operations_console.dart",
+      "before": "9308108857897ba0149607194fa87261b3dc3a9895808bba52cac70e4ff08a8e",
+      "after": "298926ea8508b94ffd54b257575fdb067331ed2641593c69874fe24573296e4b"
+    },
+    {
+      "path": "pubspec.yaml",
+      "before": "5a0dbfde36984f6b6b8fa5db20de32f9e97cfb5ac01dcd64435733178f563a78",
+      "after": "8d1c673e65b9a2261f51b9bee5f9e365438736d2aa2b84038ab4fe60ce8f077a"
+    }
+  ],
+  "added": [
+    "backend/functions/academy_foundation_incident_logic.cjs",
+    "backend/functions/academy_foundation_incident_transaction.cjs",
+    "backend/test/phase_9_10_v6151.test.cjs",
+    "lib/features/administration/foundation_incidents_screen.dart",
+    "test/v6151_recommendation_order_test.dart",
+    "V6_151_ENGINEERING_REPORT_AR.md",
+    "docs/verification/v6_151/backend_tests.log",
+    "docs/verification/v6_151/backend_check.log",
+    "docs/merge_history/v6151_replaced_originals.zip",
+    "docs/merge_history/v6151_manifest.json"
+  ],
+  "backend_tests": {
+    "pass": 1511,
+    "fail": 0
+  },
+  "flutter_test_executed": false,
+  "firebase_verified": false,
+  "apk_built": false
+}

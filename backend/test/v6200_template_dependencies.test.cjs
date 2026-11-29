@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test'),A=require('node:assert/strict'),F=require('../functions/knowledge_validation/template_fields.cjs'),D=require('../functions/knowledge_validation/template_dependencies.cjs');
+const atom=field=>({field,equals:'yes'}),choice=(name,condition)=>({name,kind:'choice',required:false,options:['yes','no'],...(condition?{visibleWhen:condition}:{})}),detail={name:'details',kind:'text',options:[],required:true,visibleWhen:atom('c')};
+const rules=[detail,choice('c',atom('b')),choice('b',atom('a')),choice('a')],markdown=rules.map(r=>`{{${r.name}}}`).join(' ');
+test('chained validation accepts reverse definition order',()=>{A.equal(F.rules(rules,markdown),true);A.deepEqual(D.order(rules).map(r=>r.name),['a','b','c','details']);});
+test('hidden stale values cannot activate descendants',()=>{const v=D.evaluate(rules,{a:'no',b:'yes',c:'yes',details:'private'});A.deepEqual(v.values,{a:'no'});A.deepEqual(v.hidden,['b','c','details']);A.deepEqual(v.required,[]);});
+test('visible descendants retain their required status',()=>{const v=D.evaluate(rules,{a:'yes',b:'yes',c:'yes'});A.deepEqual(v.hidden,[]);A.deepEqual(v.required,['details']);});
+test('missing trigger hides dependent chain',()=>A.deepEqual(D.evaluate(rules,{b:'yes',c:'yes'}).hidden,['b','c','details']));
+test('any condition can activate from independent visible branch',()=>{const r=[...rules.slice(1),{...detail,visibleWhen:{mode:'any',terms:[atom('c'),atom('a')]}}];A.deepEqual(D.evaluate(r,{a:'yes',b:'no',c:'yes'}).required,['details']);});
+test('required condition cannot use hidden values',()=>{const r=[...rules.slice(1),{...detail,required:false,visibleWhen:atom('a'),requiredWhen:atom('c')}];A.equal(F.rules(r,markdown),true);A.deepEqual(D.evaluate(r,{a:'yes',b:'no',c:'yes'}).required,[]);});
+test('cycle via required and visibility edges is rejected',()=>{const r=[choice('a',atom('b')),{...choice('b'),requiredWhen:atom('a')}];A.equal(F.rules(r,'{{a}} {{b}}'),false);});
+test('long chain is bounded even when prerequisites were already visited',()=>{const r=Array.from({length:18},(_,i)=>choice(`n${i}`,i?atom(`n${i-1}`):null));const md=r.map(x=>`{{${x.name}}}`).join(' ');A.equal(F.rules(r.slice(0,17),md),true);A.equal(F.rules(r,md),false);A.equal(F.rules([...r].reverse(),md),false);});
+test('shared prerequisite counted once and deterministic',()=>{const r=[choice('a'),choice('b',atom('a')),choice('c',atom('a')),{...detail,visibleWhen:{mode:'all',terms:[atom('b'),atom('c')]}}];A.equal(F.rules(r,markdown),true);A.equal(new Set(D.order(r)).size,4);});
+test('deleting source still rejected',()=>A.equal(F.rules(rules.slice(0,-1),markdown),false));

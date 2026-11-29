@@ -1,0 +1,22 @@
+{
+  "project": "Smart Horizons Comprehensive Academy",
+  "version": "3.82.0+82",
+  "modules": 270,
+  "unique_module_ids": 270,
+  "batch1_detailed_acceptance_records": 30,
+  "module_status_counts": {
+    "PARTIAL": 270
+  },
+  "accepted_modules": 0,
+  "traceability_rows": 2430,
+  "source_files_hashed": 360,
+  "lib_dart_files": 191,
+  "test_dart_files": 140,
+  "limitations": [
+    "No Flutter or Dart SDK was available in the execution environment.",
+    "No network/DNS access was available to install SDK dependencies.",
+    "Flutter analyze, Flutter tests, Android/Web runtime, and APK build were not run.",
+    "No trusted institutional backend configuration or production authorization evidence was supplied.",
+    "Static source-path presence is not functional acceptance."
+  ]
+}

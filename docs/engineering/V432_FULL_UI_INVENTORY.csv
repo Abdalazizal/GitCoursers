@@ -1,0 +1,595 @@
+path,line,control_type,source
+lib/app/appearance.dart,936,popup_menu,"trailing: PopupMenuButton<String>(tooltip: 'إدارة التصميم',"
+lib/app/appearance.dart,944,popup_item,"PopupMenuItem(value: 'apply', child: Text('تطبيق التصميم')),"
+lib/app/appearance.dart,945,popup_item,"PopupMenuItem(value: 'delete', child: Text('حذف التصميم')),"
+lib/app/appearance.dart,883,card,"Card(child: Padding(padding: const EdgeInsets.all(16), child: Column("
+lib/app/appearance.dart,906,card,for (final design in Appearance.designs.entries) _DesignCard(
+lib/app/appearance.dart,934,card,for (final name in a.savedThemes.keys) Card(child: ListTile(
+lib/app/appearance.dart,977,card,return ratio >= 4.5 ? const SizedBox.shrink() : Card(child: ListTile(
+lib/app/appearance.dart,1001,card,"Card(child: Padding(padding: const EdgeInsets.all(14), child: Row(children: ["
+lib/app/appearance.dart,1107,card,"const _DesignCard({required this.name, required this.values,"
+lib/app/widgets/academy_filter_menu.dart,28,premium_menu,"AcademyPremiumMenu.action<T>(entry.key, entry.value,"
+lib/app/widgets/academy_filter_menu.dart,21,popup_menu,return PopupMenuButton<T>(
+lib/app/widgets/horizon_surfaces.dart,196,card,"HorizonPanelVariant.elevated => Card(color: color, margin: margin,"
+lib/app/widgets/horizon_surfaces.dart,155,panel,"const HorizonPanel({super.key, required this.child, this.onTap,"
+lib/app/widgets/horizon_surfaces.dart,256,panel,"return HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start,"
+lib/app/widgets/horizon_surfaces.dart,280,panel,"return HorizonPanel(child: Column(mainAxisSize: MainAxisSize.min, children: ["
+lib/app/widgets/horizon_surfaces.dart,310,panel,"return HorizonPanel(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: ["
+lib/app/widgets/horizon_surfaces.dart,353,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: LayoutBuilder("
+lib/app/widgets/dashboard_visual_scope.dart,134,popup_menu,PopupMenuButton<String>(
+lib/app/widgets/dashboard_visual_scope.dart,139,popup_item,"CheckedPopupMenuItem(value: 'charts', checked: options.showCharts,"
+lib/app/widgets/dashboard_visual_scope.dart,141,popup_item,"CheckedPopupMenuItem(value: 'compact', checked: options.compact,"
+lib/app/widgets/dashboard_visual_scope.dart,144,popup_item,"CheckedPopupMenuItem(value: 'last5', checked: options.recent == 5,"
+lib/app/widgets/dashboard_visual_scope.dart,146,popup_item,"CheckedPopupMenuItem(value: 'last12', checked: options.recent == 12,"
+lib/app/widgets/dashboard_visual_scope.dart,148,popup_item,"CheckedPopupMenuItem(value: 'all', checked: options.recent == 0,"
+lib/app/widgets/dashboard_visual_scope.dart,151,popup_item,"const PopupMenuItem(value: 'reset', child: Text('استعادة العرض الافتراضي')),"
+lib/app/widgets/dashboard_visual_scope.dart,139,checked_menu,"CheckedPopupMenuItem(value: 'charts', checked: options.showCharts,"
+lib/app/widgets/dashboard_visual_scope.dart,141,checked_menu,"CheckedPopupMenuItem(value: 'compact', checked: options.compact,"
+lib/app/widgets/dashboard_visual_scope.dart,144,checked_menu,"CheckedPopupMenuItem(value: 'last5', checked: options.recent == 5,"
+lib/app/widgets/dashboard_visual_scope.dart,146,checked_menu,"CheckedPopupMenuItem(value: 'last12', checked: options.recent == 12,"
+lib/app/widgets/dashboard_visual_scope.dart,148,checked_menu,"CheckedPopupMenuItem(value: 'all', checked: options.recent == 0,"
+lib/app/widgets/premium_analytics.dart,56,card,"Expanded(child: _ChartCard(title: 'التقدم في الدروس',"
+lib/app/widgets/premium_analytics.dart,61,card,"Expanded(flex: 2, child: _ChartCard(title: 'إنجاز المهام هذا الأسبوع',"
+lib/app/widgets/premium_analytics.dart,65,card,"Expanded(child: _ChartCard(title: 'مقارنة عدد العناصر',"
+lib/app/widgets/premium_analytics.dart,70,card,"_ChartCard(title: 'إنجاز المهام هذا الأسبوع', subtitle: 'أحداث الإكمال المؤرخة فقط',"
+lib/app/widgets/premium_analytics.dart,74,card,"Expanded(child: _ChartCard(title: 'التقدم في الدروس',"
+lib/app/widgets/premium_analytics.dart,79,card,"Expanded(child: _ChartCard(title: 'مقارنة العناصر',"
+lib/app/widgets/premium_analytics.dart,84,card,"_ChartCard(title: 'التقدم في الدروس', subtitle: 'إكمال محلي',"
+lib/app/widgets/premium_analytics.dart,88,card,"_ChartCard(title: 'مقارنة العناصر', subtitle: 'قيم فعلية',"
+lib/app/widgets/premium_analytics.dart,143,card,"const _ChartCard({required this.title, required this.subtitle,"
+lib/app/widgets/premium_analytics.dart,374,card,"_ChartCard(title: 'تطور النتائج عبر آخر المحاولات',"
+lib/app/widgets/academy_select_field.dart,7,select_field,class AcademySelectField<T> extends StatelessWidget {
+lib/app/widgets/academy_select_field.dart,8,select_field,"const AcademySelectField({super.key, required this.label,"
+lib/features/calendar/academic_calendar_screen.dart,987,premium_menu,"AcademyPremiumMenu.action<String>('edit', 'تحرير', Icons.edit_note_rounded),"
+lib/features/calendar/academic_calendar_screen.dart,988,premium_menu,"AcademyPremiumMenu.action<String>('reschedule', 'إعادة الجدولة', Icons.event_repeat_rounded),"
+lib/features/calendar/academic_calendar_screen.dart,989,premium_menu,"AcademyPremiumMenu.action<String>('duplicate', 'نسخ كموعد جديد', Icons.content_copy_rounded),"
+lib/features/calendar/academic_calendar_screen.dart,990,premium_menu,"AcademyPremiumMenu.action<String>('done', 'تعليم كمنجز', Icons.task_alt_rounded),"
+lib/features/calendar/academic_calendar_screen.dart,991,premium_menu,"AcademyPremiumMenu.action<String>('cancel', 'إلغاء الموعد', Icons.event_busy_rounded),"
+lib/features/calendar/academic_calendar_screen.dart,992,premium_menu,"AcademyPremiumMenu.action<String>('archive', event['archived'] == true ? 'استعادة' : 'أرشفة', Icons.archive_outlined),"
+lib/features/calendar/academic_calendar_screen.dart,970,popup_menu,"'${AcademicCalendar.statuses[event['status']]} · ${AcademicCalendar.repeats[event['repeat']]}'), trailing: PopupMenuButton<String>(tooltip: 'إجراءات الموعد',"
+lib/features/calendar/academic_calendar_screen.dart,529,select_field,if (!rescheduleOnly) AcademySelectField<String>(
+lib/features/calendar/academic_calendar_screen.dart,964,panel,"return HorizonPanel(padding: EdgeInsets.zero, margin: EdgeInsets.symmetric(vertical: _view.compactRows ? 3 : 6),"
+lib/features/calendar/academic_calendar_screen.dart,309,navigate,await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) =>
+lib/features/calendar/academic_calendar_screen.dart,773,navigate,onShowAll: () => Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/knowledge/knowledge_editor_dialog.dart,257,panel,"Widget _toolbar() => HorizonPanel(padding: const EdgeInsets.all(10),"
+lib/features/knowledge/knowledge_editor_dialog.dart,390,panel,"Expanded(flex: 3, child: HorizonPanel(child: metadata)),"
+lib/features/knowledge/knowledge_editor_dialog.dart,392,panel,"Expanded(flex: 4, child: HorizonPanel(child: Column("
+lib/features/knowledge/knowledge_editor_dialog.dart,421,panel,"if (storageError != null) HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/knowledge/knowledge_editor_dialog.dart,424,panel,"if (choicePending && savedDraft != null) HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/knowledge/knowledge_studio_screen.dart,574,premium_menu,"AcademyPremiumMenu.action<String>('edit', 'تحرير', Icons.edit_note_rounded),"
+lib/features/knowledge/knowledge_studio_screen.dart,575,premium_menu,"AcademyPremiumMenu.action<String>('history', 'سجل الإصدارات', Icons.history_rounded),"
+lib/features/knowledge/knowledge_studio_screen.dart,576,premium_menu,"AcademyPremiumMenu.action<String>('status', 'تغيير الحالة', Icons.flag_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,577,premium_menu,"AcademyPremiumMenu.action<String>('template', 'تطبيق قالب', Icons.dashboard_customize_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,578,premium_menu,"AcademyPremiumMenu.action<String>('archive', row['archived'] == true ? 'استعادة' : 'أرشفة', Icons.archive_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,579,premium_menu,"AcademyPremiumMenu.action<String>('move', 'نقل إلى مجلد…', Icons.drive_file_move_outline),"
+lib/features/knowledge/knowledge_studio_screen.dart,580,premium_menu,"AcademyPremiumMenu.action<String>('share', 'مشاركة نسخة عرض…', Icons.share_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,581,premium_menu,"AcademyPremiumMenu.action<String>('export', 'تصدير…', Icons.file_download_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,582,premium_menu,"AcademyPremiumMenu.action<String>('copy', 'نسخ Markdown', Icons.content_copy_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,1165,premium_menu,"AcademyPremiumMenu.action<String>('use', 'إنشاء ملخص من القالب', Icons.add_circle_outline),"
+lib/features/knowledge/knowledge_studio_screen.dart,1166,premium_menu,"AcademyPremiumMenu.action<String>('edit', 'تحرير القالب', Icons.edit_note_rounded),"
+lib/features/knowledge/knowledge_studio_screen.dart,1167,premium_menu,"AcademyPremiumMenu.action<String>('duplicate', 'نسخ القالب', Icons.content_copy_rounded),"
+lib/features/knowledge/knowledge_studio_screen.dart,1168,premium_menu,"AcademyPremiumMenu.action<String>('preview', 'معاينة القالب', Icons.visibility_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,1169,premium_menu,"AcademyPremiumMenu.action<String>('priority', 'تغيير الأولوية', Icons.priority_high_rounded),"
+lib/features/knowledge/knowledge_studio_screen.dart,1170,premium_menu,"AcademyPremiumMenu.action<String>('log', 'سجل التغييرات', Icons.history_toggle_off_rounded),"
+lib/features/knowledge/knowledge_studio_screen.dart,1171,premium_menu,"AcademyPremiumMenu.action<String>('archive', 'أرشفة القالب', Icons.archive_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,1762,premium_menu,"AcademyPremiumMenu.action<String>('copy', 'نسخ المقتطف', Icons.content_copy_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,1763,premium_menu,"AcademyPremiumMenu.action<String>('history', 'مقارنة المراجعات', Icons.history_rounded),"
+lib/features/knowledge/knowledge_studio_screen.dart,1764,premium_menu,"AcademyPremiumMenu.action<String>('priority', 'تغيير الأولوية', Icons.priority_high_rounded),"
+lib/features/knowledge/knowledge_studio_screen.dart,1765,premium_menu,"AcademyPremiumMenu.action<String>('color', 'تغيير اللون', Icons.palette_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,1766,premium_menu,"if (labTab != null) AcademyPremiumMenu.action<String>('lab', 'فتح المختبر', Icons.science_outlined),"
+lib/features/knowledge/knowledge_studio_screen.dart,560,popup_menu,"HorizonListRow(contentPadding: EdgeInsets.zero, leading: const CircleAvatar(child: Icon(Icons.auto_stories_outlined)), title: _matchText(row['title'] as String, maxLines: 2), subti"
+lib/features/knowledge/knowledge_studio_screen.dart,1151,popup_menu,"Widget _templateMenu(Map<String, dynamic> item) => PopupMenuButton<String>("
+lib/features/knowledge/knowledge_studio_screen.dart,1759,popup_menu,"PopupMenuButton<String>(tooltip: 'إجراءات المقتطف',"
+lib/features/knowledge/knowledge_studio_screen.dart,2172,popup_menu,"PopupMenuButton<String>(tooltip: 'اختيار مجلد', onSelected: (v) => setState(() => folder = v),"
+lib/features/knowledge/knowledge_studio_screen.dart,2178,popup_menu,"PopupMenuButton<String>(tooltip: 'اختيار وسوم', onSelected: (v) {"
+lib/features/knowledge/knowledge_studio_screen.dart,2173,popup_item,"itemBuilder: (_) => [const PopupMenuItem(value: '', child: Text('كل المجلدات')),"
+lib/features/knowledge/knowledge_studio_screen.dart,2174,popup_item,"for (final e in folderTree) PopupMenuItem(value: e.path, child: Padding("
+lib/features/knowledge/knowledge_studio_screen.dart,2181,popup_item,"itemBuilder: (_) => [const PopupMenuItem(value: '', child: Text('مسح الوسوم المختارة')),"
+lib/features/knowledge/knowledge_studio_screen.dart,2182,popup_item,"for (final c in KnowledgeTags.counts(records)) CheckedPopupMenuItem(value: c.name,"
+lib/features/knowledge/knowledge_studio_screen.dart,2182,checked_menu,"for (final c in KnowledgeTags.counts(records)) CheckedPopupMenuItem(value: c.name,"
+lib/features/knowledge/knowledge_studio_screen.dart,396,select_field,"AcademySelectField<String>(label: 'الأولوية', icon: Icons.flag_outlined,"
+lib/features/knowledge/knowledge_studio_screen.dart,401,select_field,"AcademySelectField<String>(label: 'أيقونة القالب', icon: Icons.emoji_symbols_outlined,"
+lib/features/knowledge/knowledge_studio_screen.dart,406,select_field,"AcademySelectField<String>(label: 'لون القالب', icon: Icons.palette_outlined,"
+lib/features/knowledge/knowledge_studio_screen.dart,899,select_field,"AcademySelectField<String>(label: 'قالب الملخص', icon: Icons.auto_awesome_outlined,"
+lib/features/knowledge/knowledge_studio_screen.dart,1368,select_field,"AcademySelectField<int>(label: 'الإصدار الأول', icon: Icons.history_rounded,"
+lib/features/knowledge/knowledge_studio_screen.dart,1371,select_field,"AcademySelectField<int>(label: 'الإصدار الثاني', icon: Icons.compare_arrows_rounded,"
+lib/features/knowledge/knowledge_studio_screen.dart,2152,select_field,"SizedBox(width: 176, child: AcademySelectField<String>(key: const ValueKey('knowledge-status-filter'),"
+lib/features/knowledge/knowledge_studio_screen.dart,2156,select_field,"SizedBox(width: 176, child: AcademySelectField<String>(key: const ValueKey('knowledge-sort'),"
+lib/features/knowledge/knowledge_studio_screen.dart,2159,select_field,"SizedBox(width: 176, child: AcademySelectField<String>(key: const ValueKey('knowledge-date'),"
+lib/features/knowledge/knowledge_studio_screen.dart,2162,select_field,"SizedBox(width: 176, child: AcademySelectField<String>(key: const ValueKey('knowledge-subject'),"
+lib/features/knowledge/knowledge_studio_screen.dart,2202,select_field,"SizedBox(width: 184, child: AcademySelectField<String>(key: const ValueKey('snippet-language'),"
+lib/features/knowledge/knowledge_studio_screen.dart,1174,card,"Widget _templateCard(Map<String, dynamic> item) {"
+lib/features/knowledge/knowledge_studio_screen.dart,1177,card,"return SizedBox(width: 260, child: Card(color: tint?.withValues(alpha: 0.12), child: InkWell("
+lib/features/knowledge/knowledge_studio_screen.dart,2123,card,for (final item in KnowledgeTemplates.filter(templates)) _templateCard(item)])
+lib/features/knowledge/knowledge_studio_screen.dart,557,panel,"return HorizonPanel(padding: EdgeInsets.zero, margin: const EdgeInsets.symmetric(vertical: 6), clipBehavior: Clip.antiAlias,"
+lib/features/knowledge/knowledge_studio_screen.dart,1747,panel,"child: HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12),"
+lib/features/knowledge/knowledge_studio_screen.dart,2055,panel,"if (editorDrafts.isNotEmpty) HorizonPanel(padding: EdgeInsets.zero, child: ExpansionTile("
+lib/features/knowledge/knowledge_studio_screen.dart,2088,panel,"if (tab == 2) HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12),"
+lib/features/knowledge/knowledge_studio_screen.dart,2137,panel,"if (tab == 7 || tab == 9) HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(14),"
+lib/features/knowledge/knowledge_studio_screen.dart,1659,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/auth/auth_gate.dart,98,panel,"child: HorizonPanel(padding: EdgeInsets.zero, elevation: 24, shadowColor: Colors.black45,"
+lib/features/library/library_studio_screen.dart,147,select_field,"AcademySelectField<String>(label: 'نوع المصدر', value: type,"
+lib/features/library/library_studio_screen.dart,150,select_field,"AcademySelectField<String>(label: 'حالة الحقوق (حسب معلومات المستخدم)', value: rights,"
+lib/features/library/library_studio_screen.dart,233,select_field,"AcademySelectField<String>(label: 'نوع العلامة', value: kind,"
+lib/features/library/library_studio_screen.dart,371,card,"Widget _featureCard(BuildContext context, Map<String, dynamic> item, double width) {"
+lib/features/library/library_studio_screen.dart,600,card,"_featureCard(context, item, cardWidth)]);"
+lib/features/library/library_studio_screen.dart,379,panel,"return SizedBox(width: width, child: HorizonPanel(padding: EdgeInsets.zero, clipBehavior: Clip.antiAlias,"
+lib/features/library/library_studio_screen.dart,441,panel,"return HorizonPanel(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: ["
+lib/features/library/library_studio_screen.dart,541,panel,"if (tab == 6) HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(15),"
+lib/features/library/library_studio_screen.dart,463,navigate,"IconButton(tooltip: 'تحميل وقراءة كتب PDF', icon: const Icon(Icons.upload_file), onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => LocalFilesScreen(stor"
+lib/features/library/library_studio_screen.dart,499,navigate,onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/library/local_files_screen.dart,300,panel,"return HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/library/local_files_screen.dart,205,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/projects/project_tracker_screen.dart,501,premium_menu,"AcademyPremiumMenu.action<String>('__add', 'إضافة عضو', Icons.person_add_alt_rounded),"
+lib/features/projects/project_tracker_screen.dart,503,premium_menu,"if (m['role'] != 'owner') AcademyPremiumMenu.action<String>(m['id'].toString(), 'إزالة ${m['name']}', Icons.person_remove_outlined),"
+lib/features/projects/project_tracker_screen.dart,514,premium_menu,"AcademyPremiumMenu.action<String>('__add', 'إضافة مرحلة', Icons.add_task_rounded),"
+lib/features/projects/project_tracker_screen.dart,516,premium_menu,"if (m['done'] != true) AcademyPremiumMenu.action<String>(m['id'].toString(), 'إنجاز ${m['title']}', Icons.task_alt_rounded),"
+lib/features/projects/project_tracker_screen.dart,527,premium_menu,"AcademyPremiumMenu.action<String>('consent', p['showcaseConsent'] == true"
+lib/features/projects/project_tracker_screen.dart,530,premium_menu,"AcademyPremiumMenu.action<String>('publish', p['showcase'] == true"
+lib/features/projects/project_tracker_screen.dart,547,premium_menu,"itemBuilder: (_) => [for (final to in next) AcademyPremiumMenu.action<String>(to, ProjectWorkflow.labels[to]!, Icons.arrow_circle_left_outlined)],"
+lib/features/projects/project_tracker_screen.dart,557,premium_menu,"itemBuilder: (_) => [for (final to in decision) AcademyPremiumMenu.action<String>(to, ProjectWorkflow.labels[to]!, Icons.arrow_circle_left_outlined)],"
+lib/features/projects/project_tracker_screen.dart,594,premium_menu,"AcademyPremiumMenu.action<String>(e.key, e.value, Icons.tune_rounded)],"
+lib/features/projects/project_tracker_screen.dart,635,premium_menu,"AcademyPremiumMenu.action<String>(e.key, e.value, Icons.tune_rounded)]),"
+lib/features/projects/project_tracker_screen.dart,494,popup_menu,"PopupMenuButton<String>(tooltip: 'أعضاء الفريق',"
+lib/features/projects/project_tracker_screen.dart,507,popup_menu,"PopupMenuButton<String>(tooltip: 'المراحل',"
+lib/features/projects/project_tracker_screen.dart,524,popup_menu,"PopupMenuButton<String>(tooltip: 'معرض المشاريع',"
+lib/features/projects/project_tracker_screen.dart,545,popup_menu,"if (next.isNotEmpty) PopupMenuButton<String>(tooltip: 'الانتقال التالي',"
+lib/features/projects/project_tracker_screen.dart,555,popup_menu,"if (decision.isNotEmpty) PopupMenuButton<String>(tooltip: 'قرار المشرف',"
+lib/features/projects/project_tracker_screen.dart,591,popup_menu,"PopupMenuButton<String>(tooltip: 'حالة المشروع',"
+lib/features/projects/project_tracker_screen.dart,632,popup_menu,"PopupMenuButton<String>(tooltip: 'تغيير حالة المهمة', icon: const Icon(Icons.pending_actions),"
+lib/features/projects/project_tracker_screen.dart,107,select_field,"AcademySelectField<String>(label: 'الأولوية', value: priority, icon: Icons.flag_outlined,"
+lib/features/projects/project_tracker_screen.dart,170,select_field,"AcademySelectField<String>(label: 'أولوية المهمة', value: priority,"
+lib/features/projects/project_tracker_screen.dart,397,select_field,"AcademySelectField<String>(label: 'دور العضو', icon: Icons.admin_panel_settings_outlined,"
+lib/features/projects/project_tracker_screen.dart,706,select_field,"AcademySelectField<String>(key: ValueKey(usable['id']),"
+lib/features/projects/project_tracker_screen.dart,564,card,"Widget _projectCard(Map<String, dynamic> p) {"
+lib/features/projects/project_tracker_screen.dart,702,card,"for (final p in list.take(80)) _projectCard(p),"
+lib/features/projects/project_tracker_screen.dart,266,panel,"return HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: ["
+lib/features/projects/project_tracker_screen.dart,568,panel,"return HorizonPanel(padding: EdgeInsets.zero, clipBehavior: Clip.antiAlias,"
+lib/features/projects/project_tracker_screen.dart,609,panel,"return HorizonPanel(padding: EdgeInsets.zero, color: theme.colorScheme.surfaceContainerLow,"
+lib/features/projects/project_tracker_screen.dart,617,panel,"for (final t in filtered.take(100)) HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(9),"
+lib/features/projects/project_tracker_screen.dart,700,panel,if (list.length > 80) HorizonPanel(child: Text(
+lib/features/enterprise/enterprise_workbench_screen.dart,796,premium_menu,"AcademyPremiumMenu.action<String>('edit', 'تعديل السجل', Icons.edit_note_outlined),"
+lib/features/enterprise/enterprise_workbench_screen.dart,799,premium_menu,"AcademyPremiumMenu.action<String>('review:$next', 'نقل إلى: ${states[next] ?? next}', Icons.arrow_circle_left_outlined),"
+lib/features/enterprise/enterprise_workbench_screen.dart,800,premium_menu,"AcademyPremiumMenu.action<String>('history', 'تاريخ التعديلات', Icons.history_rounded),"
+lib/features/enterprise/enterprise_workbench_screen.dart,801,premium_menu,"AcademyPremiumMenu.action<String>('archive', archived ? 'استعادة السجل' : 'أرشفة السجل', Icons.archive_outlined),"
+lib/features/enterprise/enterprise_workbench_screen.dart,171,popup_menu,suffixIcon: references.isNotEmpty ? PopupMenuButton<String>(
+lib/features/enterprise/enterprise_workbench_screen.dart,784,popup_menu,"? () => _showActivity(item) : () => _edit(item), trailing: PopupMenuButton<String>("
+lib/features/enterprise/enterprise_workbench_screen.dart,176,popup_item,"PopupMenuItem(value: option['value'],"
+lib/features/enterprise/enterprise_workbench_screen.dart,150,select_field,"child: AcademySelectField<String>(label: '$label${isRequired ? ' *' : ''}',"
+lib/features/enterprise/enterprise_workbench_screen.dart,671,panel,"HorizonPanel(padding: EdgeInsets.zero, child: ExpansionTile(title: const Text('عقد النظام ومعايير القبول'),"
+lib/features/enterprise/enterprise_workbench_screen.dart,773,panel,"child: HorizonPanel(padding: EdgeInsets.zero, margin: const EdgeInsets.only(bottom: 9),"
+lib/features/enterprise/enterprise_workbench_screen.dart,723,table,"AcademyTableViewport(minWidth: 720, child: DataTable("
+lib/features/enterprise/enterprise_workbench_screen.dart,207,navigate,final changed = await Navigator.of(context).push<bool>(MaterialPageRoute(
+lib/features/enterprise/enterprise_workbench_screen.dart,559,navigate,"OutlinedButton.icon(onPressed: () => Navigator.of(context).pop(),"
+lib/features/enterprise/enterprise_portfolio_screen.dart,87,select_field,"AcademySelectField<String>(label: 'حالة تنفيذ المتطلب',"
+lib/features/enterprise/enterprise_portfolio_screen.dart,310,select_field,"AcademySelectField<String>(label: 'القسم الرئيسي',"
+lib/features/enterprise/enterprise_portfolio_screen.dart,184,panel,"HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(18),"
+lib/features/enterprise/enterprise_portfolio_screen.dart,333,panel,"return HorizonPanel(padding: EdgeInsets.zero, margin: const EdgeInsets.only(bottom: 8),"
+lib/features/enterprise/enterprise_field_studio_screen.dart,189,select_field,"SizedBox(width: 178, child: AcademySelectField<int>(label: 'استدارة الزوايا', icon: Icons.rounded_corner,"
+lib/features/enterprise/enterprise_field_studio_screen.dart,165,panel,"return HorizonPanel(padding: EdgeInsets.zero, key: ValueKey(entry['key']), child: Column(children: ["
+lib/features/workspace/progress_dashboard_screen.dart,34,refresh,void _refreshData() {
+lib/features/workspace/progress_dashboard_screen.dart,89,refresh,"IconButton(tooltip: 'تحديث البيانات', onPressed: _refreshData, icon: const Icon(Icons.refresh)),"
+lib/features/workspace/book_publishing_studio.dart,136,select_field,"AcademySelectField<String>(label: 'قالب التصميم',"
+lib/features/workspace/book_publishing_studio.dart,166,panel,"Expanded(child: HorizonPanel(padding: EdgeInsets.zero, child: HorizonListView.children(padding: const EdgeInsets.all(12), children: ["
+lib/features/workspace/book_publishing_studio.dart,168,panel,"Expanded(child: HorizonPanel(padding: EdgeInsets.zero, child: HorizonListView.children(padding: const EdgeInsets.all(12), children: ["
+lib/features/workspace/book_publishing_studio.dart,129,navigate,onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/workspace/media_studio.dart,429,select_field,"SizedBox(width: 154, child: AcademySelectField<double>(label: 'سرعة التشغيل', icon: Icons.speed,"
+lib/features/workspace/media_studio.dart,392,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12), child: Text("
+lib/features/workspace/media_studio.dart,395,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12), child:"
+lib/features/workspace/media_studio.dart,718,panel,"if (unreadable) const HorizonPanel(child: Text('تعذرت قراءة بيانات المشاريع القديمة. الكتابة معطلة لحمايتها.')),"
+lib/features/workspace/media_studio.dart,728,panel,"if (audioReport != null) HorizonPanel(child: SelectableText(audioReport!)),"
+lib/features/workspace/media_studio.dart,730,panel,primary: HorizonPanel(child: Column(
+lib/features/workspace/media_studio.dart,739,panel,secondary: HorizonPanel(child: Column(
+lib/features/workspace/media_studio.dart,675,navigate,if (mounted) Navigator.of(context).pop();
+lib/features/workspace/assessment_screen.dart,80,panel,"HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: ["
+lib/features/workspace/assessment_screen.dart,90,panel,"HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: ["
+lib/features/workspace/assessment_screen.dart,130,panel,HorizonPanel(child: Row(children: [
+lib/features/workspace/assessment_screen.dart,140,panel,"child: HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: ["
+lib/features/workspace/assessment_screen.dart,162,panel,"child: HorizonPanel(onTap: () => setState(() { latest = item; finished = true; }),"
+lib/features/workspace/assessment_screen.dart,188,panel,if (error != null) HorizonPanel(child: Row(children: [
+lib/features/workspace/unified_progress_screen.dart,33,refresh,void _refreshReport() {
+lib/features/workspace/unified_progress_screen.dart,96,refresh,"IconButton(tooltip: 'تحديث', onPressed: _refreshReport, icon: const Icon(Icons.refresh)),"
+lib/features/workspace/assessment_insights_screen.dart,128,panel,required List<Widget> children}) => HorizonPanel(
+lib/features/workspace/assessment_insights_screen.dart,317,panel,"HorizonPanel(child: Text(error!, style: TextStyle(color: theme.colorScheme.error))),"
+lib/features/workspace/assessment_insights_screen.dart,185,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/workspace/assessment_insights_screen.dart,222,navigate,await Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/workspace/study_workspace.dart,636,premium_menu,"AcademyPremiumMenu.action<String>('export', 'عرض نسخة احتياطية JSON', Icons.file_download_outlined),"
+lib/features/workspace/study_workspace.dart,637,premium_menu,"AcademyPremiumMenu.action<String>('import', 'استيراد نسخة JSON', Icons.file_upload_outlined),"
+lib/features/workspace/study_workspace.dart,638,premium_menu,"AcademyPremiumMenu.action<String>('cloud', 'النسخ السحابي V3.31', Icons.cloud_outlined),"
+lib/features/workspace/study_workspace.dart,634,popup_menu,"PopupMenuButton<String>(tooltip: 'البيانات', onSelected: (v) { if (v == 'export') _backup(); if (v == 'import') _restore(); if (v == 'cloud') _openCloudSync(); },"
+lib/features/workspace/study_workspace.dart,693,select_field,"if (width < 850) AcademySelectField<int>(label: 'القسم',"
+lib/features/workspace/study_workspace.dart,649,panel,"if (_unreadableCollections.isNotEmpty) HorizonPanel(padding: EdgeInsets.zero, child: Padding("
+lib/features/workspace/study_workspace.dart,718,panel,"Widget _stat(String title, String value, IconData icon) => HorizonPanel(padding: EdgeInsets.zero, child: Padding("
+lib/features/workspace/study_workspace.dart,390,navigate,final restored = await Navigator.of(context).push<bool>(MaterialPageRoute(
+lib/features/workspace/spaced_review_screen.dart,313,popup_menu,"('${q['field0'] ?? ''} ${q['field2'] ?? ''}').toLowerCase().contains(search)).take(75)) HorizonListRow(title: Text(card['field0']?.toString() ?? ''), subtitle: Text(card['field2']?"
+lib/features/workspace/spaced_review_screen.dart,316,popup_item,"if (card['archived'] != true) const PopupMenuItem(value: 'edit',"
+lib/features/workspace/spaced_review_screen.dart,318,popup_item,"PopupMenuItem(value: 'archive',"
+lib/features/workspace/spaced_review_screen.dart,84,card,"Future<void> _editCard([Map<String, dynamic>? original]) async {"
+lib/features/workspace/spaced_review_screen.dart,163,card,"Future<void> _archiveCard(Map<String, dynamic> record) async {"
+lib/features/workspace/spaced_review_screen.dart,247,card,"onPressed: saving || policySaving || error != null ? null : () => _editCard()),"
+lib/features/workspace/spaced_review_screen.dart,280,card,"onPressed: saving || error != null ? null : () => _editCard(),"
+lib/features/workspace/spaced_review_screen.dart,314,card,"onSelected: (v) => v == 'edit' ? _editCard(card) : _archiveCard(card),"
+lib/features/workspace/spaced_review_screen.dart,250,panel,"if (error != null) HorizonPanel(child: Text(error!)),"
+lib/features/workspace/spaced_review_screen.dart,263,panel,"HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: Padding(padding: const EdgeInsets.all(14), child: Column("
+lib/features/workspace/spaced_review_screen.dart,294,panel,"HorizonPanel(child: SelectableText(due.first['field1'].toString())),"
+lib/features/workspace/cloud_sync_screen.dart,91,select_field,"AcademySelectField<String>(label: 'قرار حل التعارض', icon: Icons.compare_arrows_rounded,"
+lib/features/workspace/cloud_sync_screen.dart,85,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: Padding("
+lib/features/workspace/book_reader_screen.dart,91,panel,"HorizonPanel(padding: EdgeInsets.zero, color: scheme.primaryContainer, child: Padding("
+lib/features/workspace/study_planner_screen.dart,356,premium_menu,"AcademyPremiumMenu.action<String>('edit', 'تعديل', Icons.edit_note_outlined),"
+lib/features/workspace/study_planner_screen.dart,357,premium_menu,"AcademyPremiumMenu.action<String>('delete', 'حذف', Icons.delete_outline),"
+lib/features/workspace/study_planner_screen.dart,350,popup_menu,"} : null), title: Text(item['title']?.toString() ?? ''), subtitle: Text('${item['subject'] ?? ''} • ${item['startsAt'].toString().replaceFirst('T', ' ').substring(0, 16)} • ${item["
+lib/features/workspace/study_planner_screen.dart,162,select_field,"AcademySelectField<String>(label: 'نوع الموعد', value: category, icon: Icons.event_note_outlined,"
+lib/features/workspace/study_planner_screen.dart,165,select_field,"AcademySelectField<String>(label: 'التكرار', value: repeat, icon: Icons.repeat_rounded,"
+lib/features/workspace/study_planner_screen.dart,168,select_field,"AcademySelectField<String>(label: 'الأولوية', value: priority, icon: Icons.flag_outlined,"
+lib/features/workspace/study_planner_screen.dart,281,select_field,"AcademySelectField<int>(label: 'التذكير قبل الجلسة (دقائق)', value: minutesBefore,"
+lib/features/workspace/study_planner_screen.dart,275,panel,"if (error != null) HorizonPanel(child: Text(error!)),"
+lib/features/workspace/study_planner_screen.dart,341,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: ExpansionTile(title: Text('${day.year}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')} (${items.l"
+lib/features/workspace/study_planner_screen.dart,347,panel,"for (final item in sorted) HorizonPanel(padding: EdgeInsets.zero, child: HorizonListRow(leading: Checkbox(value: item['done'] == true, onChanged: error == null ? (value) async {"
+lib/features/workspace/study_planner_screen.dart,70,refresh,Future<void> _refreshCalendar() async {
+lib/features/workspace/study_planner_screen.dart,272,refresh,"return Scaffold(appBar: AppBar(title: const Text('التقويم الدراسي'), bottom: const HorizonAppBarAccent(), actions: [IconButton(onPressed: _refreshCalendar, tooltip: 'إعادة قراءة ال"
+lib/features/home/learner_dashboard_screen.dart,241,select_field,"SizedBox(width: 192, child: AcademySelectField<String>("
+lib/features/home/learner_dashboard_screen.dart,249,select_field,"SizedBox(width: 192, child: AcademySelectField<String>("
+lib/features/home/learner_dashboard_screen.dart,257,select_field,"SizedBox(width: 192, child: AcademySelectField<int>("
+lib/features/home/learner_dashboard_screen.dart,1304,select_field,if (available.isNotEmpty) AcademySelectField<String>(
+lib/features/home/learner_dashboard_screen.dart,227,card,"return Card(child:Padding(padding:const EdgeInsets.all(10),"
+lib/features/home/learner_dashboard_screen.dart,628,card,if (planWarning != null) Card(
+lib/features/home/learner_dashboard_screen.dart,938,panel,"HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: ["
+lib/features/home/learner_dashboard_screen.dart,97,refresh,bool _refreshScheduled = false;
+lib/features/home/learner_dashboard_screen.dart,170,refresh,Future<void> _refreshDashboardButton() async {
+lib/features/home/learner_dashboard_screen.dart,302,refresh,if (_refreshScheduled) return;
+lib/features/home/learner_dashboard_screen.dart,303,refresh,_refreshScheduled = true;
+lib/features/home/learner_dashboard_screen.dart,305,refresh,_refreshScheduled = false;
+lib/features/home/learner_dashboard_screen.dart,621,refresh,"onPressed: _dashboardRefreshing ? null : _refreshDashboardButton)),"
+lib/features/home/learner_dashboard_screen.dart,180,navigate,final result = await Navigator.of(context).push<StudentCustomizationResult>(
+lib/features/home/learner_dashboard_screen.dart,472,navigate,await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) =>
+lib/features/home/learner_dashboard_screen.dart,477,navigate,final result = await Navigator.of(context).push<DashboardSettings>(
+lib/features/home/learner_dashboard_screen.dart,532,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+lib/features/home/learner_dashboard_screen.dart,1213,navigate,Navigator.of(context).pop();
+lib/features/home/home_journey_screen.dart,168,select_field,"AcademySelectField<String>(label: 'رحلة محفوظة',"
+lib/features/home/home_journey_screen.dart,128,panel,"HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: ["
+lib/features/home/home_journey_screen.dart,181,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(10), child: Column(children: ["
+lib/features/home/home_alerts_screen.dart,114,premium_menu,"if (row['type'] == 'task') AcademyPremiumMenu.action<String>('complete', 'إكمال المهمة', Icons.tune_rounded),"
+lib/features/home/home_alerts_screen.dart,115,premium_menu,"AcademyPremiumMenu.action<String>('snooze', 'إخفاء ساعتين', Icons.snooze_rounded),"
+lib/features/home/home_alerts_screen.dart,116,premium_menu,"AcademyPremiumMenu.action<String>('calendar', 'فتح التقويم والتذكيرات', Icons.tune_rounded),"
+lib/features/home/home_alerts_screen.dart,108,popup_menu,"for (final row in rows) HorizonListRow(leading: Icon(row['overdue'] == true ? Icons.priority_high : Icons.event_note_outlined), title: Text(row['title']?.toString() ?? 'تذكير'), su"
+lib/features/home/home_alerts_screen.dart,111,navigate,if (choice == 'calendar') Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_alerts_screen.dart,123,navigate,FilledButton.icon(onPressed: () async { await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_resume_screen.dart,88,select_field,"AcademySelectField<String>(label: 'نوع المحتوى',"
+lib/features/home/home_resume_screen.dart,96,select_field,if (sources.isNotEmpty) AcademySelectField<String>(
+lib/features/home/home_resume_screen.dart,158,panel,"if (error == null) for (final p in latest) HorizonPanel(padding: EdgeInsets.zero, child: Padding("
+lib/features/home/home_resume_screen.dart,145,navigate,await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => widget));
+lib/features/home/catalog_insights_screen.dart,230,select_field,"AcademySelectField<String>(key: ValueKey(filterSection),"
+lib/features/home/catalog_insights_screen.dart,210,panel,"if ((entry['total'] as int) > 0) HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(10),"
+lib/features/home/catalog_insights_screen.dart,178,navigate,case 0: await Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/home/catalog_insights_screen.dart,180,navigate,case 1: await Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/home/catalog_insights_screen.dart,182,navigate,case 2: await Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/home/catalog_insights_screen.dart,184,navigate,case 3: await Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/home/catalog_insights_screen.dart,244,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) =>
+lib/features/home/catalog_insights_screen.dart,254,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) =>
+lib/features/home/catalog_insights_screen.dart,263,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) =>
+lib/features/home/catalog_insights_screen.dart,268,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) =>
+lib/features/home/catalog_insights_screen.dart,277,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) =>
+lib/features/home/catalog_insights_screen.dart,286,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) =>
+lib/features/home/section_content_screen.dart,284,premium_menu,"AcademyPremiumMenu.action<String>('grid', 'بطاقات شبكية', Icons.grid_view_rounded),"
+lib/features/home/section_content_screen.dart,285,premium_menu,"AcademyPremiumMenu.action<String>('list', 'قائمة عمودية', Icons.view_list_rounded),"
+lib/features/home/section_content_screen.dart,287,premium_menu,"AcademyPremiumMenu.action<String>('airy', 'كثافة مريحة', Icons.view_agenda_outlined),"
+lib/features/home/section_content_screen.dart,288,premium_menu,"AcademyPremiumMenu.action<String>('balanced', 'كثافة متوازنة', Icons.view_module_outlined),"
+lib/features/home/section_content_screen.dart,289,premium_menu,"AcademyPremiumMenu.action<String>('compact', 'كثافة مضغوطة', Icons.density_medium_rounded),"
+lib/features/home/section_content_screen.dart,290,premium_menu,"AcademyPremiumMenu.action<String>('ultra', 'كثافة فائقة', Icons.density_small_rounded),"
+lib/features/home/section_content_screen.dart,292,premium_menu,"AcademyPremiumMenu.action<String>('auto', 'أعمدة تلقائية', Icons.auto_awesome_mosaic_outlined),"
+lib/features/home/section_content_screen.dart,293,premium_menu,"AcademyPremiumMenu.action<String>('one', 'عمود واحد', Icons.view_stream_outlined),"
+lib/features/home/section_content_screen.dart,294,premium_menu,"AcademyPremiumMenu.action<String>('two', 'عمودان', Icons.view_column_outlined),"
+lib/features/home/section_content_screen.dart,295,premium_menu,"AcademyPremiumMenu.action<String>('three', 'ثلاثة أعمدة', Icons.view_week_outlined),"
+lib/features/home/section_content_screen.dart,298,premium_menu,"AcademyPremiumMenu.action<String>('reset', 'استعادة التخطيط الافتراضي', Icons.restart_alt_rounded),"
+lib/features/home/section_content_screen.dart,281,popup_menu,"PopupMenuButton<String>(tooltip: 'خيارات عرض السجلات',"
+lib/features/home/section_content_screen.dart,296,popup_item,"PopupMenuItem(value: 'details', child: Text(viewOptions.showDetails"
+lib/features/home/section_content_screen.dart,222,select_field,"children: [AcademySelectField<String>(label: 'حالة العمل',"
+lib/features/home/section_content_screen.dart,227,select_field,"AcademySelectField<int>(label: 'أولوية السجل',"
+lib/features/home/section_content_screen.dart,359,select_field,"AcademySelectField<String>(label: 'ترتيب السجلات',"
+lib/features/home/section_content_screen.dart,98,panel,return HorizonPanel(
+lib/features/home/section_content_screen.dart,318,panel,"HorizonPanel(padding: EdgeInsets.zero, color: widget.accentColor?.withValues(alpha: .10), child: Padding(padding: const EdgeInsets.all(12), child: Row(children: [Icon(switch (kind)"
+lib/features/home/section_content_screen.dart,340,panel,if (showInsights) HorizonPanel(child: Column(
+lib/features/home/home_module_screen.dart,492,premium_menu,"AcademyPremiumMenu.action<String>('day', 'يومي الدراسي الذكي', Icons.today_rounded),"
+lib/features/home/home_module_screen.dart,493,premium_menu,"AcademyPremiumMenu.action<String>('goals', 'أهدافي التعليمية', Icons.flag_rounded),"
+lib/features/home/home_module_screen.dart,494,premium_menu,"AcademyPremiumMenu.action<String>('resume', 'متابعة المحتوى', Icons.play_circle_outline),"
+lib/features/home/home_module_screen.dart,495,premium_menu,"AcademyPremiumMenu.action<String>('doctor', 'صحة البيانات', Icons.health_and_safety_outlined),"
+lib/features/home/home_module_screen.dart,490,popup_menu,"PopupMenuButton<String>(tooltip: 'الأدوات التعليمية', icon: const Icon(Icons.apps_rounded), onSelected: (id) => _openShortcut(id),"
+lib/features/home/home_module_screen.dart,727,select_field,"SizedBox(width: 164, child: AcademySelectField<int>(label: 'دقائق اليوم', icon: Icons.timer_outlined,"
+lib/features/home/home_module_screen.dart,1348,select_field,"if (subjectNames.isNotEmpty) AcademySelectField<String>(label: 'تصفية المهام حسب المادة',"
+lib/features/home/home_module_screen.dart,1469,select_field,"return AcademySelectField<String>(label: 'مادة النشاط', icon: Icons.history_edu_outlined,"
+lib/features/home/home_module_screen.dart,1589,select_field,"trailing: SizedBox(width: 160, child: AcademySelectField<int>(label: 'الوزن', icon: Icons.tune,"
+lib/features/home/home_module_screen.dart,1615,select_field,"return AcademySelectField<String>(label: 'مادة التوصية', icon: Icons.auto_awesome_outlined,"
+lib/features/home/home_module_screen.dart,908,card,"child: MetricEvidenceCard(metric: metric)),"
+lib/features/home/home_module_screen.dart,1008,card,"Widget _taskCard(Map<String, dynamic> task, {bool showDate = false}) => HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/home/home_module_screen.dart,1079,card,"return Card(margin: const EdgeInsets.only(bottom: 7),"
+lib/features/home/home_module_screen.dart,1091,card,"Widget _premiumDayTaskCard(Map<String, dynamic> task) {"
+lib/features/home/home_module_screen.dart,1094,card,"return Card(margin: const EdgeInsets.only(bottom: 8), elevation: 0,"
+lib/features/home/home_module_screen.dart,1218,card,"_premiumDayTaskCard(task),"
+lib/features/home/home_module_screen.dart,1365,card,"_taskCard(task, showDate: true),"
+lib/features/home/home_module_screen.dart,1380,card,"for (final task in upcoming.take(30)) _taskCard(task, showDate: true),"
+lib/features/home/home_module_screen.dart,596,panel,"return HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/home/home_module_screen.dart,884,panel,"HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(18), child: Column("
+lib/features/home/home_module_screen.dart,919,panel,"else HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(14), child: Row(children: ["
+lib/features/home/home_module_screen.dart,932,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12), child: Column(children: ["
+lib/features/home/home_module_screen.dart,958,panel,"for (final mark in milestones) SizedBox(width: 240, child: HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/home/home_module_screen.dart,1008,panel,"Widget _taskCard(Map<String, dynamic> task, {bool showDate = false}) => HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/home/home_module_screen.dart,1144,panel,"return conflicts.isEmpty ? const SizedBox.shrink() : HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/home/home_module_screen.dart,1160,panel,"HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: ["
+lib/features/home/home_module_screen.dart,1185,panel,"HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: ["
+lib/features/home/home_module_screen.dart,1856,panel,return HorizonPanel(child: Row(children: [
+lib/features/home/home_module_screen.dart,141,refresh,bool _refreshing = false;
+lib/features/home/home_module_screen.dart,234,refresh,Future<void> _refresh() async {
+lib/features/home/home_module_screen.dart,235,refresh,if (!mounted || saving || _refreshing) return;
+lib/features/home/home_module_screen.dart,236,refresh,setState(() => _refreshing = true);
+lib/features/home/home_module_screen.dart,252,refresh,if (mounted) setState(() => _refreshing = false);
+lib/features/home/home_module_screen.dart,498,refresh,"icon: _refreshing ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))"
+lib/features/home/home_module_screen.dart,500,refresh,"onPressed: saving || _refreshing ? null : _refresh),"
+lib/features/home/home_module_screen.dart,508,refresh,"actions: [TextButton(onPressed: _refresh, child: const Text('إعادة القراءة'))]),"
+lib/features/home/home_module_screen.dart,530,refresh,"FilledButton.icon(onPressed: _refresh, icon: const Icon(Icons.refresh),"
+lib/features/home/home_module_screen.dart,1166,refresh,"IconButton(tooltip: 'تحديث المواعيد من التخزين', onPressed: _refreshing ? null : _refresh,"
+lib/features/home/home_module_screen.dart,257,navigate,await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
+lib/features/home/home_module_screen.dart,1799,navigate,Navigator.of(context).pop();
+lib/features/home/catalog_manager_screen.dart,280,premium_menu,"AcademyPremiumMenu.action<String>('edit', 'الاسم · الوصف · اللون · الأيقونة', Icons.edit_note_rounded),"
+lib/features/home/catalog_manager_screen.dart,281,premium_menu,"AcademyPremiumMenu.action<String>('style', 'التخطيط · الكثافة · البطاقات · الترويسة', Icons.tune_rounded),"
+lib/features/home/catalog_manager_screen.dart,284,premium_menu,"AcademyPremiumMenu.action<String>('up', 'تحريك للأعلى', Icons.tune_rounded),"
+lib/features/home/catalog_manager_screen.dart,286,premium_menu,"AcademyPremiumMenu.action<String>('down', 'تحريك للأسفل', Icons.tune_rounded),"
+lib/features/home/catalog_manager_screen.dart,254,popup_menu,"maxLines: 2, overflow: TextOverflow.ellipsis), trailing: PopupMenuButton<String>(tooltip: 'إدارة القسم',"
+lib/features/home/catalog_manager_screen.dart,282,popup_item,"PopupMenuItem(value: 'toggle', child: Text(item['enabled'] == false ? 'إظهار القسم' : 'إخفاء القسم')),"
+lib/features/home/catalog_manager_screen.dart,75,select_field,if (isChild) AcademySelectField<String>(
+lib/features/home/catalog_manager_screen.dart,85,select_field,"AcademySelectField<String>(label: 'الأيقونة المخصصة',"
+lib/features/home/catalog_manager_screen.dart,138,select_field,"AcademySelectField<int>(label: 'عدد الأعمدة',"
+lib/features/home/catalog_manager_screen.dart,143,select_field,"AcademySelectField<int>(label: 'استدارة زوايا البطاقات',"
+lib/features/home/catalog_manager_screen.dart,147,select_field,"AcademySelectField<int>(label: 'حجم أيقونات البطاقات',"
+lib/features/home/catalog_manager_screen.dart,151,select_field,"AcademySelectField<int>(label: 'الحشوة الداخلية للبطاقات',"
+lib/features/home/catalog_manager_screen.dart,155,select_field,"AcademySelectField<double>(label: 'حجم الخط في البطاقات',"
+lib/features/home/catalog_manager_screen.dart,295,panel,"return HorizonPanel(padding: EdgeInsets.zero, key: ValueKey(section['id']), margin: const EdgeInsets.only(bottom: 10),"
+lib/features/home/home_goals_screen.dart,69,select_field,"AcademySelectField<String>(label: 'ما الذي سنقيسه؟',"
+lib/features/home/home_goals_screen.dart,117,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(15), child:"
+lib/features/home/home_screen.dart,597,premium_menu,"AcademyPremiumMenu.action<String>('account', 'الحساب وتسجيل الخروج',"
+lib/features/home/home_screen.dart,600,premium_menu,"AcademyPremiumMenu.action<String>('dashboard', 'لوحة الطالب',"
+lib/features/home/home_screen.dart,602,premium_menu,"AcademyPremiumMenu.action<String>('appearance', 'استوديو المظهر والألوان',"
+lib/features/home/home_screen.dart,605,premium_menu,"AcademyPremiumMenu.action<String>('day', 'يومي الدراسي الذكي',"
+lib/features/home/home_screen.dart,607,premium_menu,"AcademyPremiumMenu.action<String>('goals', 'الأهداف التعليمية',"
+lib/features/home/home_screen.dart,609,premium_menu,"AcademyPremiumMenu.action<String>('resume', 'متابعة المحتوى',"
+lib/features/home/home_screen.dart,612,premium_menu,"AcademyPremiumMenu.action<String>('doctor', 'فحص صحة البيانات',"
+lib/features/home/home_screen.dart,614,premium_menu,"AcademyPremiumMenu.action<String>('assessments', 'تحليل التقييمات',"
+lib/features/home/home_screen.dart,616,premium_menu,"AcademyPremiumMenu.action<String>('graph', 'خريطة المعرفة',"
+lib/features/home/home_screen.dart,618,premium_menu,"AcademyPremiumMenu.action<String>('workspace', 'مركز العلوم والأعمال',"
+lib/features/home/home_screen.dart,620,premium_menu,"AcademyPremiumMenu.action<String>('catalog_reports', 'البحث الموحد والتقارير',"
+lib/features/home/home_screen.dart,623,premium_menu,"AcademyPremiumMenu.action<String>('theme', 'تغيير الوضع الليلي',"
+lib/features/home/home_screen.dart,625,premium_menu,"AcademyPremiumMenu.action<String>('enterprise', 'قيادة التنفيذ — المراحل العشر',"
+lib/features/home/home_screen.dart,627,premium_menu,"AcademyPremiumMenu.action<String>('portfolio', 'محفظة 270 نظامًا',"
+lib/features/home/home_screen.dart,630,premium_menu,"AcademyPremiumMenu.action<String>('local_catalog',"
+lib/features/home/home_screen.dart,636,premium_menu,"AcademyPremiumMenu.action<String>('admin', 'إدارة وترتيب الأقسام',"
+lib/features/home/home_screen.dart,638,premium_menu,"AcademyPremiumMenu.action<String>('add', 'إضافة قسم رئيسي',"
+lib/features/home/home_screen.dart,511,popup_menu,PopupMenuButton<String>(
+lib/features/home/home_screen.dart,1057,panel,"child: HorizonPanel(padding: EdgeInsets.zero, clipBehavior: Clip.antiAlias, elevation: colorMode == 'soft' ? 2 : 0,"
+lib/features/home/home_screen.dart,1122,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(16),"
+lib/features/home/home_screen.dart,1136,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(16),"
+lib/features/home/home_screen.dart,1152,panel,secondary: HorizonPanel(child: _WeeklyEvidenceChart(
+lib/features/home/home_screen.dart,140,refresh,bool _refreshingSections = false;
+lib/features/home/home_screen.dart,214,refresh,if (!mounted || _refreshingSections) return false;
+lib/features/home/home_screen.dart,215,refresh,setState(() => _refreshingSections = true);
+lib/features/home/home_screen.dart,239,refresh,if (mounted) setState(() => _refreshingSections = false);
+lib/features/home/home_screen.dart,474,refresh,IconButton(tooltip: _refreshingSections
+lib/features/home/home_screen.dart,476,refresh,onPressed: _refreshingSections ? null : () async {
+lib/features/home/home_screen.dart,481,refresh,"}, icon: _refreshingSections"
+lib/features/home/home_screen.dart,124,navigate,Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => HomeModuleScreen(
+lib/features/home/home_screen.dart,288,navigate,final routeFuture = Navigator.of(context).push(PageRouteBuilder<void>(
+lib/features/home/home_screen.dart,393,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,497,navigate,onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,500,navigate,onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,503,navigate,onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,507,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,530,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) => ProjectControlScreen(store: widget.store)));
+lib/features/home/home_screen.dart,533,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) =>
+lib/features/home/home_screen.dart,538,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,542,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,546,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,550,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,554,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,558,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,562,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,566,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,570,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,574,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,583,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,1156,navigate,FilledButton.icon(onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,1160,navigate,OutlinedButton.icon(onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,1163,navigate,OutlinedButton.icon(onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_screen.dart,1166,navigate,"IconButton(tooltip: 'مصمم الرئيسية', onPressed: () => Navigator.of(context).push(MaterialPageRoute("
+lib/features/home/home_screen.dart,1189,navigate,Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) =>
+lib/features/home/home_doctor_screen.dart,38,navigate,FilledButton.tonalIcon(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/home/home_focus_screen.dart,131,select_field,"AcademySelectField<String>(label: 'مهمة مرتبطة (اختياري)',"
+lib/features/home/progress_tracking_screen.dart,236,panel,"child: HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: ["
+lib/features/home/progress_tracking_screen.dart,327,panel,"child: HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: ["
+lib/features/home/progress_tracking_screen.dart,366,panel,"return HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: ["
+lib/features/home/home_layout_editor_screen.dart,393,premium_menu,"AcademyPremiumMenu.action<String>('design', 'العنوان والأيقونة وطابع البطاقة', Icons.dashboard_customize_outlined),"
+lib/features/home/home_layout_editor_screen.dart,394,premium_menu,"AcademyPremiumMenu.action<String>('reset', 'استعادة تصميم البطاقة الافتراضي', Icons.restart_alt_rounded),"
+lib/features/home/home_layout_editor_screen.dart,395,premium_menu,"AcademyPremiumMenu.action<String>('color', 'تخصيص اللون', Icons.palette_outlined),"
+lib/features/home/home_layout_editor_screen.dart,396,premium_menu,"AcademyPremiumMenu.action<String>('size', 'العرض والحجم', Icons.aspect_ratio_outlined),"
+lib/features/home/home_layout_editor_screen.dart,397,premium_menu,"AcademyPremiumMenu.action<String>('hide', 'إخفاء البطاقة', Icons.visibility_off_outlined),"
+lib/features/home/home_layout_editor_screen.dart,381,popup_menu,"'${(prefs['cardWidth'] as Map)[id] == 'half' || ((prefs['cardWidth'] as Map)[id] == null && !const {'welcome', 'smart_day', 'quick_actions'}.contains(id)) ? 'عمود في الشبكة' : 'عرض"
+lib/features/home/home_layout_editor_screen.dart,150,select_field,"AcademySelectField<String>(label: 'أيقونة البطاقة',"
+lib/features/home/home_layout_editor_screen.dart,137,card,Future<void> _editCard(String id) async {
+lib/features/home/home_layout_editor_screen.dart,180,card,Future<void> _resetCard(String id) async {
+lib/features/home/home_layout_editor_screen.dart,385,card,if (action == 'design') _editCard(id);
+lib/features/home/home_layout_editor_screen.dart,386,card,if (action == 'reset') _resetCard(id);
+lib/features/home/home_layout_editor_screen.dart,380,panel,"return HorizonPanel(padding: EdgeInsets.zero, key: ValueKey(id), child: HorizonListRow(leading: ReorderableDragStartListener(index: index, child: const Icon(Icons.drag_indicator)),"
+lib/features/home/performance_indicators_screen.dart,290,panel,"child: HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: ["
+lib/features/home/performance_indicators_screen.dart,308,panel,"HorizonPanel(child: _trend(theme, daily, firstDay, today)),"
+lib/features/home/home_coach_screen.dart,146,panel,"HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(20), child: Column("
+lib/features/home/home_coach_screen.dart,169,panel,"HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch,"
+lib/features/home/home_coach_screen.dart,211,panel,"HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: ["
+lib/features/home/home_coach_screen.dart,224,panel,"HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: ["
+lib/features/home/home_coach_screen.dart,138,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) => StudyPlannerScreen(store: widget.store)));
+lib/features/home/home_coach_screen.dart,192,navigate,await Navigator.of(context).push(MaterialPageRoute(
+lib/features/home/home_coach_screen.dart,205,navigate,await Navigator.of(context).push(MaterialPageRoute(builder: (_) => StudyPlannerScreen(store: widget.store)));
+lib/features/learning/content_links_screen.dart,66,select_field,AcademySelectField<String>(
+lib/features/learning/content_links_screen.dart,77,select_field,if (records.isNotEmpty) AcademySelectField<String>(
+lib/features/learning/content_links_screen.dart,132,select_field,if (nodes.isNotEmpty) AcademySelectField<String>(
+lib/features/learning/learning_graph_screen.dart,182,select_field,"AcademySelectField<int>(label: 'نوع العنصر', value: level, icon: Icons.account_tree_outlined,"
+lib/features/learning/learning_graph_screen.dart,185,select_field,"AcademySelectField<String>(label: 'العنصر الأب', value: parent, icon: Icons.account_tree_rounded,"
+lib/features/learning/learning_graph_screen.dart,255,select_field,"AcademySelectField<int>(label: 'عدد أيام الخطة', value: planDays, icon: Icons.calendar_view_week_outlined,"
+lib/features/learning/learning_graph_screen.dart,258,select_field,"AcademySelectField<int>(label: 'الدقائق اليومية', value: dailyMinutes, icon: Icons.timer_outlined,"
+lib/features/learning/learning_graph_screen.dart,312,select_field,"AcademySelectField<String>(label: 'تصفية حسب المسار أو الدورة',"
+lib/features/learning/learning_graph_screen.dart,347,select_field,"Expanded(child: AcademySelectField<int>(label: 'التقدم', icon: Icons.insights_outlined,"
+lib/features/learning/learning_graph_screen.dart,248,panel,"if (error != null) HorizonPanel(padding: EdgeInsets.zero, color: Theme.of(context).colorScheme.errorContainer,"
+lib/features/learning/learning_graph_screen.dart,254,panel,"HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12), child: Column(children: ["
+lib/features/learning/learning_graph_screen.dart,288,panel,"if (weekly != null) HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12), child: Column("
+lib/features/learning/learning_graph_screen.dart,319,panel,"HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12), child: Column("
+lib/features/learning/learning_graph_screen.dart,326,panel,"if (priorities.isNotEmpty) HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12), child: Column("
+lib/features/learning/learning_graph_screen.dart,334,panel,"HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: ["
+lib/features/academy/curriculum_studio_screen.dart,1092,popup_menu,if (!isArchived) PopupMenuButton<String>(
+lib/features/academy/curriculum_studio_screen.dart,1096,popup_item,"if (AcademyCurriculum.allowedTransitions[status]?.contains(s) == true) PopupMenuItem(value: s,"
+lib/features/academy/curriculum_studio_screen.dart,60,select_field,"return SizedBox(width: 190, child: AcademySelectField<String>("
+lib/features/academy/curriculum_studio_screen.dart,311,select_field,if (parentChoices.isNotEmpty) AcademySelectField<String>(
+lib/features/academy/curriculum_studio_screen.dart,371,select_field,if (AcademyLessons.metaTypes.contains(type)) AcademySelectField<String>(
+lib/features/academy/curriculum_studio_screen.dart,384,select_field,if (type == 'lesson') AcademySelectField<String>(
+lib/features/academy/curriculum_studio_screen.dart,625,select_field,"AcademySelectField<String>(label: 'المتطلب السابق',"
+lib/features/academy/curriculum_studio_screen.dart,630,select_field,"AcademySelectField<String>(label: 'الدرس الذي يعتمد عليه',"
+lib/features/academy/curriculum_studio_screen.dart,706,select_field,final select = AcademySelectField<String>(
+lib/features/academy/curriculum_studio_screen.dart,848,select_field,"AcademySelectField<String>(label: 'الترتيب الافتراضي',"
+lib/features/academy/curriculum_studio_screen.dart,853,select_field,"AcademySelectField<String>(label: 'الحالة الافتراضية',"
+lib/features/academy/curriculum_studio_screen.dart,1061,select_field,"HorizonListRow(leading: const Icon(Icons.school_outlined), title: const Text('تقدم دراسة هذا الدرس'), subtitle: const Text('حالة إنجاز شخصية محفوظة على هذا الجهاز؛ ليست درجة إتقان."
+lib/features/academy/curriculum_studio_screen.dart,1319,select_field,AcademySelectField<int>(
+lib/features/academy/curriculum_studio_screen.dart,949,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: ExpansionTile("
+lib/features/academy/curriculum_studio_screen.dart,1082,panel,"HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: HorizonListRow(leading: Icon(publishBlockers.isEmpty"
+lib/features/academy/curriculum_studio_screen.dart,1110,panel,"HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: const Padding(padding: EdgeInsets.all(14),"
+lib/features/academy/curriculum_studio_screen.dart,1124,panel,"const HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: Padding(padding: EdgeInsets.all(16),"
+lib/features/academy/curriculum_studio_screen.dart,1303,navigate,onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/academy/curriculum_studio_screen.dart,1307,navigate,onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/academy/offline_study_screen.dart,278,panel,"HorizonPanel(padding: EdgeInsets.zero, child: CheckboxListTile("
+lib/features/academy/offline_study_screen.dart,400,panel,"HorizonPanel(padding: EdgeInsets.zero, child: ExpansionTile("
+lib/features/academy/offline_study_screen.dart,379,navigate,await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) =>
+lib/features/academy/audio_lesson_screen.dart,256,popup_menu,"PopupMenuButton<double>(tooltip: 'السرعة',"
+lib/features/academy/audio_lesson_screen.dart,259,popup_item,"PopupMenuItem(value: s, child: Text('${s}x'))],"
+lib/features/academy/audio_lesson_screen.dart,230,panel,"HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: ["
+lib/features/academy/media_viewing_history_screen.dart,80,panel,"HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: Padding(padding: const EdgeInsets.all(18), child:"
+lib/features/academy/media_viewing_history_screen.dart,99,panel,"for (final row in filtered) HorizonPanel(padding: EdgeInsets.zero, child: Padding("
+lib/features/academy/media_viewing_history_screen.dart,115,navigate,Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) =>
+lib/features/academy/lesson_reading_screen.dart,397,panel,"const HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/academy/lesson_reading_screen.dart,480,panel,"HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/academy/lesson_reading_screen.dart,499,panel,"HorizonPanel(padding: EdgeInsets.zero, child: ExpansionTile("
+lib/features/academy/lesson_reading_screen.dart,578,panel,".map((n) => HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/academy/lesson_reading_screen.dart,311,navigate,if (mounted) await Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/academy/lesson_video_panel.dart,123,popup_menu,PopupMenuButton<double>(
+lib/features/academy/lesson_video_panel.dart,127,popup_item,"PopupMenuItem(value: speed, child: Text('${speed}×'))],"
+lib/features/academy/lesson_video_panel.dart,62,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: Column("
+lib/features/academy/lesson_video_panel.dart,76,navigate,await Navigator.of(context).push<void>(MaterialPageRoute(
+lib/features/academy/curriculum_quality_screen.dart,60,select_field,"AcademySelectField<String>(label: 'مستوى المنهج', value: filter,"
+lib/features/academy/curriculum_quality_screen.dart,67,card,"for (final node in selected) _nodeCard(node, nodes, links, coverageIndex),"
+lib/features/academy/curriculum_quality_screen.dart,75,card,"Widget _nodeCard(Map<String, dynamic> node, List<Map<String, dynamic>> nodes,"
+lib/features/academy/curriculum_quality_screen.dart,43,panel,"HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: Padding(padding: const EdgeInsets.all(16),"
+lib/features/academy/curriculum_quality_screen.dart,84,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: ExpansionTile("
+lib/features/academy/lesson_presentation_screen.dart,74,select_field,child: AcademySelectField<String>(
+lib/features/academy/lesson_presentation_screen.dart,86,select_field,AcademySelectField<String>(
+lib/features/academy/lesson_presentation_screen.dart,23,refresh,@override void initState() {super.initState(); widget.store.revision.addListener(_refresh);}
+lib/features/academy/lesson_presentation_screen.dart,24,refresh,@override void dispose() {widget.store.revision.removeListener(_refresh);super.dispose();}
+lib/features/academy/lesson_presentation_screen.dart,25,refresh,void _refresh() {if (mounted) setState(() {});}
+lib/features/academy/lesson_presentation_screen.dart,149,navigate,onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/academy/curriculum_learning_path_screen.dart,135,panel,"HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(10),"
+lib/features/academy/lesson_attachments_screen.dart,171,panel,"HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: Padding(padding: const EdgeInsets.all(16),"
+lib/features/labs/lab_overview_banner.dart,56,panel,Expanded(child: HorizonPanel(child: Column(
+lib/features/labs/lab_overview_banner.dart,85,panel,Widget build(BuildContext context) => HorizonPanel(child: Row(children: [
+lib/features/labs/network_link_lab_screen.dart,89,panel,"return HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),"
+lib/features/labs/network_link_lab_screen.dart,125,panel,"HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12), child:"
+lib/features/labs/network_link_lab_screen.dart,138,panel,"HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: Padding(padding: const EdgeInsets.all(18),"
+lib/features/labs/network_link_lab_screen.dart,155,navigate,onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+lib/features/labs/lab_workspace_screen.dart,443,select_field,"AcademySelectField<String>(label: 'لغة البرمجة', icon: Icons.code_rounded,"
+lib/features/labs/lab_workspace_screen.dart,981,select_field,"AcademySelectField<String>(label: 'الخطوة التدريبية', icon: Icons.route_rounded,"
+lib/features/labs/lab_workspace_screen.dart,984,select_field,"AcademySelectField<String>(label: 'نتيجة المحاولة', icon: Icons.fact_check_outlined,"
+lib/features/labs/lab_workspace_screen.dart,932,panel,"HorizonPanel(padding: EdgeInsets.zero, child: Padding("
+lib/features/labs/lab_workspace_screen.dart,434,navigate,Navigator.of(context).push(MaterialPageRoute(
+lib/features/labs/python_trace_screen.dart,89,card,widgets.add(Card(
+lib/features/labs/network_topology_screen.dart,126,select_field,"SizedBox(width: 160, child: AcademySelectField<String>("
+lib/features/labs/network_topology_screen.dart,141,select_field,Expanded(child: AcademySelectField<String>(
+lib/features/labs/network_topology_screen.dart,147,select_field,Expanded(child: AcademySelectField<String>(
+lib/features/labs/network_topology_screen.dart,169,select_field,Expanded(child: AcademySelectField<String>(
+lib/features/labs/network_topology_screen.dart,177,select_field,Expanded(child: AcademySelectField<String>(
+lib/features/labs/network_topology_screen.dart,203,card,Card(
+lib/features/labs/science_lab_screen.dart,284,select_field,if (sameMode.isNotEmpty) AcademySelectField<String>(
+lib/features/labs/science_lab_screen.dart,170,panel,"String unit, ValueChanged<double> change) => HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/labs/science_lab_screen.dart,191,panel,"HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: Padding(padding: const EdgeInsets.all(16), child:"
+lib/features/labs/science_lab_screen.dart,207,panel,const HorizonPanel(child: Text('نموذج حركة بتسارع ثابت: x(t) = v₀t + ½at²  |  v(t) = v₀ + at\n'
+lib/features/labs/science_lab_screen.dart,218,panel,const HorizonPanel(child: Text('الدالة الخطية: y = mx + b\n'
+lib/features/labs/science_lab_screen.dart,233,panel,"HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: Padding(padding: const EdgeInsets.all(14), child:"
+lib/features/labs/science_lab_screen.dart,257,panel,"HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(12), child: SizedBox("
+lib/features/labs/science_lab_screen.dart,305,panel,"Widget _result(String title, String value) => HorizonPanel(child: Row(children: ["
+lib/features/notifications/notification_center.dart,229,panel,".map((n) => HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/assessments/track_picker.dart,17,select_field,return AcademySelectField<String>(
+lib/features/assessments/objective_quiz_screen.dart,125,select_field,AcademySelectField<String>(
+lib/features/assessments/objective_quiz_screen.dart,144,select_field,AcademySelectField<int>(
+lib/features/assessments/objective_quiz_screen.dart,314,panel,"HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.filled, child: Padding(padding: const EdgeInsets.all(18),"
+lib/features/assessments/objective_quiz_screen.dart,326,panel,"if (loadError != null) HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(16),"
+lib/features/assessments/objective_quiz_screen.dart,338,panel,"if (widget.initialSkillId != null) HorizonPanel(padding: EdgeInsets.zero, variant: HorizonPanelVariant.outlined, child: HorizonListRow(leading: const Icon(Icons.workspace_premium_o"
+lib/features/delivery/enterprise_plan_screen.dart,137,select_field,AcademySelectField<String>(
+lib/features/delivery/enterprise_plan_screen.dart,151,select_field,AcademySelectField<String>(
+lib/features/delivery/enterprise_plan_screen.dart,288,select_field,"SizedBox(width: 230, child: AcademySelectField<String>("
+lib/features/delivery/enterprise_plan_screen.dart,294,select_field,"SizedBox(width: 230, child: AcademySelectField<String>("
+lib/features/delivery/enterprise_plan_screen.dart,307,panel,"return HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/delivery/project_control_screen.dart,468,popup_menu,PopupMenuButton<String>(
+lib/features/delivery/project_control_screen.dart,493,popup_item,"PopupMenuItem(value: 'export', child: Row(children: ["
+lib/features/delivery/project_control_screen.dart,496,popup_item,"PopupMenuItem(value: 'import', child: Row(children: ["
+lib/features/delivery/project_control_screen.dart,500,popup_item,"PopupMenuItem(value: 'versions', child: Row(children: ["
+lib/features/delivery/project_control_screen.dart,503,popup_item,"PopupMenuItem(value: 'legacy', child: Row(children: ["
+lib/features/delivery/project_control_screen.dart,167,select_field,child: AcademySelectField<dynamic>(
+lib/features/delivery/project_control_screen.dart,562,select_field,child: AcademySelectField<int>(
+lib/features/delivery/project_control_screen.dart,576,select_field,child: AcademySelectField<String>(
+lib/features/delivery/project_control_screen.dart,590,select_field,child: AcademySelectField<String>(
+lib/features/delivery/project_control_screen.dart,375,panel,"return HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/delivery/project_control_screen.dart,389,panel,"HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/delivery/project_control_screen.dart,439,panel,".map((r) => HorizonPanel(padding: EdgeInsets.zero,"
+lib/features/labs/widgets/reference_network_preview.dart,17,panel,"return HorizonPanel(padding: const EdgeInsets.all(13), child: Column("
+lib/features/labs/widgets/reference_network_preview.dart,41,navigate,onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+lib/features/home/widgets/student_period_insights.dart,195,premium_menu,"AcademyPremiumMenu.action<String>('all', 'كل الإنجازات', Icons.all_inclusive_rounded),"
+lib/features/home/widgets/student_period_insights.dart,196,premium_menu,"AcademyPremiumMenu.action<String>('task', 'المهام المكتملة', Icons.task_alt_rounded),"
+lib/features/home/widgets/student_period_insights.dart,197,premium_menu,"AcademyPremiumMenu.action<String>('lesson', 'الدروس المكتملة', Icons.menu_book_outlined),"
+lib/features/home/widgets/student_period_insights.dart,198,premium_menu,"AcademyPremiumMenu.action<String>('assessment', 'التقييمات المسجلة', Icons.quiz_outlined),"
+lib/features/home/widgets/student_period_insights.dart,193,popup_menu,"PopupMenuButton<String>(tooltip:'نوع النشاط',initialValue:kind,"
+lib/features/home/widgets/student_period_insights.dart,170,card,"return Card(child:Padding(padding:EdgeInsets.all(compact?12:17),"
+lib/features/home/widgets/section_system_map.dart,18,card,return Card(
+lib/features/home/widgets/metric_evidence_card.dart,8,card,"const MetricEvidenceCard({super.key, required this.metric});"
+lib/features/home/widgets/metric_evidence_card.dart,16,panel,"child: HorizonPanel(padding: EdgeInsets.zero, clipBehavior: Clip.antiAlias, child: Padding("
+lib/features/home/widgets/home_layout_preview.dart,49,card,"SizedBox(width: HomeLayout.widthForCard(id, available,"
+lib/features/home/widgets/home_layout_preview.dart,51,card,"child: _previewCard(context, id, colors, titles, styles, scales)),"
+lib/features/home/widgets/home_layout_preview.dart,57,card,"Widget _previewCard(BuildContext context, String id, Map colors,"
+lib/features/home/widgets/student_customization_studio.dart,397,select_field,"AcademySelectField<int>(label: 'عدد الأنشطة الأخيرة',"
+lib/features/home/widgets/student_customization_studio.dart,540,card,"Expanded(child: _previewCard(pending[0])),"
+lib/features/home/widgets/student_customization_studio.dart,542,card,"Expanded(child: _previewCard(pending[1])),"
+lib/features/home/widgets/student_customization_studio.dart,545,card,cards.add(_previewCard(pending.single));
+lib/features/home/widgets/student_customization_studio.dart,555,card,cards.add(_previewCard(row));
+lib/features/home/widgets/student_customization_studio.dart,564,card,"Widget _previewCard(Map<String, dynamic> row) {"
+lib/features/home/widgets/student_customization_studio.dart,46,refresh,bool _refreshing = false;
+lib/features/home/widgets/student_customization_studio.dart,47,refresh,String? _refreshNotice;
+lib/features/home/widgets/student_customization_studio.dart,115,refresh,Future<void> _refreshData() async {
+lib/features/home/widgets/student_customization_studio.dart,116,refresh,if (_refreshing) return;
+lib/features/home/widgets/student_customization_studio.dart,118,refresh,setState(() => _refreshNotice = 'تحديث البيانات متاح عند فتح الاستوديو من لوحة الطالب');
+lib/features/home/widgets/student_customization_studio.dart,121,refresh,setState(() { _refreshing = true; _refreshNotice = null; });
+lib/features/home/widgets/student_customization_studio.dart,124,refresh,if (mounted) setState(() => _refreshNotice = 'تم تحديث بيانات لوحة الطالب من السجلات المحفوظة');
+lib/features/home/widgets/student_customization_studio.dart,126,refresh,if (mounted) setState(() => _refreshNotice = 'تعذّر تحديث البيانات: $error');
+lib/features/home/widgets/student_customization_studio.dart,128,refresh,if (mounted) setState(() => _refreshing = false);
+lib/features/home/widgets/student_customization_studio.dart,240,refresh,"OutlinedButton.icon(onPressed: _refreshing ? null : _refreshData,"
+lib/features/home/widgets/student_customization_studio.dart,243,refresh,"icon: _refreshing ? const SizedBox(width: 17, height: 17,"
+lib/features/home/widgets/student_customization_studio.dart,249,refresh,"if (_refreshNotice != null) Padding(padding: const EdgeInsets.only(top: 8),"
+lib/features/home/widgets/student_customization_studio.dart,250,refresh,"child: Text(_refreshNotice!, style: const TextStyle(color: Colors.white))),"
+lib/features/home/widgets/student_customization_studio.dart,144,navigate,void _commit() => Navigator.of(context).pop(
+lib/features/home/widgets/student_customization_studio.dart,149,navigate,Navigator.of(context).pop();
+lib/features/home/widgets/student_customization_studio.dart,163,navigate,if (discard == true && mounted) Navigator.of(context).pop();
+lib/features/home/widgets/student_dashboard_premium.dart,233,card,"return Card(child:Padding(padding:const EdgeInsets.all(14),child:Column("
+lib/features/home/widgets/premium_task_dialog.dart,149,card,"Card(color: scheme.primaryContainer.withValues(alpha: .4),"
+lib/features/home/widgets/premium_task_dialog.dart,53,navigate,Navigator.of(context).pop(PremiumTaskDraft(
+lib/features/home/widgets/section_view_designer.dart,36,navigate,if (mounted) Navigator.of(context).pop();
+lib/features/home/widgets/dashboard_settings_studio.dart,204,card,"Card(elevation: 0, color: Colors.white,"
+lib/features/home/widgets/dashboard_settings_studio.dart,88,navigate,Navigator.of(context).pop(DashboardSettings(
+lib/features/home/widgets/dashboard_settings_studio.dart,234,navigate,"OutlinedButton.icon(onPressed: () => Navigator.of(context).pop(),"
+lib/features/home/widgets/student_examples_preview.dart,14,card,"return Card(child:Padding(padding:const EdgeInsets.all(14),child:Column("
+lib/features/home/widgets/student_recent_activity.dart,134,select_field,"SizedBox(width: 200, child: AcademySelectField<String>("
+lib/features/home/widgets/student_recent_activity.dart,141,select_field,"SizedBox(width: 200, child: AcademySelectField<String>("
+lib/features/home/widgets/student_recent_activity.dart,36,card,"return Card(child:Padding(padding:const EdgeInsets.all(14),"
+lib/features/home/widgets/student_journey_panel.dart,19,card,"return Card(child:Padding(padding:const EdgeInsets.all(17),"
+lib/features/calendar/widgets/calendar_view_controls.dart,43,select_field,child: AcademySelectField<int>(
+lib/features/calendar/widgets/calendar_pro_ui.dart,94,panel,"return HorizonPanel(child: Column(mainAxisSize: MainAxisSize.min, children: ["
+lib/features/calendar/widgets/calendar_pro_ui.dart,177,panel,"return HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch,"
+lib/features/calendar/widgets/calendar_reminder_strip.dart,25,panel,return HorizonPanel(child: Column(
+lib/core/home/home_layout.dart,194,card,"static double widthForCard(String id, double available, int columns,"

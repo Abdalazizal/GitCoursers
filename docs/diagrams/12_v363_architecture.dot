@@ -1,0 +1,18 @@
+digraph SmartHorizonsV363 {
+  graph [label="SMART HORIZONS  |  V3.63 KNOWLEDGE + CALENDAR ARCHITECTURE", labelloc=t, fontsize=23, fontname="DejaVu Sans", bgcolor="#f7f9ff", pad="0.45", ranksep=0.9, nodesep=0.5, splines=ortho];
+  node [shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="white", fontname="DejaVu Sans", fontsize=14, margin="0.22,0.18", penwidth=1.5];
+  edge [color="#64748B", arrowsize=0.8, penwidth=1.5];
+  nav [label="Catalog Navigation\n15 main sections | 134 child routes", fillcolor="#DBEAFE", color="#2563EB"];
+  kb [label="Knowledge Studio\n10 routes\nMarkdown | Versions | Tags | Search", fillcolor="#DCFCE7", color="#059669"];
+  cal [label="Academic Calendar\n10 routes\nRecurrence | Conflicts | Reschedule", fillcolor="#FDF2F8", color="#BE185D"];
+  insights [label="Cross-System Search\nLocal-only results and counts", fillcolor="#FEF3C7", color="#D97706"];
+  home [label="Student Dashboard\nUpcoming events | Quick actions", fillcolor="#EDE9FE", color="#7C3AED"];
+  store [label="LocalStore / Hive\nTwo new JSON collections\nCAS persistence queue", fillcolor="#E0F2FE", color="#0284C7"];
+  validator [label="Backup Validation\nExtendedBackupValidation", fillcolor="#F1F5F9", color="#64748B"];
+  sync [label="Optional Cloud Backup\nRequires authenticated service", style="rounded,dashed", fillcolor="#F8FAFC", color="#94A3B8"];
+  nav -> {kb cal};
+  kb -> store;
+  cal -> store;
+  store -> {insights home validator};
+  validator -> sync [style=dashed];
+}

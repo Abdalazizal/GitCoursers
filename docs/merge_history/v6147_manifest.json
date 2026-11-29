@@ -1,0 +1,167 @@
+{
+  "version": "6.147.0+353",
+  "source": "Smart_Horizons_V6_143_Source.zip",
+  "sourceSha256": "490ab79910a78b151a76e359797f51fe1b8d835e02ba509a1c5b2ee706ccac46",
+  "exact_v146_available": false,
+  "new_phase_9_10_files": [
+    "backend/functions/academy_foundation_config_transaction.cjs",
+    "backend/functions/academy_foundation_operations.cjs",
+    "backend/functions/academy_foundation_operations_logic.cjs",
+    "backend/functions/academy_learning_hall_assistant_logic.cjs",
+    "backend/functions/academy_learning_hall_assistant_transaction.cjs",
+    "backend/functions/academy_learning_hall_discussion_logic.cjs",
+    "backend/functions/academy_learning_hall_discussion_transaction.cjs",
+    "backend/test/academy_learning_hall_v664.test.cjs",
+    "backend/test/phase_9_10_v6147.test.cjs",
+    "lib/features/academy/learning_hall_assistant_screen.dart",
+    "lib/features/academy/learning_hall_community_screen.dart",
+    "lib/features/administration/foundation_operations_console.dart"
+  ],
+  "reconstructed_previous_changes": [
+    "V6_143_ENGINEERING_REPORT_AR.md",
+    "analysis_options.yaml",
+    "backend/functions/academy_calendar_sync_logic.cjs",
+    "backend/functions/academy_competency_cohort_logic.cjs",
+    "backend/functions/academy_curriculum_import_logic.cjs",
+    "backend/functions/academy_exam_lifecycle.cjs",
+    "backend/functions/academy_exam_quality.cjs",
+    "backend/functions/knowledge_snapshot_logic.cjs",
+    "backend/functions/lab_institution_logic.cjs",
+    "backend/test/academy_exam_lifecycle.test.cjs",
+    "backend/test/cross_phase_v6145.test.cjs",
+    "lib/features/assessments/exam_quality_card.dart"
+  ],
+  "changes": [
+    {
+      "path": "V6_143_ENGINEERING_REPORT_AR.md",
+      "before": null,
+      "after": "8f6b4782597645cd520b2a00549b8cb1c2f7bd8bcd073e105e6b293498e43fb5"
+    },
+    {
+      "path": "analysis_options.yaml",
+      "before": null,
+      "after": "5f04cc40848ed001a881aa89ec541e8eb29c02efc95efa88cb0e1c1598d96778"
+    },
+    {
+      "path": "backend/functions/academy_calendar_sync_logic.cjs",
+      "before": "0286fc2750b6a4f5e117f1e6ab205f5434b237b7cc60b4eaca72c93433a30c53",
+      "after": "6b0bdf252bef60126a7ac89be1ec6b6af669f56ee19e0509116c629c676c0bb3"
+    },
+    {
+      "path": "backend/functions/academy_competency_cohort_logic.cjs",
+      "before": "f73ce53f272cd932656910cf673bb1d18ab7c677238116f617f2e78e7b5fdbd2",
+      "after": "b2db2a0be38e6ac7ff3fcb5ce7604bc34e79bf5557d486c3d287718001883ec8"
+    },
+    {
+      "path": "backend/functions/academy_curriculum_import_logic.cjs",
+      "before": "2d27ba0dfc49e0d4efcfd28c6dbf08a51487dfc5a7f38e133e34bbaf252d0764",
+      "after": "2b184af644abe057e8d42d3ac615ed49c0c78b98b446c4d2cfdda830886e296e"
+    },
+    {
+      "path": "backend/functions/academy_exam_lifecycle.cjs",
+      "before": "d2947cc60c664d5436fbac63aedf2b0d2cd32a7d101b7b305808223b8138b027",
+      "after": "71183261b262a5062929538458cd7093870eabdb605c6e2fc69dc1d94e5abbff"
+    },
+    {
+      "path": "backend/functions/academy_exam_quality.cjs",
+      "before": "f477ae532845bd025c02b8812c87c9f998f94f8538a4c7025800cc1232825311",
+      "after": "21f3120431121ae12ee0ae713b825a6408d5f0f9db0a2c693a84385cf1f83617"
+    },
+    {
+      "path": "backend/functions/academy_foundation_config_transaction.cjs",
+      "before": null,
+      "after": "8164d3579038dc2a3173637365b3391dc0d1eaf1350b10c2724a820cbad023bc"
+    },
+    {
+      "path": "backend/functions/academy_foundation_operations.cjs",
+      "before": "771850d39bbe2a92357db232e0a85f34a8c4cad1e0e9f634c8b4c46ccd917271",
+      "after": "9abdccd19454572bc18f1fe992d56f2c141d813dad48b1df928a217e78bcf573"
+    },
+    {
+      "path": "backend/functions/academy_foundation_operations_logic.cjs",
+      "before": "dde6b8bee16af899531bdd257898b821257d035718a5c20b5990cb7a94eca0da",
+      "after": "c3b0ebb02f832d29bb5333d41de35568bdab975990a0b25315a137f3ee8c952c"
+    },
+    {
+      "path": "backend/functions/academy_learning_hall_assistant_logic.cjs",
+      "before": "2537195a258627f2f0c68a46335c984cd5fb36394e243d41c4d1aed2241e442c",
+      "after": "37e745ff05ec5509dfedf06672f8a93f99684326045f562d5c620ff13aa7f134"
+    },
+    {
+      "path": "backend/functions/academy_learning_hall_assistant_transaction.cjs",
+      "before": "7b312ba837c0fedba3177353d9583d71d365d0e53a683327d3575da5c8c1741f",
+      "after": "01367b2290cad5b0a6596ff7f3bc937fdf4695bf68b9f54cb704fc41750d3a51"
+    },
+    {
+      "path": "backend/functions/academy_learning_hall_discussion_logic.cjs",
+      "before": "04a22a7016aece7bcc2d639f0ffe9584f0ceee14a351ea8cb9ac3a80c1a44f32",
+      "after": "aa9d96387bdaff782c19ace74226896af343e5bf9f420847a35fb28a73c41f99"
+    },
+    {
+      "path": "backend/functions/academy_learning_hall_discussion_transaction.cjs",
+      "before": "3fcde8d9e9b17af99aaec643e40e42bd192803517747054a0032fd78393fb8f1",
+      "after": "8d67e0bf37eb73c3f29f6ee741ba9fbd56362c5a55432bb56c2415e913e191ff"
+    },
+    {
+      "path": "backend/functions/knowledge_snapshot_logic.cjs",
+      "before": "b00d4521bc933cd85093877d5c5474d3104896109592de2ad98db5f2509e6265",
+      "after": "2563d85a75c997f423034e72fb5bf38be6765f2e17fd63f47f23db71ac8debb7"
+    },
+    {
+      "path": "backend/functions/lab_institution_logic.cjs",
+      "before": "a88730eef773607891f04d5c85eec36fcbbab5bcc567b6f7e8c1069c6a5ffe70",
+      "after": "0a69eff7575e5037403a5f5e8b6e6daaaa198824368a31d0a8b0b61b95fe8fd2"
+    },
+    {
+      "path": "backend/test/academy_exam_lifecycle.test.cjs",
+      "before": "b5ea7746d275f6deedaa67e21e051b7a530ee17bc89509f8975384566d44bfc3",
+      "after": "56546f0fb4012cf0e0968115fcbf63072fa32822aaa76fbb1e197328d82b8114"
+    },
+    {
+      "path": "backend/test/academy_learning_hall_v664.test.cjs",
+      "before": "a449f86d4eae8869963ecb2db3309d33d4b4880cea086825a1528a446c7ef799",
+      "after": "fe29f26c345336785b3b317cc422d1af9be7ae5e7605ce316a9e2699fc7ce04f"
+    },
+    {
+      "path": "backend/test/cross_phase_v6145.test.cjs",
+      "before": null,
+      "after": "ee9d58209d932b0cf1ff48fca72688a0b3473346f60a0b9c89f155a79d08931f"
+    },
+    {
+      "path": "backend/test/phase_9_10_v6147.test.cjs",
+      "before": null,
+      "after": "33a5a87a241e1e4b7760ad732ef176ec687ae2f4b49450875bf0a8a10b86410c"
+    },
+    {
+      "path": "lib/features/academy/learning_hall_assistant_screen.dart",
+      "before": "6b106b9d6d3c450e0681b6bfa5a39ce06c942afbae2d8ca014e2d82343fe5c45",
+      "after": "c46d7d4ef41b83eb7963c6aa986971fa2eba0d77be55b7a5aaec1a1e5773d9f9"
+    },
+    {
+      "path": "lib/features/academy/learning_hall_community_screen.dart",
+      "before": "1f1f2a1e3408368bd89fc519f7434541281794952b797ebf432c581d3b21c51f",
+      "after": "2441dc65e2d162aa57b0682dd643f85c07298d8deaa624d07250848db28c448e"
+    },
+    {
+      "path": "lib/features/administration/foundation_operations_console.dart",
+      "before": "c83b0092394df74f388c4e162b1d21ab57bc8464f25026c14cff4a2ceb4ac31e",
+      "after": "22bd1fc87628481494a22c6184c5eac5176433c7bf3c601930543344b1483437"
+    },
+    {
+      "path": "lib/features/assessments/exam_quality_card.dart",
+      "before": "ae2b2981b80636559088b949dca1a22f12d32411263004bec17f188868fad19b",
+      "after": "a0de2e848a01882dff44b7d5a151a1111277a5aff7e51dccf093808b83327e87"
+    },
+    {
+      "path": "pubspec.yaml",
+      "before": "b71b0c07d918e8987c7256c2d6ca4789c29f80f94a50c33c496a2e567eab2fc6",
+      "after": "9bc31612f34d579a3952329ff100b1a0501766a16e360cbddaac656493631515"
+    }
+  ],
+  "tests": {
+    "full_pass": 1484,
+    "focused_pass": 30,
+    "flutter_verified": false,
+    "firebase_live_verified": false
+  }
+}

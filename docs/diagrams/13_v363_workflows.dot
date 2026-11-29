@@ -1,0 +1,15 @@
+digraph WorkflowV363 {
+  graph [label="V3.63  |  VALIDATED WRITE + RECOVERY PATH", labelloc=t, fontsize=23, fontname="DejaVu Sans", bgcolor="#fbfcff", pad="0.45", ranksep=0.7, nodesep=0.45, splines=ortho];
+  node [shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="white", fontname="DejaVu Sans", fontsize=13, margin="0.25,0.2"];
+  edge [color="#6B7280", penwidth=1.5, arrowsize=0.7];
+  user [label="User action\nCreate / Edit", fillcolor="#DBEAFE", color="#2563EB"];
+  domain [label="Domain validation\nKnowledge / Calendar", fillcolor="#DCFCE7", color="#16A34A"];
+  conflict [label="Conflict inspection\nCalendar: next 90 days", fillcolor="#FEF3C7", color="#D97706"];
+  cass [label="Compare-and-save\nLocalStore.writeRecordsBatch\nexpectedRaw CAS", fillcolor="#EDE9FE", color="#7C3AED"];
+  result [label="Reactive UI updates\nHome / Search / Reports", fillcolor="#E0F2FE", color="#0284C7"];
+  error [label="Safe failure\nNo silent data overwrite\nReload and retry", fillcolor="#FEE2E2", color="#DC2626"];
+  backup [label="Backup / Restore\nSchema validation before merge", fillcolor="#F1F5F9", color="#64748B"];
+  user -> domain -> conflict -> cass -> result -> backup;
+  domain -> error;
+  cass -> error;
+}

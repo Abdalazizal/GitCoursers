@@ -1,0 +1,12 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const {database}=require('./helpers/administrative_registry_db.cjs'),L=require('../functions/knowledge_collaboration_logic.cjs'),T=require('../functions/knowledge_sync_transactions.cjs'),P=require('../functions/knowledge_collaboration_preview.cjs'),A=require('../functions/knowledge_share_preview_approval.cjs');
+const path='knowledge_collaboration/doc',base=L.create({recipient:'b',role:'edit',title:'t',markdown:'a\nb\nc'},'a');
+const input={id:'doc',title:'t',markdown:'a\nb\nC',expectedRevision:1};
+function fixture(){const f=database({[path]:base});const ref=f.db.collection('knowledge_collaboration').doc('doc');const args={db:f.db,ref,uid:'b',data:input,timestamp:()=>123};return {...f,preview:()=>P.preview(args),commit:(approval,extra={})=>A.commit({...args,...extra,data:{...input,approval,...extra.data}}),edit:(markdown,expectedRevision)=>T.editShare({...args,uid:'a',data:{title:'t',markdown,expectedRevision}})};}
+test('preview approval commits exactly the observed non-overlapping merge',async()=>{const f=fixture();await f.edit('A\nb\nc',1);const p=await f.preview();a.equal(p.proposed.markdown,'A\nb\nC');a.equal((await f.commit(p.approval)).markdown,p.proposed.markdown);a.equal(f.rows.get(path).revision,3);});
+test('preview approval fails after a newer remote revision, preserves original',async()=>{const f=fixture();const p=await f.preview();await f.edit('A\nb\nc',1);const before=structuredClone(f.rows);await a.rejects(f.commit(p.approval),/conflict/);a.deepEqual(f.rows,before);});
+test('approval cannot be reused for another actor or changed local text',async()=>{const f=fixture();const p=await f.preview();await a.rejects(f.commit(p.approval,{uid:'a'}),/conflict/);await a.rejects(f.commit(p.approval,{data:{markdown:'different'}}),/conflict/);a.equal(f.rows.size,1);});
+test('permission revoked before approval denies write',async()=>{const f=fixture();const p=await f.preview();f.rows.set(path,{...base,role:'read'});await a.rejects(f.commit(p.approval),/denied/);a.equal(f.rows.size,1);});
+test('late live session check denies write',async()=>{const f=fixture();const p=await f.preview();await a.rejects(f.commit(p.approval,{verifyActor:async()=>{throw Error('denied');}}),/denied/);a.equal(f.rows.size,1);});
+test('malformed approval and foreign document rejected',async()=>{const f=fixture();await a.rejects(f.commit('bad'),/invalid/);const p=await f.preview();await a.rejects(f.commit(p.approval,{data:{id:'different'}}),/invalid/);});

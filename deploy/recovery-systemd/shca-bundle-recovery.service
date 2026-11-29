@@ -1,0 +1,23 @@
+[Unit]
+Description=SHCA verified academic and media backup cycle
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=shca-backup
+Group=shca-backup
+WorkingDirectory=/opt/shca/backend
+EnvironmentFile=/etc/shca/bundle-cycle.env
+LoadCredential=bundle-academic:/etc/shca/secrets/bundle-academic
+LoadCredential=bundle-media:/etc/shca/secrets/bundle-media
+ExecStart=/usr/bin/env node /opt/shca/backend/scripts/recovery-service/entry.cjs run /etc/shca/bundle-cycle.json /etc/shca/bundle-cycle.approval /var/lib/shca-recovery
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictSUIDSGID=true
+ReadWritePaths=/var/lib/shca-recovery
+TimeoutStartSec=2h

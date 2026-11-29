@@ -1,0 +1,72 @@
+{
+  "release": "6.155.0+361",
+  "base": "Smart_Horizons_V6_154_Unified_Full_Source.zip",
+  "base_sha256": "60bb6fc3a6aabbef9d5052739d28e6ad327d5d7ed7c5bf0f3c5b81ff447f1777",
+  "base_count": 4836,
+  "modified": [
+    {
+      "path": "backend/functions/academy_foundation_auto_escalation.cjs",
+      "before": "0d50ced610be5fc26ff7df6b4872c8e5851cc5c4150c4800790eefdea4420da2",
+      "after": "dfae9f4803211a40461b50e87cd62d735be78250fca4d51b55760161a8706b69"
+    },
+    {
+      "path": "backend/functions/academy_foundation_incident_logic.cjs",
+      "before": "da944e679adac4e4ca48775db696e9a56bb6d510c3a12c04a5c0b92c25f782b8",
+      "after": "7da814d367a8723c561c5384156864413ec760102fe57508c026e33fc1739f82"
+    },
+    {
+      "path": "backend/functions/academy_foundation_incident_transaction.cjs",
+      "before": "7ccb94d25ddb0fb8f02dc00c9471488a7ae67c5b4cc8a322fe78d6e47bfb9f6b",
+      "after": "a99cdf792c4782f33bb7f20ba24cb41b599466699b47ce616d0f46e2419f6841"
+    },
+    {
+      "path": "backend/functions/academy_foundation_operations.cjs",
+      "before": "9514aa1fb8e05c73da7951e155ac7b61316643160913b659be152344f3c18d40",
+      "after": "6d502d8e1600548b2813d27dcb3370423e100aea613a029ebb31ed2e30756a24"
+    },
+    {
+      "path": "firestore.rules",
+      "before": "0dbb4f3bb987a5d18469eb78916db997c1a2074571ae5a719d65612bd042e5c6",
+      "after": "379828aa9bbf4838f81224ed18d620c54f364e679944e26ac2f6d9620b1fd730"
+    },
+    {
+      "path": "lib/core/academy/academy_course_progress_cloud.dart",
+      "before": "d6e92e61043f8d02ced0de28f0c6b5ff42bef27bfb38275a548a96125e460058",
+      "after": "3d0e3463708996c754b9d90512461799cfd365482e94bffaef9f148ad762a42c"
+    },
+    {
+      "path": "lib/features/academy/academy_course_progress_screen.dart",
+      "before": "4dc141875a39c425901ffec8213120680417738d3cfb6ba3f15cddef781d142b",
+      "after": "2ba711f7127ffbc452e19b7091d1b15b89377177ff20cf27399100898f747b26"
+    },
+    {
+      "path": "lib/features/administration/foundation_incidents_screen.dart",
+      "before": "4b41623133499f8149d41d66653e497bb181c9787f83ed98e76037758085c2a4",
+      "after": "30dd1aa7aaee68cb449448fc295fd93ad1d5916b05dc8e3c5a8bc431cbc30a6b"
+    },
+    {
+      "path": "pubspec.yaml",
+      "before": "a5043c07e016b3318788b17bc507a844c95b624f5ac0d95f05071b14c1c3f299",
+      "after": "1f18b0f540663b2e8f9a00ce3907a14ec6b3784ba43215d3e535e50c77ddac43"
+    }
+  ],
+  "added": [
+    "backend/functions/academy_foundation_incident_notifications.cjs",
+    "backend/test/phase_9_10_v6155.test.cjs",
+    "lib/features/administration/foundation_incident_inbox_screen.dart",
+    "test/v6155_recommendation_complete_counts_test.dart",
+    "docs/merge_history/v6155_replaced_originals.zip",
+    "docs/merge_history/v6155_manifest.json",
+    "V6_155_ENGINEERING_REPORT_AR.md",
+    "docs/verification/v6_155/backend_tests.log",
+    "docs/verification/v6_155/backend_check.log",
+    "docs/verification/v6_155/focused_tests.log"
+  ],
+  "deleted": [],
+  "tests": {
+    "passed": 1547,
+    "failed": 0,
+    "syntax_files": 265
+  },
+  "backup": "docs/merge_history/v6155_replaced_originals.zip"
+}

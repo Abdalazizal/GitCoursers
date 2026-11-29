@@ -1,0 +1,31 @@
+﻿position,module_id,section,module,v373_status,new_evidence,accepted
+31,section_04_item_04,استوديو الملخصات,مقتطفات الأكواد,IMPLEMENTATION_STARTED_NOT_ACCEPTED,lib/core/knowledge/code_snippets.dart;lib/features/knowledge/knowledge_studio_screen.dart;test/code_snippets_v373_test.dart,NO
+32,section_04_item_05,استوديو الملخصات,الوسوم,NOT_STARTED_IN_THIS_DELIVERY,,NO
+33,section_04_item_06,استوديو الملخصات,المجلدات,NOT_STARTED_IN_THIS_DELIVERY,,NO
+34,section_04_item_07,استوديو الملخصات,البحث,NOT_STARTED_IN_THIS_DELIVERY,,NO
+35,section_04_item_08,استوديو الملخصات,المشاركة,NOT_STARTED_IN_THIS_DELIVERY,,NO
+36,section_04_item_09,استوديو الملخصات,الإصدارات,NOT_STARTED_IN_THIS_DELIVERY,,NO
+37,section_04_item_10,استوديو الملخصات,التصدير,NOT_STARTED_IN_THIS_DELIVERY,,NO
+38,section_05_item_01,المختبرات,محرر الأكواد,NOT_STARTED_IN_THIS_DELIVERY,,NO
+39,section_05_item_02,المختبرات,مختبر الشبكات,NOT_STARTED_IN_THIS_DELIVERY,,NO
+40,section_05_item_03,المختبرات,محاكي الطرفية,NOT_STARTED_IN_THIS_DELIVERY,,NO
+41,section_05_item_04,المختبرات,التحديات,NOT_STARTED_IN_THIS_DELIVERY,,NO
+42,section_05_item_05,المختبرات,خطوات التدريب,NOT_STARTED_IN_THIS_DELIVERY,,NO
+43,section_05_item_06,المختبرات,رفع الحلول,NOT_STARTED_IN_THIS_DELIVERY,,NO
+44,section_05_item_07,المختبرات,تقييم المشاريع,NOT_STARTED_IN_THIS_DELIVERY,,NO
+45,section_05_item_08,المختبرات,سجل المحاولات,NOT_STARTED_IN_THIS_DELIVERY,,NO
+46,section_06_item_01,الاختبارات,بنك الأسئلة,NOT_STARTED_IN_THIS_DELIVERY,,NO
+47,section_06_item_02,الاختبارات,الاختبارات القصيرة,NOT_STARTED_IN_THIS_DELIVERY,,NO
+48,section_06_item_03,الاختبارات,الاختبارات النهائية,NOT_STARTED_IN_THIS_DELIVERY,,NO
+49,section_06_item_04,الاختبارات,الأسئلة العشوائية,NOT_STARTED_IN_THIS_DELIVERY,,NO
+50,section_06_item_05,الاختبارات,مستويات الصعوبة,NOT_STARTED_IN_THIS_DELIVERY,,NO
+51,section_06_item_06,الاختبارات,النتائج,NOT_STARTED_IN_THIS_DELIVERY,,NO
+52,section_06_item_07,الاختبارات,تحليل الأخطاء,NOT_STARTED_IN_THIS_DELIVERY,,NO
+53,section_06_item_08,الاختبارات,إعادة المحاولة,NOT_STARTED_IN_THIS_DELIVERY,,NO
+54,section_07_item_01,المكتبة,الكتب,NOT_STARTED_IN_THIS_DELIVERY,,NO
+55,section_07_item_02,المكتبة,الفيديوهات,NOT_STARTED_IN_THIS_DELIVERY,,NO
+56,section_07_item_03,المكتبة,الدورات المحفوظة,NOT_STARTED_IN_THIS_DELIVERY,,NO
+57,section_07_item_04,المكتبة,الملفات,NOT_STARTED_IN_THIS_DELIVERY,,NO
+58,section_07_item_05,المكتبة,المفضلة,NOT_STARTED_IN_THIS_DELIVERY,,NO
+59,section_07_item_06,المكتبة,التنزيلات,NOT_STARTED_IN_THIS_DELIVERY,,NO
+60,section_07_item_07,المكتبة,إدارة التخزين,NOT_STARTED_IN_THIS_DELIVERY,,NO

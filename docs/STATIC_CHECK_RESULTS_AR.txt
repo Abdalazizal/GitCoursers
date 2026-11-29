@@ -1,0 +1,13 @@
+Python structural checks (not Flutter tests)
+test_claims (__main__.SourceChecks.test_claims) ... ok
+test_matrix (__main__.SourceChecks.test_matrix) ... ok
+test_security_offline (__main__.SourceChecks.test_security_offline) ... ok
+test_source_structure (__main__.SourceChecks.test_source_structure) ... ok
+test_trace (__main__.SourceChecks.test_trace) ... ok
+test_ui (__main__.SourceChecks.test_ui) ... ok
+test_valid_zip_origins (__main__.SourceChecks.test_valid_zip_origins) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.018s
+
+OK

@@ -1,0 +1,6514 @@
+{
+  "schemaVersion": 1,
+  "source": "2026-11-14 enterprise requirements EXT-01..EXT-17",
+  "sections": [
+    {
+      "id": "section_16",
+      "title": "الإدارة المؤسسية",
+      "description": "إدارة المؤسسات والفروع والعزل والصلاحيات عبر بنية موثوقة.",
+      "icon": "people",
+      "color": "0D9488",
+      "secondaryColor": "0B1120",
+      "order": 15,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_16_item_01",
+          "sourceRequirementId": "EXT-01-01",
+          "title": "سجل المؤسسات",
+          "description": "إنشاء مؤسسة ذات هوية مستقلة ومحددات قانونية",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "organization_id",
+              "type": "text",
+              "label": "Organization id"
+            },
+            {
+              "key": "slug",
+              "type": "text",
+              "label": "Slug"
+            },
+            {
+              "key": "legal_name",
+              "type": "text",
+              "label": "Legal name"
+            },
+            {
+              "key": "display_name",
+              "type": "text",
+              "label": "Display name"
+            },
+            {
+              "key": "region",
+              "type": "text",
+              "label": "Region"
+            },
+            {
+              "key": "time_zone",
+              "type": "text",
+              "label": "Time zone"
+            },
+            {
+              "key": "status",
+              "type": "text",
+              "label": "Status"
+            },
+            {
+              "key": "owner_id",
+              "type": "text",
+              "label": "Owner id"
+            }
+          ],
+          "operations": [
+            "إنشاء",
+            "تفعيل",
+            "تعليق",
+            "دمج آمن",
+            "تصدير"
+          ],
+          "acceptance": "منع الوصول لمؤسسة أخرى حتى عند تعديل المعرّف في الطلب",
+          "policy": "سلطة مدير المنصة في إنشاء المؤسسة؛ لا تتيح التعليق محو بيانات الطلاب"
+        },
+        {
+          "id": "section_16_item_02",
+          "sourceRequirementId": "EXT-01-02",
+          "title": "شبكة الجامعات والمدارس والفروع",
+          "description": "إدارة الحرم والفروع والأقسام والمواقع الفعلية",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "campus_id",
+              "type": "text",
+              "label": "Campus id"
+            },
+            {
+              "key": "organization_id",
+              "type": "text",
+              "label": "Organization id"
+            },
+            {
+              "key": "parent_id",
+              "type": "text",
+              "label": "Parent id"
+            },
+            {
+              "key": "address",
+              "type": "text",
+              "label": "Address"
+            },
+            {
+              "key": "geo_zone",
+              "type": "text",
+              "label": "Geo zone"
+            },
+            {
+              "key": "manager_id",
+              "type": "text",
+              "label": "Manager id"
+            },
+            {
+              "key": "active",
+              "type": "boolean",
+              "label": "Active"
+            }
+          ],
+          "operations": [
+            "شجرة",
+            "نقل",
+            "إغلاق",
+            "تفويض"
+          ],
+          "acceptance": "إغلاق فرع يحافظ على السجلات ويمنع تسجيل طلاب جديد",
+          "policy": "لا تسمح بفروع يتيمة أو حلقات شجرة"
+        },
+        {
+          "id": "section_16_item_03",
+          "sourceRequirementId": "EXT-01-03",
+          "title": "مجموعات الدراسة والفصول",
+          "description": "بناء فصل أو دفعة وتعيين معلم وعضويات",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "cohort_id",
+              "type": "text",
+              "label": "Cohort id"
+            },
+            {
+              "key": "course_id",
+              "type": "text",
+              "label": "Course id"
+            },
+            {
+              "key": "term_id",
+              "type": "text",
+              "label": "Term id"
+            },
+            {
+              "key": "roster",
+              "type": "text",
+              "label": "Roster"
+            },
+            {
+              "key": "capacity",
+              "type": "number",
+              "label": "Capacity"
+            },
+            {
+              "key": "waitlist",
+              "type": "text",
+              "label": "Waitlist"
+            }
+          ],
+          "operations": [
+            "دعوة",
+            "تسجيل",
+            "إزالة",
+            "تحويل"
+          ],
+          "acceptance": "النقل بين فصلين يحفظ الدرجات ويمنع ازدواج العضوية",
+          "policy": "تحقق سعة وموافقة وتاريخ ونطاق المؤسسة"
+        },
+        {
+          "id": "section_16_item_04",
+          "sourceRequirementId": "EXT-01-04",
+          "title": "الحدود والعزل البياني",
+          "description": "ضمان فصل البيانات والخدمات والبحث بين المؤسسات",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "tenant_id",
+              "type": "text",
+              "label": "Tenant id"
+            },
+            {
+              "key": "resource_id",
+              "type": "text",
+              "label": "Resource id"
+            },
+            {
+              "key": "policy_id",
+              "type": "text",
+              "label": "Policy id"
+            },
+            {
+              "key": "owner_id",
+              "type": "text",
+              "label": "Owner id"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "visibility",
+              "type": "text",
+              "label": "Visibility"
+            }
+          ],
+          "operations": [
+            "محاكاة سياسة",
+            "مراجعة خلاف",
+            "اختبار عزل"
+          ],
+          "acceptance": "الاستعلامات العابرة للمؤسسات لا تكشف حتى بيانات وصفية",
+          "policy": "رفض افتراضي وتفويض خادمي لكل مورد"
+        },
+        {
+          "id": "section_16_item_05",
+          "sourceRequirementId": "EXT-01-05",
+          "title": "النطاقات والعلامات البيضاء",
+          "description": "علامات ومواقع مؤسسات تختلف مع مركز إدارة واحد",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "custom_domain",
+              "type": "text",
+              "label": "Custom domain"
+            },
+            {
+              "key": "brand_id",
+              "type": "text",
+              "label": "Brand id"
+            },
+            {
+              "key": "certificate_state",
+              "type": "text",
+              "label": "Certificate state"
+            },
+            {
+              "key": "dns_status",
+              "type": "text",
+              "label": "Dns status"
+            },
+            {
+              "key": "locale",
+              "type": "text",
+              "label": "Locale"
+            }
+          ],
+          "operations": [
+            "تحقق DNS",
+            "معاينة",
+            "ربط",
+            "إلغاء"
+          ],
+          "acceptance": "فشل DNS لا يعطل نطاق الأكاديمية الأساسي",
+          "policy": "يمنع ربط نطاق لا يملكه العميل؛ شهادات صحيحة"
+        },
+        {
+          "id": "section_16_item_06",
+          "sourceRequirementId": "EXT-01-06",
+          "title": "كتالوج السياسات المؤسسية",
+          "description": "توزيع سياسات التعلم والخصوصية والأمان حسب المؤسسة",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "policy_id",
+              "type": "text",
+              "label": "Policy id"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "priority",
+              "type": "text",
+              "label": "Priority"
+            },
+            {
+              "key": "effective_at",
+              "type": "date",
+              "label": "Effective at"
+            },
+            {
+              "key": "author",
+              "type": "text",
+              "label": "Author"
+            }
+          ],
+          "operations": [
+            "إنشاء",
+            "مقارنة",
+            "معاينة أثر",
+            "اعتماد",
+            "إلغاء"
+          ],
+          "acceptance": "كل تعديل يذكر المستأثرين ويتاح rollback موثوق",
+          "policy": "لا تسمح سياسة أدنى بإلغاء حماية أعلى"
+        },
+        {
+          "id": "section_16_item_07",
+          "sourceRequirementId": "EXT-01-07",
+          "title": "حصص الاستخدام والموارد",
+          "description": "حدود تخزين ومستخدمين وذكاء وتدفقات لكل مؤسسة",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "quota_id",
+              "type": "text",
+              "label": "Quota id"
+            },
+            {
+              "key": "limit_type",
+              "type": "number",
+              "label": "Limit type"
+            },
+            {
+              "key": "period",
+              "type": "text",
+              "label": "Period"
+            },
+            {
+              "key": "soft_limit",
+              "type": "number",
+              "label": "Soft limit"
+            },
+            {
+              "key": "hard_limit",
+              "type": "number",
+              "label": "Hard limit"
+            },
+            {
+              "key": "consumed",
+              "type": "text",
+              "label": "Consumed"
+            }
+          ],
+          "operations": [
+            "تحذير",
+            "تعديل حد",
+            "شراء ترقية إن توفرت"
+          ],
+          "acceptance": "الاستهلاك المحسوب متسق ولا يسمح بتجاوز limit في التزامن",
+          "policy": "فصل quota عن تصريح الوصول؛ لا قطع مفاجئ للبيانات"
+        },
+        {
+          "id": "section_16_item_08",
+          "sourceRequirementId": "EXT-01-08",
+          "title": "بوابة مشرف المؤسسة",
+          "description": "إدارة مؤسسية مبنية على سياق الأدوار والفرع",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "operator_id",
+              "type": "text",
+              "label": "Operator id"
+            },
+            {
+              "key": "grant_id",
+              "type": "text",
+              "label": "Grant id"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "audit_ref",
+              "type": "text",
+              "label": "Audit ref"
+            },
+            {
+              "key": "delegation_expiry",
+              "type": "text",
+              "label": "Delegation expiry"
+            }
+          ],
+          "operations": [
+            "تفويض مؤقت",
+            "معاينة عضو",
+            "مراجعة موافقات"
+          ],
+          "acceptance": "تفويض منتهي الصلاحية لا يسمح بالتعديل أو الاطلاع",
+          "policy": "least privilege، إجراءات عالية الأثر تتطلب تحققًا إضافيًا"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_17",
+      "title": "هندسة المناهج والاعتماد",
+      "description": "نماذج الخطط والاعتماد الأكاديمي ومواءمة المخرجات.",
+      "icon": "school",
+      "color": "2563EB",
+      "secondaryColor": "0B1120",
+      "order": 16,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_17_item_01",
+          "sourceRequirementId": "EXT-02-01",
+          "title": "مصمم مخطط البرامج",
+          "description": "ربط أهداف البرامج بمقررات ومخرجات ومهارات",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "program_id",
+              "type": "text",
+              "label": "Program id"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            },
+            {
+              "key": "outcomes",
+              "type": "text",
+              "label": "Outcomes"
+            },
+            {
+              "key": "credits",
+              "type": "number",
+              "label": "Credits"
+            },
+            {
+              "key": "prerequisites",
+              "type": "text",
+              "label": "Prerequisites"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            }
+          ],
+          "operations": [
+            "شجرة سحب",
+            "مقارنة نسخ",
+            "مراجعة"
+          ],
+          "acceptance": "نشر برنامج يتحقق من كل مخرج واعتماد مصدره",
+          "policy": "حارس دورات الاعتماد ولا تنشر مسارات ناقصة"
+        },
+        {
+          "id": "section_17_item_02",
+          "sourceRequirementId": "EXT-02-02",
+          "title": "مصفوفة مواءمة المخرجات",
+          "description": "مقارنة هدف التعلم مع الدروس والأنشطة والاختبارات",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "outcome_id",
+              "type": "text",
+              "label": "Outcome id"
+            },
+            {
+              "key": "lesson_id",
+              "type": "text",
+              "label": "Lesson id"
+            },
+            {
+              "key": "assessment_id",
+              "type": "text",
+              "label": "Assessment id"
+            },
+            {
+              "key": "coverage_level",
+              "type": "text",
+              "label": "Coverage level"
+            },
+            {
+              "key": "evidence",
+              "type": "text",
+              "label": "Evidence"
+            }
+          ],
+          "operations": [
+            "تلوين فجوات",
+            "تصفية",
+            "إعادة ربط"
+          ],
+          "acceptance": "كشف هدف بلا تدريس أو بلا دليل تقييم",
+          "policy": "منع اعتماد كفاءة لا اختبار موثق لها"
+        },
+        {
+          "id": "section_17_item_03",
+          "sourceRequirementId": "EXT-02-03",
+          "title": "استوديو الاعتماد الأكاديمي",
+          "description": "إدارة نماذج ومعايير الاعتماد والمراجعة",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "standard_id",
+              "type": "text",
+              "label": "Standard id"
+            },
+            {
+              "key": "control_id",
+              "type": "text",
+              "label": "Control id"
+            },
+            {
+              "key": "evidence_uri",
+              "type": "text",
+              "label": "Evidence uri"
+            },
+            {
+              "key": "reviewer",
+              "type": "text",
+              "label": "Reviewer"
+            },
+            {
+              "key": "valid_until",
+              "type": "text",
+              "label": "Valid until"
+            }
+          ],
+          "operations": [
+            "إرفاق شاهد",
+            "تجديد",
+            "مراجعة",
+            "تقرير فجوات"
+          ],
+          "acceptance": "لا تظهر عبارة معتمد رسميًا دون وثيقة تحقق صالحة",
+          "policy": "تمييز الاعتماد الخارجي الفعلي من التقييم الداخلي"
+        },
+        {
+          "id": "section_17_item_04",
+          "sourceRequirementId": "EXT-02-04",
+          "title": "تخطيط الأعباء والساعات",
+          "description": "حساب حمل الدراسة والتدريس أسبوعيًا وفصليًا",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "workload_id",
+              "type": "text",
+              "label": "Workload id"
+            },
+            {
+              "key": "contact_hours",
+              "type": "number",
+              "label": "Contact hours"
+            },
+            {
+              "key": "credit_hours",
+              "type": "number",
+              "label": "Credit hours"
+            },
+            {
+              "key": "resource_type",
+              "type": "text",
+              "label": "Resource type"
+            },
+            {
+              "key": "term",
+              "type": "text",
+              "label": "Term"
+            }
+          ],
+          "operations": [
+            "حساب",
+            "إعادة توزيع",
+            "محاكاة سعة"
+          ],
+          "acceptance": "تعديل عبء يتحدث في الجداول والمقاييس دون ازدواج",
+          "policy": "تجنب التعارض والساعات غير المنطقية"
+        },
+        {
+          "id": "section_17_item_05",
+          "sourceRequirementId": "EXT-02-05",
+          "title": "قوالب المناهج القابلة للتركيب",
+          "description": "إعادة استخدام بنى مع مراجعة وفصل ملكية المحتوى",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "template_id",
+              "type": "text",
+              "label": "Template id"
+            },
+            {
+              "key": "license",
+              "type": "text",
+              "label": "License"
+            },
+            {
+              "key": "origin",
+              "type": "text",
+              "label": "Origin"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            },
+            {
+              "key": "dependencies",
+              "type": "text",
+              "label": "Dependencies"
+            }
+          ],
+          "operations": [
+            "نسخ",
+            "fork",
+            "تخصيص",
+            "دمج بإذن"
+          ],
+          "acceptance": "التخصيص لا يعدل القالب الأصلي",
+          "policy": "الترخيص والملكية يمنعان نشر النسخ غير المصرحة"
+        },
+        {
+          "id": "section_17_item_06",
+          "sourceRequirementId": "EXT-02-06",
+          "title": "سير مراجعة المحتوى",
+          "description": "مسودة ثم مراجعة علمية ثم اعتماد ونشر وتراجع",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "content_id",
+              "type": "text",
+              "label": "Content id"
+            },
+            {
+              "key": "revision",
+              "type": "number",
+              "label": "Revision"
+            },
+            {
+              "key": "review_state",
+              "type": "text",
+              "label": "Review state"
+            },
+            {
+              "key": "reviewer",
+              "type": "text",
+              "label": "Reviewer"
+            },
+            {
+              "key": "review_notes",
+              "type": "text",
+              "label": "Review notes"
+            }
+          ],
+          "operations": [
+            "إرسال",
+            "قبول",
+            "رفض",
+            "إرجاع",
+            "سحب"
+          ],
+          "acceptance": "المحتوى المرفوض لا يظهر للطلاب",
+          "policy": "لا يعتمد الكاتب عمله وحده عند اشتراط فصل الأدوار"
+        },
+        {
+          "id": "section_17_item_07",
+          "sourceRequirementId": "EXT-02-07",
+          "title": "خريطة الاعتماد المعرفي",
+          "description": "كشف حلقات التبعيات وبدائلها للأهداف",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "node_id",
+              "type": "text",
+              "label": "Node id"
+            },
+            {
+              "key": "dependency_id",
+              "type": "text",
+              "label": "Dependency id"
+            },
+            {
+              "key": "override_rule",
+              "type": "text",
+              "label": "Override rule"
+            },
+            {
+              "key": "graph_revision",
+              "type": "number",
+              "label": "Graph revision"
+            }
+          ],
+          "operations": [
+            "توصيل",
+            "حذف رابط",
+            "تجربة المسارات"
+          ],
+          "acceptance": "رفض أي مسار متطلب دائري قبل الحفظ",
+          "policy": "منع دورات الرسم وتوثيق أي استثناء"
+        },
+        {
+          "id": "section_17_item_08",
+          "sourceRequirementId": "EXT-02-08",
+          "title": "سجل حقوق المحتوى",
+          "description": "تدقيق نسب المحتوى وتراخيصه وتجديدها",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "license_id",
+              "type": "text",
+              "label": "License id"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            },
+            {
+              "key": "copyright_source",
+              "type": "text",
+              "label": "Copyright source"
+            },
+            {
+              "key": "permission_scope",
+              "type": "text",
+              "label": "Permission scope"
+            },
+            {
+              "key": "expiry",
+              "type": "text",
+              "label": "Expiry"
+            }
+          ],
+          "operations": [
+            "إضافة وثيقة",
+            "تحذير انتهاء",
+            "منع نشر"
+          ],
+          "acceptance": "انتهاء ترخيص يحجب التنزيل لا تاريخ التعلم",
+          "policy": "الحقوق والتراخيص مقدمة على تجربة المستخدم"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_18",
+      "title": "صناعة المحتوى التفاعلي",
+      "description": "إنتاج المحتوى متعدد الوسائط والتحرير والمراجعة.",
+      "icon": "video",
+      "color": "8B5CF6",
+      "secondaryColor": "0B1120",
+      "order": 17,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_18_item_01",
+          "sourceRequirementId": "EXT-03-01",
+          "title": "محرر درس متعدد الوسائط",
+          "description": "تحرير درس من كتل مستقلة مرتبة",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "lesson_id",
+              "type": "text",
+              "label": "Lesson id"
+            },
+            {
+              "key": "block_id",
+              "type": "text",
+              "label": "Block id"
+            },
+            {
+              "key": "type",
+              "type": "text",
+              "label": "Type"
+            },
+            {
+              "key": "locale",
+              "type": "text",
+              "label": "Locale"
+            },
+            {
+              "key": "order",
+              "type": "text",
+              "label": "Order"
+            },
+            {
+              "key": "revision",
+              "type": "number",
+              "label": "Revision"
+            }
+          ],
+          "operations": [
+            "إضافة كتلة",
+            "نقل",
+            "نسخ",
+            "معاينة"
+          ],
+          "acceptance": "يستعيد 20 تغييرا متتابعا بشكل صحيح",
+          "policy": "يحفظ دون فقد عند الانتقال؛ سياسة تعارض"
+        },
+        {
+          "id": "section_18_item_02",
+          "sourceRequirementId": "EXT-03-02",
+          "title": "منشئ التفاعل دون كود",
+          "description": "بناء سؤال ومطابقة وسحب وجدول تفاعلي",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "widget_id",
+              "type": "text",
+              "label": "Widget id"
+            },
+            {
+              "key": "template",
+              "type": "text",
+              "label": "Template"
+            },
+            {
+              "key": "input_schema",
+              "type": "text",
+              "label": "Input schema"
+            },
+            {
+              "key": "answer_schema",
+              "type": "text",
+              "label": "Answer schema"
+            },
+            {
+              "key": "scoring",
+              "type": "text",
+              "label": "Scoring"
+            }
+          ],
+          "operations": [
+            "تركيب",
+            "اختبار",
+            "تجربة كطالب"
+          ],
+          "acceptance": "نشاط تفاعلي يعمل ببيانات صحيحة ويرصد نتيجته",
+          "policy": "تحقق مدخلات ومخرجات بلا تنفيذ شيفرة عشوائية"
+        },
+        {
+          "id": "section_18_item_03",
+          "sourceRequirementId": "EXT-03-03",
+          "title": "محرر المعادلات والرسوم",
+          "description": "تحرير معادلات ووحدات ورسوم علمية قابلة للقياس",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "equation_id",
+              "type": "text",
+              "label": "Equation id"
+            },
+            {
+              "key": "latex",
+              "type": "text",
+              "label": "Latex"
+            },
+            {
+              "key": "units",
+              "type": "text",
+              "label": "Units"
+            },
+            {
+              "key": "plot_spec",
+              "type": "text",
+              "label": "Plot spec"
+            },
+            {
+              "key": "parameters",
+              "type": "text",
+              "label": "Parameters"
+            }
+          ],
+          "operations": [
+            "عرض حي",
+            "تدقيق أبعاد",
+            "تصدير"
+          ],
+          "acceptance": "قيم رسم مستقلة تتطابق مع المعادلة الأصلية",
+          "policy": "لا يقبل معادلة غير قابلة للتفسير بوصفها محاكاة"
+        },
+        {
+          "id": "section_18_item_04",
+          "sourceRequirementId": "EXT-03-04",
+          "title": "استوديو الترجمة والترجمة النصية",
+          "description": "إنتاج نصوص ودبلجة مكتوبة بلغات متعددة",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "transcript_id",
+              "type": "text",
+              "label": "Transcript id"
+            },
+            {
+              "key": "segment_id",
+              "type": "text",
+              "label": "Segment id"
+            },
+            {
+              "key": "start_ms",
+              "type": "text",
+              "label": "Start ms"
+            },
+            {
+              "key": "end_ms",
+              "type": "text",
+              "label": "End ms"
+            },
+            {
+              "key": "locale",
+              "type": "text",
+              "label": "Locale"
+            },
+            {
+              "key": "speaker",
+              "type": "text",
+              "label": "Speaker"
+            }
+          ],
+          "operations": [
+            "تحرير توقيت",
+            "مراجعة",
+            "ترجمة"
+          ],
+          "acceptance": "لا يضيع توقيت المقاطع عند تبديل اللغة",
+          "policy": "حفظ المصدر الأصلي وتعريف المترجم الآلي"
+        },
+        {
+          "id": "section_18_item_05",
+          "sourceRequirementId": "EXT-03-05",
+          "title": "إنشاء حزم العمل دون اتصال",
+          "description": "تجميع محتوى مرخص للعمل المحلي بأحجام مضبوطة",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "bundle_id",
+              "type": "text",
+              "label": "Bundle id"
+            },
+            {
+              "key": "asset_id",
+              "type": "text",
+              "label": "Asset id"
+            },
+            {
+              "key": "checksum",
+              "type": "text",
+              "label": "Checksum"
+            },
+            {
+              "key": "size",
+              "type": "text",
+              "label": "Size"
+            },
+            {
+              "key": "license",
+              "type": "text",
+              "label": "License"
+            },
+            {
+              "key": "expiry",
+              "type": "text",
+              "label": "Expiry"
+            }
+          ],
+          "operations": [
+            "تقدير حجم",
+            "تنزيل",
+            "تحقق",
+            "حذف"
+          ],
+          "acceptance": "يتحقق من checksum قبل فتح الملف",
+          "policy": "قفل ملف غير مرخص أو متجاوز للحصة"
+        },
+        {
+          "id": "section_18_item_06",
+          "sourceRequirementId": "EXT-03-06",
+          "title": "عرض الطبقات والمستويات",
+          "description": "نسخ شرح تناسب عمر الطالب دون تشويه المرجع",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "variant_id",
+              "type": "text",
+              "label": "Variant id"
+            },
+            {
+              "key": "lesson_id",
+              "type": "text",
+              "label": "Lesson id"
+            },
+            {
+              "key": "reading_level",
+              "type": "text",
+              "label": "Reading level"
+            },
+            {
+              "key": "source_links",
+              "type": "text",
+              "label": "Source links"
+            },
+            {
+              "key": "review",
+              "type": "text",
+              "label": "Review"
+            }
+          ],
+          "operations": [
+            "تبديل مختصر/متوسط/عميق",
+            "مقارنة"
+          ],
+          "acceptance": "تبديل المستوى لا يغير الحقيقة العلمية",
+          "policy": "أي تلخيص مرتبط بمصدر، وتحذير عند نقص معادلة"
+        },
+        {
+          "id": "section_18_item_07",
+          "sourceRequirementId": "EXT-03-07",
+          "title": "مكتبة مكونات المعلم",
+          "description": "كتل ومخططات وقوالب يعاد استخدامها",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "component_id",
+              "type": "text",
+              "label": "Component id"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            },
+            {
+              "key": "dependencies",
+              "type": "text",
+              "label": "Dependencies"
+            }
+          ],
+          "operations": [
+            "نشر",
+            "نسخة خاصة",
+            "تحديث",
+            "تراجع"
+          ],
+          "acceptance": "درس قديم يعمل بعد تحديث المكون",
+          "policy": "إصدار جديد لا يكسر الدروس المنشورة تلقائيًا"
+        },
+        {
+          "id": "section_18_item_08",
+          "sourceRequirementId": "EXT-03-08",
+          "title": "فاحص جودة الدرس",
+          "description": "كشف الصور بلا وصف والتباين وسوء ارتباط الهدف",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "check_id",
+              "type": "text",
+              "label": "Check id"
+            },
+            {
+              "key": "lesson_revision",
+              "type": "number",
+              "label": "Lesson revision"
+            },
+            {
+              "key": "rule",
+              "type": "text",
+              "label": "Rule"
+            },
+            {
+              "key": "result",
+              "type": "text",
+              "label": "Result"
+            },
+            {
+              "key": "severity",
+              "type": "text",
+              "label": "Severity"
+            }
+          ],
+          "operations": [
+            "تشغيل تدقيق",
+            "عرض مكان الخطأ",
+            "إعادة فحص"
+          ],
+          "acceptance": "كل خطأ يقود إلى عنصر محدد قابل للإصلاح",
+          "policy": "يُمنع النشر فقط للأخطاء الإلزامية"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_19",
+      "title": "التعلم التكيفي",
+      "description": "ملفات التعلم والتشخيص والمسارات الفردية القائمة على الأدلة.",
+      "icon": "brain",
+      "color": "0F766E",
+      "secondaryColor": "0B1120",
+      "order": 18,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_19_item_01",
+          "sourceRequirementId": "EXT-04-01",
+          "title": "بروفايل التعلم التكيفي",
+          "description": "حفظ أدلة تعلم قابلة لتفسير مصادرها",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "learner_id",
+              "type": "text",
+              "label": "Learner id"
+            },
+            {
+              "key": "skill_id",
+              "type": "text",
+              "label": "Skill id"
+            },
+            {
+              "key": "evidence_id",
+              "type": "text",
+              "label": "Evidence id"
+            },
+            {
+              "key": "observed_at",
+              "type": "date",
+              "label": "Observed at"
+            },
+            {
+              "key": "confidence",
+              "type": "text",
+              "label": "Confidence"
+            }
+          ],
+          "operations": [
+            "استعراض",
+            "تصحيح",
+            "إخفاء"
+          ],
+          "acceptance": "كل درجة إتقان تعيد المستخدم إلى دليلها",
+          "policy": "لا تستنتج القدرة من الجنس أو المنطقة أو المعلومات الحساسة"
+        },
+        {
+          "id": "section_19_item_02",
+          "sourceRequirementId": "EXT-04-02",
+          "title": "التشخيص الأولي",
+          "description": "أسئلة تمهيدية تحدد فجوات التعليم دون وصم",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "diagnostic_id",
+              "type": "text",
+              "label": "Diagnostic id"
+            },
+            {
+              "key": "objective_id",
+              "type": "text",
+              "label": "Objective id"
+            },
+            {
+              "key": "question_set",
+              "type": "text",
+              "label": "Question set"
+            },
+            {
+              "key": "accommodation",
+              "type": "text",
+              "label": "Accommodation"
+            }
+          ],
+          "operations": [
+            "بدء",
+            "تخطي بعذر",
+            "استئناف"
+          ],
+          "acceptance": "خطأ تشخيص لا يمنع الوصول للمقرر",
+          "policy": "النتائج للتوجيه لا عقوبة تلقائية"
+        },
+        {
+          "id": "section_19_item_03",
+          "sourceRequirementId": "EXT-04-03",
+          "title": "مخطط المسار الشخصي",
+          "description": "اختيار وحدات حسب الهدف والوقت والمستوى",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "plan_id",
+              "type": "text",
+              "label": "Plan id"
+            },
+            {
+              "key": "learner_id",
+              "type": "text",
+              "label": "Learner id"
+            },
+            {
+              "key": "goals",
+              "type": "text",
+              "label": "Goals"
+            },
+            {
+              "key": "weekly_minutes",
+              "type": "text",
+              "label": "Weekly minutes"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            }
+          ],
+          "operations": [
+            "إنشاء",
+            "تعديل",
+            "تثبيت هدف",
+            "إلغاء"
+          ],
+          "acceptance": "الخطة تحترم المتطلبات والوقت الفعلي",
+          "policy": "تعليل كل توصية؛ الموافقة البشرية عند حساسية التوجيه"
+        },
+        {
+          "id": "section_19_item_04",
+          "sourceRequirementId": "EXT-04-04",
+          "title": "تكرار متباعد قابل للضبط",
+          "description": "تحديد مواعيد مراجعة تعتمد استرجاع المعلومات",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "card_id",
+              "type": "text",
+              "label": "Card id"
+            },
+            {
+              "key": "due_at",
+              "type": "date",
+              "label": "Due at"
+            },
+            {
+              "key": "last_grade",
+              "type": "text",
+              "label": "Last grade"
+            },
+            {
+              "key": "schedule_policy",
+              "type": "text",
+              "label": "Schedule policy"
+            },
+            {
+              "key": "deck_id",
+              "type": "text",
+              "label": "Deck id"
+            }
+          ],
+          "operations": [
+            "مراجعة",
+            "إعادة جدولة",
+            "إيقاف"
+          ],
+          "acceptance": "الجدول لا يفقد بطاقة عند عبور منطقة زمنية",
+          "policy": "لا ترسل تنبيها في وقت الهدوء"
+        },
+        {
+          "id": "section_19_item_05",
+          "sourceRequirementId": "EXT-04-05",
+          "title": "محرك تدخل المعلم",
+          "description": "عرض مؤشرات تعثر مع اقتراح دعم لا تصنيف شخصي",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "intervention_id",
+              "type": "text",
+              "label": "Intervention id"
+            },
+            {
+              "key": "trigger",
+              "type": "text",
+              "label": "Trigger"
+            },
+            {
+              "key": "evidence",
+              "type": "text",
+              "label": "Evidence"
+            },
+            {
+              "key": "teacher",
+              "type": "text",
+              "label": "Teacher"
+            },
+            {
+              "key": "action",
+              "type": "text",
+              "label": "Action"
+            },
+            {
+              "key": "state",
+              "type": "text",
+              "label": "State"
+            }
+          ],
+          "operations": [
+            "مراجعة",
+            "تواصل",
+            "تأجيل",
+            "إغلاق"
+          ],
+          "acceptance": "إنذار كاذب يمكن الاعتراض عليه وتوثيق إغلاقه",
+          "policy": "المدرس يرى طلابه فقط، لا استنتاجات تشخيصية"
+        },
+        {
+          "id": "section_19_item_06",
+          "sourceRequirementId": "EXT-04-06",
+          "title": "الاختيار التكيفي للأسئلة",
+          "description": "موازنة صعوبة السؤال وتغطية المخرجات",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "selector_id",
+              "type": "text",
+              "label": "Selector id"
+            },
+            {
+              "key": "item_bank",
+              "type": "text",
+              "label": "Item bank"
+            },
+            {
+              "key": "competencies",
+              "type": "text",
+              "label": "Competencies"
+            },
+            {
+              "key": "rule",
+              "type": "text",
+              "label": "Rule"
+            },
+            {
+              "key": "exposure_cap",
+              "type": "text",
+              "label": "Exposure cap"
+            }
+          ],
+          "operations": [
+            "تجريب",
+            "مراجعة",
+            "نشر سياسة"
+          ],
+          "acceptance": "نتيجة الاختيار قابلة لإعادة البناء بنفس seed",
+          "policy": "يمنع كشف بنك الأسئلة أو الاستغلال التكراري"
+        },
+        {
+          "id": "section_19_item_07",
+          "sourceRequirementId": "EXT-04-07",
+          "title": "تفسير التوصيات",
+          "description": "شرح سبب اقتراح درس أو تمرين بدليل مفيد",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "reason_id",
+              "type": "text",
+              "label": "Reason id"
+            },
+            {
+              "key": "source_event",
+              "type": "text",
+              "label": "Source event"
+            },
+            {
+              "key": "effect",
+              "type": "text",
+              "label": "Effect"
+            },
+            {
+              "key": "alternatives",
+              "type": "text",
+              "label": "Alternatives"
+            },
+            {
+              "key": "updated_at",
+              "type": "date",
+              "label": "Updated at"
+            }
+          ],
+          "operations": [
+            "عرض مصادر",
+            "رفض",
+            "تعديل تفضيل"
+          ],
+          "acceptance": "رفض توصية يغير سياسة التفضيلات المسموح بها",
+          "policy": "لا يدعي فهم الطالب النفسي أو يختلق أسبابًا"
+        },
+        {
+          "id": "section_19_item_08",
+          "sourceRequirementId": "EXT-04-08",
+          "title": "تقييم إنصاف التخصيص",
+          "description": "فحص تحيزات قرارات التوجيه والنجاح",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "evaluation_id",
+              "type": "text",
+              "label": "Evaluation id"
+            },
+            {
+              "key": "metric",
+              "type": "text",
+              "label": "Metric"
+            },
+            {
+              "key": "cohort",
+              "type": "text",
+              "label": "Cohort"
+            },
+            {
+              "key": "population_size",
+              "type": "text",
+              "label": "Population size"
+            },
+            {
+              "key": "reviewer",
+              "type": "text",
+              "label": "Reviewer"
+            }
+          ],
+          "operations": [
+            "اختبار انحراف",
+            "عينة مراجعة",
+            "تصحيح"
+          ],
+          "acceptance": "لا تُفعّل سياسة تكيف تفشل اختبار إنصاف محدد",
+          "policy": "حماية البيانات وعدم استنتاج فئات حساسة"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_20",
+      "title": "هندسة الذكاء الاصطناعي",
+      "description": "حوكمة الذكاء المساعد وتقييم الجودة وحماية الخصوصية.",
+      "icon": "robot",
+      "color": "0284C7",
+      "secondaryColor": "0B1120",
+      "order": 19,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_20_item_01",
+          "sourceRequirementId": "EXT-05-01",
+          "title": "بوابة نماذج الذكاء",
+          "description": "عزل API keys وتوجيه الطلبات حسب النوع والتكلفة",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "request_id",
+              "type": "text",
+              "label": "Request id"
+            },
+            {
+              "key": "tenant_id",
+              "type": "text",
+              "label": "Tenant id"
+            },
+            {
+              "key": "provider",
+              "type": "text",
+              "label": "Provider"
+            },
+            {
+              "key": "model",
+              "type": "text",
+              "label": "Model"
+            },
+            {
+              "key": "policy_id",
+              "type": "text",
+              "label": "Policy id"
+            },
+            {
+              "key": "token_budget",
+              "type": "number",
+              "label": "Token budget"
+            }
+          ],
+          "operations": [
+            "تعطيل/تفعيل موفر",
+            "اختبار",
+            "إلغاء"
+          ],
+          "acceptance": "فشل موفر لا يفقد السياق ولا يسرب بيانات",
+          "policy": "المفاتيح بالخادم فقط؛ حدود استخدام وسياسة بيانات"
+        },
+        {
+          "id": "section_20_item_02",
+          "sourceRequirementId": "EXT-05-02",
+          "title": "سجل أوامر الذكاء وإصداراتها",
+          "description": "تطوير القوالب الإرشادية مع اختبارات نسخة",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "prompt_id",
+              "type": "text",
+              "label": "Prompt id"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            },
+            {
+              "key": "input_schema",
+              "type": "text",
+              "label": "Input schema"
+            },
+            {
+              "key": "output_schema",
+              "type": "text",
+              "label": "Output schema"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            }
+          ],
+          "operations": [
+            "تصميم",
+            "مقارنة",
+            "نشر",
+            "rollback"
+          ],
+          "acceptance": "إصدار معيب يمكن الرجوع عنه فوراً",
+          "policy": "مراجعة أمنية وتحقق schema وقواعد الأعمال"
+        },
+        {
+          "id": "section_20_item_03",
+          "sourceRequirementId": "EXT-05-03",
+          "title": "بحث المعرفة الموثقة RAG",
+          "description": "استرجاع نص مصدر بحقوقه وإرجاع استشهاد",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "index_id",
+              "type": "text",
+              "label": "Index id"
+            },
+            {
+              "key": "document_id",
+              "type": "text",
+              "label": "Document id"
+            },
+            {
+              "key": "chunk_id",
+              "type": "text",
+              "label": "Chunk id"
+            },
+            {
+              "key": "acl",
+              "type": "text",
+              "label": "Acl"
+            },
+            {
+              "key": "source_location",
+              "type": "text",
+              "label": "Source location"
+            }
+          ],
+          "operations": [
+            "فهرسة",
+            "تحديث",
+            "حذف",
+            "عرض مقتطفات"
+          ],
+          "acceptance": "سؤال عن ملف خاص لا يسترجع مقتطفًا لغير مالكه",
+          "policy": "ACL يطبق قبل الاسترجاع وبعده"
+        },
+        {
+          "id": "section_20_item_04",
+          "sourceRequirementId": "EXT-05-04",
+          "title": "مقياس صدق الإجابة",
+          "description": "قياس التزام التفسير بالمصدر وكشف الهلوسة",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "eval_id",
+              "type": "text",
+              "label": "Eval id"
+            },
+            {
+              "key": "case_id",
+              "type": "text",
+              "label": "Case id"
+            },
+            {
+              "key": "expected_citation",
+              "type": "text",
+              "label": "Expected citation"
+            },
+            {
+              "key": "score",
+              "type": "number",
+              "label": "Score"
+            },
+            {
+              "key": "reviewer",
+              "type": "text",
+              "label": "Reviewer"
+            }
+          ],
+          "operations": [
+            "تشغيل تقييم",
+            "مراجعة",
+            "مقارنة نسخ"
+          ],
+          "acceptance": "إجابة بلا مصدر توصف بأنها غير متحققة",
+          "policy": "الأرقام قياسات اختبار لا ادعاءات جودة عامة"
+        },
+        {
+          "id": "section_20_item_05",
+          "sourceRequirementId": "EXT-05-05",
+          "title": "معالجة المحتوى الحساس",
+          "description": "تفعيل ضوابط أعمار ومادة ومراجعة بشرية",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "safety_policy_id",
+              "type": "text",
+              "label": "Safety policy id"
+            },
+            {
+              "key": "age_band",
+              "type": "text",
+              "label": "Age band"
+            },
+            {
+              "key": "risk_tag",
+              "type": "text",
+              "label": "Risk tag"
+            },
+            {
+              "key": "action",
+              "type": "text",
+              "label": "Action"
+            },
+            {
+              "key": "review_log",
+              "type": "text",
+              "label": "Review log"
+            }
+          ],
+          "operations": [
+            "تصنيف",
+            "تحويل للمراجع",
+            "حظر نشر"
+          ],
+          "acceptance": "منع نشر محتوى عالي الخطر دون توقيع مختص",
+          "policy": "لا تشخيص طبي ولا إرشادات ضارة"
+        },
+        {
+          "id": "section_20_item_06",
+          "sourceRequirementId": "EXT-05-06",
+          "title": "مركز التحكم بالتكلفة",
+          "description": "متابعة token/tools usage وتحذيرات الميزانيات",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "budget_id",
+              "type": "number",
+              "label": "Budget id"
+            },
+            {
+              "key": "period",
+              "type": "text",
+              "label": "Period"
+            },
+            {
+              "key": "tenant_id",
+              "type": "text",
+              "label": "Tenant id"
+            },
+            {
+              "key": "spent",
+              "type": "text",
+              "label": "Spent"
+            },
+            {
+              "key": "cost_estimate",
+              "type": "number",
+              "label": "Cost estimate"
+            },
+            {
+              "key": "hard_cap",
+              "type": "text",
+              "label": "Hard cap"
+            }
+          ],
+          "operations": [
+            "تحديد سقف",
+            "تقارير",
+            "إنذار",
+            "إيقاف"
+          ],
+          "acceptance": "إيقاف الذكاء عند سقف التجربة دون تعطيل الدراسة",
+          "policy": "لا يتجاوز الطلب سقف المؤسسة بأعباء متزامنة"
+        },
+        {
+          "id": "section_20_item_07",
+          "sourceRequirementId": "EXT-05-07",
+          "title": "تتبع منشأ المحتوى المولد",
+          "description": "سجل المصدر والنموذج والمراجعة لإخراج جديد",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "artifact_id",
+              "type": "text",
+              "label": "Artifact id"
+            },
+            {
+              "key": "source_id",
+              "type": "text",
+              "label": "Source id"
+            },
+            {
+              "key": "model_version",
+              "type": "number",
+              "label": "Model version"
+            },
+            {
+              "key": "human_reviewer",
+              "type": "text",
+              "label": "Human reviewer"
+            },
+            {
+              "key": "license",
+              "type": "text",
+              "label": "License"
+            }
+          ],
+          "operations": [
+            "عرض منشأ",
+            "مقارنة",
+            "إعادة توليد بموافقة"
+          ],
+          "acceptance": "لا يمكن نشر مخرج آلي دون حقول اعتماد إلزامية",
+          "policy": "يظهر للمعلم ما صُنع آليًا بوضوح"
+        },
+        {
+          "id": "section_20_item_08",
+          "sourceRequirementId": "EXT-05-08",
+          "title": "المساعد متعدد القنوات",
+          "description": "دعم نص وصوت ومرفقات وإتاحة أدوات مؤسسية",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "conversation_id",
+              "type": "text",
+              "label": "Conversation id"
+            },
+            {
+              "key": "channel",
+              "type": "text",
+              "label": "Channel"
+            },
+            {
+              "key": "language",
+              "type": "text",
+              "label": "Language"
+            },
+            {
+              "key": "consent",
+              "type": "text",
+              "label": "Consent"
+            },
+            {
+              "key": "retention",
+              "type": "text",
+              "label": "Retention"
+            }
+          ],
+          "operations": [
+            "محادثة",
+            "تحويل إلى درس",
+            "كتم صوت",
+            "حذف"
+          ],
+          "acceptance": "زر إيقاف جلسة صوت يوقف التسجيل والمعالجة",
+          "policy": "تفعيل الصوت بخدمة متاحة؛ احترام الخصوصية"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_21",
+      "title": "النمذجة والمحاكاة المتقدمة",
+      "description": "النماذج والتجارب والقياسات بإرشادات سلامة.",
+      "icon": "lab",
+      "color": "D97706",
+      "secondaryColor": "0B1120",
+      "order": 20,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_21_item_01",
+          "sourceRequirementId": "EXT-06-01",
+          "title": "سجل النماذج العلمية",
+          "description": "كتالوج ModelSpec مع إصدار ومصدر وقيم اختبار",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "model_id",
+              "type": "text",
+              "label": "Model id"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            },
+            {
+              "key": "domain",
+              "type": "text",
+              "label": "Domain"
+            },
+            {
+              "key": "variables",
+              "type": "text",
+              "label": "Variables"
+            },
+            {
+              "key": "equations",
+              "type": "text",
+              "label": "Equations"
+            },
+            {
+              "key": "units",
+              "type": "text",
+              "label": "Units"
+            },
+            {
+              "key": "author",
+              "type": "text",
+              "label": "Author"
+            }
+          ],
+          "operations": [
+            "نسخ",
+            "مراجعة",
+            "نشر",
+            "تقاعد"
+          ],
+          "acceptance": "النموذج المرفوض لا يصل إلى الطلاب",
+          "policy": "يفصل محاكاة علمية عن رسم متحرك غير محسوب"
+        },
+        {
+          "id": "section_21_item_02",
+          "sourceRequirementId": "EXT-06-02",
+          "title": "محرر المتغيرات والمقابض",
+          "description": "تعريف sliders وحدود ومدى وخطوات وتفسير",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "variable_id",
+              "type": "text",
+              "label": "Variable id"
+            },
+            {
+              "key": "type",
+              "type": "text",
+              "label": "Type"
+            },
+            {
+              "key": "default",
+              "type": "text",
+              "label": "Default"
+            },
+            {
+              "key": "min",
+              "type": "text",
+              "label": "Min"
+            },
+            {
+              "key": "max",
+              "type": "text",
+              "label": "Max"
+            },
+            {
+              "key": "step",
+              "type": "text",
+              "label": "Step"
+            },
+            {
+              "key": "unit",
+              "type": "text",
+              "label": "Unit"
+            }
+          ],
+          "operations": [
+            "تحريك",
+            "إدخال مباشر",
+            "إعادة ضبط"
+          ],
+          "acceptance": "القيمة خارج المجال ترفض بشكل واضح",
+          "policy": "التأكد من min<=max واتساق الوحدات"
+        },
+        {
+          "id": "section_21_item_03",
+          "sourceRequirementId": "EXT-06-03",
+          "title": "محرك التجارب الحسابية",
+          "description": "تنفيذ محلي/خادمي آمن وحفظ قياسات",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "run_id",
+              "type": "text",
+              "label": "Run id"
+            },
+            {
+              "key": "model_version",
+              "type": "number",
+              "label": "Model version"
+            },
+            {
+              "key": "seed",
+              "type": "text",
+              "label": "Seed"
+            },
+            {
+              "key": "inputs",
+              "type": "text",
+              "label": "Inputs"
+            },
+            {
+              "key": "measurements",
+              "type": "text",
+              "label": "Measurements"
+            },
+            {
+              "key": "status",
+              "type": "text",
+              "label": "Status"
+            }
+          ],
+          "operations": [
+            "تشغيل",
+            "Pause",
+            "Step",
+            "Reset",
+            "حفظ"
+          ],
+          "acceptance": "إعادة التشغيل بنفس المدخلات والseed تعطي نتيجة متسقة",
+          "policy": "عزل الكود غير الموثوق، حصص CPU ووقت"
+        },
+        {
+          "id": "section_21_item_04",
+          "sourceRequirementId": "EXT-06-04",
+          "title": "لوحة القياسات الحية",
+          "description": "رسم مخرجات متزامنة مع حالة المحاكاة",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "series_id",
+              "type": "text",
+              "label": "Series id"
+            },
+            {
+              "key": "metric",
+              "type": "text",
+              "label": "Metric"
+            },
+            {
+              "key": "unit",
+              "type": "text",
+              "label": "Unit"
+            },
+            {
+              "key": "sampling_rate",
+              "type": "number",
+              "label": "Sampling rate"
+            },
+            {
+              "key": "run_id",
+              "type": "text",
+              "label": "Run id"
+            }
+          ],
+          "operations": [
+            "تكبير",
+            "اختيار نقطة",
+            "تصدير"
+          ],
+          "acceptance": "مخطط يعتمد نتائج المحرك لا بيانات مفبركة",
+          "policy": "إظهار sampling وحدود القياس لا تجميل أرقام"
+        },
+        {
+          "id": "section_21_item_05",
+          "sourceRequirementId": "EXT-06-05",
+          "title": "مقارن السيناريوهات",
+          "description": "مقارنة جولات متعددة وعرض الفرق السببي المحدود",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "scenario_id",
+              "type": "text",
+              "label": "Scenario id"
+            },
+            {
+              "key": "baseline_run",
+              "type": "text",
+              "label": "Baseline run"
+            },
+            {
+              "key": "variant_run",
+              "type": "text",
+              "label": "Variant run"
+            },
+            {
+              "key": "delta",
+              "type": "text",
+              "label": "Delta"
+            },
+            {
+              "key": "notes",
+              "type": "text",
+              "label": "Notes"
+            }
+          ],
+          "operations": [
+            "نسخ إعداد",
+            "مقارنة",
+            "توثيق"
+          ],
+          "acceptance": "المقارنة تعلن الثوابت والمتغير الوحيد عند طلبها",
+          "policy": "لا تنسب سببية خارج حدود النموذج"
+        },
+        {
+          "id": "section_21_item_06",
+          "sourceRequirementId": "EXT-06-06",
+          "title": "مكتبة نماذج الرياضيات والفيزياء",
+          "description": "نماذج تحقق مستقلة للحركة والدوائر والدوال",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "physics_test_id",
+              "type": "text",
+              "label": "Physics test id"
+            },
+            {
+              "key": "formula",
+              "type": "text",
+              "label": "Formula"
+            },
+            {
+              "key": "reference_value",
+              "type": "text",
+              "label": "Reference value"
+            },
+            {
+              "key": "tolerance",
+              "type": "text",
+              "label": "Tolerance"
+            }
+          ],
+          "operations": [
+            "تجربة",
+            "اختبار حدود",
+            "مراجعة"
+          ],
+          "acceptance": "المخرجات توافق مسائل مرجعية عند سماحية معلنة",
+          "policy": "إبعاد النماذج الطبية/الكيميائية الحساسة عن تطبيقات واقعية"
+        },
+        {
+          "id": "section_21_item_07",
+          "sourceRequirementId": "EXT-06-07",
+          "title": "بوابة اعتماد الخبراء",
+          "description": "تقييم علمي ونطاق صلاحية وتوثيق القيود",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "review_id",
+              "type": "text",
+              "label": "Review id"
+            },
+            {
+              "key": "expert",
+              "type": "text",
+              "label": "Expert"
+            },
+            {
+              "key": "qualification",
+              "type": "text",
+              "label": "Qualification"
+            },
+            {
+              "key": "known_limits",
+              "type": "number",
+              "label": "Known limits"
+            },
+            {
+              "key": "decision",
+              "type": "text",
+              "label": "Decision"
+            }
+          ],
+          "operations": [
+            "مراجعة",
+            "تعليق",
+            "سحب اعتماد"
+          ],
+          "acceptance": "أي تعديل معادلات يبطل اعتماد النسخة السابقة",
+          "policy": "القرار مرتبط بversion ولم يكن اعتمادًا رسميًا تلقائيًا"
+        },
+        {
+          "id": "section_21_item_08",
+          "sourceRequirementId": "EXT-06-08",
+          "title": "سجل التجارب القابل للاستعادة",
+          "description": "حفظ run metadata ومراجع الأصول فقط",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "notebook_id",
+              "type": "text",
+              "label": "Notebook id"
+            },
+            {
+              "key": "run_id",
+              "type": "text",
+              "label": "Run id"
+            },
+            {
+              "key": "observations",
+              "type": "text",
+              "label": "Observations"
+            },
+            {
+              "key": "files",
+              "type": "text",
+              "label": "Files"
+            },
+            {
+              "key": "privacy",
+              "type": "text",
+              "label": "Privacy"
+            }
+          ],
+          "operations": [
+            "حفظ",
+            "مشاركة",
+            "إعادة إنتاج",
+            "حذف"
+          ],
+          "acceptance": "تجربة مستعادة تحفظ المدخلات والحالة دون فقد",
+          "policy": "صلاحية الفريق وحقوق المستخدم"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_22",
+      "title": "التقويم والتحليل المتقدم",
+      "description": "تصميم التقييمات وتحليل النزاهة وجودة الأسئلة.",
+      "icon": "assessment",
+      "color": "EA580C",
+      "secondaryColor": "0B1120",
+      "order": 21,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_22_item_01",
+          "sourceRequirementId": "EXT-07-01",
+          "title": "مخطط الاختبارات المتوازن",
+          "description": "توزيع الأسئلة بحسب هدف وصعوبة ونوع",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "blueprint_id",
+              "type": "text",
+              "label": "Blueprint id"
+            },
+            {
+              "key": "outcomes",
+              "type": "text",
+              "label": "Outcomes"
+            },
+            {
+              "key": "weights",
+              "type": "text",
+              "label": "Weights"
+            },
+            {
+              "key": "duration",
+              "type": "number",
+              "label": "Duration"
+            },
+            {
+              "key": "versions",
+              "type": "number",
+              "label": "Versions"
+            }
+          ],
+          "operations": [
+            "إنشاء",
+            "محاكاة تغطية",
+            "اعتماد"
+          ],
+          "acceptance": "الاختبار يغطي المخرجات بنسب موثقة",
+          "policy": "الوزن الكلي يتحقق ولا ينشر بنك غير صالح"
+        },
+        {
+          "id": "section_22_item_02",
+          "sourceRequirementId": "EXT-07-02",
+          "title": "تحليل فقرات الأسئلة",
+          "description": "تمييز الأسئلة المضللة أو شديدة السهولة",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "item_id",
+              "type": "text",
+              "label": "Item id"
+            },
+            {
+              "key": "correct_rate",
+              "type": "number",
+              "label": "Correct rate"
+            },
+            {
+              "key": "discrimination",
+              "type": "text",
+              "label": "Discrimination"
+            },
+            {
+              "key": "cohort_size",
+              "type": "text",
+              "label": "Cohort size"
+            }
+          ],
+          "operations": [
+            "تحليل",
+            "تعليق",
+            "إيقاف سؤال"
+          ],
+          "acceptance": "تقرير يعرض عدد المحاولات ومعنى النتيجة",
+          "policy": "منع نشر مؤشرات عينة صغيرة بشكل مضلل"
+        },
+        {
+          "id": "section_22_item_03",
+          "sourceRequirementId": "EXT-07-03",
+          "title": "ضبط نزاهة التقديم",
+          "description": "ضوابط محاولة معتدلة تحفظ العدالة والخصوصية",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "attempt_id",
+              "type": "text",
+              "label": "Attempt id"
+            },
+            {
+              "key": "device_event",
+              "type": "text",
+              "label": "Device event"
+            },
+            {
+              "key": "window_policy",
+              "type": "text",
+              "label": "Window policy"
+            },
+            {
+              "key": "flags",
+              "type": "text",
+              "label": "Flags"
+            }
+          ],
+          "operations": [
+            "مراجعة",
+            "اعتراض",
+            "توثيق"
+          ],
+          "acceptance": "العلامة الآلية لا تعاقب دون تحقق بشري",
+          "policy": "لا تجسس بيومتري أو مراقبة خفية للطلاب"
+        },
+        {
+          "id": "section_22_item_04",
+          "sourceRequirementId": "EXT-07-04",
+          "title": "بدائل وإعفاءات الإتاحة",
+          "description": "وقت إضافي وصيغ بديلة لاحتياجات مختلفة",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "accommodation_id",
+              "type": "text",
+              "label": "Accommodation id"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "time_multiplier",
+              "type": "text",
+              "label": "Time multiplier"
+            },
+            {
+              "key": "approved_by",
+              "type": "text",
+              "label": "Approved by"
+            }
+          ],
+          "operations": [
+            "طلب",
+            "موافقة",
+            "تطبيق",
+            "إنهاء"
+          ],
+          "acceptance": "التمديد المصرح يطبق بلا كشف السبب لزملاء",
+          "policy": "بيانات الإعاقة محمية بأشد القيود"
+        },
+        {
+          "id": "section_22_item_05",
+          "sourceRequirementId": "EXT-07-05",
+          "title": "اعتماد التصحيح البشري",
+          "description": "سير مراجعة أسئلة المقال والمشروع",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "grade_id",
+              "type": "text",
+              "label": "Grade id"
+            },
+            {
+              "key": "rubric",
+              "type": "text",
+              "label": "Rubric"
+            },
+            {
+              "key": "marker_id",
+              "type": "text",
+              "label": "Marker id"
+            },
+            {
+              "key": "review_state",
+              "type": "text",
+              "label": "Review state"
+            },
+            {
+              "key": "appeal_id",
+              "type": "text",
+              "label": "Appeal id"
+            }
+          ],
+          "operations": [
+            "تصحيح",
+            "إعادة تقييم",
+            "اعتماد"
+          ],
+          "acceptance": "كل درجة نهائية مرتبطة بمعيار وتعليق",
+          "policy": "فصل المراجع حسب السياسة ومنع تضارب المصالح"
+        },
+        {
+          "id": "section_22_item_06",
+          "sourceRequirementId": "EXT-07-06",
+          "title": "مركز الطعون الأكاديمية",
+          "description": "اعتراض الطالب وشفافية المراجعة",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "appeal_id",
+              "type": "text",
+              "label": "Appeal id"
+            },
+            {
+              "key": "attempt_id",
+              "type": "text",
+              "label": "Attempt id"
+            },
+            {
+              "key": "reason",
+              "type": "text",
+              "label": "Reason"
+            },
+            {
+              "key": "status",
+              "type": "text",
+              "label": "Status"
+            },
+            {
+              "key": "decision",
+              "type": "text",
+              "label": "Decision"
+            }
+          ],
+          "operations": [
+            "تقديم",
+            "رفع دليل",
+            "استئناف",
+            "إغلاق"
+          ],
+          "acceptance": "لا يمكن لمسؤول تعديل علامة بلا سجل تعديل",
+          "policy": "حدود زمنية وتوثيق القرار"
+        },
+        {
+          "id": "section_22_item_07",
+          "sourceRequirementId": "EXT-07-07",
+          "title": "معايرة صعوبة الاختبارات",
+          "description": "مراجعة نتائج جماعات مع سياق وتحيز محتمل",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "calibration_id",
+              "type": "text",
+              "label": "Calibration id"
+            },
+            {
+              "key": "form_id",
+              "type": "text",
+              "label": "Form id"
+            },
+            {
+              "key": "metrics",
+              "type": "text",
+              "label": "Metrics"
+            },
+            {
+              "key": "period",
+              "type": "text",
+              "label": "Period"
+            },
+            {
+              "key": "reviewer",
+              "type": "text",
+              "label": "Reviewer"
+            }
+          ],
+          "operations": [
+            "تقييم",
+            "تجربة محدودة",
+            "تثبيت"
+          ],
+          "acceptance": "تقرير معايرة يفصل التجربة عن الاعتماد",
+          "policy": "اختيار عينة مناسبة وإلا بيانات غير حاسمة"
+        },
+        {
+          "id": "section_22_item_08",
+          "sourceRequirementId": "EXT-07-08",
+          "title": "تبادل الأسئلة القياسي",
+          "description": "استيراد/تصدير QTI بشرط توافق واعتماد",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "transfer_id",
+              "type": "text",
+              "label": "Transfer id"
+            },
+            {
+              "key": "format_version",
+              "type": "number",
+              "label": "Format version"
+            },
+            {
+              "key": "source",
+              "type": "text",
+              "label": "Source"
+            },
+            {
+              "key": "validation_errors",
+              "type": "text",
+              "label": "Validation errors"
+            }
+          ],
+          "operations": [
+            "استيراد",
+            "معاينة",
+            "رفض",
+            "تصدير"
+          ],
+          "acceptance": "الاستيراد غير المدعوم يفشل دون فقد البنك",
+          "policy": "لا تعلن التوافق دون تحقق مخطط واختبارات فعلية"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_23",
+      "title": "إدارة التدريس والمعلمين",
+      "description": "جداول التدريس ومتابعة التكاليف والفصول والتسليمات.",
+      "icon": "lesson",
+      "color": "6366F1",
+      "secondaryColor": "0B1120",
+      "order": 22,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_23_item_01",
+          "sourceRequirementId": "EXT-08-01",
+          "title": "مخطط التدريس الأسبوعي",
+          "description": "جدولة الدروس والأهداف والأنشطة اليومية",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "teaching_plan_id",
+              "type": "text",
+              "label": "Teaching plan id"
+            },
+            {
+              "key": "class_id",
+              "type": "text",
+              "label": "Class id"
+            },
+            {
+              "key": "week",
+              "type": "text",
+              "label": "Week"
+            },
+            {
+              "key": "objective_ids",
+              "type": "text",
+              "label": "Objective ids"
+            },
+            {
+              "key": "materials",
+              "type": "text",
+              "label": "Materials"
+            }
+          ],
+          "operations": [
+            "إنشاء",
+            "إعادة جدولة",
+            "استنساخ"
+          ],
+          "acceptance": "نقل جلسة يحرك عناصرها التابعة بشكل مرئي",
+          "policy": "تتبع حقوق المادة وسعة الوقت"
+        },
+        {
+          "id": "section_23_item_02",
+          "sourceRequirementId": "EXT-08-02",
+          "title": "دفتر الصفوف",
+          "description": "تتبّع حالات الصفوف والحضور ضمن الصلاحيات",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "class_id",
+              "type": "text",
+              "label": "Class id"
+            },
+            {
+              "key": "enrolments",
+              "type": "text",
+              "label": "Enrolments"
+            },
+            {
+              "key": "attendance_policy",
+              "type": "text",
+              "label": "Attendance policy"
+            },
+            {
+              "key": "term",
+              "type": "text",
+              "label": "Term"
+            }
+          ],
+          "operations": [
+            "تسجيل حضور",
+            "تصحيح",
+            "تصدير"
+          ],
+          "acceptance": "المدرس لا يرى فصلًا لا يدرسه",
+          "policy": "معلومات الحضور للمعنيين فقط"
+        },
+        {
+          "id": "section_23_item_03",
+          "sourceRequirementId": "EXT-08-03",
+          "title": "محرر واجبات المعلم",
+          "description": "توزيع نشاط بموعد وتقييم ومرفقات",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "assignment_id",
+              "type": "text",
+              "label": "Assignment id"
+            },
+            {
+              "key": "rubric",
+              "type": "text",
+              "label": "Rubric"
+            },
+            {
+              "key": "due_at",
+              "type": "date",
+              "label": "Due at"
+            },
+            {
+              "key": "submissions",
+              "type": "text",
+              "label": "Submissions"
+            },
+            {
+              "key": "late_policy",
+              "type": "text",
+              "label": "Late policy"
+            }
+          ],
+          "operations": [
+            "إرسال",
+            "تعديل",
+            "تمديد",
+            "مراجعة"
+          ],
+          "acceptance": "تغيير موعد ينبه الطلاب المعنيين فقط",
+          "policy": "إعلان تغيير الموعد ومراعاة العدالة"
+        },
+        {
+          "id": "section_23_item_04",
+          "sourceRequirementId": "EXT-08-04",
+          "title": "مركز تقييم التسليمات",
+          "description": "عرض تسليمات وتصحيح دفعات",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "submission_id",
+              "type": "text",
+              "label": "Submission id"
+            },
+            {
+              "key": "revision",
+              "type": "number",
+              "label": "Revision"
+            },
+            {
+              "key": "marker",
+              "type": "text",
+              "label": "Marker"
+            },
+            {
+              "key": "criteria",
+              "type": "text",
+              "label": "Criteria"
+            },
+            {
+              "key": "feedback",
+              "type": "text",
+              "label": "Feedback"
+            }
+          ],
+          "operations": [
+            "فتح",
+            "تعليق",
+            "اعتماد",
+            "إعادة"
+          ],
+          "acceptance": "لا تُستبدل علامة أُعلنت دون سبب وتدقيق",
+          "policy": "حماية صاحب الملف والنسخ السابقة"
+        },
+        {
+          "id": "section_23_item_05",
+          "sourceRequirementId": "EXT-08-05",
+          "title": "الساعات المكتبية والاستشارات",
+          "description": "حجز موعد مع المعلم دون كشف بيانات خاصة",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "slot_id",
+              "type": "text",
+              "label": "Slot id"
+            },
+            {
+              "key": "availability",
+              "type": "text",
+              "label": "Availability"
+            },
+            {
+              "key": "class_id",
+              "type": "text",
+              "label": "Class id"
+            },
+            {
+              "key": "meeting_mode",
+              "type": "text",
+              "label": "Meeting mode"
+            }
+          ],
+          "operations": [
+            "إظهار",
+            "حجز",
+            "إلغاء",
+            "إعادة جدولة"
+          ],
+          "acceptance": "حجز متزامن لا ينشئ موعدين فوق بعضهما",
+          "policy": "سقف حجوزات وموافقة قبل مشاركة وسيلة الاتصال"
+        },
+        {
+          "id": "section_23_item_06",
+          "sourceRequirementId": "EXT-08-06",
+          "title": "بنك الملاحظات التربوية",
+          "description": "قوالب تعليقات سياقية قابلة للتخصيص",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "feedback_template_id",
+              "type": "text",
+              "label": "Feedback template id"
+            },
+            {
+              "key": "topic",
+              "type": "text",
+              "label": "Topic"
+            },
+            {
+              "key": "locale",
+              "type": "text",
+              "label": "Locale"
+            },
+            {
+              "key": "variables",
+              "type": "text",
+              "label": "Variables"
+            }
+          ],
+          "operations": [
+            "اختيار",
+            "تحرير",
+            "إرسال"
+          ],
+          "acceptance": "يتحول القالب لتعليق فريد قابل للمراجعة",
+          "policy": "لا تُرسل إهانة أو بيانات طفل لطرف غير مخول"
+        },
+        {
+          "id": "section_23_item_07",
+          "sourceRequirementId": "EXT-08-07",
+          "title": "ساعات العمل والضغط التشغيلي",
+          "description": "رصد توزيع الأحمال للمعلمين والإدارة",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "workload_record_id",
+              "type": "text",
+              "label": "Workload record id"
+            },
+            {
+              "key": "teacher_id",
+              "type": "text",
+              "label": "Teacher id"
+            },
+            {
+              "key": "task_count",
+              "type": "number",
+              "label": "Task count"
+            },
+            {
+              "key": "period",
+              "type": "text",
+              "label": "Period"
+            }
+          ],
+          "operations": [
+            "عرض",
+            "تصفية",
+            "جدولة توزيع"
+          ],
+          "acceptance": "إحصاءات محسوبة من مهام فعلية",
+          "policy": "لا تتحول مؤشرات الضغط إلى حكم آلي على موظف"
+        },
+        {
+          "id": "section_23_item_08",
+          "sourceRequirementId": "EXT-08-08",
+          "title": "استوديو تدريب المعلمين",
+          "description": "خطط تطوير مهني ومراجعة كفاءات معلم",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "teacher_path_id",
+              "type": "text",
+              "label": "Teacher path id"
+            },
+            {
+              "key": "skill",
+              "type": "text",
+              "label": "Skill"
+            },
+            {
+              "key": "course",
+              "type": "text",
+              "label": "Course"
+            },
+            {
+              "key": "evidence",
+              "type": "text",
+              "label": "Evidence"
+            },
+            {
+              "key": "mentor",
+              "type": "text",
+              "label": "Mentor"
+            }
+          ],
+          "operations": [
+            "اختيار مسار",
+            "متابعة",
+            "مراجعة"
+          ],
+          "acceptance": "إثبات إتمام يتطلب عملًا موثقًا لا فتح صفحة",
+          "policy": "لا يطّلع زميل على تقييم سري"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_24",
+      "title": "الأسرة وحماية المتعلم",
+      "description": "الموافقات والأمان والتواصل الأسري المسؤول.",
+      "icon": "people",
+      "color": "0891B2",
+      "secondaryColor": "0B1120",
+      "order": 23,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_24_item_01",
+          "sourceRequirementId": "EXT-09-01",
+          "title": "ربط ولي الأمر المشروط",
+          "description": "ربط مسؤول قانوني بالمتعلم وفق سن وقواعد المنطقة",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "guardian_link_id",
+              "type": "text",
+              "label": "Guardian link id"
+            },
+            {
+              "key": "learner_id",
+              "type": "text",
+              "label": "Learner id"
+            },
+            {
+              "key": "proof",
+              "type": "text",
+              "label": "Proof"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "consent_expiry",
+              "type": "text",
+              "label": "Consent expiry"
+            }
+          ],
+          "operations": [
+            "طلب",
+            "قبول",
+            "رفض",
+            "فصل"
+          ],
+          "acceptance": "فصل الارتباط يسحب الوصول فورًا",
+          "policy": "الحد الأدنى للمعلومات والامتناع عن الربط الآلي"
+        },
+        {
+          "id": "section_24_item_02",
+          "sourceRequirementId": "EXT-09-02",
+          "title": "لوحة متابعة ولي الأمر",
+          "description": "ملخص مصرح لمواعيد وأهداف لا أسرار المحادثة",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "guardian_id",
+              "type": "text",
+              "label": "Guardian id"
+            },
+            {
+              "key": "summary_scope",
+              "type": "text",
+              "label": "Summary scope"
+            },
+            {
+              "key": "attendance",
+              "type": "text",
+              "label": "Attendance"
+            },
+            {
+              "key": "upcoming",
+              "type": "text",
+              "label": "Upcoming"
+            }
+          ],
+          "operations": [
+            "عرض",
+            "طلب مساعدة",
+            "تخصيص"
+          ],
+          "acceptance": "لا يظهر عنصر خارج موافقة الطالب/سياسة القاصر",
+          "policy": "دون قراءة محادثات الطالب الخاصة افتراضيًا"
+        },
+        {
+          "id": "section_24_item_03",
+          "sourceRequirementId": "EXT-09-03",
+          "title": "إدارة الموافقات الدقيقة",
+          "description": "موافقة منفصلة للصور والرسائل والذكاء والتتبع",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "consent_id",
+              "type": "text",
+              "label": "Consent id"
+            },
+            {
+              "key": "purpose",
+              "type": "text",
+              "label": "Purpose"
+            },
+            {
+              "key": "granted_by",
+              "type": "text",
+              "label": "Granted by"
+            },
+            {
+              "key": "valid_until",
+              "type": "text",
+              "label": "Valid until"
+            },
+            {
+              "key": "revoked_at",
+              "type": "date",
+              "label": "Revoked at"
+            }
+          ],
+          "operations": [
+            "منح",
+            "سحب",
+            "مراجعة أثر"
+          ],
+          "acceptance": "سحب الموافقة يمنع معالجة جديدة فوراً",
+          "policy": "الرفض لا يمنع التعلم الأساسي بلا سبب مشروع"
+        },
+        {
+          "id": "section_24_item_04",
+          "sourceRequirementId": "EXT-09-04",
+          "title": "قواعد الاستخدام الصحي",
+          "description": "مساعد اختيار فترات راحة ووقت مناسب",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "study_limit_id",
+              "type": "number",
+              "label": "Study limit id"
+            },
+            {
+              "key": "quiet_hours",
+              "type": "number",
+              "label": "Quiet hours"
+            },
+            {
+              "key": "break_policy",
+              "type": "text",
+              "label": "Break policy"
+            },
+            {
+              "key": "override",
+              "type": "text",
+              "label": "Override"
+            }
+          ],
+          "operations": [
+            "ضبط",
+            "إيقاف تذكير",
+            "معاينة"
+          ],
+          "acceptance": "يلتزم وقت الهدوء في كل قناة",
+          "policy": "لا يعرض تشخيصًا صحيًا أو عقوبة آلية"
+        },
+        {
+          "id": "section_24_item_05",
+          "sourceRequirementId": "EXT-09-05",
+          "title": "إبلاغ سلامة المجتمع",
+          "description": "بلاغ عن تنمر أو إساءة ضمن مسار مراجعة",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "safety_case_id",
+              "type": "text",
+              "label": "Safety case id"
+            },
+            {
+              "key": "reported_by",
+              "type": "text",
+              "label": "Reported by"
+            },
+            {
+              "key": "subject",
+              "type": "text",
+              "label": "Subject"
+            },
+            {
+              "key": "category",
+              "type": "text",
+              "label": "Category"
+            },
+            {
+              "key": "status",
+              "type": "text",
+              "label": "Status"
+            }
+          ],
+          "operations": [
+            "بلاغ",
+            "حجب محتوى",
+            "تصعيد"
+          ],
+          "acceptance": "بلاغ سري لا يظهر للشخص المُبلَّغ عنه",
+          "policy": "خصوصية ومراجعة بشرية؛ لا انتقام ضد المبلغ"
+        },
+        {
+          "id": "section_24_item_06",
+          "sourceRequirementId": "EXT-09-06",
+          "title": "إعدادات عمرية ذكية",
+          "description": "ضبط عرض المجتمع والاتصالات حسب العمر والسياسة",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "age_policy_id",
+              "type": "text",
+              "label": "Age policy id"
+            },
+            {
+              "key": "age_band",
+              "type": "text",
+              "label": "Age band"
+            },
+            {
+              "key": "resource_rule",
+              "type": "text",
+              "label": "Resource rule"
+            },
+            {
+              "key": "region",
+              "type": "text",
+              "label": "Region"
+            }
+          ],
+          "operations": [
+            "معاينة سياسة",
+            "تفعيل",
+            "تعديل"
+          ],
+          "acceptance": "حساب قاصر لا يرى رابط مجموعة عامة محظورة",
+          "policy": "التفويض الفعلي من الخادم لا عبر الواجهة"
+        },
+        {
+          "id": "section_24_item_07",
+          "sourceRequirementId": "EXT-09-07",
+          "title": "مسارات المساعدة التربوية",
+          "description": "تحويل استفسارات لمدرس/مختص مؤهل حسب السياسة",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "support_id",
+              "type": "text",
+              "label": "Support id"
+            },
+            {
+              "key": "issue_type",
+              "type": "text",
+              "label": "Issue type"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            },
+            {
+              "key": "privacy",
+              "type": "text",
+              "label": "Privacy"
+            },
+            {
+              "key": "state",
+              "type": "text",
+              "label": "State"
+            }
+          ],
+          "operations": [
+            "طلب",
+            "إحالة",
+            "إغلاق"
+          ],
+          "acceptance": "الحالات الحساسة لا تذهب إلى مجيب آلي وحده",
+          "policy": "مساندة تعليمية لا تشخيص وعلاج نفسي"
+        },
+        {
+          "id": "section_24_item_08",
+          "sourceRequirementId": "EXT-09-08",
+          "title": "سجل الإفصاح والشفافية",
+          "description": "إظهار من اطلع على معلومات الطالب ولماذا",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "disclosure_id",
+              "type": "text",
+              "label": "Disclosure id"
+            },
+            {
+              "key": "actor",
+              "type": "text",
+              "label": "Actor"
+            },
+            {
+              "key": "resource",
+              "type": "text",
+              "label": "Resource"
+            },
+            {
+              "key": "purpose",
+              "type": "text",
+              "label": "Purpose"
+            },
+            {
+              "key": "when",
+              "type": "text",
+              "label": "When"
+            }
+          ],
+          "operations": [
+            "استعلام",
+            "طعن",
+            "تنزيل سجل مختصر"
+          ],
+          "acceptance": "إتاحة مراجعة مناسبة للوصول خلال فترة معلومة",
+          "policy": "تفادي كشف أسرار الأمن أو بيانات طرف ثالث"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_25",
+      "title": "البحث العلمي والمراجعة",
+      "description": "إدارة خطط البحث والاستشهادات والتجارب والمراجعة.",
+      "icon": "science",
+      "color": "10B981",
+      "secondaryColor": "0B1120",
+      "order": 24,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_25_item_01",
+          "sourceRequirementId": "EXT-10-01",
+          "title": "مدير المراجع العلمي",
+          "description": "حفظ الاستشهادات ومعرفات DOI وروابط الأصل",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "reference_id",
+              "type": "text",
+              "label": "Reference id"
+            },
+            {
+              "key": "title",
+              "type": "text",
+              "label": "Title"
+            },
+            {
+              "key": "authors",
+              "type": "text",
+              "label": "Authors"
+            },
+            {
+              "key": "doi",
+              "type": "text",
+              "label": "Doi"
+            },
+            {
+              "key": "year",
+              "type": "text",
+              "label": "Year"
+            },
+            {
+              "key": "license",
+              "type": "text",
+              "label": "License"
+            }
+          ],
+          "operations": [
+            "إضافة",
+            "تحقق",
+            "تصدير RIS/BibTeX حيث يدعم"
+          ],
+          "acceptance": "تصدير مرجع يعكس بياناته دون أسماء وهمية",
+          "policy": "لا تخترع DOI أو بيانات نشر"
+        },
+        {
+          "id": "section_25_item_02",
+          "sourceRequirementId": "EXT-10-02",
+          "title": "دفتر البحث والتجارب",
+          "description": "ربط فرضية ببيانات ومراجع واستنتاجات",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "research_id",
+              "type": "text",
+              "label": "Research id"
+            },
+            {
+              "key": "hypothesis",
+              "type": "text",
+              "label": "Hypothesis"
+            },
+            {
+              "key": "protocol",
+              "type": "text",
+              "label": "Protocol"
+            },
+            {
+              "key": "notes",
+              "type": "text",
+              "label": "Notes"
+            },
+            {
+              "key": "raw_data_uri",
+              "type": "text",
+              "label": "Raw data uri"
+            }
+          ],
+          "operations": [
+            "تدوين",
+            "توثيق",
+            "مشاركة",
+            "نسخة"
+          ],
+          "acceptance": "يمكن إعادة خطوات التجربة من الدفتر",
+          "policy": "يظهر الفرق بين الملاحظة والادعاء"
+        },
+        {
+          "id": "section_25_item_03",
+          "sourceRequirementId": "EXT-10-03",
+          "title": "مستودع بيانات البحث",
+          "description": "إدارة ملفات ومجموعات بيانات بإصدارات وضوابط",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "dataset_id",
+              "type": "text",
+              "label": "Dataset id"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            },
+            {
+              "key": "schema",
+              "type": "text",
+              "label": "Schema"
+            },
+            {
+              "key": "license",
+              "type": "text",
+              "label": "License"
+            },
+            {
+              "key": "sensitivity",
+              "type": "text",
+              "label": "Sensitivity"
+            },
+            {
+              "key": "checksum",
+              "type": "text",
+              "label": "Checksum"
+            }
+          ],
+          "operations": [
+            "رفع",
+            "وصف",
+            "أخذ عينة",
+            "حذف"
+          ],
+          "acceptance": "تحميل نسخة يطابق checksum المعلن",
+          "policy": "لا يُنشر dataset شخصي أو مقيّد بالحقوق"
+        },
+        {
+          "id": "section_25_item_04",
+          "sourceRequirementId": "EXT-10-04",
+          "title": "مخطط الأدلة والاقتباسات",
+          "description": "إظهار صلة الادعاءات بالمراجع والصفحات",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "claim_id",
+              "type": "text",
+              "label": "Claim id"
+            },
+            {
+              "key": "reference_id",
+              "type": "text",
+              "label": "Reference id"
+            },
+            {
+              "key": "page",
+              "type": "text",
+              "label": "Page"
+            },
+            {
+              "key": "relation",
+              "type": "text",
+              "label": "Relation"
+            },
+            {
+              "key": "confidence",
+              "type": "text",
+              "label": "Confidence"
+            }
+          ],
+          "operations": [
+            "رسم روابط",
+            "مراجعة",
+            "تصحيح"
+          ],
+          "acceptance": "كل ادعاء معروض ينتقل لمكان مصدره الأصلي",
+          "policy": "الفصل بين دعم/معارضة/غير مرتبط"
+        },
+        {
+          "id": "section_25_item_05",
+          "sourceRequirementId": "EXT-10-05",
+          "title": "مراجعة الأقران البحثية",
+          "description": "تنظيم مراجعات معلقة وتضارب مصالح",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "review_cycle_id",
+              "type": "text",
+              "label": "Review cycle id"
+            },
+            {
+              "key": "submission_id",
+              "type": "text",
+              "label": "Submission id"
+            },
+            {
+              "key": "reviewer",
+              "type": "text",
+              "label": "Reviewer"
+            },
+            {
+              "key": "comments",
+              "type": "text",
+              "label": "Comments"
+            },
+            {
+              "key": "decision",
+              "type": "text",
+              "label": "Decision"
+            }
+          ],
+          "operations": [
+            "دعوة",
+            "تسليم مراجعة",
+            "قرار"
+          ],
+          "acceptance": "لا يستطيع المؤلف اعتماد بحثه حال وجود اشتراط مراجعة مستقلة",
+          "policy": "الحفاظ على سرية المقيم وفق سياسة البرنامج"
+        },
+        {
+          "id": "section_25_item_06",
+          "sourceRequirementId": "EXT-10-06",
+          "title": "خدمات الأصالة والنزاهة",
+          "description": "كشف الاقتباسات غير الموثقة كإشارة للمراجعة",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "originality_check_id",
+              "type": "text",
+              "label": "Originality check id"
+            },
+            {
+              "key": "source_scope",
+              "type": "text",
+              "label": "Source scope"
+            },
+            {
+              "key": "flags",
+              "type": "text",
+              "label": "Flags"
+            },
+            {
+              "key": "reviewer",
+              "type": "text",
+              "label": "Reviewer"
+            }
+          ],
+          "operations": [
+            "فحص",
+            "توثيق اقتباس",
+            "اعتراض"
+          ],
+          "acceptance": "لا تُصدر عقوبة تلقائية بناءً على تشابه النص",
+          "policy": "لا تجعل أداة تشابه آلية إثبات غش"
+        },
+        {
+          "id": "section_25_item_07",
+          "sourceRequirementId": "EXT-10-07",
+          "title": "استوديو نشر معرفي",
+          "description": "تنسيق مادة بحثية ونشرها بإذن وترخيص",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "publication_id",
+              "type": "text",
+              "label": "Publication id"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            },
+            {
+              "key": "abstract",
+              "type": "text",
+              "label": "Abstract"
+            },
+            {
+              "key": "license",
+              "type": "text",
+              "label": "License"
+            },
+            {
+              "key": "review_state",
+              "type": "text",
+              "label": "Review state"
+            }
+          ],
+          "operations": [
+            "معاينة",
+            "إصدار",
+            "تصدير",
+            "سحب"
+          ],
+          "acceptance": "النسخة المنشورة ثابتة وقابلة للإحالة",
+          "policy": "لا تنشر بيانات حساسة دون تصاريح"
+        },
+        {
+          "id": "section_25_item_08",
+          "sourceRequirementId": "EXT-10-08",
+          "title": "خريطة المختبرات البحثية",
+          "description": "تنسيق موارد ومنح بيانات وتجارب",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "lab_id",
+              "type": "text",
+              "label": "Lab id"
+            },
+            {
+              "key": "resources",
+              "type": "text",
+              "label": "Resources"
+            },
+            {
+              "key": "availability",
+              "type": "text",
+              "label": "Availability"
+            },
+            {
+              "key": "mentor",
+              "type": "text",
+              "label": "Mentor"
+            },
+            {
+              "key": "access_policy",
+              "type": "text",
+              "label": "Access policy"
+            }
+          ],
+          "operations": [
+            "حجز",
+            "دعوة",
+            "متابعة",
+            "إنهاء"
+          ],
+          "acceptance": "مورد محجوز لا يحجز مرة ثانية",
+          "policy": "التعامل مع تجارب آمنة أو محاكاة فقط في التطبيق"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_26",
+      "title": "المهارات والمسار المهني",
+      "description": "أدلة الكفاءات والمحافظ المهنية والاعتمادات.",
+      "icon": "achievements",
+      "color": "CA8A04",
+      "secondaryColor": "0B1120",
+      "order": 25,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_26_item_01",
+          "sourceRequirementId": "EXT-11-01",
+          "title": "جواز المهارات",
+          "description": "ملف كفاءات يضم الأدلة وفترات صلاحيتها",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "skill_passport_id",
+              "type": "text",
+              "label": "Skill passport id"
+            },
+            {
+              "key": "skill_id",
+              "type": "text",
+              "label": "Skill id"
+            },
+            {
+              "key": "level",
+              "type": "text",
+              "label": "Level"
+            },
+            {
+              "key": "evidence",
+              "type": "text",
+              "label": "Evidence"
+            },
+            {
+              "key": "issuer",
+              "type": "text",
+              "label": "Issuer"
+            }
+          ],
+          "operations": [
+            "عرض",
+            "مشاركة محدودة",
+            "تنزيل"
+          ],
+          "acceptance": "كل مهارة معروضة تشير إلى دليل صحيح",
+          "policy": "الطالب يحدد ما يظهر للعامة"
+        },
+        {
+          "id": "section_26_item_02",
+          "sourceRequirementId": "EXT-11-02",
+          "title": "شارات قابلة للتحقق",
+          "description": "تصدر عند تحقق معايير موثقة وكيان إصدار معروف",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "badge_id",
+              "type": "text",
+              "label": "Badge id"
+            },
+            {
+              "key": "issuer",
+              "type": "text",
+              "label": "Issuer"
+            },
+            {
+              "key": "criteria",
+              "type": "text",
+              "label": "Criteria"
+            },
+            {
+              "key": "recipient",
+              "type": "text",
+              "label": "Recipient"
+            },
+            {
+              "key": "issued_at",
+              "type": "date",
+              "label": "Issued at"
+            },
+            {
+              "key": "proof",
+              "type": "text",
+              "label": "Proof"
+            }
+          ],
+          "operations": [
+            "إصدار",
+            "تحقق",
+            "إبطال",
+            "مشاركة"
+          ],
+          "acceptance": "الشارة الملغاة لا تمر التحقق",
+          "policy": "دعم Open Badges فقط بعد تنفيذ التوقيع والتحقق"
+        },
+        {
+          "id": "section_26_item_03",
+          "sourceRequirementId": "EXT-11-03",
+          "title": "سجل تعلم شامل",
+          "description": "تجميع اعترافات الكفاءة عبر الدورات والمؤسسات",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "learner_record_id",
+              "type": "text",
+              "label": "Learner record id"
+            },
+            {
+              "key": "achievements",
+              "type": "text",
+              "label": "Achievements"
+            },
+            {
+              "key": "issuers",
+              "type": "text",
+              "label": "Issuers"
+            },
+            {
+              "key": "proof",
+              "type": "text",
+              "label": "Proof"
+            }
+          ],
+          "operations": [
+            "استعراض",
+            "اعتماد",
+            "مشاركة"
+          ],
+          "acceptance": "يميز سجل داخلي عن اعتماد قابل للتحقق",
+          "policy": "لا تدعي معيار CLR دون اجتياز التوافق"
+        },
+        {
+          "id": "section_26_item_04",
+          "sourceRequirementId": "EXT-11-04",
+          "title": "محفظة أعمال احترافية",
+          "description": "عرض دراسات حالة ومشاريع بإذن الطالب",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "portfolio_id",
+              "type": "text",
+              "label": "Portfolio id"
+            },
+            {
+              "key": "project_id",
+              "type": "text",
+              "label": "Project id"
+            },
+            {
+              "key": "media",
+              "type": "text",
+              "label": "Media"
+            },
+            {
+              "key": "visibility",
+              "type": "text",
+              "label": "Visibility"
+            },
+            {
+              "key": "license",
+              "type": "text",
+              "label": "License"
+            }
+          ],
+          "operations": [
+            "ترتيب",
+            "معاينة عامة",
+            "إخفاء"
+          ],
+          "acceptance": "سحب النشر يحجب الرابط العام",
+          "policy": "موافقة صريحة لعرض العمل الجماعي"
+        },
+        {
+          "id": "section_26_item_05",
+          "sourceRequirementId": "EXT-11-05",
+          "title": "تطابق المهارات والفرص",
+          "description": "اقتراح تدريب أو فرصة على أدلة وأهداف",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "opportunity_id",
+              "type": "text",
+              "label": "Opportunity id"
+            },
+            {
+              "key": "requirements",
+              "type": "text",
+              "label": "Requirements"
+            },
+            {
+              "key": "skills",
+              "type": "text",
+              "label": "Skills"
+            },
+            {
+              "key": "locale",
+              "type": "text",
+              "label": "Locale"
+            }
+          ],
+          "operations": [
+            "مطابقة",
+            "حفظ",
+            "تقديم خارجي بإذن"
+          ],
+          "acceptance": "تفسير كل مطابقة وعدم إظهار إعلان مموه",
+          "policy": "لا تتضمن قرارات توظيف آلية حاسمة"
+        },
+        {
+          "id": "section_26_item_06",
+          "sourceRequirementId": "EXT-11-06",
+          "title": "تدريبات وشراكات عملية",
+          "description": "متابعة إشراف وتقييم ميداني مرخص",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "internship_id",
+              "type": "text",
+              "label": "Internship id"
+            },
+            {
+              "key": "partner",
+              "type": "text",
+              "label": "Partner"
+            },
+            {
+              "key": "agreement",
+              "type": "text",
+              "label": "Agreement"
+            },
+            {
+              "key": "mentor",
+              "type": "text",
+              "label": "Mentor"
+            },
+            {
+              "key": "period",
+              "type": "text",
+              "label": "Period"
+            }
+          ],
+          "operations": [
+            "طلب",
+            "قبول",
+            "سجل نشاط",
+            "تقييم"
+          ],
+          "acceptance": "لا يبدأ التدريب دون موافقة واضحة",
+          "policy": "اتفاق مؤسسة وخصوصية بيانات التدريب"
+        },
+        {
+          "id": "section_26_item_07",
+          "sourceRequirementId": "EXT-11-07",
+          "title": "مركز مقابلات تدريبية",
+          "description": "سيناريوهات وأجوبة وملاحظات ذاتية",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "practice_id",
+              "type": "text",
+              "label": "Practice id"
+            },
+            {
+              "key": "role",
+              "type": "text",
+              "label": "Role"
+            },
+            {
+              "key": "questions",
+              "type": "text",
+              "label": "Questions"
+            },
+            {
+              "key": "feedback",
+              "type": "text",
+              "label": "Feedback"
+            },
+            {
+              "key": "privacy",
+              "type": "text",
+              "label": "Privacy"
+            }
+          ],
+          "operations": [
+            "تجربة",
+            "تقييم ذاتي",
+            "إعادة"
+          ],
+          "acceptance": "يمكن حذف التسجيلات وتخزينها بالموافقة",
+          "policy": "تنبيه أن التقييم آلي وغير حاسم"
+        },
+        {
+          "id": "section_26_item_08",
+          "sourceRequirementId": "EXT-11-08",
+          "title": "تحقق الجهات من الشهادات",
+          "description": "رابط تحقق للجهة دون كشف أكثر من اللازم",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "verification_id",
+              "type": "text",
+              "label": "Verification id"
+            },
+            {
+              "key": "credential_id",
+              "type": "text",
+              "label": "Credential id"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "expires_at",
+              "type": "date",
+              "label": "Expires at"
+            }
+          ],
+          "operations": [
+            "إنشاء رابط",
+            "إبطال",
+            "تسجيل تحقق"
+          ],
+          "acceptance": "الرابط المنتهي لا يعرض اسم وبيانات الطالب",
+          "policy": "رابط قصير العمر ومحدود الغرض"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_27",
+      "title": "الإتاحة والترجمة",
+      "description": "إتاحة التجربة للغات مختلفة واحتياجات متنوعة.",
+      "icon": "library",
+      "color": "7C3AED",
+      "secondaryColor": "0B1120",
+      "order": 26,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_27_item_01",
+          "sourceRequirementId": "EXT-12-01",
+          "title": "مركز الترجمة المؤسسية",
+          "description": "معجم مصطلحات وتوطين موحد للواجهات",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "locale_key",
+              "type": "text",
+              "label": "Locale key"
+            },
+            {
+              "key": "text",
+              "type": "text",
+              "label": "Text"
+            },
+            {
+              "key": "plural_rules",
+              "type": "text",
+              "label": "Plural rules"
+            },
+            {
+              "key": "context",
+              "type": "text",
+              "label": "Context"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            }
+          ],
+          "operations": [
+            "ترجمة",
+            "مراجعة",
+            "معاينة"
+          ],
+          "acceptance": "لا تنكسر عناصر RTL عند نص طويل",
+          "policy": "fallback معلن، احترام اتجاه الحروف"
+        },
+        {
+          "id": "section_27_item_02",
+          "sourceRequirementId": "EXT-12-02",
+          "title": "ملفات تفضيلات الإتاحة",
+          "description": "قوالب فردية للخط والتباين والحركة والمدخلات",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "accessibility_profile_id",
+              "type": "text",
+              "label": "Accessibility profile id"
+            },
+            {
+              "key": "font_scale",
+              "type": "text",
+              "label": "Font scale"
+            },
+            {
+              "key": "contrast",
+              "type": "text",
+              "label": "Contrast"
+            },
+            {
+              "key": "motion",
+              "type": "text",
+              "label": "Motion"
+            },
+            {
+              "key": "caption",
+              "type": "text",
+              "label": "Caption"
+            }
+          ],
+          "operations": [
+            "تخصيص",
+            "معاينة",
+            "استعادة"
+          ],
+          "acceptance": "حجم نص مضاعف لا يخفي إجراءً أساسيًا",
+          "policy": "لا تستعمل التفضيلات للإفصاح الصحي"
+        },
+        {
+          "id": "section_27_item_03",
+          "sourceRequirementId": "EXT-12-03",
+          "title": "وضع البيانات البطيئة",
+          "description": "استهلاك شبكة وتخزين مخفض دون تزييف الموارد",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "network_profile_id",
+              "type": "text",
+              "label": "Network profile id"
+            },
+            {
+              "key": "asset_quality",
+              "type": "text",
+              "label": "Asset quality"
+            },
+            {
+              "key": "preload",
+              "type": "text",
+              "label": "Preload"
+            },
+            {
+              "key": "cap",
+              "type": "text",
+              "label": "Cap"
+            }
+          ],
+          "operations": [
+            "تفعيل",
+            "عرض حجم",
+            "مزامنة حسب Wi-Fi"
+          ],
+          "acceptance": "يتحول تنزيل مقطوع إلى متوقف قابل للاستئناف",
+          "policy": "عدم فقد الكتابة عند تبدل الشبكة"
+        },
+        {
+          "id": "section_27_item_04",
+          "sourceRequirementId": "EXT-12-04",
+          "title": "قاريء بدائل النص والصوت",
+          "description": "نصوص بديلة وتفريغ فيديو بخيارات لغة",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "asset_id",
+              "type": "text",
+              "label": "Asset id"
+            },
+            {
+              "key": "alt_text",
+              "type": "text",
+              "label": "Alt text"
+            },
+            {
+              "key": "caption_track",
+              "type": "text",
+              "label": "Caption track"
+            },
+            {
+              "key": "audio_description",
+              "type": "text",
+              "label": "Audio description"
+            }
+          ],
+          "operations": [
+            "تفعيل",
+            "تبديل لغة",
+            "قراءة"
+          ],
+          "acceptance": "مقطع فيديو يُفهم دون صوت عند وجود ترجمة مكتوبة",
+          "policy": "ترجمة معلّمة المصدر عند توليدها آليًا"
+        },
+        {
+          "id": "section_27_item_05",
+          "sourceRequirementId": "EXT-12-05",
+          "title": "مدير اتجاهات الكتابة والرياضيات",
+          "description": "توافق عربي/إنجليزي داخل فقرة ومعادلة",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "text_run_id",
+              "type": "text",
+              "label": "Text run id"
+            },
+            {
+              "key": "direction",
+              "type": "text",
+              "label": "Direction"
+            },
+            {
+              "key": "locale",
+              "type": "text",
+              "label": "Locale"
+            },
+            {
+              "key": "math_mode",
+              "type": "text",
+              "label": "Math mode"
+            }
+          ],
+          "operations": [
+            "تبديل اتجاه",
+            "إدراج رمز",
+            "معاينة"
+          ],
+          "acceptance": "مراجعة بصرية لمعادلة مختلطة الاتجاه",
+          "policy": "عدم قلب الرموز الرياضية أو الأكواد"
+        },
+        {
+          "id": "section_27_item_06",
+          "sourceRequirementId": "EXT-12-06",
+          "title": "إجراءات لوحة المفاتيح والقارئ",
+          "description": "تنقل صحيح دون فأرة ودعم مسميات الأزرار",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "action_id",
+              "type": "text",
+              "label": "Action id"
+            },
+            {
+              "key": "shortcut",
+              "type": "text",
+              "label": "Shortcut"
+            },
+            {
+              "key": "focus_order",
+              "type": "text",
+              "label": "Focus order"
+            },
+            {
+              "key": "semantic_label",
+              "type": "text",
+              "label": "Semantic label"
+            }
+          ],
+          "operations": [
+            "إعادة تعيين",
+            "اختبار لوحة مفاتيح"
+          ],
+          "acceptance": "يمكن الوصول لكل إجراء إلزامي بلوحة المفاتيح",
+          "policy": "تعارضات اختصارات النظام تحل ولا تختطف مفاتيح"
+        },
+        {
+          "id": "section_27_item_07",
+          "sourceRequirementId": "EXT-12-07",
+          "title": "حزم اللغات دون اتصال",
+          "description": "تحميل خطوط ومفردات ودروس حسب الترخيص",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "language_pack_id",
+              "type": "text",
+              "label": "Language pack id"
+            },
+            {
+              "key": "locale",
+              "type": "text",
+              "label": "Locale"
+            },
+            {
+              "key": "size",
+              "type": "text",
+              "label": "Size"
+            },
+            {
+              "key": "checksum",
+              "type": "text",
+              "label": "Checksum"
+            },
+            {
+              "key": "expiry",
+              "type": "text",
+              "label": "Expiry"
+            }
+          ],
+          "operations": [
+            "تنزيل",
+            "فحص",
+            "تحديث",
+            "حذف"
+          ],
+          "acceptance": "يعمل عرض المصطلحات المحمّلة دون شبكة",
+          "policy": "عزل ملفات اللغات من بيانات المستخدم"
+        },
+        {
+          "id": "section_27_item_08",
+          "sourceRequirementId": "EXT-12-08",
+          "title": "مراجعة ثقافية ولغوية",
+          "description": "التأكد من الملاءمة الأخلاقية والدقة عند الترجمة",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "review_id",
+              "type": "text",
+              "label": "Review id"
+            },
+            {
+              "key": "locale",
+              "type": "text",
+              "label": "Locale"
+            },
+            {
+              "key": "subject",
+              "type": "text",
+              "label": "Subject"
+            },
+            {
+              "key": "notes",
+              "type": "text",
+              "label": "Notes"
+            },
+            {
+              "key": "approval",
+              "type": "text",
+              "label": "Approval"
+            }
+          ],
+          "operations": [
+            "مراجعة مصطلح",
+            "طلب تغيير",
+            "قبول"
+          ],
+          "acceptance": "نسخة بلغة جديدة تخضع لمراجعة قبل النشر العام",
+          "policy": "عدم افتراض التكافؤ الثقافي لكل محتوى"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_28",
+      "title": "التكاملات وواجهات البرمجة",
+      "description": "واجهات التشغيل والربط المؤسسي وتبادل البيانات.",
+      "icon": "network",
+      "color": "0D9488",
+      "secondaryColor": "0B1120",
+      "order": 27,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_28_item_01",
+          "sourceRequirementId": "EXT-13-01",
+          "title": "بوابة واجهات API",
+          "description": "API versioning وعقود قراءة/كتابة واضحة",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "api_key_id",
+              "type": "text",
+              "label": "Api key id"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            },
+            {
+              "key": "expires_at",
+              "type": "date",
+              "label": "Expires at"
+            },
+            {
+              "key": "rate_plan",
+              "type": "number",
+              "label": "Rate plan"
+            }
+          ],
+          "operations": [
+            "إنشاء مفتاح محدود",
+            "إبطال",
+            "تجربة"
+          ],
+          "acceptance": "API يعيد خطأ ثابتًا عند scope غير كاف",
+          "policy": "المفاتيح بالخادم، صلاحيات المورد"
+        },
+        {
+          "id": "section_28_item_02",
+          "sourceRequirementId": "EXT-13-02",
+          "title": "سجل الأحداث والويب هوكس",
+          "description": "توصيل أحداث آمنة قابلة للإعادة",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "webhook_id",
+              "type": "text",
+              "label": "Webhook id"
+            },
+            {
+              "key": "event_type",
+              "type": "text",
+              "label": "Event type"
+            },
+            {
+              "key": "endpoint",
+              "type": "text",
+              "label": "Endpoint"
+            },
+            {
+              "key": "secret_ref",
+              "type": "text",
+              "label": "Secret ref"
+            },
+            {
+              "key": "last_delivery",
+              "type": "text",
+              "label": "Last delivery"
+            }
+          ],
+          "operations": [
+            "اشتراك",
+            "اختبار",
+            "إعادة محاولة"
+          ],
+          "acceptance": "إرسال مكرر لا يكرر أثر الحدث لدى المستقبل الملتزم",
+          "policy": "تحقق توقيع، idempotency، سقف retries"
+        },
+        {
+          "id": "section_28_item_03",
+          "sourceRequirementId": "EXT-13-03",
+          "title": "سوق الإضافات المؤسسي",
+          "description": "تثبيت توسيع محكوم بنطاق وصلاحيات",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "extension_id",
+              "type": "text",
+              "label": "Extension id"
+            },
+            {
+              "key": "publisher",
+              "type": "text",
+              "label": "Publisher"
+            },
+            {
+              "key": "manifest",
+              "type": "text",
+              "label": "Manifest"
+            },
+            {
+              "key": "scopes",
+              "type": "text",
+              "label": "Scopes"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            }
+          ],
+          "operations": [
+            "استعراض",
+            "اعتماد",
+            "تثبيت",
+            "إزالة"
+          ],
+          "acceptance": "إزالة إضافة لا تمسح بيانات المستخدم بلا مراجعة",
+          "policy": "مراجعة كود وإمكاناته قبل الإتاحة"
+        },
+        {
+          "id": "section_28_item_04",
+          "sourceRequirementId": "EXT-13-04",
+          "title": "مدير الموصلات التعليمية",
+          "description": "تكامل LTI وQTI ونقل صفوف حسب الحاجة",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "connector_id",
+              "type": "text",
+              "label": "Connector id"
+            },
+            {
+              "key": "type",
+              "type": "text",
+              "label": "Type"
+            },
+            {
+              "key": "protocol_version",
+              "type": "number",
+              "label": "Protocol version"
+            },
+            {
+              "key": "config_ref",
+              "type": "text",
+              "label": "Config ref"
+            },
+            {
+              "key": "state",
+              "type": "text",
+              "label": "State"
+            }
+          ],
+          "operations": [
+            "ربط",
+            "فحص توافق",
+            "تعطيل"
+          ],
+          "acceptance": "تعطل مزود خارجي لا يوقف درسًا محليًا",
+          "policy": "مصادقة معيارية ولا إعلان شهادة دون اختبار"
+        },
+        {
+          "id": "section_28_item_05",
+          "sourceRequirementId": "EXT-13-05",
+          "title": "بوابة SSO مؤسسية",
+          "description": "دخول عبر هوية مؤسسية موثوقة",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "identity_provider_id",
+              "type": "text",
+              "label": "Identity provider id"
+            },
+            {
+              "key": "issuer",
+              "type": "text",
+              "label": "Issuer"
+            },
+            {
+              "key": "client_id",
+              "type": "text",
+              "label": "Client id"
+            },
+            {
+              "key": "tenant",
+              "type": "text",
+              "label": "Tenant"
+            },
+            {
+              "key": "claims_map",
+              "type": "text",
+              "label": "Claims map"
+            }
+          ],
+          "operations": [
+            "إضافة",
+            "اختبار",
+            "تعطيل"
+          ],
+          "acceptance": "دخول حساب شركة لا يمنح أدوار مدير تلقائياً",
+          "policy": "لا توسع صلاحية بإرسال claim غير موثوق"
+        },
+        {
+          "id": "section_28_item_06",
+          "sourceRequirementId": "EXT-13-06",
+          "title": "سجل تنويهات deprecation",
+          "description": "إدارة نهاية صلاحية API وطرق الترحيل",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "contract_id",
+              "type": "text",
+              "label": "Contract id"
+            },
+            {
+              "key": "consumer",
+              "type": "text",
+              "label": "Consumer"
+            },
+            {
+              "key": "deprecated_at",
+              "type": "date",
+              "label": "Deprecated at"
+            },
+            {
+              "key": "sunset_at",
+              "type": "date",
+              "label": "Sunset at"
+            },
+            {
+              "key": "migration",
+              "type": "text",
+              "label": "Migration"
+            }
+          ],
+          "operations": [
+            "تحذير",
+            "قياس استخدام",
+            "هجرة"
+          ],
+          "acceptance": "التطبيق القديم يعطي خطأ واضح لا فشل صامت",
+          "policy": "توافق خلفي خلال مهلة معلنة"
+        },
+        {
+          "id": "section_28_item_07",
+          "sourceRequirementId": "EXT-13-07",
+          "title": "حزم SDK والأمثلة",
+          "description": "مكتبات وخطوات تكامل صغيرة دقيقة",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "sdk_version",
+              "type": "number",
+              "label": "Sdk version"
+            },
+            {
+              "key": "platform",
+              "type": "text",
+              "label": "Platform"
+            },
+            {
+              "key": "example_id",
+              "type": "text",
+              "label": "Example id"
+            },
+            {
+              "key": "test_status",
+              "type": "text",
+              "label": "Test status"
+            }
+          ],
+          "operations": [
+            "تحميل مثال",
+            "اختبار عقد",
+            "نشر"
+          ],
+          "acceptance": "كل مثال ينجح في CI على بيئة عزل",
+          "policy": "عدم شحن أسرار أو بيانات حقيقية بالأمثلة"
+        },
+        {
+          "id": "section_28_item_08",
+          "sourceRequirementId": "EXT-13-08",
+          "title": "بوابة المطور التجريبية",
+          "description": "Sandbox خارجي لواجهات البوابة لا لشيفرة الطلاب",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "sandbox_id",
+              "type": "text",
+              "label": "Sandbox id"
+            },
+            {
+              "key": "tenant",
+              "type": "text",
+              "label": "Tenant"
+            },
+            {
+              "key": "limits",
+              "type": "number",
+              "label": "Limits"
+            },
+            {
+              "key": "fixtures",
+              "type": "text",
+              "label": "Fixtures"
+            },
+            {
+              "key": "expires_at",
+              "type": "date",
+              "label": "Expires at"
+            }
+          ],
+          "operations": [
+            "إنشاء بيئة",
+            "محو بيانات تجريبية",
+            "تتبع طلب"
+          ],
+          "acceptance": "لا يمكن لبيئة Sandbox قراءة معرّفات الإنتاج",
+          "policy": "البيانات التجريبية معزولة تماماً عن الإنتاج"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_29",
+      "title": "تحليلات المؤسسة",
+      "description": "مقاييس أداء موثقة ولوحات قرار تعتمد على بيانات مأذونة.",
+      "icon": "analytics",
+      "color": "0369A1",
+      "secondaryColor": "0B1120",
+      "order": 28,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_29_item_01",
+          "sourceRequirementId": "EXT-14-01",
+          "title": "قاموس المقاييس المؤسسي",
+          "description": "تحديد مصادر المؤشرات وصيغ حسابها وصفحاتها",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "metric_id",
+              "type": "text",
+              "label": "Metric id"
+            },
+            {
+              "key": "definition",
+              "type": "text",
+              "label": "Definition"
+            },
+            {
+              "key": "grain",
+              "type": "text",
+              "label": "Grain"
+            },
+            {
+              "key": "source",
+              "type": "text",
+              "label": "Source"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            }
+          ],
+          "operations": [
+            "إنشاء تعريف",
+            "اعتماد",
+            "تعطيل"
+          ],
+          "acceptance": "رقم لوحة القيادة يطابق الاستعلام الموثق",
+          "policy": "لا يستخدم metric بلا فترة ومقام واضح"
+        },
+        {
+          "id": "section_29_item_02",
+          "sourceRequirementId": "EXT-14-02",
+          "title": "خط أنابيب أحداث التعلم",
+          "description": "تجميع أحداث دقيقة دون ازدواج أو خرق خصوصية",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "event_id",
+              "type": "text",
+              "label": "Event id"
+            },
+            {
+              "key": "type",
+              "type": "text",
+              "label": "Type"
+            },
+            {
+              "key": "occurred_at",
+              "type": "date",
+              "label": "Occurred at"
+            },
+            {
+              "key": "actor",
+              "type": "text",
+              "label": "Actor"
+            },
+            {
+              "key": "tenant",
+              "type": "text",
+              "label": "Tenant"
+            },
+            {
+              "key": "source",
+              "type": "text",
+              "label": "Source"
+            }
+          ],
+          "operations": [
+            "تسجيل",
+            "إعادة معالجة",
+            "حذف مسموح"
+          ],
+          "acceptance": "إعادة إرسال حدث لا تضاعف عداده",
+          "policy": "ترشيح بيانات حساسة، idempotency"
+        },
+        {
+          "id": "section_29_item_03",
+          "sourceRequirementId": "EXT-14-03",
+          "title": "مخزن التحليلات المعزول",
+          "description": "نماذج حقائق وأبعاد للاستعلام المصرح",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "fact_id",
+              "type": "text",
+              "label": "Fact id"
+            },
+            {
+              "key": "dimension_key",
+              "type": "text",
+              "label": "Dimension key"
+            },
+            {
+              "key": "period",
+              "type": "text",
+              "label": "Period"
+            },
+            {
+              "key": "measure",
+              "type": "text",
+              "label": "Measure"
+            },
+            {
+              "key": "tenant",
+              "type": "text",
+              "label": "Tenant"
+            }
+          ],
+          "operations": [
+            "استخراج",
+            "تحديث incremental",
+            "فحص جودة"
+          ],
+          "acceptance": "لا تنشئ joins مضاعفة لمؤشر الطالب",
+          "policy": "فصل مؤسسات وسياسة احتفاظ"
+        },
+        {
+          "id": "section_29_item_04",
+          "sourceRequirementId": "EXT-14-04",
+          "title": "مركز لوحات الإدارة",
+          "description": "قوالب مؤشرات حسب الدور والهدف والفترة",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "dashboard_id",
+              "type": "text",
+              "label": "Dashboard id"
+            },
+            {
+              "key": "layout",
+              "type": "text",
+              "label": "Layout"
+            },
+            {
+              "key": "metric_ids",
+              "type": "text",
+              "label": "Metric ids"
+            },
+            {
+              "key": "filter_policy",
+              "type": "text",
+              "label": "Filter policy"
+            }
+          ],
+          "operations": [
+            "إضافة بطاقة",
+            "مشاركة مقيدة",
+            "تصدير"
+          ],
+          "acceptance": "تغيير الفلتر يغير كل البطاقات المتصلة",
+          "policy": "لا يُعرض مجموع صغير يكشف هوية فرد"
+        },
+        {
+          "id": "section_29_item_05",
+          "sourceRequirementId": "EXT-14-05",
+          "title": "إنذار تغير المؤشرات",
+          "description": "كشف قفزات غير متوقعة مع تحقق مصدر",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "alert_rule_id",
+              "type": "text",
+              "label": "Alert rule id"
+            },
+            {
+              "key": "metric",
+              "type": "text",
+              "label": "Metric"
+            },
+            {
+              "key": "threshold",
+              "type": "text",
+              "label": "Threshold"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            },
+            {
+              "key": "window",
+              "type": "text",
+              "label": "Window"
+            }
+          ],
+          "operations": [
+            "ضبط",
+            "اختبار",
+            "تأجيل",
+            "إغلاق"
+          ],
+          "acceptance": "يرتبط الإنذار ببيانات فعلية وفترة معروفة",
+          "policy": "التمييز بين عطل جمع البيانات وتغير سلوك"
+        },
+        {
+          "id": "section_29_item_06",
+          "sourceRequirementId": "EXT-14-06",
+          "title": "استوديو تجارب المنتج",
+          "description": "اختبارات A/B أخلاقية لا تؤثر على حقوق الطالب",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "experiment_id",
+              "type": "text",
+              "label": "Experiment id"
+            },
+            {
+              "key": "randomization_unit",
+              "type": "text",
+              "label": "Randomization unit"
+            },
+            {
+              "key": "variants",
+              "type": "text",
+              "label": "Variants"
+            },
+            {
+              "key": "guardrails",
+              "type": "text",
+              "label": "Guardrails"
+            }
+          ],
+          "operations": [
+            "تشغيل محدود",
+            "قراءة نتيجة",
+            "إيقاف"
+          ],
+          "acceptance": "استبعاد الطلاب دون موافقة حيث يلزم",
+          "policy": "لا تعرض تجارب مؤذية أو تحجب دعمًا لازماً"
+        },
+        {
+          "id": "section_29_item_07",
+          "sourceRequirementId": "EXT-14-07",
+          "title": "تقارير الخصوصية والجودة",
+          "description": "فحص دقة واكتمال وحداثة البيانات",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "quality_rule_id",
+              "type": "text",
+              "label": "Quality rule id"
+            },
+            {
+              "key": "dataset",
+              "type": "text",
+              "label": "Dataset"
+            },
+            {
+              "key": "expectation",
+              "type": "text",
+              "label": "Expectation"
+            },
+            {
+              "key": "last_check",
+              "type": "text",
+              "label": "Last check"
+            },
+            {
+              "key": "result",
+              "type": "text",
+              "label": "Result"
+            }
+          ],
+          "operations": [
+            "فحص",
+            "تتبع مشكلة",
+            "إعادة فحص"
+          ],
+          "acceptance": "تقارير تتوقف عن العرض عند فشل مصدر أساسي",
+          "policy": "لا تعرض معلومات شخصية عبر التقارير"
+        },
+        {
+          "id": "section_29_item_08",
+          "sourceRequirementId": "EXT-14-08",
+          "title": "مصدّر تقارير مؤسسية",
+          "description": "تصدير CSV/XLSX/PDF فقط عند الدعم الحقيقي",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "export_job_id",
+              "type": "text",
+              "label": "Export job id"
+            },
+            {
+              "key": "format",
+              "type": "text",
+              "label": "Format"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "state",
+              "type": "text",
+              "label": "State"
+            },
+            {
+              "key": "checksum",
+              "type": "text",
+              "label": "Checksum"
+            }
+          ],
+          "operations": [
+            "طلب",
+            "تنزيل",
+            "إلغاء"
+          ],
+          "acceptance": "لا يحمّل تقرير لمستخدم سُحبت صلاحياته",
+          "policy": "يفحص الصلاحيات قبل توليد الملف وقبل تنزيله"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_30",
+      "title": "الاشتراكات والمنح",
+      "description": "تخطيط الاشتراكات والمنح والفوترة دون مدفوعات محلية وهمية.",
+      "icon": "work",
+      "color": "B45309",
+      "secondaryColor": "0B1120",
+      "order": 29,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_30_item_01",
+          "sourceRequirementId": "EXT-15-01",
+          "title": "خطط الاستخدام والعضوية",
+          "description": "تحديد مستويات مجانية ومدفوعة إن اعتمد نموذج الأعمال",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "plan_id",
+              "type": "text",
+              "label": "Plan id"
+            },
+            {
+              "key": "features",
+              "type": "text",
+              "label": "Features"
+            },
+            {
+              "key": "price",
+              "type": "number",
+              "label": "Price"
+            },
+            {
+              "key": "currency",
+              "type": "text",
+              "label": "Currency"
+            },
+            {
+              "key": "period",
+              "type": "text",
+              "label": "Period"
+            },
+            {
+              "key": "limit",
+              "type": "number",
+              "label": "Limit"
+            }
+          ],
+          "operations": [
+            "إنشاء",
+            "تجربة",
+            "تعديل مستقبلي"
+          ],
+          "acceptance": "المزايا المفعلة تطابق السياسة الفعلية",
+          "policy": "لا تغيّر حقوق متعلم قائم دون إخطار"
+        },
+        {
+          "id": "section_30_item_02",
+          "sourceRequirementId": "EXT-15-02",
+          "title": "بوابة المدفوعات الآمنة",
+          "description": "توجيه دفعات عبر مزود مرخص دون حفظ بطاقات",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "payment_id",
+              "type": "text",
+              "label": "Payment id"
+            },
+            {
+              "key": "provider_ref",
+              "type": "text",
+              "label": "Provider ref"
+            },
+            {
+              "key": "amount",
+              "type": "text",
+              "label": "Amount"
+            },
+            {
+              "key": "currency",
+              "type": "text",
+              "label": "Currency"
+            },
+            {
+              "key": "status",
+              "type": "text",
+              "label": "Status"
+            }
+          ],
+          "operations": [
+            "إنشاء طلب",
+            "عرض حالة",
+            "استرداد"
+          ],
+          "acceptance": "دفعة مكررة لا تُحتسب مرتين",
+          "policy": "لا تخزن أرقام البطاقات؛ webhooks موثقة"
+        },
+        {
+          "id": "section_30_item_03",
+          "sourceRequirementId": "EXT-15-03",
+          "title": "الفواتير والإيصالات",
+          "description": "توليد مستند مالي صحيح قابل للتدقيق",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "invoice_id",
+              "type": "text",
+              "label": "Invoice id"
+            },
+            {
+              "key": "line_items",
+              "type": "text",
+              "label": "Line items"
+            },
+            {
+              "key": "tax",
+              "type": "text",
+              "label": "Tax"
+            },
+            {
+              "key": "discount",
+              "type": "number",
+              "label": "Discount"
+            },
+            {
+              "key": "total",
+              "type": "text",
+              "label": "Total"
+            },
+            {
+              "key": "currency",
+              "type": "text",
+              "label": "Currency"
+            }
+          ],
+          "operations": [
+            "عرض",
+            "تنزيل",
+            "إشعار"
+          ],
+          "acceptance": "مجموع البنود يساوي الفاتورة",
+          "policy": "الضرائب والقانون بحسب الدولة بعد مراجعة"
+        },
+        {
+          "id": "section_30_item_04",
+          "sourceRequirementId": "EXT-15-04",
+          "title": "المساعدات والمنح التعليمية",
+          "description": "اعتماد منح بدون تمييز أو كشف بيانات حساسة",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "grant_id",
+              "type": "text",
+              "label": "Grant id"
+            },
+            {
+              "key": "criteria",
+              "type": "text",
+              "label": "Criteria"
+            },
+            {
+              "key": "applicant",
+              "type": "text",
+              "label": "Applicant"
+            },
+            {
+              "key": "review_state",
+              "type": "text",
+              "label": "Review state"
+            },
+            {
+              "key": "award",
+              "type": "text",
+              "label": "Award"
+            }
+          ],
+          "operations": [
+            "تقديم",
+            "مراجعة",
+            "طعن"
+          ],
+          "acceptance": "المنحة لا تنشر سببًا شخصيًا لصاحبها",
+          "policy": "التحقق البشري والإنصاف وضوابط البيانات"
+        },
+        {
+          "id": "section_30_item_05",
+          "sourceRequirementId": "EXT-15-05",
+          "title": "القسائم والخصومات",
+          "description": "رموز خصم برصيد وحدود استخدام واضحة",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "coupon_id",
+              "type": "text",
+              "label": "Coupon id"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "max_redemptions",
+              "type": "text",
+              "label": "Max redemptions"
+            },
+            {
+              "key": "expires_at",
+              "type": "date",
+              "label": "Expires at"
+            }
+          ],
+          "operations": [
+            "إنشاء",
+            "تجربة",
+            "إيقاف"
+          ],
+          "acceptance": "رمز منتهي لا يخصم قيمة سلبية",
+          "policy": "تعامل صحيح مع المناطق الزمنية والتزامن"
+        },
+        {
+          "id": "section_30_item_06",
+          "sourceRequirementId": "EXT-15-06",
+          "title": "الموازنات المؤسسية",
+          "description": "فصل تكاليف الذكاء والتخزين والبنية",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "budget_id",
+              "type": "number",
+              "label": "Budget id"
+            },
+            {
+              "key": "department",
+              "type": "text",
+              "label": "Department"
+            },
+            {
+              "key": "period",
+              "type": "text",
+              "label": "Period"
+            },
+            {
+              "key": "allocations",
+              "type": "text",
+              "label": "Allocations"
+            },
+            {
+              "key": "actual",
+              "type": "text",
+              "label": "Actual"
+            }
+          ],
+          "operations": [
+            "اعتماد",
+            "إشعار تجاوز",
+            "تحليل"
+          ],
+          "acceptance": "النفقات الفعلية متسقة مع الفواتير",
+          "policy": "الميزانية لا تتجاوز صلاحية الصرف"
+        },
+        {
+          "id": "section_30_item_07",
+          "sourceRequirementId": "EXT-15-07",
+          "title": "التحصيل وحالات التعثر",
+          "description": "إشعارات واعتراضات ومسارات تسوية إن وجدت",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "account_id",
+              "type": "number",
+              "label": "Account id"
+            },
+            {
+              "key": "receivable",
+              "type": "text",
+              "label": "Receivable"
+            },
+            {
+              "key": "due_at",
+              "type": "date",
+              "label": "Due at"
+            },
+            {
+              "key": "case_state",
+              "type": "text",
+              "label": "Case state"
+            }
+          ],
+          "operations": [
+            "تذكير",
+            "إعادة جدولة",
+            "تسوية"
+          ],
+          "acceptance": "لا يُرسل تذكير بعد سداد موثوق",
+          "policy": "منع عقوبات آلية على القاصرين؛ سياسة إنصاف"
+        },
+        {
+          "id": "section_30_item_08",
+          "sourceRequirementId": "EXT-15-08",
+          "title": "الاسترداد والتسوية",
+          "description": "تسوية مبالغ ورسوم حسب القواعد المعلنة",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "refund_id",
+              "type": "text",
+              "label": "Refund id"
+            },
+            {
+              "key": "payment_ref",
+              "type": "text",
+              "label": "Payment ref"
+            },
+            {
+              "key": "reason",
+              "type": "text",
+              "label": "Reason"
+            },
+            {
+              "key": "amount",
+              "type": "text",
+              "label": "Amount"
+            },
+            {
+              "key": "state",
+              "type": "text",
+              "label": "State"
+            }
+          ],
+          "operations": [
+            "طلب",
+            "مراجعة",
+            "تنفيذ عبر مزود"
+          ],
+          "acceptance": "لا يكرر الاسترداد عند إعادة webhook",
+          "policy": "إجراءات حساسة بتفويض وتدقيق"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_31",
+      "title": "الأمن والخصوصية والامتثال",
+      "description": "الحماية والتدقيق وطلبات خصوصية البيانات.",
+      "icon": "security",
+      "color": "DC2626",
+      "secondaryColor": "0B1120",
+      "order": 30,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_31_item_01",
+          "sourceRequirementId": "EXT-16-01",
+          "title": "مركز سياسة الوصول الدقيقة",
+          "description": "RBAC/ABAC بربط المورد والفعل والسياق",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "policy_id",
+              "type": "text",
+              "label": "Policy id"
+            },
+            {
+              "key": "principal",
+              "type": "text",
+              "label": "Principal"
+            },
+            {
+              "key": "resource",
+              "type": "text",
+              "label": "Resource"
+            },
+            {
+              "key": "action",
+              "type": "text",
+              "label": "Action"
+            },
+            {
+              "key": "condition",
+              "type": "text",
+              "label": "Condition"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            }
+          ],
+          "operations": [
+            "معاينة",
+            "اختبار",
+            "اعتماد",
+            "rollback"
+          ],
+          "acceptance": "اختبار تعديل معرّف المورد يرفض التصعيد الأفقي",
+          "policy": "الرفض افتراضي وحقوق الخادم حاسمة"
+        },
+        {
+          "id": "section_31_item_02",
+          "sourceRequirementId": "EXT-16-02",
+          "title": "إدارة الأسرار والتشفير",
+          "description": "عزل مفاتيح الوصول والدوران وسجلات الاستخدام",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "secret_ref",
+              "type": "text",
+              "label": "Secret ref"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            },
+            {
+              "key": "rotation_due",
+              "type": "text",
+              "label": "Rotation due"
+            },
+            {
+              "key": "access_log",
+              "type": "text",
+              "label": "Access log"
+            }
+          ],
+          "operations": [
+            "تدوير",
+            "تعطيل",
+            "فحص استخدام"
+          ],
+          "acceptance": "المفتاح المحذوف لا يقبل اتصال جديد",
+          "policy": "الأسرار لا تُخزن في Flutter ولا في مستودع Git"
+        },
+        {
+          "id": "section_31_item_03",
+          "sourceRequirementId": "EXT-16-03",
+          "title": "سجل التدقيق غير القابل للتلاعب بسهولة",
+          "description": "تتبع عمليات حساسة مع هوية وفعل وسبب",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "audit_id",
+              "type": "text",
+              "label": "Audit id"
+            },
+            {
+              "key": "actor_id",
+              "type": "text",
+              "label": "Actor id"
+            },
+            {
+              "key": "resource_id",
+              "type": "text",
+              "label": "Resource id"
+            },
+            {
+              "key": "action",
+              "type": "text",
+              "label": "Action"
+            },
+            {
+              "key": "before_hash",
+              "type": "text",
+              "label": "Before hash"
+            },
+            {
+              "key": "after_hash",
+              "type": "text",
+              "label": "After hash"
+            }
+          ],
+          "operations": [
+            "بحث",
+            "تصدير مقيّد",
+            "مراجعة"
+          ],
+          "acceptance": "عملية تغيير دور تنتج سجلًا قابلًا للتتبع",
+          "policy": "فصل صلاحيات المستخدم ومسؤول السجل"
+        },
+        {
+          "id": "section_31_item_04",
+          "sourceRequirementId": "EXT-16-04",
+          "title": "طلبات خصوصية صاحب البيانات",
+          "description": "تصدير وتصحيح وحذف وفق السياسة والقانون",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "request_id",
+              "type": "text",
+              "label": "Request id"
+            },
+            {
+              "key": "data_subject",
+              "type": "text",
+              "label": "Data subject"
+            },
+            {
+              "key": "kind",
+              "type": "text",
+              "label": "Kind"
+            },
+            {
+              "key": "received_at",
+              "type": "date",
+              "label": "Received at"
+            },
+            {
+              "key": "status",
+              "type": "text",
+              "label": "Status"
+            }
+          ],
+          "operations": [
+            "طلب",
+            "تحقق",
+            "مراجعة",
+            "تنفيذ"
+          ],
+          "acceptance": "حذف حساب لا يحذف بيانات طالب آخر",
+          "policy": "حفظ الاستثناءات القانونية وخصوصية الغير"
+        },
+        {
+          "id": "section_31_item_05",
+          "sourceRequirementId": "EXT-16-05",
+          "title": "بوابة حدود البيانات العابرة للدول",
+          "description": "سياسات تخزين واحتفاظ وإرسال مزودي AI",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "data_flow_id",
+              "type": "text",
+              "label": "Data flow id"
+            },
+            {
+              "key": "region",
+              "type": "text",
+              "label": "Region"
+            },
+            {
+              "key": "processor",
+              "type": "text",
+              "label": "Processor"
+            },
+            {
+              "key": "retention",
+              "type": "text",
+              "label": "Retention"
+            },
+            {
+              "key": "legal_basis",
+              "type": "text",
+              "label": "Legal basis"
+            }
+          ],
+          "operations": [
+            "مراجعة",
+            "تقييد مزود",
+            "تفعيل"
+          ],
+          "acceptance": "لا يرسل ملف خاص إلى مزود ممنوع ضمن السياسة",
+          "policy": "متطلبات القانون المحلي تختلف حسب البلدان"
+        },
+        {
+          "id": "section_31_item_06",
+          "sourceRequirementId": "EXT-16-06",
+          "title": "برنامج اختبار اختراق مصرح",
+          "description": "تحقق دوري من نقاط الخطر على بيئات اختبار",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "assessment_id",
+              "type": "text",
+              "label": "Assessment id"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            },
+            {
+              "key": "findings",
+              "type": "text",
+              "label": "Findings"
+            },
+            {
+              "key": "remediation",
+              "type": "text",
+              "label": "Remediation"
+            }
+          ],
+          "operations": [
+            "تحديد نطاق",
+            "إجراء اختبار آمن",
+            "إغلاق"
+          ],
+          "acceptance": "الضعف العالي يبقى غير مغلق دون إعادة تحقق",
+          "policy": "لا إجراء اختبارات هجومية على أنظمة طرف ثالث"
+        },
+        {
+          "id": "section_31_item_07",
+          "sourceRequirementId": "EXT-16-07",
+          "title": "مركز أمان ملفات الطلاب",
+          "description": "رفع آمن مع نوع وحجم وحقوق واكتشاف مخاطر",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "upload_id",
+              "type": "text",
+              "label": "Upload id"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            },
+            {
+              "key": "declared_type",
+              "type": "text",
+              "label": "Declared type"
+            },
+            {
+              "key": "detected_type",
+              "type": "text",
+              "label": "Detected type"
+            },
+            {
+              "key": "scan_state",
+              "type": "text",
+              "label": "Scan state"
+            }
+          ],
+          "operations": [
+            "رفع",
+            "رفض",
+            "عزل",
+            "تنزيل آمن"
+          ],
+          "acceptance": "ملف مشتبه به لا يصل للمستخدمين قبل فحصه",
+          "policy": "لا تشغيل ملفات غير موثوقة على الخادم"
+        },
+        {
+          "id": "section_31_item_08",
+          "sourceRequirementId": "EXT-16-08",
+          "title": "حوكمة استخدام الذكاء",
+          "description": "حماية من تسريب prompts والبيانات والتمييز",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "ai_policy_id",
+              "type": "text",
+              "label": "Ai policy id"
+            },
+            {
+              "key": "tenant",
+              "type": "text",
+              "label": "Tenant"
+            },
+            {
+              "key": "allowed_tasks",
+              "type": "text",
+              "label": "Allowed tasks"
+            },
+            {
+              "key": "prompt_redaction",
+              "type": "text",
+              "label": "Prompt redaction"
+            },
+            {
+              "key": "retention",
+              "type": "text",
+              "label": "Retention"
+            }
+          ],
+          "operations": [
+            "معاينة سياسة",
+            "اختبار",
+            "تقييد"
+          ],
+          "acceptance": "محاولة إدخال تعليمات خبيثة ضمن مصدر لا تغير سياسة النظام",
+          "policy": "تدخل بشري في القرارات الحساسة"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    },
+    {
+      "id": "section_32",
+      "title": "هندسة تشغيل المنصة",
+      "description": "صحة الأنظمة والإصدارات والإطلاق الآمن والنسخ الاحتياطي.",
+      "icon": "settings",
+      "color": "475569",
+      "secondaryColor": "0B1120",
+      "order": 31,
+      "enabled": true,
+      "layout": "grid",
+      "density": "balanced",
+      "headerStyle": "gradient",
+      "cardStyle": "soft",
+      "columns": 0,
+      "children": [
+        {
+          "id": "section_32_item_01",
+          "sourceRequirementId": "EXT-17-01",
+          "title": "لوحة صحة المنصة",
+          "description": "رصد API وFlutter والمهام الخلفية بنطاق مقاس",
+          "enabled": true,
+          "order": 0,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "service_id",
+              "type": "text",
+              "label": "Service id"
+            },
+            {
+              "key": "probe",
+              "type": "text",
+              "label": "Probe"
+            },
+            {
+              "key": "status",
+              "type": "text",
+              "label": "Status"
+            },
+            {
+              "key": "last_success",
+              "type": "text",
+              "label": "Last success"
+            },
+            {
+              "key": "latency",
+              "type": "number",
+              "label": "Latency"
+            }
+          ],
+          "operations": [
+            "عرض عطل",
+            "تحويل تذكرة",
+            "معرفة الأثر"
+          ],
+          "acceptance": "العطل الظاهر يطابق probes فعلية",
+          "policy": "تجنب كشف تفاصيل البنية للمستخدم العام"
+        },
+        {
+          "id": "section_32_item_02",
+          "sourceRequirementId": "EXT-17-02",
+          "title": "منظومة CI/CD متعددة المنصات",
+          "description": "اختبارات Dart/Flutter وWeb/Android وتسليم مراجعات",
+          "enabled": true,
+          "order": 1,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "pipeline_id",
+              "type": "text",
+              "label": "Pipeline id"
+            },
+            {
+              "key": "commit_sha",
+              "type": "text",
+              "label": "Commit sha"
+            },
+            {
+              "key": "checks",
+              "type": "text",
+              "label": "Checks"
+            },
+            {
+              "key": "artifact_sha",
+              "type": "text",
+              "label": "Artifact sha"
+            },
+            {
+              "key": "status",
+              "type": "text",
+              "label": "Status"
+            }
+          ],
+          "operations": [
+            "تشغيل",
+            "مراجعة",
+            "توقيع",
+            "إيقاف نشر"
+          ],
+          "acceptance": "كل حزمة نشر ترتبط بـcommit ونتيجة فحص",
+          "policy": "لا نشر آلي مع اختبارات فاشلة"
+        },
+        {
+          "id": "section_32_item_03",
+          "sourceRequirementId": "EXT-17-03",
+          "title": "ترحيل قواعد البيانات الآمن",
+          "description": "ترقيات Hive/خادم مع backup وrollback",
+          "enabled": true,
+          "order": 2,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "migration_id",
+              "type": "text",
+              "label": "Migration id"
+            },
+            {
+              "key": "from_version",
+              "type": "number",
+              "label": "From version"
+            },
+            {
+              "key": "to_version",
+              "type": "number",
+              "label": "To version"
+            },
+            {
+              "key": "checksum",
+              "type": "text",
+              "label": "Checksum"
+            },
+            {
+              "key": "rollback",
+              "type": "text",
+              "label": "Rollback"
+            }
+          ],
+          "operations": [
+            "معاينة",
+            "تنفيذ في اختبار",
+            "استعادة"
+          ],
+          "acceptance": "اختبار نسخة قديمة لا يفقد بيانات بعد الترقية",
+          "policy": "حفظ معرفات الـ134 والسجلات القديمة"
+        },
+        {
+          "id": "section_32_item_04",
+          "sourceRequirementId": "EXT-17-04",
+          "title": "خطة النسخ الاحتياطي والاستعادة",
+          "description": "سياسة نسخ مشفرة واختبار استعادة دوري",
+          "enabled": true,
+          "order": 3,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "backup_id",
+              "type": "text",
+              "label": "Backup id"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "label": "Scope"
+            },
+            {
+              "key": "created_at",
+              "type": "date",
+              "label": "Created at"
+            },
+            {
+              "key": "checksum",
+              "type": "text",
+              "label": "Checksum"
+            },
+            {
+              "key": "key_ref",
+              "type": "text",
+              "label": "Key ref"
+            },
+            {
+              "key": "restore_test",
+              "type": "text",
+              "label": "Restore test"
+            }
+          ],
+          "operations": [
+            "نسخ",
+            "اختبار استعادة",
+            "إبلاغ فشل"
+          ],
+          "acceptance": "استعادة اختبارية تمر بسلامة سجلات وملفات",
+          "policy": "عدم السماح باستعادة ملف لمؤسسة أخرى"
+        },
+        {
+          "id": "section_32_item_05",
+          "sourceRequirementId": "EXT-17-05",
+          "title": "مركز الأزمات والحوادث",
+          "description": "تصنيف تأثير الحوادث وإجراءات التواصل",
+          "enabled": true,
+          "order": 4,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "incident_id",
+              "type": "text",
+              "label": "Incident id"
+            },
+            {
+              "key": "severity",
+              "type": "text",
+              "label": "Severity"
+            },
+            {
+              "key": "timeline",
+              "type": "text",
+              "label": "Timeline"
+            },
+            {
+              "key": "owner",
+              "type": "text",
+              "label": "Owner"
+            },
+            {
+              "key": "postmortem",
+              "type": "text",
+              "label": "Postmortem"
+            }
+          ],
+          "operations": [
+            "تصعيد",
+            "فصل مكون",
+            "إعلان داخلي",
+            "إغلاق"
+          ],
+          "acceptance": "الحادث له مالك وتسلسل زمني وإغلاق موثق",
+          "policy": "إجراءات لا تكشف بيانات المتضررين"
+        },
+        {
+          "id": "section_32_item_06",
+          "sourceRequirementId": "EXT-17-06",
+          "title": "خدمة المزامنة وحل التضارب",
+          "description": "مزامنة محلية/سحابية بدون فقد أو ازدواج",
+          "enabled": true,
+          "order": 5,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "sync_op_id",
+              "type": "text",
+              "label": "Sync op id"
+            },
+            {
+              "key": "entity_id",
+              "type": "text",
+              "label": "Entity id"
+            },
+            {
+              "key": "revision",
+              "type": "number",
+              "label": "Revision"
+            },
+            {
+              "key": "device_id",
+              "type": "text",
+              "label": "Device id"
+            },
+            {
+              "key": "conflict",
+              "type": "text",
+              "label": "Conflict"
+            }
+          ],
+          "operations": [
+            "إرسال",
+            "استئناف",
+            "حل تعارض",
+            "تراجع"
+          ],
+          "acceptance": "إنقطاع الشبكة أثناء حفظ لا يتلف سجلًا",
+          "policy": "لا كتابة صامتة فوق بيانات أحدث"
+        },
+        {
+          "id": "section_32_item_07",
+          "sourceRequirementId": "EXT-17-07",
+          "title": "تحكم جودة تجربة المستخدم",
+          "description": "رصد تعثر الواجهات ومواطن الفشل بلا تتبع مفرط",
+          "enabled": true,
+          "order": 6,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "ux_event_id",
+              "type": "text",
+              "label": "Ux event id"
+            },
+            {
+              "key": "screen",
+              "type": "text",
+              "label": "Screen"
+            },
+            {
+              "key": "action",
+              "type": "text",
+              "label": "Action"
+            },
+            {
+              "key": "latency",
+              "type": "number",
+              "label": "Latency"
+            },
+            {
+              "key": "error_class",
+              "type": "text",
+              "label": "Error class"
+            }
+          ],
+          "operations": [
+            "عرض مسار متضرر",
+            "وضع فرضية",
+            "قياس"
+          ],
+          "acceptance": "مؤشر سوء الأداء يحمل عينة وفترة واضحة",
+          "policy": "موافقة التحليلات وتقليل بيانات التتبع"
+        },
+        {
+          "id": "section_32_item_08",
+          "sourceRequirementId": "EXT-17-08",
+          "title": "جاهزية الإطلاق والرجوع",
+          "description": "Go/No-Go وfeature flags والتدرج",
+          "enabled": true,
+          "order": 7,
+          "kind": "enterprise_workflow",
+          "deliveryLevel": "local_draft_only",
+          "schemaVersion": 1,
+          "fields": [
+            {
+              "key": "release_id",
+              "type": "text",
+              "label": "Release id"
+            },
+            {
+              "key": "version",
+              "type": "number",
+              "label": "Version"
+            },
+            {
+              "key": "criteria",
+              "type": "text",
+              "label": "Criteria"
+            },
+            {
+              "key": "flag_set",
+              "type": "text",
+              "label": "Flag set"
+            },
+            {
+              "key": "rollback_artifact",
+              "type": "text",
+              "label": "Rollback artifact"
+            }
+          ],
+          "operations": [
+            "فحص",
+            "تجربة محدودة",
+            "إيقاف",
+            "استعادة"
+          ],
+          "acceptance": "يمكن وقف ميزة معيبة دون وقف النظام كله",
+          "policy": "لا إعلان 100% دون QA وبيئة متاحة"
+        }
+      ],
+      "origin": "expert_proposal",
+      "deliveryLevel": "local_draft_only"
+    }
+  ]
+}

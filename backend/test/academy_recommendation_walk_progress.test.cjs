@@ -1,0 +1,5 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),P=require('../functions/academy_recommendation_walk_progress.cjs'),T=require('../functions/academy_recommendation_walk_tree.cjs'),F=require('./helpers/recommendation_walk_fixture.cjs');
+function tree(){return {...T.empty(),cohort:F.cohort,program:'p1',course:'c1'};}
+test('progress page advances even when sparse and completes course context correctly',()=>{const t=tree();const p=P.input('instA',t);const r=P.consume(t,F.recommendation(p,{lessons:0,more:true,nextCursor:'lessonA'}),'instA');a.equal(r.contextDone,false);a.equal(t.lessonCursor,'lessonA');const next=P.consume(t,F.recommendation(P.input('instA',t)),'instA');a.equal(next.contextDone,true);a.equal(t.course,null);a.equal(t.lessonCursor,null);});
+test('progress rejects forged course, cross-cohort items and invalid lesson counts',()=>{const t=tree(),p=P.input('instA',t),r=F.recommendation(p);for(const broken of [{...r,courses:[{...r.courses[0],courseId:'wrong'}]},{...r,items:[{...r.items[0],cohortId:'wrong'}]},{...r,courses:[{...r.courses[0],scannedLessons:3}]}])a.throws(()=>P.consume(t,broken,'instA'));});

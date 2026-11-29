@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const L=require('../functions/academy_foundation_security_logic.cjs');
+const auth={uid:'student_123'};
+test('anonymous users cannot read security settings',()=>assert.throws(()=>L.assertSignedIn(null),/foundation_auth_required/));
+test('preferences are strictly allowlisted',()=>assert.throws(()=>L.validatePreferences({platformRoot:true},auth),/invalid_preferences/));
+test('security alerts cannot be disabled',()=>assert.throws(()=>L.validatePreferences({securityAlerts:false},auth),/foundation_security_alerts_required/));
+test('privacy opt-ins default to false',()=>assert.deepEqual(L.safePreferences({}),{securityAlerts:true,productAnalytics:false,profileDiscoverable:false}));
+test('valid privacy change preserves UID',()=>assert.deepEqual(L.validatePreferences({productAnalytics:true},auth),{uid:'student_123',patch:{productAnalytics:true}}));
+test('revocation accepts only empty payload',()=>assert.throws(()=>L.validateSessionRevocation({uid:'other'},auth),/invalid_session_request/));

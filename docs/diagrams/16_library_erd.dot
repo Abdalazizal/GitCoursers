@@ -1,0 +1,7 @@
+digraph SmartLibrary {
+  graph [label="Smart Horizons V3.64 | Library domain / حدود البيانات المحلية",labelloc=t,fontsize=20,rankdir=RL,pad=.3,bgcolor="transparent"];
+  node [shape=record,fontname="DejaVu Sans",style="filled,rounded",fillcolor="#F1F5FF",color="#536DB0"];
+  item [label="{LibraryItem|id PK : String|type / title / author|license / sourceUrl|collection / tags|text / progress|archived / favorite|createdAt / updatedAt}"];
+  annotation [label="{LibraryAnnotation|id PK : String|itemId FK|kind / content / quote|location / archived|createdAt / updatedAt}"];
+  annotation -> item [label="belongs to 1",color="#1B998B",penwidth=2];
+}

@@ -1,0 +1,22 @@
+name: Studio V5.74 Quality Gates
+on:
+  workflow_dispatch:
+jobs:
+  flutter-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Get packages
+        run: flutter pub get
+      - name: Analyze source
+        run: flutter analyze
+      - name: All unit and widget tests
+        run: flutter test
+      - name: Build web
+        run: flutter build web --release
+      - name: Build Android debug
+        run: flutter build apk --debug

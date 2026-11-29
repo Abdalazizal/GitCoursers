@@ -1,0 +1,79 @@
+Test files: test/academy_exam_desk_screen_test.dart test/academy_exam_question_bank_screen_test.dart test/academy_exam_studio_screen_test.dart test/assessment_engine_test.dart test/assessment_insights_test.dart test/assessment_track_assignment_test.dart test/assessment_trends_test.dart test/exam_definition_editor_test.dart test/exam_result_feedback_test.dart test/objective_quiz_test.dart test/official_system_order_screen_test.dart test/performance_track_and_objective_test.dart test/performance_track_assessments_test.dart test/track_assessment_weight_test.dart test/v596_internal_assessment_contract_test.dart
+00:00 +0: loading test/academy_exam_desk_screen_test.dart
+00:00 +0: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:00 +1: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:00 +2: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:01 +3: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:01 +4: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:02 +5: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:02 +6: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:02 +7: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:02 +8: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:02 +9: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:02 +10: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:02 +11: test/academy_exam_question_bank_screen_test.dart: read-only bank filters server pages and requests the next scanned cursor
+00:02 +12: test/academy_exam_studio_screen_test.dart: a reviewer pages through scoped departments, previews conflicts and approves a specific revision
+00:03 +13: test/academy_exam_desk_screen_test.dart: teacher stages two students under one exam and submits a single batch
+00:03 +14: test/academy_exam_desk_screen_test.dart: teacher stages two students under one exam and submits a single batch
+00:03 +15: test/academy_exam_desk_screen_test.dart: teacher stages two students under one exam and submits a single batch
+00:03 +16: test/academy_exam_desk_screen_test.dart: teacher stages two students under one exam and submits a single batch
+00:03 +17: test/academy_exam_desk_screen_test.dart: teacher stages two students under one exam and submits a single batch
+00:03 +18: test/academy_exam_desk_screen_test.dart: teacher stages two students under one exam and submits a single batch
+00:03 +19: test/academy_exam_question_bank_screen_test.dart: a stale question never returns an outdated snapshot to the editor
+00:03 +20: test/academy_exam_question_bank_screen_test.dart: a stale question never returns an outdated snapshot to the editor
+00:03 +21: test/academy_exam_studio_screen_test.dart: a reviewer supplies a rejection reason and sees the returned paper
+00:04 +22: test/academy_exam_studio_screen_test.dart: a reviewer supplies a rejection reason and sees the returned paper
+00:04 +23: test/academy_exam_desk_screen_test.dart: the initial marker reads the reason for return but cannot regrade an upheld appeal
+00:04 +24: test/academy_exam_studio_screen_test.dart: a stale independent decision reloads the server state without repeating the write
+00:04 +25: test/academy_exam_studio_screen_test.dart: a stale independent decision reloads the server state without repeating the write
+00:04 +26: test/academy_exam_studio_screen_test.dart: a stale independent decision reloads the server state without repeating the write
+00:04 +27: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:04 +28: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:05 +29: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:05 +30: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:05 +31: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:05 +32: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +33: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +34: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +35: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +36: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +37: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +38: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +39: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +40: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +41: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +42: test/exam_definition_editor_test.dart: saving a changed historical draft keeps its original revision, timestamps and outcomes
+00:06 +43: test/academy_exam_studio_screen_test.dart: a mismatched key response leaves the reviewer unable to approve
+00:07 +44: test/exam_definition_editor_test.dart: invalid pass policy stops submission before the server call
+00:07 +45: test/exam_definition_editor_test.dart: invalid pass policy stops submission before the server call
+00:07 +46: test/exam_definition_editor_test.dart: invalid pass policy stops submission before the server call
+00:07 +47: test/exam_definition_editor_test.dart: invalid pass policy stops submission before the server call
+00:07 +48: test/exam_definition_editor_test.dart: invalid pass policy stops submission before the server call
+00:07 +49: test/exam_definition_editor_test.dart: invalid pass policy stops submission before the server call
+00:07 +50: test/academy_exam_studio_screen_test.dart: editor must obtain the matching private key before reopening a rejected paper
+00:07 +51: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:07 +52: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +53: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +54: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +55: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +56: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +57: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +58: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +59: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +60: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +61: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +62: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +63: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +64: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:08 +65: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:09 +66: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:09 +67: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:09 +68: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:09 +69: test/exam_definition_editor_test.dart: editing a bank question keeps the teacher input if the first save fails
+00:09 +70: test/exam_definition_editor_test.dart: moving a question changes the stored order without changing its identifier
+00:09 +71: test/exam_definition_editor_test.dart: a teacher loads another week and applies the institutional room and UTC lesson instants
+00:10 +72: test/exam_definition_editor_test.dart: keyed paper persists exact answers and excludes the key from a scheduling preview
+00:10 +73: test/exam_definition_editor_test.dart: a keyed paper can explicitly return to manual marking
+00:10 +74: test/exam_definition_editor_test.dart: adding a bank question requires an explicit correct choice before saving the key
+00:11 +75: test/exam_definition_editor_test.dart: a keyed draft with an absent or mismatched private response stays locked
+00:11 +76: All tests passed!

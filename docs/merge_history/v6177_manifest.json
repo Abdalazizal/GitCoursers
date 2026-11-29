@@ -1,0 +1,104 @@
+{
+  "version": "6.177.0+383",
+  "sourceSha256": "4e002de328a4ef48d44e9a966d7240aeeee1914e9564ad6a8a65e415db0b5576",
+  "files": {
+    "backend/functions/academy_calendar_device_binding.cjs": {
+      "before": "ea85a088aab597d74b99b2013edf3cf5fa084a12cf5ab63468650cbcc770990f",
+      "after": "454658901da1ef8063deca31c86f08840e3a1c0bc8c24736c7318e15319d1e3a"
+    },
+    "backend/functions/academy_calendar_push.cjs": {
+      "before": "244981e9141bc1b4b3eafaa4db6da39423e2dae5870f68abb84235eb9e315862",
+      "after": "f1d38337505c9f2454a96871a6697b717d6399647cba3d832dc6e9984d660bfe"
+    },
+    "backend/functions/academy_calendar_push_transaction.cjs": {
+      "before": "ae3c7a9c0cd6272bca277ad3ca984f1ab9a33e98512eaa6d603180cbd716cd87",
+      "after": "286ac529acebf4d755d3fd34d660f2561ac885746b22089c22f396128ee3524c"
+    },
+    "backend/functions/academy_learning_inbox_logic.cjs": {
+      "before": "5c317c5f6a265abc4eb00514671f45877db8ced25823b98b35e9b2007d46a987",
+      "after": "bd8dd7c402425f394db328fda5338f9494db744947488e234b1849435493aaed"
+    },
+    "backend/functions/academy_learning_inbox_transaction.cjs": {
+      "before": "29cfe9ec20173405b289234411ea1159466cf333b42aacc559d604e691258df5",
+      "after": "8c414a006803ede5e5aa5f95dd30dd63f5e7f52c682e5ea97ddb4d2c92292ed2"
+    },
+    "backend/functions/index.cjs": {
+      "before": "99afca9666edac601afb40599bd7365edd682c0e155d1e81d94b34b28b3fcd3a",
+      "after": "a5858ec6f65f5a384b911e450be8d0ef40664b373c8987243ba63992f958f240"
+    },
+    "backend/test/academy_calendar_push_transaction.test.cjs": {
+      "before": "63cf230e7fe43132d6ed52a3a41978c40ac023b6ac5d07eff3108544b457fd36",
+      "after": "0f930f55278d7edb98bdc3c543c141cc7c63c3cbd006e071d073fdebbefe2b3c"
+    },
+    "backend/test/academy_lesson_completion.test.cjs": {
+      "before": "ef01cccfaa975e5144d2a664ae3956b1b11fb38ed5ddb643b1fed7b3359343ba",
+      "after": "1541d72434b841eed5e726fb79de6e64eaede661dd7039c463ce0491e6c4d7d5"
+    },
+    "backend/test/academy_training_assignments.test.cjs": {
+      "before": "3ff237aafbf195bc82cb748d2d6d296410770847bb7c19c047366c70c05330d2",
+      "after": "6950fb34fe50353a303d76232f7f74ba251e9ac1f6d23d106b687a88b6ed8953"
+    },
+    "firestore.indexes.json": {
+      "before": "044e70263bccfea944d4c604a45635bedb4b358d055ecb289ddfe2efc5425e0b",
+      "after": "1fd2a8a06dd0f47e2ed09859acc9ee1b73a8115dc4b263378ab1cdfb15360cdd"
+    },
+    "firestore.rules": {
+      "before": "d4467256382bb7b93424d9a29dc0f30be56ca09be8662b2c0ccd2639eb8738d0",
+      "after": "b12b37c8ced32eb7f4f4458499cb3090c3c1b9dd18d728077e9241a8c02b3c91"
+    },
+    "lib/features/academy/academy_calendar_connect_screen.dart": {
+      "before": "4445c8eaacf6a72345af45e12138d1d393d4ae946492e81c1b2284394b596164",
+      "after": "4a55461d1a7e388de3accb16581ee416036e6b8a7c79932675b2fa78da775130"
+    },
+    "lib/features/academy/academy_learning_completion_screen.dart": {
+      "before": "91039766a6fba3c0ac54862a37fe92d479de3ccd1aa7de7286980c182288a68e",
+      "after": "c2803d8b44586fb0307ff1be982dcf7172ab76cb05453ab3875a2516be11309c"
+    },
+    "lib/features/academy/academy_learning_inbox_screen.dart": {
+      "before": "842c8a297f7f7675e5a9b495b8fd1c181a364670369d96e741a5f30dc0af5eb4",
+      "after": "59b5cfa3a4ea0493ae9723e3ce336188fbd9212b0288f71b602167248e197526"
+    },
+    "lib/features/administration/foundation_operations_console.dart": {
+      "before": "111cf1293c890a6429c467c3b0cd15215a0893f51ed025f44a4b4d0c54c4b9c8",
+      "after": "63fba5ec220e9334db14daa4d922928dcc08ca9b032d9f18daf3bed584636106"
+    },
+    "pubspec.yaml": {
+      "before": "7ecec97b1e75ab2a63fcff80b7bec0645790536ccb17665231da7b37018407f6",
+      "after": "5837b0c7f8b2d503323e2ad86ee1b5785302ceaee3f16153adc82bb5384093d5"
+    }
+  },
+  "added": {
+    "backend/functions/academy_calendar_delivery_monitor.cjs": "99fd8204049d950bc9a39f7da976217aa1f4a4ec14f89fffc84197ed8d7f832e",
+    "backend/functions/academy_calendar_inbox_bridge.cjs": "b8a355aefe1abc88fc0877b1db9a09a7f2961592868a6910099c80efb4365f15",
+    "backend/functions/academy_learning_delivery_authorize.cjs": "87596412e07f32e4d9ab5efd1599bde6b17f25636d57b0a571c3084bea0a3333",
+    "backend/functions/academy_learning_delivery_callable.cjs": "a1010dfd7c2d73d5a9b9514cd9fbbf9571c7c95dab6affdd340dafcd841d7a79",
+    "backend/functions/academy_learning_delivery_channels.cjs": "758b191004d0458409986cc2cfa60407dd5e96a87637f962e8e1d986505e0daf",
+    "backend/functions/academy_learning_delivery_cleanup.cjs": "de42c58d6e5bdd2e5bbcff0cbc206667817b1091075e23b9dfece6b7fd184d55",
+    "backend/functions/academy_learning_delivery_devices.cjs": "f47bb3559bc2815a40db51deefe8a0c1221fb0f65d50733d370e3a2c82a3daf6",
+    "backend/functions/academy_learning_delivery_lease.cjs": "c420fec0e015dd843b4043e0971ffe3013b289b63b78c1a66584a9b953abfaad",
+    "backend/functions/academy_learning_delivery_policy.cjs": "ab458daf75d35ccf4eeecc744299385d5e8af3bf7eea874944051b6124f04848",
+    "backend/functions/academy_learning_delivery_preferences.cjs": "ddc1efb25ecf41234ff34cba29da2978eedfa158c893f28c54cdd32accf9cfc7",
+    "backend/functions/academy_learning_delivery_record.cjs": "c9f2d895756b525cf1beffe7fb2444187934e05c3a1abcb539a7572bc9a2f5b0",
+    "backend/functions/academy_learning_delivery_report.cjs": "412786f6103fa29bc7647e9b86867a126918b0119e42c85608f210d6877bbd4b",
+    "backend/functions/academy_learning_delivery_worker.cjs": "43e57adb528f9c1434e471f34c748e07a905ac8c3682ddc314700f2d1007e844",
+    "backend/functions/academy_learning_inbox_batch.cjs": "a1298be769ff72731e12a3358616a01c700e662d16c2579124cab03a2ffd68f0",
+    "backend/functions/academy_learning_inbox_filters.cjs": "bc31758ed5d35b8b0bca5a00e81997e92dca3cbd490daef347758c2d091ab7a4",
+    "backend/functions/academy_learning_notice_digest.cjs": "3c696a04e6766fd10081057a1e2c78689f9b71ef4f7c92e8ddd835cc4fd6bdcb",
+    "backend/test/academy_calendar_delivery_monitor.test.cjs": "20afe93c587b74ca525b8f177f4e697cdca4e5af2b59f8f43637f968756a6e4c",
+    "backend/test/academy_learning_delivery.test.cjs": "0db017ba10bf10a268c56b74631dc472604240d6d591c43112b6c0c7a7f240eb",
+    "backend/test/helpers/learning_delivery_fixture.cjs": "776876a3bbf62c06b0c1712343079e1e5f545a0709e76c028298985ee3b38503",
+    "lib/features/academy/academy_learning_delivery_settings_screen.dart": "2625ee3bc7516345f831e93b4f17ce46d65d69e36e50dc99e67c6373a028cc5f",
+    "lib/features/academy/inbox/learning_delivery_devices_card.dart": "e86106ae37f5d3eccb54a9faf7d98fff168c2faf94ff8b2c66cdc31263110148",
+    "lib/features/academy/inbox/learning_delivery_preferences_card.dart": "0636a83154d899181104ab6f0299cc8d858f58f4140c8a3febd349b9f0d60350",
+    "lib/features/academy/inbox/learning_delivery_preferences_model.dart": "a69ca580d52687b442b6aca67d2767a79eeddc90a069b7fd0c103cadfab65a06",
+    "lib/features/academy/inbox/learning_delivery_settings_client.dart": "861b3787ec1ccfd6e6a9c02c8e26be8dde2a6854b19edcb8e90eaaaa819e12d8",
+    "lib/features/academy/inbox/learning_inbox_client.dart": "9bff98c65bf39cc921700be42e84178f2028a60ffc94095b27d30b35bc044d9e",
+    "lib/features/academy/inbox/learning_inbox_model.dart": "eb6555c64d742d59aac12caf70d3a52693bcff39cd2eb7133594b4fd9ef69334",
+    "lib/features/academy/inbox/learning_inbox_summary.dart": "8082f5be923ba889ed7fdd7d465bb32a1f037cdca65a09d2da96f31f0e46319a",
+    "lib/features/academy/inbox/learning_inbox_tile.dart": "cdc0348664b8f1a6894a0a1e4079d580fb0a9bf87891793b62c1c8025f7b7271",
+    "lib/features/administration/foundation_calendar_delivery_monitor_screen.dart": "b1d06a8660347c91527503eb0e26a782f43fdf116132c795bbb09abe569d9e4c",
+    "lib/features/administration/foundation_learning_delivery_screen.dart": "63ad56556b2941490d3873120fb75710ce0220bfff793cdea62ec3cf0fb7b06e",
+    "test/v6177_learning_delivery_test.dart": "e28e4985167dce5a2c5f680d9b2433b050a1154a36fe0b22b12beefb1c74d85b",
+    "tools/VERIFY_V6177_WINDOWS.ps1": "c1898255778e5537f770e3c0499bcf647c499fceeae093cf6d10a7b597be4b61"
+  }
+}

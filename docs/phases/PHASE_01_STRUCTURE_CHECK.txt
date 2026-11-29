@@ -1,0 +1,145 @@
+PASS 15 main sections preserved in catalog seed
+PASS 134 seeded subsections preserved
+PASS 8 stable Home subsection IDs
+PASS Home subsection cards open dedicated module router
+PASS 8 Home modules have separate working views
+PASS Home includes safe write operations for study tasks
+PASS Persistent Home settings and shortcut ordering
+PASS Home preferences included in workspace backup
+PASS Catalog metadata included in workspace backup
+PASS Saved study plan included in workspace backup
+PASS Flutter release semantic version is consistent with its build number
+PASS asset exists: assets/data/curriculum.json
+PASS asset exists: assets/data/resources.json
+PASS asset exists: assets/data/sections_seed.json
+PASS AndroidManifest.xml parses as XML
+PASS Android activity exists
+PASS file exists: lib/core/home/home_hub.dart
+PASS file exists: lib/features/home/home_module_screen.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/catalog/catalog_visuals.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../app/appearance.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_hub.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_focus.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_intelligence.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_layout.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_layout_service.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_metric_evidence.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_schedule_insights.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_alerts.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_goals.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_resume.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_journey.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_undo.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_decisions.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_plan_coordinator.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_recovery.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_motivation.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/home/home_event_log.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/learning/assessment_engine.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/learning/assessment_insights.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/learning/dashboard_activity.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/learning/home_overview.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/learning/learning_graph.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/learning/lesson_progress.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/learning/lesson_review_recommendations.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/learning/content_links.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/learning/study_plan.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/learning/study_planner.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/storage/local_store.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../../core/calendar/academic_calendar.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../calendar/academic_calendar_screen.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../knowledge/knowledge_studio_screen.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../learning/learning_graph_screen.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../workspace/assessment_insights_screen.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../workspace/study_planner_screen.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../workspace/study_workspace.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../workspace/book_publishing_studio.dart
+PASS import resolves: lib/features/home/home_module_screen.dart -> ../workspace/media_studio.dart
+PASS file exists: lib/features/home/home_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/catalog/catalog_visuals.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/catalog/section_style.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/learning/home_overview.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/learning/learning_graph.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/learning/lesson_progress.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/learning/study_plan.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/learning/assessment_engine.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/home/home_hub.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/home/home_deep_link.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../assessments/objective_quiz_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../academy/curriculum_studio_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../labs/science_lab_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../labs/network_link_lab_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../knowledge/knowledge_studio_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../calendar/academic_calendar_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../library/library_studio_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../projects/project_tracker_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/security/access_policy.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../workspace/assessment_insights_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../learning/learning_graph_screen.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../workspace/study_workspace.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../app/design_tokens.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/storage/local_store.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../core/catalog/section_repository.dart
+PASS import resolves: lib/features/home/home_screen.dart -> ../../app/appearance.dart
+PASS file exists: lib/features/home/catalog_manager_screen.dart
+PASS import resolves: lib/features/home/catalog_manager_screen.dart -> ../../core/catalog/catalog_visuals.dart
+PASS import resolves: lib/features/home/catalog_manager_screen.dart -> ../../core/catalog/section_style.dart
+PASS import resolves: lib/features/home/catalog_manager_screen.dart -> ../../core/catalog/section_repository.dart
+PASS import resolves: lib/features/home/catalog_manager_screen.dart -> ../../core/storage/local_store.dart
+PASS file exists: lib/features/workspace/study_workspace.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/home/home_event_log.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/assessments/objective_quiz.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/academy/academy_curriculum.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/knowledge/knowledge_studio.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/calendar/academic_calendar.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/library/library_catalog.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/projects/project_tracker.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/labs/science_models.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/home/home_goals.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/home/home_resume.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/home/home_journey.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/home/home_focus.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/home/home_alerts.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/home/home_theme_backup.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/home/home_hub.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/learning/study_plan.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/catalog/section_repository.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/catalog/catalog_preferences.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/catalog/catalog_workspace_collections.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/learning/study_planner.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/learning/progress_dashboard.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/learning/spaced_review.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/learning/assessment_engine.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/content/media_transcript.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/content/book_file_importer.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/storage/local_store.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/storage/backup_codec.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/content/lesson_builder.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/content/book_restorer.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../learning/learning_graph_screen.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../learning/content_links_screen.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/learning/content_links.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/learning/learning_graph.dart
+PASS import resolves: lib/features/workspace/study_workspace.dart -> ../../core/learning/lesson_progress.dart
+PASS file exists: lib/features/workspace/cloud_sync_screen.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/home/home_event_log.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/home/home_goals.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/home/home_resume.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/home/home_journey.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/home/home_focus.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/home/home_alerts.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/home/home_theme_backup.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/cloud/cloud_backup_service.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/cloud/sync_merge.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/cloud/sync_audit.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/cloud/conflict_resolution.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/storage/backup_codec.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/storage/local_store.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/learning/study_plan.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/home/home_hub.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/catalog/section_repository.dart
+PASS import resolves: lib/features/workspace/cloud_sync_screen.dart -> ../../core/catalog/catalog_preferences.dart
+PASS file exists: test/home_hub_test.dart
+PASS file exists: test/home_catalog_backup_test.dart
+
+Result: PASS; 0 issue(s)

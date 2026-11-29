@@ -1,0 +1,13 @@
+const {test}=require('node:test');const a=require('node:assert/strict');const L=require('../functions/lab_institution_logic.cjs');
+const lab={owner:'t',revision:1,criteria:[{points:40},{points:60}],answerKey:['أ','ب']};const row={criteria:lab.criteria,text:'أ\nب',state:'pending_review'};
+test('full grade',()=>a.equal(L.autoGrade(lab,row).score,100));
+test('partial grade',()=>a.equal(L.autoGrade(lab,{...row,text:'أ\nج'}).score,40));
+test('extra lines fail',()=>a.equal(L.autoGrade(lab,{...row,text:'أ\nب\nج'}).score,0));
+test('manual remains pending',()=>a.equal(L.autoGrade({...lab,answerKey:null},row).state,'pending_review'));
+test('student cannot see key',()=>a.equal('answerKey' in L.publicLab(lab,'s'),false));
+test('owner sees key',()=>a.deepEqual(L.publicLab(lab,'t').answerKey,lab.answerKey));
+test('nonowner cannot configure',()=>a.throws(()=>L.grading(lab,'s',{expectedRevision:1,answers:null}),/denied/));
+test('published cannot configure',()=>a.throws(()=>L.grading({...lab,published:true},'t',{expectedRevision:1,answers:null}),/conflict/));
+test('stale revision denied',()=>a.throws(()=>L.grading(lab,'t',{expectedRevision:0,answers:null}),/conflict/));
+test('wrong answer count denied',()=>a.throws(()=>L.grading(lab,'t',{expectedRevision:1,answers:['أ']}),/invalid/));
+test('disable grading',()=>a.deepEqual(L.grading(lab,'t',{expectedRevision:1,answers:null}),{answerKey:null,revision:2}));

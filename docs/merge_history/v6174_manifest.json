@@ -1,0 +1,81 @@
+{
+  "version": "6.174.0+380",
+  "source": "SHCA_V6173.zip",
+  "sourceSha256": "b6ae18f5a72ee899c70eed3106d694b15669bce61536d700b17d2605edc22e4e",
+  "files": {
+    "backend/functions/academy_recognition_catalog.cjs": {
+      "before": "1ffe33ecde31e0424add0ecd30bbbbd0350e034364605bb85cd2c009dc83e90e",
+      "after": "cf4c7ae224e5fad16a596cac50c07a4fdd0a5cf8ebeb523061cbae7a3d9ed033"
+    },
+    "backend/functions/academy_recognition_catalog_callable.cjs": {
+      "before": "a8e8ba9187ae7b67323602c011900c18fefb57df4f011bf78f18c5904fb66cc5",
+      "after": "e2e406a262f2b0535283c6016dffdc173c25e8fb41c72ca6c8aa7aa4460cdbc7"
+    },
+    "backend/functions/academy_wallet_verified_balance.cjs": {
+      "before": "e9378f473766f9ce5e684c1cf41d4ba98362676f699437a2ec7c912a67356d2c",
+      "after": "99c82d65683ef7a9d34be0615bd854f7f335f973d1a43d6aa742d23c59b46631"
+    },
+    "backend/test/academy_course_progress.test.cjs": {
+      "before": "8119d3429670a538830e98243e596c6bca6029a6e1b229a79d3b30a26d66ce71",
+      "after": "7f41078cc0cace19808462722685e7be362edadce9bc4301f844f9c91965e0b1"
+    },
+    "backend/test/academy_wallet_verified_balance.test.cjs": {
+      "before": "6239b78efa212adcdbf1c2be7156524061098a459fd8c619d0a467bd764f9473",
+      "after": "3bd5dfb21768784b5c593dfeae51cca859c296c89a34066d5860c4ce240b29e3"
+    },
+    "backend/test/phase_9_10_v6158.test.cjs": {
+      "before": "4571ea11b96270fb076c4e31a3de72399e3045a7e1f810aa9bb9db88b7795f08",
+      "after": "afe14cb13c32491a32d89cad3eb426b3aea6c3a1425e320d0caa8971e8eb1cae"
+    },
+    "firestore.indexes.json": {
+      "before": "887d55a55f6ac13e3d25b6d48d3fb544c3d8ec0bb36bbd5c0899a9a6898f28ff",
+      "after": "044e70263bccfea944d4c604a45635bedb4b358d055ecb289ddfe2efc5425e0b"
+    },
+    "lib/features/academy/academy_completion_certificate_screen.dart": {
+      "before": "5ccb11d649a1950dda273694ac6ff22a995db3df7a4f692b128f9c2efea26911",
+      "after": "3f89e6512f07ea856f517138ecbc9c7d79a9f964220e7cf9042adf2a20531405"
+    },
+    "lib/features/academy/academy_recognition_screen.dart": {
+      "before": "b2ac44788529cea5e1e1a2680b14476cadb35ef30de3bbed7c7e1911c820552d",
+      "after": "55493f35b547b58a8d56ec87364a6cb697db0df6977dedada4a19a96c3d8ba8f"
+    },
+    "lib/features/academy/widgets/academy_wallet_verification_panel.dart": {
+      "before": "10edf99345d30a1886b3ff0055e7d87c8c77e3152c6457afb3e677f11706de7f",
+      "after": "35c70046819ffce839045c7f4931434480bea3268766965b19d0b01c7edf439d"
+    },
+    "lib/features/administration/foundation_recognition_catalog_screen.dart": {
+      "before": "7c259d1932d098519061ddf3e8b58771478df69acbbe5fc9eb7461d22f68a687",
+      "after": "abc2c60a6faa80c18ecf977ee47ccacda0d7b065dd35d262ef139e0035af2b61"
+    },
+    "pubspec.lock": {
+      "before": "9d437b55afdd47c1e6a0dd453b0fb1d798f1017ca2c75d34937be6ea18dc7006",
+      "after": "60d60f985052b93fb0a4b69d5be7a2683a123b7ca99f52ec665a10ef1ce9fbf4"
+    },
+    "pubspec.yaml": {
+      "before": "b6f029098d080cbf81dd668270088481098e8f9f9e608d9d567381578a6f5d7b",
+      "after": "a0bcfcd0a7b4cf6ff8bdacf2feefbaaf78ca3b6bad69e13531bc1eb4dfef909a"
+    }
+  },
+  "added": {
+    "backend/functions/academy_recognition_board_emergency.cjs": "25eeb23c32505a32c38435ba53450c4d4219862e6d6352d59dafc10d520d65bd",
+    "backend/functions/academy_wallet_audit_suffix.cjs": "c732de06a8bf907b0fc5357897b7267357f0ed40c87d398fbc71d9d42b87cc89",
+    "lib/core/academy/academy_certificate_grant_payload.dart": "46465ee77d22943c44155eebb757cd41e2bb4297e36df20d498b5571ffbf4055",
+    "lib/features/academy/widgets/academy_certificate_grant_qr.dart": "a1f38d37e1abb90fada26b2a45047a6940cd909ce853cb544361975d1d0120ca",
+    "lib/features/administration/foundation_recognition_board_emergency_panel.dart": "4cfc3a35bd3d3a4b159e9da951dd0137e61db159a86cc735a225ea4845bac0d7",
+    "test/v6174_certificate_grant_payload_test.dart": "11738f9186c321dbd10495fe1578461e79a4df0f3adc7d1ac966f4bd3410f4fe",
+    "V6_174_ENGINEERING_REPORT_AR.md": "3cdb348f3fa2ab2e8ff3365c7d98b22c6bd1c406bf4a6d4555cd8bb60e0c6eda",
+    "docs/merge_history/v6174_replaced_originals.zip": "1ce048a6012b29e3e7d12116872481bf8685eaaccec979c4f7aec5436825a38e",
+    "docs/verification/v6_174/v6174_full_tests.log": "9147ebb304bdac67d77c9605a610a6748d4fb656c027378383786dfd498846df",
+    "docs/verification/v6_174/v6174_focused_combined.log": "aec4934ba80b68dcc64b3bb208f48e201a64d3fe9cac7a5b6512d6c30f4c7e6d",
+    "docs/verification/v6_174/v6174_backend_check.log": "408c5a6b03bdbc3495031fe59a837cfe99e308bca2d5a2a44b784e4a8d6e74a3"
+  },
+  "removed": [],
+  "tests": {
+    "passed": 1881,
+    "failed": 0,
+    "focused": 69,
+    "syntaxFiles": 379
+  },
+  "flutterVerified": false,
+  "firebaseVerified": false
+}

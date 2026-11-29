@@ -1,0 +1,3 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),F=require('./helpers/rehearsal_fixture.cjs');
+test('transaction creates original collection paths once and verifies content',async()=>{const a=F.args(),r=await F.run(a);A.equal(r.status,'created_verified');A.equal(r.createdRecords,7);A.equal(r.productionWrites,0);A.equal(a.db.map.get(`institutions/${F.inst}/academy_catalog/lesson`).unitId,'u');const again=await F.run(a);A.equal(again.status,'existing_verified');A.equal(again.createdRecords,0);A.equal(a.db.map.size,8);});
+test('wrong preview approval never begins a transaction',async()=>{const a=F.args();await A.rejects(F.run({...a,approval:'wrong'}),/not_approved/);A.equal(a.db.count,0);});

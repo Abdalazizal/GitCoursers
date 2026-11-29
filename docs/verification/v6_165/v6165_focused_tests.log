@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: resumes over 2000 receipts; repairs counts without changing receipts or metadata
+ok 1 - resumes over 2000 receipts; repairs counts without changing receipts or metadata
+  ---
+  duration_ms: 2276.403514
+  type: 'test'
+  ...
+# Subtest: detects missing receipt even when revision field missing from query ordering
+ok 2 - detects missing receipt even when revision field missing from query ordering
+  ---
+  duration_ms: 0.854902
+  type: 'test'
+  ...
+# Subtest: detects malformed or duplicate revision across pages
+ok 3 - detects malformed or duplicate revision across pages
+  ---
+  duration_ms: 12.099416
+  type: 'test'
+  ...
+# Subtest: wallet change invalidates scan and repair; stale request cannot advance
+ok 4 - wallet change invalidates scan and repair; stale request cannot advance
+  ---
+  duration_ms: 39.884376
+  type: 'test'
+  ...
+# Subtest: expiry and cancellation; no repair on incomplete job
+ok 5 - expiry and cancellation; no repair on incomplete job
+  ---
+  duration_ms: 1.463384
+  type: 'test'
+  ...
+# Subtest: repair rollback when audit fails; root and institution scope enforced
+ok 6 - repair rollback when audit fails; root and institution scope enforced
+  ---
+  duration_ms: 1.476023
+  type: 'test'
+  ...
+# Subtest: job digest insensitive to Firestore field ordering; detects modified state
+ok 7 - job digest insensitive to Firestore field ordering; detects modified state
+  ---
+  duration_ms: 0.974988
+  type: 'test'
+  ...
+# Subtest: wallet directory paginates 50 rows and flags malformed identities without exposing foreign uid
+ok 8 - wallet directory paginates 50 rows and flags malformed identities without exposing foreign uid
+  ---
+  duration_ms: 4.306018
+  type: 'test'
+  ...
+# Subtest: wallet audit concurrent same digest advances only once
+ok 9 - wallet audit concurrent same digest advances only once
+  ---
+  duration_ms: 16.538855
+  type: 'test'
+  ...
+# Subtest: automatic opt-in advances an existing job and never repairs
+ok 10 - automatic opt-in advances an existing job and never repairs
+  ---
+  duration_ms: 35.802019
+  type: 'test'
+  ...
+# Subtest: manual jobs are excluded and can opt in, pause and resume
+ok 11 - manual jobs are excluded and can opt in, pause and resume
+  ---
+  duration_ms: 15.164861
+  type: 'test'
+  ...
+# Subtest: disabled or deauthorized manager pauses automatic processing
+ok 12 - disabled or deauthorized manager pauses automatic processing
+  ---
+  duration_ms: 1.144979
+  type: 'test'
+  ...
+# Subtest: student movement pauses automatic processing
+ok 13 - student movement pauses automatic processing
+  ---
+  duration_ms: 0.777525
+  type: 'test'
+  ...
+# Subtest: scheduler cannot advance paused job from stale snapshot
+ok 14 - scheduler cannot advance paused job from stale snapshot
+  ---
+  duration_ms: 0.72492
+  type: 'test'
+  ...
+# Subtest: automation validates exact boolean and digest
+ok 15 - automation validates exact boolean and digest
+  ---
+  duration_ms: 0.659059
+  type: 'test'
+  ...
+# Subtest: corrupt candidate does not block following sweep pages
+ok 16 - corrupt candidate does not block following sweep pages
+  ---
+  duration_ms: 1.886036
+  type: 'test'
+  ...
+# Subtest: job directory filters and redacts corrupt identity and restricts root
+ok 17 - job directory filters and redacts corrupt identity and restricts root
+  ---
+  duration_ms: 1.332766
+  type: 'test'
+  ...
+# Subtest: scheduler rejects expired jobs and never writes balances
+ok 18 - scheduler rejects expired jobs and never writes balances
+  ---
+  duration_ms: 2.013488
+  type: 'test'
+  ...
+# Subtest: batch starts selected eligible wallets, rejects foreign and duplicate IDs, and preserves running progress
+ok 19 - batch starts selected eligible wallets, rejects foreign and duplicate IDs, and preserves running progress
+  ---
+  duration_ms: 14.725834
+  type: 'test'
+  ...
+# Subtest: worker cursor advances past malformed job paths and clears after final page
+ok 20 - worker cursor advances past malformed job paths and clears after final page
+  ---
+  duration_ms: 1.406257
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2567.986754

@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> planned: إنشاء مشروع
+    planned --> active
+    active --> paused
+    paused --> active
+    active --> completed: جميع المهام منجزة
+    completed --> active: إعادة فتح المشروع
+    state task {
+      [*] --> todo
+      todo --> doing
+      doing --> review
+      review --> done: الاعتماديات منجزة
+      review --> doing
+      done --> doing: لا توجد مهمة منجزة تعتمد عليه
+    }
+    note right of completed: أرشفة واستعادة دون حذف سجلات المهام

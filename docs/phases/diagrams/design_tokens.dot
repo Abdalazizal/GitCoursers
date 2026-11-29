@@ -1,0 +1,13 @@
+digraph Tokens {
+ graph [rankdir=LR,bgcolor="#FAFCFF",fontname="Noto Sans Arabic",pad=.3];
+ node [shape=box,style="filled,rounded",fontname="Noto Sans Arabic",fillcolor="#E9F2FF",color="#8AA1BE"];
+ tokens [label="DesignTokens\nspacing / radius / breakpoint / motion"];
+ appearance [label="Appearance\nlight/dark / palette / fontScale"];
+ catalog [label="SectionVisuals\nهوية لونية وأيقونات لكل قسم"];
+ home [label="HomeHub.normalizeSettings\nlayoutCards / cardIdentity"];
+ profiles [label="HomeLayout.normalizeProfiles\nphone <600 / tablet <1000 / desktop"];
+ service [label="HomeLayoutService\nقراءة/حفظ/CAS + schema guard"];
+ storage [label="LocalStore\nhome_hub_settings_v1",fillcolor="#DBF3E9"];
+ ui [label="Flutter Material 3\nRTL + OS text scale + reduced motion",fillcolor="#DEDDFB"];
+ tokens->ui; appearance->ui; catalog->ui;home->ui; profiles->home;home->service->storage;
+}

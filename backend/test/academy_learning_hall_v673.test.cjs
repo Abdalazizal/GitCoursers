@@ -1,0 +1,16 @@
+'use strict';
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {summarize}=require('../functions/academy_learning_hall_cohort_analytics_logic.cjs');
+const ids=['s1','s2','s3','s4','s5','s6'];
+const row=(uid,pos,at=1)=>({ownerUid:uid,lessonId:'lesson1',scope:'unverified_private_playback',checkpoint:{studentId:uid,lessonId:'lesson1',positionMs:pos,durationMs:100,updatedAtMs:at}});
+const run=(changes={})=>summarize({enrolledStudentIds:ids,playbackRecords:[],lessonId:'lesson1',...changes});
+test('empty observations still use enrolled denominator',()=>assert.deepEqual([run().denominator,run().startedPercent],[6,0]));
+test('duplicate enrollments count once',()=>assert.equal(run({enrolledStudentIds:[...ids,'s1']}).denominator,6));
+test('duplicate checkpoints use latest timestamp',()=>assert.equal(run({playbackRecords:[row('s1',95,1),row('s1',20,2)]}).nearEndStudents,0));
+test('near end not official completion',()=>{const r=run({playbackRecords:[row('s1',90)]});assert.equal(r.nearEndStudents,1);assert.match(r.limitations,/not proof/)});
+test('non enrolled rows are excluded',()=>assert.equal(run({playbackRecords:[row('outside',100)]}).observedStudents,0));
+test('small groups suppressed',()=>assert.equal(run({enrolledStudentIds:['s1','s2']}).suppressed,true));
+test('invalid checkpoint rejected',()=>assert.throws(()=>run({playbackRecords:[row('s1',200)]}),/invalid_playback_record/));
+test('wrong lesson rejected',()=>assert.throws(()=>run({playbackRecords:[{...row('s1',20),lessonId:'other'}]}),/invalid_playback_record/));
+test('invalid enrollment rejected',()=>assert.throws(()=>run({enrolledStudentIds:['bad id']}),/invalid_enrollment_id/));
+test('percentage denominator includes non watchers',()=>assert.equal(run({playbackRecords:[row('s1',50),row('s2',50),row('s3',50)]}).startedPercent,50));

@@ -1,0 +1,14 @@
+flowchart RL
+    NAV[Navigation • project item 01/02/07] --> UI[ProjectTrackerScreen]
+    UI --> MODEL[ProjectTracker • status/dependencies/progress]
+    MODEL --> STORE[LocalStore CAS batch]
+    STORE --> PROJECTS[(project_tracker_projects_v1)]
+    STORE --> TASKS[(project_tracker_tasks_v1)]
+    TASKS -->|projectId| PROJECTS
+    TASKS -->|dependsOn task ids| TASKS
+    MODEL --> SEARCH[CatalogInsightsScreen]
+    MODEL --> BACKUP[WorkspaceBackupCodec • complete pair restore]
+    BACKUP --> VALID[validateAll + acyclic graph]
+    VALID --> PROJECTS
+    VALID --> TASKS
+    warn[Local assignee names do not grant team permissions] -.-> UI

@@ -1,0 +1,15 @@
+const {test}=require('node:test');const a=require('node:assert/strict');const L=require('../functions/knowledge_collaboration_logic.cjs');
+const make=(role='edit')=>L.create({recipient:'b',role,title:'ملخص',markdown:'نص'},'a');
+test('recipient read only',()=>{const r=make('read');L.access(r,'b');a.throws(()=>L.edit(r,{expectedRevision:1,title:'x',markdown:''},'b'),/denied/);});
+test('outsider denied',()=>a.throws(()=>L.access(make(),'c'),/denied/));
+test('editor revision and author',()=>{const r=L.edit(make(),{expectedRevision:1,title:'x',markdown:'y'},'b');a.equal(r.revision,2);a.equal(r.lastEditor,'b');a.equal(r.owner,'a');});
+test('stale edit rejected',()=>a.throws(()=>L.edit(make(),{expectedRevision:0,title:'x',markdown:''},'b'),/conflict/));
+test('owner revocation',()=>{const r=L.revoke(make(),'a');a.throws(()=>L.access(r,'b'),/denied/);a.throws(()=>L.revoke(make(),'b'),/denied/);});
+test('invalid role and recipient',()=>{a.throws(()=>L.create({recipient:'a',role:'edit'},'a'),/invalid/);a.throws(()=>L.identifier('a/b'),/invalid/);});
+test('size limit',()=>a.throws(()=>L.create({recipient:'b',role:'read',title:'x',markdown:'ع'.repeat(160000)},'a'),/invalid/));
+test('owner changes role with CAS',()=>{const r=L.changeRole(make(),{role:'read',expectedRevision:1},'a');a.equal(r.role,'read');a.equal(r.revision,2);a.throws(()=>L.access(r,'b',true),/denied/);});
+test('recipient cannot change role',()=>a.throws(()=>L.changeRole(make(),{role:'read',expectedRevision:1},'b'),/denied/));
+test('stale role change denied',()=>a.throws(()=>L.changeRole(make(),{role:'read',expectedRevision:0},'a'),/conflict/));
+test('merge independent fields',()=>{const base=make();const remote=L.edit(base,{expectedRevision:1,title:'new',markdown:base.markdown},'a');const merged=L.mergeEdit(remote,{expectedRevision:1,title:base.title,markdown:'new body'},'b',base);a.equal(merged.title,'new');a.equal(merged.markdown,'new body');a.equal(merged.revision,3);});
+test('merge overlapping changes rejected',()=>{const base=make();const remote=L.edit(base,{expectedRevision:1,title:'new',markdown:'remote'},'a');a.throws(()=>L.mergeEdit(remote,{expectedRevision:1,title:base.title,markdown:'local'},'b',base),/conflict/);});
+test('merge missing base rejected',()=>a.throws(()=>L.mergeEdit(make(),{expectedRevision:0},'b',null),/conflict/));

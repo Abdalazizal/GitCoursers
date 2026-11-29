@@ -1,0 +1,232 @@
+TAP version 13
+# Subtest: course overview is private and empty activities do not imply completion
+ok 1 - course overview is private and empty activities do not imply completion
+  ---
+  duration_ms: 16.08376
+  type: 'test'
+  ...
+# Subtest: three published lessons are returned in bounded, nonoverlapping pages
+ok 2 - three published lessons are returned in bounded, nonoverlapping pages
+  ---
+  duration_ms: 14.004303
+  type: 'test'
+  ...
+# Subtest: only audited student formative evidence is counted and no answers leak
+ok 3 - only audited student formative evidence is counted and no answers leak
+  ---
+  duration_ms: 24.745618
+  type: 'test'
+  ...
+# Subtest: teacher report is published-workload only, and staff never receive student activity
+ok 4 - teacher report is published-workload only, and staff never receive student activity
+  ---
+  duration_ms: 5.929008
+  type: 'test'
+  ...
+# Subtest: bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+ok 5 - bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+  ---
+  duration_ms: 1.672672
+  type: 'test'
+  ...
+# Subtest: course ancestry, lesson unit and damaged activity audits fail closed
+ok 6 - course ancestry, lesson unit and damaged activity audits fail closed
+  ---
+  duration_ms: 7.367735
+  type: 'test'
+  ...
+# Subtest: independent page summaries reject forged pagination and do not claim full course
+ok 7 - independent page summaries reject forged pagination and do not claim full course
+  ---
+  duration_ms: 0.491151
+  type: 'test'
+  ...
+# Subtest: opt-in configured recognition uses audited activity and keeps legacy contract separate
+ok 8 - opt-in configured recognition uses audited activity and keeps legacy contract separate
+  ---
+  duration_ms: 9.552131
+  type: 'test'
+  ...
+# Subtest: v6161 historical audited participation preview and atomic claim across both kinds
+ok 9 - v6161 historical audited participation preview and atomic claim across both kinds
+  ---
+  duration_ms: 21.876031
+  type: 'test'
+  ...
+# Subtest: v6161 concurrent claims reject stale preview and do not double count
+ok 10 - v6161 concurrent claims reject stale preview and do not double count
+  ---
+  duration_ms: 12.585877
+  type: 'test'
+  ...
+# Subtest: v6161 wrong institution, role, course, and nonmember reject historical claim
+ok 11 - v6161 wrong institution, role, course, and nonmember reject historical claim
+  ---
+  duration_ms: 7.132871
+  type: 'test'
+  ...
+# Subtest: v6161 damaged source receipt rejects migration before writes
+ok 12 - v6161 damaged source receipt rejects migration before writes
+  ---
+  duration_ms: 8.015825
+  type: 'test'
+  ...
+# Subtest: v6161 policy change and failed transaction prevent stale or partial credit
+ok 13 - v6161 policy change and failed transaction prevent stale or partial credit
+  ---
+  duration_ms: 8.737814
+  type: 'test'
+  ...
+# Subtest: v6161 normal first-participation rewards are not granted again by migration
+ok 14 - v6161 normal first-participation rewards are not granted again by migration
+  ---
+  duration_ms: 5.081488
+  type: 'test'
+  ...
+# Subtest: v6163 local policy is used by verified training transactions and course progress while legacy score remains stable
+ok 15 - v6163 local policy is used by verified training transactions and course progress while legacy score remains stable
+  ---
+  duration_ms: 5.15473
+  type: 'test'
+  ...
+# Subtest: v6163 historical preview invalidated by local policy change and new receipts use exact local policy
+ok 16 - v6163 historical preview invalidated by local policy change and new receipts use exact local policy
+  ---
+  duration_ms: 6.585973
+  type: 'test'
+  ...
+# Subtest: v6166 administrative batch previews verified student and excludes foreign member, then attributes claim to administrator
+ok 17 - v6166 administrative batch previews verified student and excludes foreign member, then attributes claim to administrator
+  ---
+  duration_ms: 5.415283
+  type: 'test'
+  ...
+# Subtest: v6166 preview bound to actor, reason and evidence; replay cannot award twice
+ok 18 - v6166 preview bound to actor, reason and evidence; replay cannot award twice
+  ---
+  duration_ms: 6.870317
+  type: 'test'
+  ...
+# Subtest: v6166 batch rejects duplicate, malformed, over-limit and non-root payloads before writes
+ok 19 - v6166 batch rejects duplicate, malformed, over-limit and non-root payloads before writes
+  ---
+  duration_ms: 2.437571
+  type: 'test'
+  ...
+# Subtest: v6166 live student movement after preview prevents administrative claim
+ok 20 - v6166 live student movement after preview prevents administrative claim
+  ---
+  duration_ms: 4.530429
+  type: 'test'
+  ...
+# Subtest: v6166 stale evidence or transaction abort cannot create partial wallet or audit
+ok 21 - v6166 stale evidence or transaction abort cannot create partial wallet or audit
+  ---
+  duration_ms: 4.186929
+  type: 'test'
+  ...
+# Subtest: cross-course recommendation service integrates verified training evidence and excludes an unauthorized context
+ok 22 - cross-course recommendation service integrates verified training evidence and excludes an unauthorized context
+  ---
+  duration_ms: 3.340922
+  type: 'test'
+  ...
+# Subtest: verified learning directory uses real admission and enrollment receipts
+ok 23 - verified learning directory uses real admission and enrollment receipts
+  ---
+  duration_ms: 3.237544
+  type: 'test'
+  ...
+# Subtest: directory validates exact action shapes and student institution
+ok 24 - directory validates exact action shapes and student institution
+  ---
+  duration_ms: 1.885696
+  type: 'test'
+  ...
+# Subtest: sparse page advances on scanned rather than returned row
+ok 25 - sparse page advances on scanned rather than returned row
+  ---
+  duration_ms: 0.942811
+  type: 'test'
+  ...
+# Subtest: selected course directory rechecks cohort and live identity around transaction
+ok 26 - selected course directory rechecks cohort and live identity around transaction
+  ---
+  duration_ms: 3.063072
+  type: 'test'
+  ...
+# Subtest: denied cohort never triggers catalog; revoked actor never receives results
+ok 27 - denied cohort never triggers catalog; revoked actor never receives results
+  ---
+  duration_ms: 1.612431
+  type: 'test'
+  ...
+# Subtest: compare preserves signed differences and unavailable groups
+ok 28 - compare preserves signed differences and unavailable groups
+  ---
+  duration_ms: 9.652324
+  type: 'test'
+  ...
+# Subtest: comparison rejects reversed times and mismatched reporting periods
+ok 29 - comparison rejects reversed times and mismatched reporting periods
+  ---
+  duration_ms: 2.805388
+  type: 'test'
+  ...
+# Subtest: archive rejects client metrics, cross-role, invalid period and unscoped cursor
+ok 30 - archive rejects client metrics, cross-role, invalid period and unscoped cursor
+  ---
+  duration_ms: 2.080475
+  type: 'test'
+  ...
+# Subtest: canonical hashes survive reordered map keys but reject tampering and private fields
+ok 31 - canonical hashes survive reordered map keys but reject tampering and private fields
+  ---
+  duration_ms: 2.285037
+  type: 'test'
+  ...
+# Subtest: partial snapshots preserve unavailable counts and reject disguised zero or contradictory flag
+ok 32 - partial snapshots preserve unavailable counts and reject disguised zero or contradictory flag
+  ---
+  duration_ms: 0.33514
+  type: 'test'
+  ...
+# Subtest: archive creates server snapshot and audit atomically; concurrent saves obey cooldown
+ok 33 - archive creates server snapshot and audit atomically; concurrent saves obey cooldown
+  ---
+  duration_ms: 5.307999
+  type: 'test'
+  ...
+# Subtest: archive lists newest first, validates cursor and compares persisted snapshots
+ok 34 - archive lists newest first, validates cursor and compares persisted snapshots
+  ---
+  duration_ms: 4.326008
+  type: 'test'
+  ...
+# Subtest: aborted save leaves no archive, throttle state or audit
+ok 35 - aborted save leaves no archive, throttle state or audit
+  ---
+  duration_ms: 1.806368
+  type: 'test'
+  ...
+# Subtest: cooldown preflight avoids repeated expensive aggregation and is scoped by period
+ok 36 - cooldown preflight avoids repeated expensive aggregation and is scoped by period
+  ---
+  duration_ms: 0.97517
+  type: 'test'
+  ...
+# Subtest: archive pagination does not include other institutions and preserves partial data
+ok 37 - archive pagination does not include other institutions and preserves partial data
+  ---
+  duration_ms: 7.855118
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 302.770017

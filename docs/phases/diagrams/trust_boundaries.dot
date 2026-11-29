@@ -1,0 +1,19 @@
+digraph Boundaries {
+ graph [rankdir=LR,bgcolor="#FCFCFF",fontname="Noto Sans Arabic",pad=.45];
+ node [shape=box,style="rounded,filled",fontname="Noto Sans Arabic",fillcolor="#ECF3FB",color="#879CB6"];
+ user [label="الطالب / جهاز مشترك"];
+ subgraph cluster_device { label="حد الثقة: جهاز المستخدم"; color="#9EBAD9";
+ flutter [label="Flutter UI\nواجهة صلاحيات فقط"];
+ local [label="Hive LocalStore\nليس مخزناً مشفراً افتراضياً",fillcolor="#FFF0D1"];
+ confirmation [label="تأكيد الإدارة المحلية\nليس مدير خادمي"];
+ }
+ subgraph cluster_external {label="حد الثقة: خدمات خارجية مشروطة";style=dashed;color="#DEBBBB";
+ firebase [label="Firebase Auth/Backup\nيتطلب إعداد وقواعد نشر"];
+ backend [label="خادم التفويض لكل مورد\nمطلوب — غير منفذ",style="dashed,rounded,filled",fillcolor="#FFE1E1"];
+ }
+ user->flutter; flutter->confirmation->local;
+ flutter->firebase [style=dashed,label="فقط عند التهيئة"];
+ firebase->backend [style=dashed,label="مستقبل"];
+ caution [shape=note,label="لا تُخزّن بصمة/وجه\nلا تعتبر canManageSections=true تفويضاً\nلا تنشر بيانات الطلاب دون خادم آمن",fillcolor="#FFE7CF"];
+ caution->flutter [style=dotted];
+}

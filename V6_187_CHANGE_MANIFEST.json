@@ -1,0 +1,210 @@
+{
+  "base": "SHCA_V6.186_FULL.zip",
+  "base_sha256": "524c61ddf3d214f1fc14a9e7cc61b2028e8acc7bce372b136c4cd30443a4efcf",
+  "version": "6.187.0+393",
+  "added": [
+    {
+      "path": "START_V6187_HERE_AR.md",
+      "sha256": "0e62e4dda250a9bd30193816a3a3828a31360c6b67930fe598ebdc79d18e7b53"
+    },
+    {
+      "path": "V6_187_ENGINEERING_REPORT_AR.md",
+      "sha256": "824ef6b2b17afb8b96f1dd5e4b9b3a140fc876a169d1f34ec7602cf6cc73bbd5"
+    },
+    {
+      "path": "backend/integration/v6187_recovery_rules.emulator.cjs",
+      "sha256": "b86a12a4e32766c828721d78e41d2f1098638bddc0c5c91ff5cb1daa20304e6c"
+    },
+    {
+      "path": "backend/scripts/institution-recovery.cjs",
+      "sha256": "97801356eb5dd4db207a9e368b5f8f70f3980b343b87d7818e721574036af02e"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/compare.cjs",
+      "sha256": "2fd6c571721428a2d93a3a279f1bcf43bb060e68f96c80ed7f1b071895846df9"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/crypto.cjs",
+      "sha256": "48632f05309845036abba117b5734df66f1238109ae6f763b59168362104195c"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/manifest.cjs",
+      "sha256": "81a6a05e08be842d305947a0e50556823d2fc74408fa70a5495aa0e46aad0785"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/media-match.cjs",
+      "sha256": "e889b6ab7bd7e284bacca8a8fd5b77d973e6745aed99c56e440b18223a5604a0"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/merge.cjs",
+      "sha256": "36fc367e5e44d36df4c3f99660243945d8ca00423e2c7af7b0f924ec5dfa8ada"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/metadata.cjs",
+      "sha256": "348a5b720ef24710fc6ab290fd0cf02c78ee1077cd7ce94181f093b124490d99"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/read.cjs",
+      "sha256": "e73bba59e440468abaf40a6067ff94fbf9ce239f0e9a292fb545883e5c9c3213"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/recover.cjs",
+      "sha256": "c8572356aff5754aac4755ae4c03a457adefeedfc6e37b0d3a7ab5220450ea33"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/schedule.cjs",
+      "sha256": "b8661527655c4394760bf78f5f985563973e8c6fa862a40ccc72b10dcd0e0957"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/stage-crypto.cjs",
+      "sha256": "880d282c10052efb22505a6a6af992c5d58481e866e2794fe7979365639b0955"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/stage.cjs",
+      "sha256": "24a5652832836050c93104b5142954bffecd5d080fefa93a9c7e49ddd19b376b"
+    },
+    {
+      "path": "backend/scripts/institution-recovery/values.cjs",
+      "sha256": "88cfbd79e2c58e7861784b95957f09e9fcf6fac607afe0a423ef6d5a6bba3f68"
+    },
+    {
+      "path": "backend/test/helpers/recovery_fixture.cjs",
+      "sha256": "60f2ecb25aa2220ed558a1c03ae505a10fa9f821f38c7bea74972afcaf3325b2"
+    },
+    {
+      "path": "backend/test/v6187_readiness_duplicate_weeks.test.cjs",
+      "sha256": "de50c43e5dab789a4636c374979fd4027f4bffdf4185f6209ffe6718149e34b1"
+    },
+    {
+      "path": "backend/test/v6187_recovery_crypto.test.cjs",
+      "sha256": "09b242ef2147b7f8dda84cdc6b1ec83db9896bb1fb7ea46e9f5b1db6c396187a"
+    },
+    {
+      "path": "backend/test/v6187_recovery_download.test.cjs",
+      "sha256": "4e482d4c4d4419a696f00de308047f1a21a221a351b57f13fc53a9eedb4caf55"
+    },
+    {
+      "path": "backend/test/v6187_recovery_manifest.test.cjs",
+      "sha256": "3c83a9a7378c5dcbcaf30952ffc5c78fbab99b3a46fa2dd5096615b5d77ccc5a"
+    },
+    {
+      "path": "backend/test/v6187_recovery_media_match.test.cjs",
+      "sha256": "278d2ebacb278ae20bb59dca2bb04316244696eaed1a7a6edda02004737de99f"
+    },
+    {
+      "path": "backend/test/v6187_recovery_merge.test.cjs",
+      "sha256": "7c058e689e4ef43e4e3adc317676253b952b79ec24cff6d9b3adedb542c16800"
+    },
+    {
+      "path": "backend/test/v6187_recovery_read.test.cjs",
+      "sha256": "9cd68b877f6b8d2f23a9cc44bea1dd4ba3fbe2e2cc0ae7bf79fe87a9d8c8a3e2"
+    },
+    {
+      "path": "backend/test/v6187_recovery_schedule.test.cjs",
+      "sha256": "435a6428f301ba7e034ff5085d02ab38bfd50255290ce05886be5d4221a91d24"
+    },
+    {
+      "path": "backend/test/v6187_recovery_stage.test.cjs",
+      "sha256": "784e78f87606d51f3b0b21f2ed73e20cc8a81fc3f50c91045df4f636a545171a"
+    },
+    {
+      "path": "backend/test/v6187_recovery_values.test.cjs",
+      "sha256": "a8006a637dec5774d52835e82b92aa796061f5c2ca2684a8f757738a8917416e"
+    },
+    {
+      "path": "lib/core/knowledge/editor/document_line_difference.dart",
+      "sha256": "0f71b9d3ec83105973cb65d5824387f0f7f376ccc16ce1dd63577c7c8fa69a05"
+    },
+    {
+      "path": "lib/features/administration/foundation_recovery_operations_screen.dart",
+      "sha256": "28e7e0c82eefc0d77c9d185a151905aa99fcf3dff7785a117262aa2092a8af02"
+    },
+    {
+      "path": "lib/features/administration/widgets/foundation_metric_grid.dart",
+      "sha256": "56ca7a62116c6fb5fa48fa272e7d5d72f892d9c879b849be26eafc8c637ae326"
+    },
+    {
+      "path": "lib/features/administration/widgets/foundation_readiness_issue_filter.dart",
+      "sha256": "98389285755271a416871655a24403d0d8039afd04d5eb82b492fb33e5fcb389"
+    },
+    {
+      "path": "lib/features/knowledge/widgets/document_conflict_detail.dart",
+      "sha256": "f39f4afcfa87b8a3bb92b7a0376bf6e70b626354901800041c2e506c741a04e1"
+    },
+    {
+      "path": "test/v6187_document_line_difference_test.dart",
+      "sha256": "ff62e4a084715227516841998d07e6da9979b39c5619ecbde9614cee780e9aef"
+    },
+    {
+      "path": "test/v6187_institution_issue_filter_test.dart",
+      "sha256": "a28ce5f9b5d85129f4b5d4970fbd2b8ed754431e9e8780e98a13124fcc205c68"
+    },
+    {
+      "path": "tools/VERIFY_V6187_WINDOWS.ps1",
+      "sha256": "5dba614bcbd93f326dff394bb156e2f0034b9a48fd3eb97d18f32ca50ce49d60"
+    }
+  ],
+  "modified": [
+    {
+      "path": "backend/functions/institution_readiness/audit.cjs",
+      "old_sha256": "582ee7e577999fd775e594d2582bb2874609efb35ed8ca4edc44e35e44929765",
+      "sha256": "f064e4ffda47a3a510ece72cb495fd27f4fefc821899098ddbef6345cd01d6d6"
+    },
+    {
+      "path": "backend/package.json",
+      "old_sha256": "29e325688acde1de6c0bc545f817e0645159b2cea01aa0bec9c1c6c526f1da20",
+      "sha256": "b4131540a38e96992acc8ee45da6b64b445de3e58bdcd34f4765a666c9ce6b4a"
+    },
+    {
+      "path": "backend/scripts/institution-media-backup/archive.cjs",
+      "old_sha256": "a8c7f73ee9dd40170f3edca7d1d1b578027f35d310c71855da60659a787bdec9",
+      "sha256": "5968b897e6f53094a855be07d5c26a8c1ba5f69fb64f5a5d0c9ae515bdd7d2ea"
+    },
+    {
+      "path": "firestore.indexes.json",
+      "old_sha256": "1fd2a8a06dd0f47e2ed09859acc9ee1b73a8115dc4b263378ab1cdfb15360cdd",
+      "sha256": "458946c7836562b9d4d86003174775037d2d6ca0aac425873ac03e9277d333c6"
+    },
+    {
+      "path": "firestore.rules",
+      "old_sha256": "48089a3a3934d1e6ad4d5c36d7858c6b4f693eb0db32463bc68981eb30b615d0",
+      "sha256": "fb55d5c2a4b67e4c7c1548a1ce3998528b78f9d586e259754cdc03a03b67c2f7"
+    },
+    {
+      "path": "lib/app/institution_visual_theme.dart",
+      "old_sha256": "e28c25a6b4eb032d7f885c7f7bba082fcc5c67cdc5b3c0d625f4371200417cbe",
+      "sha256": "26cfb7bdf16de74d5a557b21492cb7af893a5d04b9b6058735a7ee52f2ba494c"
+    },
+    {
+      "path": "lib/features/administration/foundation_institution_readiness_screen.dart",
+      "old_sha256": "90db93d24e3a8a16d4a1988eec86ad69fd6b2cbf2cd8f8b524430bbfd6f3e463",
+      "sha256": "4f558542680a8280bb2dfc35595c499cdf4b99fface15668cbf54487f81a9890"
+    },
+    {
+      "path": "lib/features/administration/foundation_operations_console.dart",
+      "old_sha256": "0f10d0382d44ae57d4cecbcf8b01df07e6b29161f5f24e6f5ef7fdb99b2049d5",
+      "sha256": "34fd22fdc7242062cf6758c0168e43409f78998323e7a218db7520df56611939"
+    },
+    {
+      "path": "lib/features/knowledge/widgets/document_sync_preview.dart",
+      "old_sha256": "f744206e377cde8851595128ebbadf215e8a4252a34d337ab72e5e130474d240",
+      "sha256": "dd28e0e2715c6278c741e601ce1c62bafb1a4803468ef47a4189ecf03f2859ed"
+    },
+    {
+      "path": "pubspec.yaml",
+      "old_sha256": "92835af805396942cf58758108c5a99169b0bf59f735e1874559c244e1df5f62",
+      "sha256": "f20a5e64ff44f3db697569b1b35f4aeef62ed95b65ecb97b17df401e938464fb"
+    }
+  ],
+  "deleted": [],
+  "counts": {
+    "implementation_added_including_ci_and_tool": 33,
+    "source_test_added": 32,
+    "existing_modified_including_rules_config": 10,
+    "source_test_modified": 6,
+    "all_added_excluding_manifest": 35,
+    "all_modified": 10,
+    "all_files_including_manifest": 5608
+  },
+  "notes": "Manifest excludes its own hash. Reports and test logs do not count as implementation."
+}

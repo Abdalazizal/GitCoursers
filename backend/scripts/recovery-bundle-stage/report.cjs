@@ -1,0 +1,9 @@
+'use strict';
+const C=require('../../functions/institution_readiness/contract.cjs'),M=require('../institution-recovery/manifest.cjs'),{digest}=require('../../functions/institution_readiness/digest.cjs');
+const sha=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v),count=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+function make(p,summary){const report={scope:'academic_media_bundle_staged_v1',institutionId:p.institutionId,sourceProject:p.sourceProject,targetProject:p.targetProject,migrationDigest:p.migrationDigest,sourceDigest:p.sourceDigest,targetDigest:p.targetDigest,approval:p.approval,mergedFingerprint:p.mergedFingerprint,bundleDigest:summary.bundleDigest,records:summary.records,assets:summary.assets,bytes:summary.bytes,productionApproved:false,remoteWrites:0,deleted:0};return {...report,planDigest:digest(report)};}
+function validate(report,inst,source,target){
+ if(!C.exact(report,['scope','institutionId','sourceProject','targetProject','migrationDigest','sourceDigest','targetDigest','approval','mergedFingerprint','bundleDigest','records','assets','bytes','productionApproved','remoteWrites','deleted','planDigest'])||report.scope!=='academic_media_bundle_staged_v1'||report.institutionId!==C.institution(inst)||report.sourceProject!==M.project(source)||report.targetProject!==M.project(target)||report.productionApproved!==false||report.remoteWrites!==0||report.deleted!==0||!['migrationDigest','sourceDigest','targetDigest','approval','mergedFingerprint','bundleDigest','planDigest'].every(k=>sha(report[k]))||!count(report.records,6000)||!count(report.assets,1200)||report.assets>report.records||!count(report.bytes,180*1024*1024)||report.bytes===0)throw Error('recovery_stage_invalid_report');
+ const {planDigest,...rest}=report;if(digest(rest)!==planDigest)throw Error('recovery_stage_report_digest');return report;
+}
+module.exports={make,validate};

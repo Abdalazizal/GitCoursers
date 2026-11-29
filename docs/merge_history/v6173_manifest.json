@@ -1,0 +1,86 @@
+{
+  "version": "6.173.0+379",
+  "source": "SHCA_V6172.zip",
+  "sourceSha256": "09d0da28d6fd658f501a7de9454c58d71b15d07c5d56657afd0e7595f0a01052",
+  "files": {
+    "backend/functions/academy_participation_wallet_callable.cjs": {
+      "before": "c5855d4cdff6398879bdcd7208a170fd133679a7f5d502594a08955ad6edea29",
+      "after": "88b3dca5e7d7e91a7a3fad2c87af950e7a4e18c6918ed7562a4a845a545f37d7"
+    },
+    "backend/functions/academy_recognition_awards.cjs": {
+      "before": "e3b241277351cb90b485be76e047e102c605af69e8312556be80e97fa39169fe",
+      "after": "452e95a97a76d22306c612a6eec5135f485e55306b18fa0f8e03bb60a7595fb3"
+    },
+    "backend/functions/academy_recognition_catalog.cjs": {
+      "before": "43e41204bb400692a6fa81281a9f36daa49724bbd17989fca4fb1b5f17f8bb34",
+      "after": "1ffe33ecde31e0424add0ecd30bbbbd0350e034364605bb85cd2c009dc83e90e"
+    },
+    "backend/functions/academy_recognition_catalog_callable.cjs": {
+      "before": "cf63a1a2a58c8686305f37b7fd2765b929e47b5ba3422bfb06647b04f51824cb",
+      "after": "a8e8ba9187ae7b67323602c011900c18fefb57df4f011bf78f18c5904fb66cc5"
+    },
+    "backend/functions/academy_wallet_audit_jobs.cjs": {
+      "before": "480945832f4dc39d80f20ad5fcbf261f9202a92c648fec5c96ecaa0db0cbb4cc",
+      "after": "2775923c620cbce27d3de4ce9ad09853c880df70a9dc8fb984626bd032d041cf"
+    },
+    "backend/functions/academy_wallet_backfill.cjs": {
+      "before": "9031cfebdc6997cfaf400ed607ca55bbcd9a0032a8d40a1fbe40c8f901ab94ed",
+      "after": "3d2e9e2ecb00a383039efd790800af3b76ac0188b3dcad71fb857017d0672b26"
+    },
+    "backend/functions/academy_wallet_batch_backfill.cjs": {
+      "before": "5d092a03a04110501be72cde402f87eac15e867fa28a2da6c9cebe2b1e0230a1",
+      "after": "f83e9e0a616f2f09868bac3d29597568a4aed17ba6ef5ca2ecf4c046292f8b41"
+    },
+    "backend/test/academy_course_progress.test.cjs": {
+      "before": "30ed1f3936575b336320249aad8d01fc5444cbd73a4e7fb80a83dca2f82139ff",
+      "after": "8119d3429670a538830e98243e596c6bca6029a6e1b229a79d3b30a26d66ce71"
+    },
+    "lib/features/academy/academy_course_progress_screen.dart": {
+      "before": "7207b705d9809fdd70836fae6245874cc0dc1b6c87c890600267ca2c1f42ee5a",
+      "after": "aba67ad9d12dfc62c3c3a3ad15ae97116881b8b2178669739faff70d67d24d5c"
+    },
+    "lib/features/academy/academy_participation_wallet_screen.dart": {
+      "before": "2895f3a677b4ab446dac23749d1dd7d75b02976949a6ff41e1f1e305df2c18de",
+      "after": "4dfef137079c189f018104a4689fae442a00ff47b13991a27f670937a77990a8"
+    },
+    "lib/features/academy/academy_recognition_screen.dart": {
+      "before": "ac1bd3719db4369465500351f9723a6b4543afd15f93b29b4c3ec3b933ddd287",
+      "after": "b2ac44788529cea5e1e1a2680b14476cadb35ef30de3bbed7c7e1911c820552d"
+    },
+    "lib/features/administration/foundation_wallet_audit_job_screen.dart": {
+      "before": "bda0373cd0f8a73d830ccff3e171333b6b491063ebc9613097abd9df855ed045",
+      "after": "42039e32a6fc7446b516405feae1b393ae4d83b0958d058d8691af93f065fdf1"
+    },
+    "lib/features/administration/foundation_wallet_backfill_screen.dart": {
+      "before": "0017e6efa62cc4d94ae564c7cbf8bb136a7a70497e468609c588b24f7d198cca",
+      "after": "c86486495694d6bf3cb4693dfb8d9bc526503b9654681fe25b0fc46ee74b8e13"
+    },
+    "pubspec.yaml": {
+      "before": "481785086fe1c868439f4c1c0bf9c8b3fbe817e89a8179f885391f5ebcc890ec",
+      "after": "b6f029098d080cbf81dd668270088481098e8f9f9e608d9d567381578a6f5d7b"
+    }
+  },
+  "added": {
+    "backend/functions/academy_wallet_self_audit.cjs": "8cee612f7c2a30e4ebdb0cde63d212eca781a9f65ca3efb2053eec429f814b80",
+    "backend/functions/academy_wallet_self_audit_policy.cjs": "bb79d70f8d5908d0d92c5986e92e307324168515999acd4bd582a424a8c67103",
+    "backend/functions/academy_wallet_verified_balance.cjs": "e9378f473766f9ce5e684c1cf41d4ba98362676f699437a2ec7c912a67356d2c",
+    "backend/test/academy_wallet_self_audit.test.cjs": "cfca533dc30e95f77b0eafd56515e3b54248b7a44b7fa82e52e757a73bf7ca9f",
+    "backend/test/academy_wallet_verified_balance.test.cjs": "6239b78efa212adcdbf1c2be7156524061098a459fd8c619d0a467bd764f9473",
+    "lib/features/academy/widgets/academy_wallet_self_audit_panel.dart": "5b80e4e6d0ce72a5b715ef5ffc64beed7ab26d8c7ecf6232f445825d117f3fd4",
+    "lib/features/academy/widgets/academy_wallet_verification_panel.dart": "10edf99345d30a1886b3ff0055e7d87c8c77e3152c6457afb3e677f11706de7f",
+    "V6_173_ENGINEERING_REPORT_AR.md": "81e5429f1f143a42bb4752255c3d2d8f4d2a2b72dafe4a8971e6b14cefc3b9a4",
+    "docs/merge_history/v6173_replaced_originals.zip": "08ef8a88ac2650f7a5576a2e85dbcef531595f11c16fb237624f42736f6a9323",
+    "docs/verification/v6_173/v6173_full_tests.log": "ea23af561758335622af343fcf5e324f5be8270fe4df9305790fb264f6137862",
+    "docs/verification/v6_173/v6173_focused_tests.log": "8b99d8ef77f2290eb543fd994eae4be3167e25b65dafff350d8aeaec9c27ba29",
+    "docs/verification/v6_173/v6173_backend_check.log": "4a14e0bdd798687cce6b2224f9122a400349f4575f716060ff6976b03330e421"
+  },
+  "removed": [],
+  "tests": {
+    "passed": 1873,
+    "failed": 0,
+    "focused": 68,
+    "syntaxFiles": 377
+  },
+  "flutterVerified": false,
+  "firebaseVerified": false
+}

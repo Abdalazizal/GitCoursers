@@ -1,0 +1,13 @@
+'use strict';
+const {onCall,HttpsError}=require('firebase-functions/v2/https');
+const {getAuth}=require('firebase-admin/auth');
+const {getFirestore,FieldValue}=require('firebase-admin/firestore');
+const {verifyLiveAuth}=require('./academy_foundation_live_auth.cjs');
+const S=require('./academy_report_delegation_service.cjs');
+const {aggregate}=require('./academy_enterprise_report_service.cjs');
+const options={region:'us-central1',enforceAppCheck:true,maxInstances:3,timeoutSeconds:120};
+exports.foundationReportDelegation=onCall(options,async req=>{try{return await S.manage({db:getFirestore(),auth:req.auth,input:req.data,lookupUser:uid=>getAuth().getUser(uid),verifyActor:verifyLiveAuth,timestamp:()=>FieldValue.serverTimestamp()});}catch(e){throw new HttpsError('failed-precondition',e.message==='report_delegation_conflict'?e.message:'report_delegation_failed');}});
+exports.academyDelegatedEnterpriseReport=onCall(options,async req=>{try{return await S.access({db:getFirestore(),auth:req.auth,input:req.data,verifyActor:verifyLiveAuth,aggregate});}catch(_){throw new HttpsError('permission-denied','delegated_report_unavailable');}});
+exports.academyDelegatedReportArchive=onCall(options,async req=>{try{return await require('./academy_delegated_report_archive.cjs').run({db:getFirestore(),auth:req.auth,input:req.data,verifyActor:verifyLiveAuth});}catch(_){throw new HttpsError('permission-denied','delegated_archive_unavailable');}});
+exports.foundationReportDelegationHistory=onCall(options,async req=>{try{return await require('./academy_report_delegation_history.cjs').run({db:getFirestore(),auth:req.auth,input:req.data,verifyActor:verifyLiveAuth});}catch(_){throw new HttpsError('permission-denied','report_delegation_history_unavailable');}});
+exports.foundationReportDelegationDirectory=onCall(options,async req=>{try{return await require('./academy_report_delegation_directory.cjs').run({db:getFirestore(),auth:req.auth,input:req.data,verifyActor:verifyLiveAuth});}catch(_){throw new HttpsError('permission-denied','report_delegation_directory_unavailable');}});

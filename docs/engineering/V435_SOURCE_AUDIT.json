@@ -1,0 +1,23 @@
+{
+  "baseline": "V4.34",
+  "release": "V4.35",
+  "source_files_previous": 1089,
+  "files_changed": [
+    "lib/app/appearance.dart",
+    "lib/app/widgets/academy_premium_menu.dart",
+    "lib/app/widgets/academy_ui_kit.dart",
+    "lib/app/widgets/dashboard_visual_scope.dart",
+    "lib/app/widgets/horizon_surfaces.dart",
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "pubspec.yaml"
+  ],
+  "files_added": [
+    "docs/engineering/V435_UI_AUDIT.json",
+    "docs/engineering/V435_UI_COMPONENT_INVENTORY.csv",
+    "test/v435_menu_visual_unification_test.dart",
+    "tools/audit_ui_unification.py"
+  ],
+  "files_deleted": [],
+  "flutter_analyze": "not run - SDK unavailable",
+  "flutter_test": "not run - SDK unavailable"
+}

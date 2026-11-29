@@ -1,0 +1,13 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const L=require('../functions/academy_foundation_identity_logic.cjs');
+const now=1700000000000,auth={uid:'student',token:{auth_time:now/1000,email_verified:true}},id='a'.repeat(32),input={id,label:'Phone',platform:'android'};
+test('recent verified authentication',()=>assert.equal(L.recentAuth(auth,now),'student'));
+test('stale authentication denied',()=>assert.throws(()=>L.recentAuth({...auth,token:{...auth.token,auth_time:now/1000-301}},now)));
+test('future authentication denied',()=>assert.throws(()=>L.recentAuth({...auth,token:{...auth.token,auth_time:now/1000+31}},now)));
+test('unverified account denied',()=>assert.throws(()=>L.recentAuth({...auth,token:{...auth.token,email_verified:false}},now)));
+test('device owner injection denied',()=>assert.throws(()=>L.deviceInput({...input,uid:'other'},'register')));
+test('device path injection denied',()=>assert.throws(()=>L.deviceInput({id:'../other'},'remove')));
+test('device metadata validated',()=>assert.throws(()=>L.deviceInput({...input,platform:'unknown'},'register')));
+test('registration and renewal preserve initial date',()=>{const a=L.updateDevices([],input,'register',now);const b=L.updateDevices(a,input,'register',now+1000);assert.equal(b.length,1);assert.equal(b[0].registeredAt,now);assert.equal(b[0].lastSeenAt,now+1000)});
+test('removal is idempotent',()=>assert.deepEqual(L.updateDevices([], {id},'remove',now),[]));
+test('inventory cap enforced',()=>assert.throws(()=>L.updateDevices(Array.from({length:20},(_,i)=>({id:String(i)})),input,'register',now)));

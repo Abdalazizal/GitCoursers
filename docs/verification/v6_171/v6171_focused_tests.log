@@ -1,0 +1,508 @@
+TAP version 13
+# Subtest: rejects wrong identity, duplicate courses, extra input, excess scope and reserved IDs
+ok 1 - rejects wrong identity, duplicate courses, extra input, excess scope and reserved IDs
+  ---
+  duration_ms: 3.331691
+  type: 'test'
+  ...
+# Subtest: ranks returned work before unstarted work and excludes completed lessons
+ok 2 - ranks returned work before unstarted work and excludes completed lessons
+  ---
+  duration_ms: 1.31056
+  type: 'test'
+  ...
+# Subtest: rejects mismatched course, corrupt counts, duplicated lessons and non-advancing cursors
+ok 3 - rejects mismatched course, corrupt counts, duplicated lessons and non-advancing cursors
+  ---
+  duration_ms: 0.266318
+  type: 'test'
+  ...
+# Subtest: sparse pages advance even with no eligible lesson; unauthorized course remains unavailable
+ok 4 - sparse pages advance even with no eligible lesson; unauthorized course remains unavailable
+  ---
+  duration_ms: 0.57306
+  type: 'test'
+  ...
+# Subtest: live identity loss after first course aborts entire response
+ok 5 - live identity loss after first course aborts entire response
+  ---
+  duration_ms: 0.933519
+  type: 'test'
+  ...
+# Subtest: live account accepts current identity
+ok 6 - live account accepts current identity
+  ---
+  duration_ms: 1.884109
+  type: 'test'
+  ...
+# Subtest: disabled and mismatched identities denied
+ok 7 - disabled and mismatched identities denied
+  ---
+  duration_ms: 0.49183
+  type: 'test'
+  ...
+# Subtest: revoked and malformed timestamps denied
+ok 8 - revoked and malformed timestamps denied
+  ---
+  duration_ms: 0.624119
+  type: 'test'
+  ...
+# Subtest: stale role and root claims denied
+ok 9 - stale role and root claims denied
+  ---
+  duration_ms: 0.310746
+  type: 'test'
+  ...
+# Subtest: live institution change and withdrawn verified email deny ordinary sessions
+ok 10 - live institution change and withdrawn verified email deny ordinary sessions
+  ---
+  duration_ms: 0.880143
+  type: 'test'
+  ...
+# Subtest: fractional or zero authentication time is refused
+ok 11 - fractional or zero authentication time is refused
+  ---
+  duration_ms: 1.648598
+  type: 'test'
+  ...
+# Subtest: archived root session remains cross institution when role and authorization are live
+ok 12 - archived root session remains cross institution when role and authorization are live
+  ---
+  duration_ms: 1.459988
+  type: 'test'
+  ...
+# Subtest: institution live session uses one identity lookup and preserves domain authority
+ok 13 - institution live session uses one identity lookup and preserves domain authority
+  ---
+  duration_ms: 1.018311
+  type: 'test'
+  ...
+# Subtest: revocation, stale institution, stale role, and withdrawn email fail closed
+ok 14 - revocation, stale institution, stale role, and withdrawn email fail closed
+  ---
+  duration_ms: 0.611519
+  type: 'test'
+  ...
+# Subtest: unauthenticated and failed Auth lookups are rejected without leaking account details
+ok 15 - unauthenticated and failed Auth lookups are rejected without leaking account details
+  ---
+  duration_ms: 0.307044
+  type: 'test'
+  ...
+# Subtest: units endpoints refuse revoked session before domain execution
+ok 16 - units endpoints refuse revoked session before domain execution
+  ---
+  duration_ms: 5.96209
+  type: 'test'
+  ...
+# Subtest: catalog workflow endpoints refuse revoked session before domain execution
+ok 17 - catalog workflow endpoints refuse revoked session before domain execution
+  ---
+  duration_ms: 2.09539
+  type: 'test'
+  ...
+# Subtest: asset endpoints refuse revoked session before domain execution
+ok 18 - asset endpoints refuse revoked session before domain execution
+  ---
+  duration_ms: 2.561448
+  type: 'test'
+  ...
+# Subtest: trusted training endpoint checks revocation without an additional lookup
+ok 19 - trusted training endpoint checks revocation without an additional lookup
+  ---
+  duration_ms: 8.070089
+  type: 'test'
+  ...
+# Subtest: fifty legacy entry modules retain App Check and invoke live institutional session guard
+ok 20 - fifty legacy entry modules retain App Check and invoke live institutional session guard
+  ---
+  duration_ms: 5.313264
+  type: 'test'
+  ...
+# Subtest: aggregate admin status exposes no student identity and marks unavailable counts
+ok 21 - aggregate admin status exposes no student identity and marks unavailable counts
+  ---
+  duration_ms: 2.882463
+  type: 'test'
+  ...
+# Subtest: automation opt-in is default off and requires student consent with valid session
+ok 22 - automation opt-in is default off and requires student consent with valid session
+  ---
+  duration_ms: 9.884551
+  type: 'test'
+  ...
+# Subtest: cancel and new start invalidate previous consent atomically
+ok 23 - cancel and new start invalidate previous consent atomically
+  ---
+  duration_ms: 5.398296
+  type: 'test'
+  ...
+# Subtest: consent does not accept forged user or expired job
+ok 24 - consent does not accept forged user or expired job
+  ---
+  duration_ms: 2.32621
+  type: 'test'
+  ...
+# Subtest: worker rotates past corrupt queue entries, processes a valid due row and records aggregate stats
+ok 25 - worker rotates past corrupt queue entries, processes a valid due row and records aggregate stats
+  ---
+  duration_ms: 18.68204
+  type: 'test'
+  ...
+# Subtest: monitor refuses malformed stats and invalid collection paths
+ok 26 - monitor refuses malformed stats and invalid collection paths
+  ---
+  duration_ms: 0.907488
+  type: 'test'
+  ...
+# Subtest: background processing commits result and schedule atomically and stops at completion
+ok 27 - background processing commits result and schedule atomically and stops at completion
+  ---
+  duration_ms: 67.53863
+  type: 'test'
+  ...
+# Subtest: pause during external read blocks the worker commit
+ok 28 - pause during external read blocks the worker commit
+  ---
+  duration_ms: 4.766925
+  type: 'test'
+  ...
+# Subtest: policy revision changes require fresh consent; revoked identity pauses worker
+ok 29 - policy revision changes require fresh consent; revoked identity pauses worker
+  ---
+  duration_ms: 5.231788
+  type: 'test'
+  ...
+# Subtest: three failures stop automatic retry and retain progress
+ok 30 - three failures stop automatic retry and retain progress
+  ---
+  duration_ms: 5.433634
+  type: 'test'
+  ...
+# Subtest: manual and background steps cannot commit the same revision twice
+ok 31 - manual and background steps cannot commit the same revision twice
+  ---
+  duration_ms: 2.693167
+  type: 'test'
+  ...
+# Subtest: cleanup deletes expired private snapshots but not jobs or quota
+ok 32 - cleanup deletes expired private snapshots but not jobs or quota
+  ---
+  duration_ms: 10.904295
+  type: 'test'
+  ...
+# Subtest: cleanup rechecks current expiry and does not delete replacement
+ok 33 - cleanup rechecks current expiry and does not delete replacement
+  ---
+  duration_ms: 1.606123
+  type: 'test'
+  ...
+# Subtest: recommendation service has deny-direct rules and bounded indexes and registered callables
+ok 34 - recommendation service has deny-direct rules and bounded indexes and registered callables
+  ---
+  duration_ms: 2.60267
+  type: 'test'
+  ...
+# Subtest: policy is institution-scoped and CAS protected; retention applies to new snapshots
+ok 35 - policy is institution-scoped and CAS protected; retention applies to new snapshots
+  ---
+  duration_ms: 22.058932
+  type: 'test'
+  ...
+# Subtest: quota is atomic, UTC reset works, denied start does not replace job
+ok 36 - quota is atomic, UTC reset works, denied start does not replace job
+  ---
+  duration_ms: 3.914784
+  type: 'test'
+  ...
+# Subtest: policy pause during external read fences commit while cancel remains available
+ok 37 - policy pause during external read fences commit while cancel remains available
+  ---
+  duration_ms: 6.774714
+  type: 'test'
+  ...
+# Subtest: bounded stored list preserves dispositions and flags omitted observations
+ok 38 - bounded stored list preserves dispositions and flags omitted observations
+  ---
+  duration_ms: 26.59027
+  type: 'test'
+  ...
+# Subtest: saved digest rejects tampering, cross-tenant and duplicate items
+ok 39 - saved digest rejects tampering, cross-tenant and duplicate items
+  ---
+  duration_ms: 1.942547
+  type: 'test'
+  ...
+# Subtest: stored title is bounded and normalized without blocking legacy titles
+ok 40 - stored title is bounded and normalized without blocking legacy titles
+  ---
+  duration_ms: 0.155781
+  type: 'test'
+  ...
+# Subtest: committed step survives lost response and private dispositions do not change official progress
+ok 41 - committed step survives lost response and private dispositions do not change official progress
+  ---
+  duration_ms: 27.80212
+  type: 'test'
+  ...
+# Subtest: CAS and cancellation protect saved result changes; new start replaces prior snapshot
+ok 42 - CAS and cancellation protect saved result changes; new start replaces prior snapshot
+  ---
+  duration_ms: 10.105117
+  type: 'test'
+  ...
+# Subtest: failed transaction leaves both cursor and saved recommendations unchanged
+ok 43 - failed transaction leaves both cursor and saved recommendations unchanged
+  ---
+  duration_ms: 11.367069
+  type: 'test'
+  ...
+# Subtest: walk input requires student scope and strict CAS fields
+ok 44 - walk input requires student scope and strict CAS fields
+  ---
+  duration_ms: 1.291109
+  type: 'test'
+  ...
+# Subtest: sparse directory page advances cursor and keeps path private
+ok 45 - sparse directory page advances cursor and keeps path private
+  ---
+  duration_ms: 1.5253
+  type: 'test'
+  ...
+# Subtest: course directory validates cohort scope and duplicate IDs
+ok 46 - course directory validates cohort scope and duplicate IDs
+  ---
+  duration_ms: 0.739372
+  type: 'test'
+  ...
+# Subtest: progress page advances even when sparse and completes course context correctly
+ok 47 - progress page advances even when sparse and completes course context correctly
+  ---
+  duration_ms: 2.280075
+  type: 'test'
+  ...
+# Subtest: progress rejects forged course, cross-cohort items and invalid lesson counts
+ok 48 - progress rejects forged course, cross-cohort items and invalid lesson counts
+  ---
+  duration_ms: 0.625207
+  type: 'test'
+  ...
+# Subtest: walk automatically scans sparse directory, nested programs and all lesson pages in bounded calls
+ok 49 - walk automatically scans sparse directory, nested programs and all lesson pages in bounded calls
+  ---
+  duration_ms: 39.767198
+  type: 'test'
+  ...
+# Subtest: CAS prevents concurrent steps from advancing the same cursor twice
+ok 50 - CAS prevents concurrent steps from advancing the same cursor twice
+  ---
+  duration_ms: 1.77413
+  type: 'test'
+  ...
+# Subtest: state is private by student and institution; expired and cancelled jobs cannot step
+ok 51 - state is private by student and institution; expired and cancelled jobs cannot step
+  ---
+  duration_ms: 3.259543
+  type: 'test'
+  ...
+# Subtest: directory failure preserves progress for retry; loss of live identity refuses commit
+ok 52 - directory failure preserves progress for retry; loss of live identity refuses commit
+  ---
+  duration_ms: 4.789555
+  type: 'test'
+  ...
+# Subtest: unavailable course counted rather than represented as complete learning
+ok 53 - unavailable course counted rather than represented as complete learning
+  ---
+  duration_ms: 3.994297
+  type: 'test'
+  ...
+# Subtest: tree drains descendants before moving to next sibling, never skips buffered cohorts
+ok 54 - tree drains descendants before moving to next sibling, never skips buffered cohorts
+  ---
+  duration_ms: 1.571895
+  type: 'test'
+  ...
+# Subtest: state refuses child path without parent, tampered digest, oversized queue and another user
+ok 55 - state refuses child path without parent, tampered digest, oversized queue and another user
+  ---
+  duration_ms: 2.661433
+  type: 'test'
+  ...
+# Subtest: UTC slot rolls over at midnight and retains legacy elapsed cadence
+ok 56 - UTC slot rolls over at midnight and retains legacy elapsed cadence
+  ---
+  duration_ms: 3.602272
+  type: 'test'
+  ...
+# Subtest: custom UTC schedule waits until slot and preserves UTC cadence after completion
+ok 57 - custom UTC schedule waits until slot and preserves UTC cadence after completion
+  ---
+  duration_ms: 8.516983
+  type: 'test'
+  ...
+# Subtest: old clients preserve custom timing when saving without minute field; null resets timing
+ok 58 - old clients preserve custom timing when saving without minute field; null resets timing
+  ---
+  duration_ms: 1.997586
+  type: 'test'
+  ...
+# Subtest: run now rejects disabled, stale and active leases; audit and revision changes atomically
+ok 59 - run now rejects disabled, stale and active leases; audit and revision changes atomically
+  ---
+  duration_ms: 3.557764
+  type: 'test'
+  ...
+# Subtest: strict schedule input rejects nonroot, invented fields, unsupported cadence and period
+ok 60 - strict schedule input rejects nonroot, invented fields, unsupported cadence and period
+  ---
+  duration_ms: 2.874282
+  type: 'test'
+  ...
+# Subtest: schedule actor stores only claims used for live verification and hides session from public policy
+ok 61 - schedule actor stores only claims used for live verification and hides session from public policy
+  ---
+  duration_ms: 1.325286
+  type: 'test'
+  ...
+# Subtest: reject corrupt persisted schedule records
+ok 62 - reject corrupt persisted schedule records
+  ---
+  duration_ms: 0.903014
+  type: 'test'
+  ...
+# Subtest: schedule defaults fail safe, institution and period independent
+ok 63 - schedule defaults fail safe, institution and period independent
+  ---
+  duration_ms: 3.983924
+  type: 'test'
+  ...
+# Subtest: schedule CAS prevents concurrent policy overwrite and audits exactly once
+ok 64 - schedule CAS prevents concurrent policy overwrite and audits exactly once
+  ---
+  duration_ms: 0.971475
+  type: 'test'
+  ...
+# Subtest: schedule policy transaction failure leaves no state or audit
+ok 65 - schedule policy transaction failure leaves no state or audit
+  ---
+  duration_ms: 2.199642
+  type: 'test'
+  ...
+# Subtest: worker claim prevents concurrent duplicate; snapshot, history and policy advance atomically
+ok 66 - worker claim prevents concurrent duplicate; snapshot, history and policy advance atomically
+  ---
+  duration_ms: 10.455171
+  type: 'test'
+  ...
+# Subtest: worker stops revoked actor and records retry without snapshot
+ok 67 - worker stops revoked actor and records retry without snapshot
+  ---
+  duration_ms: 2.249333
+  type: 'test'
+  ...
+# Subtest: policy change while aggregation running fences commit
+ok 68 - policy change while aggregation running fences commit
+  ---
+  duration_ms: 4.643601
+  type: 'test'
+  ...
+# Subtest: expired lease can be reclaimed; old token cannot complete
+ok 69 - expired lease can be reclaimed; old token cannot complete
+  ---
+  duration_ms: 1.916267
+  type: 'test'
+  ...
+# Subtest: worker stores partial snapshot honestly
+ok 70 - worker stores partial snapshot honestly
+  ---
+  duration_ms: 2.064334
+  type: 'test'
+  ...
+# Subtest: worker tick processes due schedules only and respects bounded batch
+ok 71 - worker tick processes due schedules only and respects bounded batch
+  ---
+  duration_ms: 13.439955
+  type: 'test'
+  ...
+# Subtest: existing manual cooldown blocks duplicate scheduled snapshot and retry can recover
+ok 72 - existing manual cooldown blocks duplicate scheduled snapshot and retry can recover
+  ---
+  duration_ms: 3.767713
+  type: 'test'
+  ...
+# Subtest: scheduler cursor advances past malformed due rows instead of starving valid institutions
+ok 73 - scheduler cursor advances past malformed due rows instead of starving valid institutions
+  ---
+  duration_ms: 9.642792
+  type: 'test'
+  ...
+# Subtest: scheduler wraps cursor and records an empty tick when nothing is due
+ok 74 - scheduler wraps cursor and records an empty tick when nothing is due
+  ---
+  duration_ms: 0.353873
+  type: 'test'
+  ...
+# Subtest: trash envelope binds original snapshot and purge metadata
+ok 75 - trash envelope binds original snapshot and purge metadata
+  ---
+  duration_ms: 12.549577
+  type: 'test'
+  ...
+# Subtest: trash contract denies forged actors and non-admin access
+ok 76 - trash contract denies forged actors and non-admin access
+  ---
+  duration_ms: 1.22021
+  type: 'test'
+  ...
+# Subtest: retention moves snapshot intact and restore preserves original content and ID
+ok 77 - retention moves snapshot intact and restore preserves original content and ID
+  ---
+  duration_ms: 13.011626
+  type: 'test'
+  ...
+# Subtest: restore cannot cross institution; stale digest refuses and transaction abort leaves trash
+ok 78 - restore cannot cross institution; stale digest refuses and transaction abort leaves trash
+  ---
+  duration_ms: 3.231535
+  type: 'test'
+  ...
+# Subtest: purge requires 30 days, different reviewer, current digest and unexpired request
+ok 79 - purge requires 30 days, different reviewer, current digest and unexpired request
+  ---
+  duration_ms: 27.567969
+  type: 'test'
+  ...
+# Subtest: rejection and expiry preserve snapshot; new request possible after expiry
+ok 80 - rejection and expiry preserve snapshot; new request possible after expiry
+  ---
+  duration_ms: 5.257174
+  type: 'test'
+  ...
+# Subtest: simultaneous review with one digest cannot purge twice
+ok 81 - simultaneous review with one digest cannot purge twice
+  ---
+  duration_ms: 3.103937
+  type: 'test'
+  ...
+# Subtest: corrupt trash blocks read and restore without affecting archive
+ok 82 - corrupt trash blocks read and restore without affecting archive
+  ---
+  duration_ms: 1.835186
+  type: 'test'
+  ...
+# Subtest: only requester may withdraw, and approval checks live requester eligibility
+ok 83 - only requester may withdraw, and approval checks live requester eligibility
+  ---
+  duration_ms: 4.662959
+  type: 'test'
+  ...
+1..83
+# tests 83
+# suites 0
+# pass 83
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1079.979469

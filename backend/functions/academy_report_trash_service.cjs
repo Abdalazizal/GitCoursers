@@ -1,0 +1,4 @@
+'use strict';
+const C=require('./academy_report_trash_contract.cjs'),T=require('./academy_report_trash_store.cjs'),X=require('./academy_report_trash_transition.cjs');
+async function run({db,auth,input,now=Date.now,timestamp,verifyActor}){const p=C.request(auth,input);await verifyActor(auth);const root=db.collection('institutions').doc(p.institutionId);if(!(await root.get()).exists)throw Error('invalid_report_trash_institution');let result;if(p.action==='list')result=await T.list(root,p,now());else if(p.action==='get'){const r=await T.get(root,p.id);result={item:C.summary(r,now()),snapshot:r.snapshot};}else result=await X.change({db,root,p,auth,now,timestamp,verifyActor});await verifyActor(auth);return {scope:'institution_report_trash',institutionId:root.id,...result};}
+module.exports={run};

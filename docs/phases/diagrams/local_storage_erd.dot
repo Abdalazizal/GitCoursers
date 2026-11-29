@@ -1,0 +1,15 @@
+digraph Storage {
+ graph [rankdir=LR,bgcolor="#FAFCFF",pad=.4,fontname="Noto Sans Arabic",splines=ortho];
+ node [shape=record,style="filled",fontname="Noto Sans Arabic",fillcolor="#ECF4FE",color="#7897BD",margin=.15];
+ preferences [label="{home_hub_settings_v1|record id: home_preferences\llayoutSchemaVersion: 2\llayoutCards[]\llayoutProfiles: phone/tablet/desktop\lcardColors / cardWidth / cardScale\lshortcuts[] / goalMinutes\l}"];
+ tasks [label="{stage3_study_plan|task.id\ltask.date / done / minutes\lcompletedAt\l}"];
+ nodes_table [label="{stage3_learning_graph|learning node.id\ltitle / parent\l}"];
+ progress [label="{stage3_lesson_progress|lesson.id\lstatus / updatedAt\l}"];
+ focus [label="{home_focus_history_v1|sessions / seconds / timestamp\l}"];
+ audit [label="{home_action_events_v1|action.id\lentityId / at / kind\l}"];
+ local [label="{LocalStore / Hive|string keys → JSON arrays\lrevision ValueNotifier\lCAS writeRecordsBatch\l}",fillcolor="#DDF8E9"];
+ tasks->audit [label="entityId",style=dashed]; nodes_table->progress [label="node.id",style=dashed];
+ local->preferences;local->tasks;local->nodes_table;local->progress;local->focus;local->audit;
+ note [shape=note,label="هذا مخطط مجموعات JSON، ليس SQL ERD.\nلا توجد foreign keys خادمية أو معاملات Hive عامة.",fillcolor="#FFF1D7"];
+ note->local [style=dashed];
+}

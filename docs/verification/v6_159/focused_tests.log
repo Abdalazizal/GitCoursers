@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: internal certificate requires actual approved course and lessons, issues exactly once concurrently
+ok 1 - internal certificate requires actual approved course and lessons, issues exactly once concurrently
+  ---
+  duration_ms: 6.560416
+  type: 'test'
+  ...
+# Subtest: reject missing, revoked and corrupt course evidence
+ok 2 - reject missing, revoked and corrupt course evidence
+  ---
+  duration_ms: 0.880994
+  type: 'test'
+  ...
+# Subtest: reject stale lesson approval and course revision
+ok 3 - reject stale lesson approval and course revision
+  ---
+  duration_ms: 0.659877
+  type: 'test'
+  ...
+# Subtest: verification becomes stale when lesson or source changed
+ok 4 - verification becomes stale when lesson or source changed
+  ---
+  duration_ms: 1.236301
+  type: 'test'
+  ...
+# Subtest: verification requires claimant and institution and does not expose student uid
+ok 5 - verification requires claimant and institution and does not expose student uid
+  ---
+  duration_ms: 1.897851
+  type: 'test'
+  ...
+# Subtest: student list isolates certificates by uid and does not allow forged owner input
+ok 6 - student list isolates certificates by uid and does not allow forged owner input
+  ---
+  duration_ms: 1.123093
+  type: 'test'
+  ...
+# Subtest: root inspection and revocation, no reissue for same approval, revision conflict
+ok 7 - root inspection and revocation, no reissue for same approval, revision conflict
+  ---
+  duration_ms: 2.750884
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back certificate, link and revocation
+ok 8 - audit failure rolls back certificate, link and revocation
+  ---
+  duration_ms: 1.685406
+  type: 'test'
+  ...
+# Subtest: certificate tampering fails closed
+ok 9 - certificate tampering fails closed
+  ---
+  duration_ms: 0.771893
+  type: 'test'
+  ...
+# Subtest: student cannot issue for another institution or role; malformed code rejected
+ok 10 - student cannot issue for another institution or role; malformed code rejected
+  ---
+  duration_ms: 0.453021
+  type: 'test'
+  ...
+# Subtest: large course proof depends on both catalog and learner epochs
+ok 11 - large course proof depends on both catalog and learner epochs
+  ---
+  duration_ms: 12.332704
+  type: 'test'
+  ...
+# Subtest: new approval revision can issue new certificate, old remains stale
+ok 12 - new approval revision can issue new certificate, old remains stale
+  ---
+  duration_ms: 1.190994
+  type: 'test'
+  ...
+# Subtest: compound badge all versus any and detailed progress
+ok 13 - compound badge all versus any and detailed progress
+  ---
+  duration_ms: 0.640098
+  type: 'test'
+  ...
+# Subtest: reject duplicate conditions, unexpected icon, invalid color or incomplete compound
+ok 14 - reject duplicate conditions, unexpected icon, invalid color or incomplete compound
+  ---
+  duration_ms: 0.392882
+  type: 'test'
+  ...
+# Subtest: backup idempotence and preview current version, restore as new revision with provenance
+ok 15 - backup idempotence and preview current version, restore as new revision with provenance
+  ---
+  duration_ms: 2.185056
+  type: 'test'
+  ...
+# Subtest: backup integrity and institution isolation
+ok 16 - backup integrity and institution isolation
+  ---
+  duration_ms: 0.341346
+  type: 'test'
+  ...
+# Subtest: backup rejects student and atomically fails when audit cannot write
+ok 17 - backup rejects student and atomically fails when audit cannot write
+  ---
+  duration_ms: 0.364901
+  type: 'test'
+  ...
+# Subtest: backup list returns scoped summaries, no catalog until preview
+ok 18 - backup list returns scoped summaries, no catalog until preview
+  ---
+  duration_ms: 0.41153
+  type: 'test'
+  ...
+# Subtest: cleanup excludes current week and rechecks refreshed publication
+ok 19 - cleanup excludes current week and rechecks refreshed publication
+  ---
+  duration_ms: 0.262438
+  type: 'test'
+  ...
+# Subtest: cleanup bounds batches and never removes current institution snapshots
+ok 20 - cleanup bounds batches and never removes current institution snapshots
+  ---
+  duration_ms: 22.583906
+  type: 'test'
+  ...
+# Subtest: new collections denied directly and cleanup collection group index defined
+ok 21 - new collections denied directly and cleanup collection group index defined
+  ---
+  duration_ms: 0.676753
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133.023376

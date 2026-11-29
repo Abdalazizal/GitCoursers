@@ -1,0 +1,64 @@
+{
+  "version": "V5.76",
+  "basedOn": "V5.75",
+  "scope": "student-home-card-studio",
+  "counts": {
+    "codePresent": 37,
+    "inProgress": 9,
+    "blocked": 4,
+    "needsDecision": 0,
+    "productionApproved": 0,
+    "total": 50
+  },
+  "policyDecision": "No production approval without real CI, Flutter, Emulator and Firebase deployment evidence",
+  "nodeTests": {
+    "executed": true,
+    "passed": 41,
+    "failed": 0
+  },
+  "runtime": {
+    "flutterAnalyze": null,
+    "flutterTests": null,
+    "androidBuild": null,
+    "webBuild": null,
+    "firebaseEmulator": null,
+    "deployedFirebase": false,
+    "realDevices": null
+  },
+  "majorSystems": [
+    {
+      "system": "absoluteLayout",
+      "state": "inProgress"
+    },
+    {
+      "system": "mediaStoragePlayback",
+      "state": "inProgress"
+    },
+    {
+      "system": "trustedMetrics",
+      "state": "inProgress"
+    },
+    {
+      "system": "serverRoleSecurity",
+      "state": "inProgress"
+    },
+    {
+      "system": "appearanceAccessibility",
+      "state": "inProgress"
+    },
+    {
+      "system": "encryptedBackupSync",
+      "state": "inProgress"
+    },
+    {
+      "system": "releaseTesting",
+      "state": "blocked"
+    }
+  ],
+  "blockingReasons": [
+    "No Flutter SDK on execution host",
+    "No Firebase deployment credentials/approved project",
+    "No official verified school dataset",
+    "No Android/Chrome device tests"
+  ]
+}

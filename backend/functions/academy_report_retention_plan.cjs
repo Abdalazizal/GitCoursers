@@ -1,0 +1,5 @@
+'use strict';
+const C=require('./academy_report_retention_contract.cjs'),A=require('./academy_report_archive_contract.cjs');
+const collection=root=>root.collection('academy_enterprise_report_archive');
+async function plan({tx,root,policy,cutoffMs}){const col=collection(root);const newest=await tx.get(col.where('days','==',policy.days).orderBy('createdAtMs','desc').orderBy('__name__','desc').limit(1));const keep=newest.docs[0];if(keep)A.validate(keep.data(),root.id,keep.id);const old=await tx.get(col.where('days','==',policy.days).where('createdAtMs','<=',cutoffMs).orderBy('createdAtMs','asc').orderBy('__name__','asc').limit(C.PAGE+2));const eligible=old.docs.filter(d=>d.id!==keep?.id);const items=eligible.slice(0,C.PAGE).map(d=>{const r=A.validate(d.data(),root.id,d.id);return {id:r.id,digest:r.digest,createdAtMs:r.createdAtMs};});const body={institutionId:root.id,days:policy.days,revision:policy.revision,cutoffMs,protectedId:keep?.id??null,items,more:eligible.length>C.PAGE};return {...body,digest:A.digest(body)};}
+module.exports={collection,plan};

@@ -1,0 +1,4 @@
+'use strict';
+const M=require('./manifest.cjs'),{sections}=require('./registry.cjs'),{digest}=require('./digest.cjs');
+function compare(before,after,inst){M.validate(before,inst);M.validate(after,inst);const groups={};for(const key of Object.keys(sections)){const a=new Map(before.data[key].map(r=>[r.id,r])),b=new Map(after.data[key].map(r=>[r.id,r]));const counts={added:0,missing:0,changed:0,unchanged:0,revisionRegressed:0},examples=[];const add=(id,kind)=>{counts[kind]++;if(examples.length<30)examples.push({id,kind});};for(const [id,row] of b){const prior=a.get(id);if(!prior)add(id,'added');else if(row.revision<prior.revision){add(id,'revisionRegressed');}else if(digest(prior)!==digest(row))add(id,'changed');else counts.unchanged++;}for(const id of a.keys())if(!b.has(id))add(id,'missing');groups[key]={counts,examples};}return {scope:'metadata_only_no_restore',source:M.summarize(before,inst),target:M.summarize(after,inst),groups};}
+module.exports={compare};

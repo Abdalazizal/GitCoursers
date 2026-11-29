@@ -1,0 +1,78 @@
+{
+  "version": "6.164.0+370",
+  "source": "SHCA_V6163.zip",
+  "sourceSha256": "a0a4b49160f905cc10289b90752bd48268c10c034a904ceaea06b7018650a2c9",
+  "files": {
+    "backend/functions/academy_award_revocation_workflow.cjs": {
+      "before": "247a91db58058e3e4eeea4b2af1aa2541059ea0a79eaad521974363b0559ee6e",
+      "after": "68a5dbf8ff3f84f3607bcedadca2228d00a133a5bcfcd2cd571034f3bfc97d0b"
+    },
+    "backend/functions/academy_certificate_share_policy.cjs": {
+      "before": "f8ad3d90a9d9180fac73d5d68d9316c99a75a10cb5e35f95ac5a4f9cde4c7d69",
+      "after": "d7b6e46733e673119919551fe97181c96dd7c8a97d0f8cd2a9c40491fab189b8"
+    },
+    "backend/functions/academy_completion_certificate_callable.cjs": {
+      "before": "df298be22341807fe99e0d4a94003758938d98af14d7edd99594d819099606cd",
+      "after": "99dd20f220e4f5cc7185bf8fa021ff549dcfce82a965eb387a9105f1e501bc12"
+    },
+    "backend/functions/academy_completion_certificate_registry.cjs": {
+      "before": "6769c5b02d7ef7fad08c87a5c2c8d4b0051be0b2b5a37b466cd87093eb5f5007",
+      "after": "50b3b21c6d8af2c8f46143c1af1922081e659a47c8b93686992efabbe46f4996"
+    },
+    "backend/functions/academy_participation_wallet_callable.cjs": {
+      "before": "099fcd7c703a787a1a13679b58d11e4ceb8e91ab149f14d8af88ed64d53cab6d",
+      "after": "ef440939c9f59fb71638f41e83bd4a1268dc34a825f31b5a418385d05f6df158"
+    },
+    "backend/functions/academy_recognition_catalog_callable.cjs": {
+      "before": "5e9d31f8889ab8db7894949e6c86295cf4f2eb2ffb52914e6a4d46ff789ab354",
+      "after": "489f7f02979499dd44d55b9159a14e012bfb0ced5c67b09f0c0f5ab8d6ab6b17"
+    },
+    "backend/test/phase_9_10_v6159.test.cjs": {
+      "before": "ca17c1273cfed8cd6b2fab362d73d7e8a18af8b15dd8efa7899cd8918a420970",
+      "after": "178051009b79dd2c763cc51672d862a3596c39415e7b52a5f34869f01cee7d32"
+    },
+    "backend/test/phase_9_10_v6163.test.cjs": {
+      "before": "8ffb3a0ee166c5fb2329ad865874f5206947175b19067d82e3b975e5a8e2f7d0",
+      "after": "401e628bd3f5f9bf1d2f88bfdd7485f3697f14dc7ddbdd6d40d4734f6aa595ae"
+    },
+    "firestore.indexes.json": {
+      "before": "5e4a3bcdd4e7442c2397b780869a06936cc276af5e4923a6b98ff26e782735b2",
+      "after": "8487134812e8acd278a30bfaf453cb002463bd1ba7adae57e4f49f7d3b234420"
+    },
+    "firestore.rules": {
+      "before": "770081a2847bd3b2c330cb63801832d68c846b26858406f9c2d32a8283f4f09b",
+      "after": "b346823c10ad42734e400de1f7376e0743cac82a03c64787a3872bd67bec706e"
+    },
+    "lib/features/academy/academy_completion_certificate_screen.dart": {
+      "before": "6d9bc6b8ea38c2884d1e1b7ba6873a176161216555888801a0072bf66f937180",
+      "after": "5ccb11d649a1950dda273694ac6ff22a995db3df7a4f692b128f9c2efea26911"
+    },
+    "lib/features/administration/foundation_award_approval_screen.dart": {
+      "before": "a66f258703e1b2311054f2f02f74a27634a5c6bdf90e293fe67ba53db5049ce3",
+      "after": "9d522052a589ae2a551916ebf8fe11faeb8b46eeb354dc23e38071829972bdf2"
+    },
+    "lib/features/administration/foundation_operations_console.dart": {
+      "before": "89a458dddbf680af6a8e0fb45c4cd60d1e02d03e7cace939a15f5c31b5d2e982",
+      "after": "fb38f3a20b693a05a35aebf33090cc5c61da461dc6c478d8723991f3538371f6"
+    },
+    "pubspec.yaml": {
+      "before": "456bf5f1f671873d8e21b8ef22c2802aec31aa79185d6f7effca05e71f07638f",
+      "after": "34157c1077ff87471706d0ebdcaf51bda97b2852846cbd240864bcec3d8ee6d0"
+    }
+  },
+  "added": {
+    "backend/functions/academy_certificate_emergency.cjs": "69ff37508ae27b22f60a4f26c89cc1436f113f3a48fdba57dbc0f8a3624d5abc",
+    "backend/functions/academy_wallet_audit_jobs.cjs": "5f1341c6e8ac79891c961d53794e27c4cdafbd25e88d98a5e9087137ce1d3a7c",
+    "backend/functions/academy_wallet_directory.cjs": "c88841d4ec108931ec14549c216eba096f201ee015a1a5b95e49adbf6521de60",
+    "backend/test/phase_9_10_v6164.test.cjs": "2186d20eb9614e007221fdfdc91b0c694de52eb196945b347f924c8d82f23a8e",
+    "lib/features/administration/foundation_certificate_emergency_screen.dart": "2fb0234024bab6b82a8b4f5d1234320b421f98716ce262817645055346034ee9",
+    "lib/features/administration/foundation_wallet_audit_job_screen.dart": "aa7f04102f97304946731ab60f2d5916977294d21d09b097df803044235946cb",
+    "V6_164_ENGINEERING_REPORT_AR.md": "5f3a00af33948f1a41744ff3521f369e49d34b1f338df16e255c07a048f36ba1",
+    "docs/merge_history/v6164_replaced_originals.zip": "909c328a5732a42888ff8ebdaf11b2a6ff124f98f34343f7f37567b330088fca",
+    "docs/verification/v6_164/v6164_full_tests.log": "096ab987309b4c1499f941e9ff225492f066663a9cd8d6899710caffef09c517",
+    "docs/verification/v6_164/v6164_focused_tests.log": "3de23a8581f96322d465128181a6239ad3cd3f8b854f5e13627282a87caded27",
+    "docs/verification/v6_164/v6164_backend_check.log": "becb61f08d07e51503870768d59d82f31ec44eadf9d0837db94bf0ada867016c"
+  },
+  "removed": [],
+  "nodeTests": 1694
+}

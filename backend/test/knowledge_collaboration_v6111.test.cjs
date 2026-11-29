@@ -1,0 +1,10 @@
+const test=require('node:test'),a=require('node:assert/strict'),L=require('../functions/knowledge_collaboration_logic.cjs');
+test('disjoint line edits',()=>a.equal(L.mergeLines('a\nb\nc','A\nb\nc','a\nb\nC'),'A\nb\nC'));
+test('overlap rejected',()=>a.throws(()=>L.mergeLines('a\nb','A\nb','X\nb'),/conflict/));
+test('same insertion rejected',()=>a.throws(()=>L.mergeLines('a','x\na','y\na'),/conflict/));
+const row=L.create({recipient:'b',role:'read',title:'t',markdown:'a'},'a');
+test('reader comment',()=>a.deepEqual(L.comment(row,'b',{text:' مرحبا '}),{author:'b',text:'مرحبا',revision:1}));
+test('outsider comment denied',()=>a.throws(()=>L.comment(row,'c',{text:'x'}),/denied/));
+test('revoked comment denied',()=>a.throws(()=>L.comment({...row,revoked:true},'b',{text:'x'}),/denied/));
+test('empty comment rejected',()=>a.throws(()=>L.comment(row,'a',{text:' '}),/invalid/));
+test('oversize comment rejected',()=>a.throws(()=>L.comment(row,'a',{text:'ع'.repeat(4001)}),/invalid/));

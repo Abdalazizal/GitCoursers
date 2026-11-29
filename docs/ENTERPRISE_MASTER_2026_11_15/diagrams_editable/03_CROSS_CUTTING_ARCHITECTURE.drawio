@@ -1,0 +1,497 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-15T00:00:00.000Z" agent="SmartHorizonsPlanning" version="24.7.12" type="device">
+  <diagram id="p1" name="السياق المؤسسي">
+    <mxGraphModel dx="1300" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="التصميم المقترح: السياق المؤسسي&#10;الواجهات الحالية والخدمات المستهدفة تُميَّز في الوثيقة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="240" y="20" width="850" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="طالب/معلم/مدير/مراجع/ولي أمر" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="165" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Flutter Android / Web RTL" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="304" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="تخزين جهاز Hive (حالي)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="443" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="بوابة Backend موثوقة (مستهدفة)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="582" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="قاعدة مؤسسات وصلاحيات (مستهدفة)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="721" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n9" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="AI / Email / WhatsApp الرسمي (مشروط)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=15;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="860" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n11" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p2" name="حفظ السجل والتفويض">
+    <mxGraphModel dx="1300" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="التصميم المقترح: حفظ السجل والتفويض&#10;الواجهات الحالية والخدمات المستهدفة تُميَّز في الوثيقة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="240" y="20" width="850" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="الواجهة: إدخال وتحقق" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="165" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="API: تحقق مستخدم/tenant/role" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="304" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="التحقق من ملكية المورد وحالته" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="443" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="مقارنة revision/idempotency" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="582" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="DB transaction + audit + outbox" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="721" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n9" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="الرد وتحديث الواجهة/التعارض" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=15;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="860" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n11" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p3" name="نشر محتوى منهجي">
+    <mxGraphModel dx="1300" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="التصميم المقترح: نشر محتوى منهجي&#10;الواجهات الحالية والخدمات المستهدفة تُميَّز في الوثيقة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="240" y="20" width="850" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="إنشاء مسودة درس/مقرر" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="165" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="ربط المخرجات والمراجع" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="304" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="تحقق حقوق المحتوى والمتطلبات" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="443" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="مراجعة علمية بشرية" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="582" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="اعتماد نسخة منشورة محددة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="721" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n9" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="إشعار المسجلين حسب السياسة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=15;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="860" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n11" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p4" name="تقييم طالب ودليل المهارة">
+    <mxGraphModel dx="1300" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="التصميم المقترح: تقييم طالب ودليل المهارة&#10;الواجهات الحالية والخدمات المستهدفة تُميَّز في الوثيقة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="240" y="20" width="850" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="نموذج سؤال ومعيار تصحيح" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="165" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="بدء محاولة بعد تحقق الأهلية" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="304" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="حفظ الإجابات والحالة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="443" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="تصحيح موضوعي/مراجعة مفتوح" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="582" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="تثبيت درجة بدليل وإصدار" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="721" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n9" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="إعادة احتساب تقدم المهارة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=15;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="860" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n11" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p5" name="دورة الدراسة دون اتصال">
+    <mxGraphModel dx="1300" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="التصميم المقترح: دورة الدراسة دون اتصال&#10;الواجهات الحالية والخدمات المستهدفة تُميَّز في الوثيقة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="240" y="20" width="850" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="تنزيل مورد مرخص" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="165" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="تخزين محلي بنسخة وChecksum" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="304" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="قراءة/ملاحظة محفوظة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="443" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="صف mutations عند توفر الشبكة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="582" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="تفويض ومقارنة إصدارات" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="721" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n9" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="دمج مع قرار مستخدم عند التعارض" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=15;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="860" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n11" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p6" name="النسخ والاستعادة">
+    <mxGraphModel dx="1300" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="التصميم المقترح: النسخ والاستعادة&#10;الواجهات الحالية والخدمات المستهدفة تُميَّز في الوثيقة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="240" y="20" width="850" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="إنشاء نسخة مع schema/version/checksum" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="165" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="تشفير/حماية النسخة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="304" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="استيراد إلى منطقة معاينة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="443" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="فحص التوافق وبيانات الروابط" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="582" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="حفظ نسخة الحالة القديمة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="721" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n9" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="استعادة ذرية أو تراجع" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=15;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="860" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n11" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p7" name="استوديو المظهر والتحكم">
+    <mxGraphModel dx="1300" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="التصميم المقترح: استوديو المظهر والتحكم&#10;الواجهات الحالية والخدمات المستهدفة تُميَّز في الوثيقة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="240" y="20" width="850" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="Brand design tokens" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="165" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Role/Section/Module profile" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="304" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="بطاقات وحقول وقوائم/جداول" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="443" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="معاينة هاتف/ويب/RTL/تكبير" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="582" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="Undo/Redo وإصدارات" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="721" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n9" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="حفظ تفضيل دون تغيير صلاحيات" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=15;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="860" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n11" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p8" name="الذكاء الآمن المصدري">
+    <mxGraphModel dx="1300" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="التصميم المقترح: الذكاء الآمن المصدري&#10;الواجهات الحالية والخدمات المستهدفة تُميَّز في الوثيقة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="240" y="20" width="850" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="سؤال مستخدم بصلاحية" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="165" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="استرجاع مصادر مخولة فقط" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="304" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="حماية prompt injection" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="443" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="بوابة نموذج آمن وحساب تكلفة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="582" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="إجابة بمصادر ودرجة ثقة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="721" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n9" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="تقييم وتصحيح/رفض بشري" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=15;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="860" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n11" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p9" name="التقويم والتذكيرات">
+    <mxGraphModel dx="1300" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="التصميم المقترح: التقويم والتذكيرات&#10;الواجهات الحالية والخدمات المستهدفة تُميَّز في الوثيقة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="240" y="20" width="850" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="موعد بمنطقة IANA" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="165" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="قاعدة تكرار ووقت هدوء" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="304" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="حساب موعد مستحق" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="443" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="إدراج job بمنع تكرار" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="582" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="إرسال قناة مصرّح بها" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="721" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n9" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="إيصال التسليم وتحديث الحالة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=15;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="860" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n11" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p10" name="خطة 9 دفعات">
+    <mxGraphModel dx="1300" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n2" value="التصميم المقترح: خطة 9 دفعات&#10;الواجهات الحالية والخدمات المستهدفة تُميَّز في الوثيقة" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1120;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="240" y="20" width="850" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="الدفعة 1 (1-30)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0D9488;strokeColor=#0D9488;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="165" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="الدفعة 2 (31-60)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="304" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="الدفعة 3 (61-90)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="443" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="الدفعة 4 (91-120)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="582" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="الدفعة 5 (121-150)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="721" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n9" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" value="الدفعة 6 (151-180)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="860" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n11" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" value="الدفعة 7 (181-210)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="999" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n13" target="n15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" value="الدفعة 8 (211-240)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1138" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n15" target="n17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n19" value="الدفعة 9 (241-270)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#1E293B;strokeColor=#475569;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1277" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n17" target="n19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n21" value="بوابة التكامل النهائي/Go-No-Go" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#065F46;fontSize=15;align=center;verticalAlign=middle;spacing=8;direction=east;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1416" width="400" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#0B1120;" edge="1" parent="1" source="n19" target="n21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

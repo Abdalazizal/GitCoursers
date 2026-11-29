@@ -1,0 +1,15 @@
+'use strict';
+const {test}=require('node:test'),A=require('node:assert/strict'),F=require('../functions/knowledge_validation/template_fields.cjs'),C=require('../functions/knowledge_validation/template_conditions.cjs'),P=require('../functions/knowledge_preferences_logic.cjs');
+const choices=Array.from({length:16},(_,i)=>({name:`f${i}`,kind:'choice',required:false,options:['yes','no']})),field={name:'result',kind:'text',required:false,options:[]},atom=i=>({field:`f${i}`,equals:'yes'}),group=(mode,...terms)=>({mode,terms}),markdown=[...choices,field].map(r=>`{{${r.name}}}`).join(' ');
+const nested=group('all',atom(0),group('any',atom(1),group('all',atom(2),atom(3))));
+const check=(r,options=choices)=>F.rules([...options,r],markdown);
+const payload=rules=>({expectedRevision:0,payload:JSON.stringify({format:'knowledge_preferences_v1',templates:[{id:'t',title:'Form',markdown,version:1,changeLog:[],fieldRules:rules}],view:null})});
+test('nested AND/OR accepted in real cloud validator',()=>{const rule={...field,requiredWhen:nested};A.equal(check(rule),true);A.equal(P.validate(payload([...choices,rule])).expectedRevision,0);A.deepEqual(C.terms(nested).map(x=>x.field),['f0','f1','f2','f3']);});
+test('visibility supports a mandatory field when it appears',()=>{const rule={...field,required:true,visibleWhen:nested};A.equal(check(rule),true);A.doesNotThrow(()=>P.validate(payload([...choices,rule])));});
+test('separate visibility and required rules can use the same independent choices',()=>A.equal(check({...field,visibleWhen:nested,requiredWhen:atom(0)}),true));
+const bad=[['repeat across nested groups',group('all',atom(0),group('any',atom(1),atom(0)))],['depth four',group('all',atom(0),group('any',atom(1),group('all',atom(2),group('any',atom(3),atom(4)))))],['group too wide',group('all',...Array.from({length:6},(_,i)=>atom(i)))],['too many atoms',group('all',...Array.from({length:3},(_,g)=>group('any',...Array.from({length:5},(_,i)=>atom(g*5+i)))))],['empty group',group('any')],['unknown mode',group('xor',atom(0),atom(1))],['missing choice',{field:'missing',equals:'yes'}],['wrong option',{field:'f0',equals:'bad'}],['unknown key',{...atom(0),eval:'x'}],['null',null],['self',{field:'result',equals:'yes'}]];
+for(const [label,value] of bad)test(`reject visibility: ${label}`,()=>{const r={...field,visibleWhen:value};A.equal(check(r),false);A.throws(()=>P.validate(payload([...choices,r])),/invalid/);});
+test('conditional trigger may be hidden',()=>A.equal(check({...field,requiredWhen:atom(0)},choices.map((r,i)=>i===0?{...r,visibleWhen:atom(1)}:r)),true));
+test('visibility may depend on a conditional trigger',()=>A.equal(check({...field,visibleWhen:atom(0)},choices.map((r,i)=>i===0?{...r,requiredWhen:atom(1)}:r)),true));
+test('no circular visibility',()=>A.equal(F.rules([{...choices[0],visibleWhen:atom(1)},{...choices[1],visibleWhen:atom(0)}],markdown),false));
+test('exactly 12 distinct independent atoms are supported',()=>A.equal(check({...field,visibleWhen:group('any',...Array.from({length:3},(_,g)=>group('all',...Array.from({length:4},(_,i)=>atom(g*4+i)))))}),true));

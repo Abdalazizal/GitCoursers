@@ -1,0 +1,5 @@
+'use strict';
+const F=require('./report_schedule_fixture.cjs'),R=require('../../functions/academy_report_retention_service.cjs'),T=require('../../functions/academy_report_trash_service.cjs'),C=require('../../functions/academy_report_schedule_contract.cjs');
+const reviewer={...F.auth,uid:'reviewer'};
+async function fixture(){const f=F.fixture();await f.save();const old=f.seed(F.now-60*C.DAY),latest=f.seed(F.now-50*C.DAY);const plan=(await f.call(R,'preview')).plan;await f.call(R,'apply',{cutoffMs:plan.cutoffMs,digest:plan.digest,reason:'Move expired reports to trash'});const path=`institutions/instA/academy_enterprise_report_trash/${old.id}`,active=`institutions/instA/academy_enterprise_report_archive/${old.id}`;const get=()=>f.rows.get(path);const run=(action,fields={},auth=F.auth,inst='instA')=>T.run({...f.deps,auth,input:{institutionId:inst,action,...fields}});const change=(action,fields={},auth=F.auth)=>run(action,{id:old.id,digest:get().digest,reason:'Authorized report lifecycle action',...fields},auth);return {...f,old,latest,path,active,get,run,change};}
+module.exports={fixture,reviewer};

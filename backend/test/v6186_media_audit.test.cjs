@@ -1,0 +1,15 @@
+'use strict';
+const {test}=require('node:test'),A=require('node:assert/strict'),{createHash}=require('node:crypto'),{Readable}=require('node:stream'),{audit}=require('../scripts/institution-media/audit.cjs'),C=require('../scripts/institution-media/contract.cjs'),S=require('../scripts/institution-media/storage.cjs');
+const inst='school_1',bytes=Buffer.from('0123456789abcdef'),sha256=createHash('sha256').update(bytes).digest('hex');
+const row={id:'a_'+'x'.repeat(22),lessonId:'lesson',status:'published',sizeBytes:bytes.length,sha256};const obj={name:C.path(inst,row),generation:'1234567890123456789',size:bytes.length};
+const run=(extra={})=>audit({inst,rows:[row],objects:[obj],open:async()=>Readable.from([bytes]),...extra});
+test('hashes exact bytes and pins generation',async()=>{let called;const r=await run({open:async(...args)=>{called=args;return Readable.from([bytes.subarray(0,5),bytes.subarray(5)]);}});A.deepEqual(called,[obj.name,obj.generation]);A.equal(r.counts.verified_bytes,1);A.equal(r.mutations,0);});
+test('same length different content detected',async()=>A.equal((await run({open:async()=>Readable.from([Buffer.alloc(bytes.length)])})).counts.hash_mismatch,1));
+test('missing storage and reserved uploads distinguished',async()=>{A.equal((await run({objects:[]})).counts.missing,1);A.equal((await run({rows:[{...row,status:'reserved'}],objects:[]})).counts.pending_upload,1);});
+test('byte budget prevents opening an object',async()=>{const r=await run({byteLimit:1,open:()=>A.fail('opened')});A.equal(r.counts.budget_skipped,1);A.equal(r.complete,false);});
+test('declared size mismatch does not open object',async()=>A.equal((await run({objects:[{...obj,size:2}],open:()=>A.fail('opened')})).counts.size_mismatch,1));
+test('failed streams are not verified',async()=>{const r=await run({open:()=>{throw Error('network');}});A.equal(r.counts.read_failed,1);A.equal(r.complete,false);A.equal(r.attemptedBytes,bytes.length);});
+test('orphan count never includes foreign path',async()=>{const r=await run({objects:[obj,{...obj,name:obj.name+'-orphan'}]});A.equal(r.orphanCount,1);await A.rejects(run({objects:[{...obj,name:'other/path'}]}),/inventory_invalid/);});
+test('duplicate inventory and invalid generation rejected',async()=>{await A.rejects(run({objects:[obj,obj]}));await A.rejects(run({objects:[{...obj,generation:'0'}]}));});
+test('pagination uses continuation and generation-specific stream',async()=>{let options;const bucket={getFiles:async q=>q.pageToken?[[{name:obj.name,metadata:obj}],null,{}]:[[],{pageToken:'next'},{}],file:(n,o)=>({createReadStream:opts=>{options=[n,o,opts];return 1;}})};A.equal((await S.inventory(bucket,inst)).length,1);S.open(bucket,obj.name,obj.generation);A.deepEqual(options,[obj.name,{generation:obj.generation},{decompress:false,validation:'crc32c'}]);});
+test('pagination token loops fail closed',async()=>A.rejects(S.inventory({getFiles:async()=>[[],{pageToken:'same'},{}]},inst),/stalled/));

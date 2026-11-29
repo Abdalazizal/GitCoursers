@@ -1,0 +1,113 @@
+{
+  "release": "6.162.0+368",
+  "source": "SHCA_V6161.zip",
+  "source_sha256": "1eb006efece109cf850c4b59c9ae2bb370370a5e5647db84278f32136fc6ceb9",
+  "removed": [],
+  "changed": [
+    {
+      "path": "backend/functions/academy_completion_certificate_callable.cjs",
+      "before": "285ec8a99ee088377ec490059a8c802f2da3d79d8c0e94ce15567e05e6b5c585",
+      "after": "426cff122d19c04edf55b6608c762ba72476242004c79ac2204cdb0dcb4c035c"
+    },
+    {
+      "path": "backend/functions/academy_completion_certificate_registry.cjs",
+      "before": "71af316a3ccd17692fce8f53319894e2771d823b833ce692b9ce177801669621",
+      "after": "d5beae9ab1f91f10b96215f21605a8c2bf827229b63f426de4a7b2cedc22c6b3"
+    },
+    {
+      "path": "backend/functions/academy_recognition_awards.cjs",
+      "before": "6b2f13184c7b428b635a4f2d0246fb775f03ef0c05b4d955c2ec53ca19061d94",
+      "after": "fb9087fa4d3b82339b427714fff69a51e8406f6595150aea4d9f97a1b196bc52"
+    },
+    {
+      "path": "backend/functions/academy_recognition_catalog_callable.cjs",
+      "before": "d5b1b511bba8392a8e0e53afe481a2d8c1aa1ecd0f427d7f6891b40d1cc554e8",
+      "after": "3e9fd37a540531119225320f85bf2637fda12b51b41e4cc62b93ba006518d9f2"
+    },
+    {
+      "path": "backend/functions/academy_wallet_backfill.cjs",
+      "before": "006abe99f12f3e014b0b73e3131f35e326c7b71371ab4eeb2edb23415488624c",
+      "after": "2b0f931ba1cbfbd330dcc38a76fd3520daff10be99f1785688eeba5d01601df8"
+    },
+    {
+      "path": "backend/functions/academy_wallet_reconciliation.cjs",
+      "before": "7a929ff3c863e81992b134caf5dda1e35990d672de531fbe2087f8631e6ec2e8",
+      "after": "a572d4d13fcef95b8ac1a0312f0530c1c8b76ac3cd676c08962f56078637a362"
+    },
+    {
+      "path": "backend/test/phase_9_10_v6157.test.cjs",
+      "before": "92bfb0e27d6ba4b951fe6e64b5e6b2618075f756c991aa9ceb18557961aed6a9",
+      "after": "936489b04ae97d5af8af0afc2bdc73c2229150e7364260de1863bd96f2e5955c"
+    },
+    {
+      "path": "backend/test/phase_9_10_v6158.test.cjs",
+      "before": "5469ac65b47c7f0d331415c65ee62a25648e77694ed5070acedf50fe36ad8d38",
+      "after": "4571ea11b96270fb076c4e31a3de72399e3045a7e1f810aa9bb9db88b7795f08"
+    },
+    {
+      "path": "backend/test/phase_9_10_v6159.test.cjs",
+      "before": "0571ca89e298560dccfb4e439eeb95797407f2c27be981e27b9324fd0c359022",
+      "after": "78035fc2fe003401f99ad56d52f128fe59c113ca652d8b8c7620cc33660350fd"
+    },
+    {
+      "path": "firestore.rules",
+      "before": "e090e5aca0796967a1fcc3b724b1124526ac121ba11572c33e4dcf0b8a4b0c76",
+      "after": "c8a0615a63e0e804b59fed506b9453879bbd0b869a3e763ec12668194fcde25d"
+    },
+    {
+      "path": "lib/features/academy/academy_completion_certificate_screen.dart",
+      "before": "842813c4c330d98fe38305cf2ae1724f435bdb8a70a3a168e7c8c2b4986ef139",
+      "after": "9f427a0601b8e9573f221f28996b4237dfe0625da7c59d20ab9e2c643e557b5c"
+    },
+    {
+      "path": "lib/features/academy/academy_course_progress_screen.dart",
+      "before": "688a53b7bcf79f5f6489fbcd93232f8bc69c1e077d2fb54306775f4bdba36580",
+      "after": "ef0e5b5c00a713f03c6d58ab06a8e043d0a765cb69bbcb2a3b169a9bcecaac15"
+    },
+    {
+      "path": "lib/features/academy/academy_participation_wallet_screen.dart",
+      "before": "06428c3d66eeeb82dc51ad79dcd79ccda38f17d31d9a0f14abb0bc9000566396",
+      "after": "f2c9e07d58a76d08768ad4c031891fb02e56588c4c15468d282c3804c84a7b60"
+    },
+    {
+      "path": "lib/features/academy/academy_recognition_screen.dart",
+      "before": "dc9c48e3396327a8e8845e28f34b1c1593056780008c3c0068bee5fb4e38ef85",
+      "after": "ac1bd3719db4369465500351f9723a6b4543afd15f93b29b4c3ec3b933ddd287"
+    },
+    {
+      "path": "lib/features/administration/foundation_operations_console.dart",
+      "before": "90fa76a59d611225a6f5e7d4217e63276815bcf639f9aa1cc322f4388e1507ec",
+      "after": "793bbfec14b1ff5f01f94fe6d56e86e26b8148293f0cb387a6c5bb1398c317e0"
+    },
+    {
+      "path": "lib/features/administration/foundation_wallet_reconciliation_screen.dart",
+      "before": "7679a62d623e23d2824c1c09384e667060def8e9ae3b1c0fa40a95feb398205a",
+      "after": "2031cd750feca1714e7ad79c42ba074123eca87dd4981d3aa856d96bf90fba09"
+    },
+    {
+      "path": "pubspec.yaml",
+      "before": "e91f0225ef4d01e40552d5e41d4a2f28d9b76310c907dd0ca236d560cbb31466",
+      "after": "ec066839c5c6e0cacfb49fe54be877c48b9463a10bea65eac11946a4d95b30b5"
+    }
+  ],
+  "added": [
+    "backend/functions/academy_certificate_share_policy.cjs",
+    "lib/features/administration/foundation_recognition_security_screen.dart",
+    "V6_162_ENGINEERING_REPORT_AR.md",
+    "docs/merge_history/v6162_replaced_originals.zip",
+    "docs/verification/v6_162/v6162_full_tests.log",
+    "docs/verification/v6_162/v6162_focused_tests.log",
+    "docs/verification/v6_162/v6162_backend_check.log",
+    "docs/merge_history/v6162_manifest.json"
+  ],
+  "backend_tests": {
+    "passed": 1659,
+    "failed": 0,
+    "focused": 97,
+    "new": 11,
+    "syntax_files": 281
+  },
+  "flutter_test_executed": false,
+  "firebase_emulator_executed": false,
+  "apk_built": false
+}

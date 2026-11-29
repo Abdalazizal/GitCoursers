@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: complete audit calculates exact historical points by course and receipt type
+ok 1 - complete audit calculates exact historical points by course and receipt type
+  ---
+  duration_ms: 4.185849
+  type: 'test'
+  ...
+# Subtest: empty wallet audit never creates documents
+ok 2 - empty wallet audit never creates documents
+  ---
+  duration_ms: 0.345612
+  type: 'test'
+  ...
+# Subtest: student audit isolation rejects foreign institution, owner override and teacher
+ok 3 - student audit isolation rejects foreign institution, owner override and teacher
+  ---
+  duration_ms: 1.620539
+  type: 'test'
+  ...
+# Subtest: root preview and repair correct aggregate only with audit, not receipts
+ok 4 - root preview and repair correct aggregate only with audit, not receipts
+  ---
+  duration_ms: 2.353474
+  type: 'test'
+  ...
+# Subtest: repair rejects changed preview and missing or duplicate receipt history
+ok 5 - repair rejects changed preview and missing or duplicate receipt history
+  ---
+  duration_ms: 1.076374
+  type: 'test'
+  ...
+# Subtest: audit detects wrong revision even if document is omitted by ordered query
+ok 6 - audit detects wrong revision even if document is omitted by ordered query
+  ---
+  duration_ms: 0.815468
+  type: 'test'
+  ...
+# Subtest: reconciliation fails atomically if audit fails
+ok 7 - reconciliation fails atomically if audit fails
+  ---
+  duration_ms: 0.697603
+  type: 'test'
+  ...
+# Subtest: root checks target live role, institution, disabled and verified status
+ok 8 - root checks target live role, institution, disabled and verified status
+  ---
+  duration_ms: 0.365231
+  type: 'test'
+  ...
+# Subtest: 500 receipt boundary fails closed beyond limit
+ok 9 - 500 receipt boundary fails closed beyond limit
+  ---
+  duration_ms: 292.443117
+  type: 'test'
+  ...
+# Subtest: matching preview is a no-op and does not produce redundant audit
+ok 10 - matching preview is a no-op and does not produce redundant audit
+  ---
+  duration_ms: 0.696811
+  type: 'test'
+  ...
+# Subtest: server batch reads across pages and not other users, with bounded count
+ok 11 - server batch reads across pages and not other users, with bounded count
+  ---
+  duration_ms: 7.417353
+  type: 'test'
+  ...
+# Subtest: parallel batch requests do not duplicate audit or change foreign notifications
+ok 12 - parallel batch requests do not duplicate audit or change foreign notifications
+  ---
+  duration_ms: 7.403543
+  type: 'test'
+  ...
+# Subtest: batch read rejects invalid limit and non-root, rolls back failed audit
+ok 13 - batch read rejects invalid limit and non-root, rolls back failed audit
+  ---
+  duration_ms: 0.383408
+  type: 'test'
+  ...
+# Subtest: server incident search finds matches outside unfiltered first page
+ok 14 - server incident search finds matches outside unfiltered first page
+  ---
+  duration_ms: 1.834526
+  type: 'test'
+  ...
+# Subtest: combined incident filters and cursor scope validation
+ok 15 - combined incident filters and cursor scope validation
+  ---
+  duration_ms: 1.755891
+  type: 'test'
+  ...
+# Subtest: all incident search filter combinations have required composite indexes
+ok 16 - all incident search filter combinations have required composite indexes
+  ---
+  duration_ms: 0.581852
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 392.096219

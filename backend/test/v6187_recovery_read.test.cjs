@@ -1,0 +1,5 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),F=require('./helpers/recovery_fixture.cjs'),R=require('../scripts/institution-recovery/read.cjs');
+const run=db=>R.snapshot({db,sourceProject:F.source,institutionId:F.inst,types:F.types});
+test('consistent read covers all ten explicit collections without querying users',async()=>{const db=F.F.db({academy_catalog:F.F.structure().map(r=>({id:r.recordId,row:r}))});const result=await run(db);A.equal(result.records.length,7);A.equal(db.seen.length,10);A.ok(!db.seen.includes('users'));});
+test('read paginates and refuses truncated snapshots',async()=>{const rows=n=>Array.from({length:n},(_,i)=>{const id='f'+String(i).padStart(4,'0');return {id,row:F.F.catalog(id,'field',null)};});A.equal((await run(F.F.db({academy_catalog:rows(201)}))).records.length,201);await A.rejects(run(F.F.db({academy_catalog:rows(1201)})),/limit/);});
+test('scope violation and missing root fail without partial archive',async()=>{await A.rejects(run(F.F.db({},false)),/missing/);await A.rejects(run(F.F.db({academy_catalog:[{id:'x',row:{institutionId:'other'}}]})),/scope/);});

@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> Draft: KnowledgeStudio.create
+  Draft --> Draft: KnowledgeStudio.revise (append history)
+  Draft --> Archived: archive confirmation
+  Archived --> Draft: restore from archive
+  Draft --> Historical: view history
+  Historical --> Draft: KnowledgeStudio.restore (new version)
+  note right of Draft
+    LocalStore.writeRecordsBatch + expectedRaw CAS
+    Save failure preserves original collection
+  end note

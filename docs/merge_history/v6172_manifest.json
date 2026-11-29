@@ -1,0 +1,92 @@
+{
+  "version": "6.172.0+378",
+  "source": "SHCA_V6171.zip",
+  "sourceSha256": "8a7323925648f2d281931c015135ac923fd5ffa2283318ba413a31156754f71c",
+  "files": {
+    "backend/functions/academy_recommendation_policy_contract.cjs": {
+      "before": "120e3dc5240f969e10b7317ddcce15e1674d4903edbd9aea6cf7abc2816f0fad",
+      "after": "790b3300c3855b08200f0bae1b6ef58d88aec9880ef9cf161024e615c17aed8e"
+    },
+    "backend/functions/academy_recommendation_policy_service.cjs": {
+      "before": "788f5bfd20c067f57163cecc21a5f0bc89c40d9b622e4f25fb14eeafa852de2c",
+      "after": "a31868480fd39c41b0b1871cba53273bc34d599302ea9e5f9149ec587c861006"
+    },
+    "backend/functions/academy_recommendation_saved_callable.cjs": {
+      "before": "a86f96293a4976d0272e9d3acc683bc6f6d04ca5d1573bf1ab65d21815cbe0e6",
+      "after": "5bd5eb5bc92546aa7e1f79969ae876b972ac61aa3b44459222b1f47b0fcf7da7"
+    },
+    "backend/functions/index.cjs": {
+      "before": "694db9a6b37e0a2bb1fcb73b13595b64b8b4cf50eaef7ac4b23d3a8460b8ac60",
+      "after": "f5a053a9d169427e4865579ca51d4227a7d3e91c73b4cf8d98edba945c2efe2d"
+    },
+    "backend/test/academy_recommendation_deployment.test.cjs": {
+      "before": "ae42077e6fc11b583598eda58ce59541c0a7aeb8d82cc2b5f1426bbcab8e8b60",
+      "after": "670b5afff0c8aa085826c23d9c1fce7d279427d80ecd37d55d2240e21cb78c4a"
+    },
+    "firestore.indexes.json": {
+      "before": "ff5c2db0caf0533bfa991aefc1f4845f1ffa8fc762baea2a3c41c1fb6b92a43f",
+      "after": "887d55a55f6ac13e3d25b6d48d3fb544c3d8ec0bb36bbd5c0899a9a6898f28ff"
+    },
+    "firestore.rules": {
+      "before": "eaf34540a2e0e12f0e3f59775989fd02fe11b8c2cd02b9f55aaf0573fa91ab47",
+      "after": "56d3a4e509175ff047a548bf8cf592eaa46d61c4ee52da7ede5fd13bbff59a45"
+    },
+    "lib/features/academy/academy_recommendation_walk_screen.dart": {
+      "before": "22d4cbe6a53e01289e4015130de92ce39f48dfecc966f0dd8245de8316e7a817",
+      "after": "96947fff5822390236c813c57d4742fd73f002382fbbd1a5caa4b1e2900bfa55"
+    },
+    "lib/features/academy/academy_saved_recommendations_screen.dart": {
+      "before": "41ed35e3cdf7f41254c4677d68daf607e3d8c12578e51999b37aad4772630627",
+      "after": "ccf04aacd93b1a2a37b4dd9d66242101e4e5a3d1df3e7bb76b5b68fb63bf21df"
+    },
+    "lib/features/administration/foundation_recommendation_control_screen.dart": {
+      "before": "c060019b1096da99b94b2a3b4190d8be78a7522d1416c6e1e0d2304198292e45",
+      "after": "107ca4e5dcf7762f3bc372bd7242c3daaca0eef0fd39d2306759eefcdc863081"
+    },
+    "pubspec.yaml": {
+      "before": "beef31cd8fe6f815d32e695efef5af04d7dc23fe9bab1ae9fc38e3477034d26d",
+      "after": "481785086fe1c868439f4c1c0bf9c8b3fbe817e89a8179f885391f5ebcc890ec"
+    }
+  },
+  "added": {
+    "backend/functions/academy_recommendation_archive_callable.cjs": "c2d65f1ff97ec1a1ad431a3f996c14b9488683e0a6868e27f34ec709b78bfa98",
+    "backend/functions/academy_recommendation_archive_cleanup.cjs": "704edb5e1bd166482266b7dae2db7cb6bb5ad56568655241d8b8a9bf4be03f82",
+    "backend/functions/academy_recommendation_archive_compare.cjs": "45770fd5027fe9874ff405c90c77327c2cf0656603b85fda98a1b5cb7ba9ab57",
+    "backend/functions/academy_recommendation_archive_contract.cjs": "b249d8c7d0e4c775373631a7905747ab1ab980a904589646e9d6303a61898829",
+    "backend/functions/academy_recommendation_archive_record.cjs": "47db0f52ccd75795ac5939a69263ae0e3bb87f0aabfee886a6cfa483be8658b0",
+    "backend/functions/academy_recommendation_archive_service.cjs": "6fc4bcc9829c1e428a5d077dc638cb330ba4296eaaf8622c9ce0a479e4091e54",
+    "backend/functions/academy_recommendation_archive_status.cjs": "c61c5a29a9d15e3e066ea146e7465a7dbc0b9ac782d510792a256fc7cb169d39",
+    "backend/functions/academy_recommendation_archive_store.cjs": "9e1dc155c1c5325f9a52897f1f2301af668ac2c040782aee78f49737ef3f546b",
+    "backend/functions/academy_recommendation_policy_history.cjs": "16680110edfeb962d9b4ed754d345f24f295a03b309361cf117f906e2055ae1c",
+    "backend/test/academy_recommendation_archive.test.cjs": "e00dbe2afdab6e725b556a71e91ce34c11948880c839ab2bf819194ba58bc49e",
+    "backend/test/academy_recommendation_archive_status.test.cjs": "0874449dc0f428012461c3a1416f7c505a7664ce715007c1190fcc43d8221edc",
+    "backend/test/academy_recommendation_policy_history.test.cjs": "a2f8f048105c6e1ff833d58dce3a717f82cdcae951b9fef1c4d464d0edd42da1",
+    "lib/core/academy/academy_recommendation_archive_cloud.dart": "19a3640c427deb94b89d964c205ad7cd2a517c928c6332f931af0213085ab4c8",
+    "lib/core/academy/academy_recommendation_archive_comparison.dart": "d9d309e8fbd5bfd0fad937cb038bb35784d1f2e03e269fd226c78d6be6a3f369",
+    "lib/core/academy/academy_recommendation_archive_entry.dart": "4bcb3341301c99195edb0fee6e165ac0d4d95db33879a2bc5d195a0565de8f8f",
+    "lib/core/academy/academy_recommendation_archive_status.dart": "e2e77f6edee7f9374818d7968f9bc64c70ba7390ea26dcd19392a9f4f0ab4723",
+    "lib/core/academy/academy_recommendation_policy_history.dart": "c5e4259f3368e211f26d700aac6bfe7f649d979135b0ab4c431441e07ab0f232",
+    "lib/core/academy/academy_recommendation_policy_revision.dart": "e0362aa641564b10d06a2c8e3c138756713373782f52970915eb8f04d9b16f84",
+    "lib/features/academy/academy_recommendation_archive_screen.dart": "cc7d9d05a336a70324d69cb2cf26a27c2f9a42df97f9b03cee03e97edf2cd438",
+    "lib/features/academy/widgets/academy_recommendation_archive_comparison_panel.dart": "4bc378c9acd3f71e2bf9576e881c86d4b2e0b400e6d5b295e3e472b8fdcea682",
+    "lib/features/academy/widgets/academy_recommendation_archive_entry_card.dart": "40253ccca32d321603646136ace094327c9312c7945b24fe4ff9323994ead3d3",
+    "lib/features/academy/widgets/academy_recommendation_archive_snapshot_panel.dart": "4a3d73513d3e222a28e0feda67c48b3a1f277b491a9bf7dc397ef367672661c5",
+    "lib/features/administration/foundation_recommendation_history_screen.dart": "5f392cd45f374d219e0e5fc5e3cc0acaa0a6394f6462607fafc16fca00286214",
+    "lib/features/administration/widgets/foundation_recommendation_archive_status_panel.dart": "d33389d334dfb192aa0345140d382678b0d37c3f1d367463c1f0d4f063daa74c",
+    "lib/features/administration/widgets/foundation_recommendation_policy_revision_card.dart": "6fa35b8fda654f3650eec073968dad77c528d5e7c2ae45e5edd9579d17d9f6ef",
+    "V6_172_ENGINEERING_REPORT_AR.md": "d5f42f1c46765b451c3e10b097e5ac255fed02b79c6530022296d9125f99745d",
+    "docs/merge_history/v6172_replaced_originals.zip": "378fd437b7f6b711a06c9474d0e5b8ef1c832ecba08f487e3de7130470fe3e1f",
+    "docs/verification/v6_172/v6172_full_tests.log": "80d70ede06b1955fe30b3e76f080f8f95d679792fff592388a66d7f6f92d2148",
+    "docs/verification/v6_172/v6172_focused_tests.log": "49883ba20457975d18c5ec4ba34678c076cee7f3b85971fde2a34fc3bd6567a1",
+    "docs/verification/v6_172/v6172_backend_check.log": "874bfefe6f32bdd82becfc7d9a7b04bc080ea4acb2aa3869b98aa23a0b9d6622"
+  },
+  "removed": [],
+  "tests": {
+    "passed": 1852,
+    "failed": 0,
+    "focused": 15,
+    "syntaxFiles": 374
+  },
+  "flutterVerified": false,
+  "firebaseVerified": false
+}

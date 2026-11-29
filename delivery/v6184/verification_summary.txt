@@ -1,0 +1,4 @@
+Node tests: 2062 passed, 0 failed, 0 skipped (exit 0)
+Node syntax: 692 files, exit 0
+Dart local-import preflight: 1255 files, exit 0
+Flutter SDK, APK, visual test, emulator rules: not executed

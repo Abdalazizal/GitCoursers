@@ -1,0 +1,14 @@
+'use strict';
+const L=require('./academy_training_assignments_logic.cjs');
+const {assertRoot}=require('./academy_foundation_admin_logic.cjs');
+const R=require('./academy_learning_delivery_record.cjs');
+const ROLES=['student','teacher','admin'];
+const DEFAULT=Object.freeze({revision:0,push:false,email:false,roles:ROLES,pushSinceMs:0,emailSinceMs:0});
+const ref=root=>root.collection('academy_learning_delivery_policy').doc('current');
+const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+function roles(v){if(!Array.isArray(v)||v.length>3||new Set(v).size!==v.length||v.some(x=>!ROLES.includes(x)))throw Error('invalid_learning_delivery_policy');return ROLES.filter(x=>v.includes(x));}
+function validate(p){if(!exact(p,Object.keys(DEFAULT))||!Number.isSafeInteger(p.revision)||p.revision<0||!R.CHANNELS.every(c=>typeof p[c]==='boolean'&&Number.isSafeInteger(p[c+'SinceMs'])&&p[c+'SinceMs']>=0&&(p[c]?p[c+'SinceMs']>0:p[c+'SinceMs']===0)))throw Error('invalid_learning_delivery_policy');return {...p,roles:roles(p.roles)};}
+async function read(tx,root){const s=await tx.get(ref(root));return s.exists?validate(s.data()):{...DEFAULT,roles:[...ROLES]};}
+function allowed(p,role,channel,createdAtMs=Number.MAX_SAFE_INTEGER){return p.roles.includes(role)&&p[channel]===true&&p[channel+'SinceMs']<=createdAtMs;}
+async function run({db,auth,input,now=Date.now,timestamp=()=>null}){const actor=assertRoot(auth);if(!input||!['get','save'].includes(input.action)||!exact(input,input.action==='get'?['institutionId','action']:['institutionId','action','expectedRevision','push','email','roles','reason']))throw Error('invalid_learning_delivery_policy');const root=db.collection('institutions').doc(L.identifier(input.institutionId,L.INST));return db.runTransaction(async tx=>{const old=await read(tx,root);if(input.action==='get')return {policy:old};L.revision(input.expectedRevision,old.revision);const reason=input.reason;if(typeof reason!=='string'||reason.trim().length<12||reason.length>500||/[\x00-\x1f\x7f<>]/.test(reason)||typeof input.push!=='boolean'||typeof input.email!=='boolean'||!R.validMs(now()))throw Error('invalid_learning_delivery_policy');const nextRoles=roles(input.roles),changedRoles=JSON.stringify(nextRoles)!==JSON.stringify(old.roles),at=now();const next=validate({revision:old.revision+1,push:input.push,email:input.email,roles:nextRoles,pushSinceMs:input.push?(old.push&&!changedRoles?old.pushSinceMs:at):0,emailSinceMs:input.email?(old.email&&!changedRoles?old.emailSinceMs:at):0});tx.set(ref(root),next);tx.create(db.collection('foundation_audit').doc(),{institutionId:root.id,actor,action:'learning_delivery_policy_saved',before:old,after:next,reason:reason.trim(),createdAt:timestamp()});return {policy:next};});}
+module.exports={DEFAULT,ref,read,validate,allowed,run,exact};

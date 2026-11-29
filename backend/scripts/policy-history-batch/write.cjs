@@ -1,0 +1,4 @@
+'use strict';
+const R=require('../policy-history-recovery/registry.cjs'),V=require('../institution-rehearsal/firestore-values.cjs'),{header,parse}=require('./checkpoint.cjs');
+async function write(db,root,o,p,batches,index){return db.runTransaction(async tx=>{const snap=await tx.get(root);if(!snap.exists)throw Error('policy_batch_checkpoint_conflict');const h=parse(snap.data(),p);if(h.completed!==index||h.status!=='in_progress')throw Error('policy_batch_checkpoint_conflict');const rows=batches[index],refs=rows.map(r=>R.document(root,r.section,r.id));for(const ref of refs)if((await tx.get(ref)).exists)throw Error('policy_batch_target_conflict');for(let i=0;i<rows.length;i++)tx.create(refs[i],V.decode(rows[i],o.types));tx.update(root,header(p,index+1));return rows.length;});}
+module.exports={write};

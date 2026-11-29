@@ -1,0 +1,593 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> smart-horizons-trusted-backend@6.12.0 test:exam:emulator
+> cd .. && firebase emulators:exec --only firestore --project demo-shca-rules "node --test backend/emulator-tests/exam_lifecycle.test.cjs backend/emulator-tests/exam_authoring.test.cjs backend/emulator-tests/exam_feedback.test.cjs backend/emulator-tests/firestore_rules.test.cjs"
+
+⚠  emulators: You are not currently authenticated so some features may not work correctly. Please run firebase login to authenticate the CLI.
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-shca-rules", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+⚠  It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/agent/.cache/firebase/emulators directory.
+i  firestore: downloading cloud-firestore-emulator-v1.19.8.jar...
+
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node --test backend/emulator-tests/exam_lifecycle.test.cjs backend/emulator-tests/exam_authoring.test.cjs backend/emulator-tests/exam_feedback.test.cjs backend/emulator-tests/firestore_rules.test.cjs
+✔ Firestore emulator commits the bank-to-publication journey and exactly one concurrent approval for an overlapping sitting (15804.428135ms)
+✔ Firestore commits private keys, reviewed suggestions and independently revised outcome feedback (12587.358884ms)
+✔ Firestore emulator resolves concurrent answer saves, rolls back a batch and publishes only independently reviewed revisions (24368.90404ms)
+[2026-11-20T11:41:44.893Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41a6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L221, false for 'update' @ L224
+[2026-11-20T11:41:45.192Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41a9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L221:24 for 'create' @ L221, evaluation error at L224:24 for 'update' @ L224, false for 'update' @ L224
+✔ student cannot create institution design; teacher can create their own (2599.110391ms)
+[2026-11-20T11:41:45.422Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41ae error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L190, false for 'create' @ L198, false for 'update' @ L190, false for 'update' @ L198
+[2026-11-20T11:41:45.474Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41af error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L190, false for 'update' @ L190
+✔ other account cannot read cloud metrics or create trusted sources (235.915007ms)
+[2026-11-20T11:41:45.557Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41b2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L21, false for 'update' @ L21
+[2026-11-20T11:41:45.572Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41b3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L35, false for 'create' @ L190, false for 'update' @ L35, false for 'update' @ L190
+[2026-11-20T11:41:45.631Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41b5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L21, false for 'update' @ L21
+[2026-11-20T11:41:45.644Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41b6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L35, false for 'create' @ L190, false for 'update' @ L35, false for 'update' @ L190
+[2026-11-20T11:41:45.704Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41b8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L21, false for 'update' @ L21
+[2026-11-20T11:41:45.722Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41b9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L35, false for 'create' @ L190, false for 'update' @ L35, false for 'update' @ L190
+✔ even institution admin cannot read or forge raw academic evidence from client (247.883947ms)
+[2026-11-20T11:41:45.848Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41bc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L40, false for 'update' @ L40
+[2026-11-20T11:41:45.857Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41bd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L40
+[2026-11-20T11:41:45.886Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41be error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L58, false for 'update' @ L58
+[2026-11-20T11:41:45.901Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41bf error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L58
+[2026-11-20T11:41:45.919Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41c0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L55, false for 'update' @ L55
+[2026-11-20T11:41:45.928Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41c1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L55
+[2026-11-20T11:41:45.948Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41c2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L61, false for 'update' @ L61
+[2026-11-20T11:41:45.960Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41c3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L61
+[2026-11-20T11:41:45.977Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41c4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L64, false for 'update' @ L64
+[2026-11-20T11:41:45.985Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41c5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L64
+[2026-11-20T11:41:46.003Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41c6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L49, false for 'update' @ L49
+[2026-11-20T11:41:46.013Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41c7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L49
+[2026-11-20T11:41:46.030Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41c8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L52, false for 'update' @ L52
+[2026-11-20T11:41:46.041Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41c9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L52
+[2026-11-20T11:41:46.062Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41ca error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L67, false for 'update' @ L67
+[2026-11-20T11:41:46.074Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41cb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L67
+[2026-11-20T11:41:46.094Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41cc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L70, false for 'update' @ L70
+[2026-11-20T11:41:46.103Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41cd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L70
+[2026-11-20T11:41:46.119Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41ce error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L43, false for 'update' @ L43
+[2026-11-20T11:41:46.128Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41cf error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L43
+[2026-11-20T11:41:46.149Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41d0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L26, false for 'update' @ L26
+[2026-11-20T11:41:46.158Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41d1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L26
+[2026-11-20T11:41:46.177Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41d2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L29, false for 'update' @ L29
+[2026-11-20T11:41:46.189Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41d3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L29
+[2026-11-20T11:41:46.209Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41d4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L32, false for 'update' @ L32
+[2026-11-20T11:41:46.220Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41d5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L32
+[2026-11-20T11:41:46.253Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41d7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L40, false for 'update' @ L40
+[2026-11-20T11:41:46.262Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41d8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L40
+[2026-11-20T11:41:46.279Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41d9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L58, false for 'update' @ L58
+[2026-11-20T11:41:46.288Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41da error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L58
+[2026-11-20T11:41:46.312Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41db error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L55, false for 'update' @ L55
+[2026-11-20T11:41:46.324Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41dc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L55
+[2026-11-20T11:41:46.343Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41dd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L61, false for 'update' @ L61
+[2026-11-20T11:41:46.358Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41de error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L61
+[2026-11-20T11:41:46.377Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41df error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L64, false for 'update' @ L64
+[2026-11-20T11:41:46.387Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41e0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L64
+[2026-11-20T11:41:46.403Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41e1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L49, false for 'update' @ L49
+[2026-11-20T11:41:46.416Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41e2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L49
+[2026-11-20T11:41:46.432Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41e3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L52, false for 'update' @ L52
+[2026-11-20T11:41:46.442Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41e4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L52
+[2026-11-20T11:41:46.459Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41e5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L67, false for 'update' @ L67
+[2026-11-20T11:41:46.467Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41e6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L67
+[2026-11-20T11:41:46.499Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41e7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L70, false for 'update' @ L70
+[2026-11-20T11:41:46.506Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41e8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L70
+[2026-11-20T11:41:46.520Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41e9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L43, false for 'update' @ L43
+[2026-11-20T11:41:46.527Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41ea error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L43
+[2026-11-20T11:41:46.541Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41eb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L26, false for 'update' @ L26
+[2026-11-20T11:41:46.549Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41ec error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L26
+[2026-11-20T11:41:46.564Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41ed error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L29, false for 'update' @ L29
+[2026-11-20T11:41:46.575Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41ee error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L29
+[2026-11-20T11:41:46.598Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41ef error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L32, false for 'update' @ L32
+[2026-11-20T11:41:46.606Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41f0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L32
+[2026-11-20T11:41:46.641Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41f2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L40, false for 'update' @ L40
+[2026-11-20T11:41:46.648Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41f3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L40
+[2026-11-20T11:41:46.661Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41f4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L58, false for 'update' @ L58
+[2026-11-20T11:41:46.669Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41f5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L58
+[2026-11-20T11:41:46.685Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41f6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L55, false for 'update' @ L55
+[2026-11-20T11:41:46.694Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41f7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L55
+[2026-11-20T11:41:46.708Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41f8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L61, false for 'update' @ L61
+[2026-11-20T11:41:46.717Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41f9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L61
+[2026-11-20T11:41:46.738Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41fa error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L64, false for 'update' @ L64
+[2026-11-20T11:41:46.750Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41fb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L64
+[2026-11-20T11:41:46.766Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41fc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L49, false for 'update' @ L49
+[2026-11-20T11:41:46.773Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41fd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L49
+[2026-11-20T11:41:46.789Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41fe error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L52, false for 'update' @ L52
+[2026-11-20T11:41:46.798Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d41ff error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L52
+[2026-11-20T11:41:46.814Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4200 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L67, false for 'update' @ L67
+[2026-11-20T11:41:46.821Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4201 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L67
+[2026-11-20T11:41:46.838Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4202 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L70, false for 'update' @ L70
+[2026-11-20T11:41:46.846Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4203 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L70
+[2026-11-20T11:41:46.860Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4204 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L43, false for 'update' @ L43
+[2026-11-20T11:41:46.869Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4205 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L43
+[2026-11-20T11:41:46.883Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4206 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L26, false for 'update' @ L26
+[2026-11-20T11:41:46.891Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4207 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L26
+[2026-11-20T11:41:46.906Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4208 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L29, false for 'update' @ L29
+[2026-11-20T11:41:46.914Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4209 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L29
+[2026-11-20T11:41:46.929Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d420a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L32, false for 'update' @ L32
+[2026-11-20T11:41:46.936Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d420b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L32
+[2026-11-20T11:41:46.969Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d420d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L40, false for 'update' @ L40
+[2026-11-20T11:41:46.977Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d420e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L40
+[2026-11-20T11:41:46.997Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d420f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L58, false for 'update' @ L58
+[2026-11-20T11:41:47.006Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4210 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L58
+[2026-11-20T11:41:47.022Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4211 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L55, false for 'update' @ L55
+[2026-11-20T11:41:47.033Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4212 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L55
+[2026-11-20T11:41:47.050Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4213 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L61, false for 'update' @ L61
+[2026-11-20T11:41:47.060Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4214 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L61
+[2026-11-20T11:41:47.073Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4215 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L64, false for 'update' @ L64
+[2026-11-20T11:41:47.083Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4216 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L64
+[2026-11-20T11:41:47.101Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4217 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L49, false for 'update' @ L49
+[2026-11-20T11:41:47.109Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4218 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L49
+[2026-11-20T11:41:47.125Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4219 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L52, false for 'update' @ L52
+[2026-11-20T11:41:47.133Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d421a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L52
+[2026-11-20T11:41:47.148Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d421b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L67, false for 'update' @ L67
+[2026-11-20T11:41:47.156Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d421c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L67
+[2026-11-20T11:41:47.172Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d421d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L70, false for 'update' @ L70
+[2026-11-20T11:41:47.184Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d421e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L70
+[2026-11-20T11:41:47.204Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d421f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L43, false for 'update' @ L43
+[2026-11-20T11:41:47.212Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4220 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L43
+[2026-11-20T11:41:47.226Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4221 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L26, false for 'update' @ L26
+[2026-11-20T11:41:47.234Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4222 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L26
+[2026-11-20T11:41:47.249Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4223 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L29, false for 'update' @ L29
+[2026-11-20T11:41:47.261Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4224 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L29
+[2026-11-20T11:41:47.278Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4225 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L32, false for 'update' @ L32
+[2026-11-20T11:41:47.287Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4226 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L32
+✔ all client roles are denied direct institutional grading, corrections and approval audit (1564.86337ms)
+[2026-11-20T11:41:47.404Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4229 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L73, false for 'update' @ L73
+[2026-11-20T11:41:47.413Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d422a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L73
+[2026-11-20T11:41:47.454Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d422c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L73, false for 'update' @ L73
+[2026-11-20T11:41:47.469Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d422d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L73
+[2026-11-20T11:41:49.532Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d422f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L73, false for 'update' @ L73
+[2026-11-20T11:41:49.552Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4230 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L73
+[2026-11-20T11:41:49.616Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4232 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L73, false for 'update' @ L73
+[2026-11-20T11:41:49.628Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4233 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L73
+[2026-11-20T11:41:49.690Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4236 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L76, false for 'update' @ L76
+[2026-11-20T11:41:49.700Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4237 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L76
+[2026-11-20T11:41:49.727Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4239 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L76, false for 'update' @ L76
+[2026-11-20T11:41:49.738Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d423a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L76
+[2026-11-20T11:41:49.780Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d423c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L76, false for 'update' @ L76
+[2026-11-20T11:41:49.788Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d423d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L76
+[2026-11-20T11:41:49.817Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d423f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L76, false for 'update' @ L76
+[2026-11-20T11:41:49.824Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4240 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L76
+[2026-11-20T11:41:49.889Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4243 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L79, false for 'update' @ L79
+[2026-11-20T11:41:49.896Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4244 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L79
+[2026-11-20T11:41:49.948Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4246 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L79, false for 'update' @ L79
+[2026-11-20T11:41:49.955Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4247 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L79
+[2026-11-20T11:41:49.989Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4249 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L79, false for 'update' @ L79
+[2026-11-20T11:41:49.996Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d424a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L79
+[2026-11-20T11:41:50.025Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d424c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L79, false for 'update' @ L79
+[2026-11-20T11:41:50.034Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d424d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L79
+[2026-11-20T11:41:50.092Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4250 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L82, false for 'update' @ L82
+[2026-11-20T11:41:50.099Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4251 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L82
+[2026-11-20T11:41:50.142Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4253 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L82, false for 'update' @ L82
+[2026-11-20T11:41:50.149Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4254 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L82
+[2026-11-20T11:41:50.178Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4256 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L82, false for 'update' @ L82
+[2026-11-20T11:41:50.186Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4257 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L82
+[2026-11-20T11:41:50.218Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4259 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L82, false for 'update' @ L82
+[2026-11-20T11:41:50.226Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d425a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L82
+[2026-11-20T11:41:50.306Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d425d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L85, false for 'update' @ L85
+[2026-11-20T11:41:50.317Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d425e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L85
+[2026-11-20T11:41:50.349Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4260 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L85, false for 'update' @ L85
+[2026-11-20T11:41:50.359Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4261 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L85
+[2026-11-20T11:41:50.399Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4263 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L85, false for 'update' @ L85
+[2026-11-20T11:41:50.409Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4264 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L85
+[2026-11-20T11:41:50.460Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4266 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L85, false for 'update' @ L85
+[2026-11-20T11:41:50.467Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4267 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L85
+[2026-11-20T11:41:50.554Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d426a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L90, false for 'update' @ L90
+[2026-11-20T11:41:50.580Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d426b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L90
+[2026-11-20T11:41:50.618Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d426d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L90, false for 'update' @ L90
+[2026-11-20T11:41:50.626Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d426e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L90
+[2026-11-20T11:41:50.664Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4270 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L90, false for 'update' @ L90
+[2026-11-20T11:41:50.678Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4271 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L90
+[2026-11-20T11:41:50.729Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4273 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L90, false for 'update' @ L90
+[2026-11-20T11:41:50.739Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4274 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L90
+[2026-11-20T11:41:50.810Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4277 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L93, false for 'update' @ L93
+[2026-11-20T11:41:50.818Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4278 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L93
+[2026-11-20T11:41:50.881Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d427a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L93, false for 'update' @ L93
+[2026-11-20T11:41:50.892Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d427b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L93
+[2026-11-20T11:41:50.926Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d427d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L93, false for 'update' @ L93
+[2026-11-20T11:41:50.943Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d427e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L93
+[2026-11-20T11:41:50.976Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4280 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L93, false for 'update' @ L93
+[2026-11-20T11:41:50.983Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4281 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L93
+[2026-11-20T11:41:51.032Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4284 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L98, false for 'update' @ L98
+[2026-11-20T11:41:51.040Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4285 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L98
+[2026-11-20T11:41:51.084Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4287 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L98, false for 'update' @ L98
+[2026-11-20T11:41:51.096Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4288 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L98
+[2026-11-20T11:41:51.135Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d428a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L98, false for 'update' @ L98
+[2026-11-20T11:41:51.142Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d428b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L98
+[2026-11-20T11:41:51.213Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d428d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L98, false for 'update' @ L98
+[2026-11-20T11:41:51.230Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d428e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L98
+[2026-11-20T11:41:51.322Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4291 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L103, false for 'update' @ L103
+[2026-11-20T11:41:51.331Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4292 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L103
+[2026-11-20T11:41:51.383Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4294 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L103, false for 'update' @ L103
+[2026-11-20T11:41:51.395Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4295 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L103
+[2026-11-20T11:41:51.449Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4297 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L103, false for 'update' @ L103
+[2026-11-20T11:41:51.467Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4298 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L103
+[2026-11-20T11:41:51.507Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d429a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L103, false for 'update' @ L103
+[2026-11-20T11:41:51.519Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d429b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L103
+[2026-11-20T11:41:51.580Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d429e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L106, false for 'update' @ L106
+[2026-11-20T11:41:51.586Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d429f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L106
+[2026-11-20T11:41:51.621Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42a1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L106, false for 'update' @ L106
+[2026-11-20T11:41:51.630Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42a2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L106
+[2026-11-20T11:41:51.670Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42a4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L106, false for 'update' @ L106
+[2026-11-20T11:41:51.696Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42a5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L106
+[2026-11-20T11:41:51.782Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42a7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L106, false for 'update' @ L106
+[2026-11-20T11:41:51.793Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42a8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L106
+[2026-11-20T11:41:51.862Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42ab error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L109, false for 'update' @ L109
+[2026-11-20T11:41:51.873Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42ac error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L109
+[2026-11-20T11:41:51.908Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42ae error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L109, false for 'update' @ L109
+[2026-11-20T11:41:51.916Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42af error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L109
+[2026-11-20T11:41:51.947Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42b1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L109, false for 'update' @ L109
+[2026-11-20T11:41:51.954Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42b2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L109
+[2026-11-20T11:41:51.977Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42b4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L109, false for 'update' @ L109
+[2026-11-20T11:41:51.986Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42b5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L109
+[2026-11-20T11:41:52.033Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42b8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L114, false for 'update' @ L114
+[2026-11-20T11:41:52.041Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42b9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L114
+[2026-11-20T11:41:52.073Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42bb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L114, false for 'update' @ L114
+[2026-11-20T11:41:52.080Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42bc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L114
+[2026-11-20T11:41:52.106Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42be error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L114, false for 'update' @ L114
+[2026-11-20T11:41:52.114Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42bf error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L114
+[2026-11-20T11:41:52.144Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42c1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L114, false for 'update' @ L114
+[2026-11-20T11:41:52.153Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42c2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L114
+[2026-11-20T11:41:52.224Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42c5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L117, false for 'update' @ L117
+[2026-11-20T11:41:52.233Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42c6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L117
+[2026-11-20T11:41:52.260Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42c8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L117, false for 'update' @ L117
+[2026-11-20T11:41:52.269Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42c9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L117
+[2026-11-20T11:41:52.301Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42cb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L117, false for 'update' @ L117
+[2026-11-20T11:41:52.309Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42cc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L117
+[2026-11-20T11:41:52.345Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42ce error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L117, false for 'update' @ L117
+[2026-11-20T11:41:52.357Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42cf error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L117
+[2026-11-20T11:41:52.410Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42d2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L122, false for 'update' @ L122
+[2026-11-20T11:41:52.417Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42d3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L122
+[2026-11-20T11:41:52.461Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42d5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L122, false for 'update' @ L122
+[2026-11-20T11:41:52.472Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42d6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L122
+[2026-11-20T11:41:52.505Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42d8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L122, false for 'update' @ L122
+[2026-11-20T11:41:52.514Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42d9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L122
+[2026-11-20T11:41:52.550Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42db error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L122, false for 'update' @ L122
+[2026-11-20T11:41:52.556Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42dc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L122
+[2026-11-20T11:41:52.619Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42df error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L125, false for 'update' @ L125
+[2026-11-20T11:41:52.626Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42e0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L125
+[2026-11-20T11:41:52.654Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42e2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L125, false for 'update' @ L125
+[2026-11-20T11:41:52.665Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42e3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L125
+[2026-11-20T11:41:52.693Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42e5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L125, false for 'update' @ L125
+[2026-11-20T11:41:52.702Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42e6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L125
+[2026-11-20T11:41:52.735Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42e8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L125, false for 'update' @ L125
+[2026-11-20T11:41:52.745Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42e9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L125
+[2026-11-20T11:41:52.829Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42ec error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L128, false for 'update' @ L128
+[2026-11-20T11:41:52.848Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42ed error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L128
+[2026-11-20T11:41:52.882Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42ef error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L128, false for 'update' @ L128
+[2026-11-20T11:41:52.891Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42f0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L128
+[2026-11-20T11:41:52.925Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42f2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L128, false for 'update' @ L128
+[2026-11-20T11:41:52.939Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42f3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L128
+[2026-11-20T11:41:52.970Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42f5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L128, false for 'update' @ L128
+[2026-11-20T11:41:52.977Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42f6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L128
+[2026-11-20T11:41:53.041Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42f9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L133, false for 'update' @ L133
+[2026-11-20T11:41:53.049Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42fa error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L133
+[2026-11-20T11:41:53.080Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42fc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L133, false for 'update' @ L133
+[2026-11-20T11:41:53.086Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42fd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L133
+[2026-11-20T11:41:53.121Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d42ff error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L133, false for 'update' @ L133
+[2026-11-20T11:41:53.127Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4300 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L133
+[2026-11-20T11:41:53.156Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4302 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L133, false for 'update' @ L133
+[2026-11-20T11:41:53.168Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4303 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L133
+[2026-11-20T11:41:53.220Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4306 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L136, false for 'update' @ L136
+[2026-11-20T11:41:53.226Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4307 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L136
+[2026-11-20T11:41:53.256Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4309 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L136, false for 'update' @ L136
+[2026-11-20T11:41:53.263Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d430a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L136
+[2026-11-20T11:41:53.294Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d430c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L136, false for 'update' @ L136
+[2026-11-20T11:41:53.300Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d430d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L136
+[2026-11-20T11:41:53.328Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d430f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L136, false for 'update' @ L136
+[2026-11-20T11:41:53.334Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4310 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L136
+✔ no client role can read or alter protected department staff, ACL, enrollment or calendar (6046.393145ms)
+[2026-11-20T11:41:53.384Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4313 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L10, false for 'update' @ L10
+[2026-11-20T11:41:53.390Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4314 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L10
+[2026-11-20T11:41:53.414Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4316 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L10, false for 'update' @ L10
+[2026-11-20T11:41:53.419Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4317 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L10
+[2026-11-20T11:41:53.450Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4319 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L10, false for 'update' @ L10
+[2026-11-20T11:41:53.464Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d431a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L10
+[2026-11-20T11:41:53.515Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d431d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L10, false for 'update' @ L10
+[2026-11-20T11:41:53.521Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d431e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L10
+[2026-11-20T11:41:53.549Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4320 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L10, false for 'update' @ L10
+[2026-11-20T11:41:53.554Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4321 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L10
+[2026-11-20T11:41:53.580Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4323 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L10, false for 'update' @ L10
+[2026-11-20T11:41:53.585Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4324 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L10
+✔ educational departments and tracks cannot be forged by direct client writes (267.528105ms)
+[2026-11-20T11:41:53.673Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4327 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L166, false for 'create' @ L190, false for 'update' @ L181, false for 'update' @ L190
+[2026-11-20T11:41:53.701Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4328 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L166:24 for 'create' @ L166, false for 'create' @ L190, false for 'update' @ L181, false for 'update' @ L190, false for 'update' @ L181, false for 'update' @ L190
+✔ remote metadata cannot be hijacked or rewritten (98.745265ms)
+[2026-11-20T11:41:53.778Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d432a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L141:32 for 'create' @ L141, false for 'create' @ L190, false for 'create' @ L235, evaluation error at L141:32 for 'update' @ L141, false for 'update' @ L190, false for 'update' @ L235, false for 'update' @ L141, false for 'update' @ L190, false for 'update' @ L235
+✔ cloud-backup revision must advance exactly once (100.712364ms)
+✔ unverified accounts cannot view private backups and metrics (47.630617ms)
+[2026-11-20T11:41:53.877Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d432e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L141, false for 'create' @ L190, false for 'create' @ L235, false for 'update' @ L141, false for 'update' @ L190, false for 'update' @ L235
+✔ client cannot backdate or forge cloud backup timestamps (27.877325ms)
+[2026-11-20T11:41:53.940Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4330 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L221, false for 'update' @ L224
+[2026-11-20T11:41:53.970Z]  @firebase/firestore: Firestore (11.10.0): GrpcConnection RPC 'Write' stream 0x1e9d4331 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L221:24 for 'create' @ L221, evaluation error at L224:24 for 'update' @ L224, false for 'update' @ L224
+✔ a shared design must carry server time and preserve owner (92.891883ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24631.513364
+✔  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator

@@ -1,0 +1,11 @@
+PASS functions/academy_assistant_budget.cjs
+PASS functions/academy_assistant_control_callable.cjs
+PASS functions/academy_assistant_policy.cjs
+PASS functions/academy_assistant_usage.cjs
+PASS functions/academy_learning_hall_assistant.cjs
+PASS functions/academy_learning_hall_assistant_logic.cjs
+PASS functions/academy_learning_hall_assistant_transaction.cjs
+PASS functions/academy_certificate_signature.cjs
+PASS functions/academy_certificate_signature_callable.cjs
+PASS functions/academy_completion_certificate_registry.cjs
+PASS functions/index.cjs

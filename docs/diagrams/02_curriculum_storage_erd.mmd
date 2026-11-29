@@ -1,0 +1,45 @@
+erDiagram
+  ACADEMY_NODE {
+    string id PK
+    string type
+    string parentId FK
+    string title
+    string status
+    bool archived
+    string body
+    string outcome
+    string sourceRef
+    int durationMinutes
+    datetime createdAt
+    datetime updatedAt
+  }
+  ACADEMY_PREREQUISITE {
+    string id PK
+    string beforeId FK
+    string afterId FK
+    datetime updatedAt
+  }
+  SCIENCE_EXPERIMENT {
+    string id PK
+    string mode
+    json parameters
+    double result
+    datetime createdAt
+  }
+  OBJECTIVE_QUESTION {
+    string id PK
+    string prompt
+    string subject
+    json options
+    int correctIndex
+  }
+  OBJECTIVE_ATTEMPT {
+    string id PK
+    string grading
+    int total
+    int correct
+    datetime completedAt
+  }
+  ACADEMY_NODE o|--o{ ACADEMY_NODE : parentId
+  ACADEMY_NODE ||--o{ ACADEMY_PREREQUISITE : beforeId
+  ACADEMY_NODE ||--o{ ACADEMY_PREREQUISITE : afterId

@@ -1,0 +1,550 @@
+TAP version 13
+# Subtest: monitor aggregates only the requested institution and classifies unknown records
+ok 1 - monitor aggregates only the requested institution and classifies unknown records
+  ---
+  duration_ms: 2.420601
+  type: 'test'
+  ...
+# Subtest: monitor refuses a non-root caller
+ok 2 - monitor refuses a non-root caller
+  ---
+  duration_ms: 0.632536
+  type: 'test'
+  ...
+# Subtest: private counts distinguish read and unread and scope to owner
+ok 3 - private counts distinguish read and unread and scope to owner
+  ---
+  duration_ms: 1.877676
+  type: 'test'
+  ...
+# Subtest: FCM registration requires user consent and stores token only under server-protected path
+ok 4 - FCM registration requires user consent and stores token only under server-protected path
+  ---
+  duration_ms: 3.754289
+  type: 'test'
+  ...
+# Subtest: opted-in staff gets idempotent scheduled job; worker sends only when current schedule is valid
+ok 5 - opted-in staff gets idempotent scheduled job; worker sends only when current schedule is valid
+  ---
+  duration_ms: 45.659886
+  type: 'test'
+  ...
+# Subtest: opt out works after schedule no longer published and prevents stale delivery
+ok 6 - opt out works after schedule no longer published and prevents stale delivery
+  ---
+  duration_ms: 2.360135
+  type: 'test'
+  ...
+# Subtest: v6176 device token belongs to only one live binding; old account cannot remove new owner
+ok 7 - v6176 device token belongs to only one live binding; old account cannot remove new owner
+  ---
+  duration_ms: 1.555907
+  type: 'test'
+  ...
+# Subtest: v6176 old device without binding is not used for delivery and may be re-registered
+ok 8 - v6176 old device without binding is not used for delivery and may be re-registered
+  ---
+  duration_ms: 1.986465
+  type: 'test'
+  ...
+# Subtest: v6176 device list is private and other owner cannot remove device record
+ok 9 - v6176 device list is private and other owner cannot remove device record
+  ---
+  duration_ms: 0.884403
+  type: 'test'
+  ...
+# Subtest: v6176 stale worker cannot overwrite a reclaimed job
+ok 10 - v6176 stale worker cannot overwrite a reclaimed job
+  ---
+  duration_ms: 0.766195
+  type: 'test'
+  ...
+# Subtest: v6176 institution policy restricts role and device cap, opt-out remains available
+ok 11 - v6176 institution policy restricts role and device cap, opt-out remains available
+  ---
+  duration_ms: 2.243618
+  type: 'test'
+  ...
+# Subtest: v6176 disabled institution blocks due push without deleting subscription
+ok 12 - v6176 disabled institution blocks due push without deleting subscription
+  ---
+  duration_ms: 2.586264
+  type: 'test'
+  ...
+# Subtest: V6.177 opted-in calendar reminder is durable in app without an FCM device
+ok 13 - V6.177 opted-in calendar reminder is durable in app without an FCM device
+  ---
+  duration_ms: 21.377327
+  type: 'test'
+  ...
+# Subtest: V6.177 retry after failed push preserves the one audited internal notice
+ok 14 - V6.177 retry after failed push preserves the one audited internal notice
+  ---
+  duration_ms: 3.385059
+  type: 'test'
+  ...
+# Subtest: defaults deny external delivery; notices still stored with two distinct jobs
+ok 15 - defaults deny external delivery; notices still stored with two distinct jobs
+  ---
+  duration_ms: 10.526651
+  type: 'test'
+  ...
+# Subtest: email sends generic message only to verified consenting address with stable idempotency key
+ok 16 - email sends generic message only to verified consenting address with stable idempotency key
+  ---
+  duration_ms: 9.86123
+  type: 'test'
+  ...
+# Subtest: consent recorded after job creation is not retroactive
+ok 17 - consent recorded after job creation is not retroactive
+  ---
+  duration_ms: 2.647827
+  type: 'test'
+  ...
+# Subtest: changed verified address requires new consent
+ok 18 - changed verified address requires new consent
+  ---
+  duration_ms: 4.840419
+  type: 'test'
+  ...
+# Subtest: role changes and institution moves deny delivery
+ok 19 - role changes and institution moves deny delivery
+  ---
+  duration_ms: 1.331233
+  type: 'test'
+  ...
+# Subtest: disable/re-enable policy does not resurrect earlier notices
+ok 20 - disable/re-enable policy does not resurrect earlier notices
+  ---
+  duration_ms: 3.46595
+  type: 'test'
+  ...
+# Subtest: user opt-out cancels pending external delivery
+ok 21 - user opt-out cancels pending external delivery
+  ---
+  duration_ms: 2.432633
+  type: 'test'
+  ...
+# Subtest: read notices do not produce new external messages
+ok 22 - read notices do not produce new external messages
+  ---
+  duration_ms: 3.415767
+  type: 'test'
+  ...
+# Subtest: push can register under learning policy even when calendar policy disabled
+ok 23 - push can register under learning policy even when calendar policy disabled
+  ---
+  duration_ms: 33.631195
+  type: 'test'
+  ...
+# Subtest: retries back off and fail at cap
+ok 24 - retries back off and fail at cap
+  ---
+  duration_ms: 5.49688
+  type: 'test'
+  ...
+# Subtest: old lease cannot finalize a newer claim
+ok 25 - old lease cannot finalize a newer claim
+  ---
+  duration_ms: 1.591053
+  type: 'test'
+  ...
+# Subtest: expiry and cleanup remove jobs only, not original notices
+ok 26 - expiry and cleanup remove jobs only, not original notices
+  ---
+  duration_ms: 13.424655
+  type: 'test'
+  ...
+# Subtest: aggregate report protects individual recipients and tenant boundary
+ok 27 - aggregate report protects individual recipients and tenant boundary
+  ---
+  duration_ms: 3.733185
+  type: 'test'
+  ...
+# Subtest: v2 audit is stable on key order, legacy receipts still read, tampering fails
+ok 28 - v2 audit is stable on key order, legacy receipts still read, tampering fails
+  ---
+  duration_ms: 0.97879
+  type: 'test'
+  ...
+# Subtest: student must request, teacher verify, independent administrator approve before lesson is complete
+ok 29 - student must request, teacher verify, independent administrator approve before lesson is complete
+  ---
+  duration_ms: 42.892393
+  type: 'test'
+  ...
+# Subtest: course cannot be approved while any published lesson lacks independent approval
+ok 30 - course cannot be approved while any published lesson lacks independent approval
+  ---
+  duration_ms: 21.143086
+  type: 'test'
+  ...
+# Subtest: new published lesson or updated lesson makes a previously approved course stale
+ok 31 - new published lesson or updated lesson makes a previously approved course stale
+  ---
+  duration_ms: 14.420351
+  type: 'test'
+  ...
+# Subtest: rejection and revocation require reasons; revised request always needs a new teacher check
+ok 32 - rejection and revocation require reasons; revised request always needs a new teacher check
+  ---
+  duration_ms: 9.891359
+  type: 'test'
+  ...
+# Subtest: authorization: strangers, untrusted teachers, missing grants and wrong students denied
+ok 33 - authorization: strangers, untrusted teachers, missing grants and wrong students denied
+  ---
+  duration_ms: 10.908318
+  type: 'test'
+  ...
+# Subtest: tampering a signed completion row or its audit denies reads and updates
+ok 34 - tampering a signed completion row or its audit denies reads and updates
+  ---
+  duration_ms: 4.513674
+  type: 'test'
+  ...
+# Subtest: revision conflicts and transaction failures do not create phantom approvals
+ok 35 - revision conflicts and transaction failures do not create phantom approvals
+  ---
+  duration_ms: 1.639842
+  type: 'test'
+  ...
+# Subtest: course certificate-like claim is impossible with zero or more than 100 published lessons
+ok 36 - course certificate-like claim is impossible with zero or more than 100 published lessons
+  ---
+  duration_ms: 3.024025
+  type: 'test'
+  ...
+# Subtest: a changed lesson can be re-requested without an irrevocable stale-state deadlock
+ok 37 - a changed lesson can be re-requested without an irrevocable stale-state deadlock
+  ---
+  duration_ms: 8.919597
+  type: 'test'
+  ...
+# Subtest: a stale course may be independently re-approved once all new lessons are verified
+ok 38 - a stale course may be independently re-approved once all new lessons are verified
+  ---
+  duration_ms: 21.495028
+  type: 'test'
+  ...
+# Subtest: teacher with lesson-authoring and department edit grant may inspect an assigned completion
+ok 39 - teacher with lesson-authoring and department edit grant may inspect an assigned completion
+  ---
+  duration_ms: 1.272307
+  type: 'test'
+  ...
+# Subtest: independent enrollment replacement invalidates every old course and lesson completion proof
+ok 40 - independent enrollment replacement invalidates every old course and lesson completion proof
+  ---
+  duration_ms: 2.887283
+  type: 'test'
+  ...
+# Subtest: an approved course may be revoked with reason and audit while never producing a certificate
+ok 41 - an approved course may be revoked with reason and audit while never producing a certificate
+  ---
+  duration_ms: 4.764954
+  type: 'test'
+  ...
+# Subtest: V6.30 bounded cohort course supports 41 published lessons without false completion
+ok 42 - V6.30 bounded cohort course supports 41 published lessons without false completion
+  ---
+  duration_ms: 4.851485
+  type: 'test'
+  ...
+# Subtest: V6.30 review inbox shows audit-backed pending approvals only to granted admins
+ok 43 - V6.30 review inbox shows audit-backed pending approvals only to granted admins
+  ---
+  duration_ms: 3.889676
+  type: 'test'
+  ...
+# Subtest: V6.30 review inbox rejects forged audit and revoked enrollment
+ok 44 - V6.30 review inbox rejects forged audit and revoked enrollment
+  ---
+  duration_ms: 1.62964
+  type: 'test'
+  ...
+# Subtest: V6.31 lesson request sends an audited private teacher notice, never an open student roster
+ok 45 - V6.31 lesson request sends an audited private teacher notice, never an open student roster
+  ---
+  duration_ms: 1.402594
+  type: 'test'
+  ...
+# Subtest: V6.31 request, independent teacher verification and admin approval generate student decisions
+ok 46 - V6.31 request, independent teacher verification and admin approval generate student decisions
+  ---
+  duration_ms: 5.123784
+  type: 'test'
+  ...
+# Subtest: V6.31 read receipts are revision-checked, idempotency-protected and audit-backed
+ok 47 - V6.31 read receipts are revision-checked, idempotency-protected and audit-backed
+  ---
+  duration_ms: 3.637896
+  type: 'test'
+  ...
+# Subtest: V6.31 inbox rejects tenant substitution, unknown action, and forged source binding
+ok 48 - V6.31 inbox rejects tenant substitution, unknown action, and forged source binding
+  ---
+  duration_ms: 1.417682
+  type: 'test'
+  ...
+# Subtest: V6.31 administrative cohort report is PII-free and checks current registration and audit
+ok 49 - V6.31 administrative cohort report is PII-free and checks current registration and audit
+  ---
+  duration_ms: 4.407866
+  type: 'test'
+  ...
+# Subtest: V6.31 report requires approval grant and refuses forged course completion audit
+ok 50 - V6.31 report requires approval grant and refuses forged course completion audit
+  ---
+  duration_ms: 3.485114
+  type: 'test'
+  ...
+# Subtest: V6.31 cohort reports paginate with no student details or invented cohort denominators
+ok 51 - V6.31 cohort reports paginate with no student details or invented cohort denominators
+  ---
+  duration_ms: 6.3824
+  type: 'test'
+  ...
+# Subtest: V6.33 large course requires an audited scan before independent approval
+ok 52 - V6.33 large course requires an audited scan before independent approval
+  ---
+  duration_ms: 19.281322
+  type: 'test'
+  ...
+# Subtest: V6.33 rejects unsigned lesson approval and never advances a failed page
+ok 53 - V6.33 rejects unsigned lesson approval and never advances a failed page
+  ---
+  duration_ms: 4.590963
+  type: 'test'
+  ...
+# Subtest: V6.33 missing lesson approval fails closed, even when most pages pass
+ok 54 - V6.33 missing lesson approval fails closed, even when most pages pass
+  ---
+  duration_ms: 4.279615
+  type: 'test'
+  ...
+# Subtest: V6.33 catalog edit epoch invalidates a partially scanned snapshot
+ok 55 - V6.33 catalog edit epoch invalidates a partially scanned snapshot
+  ---
+  duration_ms: 6.634035
+  type: 'test'
+  ...
+# Subtest: V6.33 revocation of scanned lesson invalidates snapshot and any approved course
+ok 56 - V6.33 revocation of scanned lesson invalidates snapshot and any approved course
+  ---
+  duration_ms: 25.805364
+  type: 'test'
+  ...
+# Subtest: V6.33 enforces admin grants and session ownership across privileged users
+ok 57 - V6.33 enforces admin grants and session ownership across privileged users
+  ---
+  duration_ms: 4.83304
+  type: 'test'
+  ...
+# Subtest: V6.33 batch state audit tampering blocks checkpoint replay
+ok 58 - V6.33 batch state audit tampering blocks checkpoint replay
+  ---
+  duration_ms: 9.977496
+  type: 'test'
+  ...
+# Subtest: V6.33 direct approval remains blocked for large unbatched courses
+ok 59 - V6.33 direct approval remains blocked for large unbatched courses
+  ---
+  duration_ms: 3.747115
+  type: 'test'
+  ...
+# Subtest: V6.33 batch digest and epoch fields reject malformed persisted session
+ok 60 - V6.33 batch digest and epoch fields reject malformed persisted session
+  ---
+  duration_ms: 3.292483
+  type: 'test'
+  ...
+# Subtest: V6.33 administrative session recovery is allowed only after the 24-hour lease expires
+ok 61 - V6.33 administrative session recovery is allowed only after the 24-hour lease expires
+  ---
+  duration_ms: 4.195166
+  type: 'test'
+  ...
+# Subtest: V6.33 a real lesson revocation during paging invalidates the existing batch before final approval
+ok 62 - V6.33 a real lesson revocation during paging invalidates the existing batch before final approval
+  ---
+  duration_ms: 4.949464
+  type: 'test'
+  ...
+# Subtest: V6.33 invalid epoch row is a hard error, never an implicit zero
+ok 63 - V6.33 invalid epoch row is a hard error, never an implicit zero
+  ---
+  duration_ms: 2.454018
+  type: 'test'
+  ...
+# Subtest: V6.177 filtered inbox binds cursor filters and preserves old page contract
+ok 64 - V6.177 filtered inbox binds cursor filters and preserves old page contract
+  ---
+  duration_ms: 3.582882
+  type: 'test'
+  ...
+# Subtest: V6.177 batch reading is atomic and does not touch other owners or stale rows
+ok 65 - V6.177 batch reading is atomic and does not touch other owners or stale rows
+  ---
+  duration_ms: 5.574615
+  type: 'test'
+  ...
+# Subtest: author drafts -> submits -> independent delegated admin publishes, with audit for each revision
+ok 66 - author drafts -> submits -> independent delegated admin publishes, with audit for each revision
+  ---
+  duration_ms: 20.369988
+  type: 'test'
+  ...
+# Subtest: student answering requires independent verified academic enrollment and admission
+ok 67 - student answering requires independent verified academic enrollment and admission
+  ---
+  duration_ms: 4.647067
+  type: 'test'
+  ...
+# Subtest: submission is private, reviewer returns once and teacher closes without official grade
+ok 68 - submission is private, reviewer returns once and teacher closes without official grade
+  ---
+  duration_ms: 21.456933
+  type: 'test'
+  ...
+# Subtest: tampered audit, stale revision and wrong reviewer grant all fail closed
+ok 69 - tampered audit, stale revision and wrong reviewer grant all fail closed
+  ---
+  duration_ms: 1.589153
+  type: 'test'
+  ...
+# Subtest: deadline, attempt count, invalid URLs, separation of duties and revoked assignment
+ok 70 - deadline, attempt count, invalid URLs, separation of duties and revoked assignment
+  ---
+  duration_ms: 7.44907
+  type: 'test'
+  ...
+# Subtest: no approval when lesson or an ancestor unpublished, or course outline mismatched
+ok 71 - no approval when lesson or an ancestor unpublished, or course outline mismatched
+  ---
+  duration_ms: 0.974046
+  type: 'test'
+  ...
+# Subtest: transaction rollback leaves no half-saved task or audit
+ok 72 - transaction rollback leaves no half-saved task or audit
+  ---
+  duration_ms: 0.519054
+  type: 'test'
+  ...
+# Subtest: feedback cannot promise a retry when all attempts are consumed
+ok 73 - feedback cannot promise a retry when all attempts are consumed
+  ---
+  duration_ms: 2.848589
+  type: 'test'
+  ...
+# Subtest: students do not see drafts, and other teachers cannot enumerate assignments
+ok 74 - students do not see drafts, and other teachers cannot enumerate assignments
+  ---
+  duration_ms: 9.193816
+  type: 'test'
+  ...
+# Subtest: learner admission revocation and tampered enrollment audit block even reading own tasks
+ok 75 - learner admission revocation and tampered enrollment audit block even reading own tasks
+  ---
+  duration_ms: 5.642366
+  type: 'test'
+  ...
+# Subtest: different institution, unverified email and students cannot author or review
+ok 76 - different institution, unverified email and students cannot author or review
+  ---
+  duration_ms: 1.013476
+  type: 'test'
+  ...
+# Subtest: no student submission ever writes official SIS or exam results
+ok 77 - no student submission ever writes official SIS or exam results
+  ---
+  duration_ms: 2.296396
+  type: 'test'
+  ...
+# Subtest: resubmission rejects stale submission revision and tampered answer
+ok 78 - resubmission rejects stale submission revision and tampered answer
+  ---
+  duration_ms: 3.747367
+  type: 'test'
+  ...
+# Subtest: live Firebase identity and custom claims must match the bearer token
+ok 79 - live Firebase identity and custom claims must match the bearer token
+  ---
+  duration_ms: 0.268442
+  type: 'test'
+  ...
+# Subtest: V6.31 training feedback creates a private audit-backed student notice in the same transaction
+ok 80 - V6.31 training feedback creates a private audit-backed student notice in the same transaction
+  ---
+  duration_ms: 2.419735
+  type: 'test'
+  ...
+# Subtest: V6.31 failed feedback never creates a notification for an unsubmitted answer
+ok 81 - V6.31 failed feedback never creates a notification for an unsubmitted answer
+  ---
+  duration_ms: 1.039004
+  type: 'test'
+  ...
+# Subtest: V6.32 due date is derived as exact prior UTC day; impossible and blank dates denied
+ok 82 - V6.32 due date is derived as exact prior UTC day; impossible and blank dates denied
+  ---
+  duration_ms: 0.184036
+  type: 'test'
+  ...
+# Subtest: V6.32 student controls private reminder; unrelated roles and stale writes denied
+ok 83 - V6.32 student controls private reminder; unrelated roles and stale writes denied
+  ---
+  duration_ms: 9.480649
+  type: 'test'
+  ...
+# Subtest: V6.32 due tick creates exactly one audited, non-official private inbox notification
+ok 84 - V6.32 due tick creates exactly one audited, non-official private inbox notification
+  ---
+  duration_ms: 5.167211
+  type: 'test'
+  ...
+# Subtest: V6.32 scheduler skips delivered, disabled accounts, submitted homework and revoked enrolments
+ok 85 - V6.32 scheduler skips delivered, disabled accounts, submitted homework and revoked enrolments
+  ---
+  duration_ms: 7.144422
+  type: 'test'
+  ...
+# Subtest: V6.32 revoked published assignment, expired deadline or changed assignment cannot notify
+ok 86 - V6.32 revoked published assignment, expired deadline or changed assignment cannot notify
+  ---
+  duration_ms: 3.441729
+  type: 'test'
+  ...
+# Subtest: V6.32 forged subscription audit or altered stored binding blocks delivery
+ok 87 - V6.32 forged subscription audit or altered stored binding blocks delivery
+  ---
+  duration_ms: 6.507352
+  type: 'test'
+  ...
+# Subtest: V6.32 subscriber must be enrolled and no reminder after deadline or submitted work
+ok 88 - V6.32 subscriber must be enrolled and no reminder after deadline or submitted work
+  ---
+  duration_ms: 2.991102
+  type: 'test'
+  ...
+# Subtest: V6.32 scheduled query is bounded and suppresses duplicate results on rerun
+ok 89 - V6.32 scheduled query is bounded and suppresses duplicate results on rerun
+  ---
+  duration_ms: 15.606297
+  type: 'test'
+  ...
+# Subtest: V6.156 actual assignment submission creates exactly one wallet receipt and rolls back with evidence
+ok 90 - V6.156 actual assignment submission creates exactly one wallet receipt and rolls back with evidence
+  ---
+  duration_ms: 3.625167
+  type: 'test'
+  ...
+1..90
+# tests 90
+# suites 0
+# pass 90
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 584.682866

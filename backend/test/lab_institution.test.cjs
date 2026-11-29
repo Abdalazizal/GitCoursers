@@ -1,0 +1,12 @@
+const {test}=require('node:test');const a=require('node:assert/strict');const L=require('../functions/lab_institution_logic.cjs');
+const input={title:'مختبر',description:'تجربة',steps:['خطوة'],criteria:[{title:'صحة',points:60},{title:'شرح',points:40}],timeSeconds:1,attemptLimit:2};const lab=L.publish(L.design(input,'teacher'),'teacher');const sub=L.submit(lab,'student',{labId:'lab1',text:'حل'},0);
+test('seconds and rubric',()=>{a.equal(lab.timeSeconds,1);a.equal(lab.criteria.length,2);});
+test('invalid rubric',()=>a.throws(()=>L.design({...input,criteria:[{title:'x',points:99}]},'t')));
+test('owner only publish',()=>a.throws(()=>L.publish(lab,'other')));
+test('draft cannot receive',()=>a.throws(()=>L.submit(L.design(input,'t'),'s',{labId:'x',text:'x'},0)));
+test('attempt cap',()=>a.throws(()=>L.submit(lab,'s',{labId:'x',text:'x'},2)));
+test('submission cannot self grade',()=>a.equal(L.submit(lab,'s',{labId:'x',text:'x',score:100},0).state,'pending_review'));
+test('rubric grade',()=>a.equal(L.review(lab,sub,'teacher',{scores:[50,30],feedback:'جيد'}).score,80));
+test('overgrade rejected',()=>a.throws(()=>L.review(lab,sub,'teacher',{scores:[61,40],feedback:'x'})));
+test('outsider review rejected',()=>a.throws(()=>L.review(lab,sub,'other',{scores:[0,0],feedback:'x'})));
+test('duplicate review rejected',()=>a.throws(()=>L.review(lab,{...sub,state:'reviewed'},'teacher',{scores:[0,0],feedback:'x'})));

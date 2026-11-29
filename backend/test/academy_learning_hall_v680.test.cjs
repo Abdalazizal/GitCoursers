@@ -1,0 +1,12 @@
+'use strict';
+const {test}=require('node:test');const assert=require('node:assert/strict');const {randomBytes}=require('node:crypto');
+const {encryptChunk,decryptChunk,planQuota}=require('../functions/academy_learning_hall_offline_vault.cjs');
+const {fingerprint}=require('../functions/academy_learning_hall_offline_lease_logic.cjs');
+const context={uid:'student',institutionId:'school',cohortId:'cohort',lessonId:'lesson',assetId:'asset',assetSha256:'a'.repeat(64),enrollmentRecordId:'enrollment',epoch:1,activeEnrollment:true,published:true,offlineEnabled:true};
+const lease={issuedAtMs:1000,expiresAtMs:100000,fingerprint:fingerprint(context)};
+test('encrypted chunk round-trip with valid lease',()=>{const key=randomBytes(32),plain=Buffer.from('video payload');const record=encryptChunk(plain,{key,assetSha256:context.assetSha256,chunkIndex:0});assert.deepEqual(decryptChunk(record,{key,lease,context,nowMs:2000}),plain);});
+test('rejects altered ciphertext and AAD',()=>{const key=randomBytes(32),r=encryptChunk(Buffer.from('secret'),{key,assetSha256:context.assetSha256,chunkIndex:0});assert.throws(()=>decryptChunk({...r,chunkIndex:1},{key,lease,context,nowMs:2000}),/integrity/);assert.throws(()=>decryptChunk({...r,data:Buffer.from('altered').toString('base64')},{key,lease,context,nowMs:2000}),/integrity/);});
+test('rejects revoked, expired and disabled leases',()=>{const key=randomBytes(32),r=encryptChunk(Buffer.from('secret'),{key,assetSha256:context.assetSha256,chunkIndex:0});for(const opts of [{nowMs:100000,context},{nowMs:2000,context:{...context,epoch:2}},{nowMs:2000,context:{...context,offlineEnabled:false}}])assert.throws(()=>decryptChunk(r,{key,lease,...opts}),/lease_denied/);});
+test('quota evicts least recently used and honors pins',()=>assert.deepEqual(planQuota({entries:[{id:'a',bytes:40,lastAccessMs:1},{id:'b',bytes:40,lastAccessMs:2}],requestedBytes:30,quotaBytes:100,protectedIds:['a']}),{evict:['b'],remainingBytes:30}));
+test('quota fails closed when insufficient',()=>assert.throws(()=>planQuota({entries:[{id:'a',bytes:90,lastAccessMs:1}],requestedBytes:20,quotaBytes:100,protectedIds:['a']}),/insufficient/));
+test('invalid key and empty chunk rejected',()=>assert.throws(()=>encryptChunk(Buffer.alloc(0),{key:randomBytes(32),assetSha256:context.assetSha256,chunkIndex:0}),/invalid_offline_chunk/));

@@ -1,0 +1,29 @@
+{
+  "version": "4.30.0+130",
+  "base": "V4.29",
+  "removed_from_base": [],
+  "changed_existing": [
+    "lib/app/appearance.dart",
+    "lib/features/enterprise/enterprise_field_studio_screen.dart",
+    "lib/features/enterprise/enterprise_workbench_screen.dart",
+    "lib/features/home/home_module_screen.dart",
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/features/labs/lab_workspace_screen.dart",
+    "lib/features/learning/learning_graph_screen.dart",
+    "lib/features/projects/project_tracker_screen.dart",
+    "lib/features/workspace/cloud_sync_screen.dart",
+    "lib/features/workspace/media_studio.dart",
+    "pubspec.yaml"
+  ],
+  "new_files_before_audit": [
+    "test/v430_global_design_consistency_test.dart"
+  ],
+  "source_usage": {
+    "DropdownButton<": 0,
+    "DropdownButtonFormField<": 1,
+    "PopupMenuButton<": 37,
+    "AcademySelectField<": 104
+  },
+  "flutter_analyze": "not_run_sdk_unavailable",
+  "flutter_test": "not_run_sdk_unavailable"
+}

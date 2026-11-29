@@ -1,0 +1,89 @@
+{
+  "release": "6.12.0",
+  "environment": "synthetic accounts, transaction test store, application services",
+  "result": {
+    "examId": "reasoning_quiz",
+    "suggested": {
+      "choice": 3,
+      "truth": 0
+    },
+    "manual": [
+      "explanation"
+    ],
+    "beforeApproval": null,
+    "beforeClosing": {
+      "publishedPercent": 60,
+      "itemBreakdownVisible": false
+    },
+    "approvedBreakdown": {
+      "officialRevision": 3,
+      "items": [
+        {
+          "id": "choice",
+          "earned": 3,
+          "possible": 3
+        },
+        {
+          "id": "truth",
+          "earned": 0,
+          "possible": 2
+        },
+        {
+          "id": "explanation",
+          "earned": 3,
+          "possible": 5
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "arithmetic",
+          "earned": 3,
+          "possible": 5,
+          "questions": 2
+        },
+        {
+          "id": "reasoning",
+          "earned": 6,
+          "possible": 8,
+          "questions": 2
+        }
+      ]
+    },
+    "pendingAppealPercent": 60,
+    "updatedPercent": 80,
+    "updatedBreakdown": {
+      "officialRevision": 6,
+      "items": [
+        {
+          "id": "choice",
+          "earned": 3,
+          "possible": 3
+        },
+        {
+          "id": "truth",
+          "earned": 0,
+          "possible": 2
+        },
+        {
+          "id": "explanation",
+          "earned": 5,
+          "possible": 5
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "arithmetic",
+          "earned": 3,
+          "possible": 5,
+          "questions": 2
+        },
+        {
+          "id": "reasoning",
+          "earned": 8,
+          "possible": 8,
+          "questions": 2
+        }
+      ]
+    }
+  }
+}

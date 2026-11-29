@@ -1,0 +1,357 @@
+{
+  "version": "6.179.0+385",
+  "sourceSha256": "6b8f86bb2e25b5a8e57b49c0d1dabc70e039ffe2ac088c5d87577d758db7c5e3",
+  "files": {
+    "backend/functions/academy_report_delegation_callable.cjs": {
+      "before": "f5781bf2fb0466b63b7fbb0f1576fae39dc29ee0246ff5f6d7a2c268b1d573d8",
+      "after": "c15ad088e9030468d21080180bea91e3aaf2505ed6aefd9035a6c589fb8cee4e"
+    },
+    "backend/functions/academy_report_delegation_contract.cjs": {
+      "before": "e5c358fd4507ba3ebf93c118eb9a9aebeae449d96b6b1121793360158820abbb",
+      "after": "f5ecb7a4b903b43ab301e03a0f6eb1761bff2844bb8cbd650282ac6fd6cd1c14"
+    },
+    "backend/functions/academy_report_delegation_store.cjs": {
+      "before": "09eb5dfc4176cf3701f647bdb26dd390f3d79e3cd83ef87b6145be6eaad514d6",
+      "after": "21b05d38c4591710d9c6dbd920f814444353be61937619e211ff9ba918664d2f"
+    },
+    "backend/functions/index.cjs": {
+      "before": "dcbf5f6d67587e49693047ed5451927dfe369b0d547eafb344e64287068e0074",
+      "after": "f94eea5b11b361b30789f7fa2c4a09e04647381d87d65f40a82d505c4fdd58f4"
+    },
+    "lib/core/academy/academy_exam_desk_cloud.dart": {
+      "before": "21417fba8f8a7cceb57bf706a3fa897c9253aa2c7bbadb9a839e3d1cbe6dde7c",
+      "after": "700ff32be212666f3c626f3fa68200f47a0de2898ff8c6006231350b5f5eb4b5"
+    },
+    "lib/core/academy/academy_learning_directory_client.dart": {
+      "before": "6728c99a5900f43f1adb980fe614e63cc73895c88dc51595c91742f05aa40f50",
+      "after": "6aaa9bb4ef9180467522aaff7a59cc1f2dfb80db4f7daa8bafa10ba9ac738226"
+    },
+    "lib/core/academy/academy_official_results_cloud.dart": {
+      "before": "c0287521b70d31edf4b34579f2587b9324cb6b67ad2836e3f0acf489e9c1c132",
+      "after": "7ac298cd43060e786856918ce53f13cf44d5a656cdb6b397e3fc4e73221a81e9"
+    },
+    "lib/core/academy/academy_recommendation_student_cloud.dart": {
+      "before": "b54bb45d0d0f8a2ae5282f38c8c9ee0a3b0e92a9a68befc6dd85e85d14ab9a8a",
+      "after": "dbc617fb13b5b7744c1d3ed12453d6f75a2386e053ebc4a4128008f2601bc822"
+    },
+    "lib/core/academy/academy_recommendation_walk_cloud.dart": {
+      "before": "e4bb1565c4f3265d6e3756b8fe3affc082995cb53f8237701d4f0e8b8fab7f5a",
+      "after": "b59daa0c47297febd7464af699383be64d77e59747f4aed5e6ad3e2a3bc416ed"
+    },
+    "lib/core/academy/academy_report_archive.dart": {
+      "before": "8bc4bdc6a1636d7d08b5b8900f2676ec917e3fb2ee8a0757e051557a9ba073ae",
+      "after": "ac2bf3ab00877739f9746c9accc2632731409856c675ec224fafdf45c7617cc4"
+    },
+    "lib/core/academy/academy_report_archive_difference.dart": {
+      "before": "2e5d6346d81de579df5e81ce1c66619f2a084f93274757b7d1f5cb2223734ed6",
+      "after": "88d0822d9eb98a7bd03e8c4906901c075ccc464eaa23186e5aaad176bc8af02b"
+    },
+    "lib/core/academy/academy_verified_analytics_cloud.dart": {
+      "before": "a7bd87d2f1b59ee15b03b762ca07a9ae5c06c761b2c39614c8471a9405a5b214",
+      "after": "acf1c31c7e2b5537abce58cd92950513d6fa04f7444fd14ebaff2e8702ce7849"
+    },
+    "lib/core/academy/curriculum_workspace_sync.dart": {
+      "before": "4fd7a1b584e7400e67956fc771c7753e6a484ac7723221d1d77456e6eb75becd",
+      "after": "15701f57654e5a8b4b4f9eee7e5685ff6c3273715a46e26fb94481898c6b0cf4"
+    },
+    "lib/core/academy/learning_hall_playback_cloud.dart": {
+      "before": "0244f081f4a99194bbf49482b3271b84c546494810924c2ff0194ffde027dd6d",
+      "after": "9aa9704f625fb7bc8abd4d4d7f6d79fcafbcb88898ce806117e5bc0a3fa2da7d"
+    },
+    "lib/features/academy/academy_attendance_insights_screen.dart": {
+      "before": "6261e7eba63205129105512d8551f75125a347b4a6c5d67fac0b12f2d6a4839f",
+      "after": "966f81eaf83033b8e83d975f3cd8bb76923009ca5ee196e94b68a8336775bd7c"
+    },
+    "lib/features/academy/academy_attendance_screen.dart": {
+      "before": "5b97f906592ac612331e167daabd8429f43a97c7c498955e42c14adb648e1141",
+      "after": "2edf13641ec9e39834a98c1de3344c0a27364dcc3f82eb08e8437bed64f216c1"
+    },
+    "lib/features/academy/academy_calendar_connect_screen.dart": {
+      "before": "4a55461d1a7e388de3accb16581ee416036e6b8a7c79932675b2fa78da775130",
+      "after": "46dc862734a43371526968693c5d75856b53152151038395c5daff3a1bb04945"
+    },
+    "lib/features/academy/academy_cloud_governance_screen.dart": {
+      "before": "c600dac2ff9292803757aa66fe59977d03e7465c6b75acc66d1533e1789b8540",
+      "after": "e4b50178382026ccbf75baf2f3b4bbd8184c2a01dc5af06e14b4bb0b9048b3dc"
+    },
+    "lib/features/academy/academy_cohort_completion_report_screen.dart": {
+      "before": "50166a8213de916c39dfe7e3eb11df62980a4d4834b394985c0d3105feaad269",
+      "after": "44909ac1dbe6811d28f73e9763accdcdf009ec948fbf99016e50ae9d7bdbde87"
+    },
+    "lib/features/academy/academy_competencies_screen.dart": {
+      "before": "722a4e0957f4ec314c75a1a2d7aa0b9e723eada3e6eb2329d2021e2b516b527b",
+      "after": "32dc46eb6160163fad307184aad8879a31a1fd3d5d848d12d7d48bba3063d252"
+    },
+    "lib/features/academy/academy_competency_assessment_screen.dart": {
+      "before": "301d518a823da26c440d7c635eb3ab6f6eb31599e222db9cdf5918268f43dbce",
+      "after": "72f2b6f62e44a134ef221b165e4536a5e2832823f00fad32816c237709a4dbd9"
+    },
+    "lib/features/academy/academy_competency_cohort_rate_screen.dart": {
+      "before": "dc32f1881909cbbbde045c2965a71c10b0a95222874826631c99fa8011c41d65",
+      "after": "decc9990cc3cb2058106375e36af11646bbbc872bd97ae030c1aedd8cceef81f"
+    },
+    "lib/features/academy/academy_competency_evidence_screen.dart": {
+      "before": "2e1e44c8d6956754e128c113c8d5b4ceec6da97d1ee66ea2b858d2aa7882ce39",
+      "after": "d228787705760e741cb5a6be449886d45084bb7877d2f8289b0bd4bf3107aba0"
+    },
+    "lib/features/academy/academy_competency_history_screen.dart": {
+      "before": "2cf2e006a28eec9299971b00d3f496401b06fb6c2565a65222c95f0d86a343b4",
+      "after": "19fb3133697d23ec53e0a5fb13f4a91573f6f1643434f0e745262f1600eaa617"
+    },
+    "lib/features/academy/academy_completion_certificate_screen.dart": {
+      "before": "44544e3307a7e55bcb2f98711ee624869cda4d9af5eb00ca07275dca972dbe38",
+      "after": "f56799379be893cf13e7c3b281da6d02b92ef57f05f2e324b7890bf82b4535b8"
+    },
+    "lib/features/academy/academy_completion_review_queue_screen.dart": {
+      "before": "dfe666bbefda3e253c30bd989e47c1f2c8cfb4f91d18c5936bb653210d9da13a",
+      "after": "1ca26705ffd70cee7160524233ce1f0dc8921801a2d998a3cf3ebcf1984554e6"
+    },
+    "lib/features/academy/academy_course_directory_screen.dart": {
+      "before": "c52889b776920caac6579b3f4c7e00a6d7f69dc4e187e7e9dab4b5cccfc5844d",
+      "after": "fa84b80ea311dcde4466afb2004e39f8bc1ddb03061496efd4f6d3f2b60af3ae"
+    },
+    "lib/features/academy/academy_course_progress_screen.dart": {
+      "before": "aba67ad9d12dfc62c3c3a3ad15ae97116881b8b2178669739faff70d67d24d5c",
+      "after": "3775fd0f32201f51b556313c6fd9d673eebd406025102a5b8a53fac9a7b5f0c1"
+    },
+    "lib/features/academy/academy_criterion_insights_screen.dart": {
+      "before": "8cc0f6e97318bc8dbed4dd78b45dc4801b00eeb74c9cd66c76821fa9bab5a760",
+      "after": "f31155e768b8062ab573d38ea13f54e1d414ecc33a30bd2b3d885929a794b8fc"
+    },
+    "lib/features/academy/academy_cross_course_recommendation_screen.dart": {
+      "before": "e699997d969a61898e708965831dad20b1a9051750947ff5284866ac9b81ba20",
+      "after": "4792c9003aebf0b1d1ba76a6e1442e2d9641a5fb32573c0a75c5887eafa993ea"
+    },
+    "lib/features/academy/academy_daily_schedule_screen.dart": {
+      "before": "d3ec18b7bb6e9f343889f215cc2e7f291d353bd8be113102723a1e1cce6f0d41",
+      "after": "ae80a7adb474ce3e031e283be567fd5e9cd7247e8909cf6d25daa0de70eb9c96"
+    },
+    "lib/features/academy/academy_department_enterprise_screen.dart": {
+      "before": "3b28350bc0f1df1af8aab997d9996de479ce2600be96f3eaed79efa704ae71bf",
+      "after": "3ef0799223b8b9a62fdb8d15d13ddfd665ab2cde83433b6c9e39ddb012981c61"
+    },
+    "lib/features/academy/academy_learning_activity_screen.dart": {
+      "before": "cfcbcbfeb4a17a0b34478a020254f6cf3455e599c012349c291d2ca8d2f33150",
+      "after": "caecae251f10b609dc461e0fde68d2cc9f5366544190fa6c1e0f6da9d2b38eeb"
+    },
+    "lib/features/academy/academy_learning_completion_screen.dart": {
+      "before": "c2803d8b44586fb0307ff1be982dcf7172ab76cb05453ab3875a2516be11309c",
+      "after": "95ca9ea14a551d2e8b95e2ccb03c66ee38a1b1ee008864d29fbfe745471b2606"
+    },
+    "lib/features/academy/academy_learning_hall_assets_screen.dart": {
+      "before": "53ebcd8caca02f812d1316ee57f93d5560e47768a22cc2a3d64569efc1d50b1e",
+      "after": "ac79dc0e753d50da7aa5d670b194123ae3d335b7430ddcaf37e74fd8b2545a58"
+    },
+    "lib/features/academy/academy_learning_hall_journal_screen.dart": {
+      "before": "034974194de699fe53de0bf661f578b5ac412f046f18ada28be2b055fdaae1b7",
+      "after": "07a13c8d7bbbbf2a9f5aea416dfe4db80a96fc4305244d2b4d72c00bbb700883"
+    },
+    "lib/features/academy/academy_lesson_assets_screen.dart": {
+      "before": "d07e1b386fab030e3f00e0bfcd2598bbb5dbe2aaa61c23efcef8ad6f06db96f9",
+      "after": "8938a3d6f831975eafbd8337f9b03448ea9a65467123c3e643a0da600a7b14b9"
+    },
+    "lib/features/academy/academy_lesson_directory_screen.dart": {
+      "before": "967d18588936208e9eda2785c0fad4a42bae46bf7c93537527103a2cc86beb17",
+      "after": "603214104bac89c53a6a4c2361215abe1c364e94d46782ffa4196dca4376a863"
+    },
+    "lib/features/academy/academy_lesson_studio_screen.dart": {
+      "before": "92aa9cea8790bee51587e01e6f901c220c7b8136be1f53107f600554889b9975",
+      "after": "906cc81576f80c8ab7d425c911e7419991c167a96ff658c5e80af3ae48cd20bc"
+    },
+    "lib/features/academy/academy_participation_wallet_screen.dart": {
+      "before": "4dfef137079c189f018104a4689fae442a00ff47b13991a27f670937a77990a8",
+      "after": "2ad5ec6855799c715af8640197aa114518a310ab4358289efb0d0d3446aaddb2"
+    },
+    "lib/features/academy/academy_practice_quizzes_screen.dart": {
+      "before": "0bd09c30d675f2405ee949b469e381b00ce6b8856e67ee6edf900fdd158fabe3",
+      "after": "c4c3a1e27f89541badd01ba8687cc2cf00016d50e7b2f3717d573e34cbd204df"
+    },
+    "lib/features/academy/academy_prerequisites_screen.dart": {
+      "before": "dc06ebca03ce65005b753b048e0fa44416bc9d2053f62a52d12f75c6ae6c2502",
+      "after": "4278d5cf41377226d4f1894a4e310fb9782fc3c39066102e22efa91b01ada699"
+    },
+    "lib/features/academy/academy_program_admissions_screen.dart": {
+      "before": "14258d1f73a875d5061ceb860506ba19ac5b13ebc85fc5da8560996c69711ea7",
+      "after": "6d72158aa72731d7bce26e70419f8fe4e1eabe94db1cd7ae9abd39ab72aa208f"
+    },
+    "lib/features/academy/academy_recognition_screen.dart": {
+      "before": "55493f35b547b58a8d56ec87364a6cb697db0df6977dedada4a19a96c3d8ba8f",
+      "after": "d4103d084bc494d1c27e48d9a840cae313a39524ebc5743b04494c4b130cf16a"
+    },
+    "lib/features/academy/academy_training_assignments_screen.dart": {
+      "before": "c645f6cc0e51b1dfc0a4b131addb6604b07b320980bc32c5e3a9d46cbab862d2",
+      "after": "6cac8a6f66811f9d6b2fde83d8bacfcec10db9f2cd5b9427a890a1a6f5c09a23"
+    },
+    "lib/features/academy/academy_unit_availability_screen.dart": {
+      "before": "7f75b2014c0d4431ad02f572e9b0ffc2346b5dd97bd131979fe236d24d7d1df6",
+      "after": "cad04fee593e0fba8f8f138e36977811ae22b82888b3afb38a0ad836e13be0e9"
+    },
+    "lib/features/academy/academy_unit_cohort_rate_screen.dart": {
+      "before": "da68ee62a26f05b3fae2ddf25ea67449e9055b26535e6d034a759fdd133e21e9",
+      "after": "69fb9f2499603d9c68e500bd18c3b77f2e3eb7edc966f6bc7df69adc1f0c3904"
+    },
+    "lib/features/academy/academy_unit_lesson_transfers_screen.dart": {
+      "before": "f0ad05d25d247ec6f1113395b18480c479c204a04f770392c3da0dd49fc63951",
+      "after": "8d6532ed93eb97a5b0cbe425ace895b37d32779d7d2d4ade98e1faa26a93f03e"
+    },
+    "lib/features/academy/academy_unit_proof_screen.dart": {
+      "before": "f87a857a831b06d893cfb114da97554e9ba0a8bddb1916a2701a8261ae7e4d17",
+      "after": "882afed2008da0ee3e816583ea4917838512f3566225a762a2d012830416a6a9"
+    },
+    "lib/features/academy/academy_unit_report_screen.dart": {
+      "before": "bdbc101f3c2a6d492fe876c3855c057bc4185c75e4ff1ab1eedc7730b2a91daf",
+      "after": "e49a77974f7c1c52e642d6344aacb2114bfeef9ca6c237dbc517faf14943dd8e"
+    },
+    "lib/features/academy/academy_units_management_screen.dart": {
+      "before": "2a0b591715c7c1c5e0d820f0d8064dfba5cf6dbf99740adf96152b6fede1dcf3",
+      "after": "f5dcba158c6368fb5ed51c536f113ea8f462b8be1d685b2a405c78b35954955c"
+    },
+    "lib/features/academy/academy_week_control_screen.dart": {
+      "before": "f8b8deef2d6f3f104cbd397ccd48588d1dff7c3be1bf603e97a6487e4fdcb451",
+      "after": "2fb7d7e1125d65bcf33229914e8f591e10ca74c8fcec1844269ec277d499242d"
+    },
+    "lib/features/academy/assistant/assistant_cloud_client.dart": {
+      "before": "7fa00b5ec3cd12784d42505cadb3293b7cb1e68e59b9eb66ba89b7c77d8315b9",
+      "after": "6cbeeb539bcd8259b5bf40f70b33e7e2c210437336d1e78bf06270417c9e48e6"
+    },
+    "lib/features/academy/curriculum_import_center_screen.dart": {
+      "before": "8491ad5c2f06d8b20f6e558c9e9dfb74b8b3c855ee68c8503ea6a71aa89999bd",
+      "after": "6c4d690f831a064d008eec629c35c215ce415f1974b1c169a1285e45eaad3b22"
+    },
+    "lib/features/academy/inbox/learning_inbox_client.dart": {
+      "before": "9bff98c65bf39cc921700be42e84178f2028a60ffc94095b27d30b35bc044d9e",
+      "after": "8fd6c9d3b8003453bd92c95ba654e39c19059f0021807d197798224a4127f473"
+    },
+    "lib/features/academy/learning_hall_community_screen.dart": {
+      "before": "2441dc65e2d162aa57b0682dd643f85c07298d8deaa624d07250848db28c448e",
+      "after": "c70a52887029dcf272d27607d6f9b1721c6a090d74ad410ff91a55f34cd9cd6c"
+    },
+    "lib/features/academy/learning_hall_control_center_screen.dart": {
+      "before": "517b7eedffef36d6a69d16c690daf92e2008b2844850edbad7ac2cac02cd01fe",
+      "after": "61cfcef8f46d7b90fa9f623cee5225a313085f3cab9f5bee4b7ac18dfa27e159"
+    },
+    "lib/features/academy/learning_hall_insights_screen.dart": {
+      "before": "7df37e8f2e01bf9d9a1bf73128ff77674e4d409b89b2e7ce389214b9af317e32",
+      "after": "52287e4f00c6200ea78973ac4e4fcd89894b2b1d74745225777804589ced9439"
+    },
+    "lib/features/academy/learning_hall_student_rights_screen.dart": {
+      "before": "ceb93551379fdd87a25cb334407978f1a6a292cbd68897c12a2decfcd40a57df",
+      "after": "7faf87b93fa6dd4bdb0f98cd77fd388640c8d379192d364b876032f0c4640daa"
+    },
+    "lib/features/academy/lesson_video_panel.dart": {
+      "before": "08a83493fb1d5a27b65484613bebd81ce8312b1938d06ee29b8497bbfcbd6d81",
+      "after": "bff8e7ebe9578897761c35fdc0b3e4cf8ab95260eea4816d991a4683dbb634cb"
+    },
+    "lib/features/academy/widgets/academy_wallet_self_audit_panel.dart": {
+      "before": "5b80e4e6d0ce72a5b715ef5ffc64beed7ab26d8c7ecf6232f445825d117f3fd4",
+      "after": "e50e353addd1229336b193fe33440591fc11fbc2cf429ac329d2c826d81f5403"
+    },
+    "lib/features/academy/widgets/academy_wallet_verification_panel.dart": {
+      "before": "35c70046819ffce839045c7f4931434480bea3268766965b19d0b01c7edf439d",
+      "after": "807260d6ff9670108727357031192c83f495321d301819db2301eef2712c6eca"
+    },
+    "lib/features/administration/foundation_admin_screen.dart": {
+      "before": "deb45060d071409b70ab5b37d27858e01fc8c0058ab641089a94cd3f21156af4",
+      "after": "b7cdb852d27acc8749062bf806251e6b6b3a2cd203564555e4ad99c0e49efcb6"
+    },
+    "lib/features/administration/foundation_calendar_delivery_monitor_screen.dart": {
+      "before": "b1d06a8660347c91527503eb0e26a782f43fdf116132c795bbb09abe569d9e4c",
+      "after": "31959f4fc8b8f164488344b34e4a3708e123e3da5356f59472a4a03d186963e6"
+    },
+    "lib/features/administration/foundation_enterprise_report_screen.dart": {
+      "before": "a3b2115d52484cd037d389eaf2bd1e3ad7add94ed29e3937ae6e9e26812b551e",
+      "after": "2c9f5c14fc6d14616fe524724ba7f906d11bedefbe7eca8cd48d99a30b5e9be2"
+    },
+    "lib/features/administration/foundation_identity_screen.dart": {
+      "before": "d714f48c208743918ff71b75d131b8ae671f112960ecbd6f33d35ba98d982f36",
+      "after": "b44026c37f022162aee84f3d627e0e1ec821488785ab4a00c109556c0ad198da"
+    },
+    "lib/features/administration/foundation_incident_inbox_screen.dart": {
+      "before": "3e8f4591e855dde46d77f90b1a7f3a7654e6424842d5a8af3dfe2b081b105e77",
+      "after": "ca0c1c41b9a037c96d27296f0a5d5f3d23cfebb390b72023e32a6bdce3c2f634"
+    },
+    "lib/features/administration/foundation_incidents_screen.dart": {
+      "before": "57e51fa7a81ecf017d1f0d7ece1d926bf8b2f425776ebb7c2acca5c86be57268",
+      "after": "72ffb7565d6af297036857c59ca63018f0856053ce7a2bb576a1856f05c94208"
+    },
+    "lib/features/administration/foundation_institution_admin_session.dart": {
+      "before": "cd493708003dad2274a3ecb3e02f5537aedf1991d5666df4eabcc77bf29d53be",
+      "after": "ad2373d9154397972283bc57ac6763d829f8015fbccbd42bfb830c618fa54999"
+    },
+    "lib/features/administration/foundation_my_security_screen.dart": {
+      "before": "8940de73b7abd0606977f0ab8d37c4de67220e6a8518b7d8537407cd11ad27ee",
+      "after": "d272217c98a8664305f97747f7785251637cc2eec4610a33661e04c3c221bd7c"
+    },
+    "lib/features/administration/foundation_operations_console.dart": {
+      "before": "cab20b1536c6aed4312e4ee4150462e84e8fb7862a422a5930f4a15ba54e97a2",
+      "after": "6cb3e86ca7f742150c42bd18301a3f2471491f84021b1268bb6690317e276790"
+    },
+    "lib/features/administration/foundation_recognition_board_emergency_panel.dart": {
+      "before": "4cfc3a35bd3d3a4b159e9da951dd0137e61db159a86cc735a225ea4845bac0d7",
+      "after": "b0e1c944f411e2be69a57130dadb20988edce5960d1e963e4c89c7d2632e951e"
+    },
+    "lib/features/administration/foundation_recognition_catalog_screen.dart": {
+      "before": "abc2c60a6faa80c18ecf977ee47ccacda0d7b065dd35d262ef139e0035af2b61",
+      "after": "86702848eda8ea722fd5bb602a78869bf3ed002888e5665a7b37182b36a7d608"
+    },
+    "lib/features/administration/foundation_recognition_security_screen.dart": {
+      "before": "e52f874c7945f80515108a30c6df78dfe99d7fd91be614099447fdba6c9472c5",
+      "after": "0203f0fbbd867a8ce67a3dc304a60c08f4f2011e38749a6cc617bf563faba512"
+    },
+    "lib/features/administration/foundation_report_archive_screen.dart": {
+      "before": "db6faacdfadb82a0f9df784c44f69a169e64ef6070da603a11c1a562ec3d2cf1",
+      "after": "0d631b0ee1dfc0863ca08166834b5ed5beb420ac17f0b49944b3d7466c9d2b1e"
+    },
+    "lib/features/administration/foundation_report_delegation_screen.dart": {
+      "before": "53e03d62020f2f51d809f339bf2ff7f6c518befb1fbbb426a54e324881515a54",
+      "after": "57978d5f214d7fdb7e661cccb100b6a9adb5409f5cd8fa0c651a35c3823a31a4"
+    },
+    "lib/features/administration/foundation_wallet_reconciliation_screen.dart": {
+      "before": "2031cd750feca1714e7ad79c42ba074123eca87dd4981d3aa856d96bf90fba09",
+      "after": "30c134521d66b5efebdc576243dd3c6b627d5115b47d2404e1e46c728130cdd7"
+    },
+    "lib/features/knowledge/knowledge_studio_screen.dart": {
+      "before": "7981206357c0e616178ecd36a1134501938477e42b83868b75e02d1477c078e2",
+      "after": "6cfa82a41aacdf49d564999c15924a646179f71dfdb2c84d4c1036026ba9b5f1"
+    },
+    "lib/features/labs/institution_lab_screen.dart": {
+      "before": "942986c23cc98156f6f6c0d3c65e9b6ab3574cf64cd451351c220e1bcbba7b1a",
+      "after": "904747f5c389604bd960afe7675e97d2f189f1877313974086fd8228ec96a06d"
+    },
+    "pubspec.yaml": {
+      "before": "5b5e74567e884a1b1ddba30051412c019935fe9e5c4223d2589f0ff6ffc30789",
+      "after": "914754592d83e17a74735164c72be1e68ad6f3ec158f0e4b10c144aa5909799e"
+    }
+  },
+  "added": {
+    "backend/functions/academy_backfill_cleanup_callable.cjs": "eb9c50d8bf1dd57fa156c2cb01831cfd50c71a0719fe690dafc4a8e377a36233",
+    "backend/functions/academy_backfill_cleanup_contract.cjs": "fe4909d97ca15e319b16743c5b2d9be74b04de3efb1c16b44b3f7963ba6a3251",
+    "backend/functions/academy_backfill_cleanup_service.cjs": "e65f1663f2773f7b132e7011e200e05117492dc4bec4372ed6c2c964390214e9",
+    "backend/functions/academy_backfill_cleanup_store.cjs": "c6f7d2ab103ce7698f610950ace01b3e83b2e4384b37c8d051558387e78ef588",
+    "backend/functions/academy_delegated_report_archive.cjs": "9a9972f406e8629e79b8f418a232f86649d5c40c4847682b6792e6e6ad9d0f6b",
+    "backend/functions/academy_operations_health_callable.cjs": "16fae8c5f646bc516d0dd42fe253d6dcedd25ba3ca594fa93be1f4d934f93b64",
+    "backend/functions/academy_operations_health_catalog.cjs": "9a50cec8129f7eef9825d69cd2b3403f3a74ae9634be2c58c656b433c54c2de4",
+    "backend/functions/academy_operations_health_service.cjs": "1909ed5223c9f2d115e238cfbaaad58d4c1a4782a3317e0bb0e060710667176f",
+    "backend/functions/academy_report_delegation_directory.cjs": "1508878cb182589002e69de7560e780dea32a6d91b1c03bf074072629b4f1564",
+    "backend/functions/academy_report_delegation_history.cjs": "eadbb961fe254a68e19629c340cb3554e71709b41953c2a723881aeb2946be75",
+    "backend/test/academy_backfill_cleanup.test.cjs": "2907206fe8e7ec465f79f8091498ef6c4c2c7a7983bd1228d9d86e34b0340f2c",
+    "backend/test/academy_delegated_report_archive.test.cjs": "135c20327620ad8d155de32ca44fd2bc69a62b7d0155cb7416ff38531c039354",
+    "backend/test/academy_operations_health.test.cjs": "473fbeb3bff36c492fc0abb7a74d9f7c852ae4f329f174ae8a02259dad9dd553",
+    "backend/test/academy_report_delegation_registry.test.cjs": "308e45318c27cc630d19c0eafc9ef591027fc94fde878299313e919c303d0627",
+    "backend/test/academy_session_client_coverage.test.cjs": "2f05a49441eb4d8630c4a163292217f1cf07b8fb3efdca72118e74e3ab1b57ad",
+    "backend/test/helpers/administrative_registry_db.cjs": "5fc08c7708bafb597eeb9b8f0976743279202a64bde56be74daf4442c5166697",
+    "lib/core/academy/academy_backfill_cleanup_preview.dart": "9348a4c0dbc68bbccc56fd1aeac3001337bff403f03d652d40ba334a25c6f0df",
+    "lib/core/academy/academy_operations_health.dart": "26e92a87ca6f0281869d66ed19b3af8061c8a06e70f1977f662f91392699e9ad",
+    "lib/core/security/session_bound_callable.dart": "919836f960dbd784744886c8fae261aaa2f7ec04596af768d2fee55cc10a8858",
+    "lib/core/security/session_request_fence.dart": "f65242c1d7c96c6e082fbf737b53fe9b3d0d44afef357424ab031b4183303e29",
+    "lib/features/administration/foundation_backfill_cleanup_screen.dart": "213bd33b7bef91c6ff6ef313afecd250cc9261a8bba85e29f9fcab52b050f4c0",
+    "lib/features/administration/foundation_operations_health_screen.dart": "bbc43f4d35a6bc2375896138050ce9c8384e5cf302d861e332bb0a068bf7600f",
+    "lib/features/administration/foundation_report_delegation_directory_screen.dart": "4444f82dc6d7a6f2f2e25cde4467e1daa9c5c8ef919b1e1fbca49d93e9ab94d1",
+    "lib/features/administration/foundation_report_delegation_history_screen.dart": "ad642308b42371bcd9ed6a3310a8f40bf7b1f822afe1db8a89f1af4cf0c3d789",
+    "lib/features/administration/widgets/foundation_health_group_card.dart": "a160e77b7d03628cfb672530de532649494b7f2d040275dbe5d246d30bf9a601",
+    "test/v6179_backfill_cleanup_preview_test.dart": "6afa793bf7eda6159104aa4b7379f919569cf1954de264f4317d26dad702f6f6",
+    "test/v6179_operations_health_test.dart": "751c9f918a5b23890847e7097728e99fb8829ec646bb832138edf85500e4bdd7",
+    "test/v6179_session_fence_test.dart": "c506557ebc97f5f6c596519f6d6d68585f81328b4e0b95462352d5e1fd71aaae",
+    "tools/VERIFY_V6179_WINDOWS.ps1": "063a69759946bf680a14996cdc0d6191b67bfee08939f4cd95c64ade8b92c515"
+  }
+}

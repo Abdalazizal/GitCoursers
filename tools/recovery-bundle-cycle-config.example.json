@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "institutionId": "SCHOOL_ID",
+  "sourceProject": "your-firebase-project",
+  "bucket": "your-firebase-project.firebasestorage.app",
+  "workDirectory": "D:\\SHCA\\bundle-work",
+  "primaryDirectory": "D:\\SHCA\\bundle-primary",
+  "replicaDirectory": "E:\\SHCA\\bundle-replica",
+  "reportDirectory": "D:\\SHCA\\reports"
+}

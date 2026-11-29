@@ -1,0 +1,10 @@
+const test=require('node:test');const assert=require('node:assert/strict');const L=require('../functions/lab_institution_logic.cjs');const row={owner:'t',published:true,audience:['s']};
+test('legacy private',()=>assert.equal(L.audience({owner:'t',published:true},'s'),false));
+test('assigned student',()=>assert.equal(L.audience(row,'s'),true));
+test('outsider denied',()=>assert.throws(()=>L.requireAudience(row,'x'),/denied/));
+test('draft hidden',()=>assert.equal(L.audience({...row,published:false},'s'),false));
+test('owner access',()=>assert.equal(L.audience(row,'t'),true));
+test('assignment deduplicated',()=>assert.deepEqual(L.assignment(row,'t',['s','s']),['s']));
+test('assignment owner only',()=>assert.throws(()=>L.assignment(row,'s',[]),/denied/));
+test('invalid id',()=>assert.throws(()=>L.assignment(row,'t',['a/b']),/invalid/));
+test('revocation',()=>assert.equal(L.audience({...row,audience:[]},'s'),false));

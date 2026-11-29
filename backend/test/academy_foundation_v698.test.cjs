@@ -1,0 +1,15 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const L=require('../functions/academy_foundation_security_logic.cjs');
+const auth={uid:'user_123'};
+test('event feed requires authentication',()=>assert.throws(()=>L.validateEventPage({},null),/foundation_auth_required/));
+test('event feed defaults are bounded',()=>assert.deepEqual(L.validateEventPage({},auth),{uid:'user_123',limit:20,cursor:null}));
+test('event feed rejects oversized limit',()=>assert.throws(()=>L.validateEventPage({limit:51},auth),/invalid_event_limit/));
+test('event feed rejects extra fields',()=>assert.throws(()=>L.validateEventPage({uid:'other'},auth),/invalid_event_page/));
+test('event feed rejects invalid cursor',()=>assert.throws(()=>L.validateEventPage({cursor:'../../x'},auth),/invalid_event_cursor/));
+test('event feed accepts valid pagination',()=>assert.equal(L.validateEventPage({limit:5,cursor:'abc_01'},auth).cursor,'abc_01'));
+test('consent revision requires editable preference',()=>assert.throws(()=>L.validateConsentRevision({securityAlerts:true},auth),/invalid_consent_revision/));
+test('consent revision prevents disabling mandatory alerts',()=>assert.throws(()=>L.validateConsentRevision({securityAlerts:false,productAnalytics:true},auth),/foundation_security_alerts_required/));
+test('consent revision validates boolean values',()=>assert.throws(()=>L.validateConsentRevision({productAnalytics:'true'},auth),/invalid_preferences/));
+test('consent revision accepts valid consent',()=>assert.equal(L.validateConsentRevision({productAnalytics:false},auth).patch.productAnalytics,false));

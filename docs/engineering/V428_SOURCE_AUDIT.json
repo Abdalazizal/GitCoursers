@@ -1,0 +1,24 @@
+{
+  "base_version": "V4.27",
+  "target_version": "V4.28",
+  "source_files_modified": [
+    "lib/features/delivery/project_control_screen.dart",
+    "lib/features/home/learner_dashboard_screen.dart",
+    "lib/features/home/widgets/student_recent_activity.dart",
+    "lib/features/learning/content_links_screen.dart"
+  ],
+  "files_added": [
+    "test/v428_cross_screen_select_consistency_test.dart"
+  ],
+  "files_removed": [],
+  "flutter_sdk_available": false,
+  "flutter_analyze_executed": false,
+  "flutter_test_executed": false,
+  "scope": "project control, content links, recent activity, learner dashboard; global ThemeData already implemented",
+  "source_counts": {
+    "DropdownButton<": 18,
+    "DropdownButtonFormField<": 18,
+    "PopupMenuButton<": 37,
+    "AcademySelectField<": 69
+  }
+}

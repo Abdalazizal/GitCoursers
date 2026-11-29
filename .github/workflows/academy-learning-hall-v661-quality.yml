@@ -1,0 +1,23 @@
+name: Learning Hall V6.61 Quality
+on:
+  push:
+    paths:
+      - 'lib/core/academy/learning_hall_index.dart'
+      - 'lib/features/academy/lesson_reading_screen.dart'
+      - 'test/learning_hall_v661_test.dart'
+      - '.github/workflows/academy-learning-hall-v661-quality.yml'
+  workflow_dispatch:
+jobs:
+  flutter-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.44.6'
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib/core/academy/learning_hall_index.dart test/learning_hall_v661_test.dart
+      - run: flutter analyze lib/core/academy/learning_hall_index.dart lib/features/academy/lesson_reading_screen.dart test/learning_hall_v661_test.dart
+      - run: flutter test test/learning_hall_v661_test.dart

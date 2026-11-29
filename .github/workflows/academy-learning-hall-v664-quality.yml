@@ -1,0 +1,45 @@
+name: Learning Hall V6.64 quality gates
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'lib/features/academy/**'
+      - 'firestore.rules'
+      - 'pubspec.yaml'
+      - '.github/workflows/academy-learning-hall-v664-quality.yml'
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: backend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: backend/package-lock.json}
+      - run: npm ci
+      - run: npm run check:v664
+      - run: npm run test:v664
+      - run: npm test
+  firestore-rules:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: backend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: backend/package-lock.json}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - run: npm ci
+      - run: npx firebase emulators:exec --project demo-shca-hall-v664 --config ../firebase.json --only firestore 'npm run test:emulator:v664'
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, flutter-version: '3.44.6', cache: true}
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build web --release
+      # Android release build needs Android SDK / signing for distribution.
+      - run: flutter build apk --debug

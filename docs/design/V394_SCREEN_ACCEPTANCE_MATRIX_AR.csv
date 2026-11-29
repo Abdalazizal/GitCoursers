@@ -1,0 +1,11 @@
+﻿الصورة المرجعية,واجهة التطبيق,المكون الأساسي,المنجز في المصدر,ما يمنع الاعتماد النهائي,حالة الاعتماد
+01_home_mobile_reference.png,الرئيسية,home_screen.dart,شريط بحث على الويب، RTL وقائمة الهاتف والشعار والقوائم,لا توجد لقطة تطبيق فعلية للمقارنة,بانتظار اختبار Flutter وصورة تنفيذ
+02_student_mobile_reference.png,لوحة الطالب,learner_dashboard_screen.dart,مؤشرات ومخططات حقيقية وبطاقات تفاعلية وتكيّف مع تكبير الخط,فحص مرئي للاختصارات والمسافات,بانتظار اختبار Flutter وصورة تنفيذ
+03_admin_dashboard_reference.png,لوحة الإدارة,enterprise_workbench_screen.dart,ألوان الجداول وبطاقات المؤشرات والإجراءات الشاملة,تخطيط الإدارة النهائي غير مثبت بصرياً,بانتظار اختبار Flutter وصورة تنفيذ
+04_academy_curriculum_reference.png,الأكاديمية,curriculum_studio_screen.dart,رؤوس وهوية عامة مشتركة وقوائم عربية,تفاصيل شجرة المناهج تحتاج صور تشغيل,بانتظار اختبار Flutter وصورة تنفيذ
+05_learning_room_reference.png,قاعة التعلم,lesson_video_panel.dart,تشغيل/إيقاف/سحب/قفز 10 ثوان/سرعة/ملء الشاشة,اختبار التحكم على هاتف ومقطع حقيقي,بانتظار اختبار Flutter وصورة تنفيذ
+06_summaries_studio_reference.png,استوديو الملخصات,knowledge_editor_dialog.dart,محرر Markdown بأيقونات تنسيق ومعاينة ومسودات وواجهة هاتف كاملة,مراجعة التفاف شريط التحرير ومساحات الأعمدة,بانتظار اختبار Flutter وصورة تنفيذ
+07_laboratories_reference.png,المختبرات,lab_workspace_screen.dart,تنقل التبويبات وطوبولوجيا مرئية ومؤشرات,تجربة هاتف/تابلت/حاسوب مطلوبة,بانتظار اختبار Flutter وصورة تنفيذ
+08_exams_dashboard_reference.png,الاختبارات,assessment_insights_screen.dart,مخططات نتائج وفلاتر وإجراءات وتفاعل,مراجعة لوحة الامتحان لكل وضع مطلوب,بانتظار اختبار Flutter وصورة تنفيذ
+09_library_reference.png,المكتبة,library_studio_screen.dart,مخططات وبطاقات مواد وتبديل شبكة/قائمة محفوظ بعرض متجاوب,اختبار 320dp وعمليات التصفية,بانتظار اختبار Flutter وصورة تنفيذ
+10_ai_assistant_reference.png,المساعد الذكي المحلي,home_coach_screen.dart,رؤوس وبطاقات ومحادثة وملخصات فعلية,المساعد المحلي ليس نموذجاً توليدياً,بانتظار اختبار Flutter وصورة تنفيذ

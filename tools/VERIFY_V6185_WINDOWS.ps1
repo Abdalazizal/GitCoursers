@@ -1,0 +1,39 @@
+param([string]$ProjectRoot=(Split-Path -Parent $PSScriptRoot), [switch]$BuildApk, [switch]$RunDevice, [string]$DeviceId='')
+$ErrorActionPreference='Stop'
+$root=(Resolve-Path -LiteralPath $ProjectRoot).Path
+if (!(Test-Path -LiteralPath (Join-Path $root 'pubspec.yaml'))) { throw 'ProjectRoot must contain pubspec.yaml' }
+$flutter=(Get-Command flutter -ErrorAction Stop).Source
+$logDir=Join-Path $root ('delivery\verification_v6185_'+(Get-Date -Format 'yyyyMMdd_HHmmss'))
+New-Item -ItemType Directory -Path $logDir -Force | Out-Null
+$results=[System.Collections.Generic.List[object]]::new()
+function Invoke-Step([string]$Name,[string[]]$Arguments) {
+    Write-Host "=== $Name ===" -ForegroundColor Cyan
+    $log=Join-Path $logDir ($Name+'.log')
+    & $flutter @Arguments 2>&1 | Tee-Object -FilePath $log
+    $exitCode=$LASTEXITCODE
+    $results.Add([pscustomobject]@{step=$Name;exitCode=$exitCode;log=$log})
+    $results | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $logDir 'results.json')
+    if ($exitCode -ne 0) { throw "$Name failed (exit $exitCode); review $log" }
+}
+Push-Location $root
+try {
+    Invoke-Step 'flutter_version' @('--version')
+    Invoke-Step 'flutter_doctor' @('doctor','-v')
+    Invoke-Step 'flutter_pub_get' @('pub','get')
+    Invoke-Step 'flutter_analyze' @('analyze','--no-pub')
+    Invoke-Step 'flutter_session_fence' @('test','--no-pub','test/v6179_session_fence_test.dart')
+    Invoke-Step 'flutter_knowledge_sync' @('test','--no-pub','test/v6181_knowledge_preferences_sync_test.dart','test/v6181_knowledge_shared_revision_test.dart')
+    Invoke-Step 'flutter_knowledge_resolution' @('test','--no-pub','test/v6182_knowledge_preferences_resolution_test.dart','test/v6182_knowledge_local_preferences_batch_test.dart')
+    Invoke-Step 'flutter_v6183' @('test','--no-pub','test/v6183_workspace_restore_plan_test.dart','test/v6183_portable_policy_cipher_test.dart','test/v6183_cloud_backup_contract_test.dart','test/v6183_institution_theme_test.dart')
+    Invoke-Step 'flutter_v6184' @('test','--no-pub','test/v6184_batch_recovery_journal_test.dart','test/v6184_workspace_backup_cipher_test.dart','test/v6184_workspace_field_merge_test.dart')
+    Invoke-Step 'flutter_v6185' @('test','--no-pub','test/v6185_safe_csv_test.dart','test/v6185_knowledge_share_page_test.dart')
+    Invoke-Step 'flutter_test' @('test','--no-pub')
+    if ($BuildApk) { Invoke-Step 'apk_debug' @('build','apk','--debug','--no-pub') }
+    if ($RunDevice) {
+        if ([string]::IsNullOrWhiteSpace($DeviceId)) { throw 'RunDevice requires explicit -DeviceId (see flutter devices)' }
+        Invoke-Step 'flutter_devices' @('devices')
+        Invoke-Step 'flutter_run' @('run','--no-pub','-d',$DeviceId)
+    }
+    Write-Host "Verification logs: $logDir" -ForegroundColor Green
+    Write-Host 'A successful build alone is not a visual or Firebase production acceptance test.'
+} finally { Pop-Location }

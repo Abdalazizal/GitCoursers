@@ -1,0 +1,33 @@
+00:00 +0: loading test/progress_tracking_boundaries_test.dart
+00:00 +0: test/progress_tracking_boundaries_test.dart: stored lesson share accepts 50 and 100, and falls back to 80 outside the rule
+00:00 +1: test/progress_tracking_boundaries_test.dart: stored lesson share accepts 50 and 100, and falls back to 80 outside the rule
+00:00 +2: test/study_duration_display_test.dart: legacy minutes are supported
+00:00 +3: test/progress_tracking_boundaries_test.dart: a stored completion rule with an invalid minimum falls back to 90
+00:00 +4: test/progress_tracking_boundaries_test.dart: position rule is met exactly at the minimum and not one point below
+00:00 +5: test/progress_tracking_boundaries_test.dart: a position can only be saved for a lesson in progress and within 0 to 100
+00:00 +6: test/academy_department_operations_v599_test.dart: Five enterprise local planning modules have valid typed records and KPIs
+00:00 +7: test/academy_department_operations_v599_test.dart: rejects orphan departments, cross department owners, wrong schema and unknown fields
+00:00 +8: test/academy_department_operations_v599_test.dart: closing review needs corrective action; completing plan needs deliverables
+00:00 +9: test/academy_department_operations_v599_test.dart: resource quantity, room capacity and unavailable staff are enforced
+00:00 +10: test/academy_department_operations_v599_test.dart: teacher overlapping sessions are blocked even in different rooms
+00:00 +11: test/academy_department_operations_v599_test.dart: same room cannot be double-booked with different staff
+00:00 +12: test/academy_department_operations_v599_test.dart: staff planned weekly hours prevent overload across weekdays
+00:00 +13: test/academy_department_operations_v599_test.dart: archive fails with active staffing, succeeds when all operations resolved
+00:00 +14: test/academy_department_operations_v599_test.dart: local revisions restore one department and preserve another department
+00:00 +15: test/academy_department_operations_v599_test.dart: forged cross-department revisions and duplicate IDs are rejected
+00:00 +16: test/academy_department_operations_v599_test.dart: CSV neutralizes formulas; JSON explicitly excludes institutional proof
+00:00 +17: test/v487_student_dashboard_queue_test.dart: prioritizes overdue and urgent without changing stored records
+00:00 +18: test/v487_student_dashboard_queue_test.dart: prioritizes overdue and urgent without changing stored records
+00:00 +19: test/v487_student_dashboard_queue_test.dart: searches notes and excludes completed or invalid dates
+00:00 +20: test/v487_student_dashboard_queue_test.dart: supports today, overdue, week and all scopes
+00:00 +21: test/v487_student_dashboard_queue_test.dart: enforces display limit and does not mutate the input
+00:01 +22: test/exact_study_duration_test.dart: one second remains exact, legacy minutes still work
+00:01 +23: test/exact_study_duration_test.dart: study-plan validation accepts 1 second and reports exact seconds
+00:01 +24: test/exact_study_duration_test.dart: task times preserve sub-minute planned and actual seconds
+00:01 +25: test/progress_tracking_test.dart: track summary counts lessons under the track and shows the last lesson in progress
+00:01 +26: test/progress_tracking_test.dart: evidence lists completed lessons newest first, and unassigned counts lessons without a track
+00:01 +27: test/progress_tracking_test.dart: a lesson with an unmet prerequisite is locked, and a completed prerequisite unlocks it
+00:02 +28: test/v511_progress_tracking_insights_test.dart: reference dataset: completion, activity and time boundaries
+00:02 +29: test/v511_progress_tracking_insights_test.dart: orphan, duplicate and missing timestamp are visible
+00:02 +30: test/v511_progress_tracking_insights_test.dart: empty and invalid ranges
+00:02 +31: All tests passed!

@@ -1,0 +1,18 @@
+00:00 +0: loading test/official_system_order_screen_test.dart
+00:00 +0: test/official_system_order_screen_test.dart: an Arabic search finds and expands the matching subsystem
+00:00 +1: loading test/exam_result_feedback_test.dart
+00:04 +1: test/exam_result_feedback_test.dart: expanding a published grade shows each award and its mapped outcome
+00:04 +2: test/exam_result_feedback_test.dart: breakdown from a different result revision stays hidden
+00:04 +3: loading test/academy_exam_desk_screen_test.dart
+00:07 +3: test/academy_exam_desk_screen_test.dart: student resumes an attempt and submits the selected choice with its revision
+00:08 +4: test/academy_exam_desk_screen_test.dart: teacher stages two students under one exam and submits a single batch
+00:10 +5: test/academy_exam_desk_screen_test.dart: reviewer cannot act on another student after a failed lookup
+00:10 +6: test/academy_exam_desk_screen_test.dart: an appeal keeps its original official score visible while the remark is pending
+00:11 +7: test/academy_exam_desk_screen_test.dart: the initial marker reads the reason for return but cannot regrade an upheld appeal
+00:11 +8: test/academy_exam_desk_screen_test.dart: student opens an approved exam from a later directory page
+00:12 +9: test/academy_exam_desk_screen_test.dart: staff selects a submitted attempt without entering a UID
+00:12 +10: test/academy_exam_desk_screen_test.dart: an expired saved attempt remains visible and cannot be submitted at the end instant
+00:12 +11: test/academy_exam_desk_screen_test.dart: previews fill empty marks, preserve manual scores, and require consent for replacement
+00:14 +12: test/academy_exam_desk_screen_test.dart: legacy and mismatched suggestions keep recheck scores editable
+00:15 +13: test/academy_exam_desk_screen_test.dart: a delayed suggestion is discarded after the staff identity changes
+00:15 +14: All tests passed!

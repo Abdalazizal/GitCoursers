@@ -1,0 +1,63 @@
+name: Academy V6.62 learning hall institutional QA
+on:
+  push:
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'backend/**'
+      - 'firestore.rules'
+      - 'storage.rules'
+      - 'pubspec.yaml'
+      - '.github/workflows/academy-learning-hall-v662-quality.yml'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  node-and-journal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm run check && npm run postcheck && npm run check:v662 && npm test
+        working-directory: backend
+  private-security-emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+        working-directory: backend
+      - run: npx firebase emulators:exec --project demo-shca-hall-v662 --config ../firebase.json --only firestore "node --test integration/academy_learning_hall_rules_v662.emulator.cjs"
+        working-directory: backend
+  flutter-hall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test test/learning_hall_v661_test.dart
+      - run: flutter test test/learning_hall_v662_test.dart
+      - run: flutter test
+      - run: flutter build web --release

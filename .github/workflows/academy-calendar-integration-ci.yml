@@ -1,0 +1,73 @@
+name: Academy Calendar Integration CI
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - 'lib/**'
+      - 'test/**'
+      - 'pubspec.*'
+      - 'firestore.*'
+      - '.github/workflows/academy-calendar-integration-ci.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'lib/**'
+      - 'test/**'
+      - 'pubspec.*'
+      - 'firestore.*'
+      - '.github/workflows/academy-calendar-integration-ci.yml'
+permissions:
+  contents: read
+jobs:
+  backend-and-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install exact backend dependencies
+        run: npm ci
+        working-directory: backend
+      - name: Static backend checks
+        run: npm run check && npm run postcheck
+        working-directory: backend
+      - name: Unit, integration-mock, DST and retry tests
+        run: npm test
+        working-directory: backend
+      - name: Firestore and Storage emulator rule suite
+        run: npm run test:rules
+        working-directory: backend
+      - name: CPU-only synthetic benchmark (not production throughput)
+        run: npm run bench:calendar
+        working-directory: backend
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Dependencies
+        run: flutter pub get
+      - name: Analyze Flutter and Dart
+        run: flutter analyze
+      - name: Unit and widget tests
+        run: flutter test
+      - name: Web build
+        run: flutter build web --release
+      - name: Android APK compilation
+        run: flutter build apk --release

@@ -1,0 +1,78 @@
+{
+  "version": "6.168.0+374",
+  "source": "SHCA_V6167.zip",
+  "sourceSha256": "f1e0e1412ef914e6ec35ea6b97da30bf5a64354ab1b47f1e35825b9b13ff6262",
+  "files": {
+    "backend/functions/index.cjs": {
+      "before": "274b0802f0e1f8829d813cfbc534f2e10e64f622466adbafd0ef2b3900b37289",
+      "after": "289a5a1dd649349f6451da89941de143c4eb154fed72f66d3237577f97a5984a"
+    },
+    "backend/test/academy_course_progress.test.cjs": {
+      "before": "d2aa9cba02d4897087ed9f9a93f5882c94bf17861f6dd6cf861a9dfee8543245",
+      "after": "30ed1f3936575b336320249aad8d01fc5444cbd73a4e7fb80a83dca2f82139ff"
+    },
+    "firestore.indexes.json": {
+      "before": "ffb064382efb7167afd8d4c12db165a9e1773bdd62fb0e893753b9778253bca1",
+      "after": "e9d1c0b1eae7ba47a3b4ede1748b9774c9219f5d6c294be36fa5f7046844791d"
+    },
+    "firestore.rules": {
+      "before": "5d4a7474088f276cdbe062ecd3471e58e5d90d7f34f5bf0b6fac3040216cfb2b",
+      "after": "6c3d03a4ad0434ce82b5b499cb1297c2bed5c939074f14deff76acda4bfca535"
+    },
+    "lib/features/academy/academy_cross_course_recommendation_screen.dart": {
+      "before": "d673ff55407f7d93c253f9991b3118ab9e94112872a96c5dd5d120386834bd64",
+      "after": "8cb94c5ee8b7592bdd314ba9548d96b18f0e96db16078bca721a81973cc53c79"
+    },
+    "lib/features/administration/foundation_enterprise_report_screen.dart": {
+      "before": "e1ce8df49de107e5a4bb57338311fe5c2392998abf3a4fab26b7f89ecdf66781",
+      "after": "7d94f074e675d78d53662166cda4baa263c233fd6e7bc46a4ae83901e00c8c5d"
+    },
+    "pubspec.yaml": {
+      "before": "f4739cf1477613e32b7bf02f71db09c3a883865c94385f3d88161b7b74a119c4",
+      "after": "794932a4e0539aa844b55f87e4092ba10874ebe7039656f9ef75146f09b816ed"
+    }
+  },
+  "added": {
+    "backend/functions/academy_discovery_callable.cjs": "5e1e95c75ece9793aa388f4676473cb98c596f9230fb245a83a9fd52f9d3ca5d",
+    "backend/functions/academy_discovery_catalog.cjs": "0ca380ce86433ccec7623b6447accf0f40bdc2f79991e4fae74fffc7b981bba0",
+    "backend/functions/academy_discovery_contract.cjs": "6dbc182700e36076d9de0b8ea662ca4d7503250e24041e60d5f2b9dd0cbaff39",
+    "backend/functions/academy_discovery_enrollment.cjs": "5040747477e91df6183fa8f13e9071591bb0a257fb7007733fcbad3c301462c8",
+    "backend/functions/academy_discovery_service.cjs": "f5708c69f03393569e8e7361a7545fecae00fe7d4f7e63e8592862403e65a901",
+    "backend/functions/academy_report_archive_callable.cjs": "12a2d3e0e673e2a767226fbaa8e602f5ef9262232ecee8514c0505a089b8f17c",
+    "backend/functions/academy_report_archive_compare.cjs": "080693444078a2b9e135ff52b7daae3cf3442b69d62bc551f8350561df452e70",
+    "backend/functions/academy_report_archive_contract.cjs": "c6f6d056df73928fe2a304a96336429972295a9b0b010b2ebc12b51cec6ee607",
+    "backend/functions/academy_report_archive_service.cjs": "ce02850348affc11d1a5be2e860a3d4c0ec48cf8aecf7da14a2b47cb7b7ebd7f",
+    "backend/functions/academy_report_archive_store.cjs": "f1899981b81c9c05e7ab46d4444d237bfbb830509ba344a7646b0ae03a57d943",
+    "backend/test/academy_discovery_contract.test.cjs": "f873c1423198139a31d272a79dada0c818554a28169c9d4bf93bba50047996ee",
+    "backend/test/academy_discovery_service.test.cjs": "d1caea642ede24ecd3bf800c177178b6a12d59c06b19daabc225e25ab10cbe3e",
+    "backend/test/academy_report_archive_compare.test.cjs": "36ded017ee6566b7a6900131c713a57c87d47ab4aab625611f0de883ef9c90b5",
+    "backend/test/academy_report_archive_contract.test.cjs": "ebac7395938fdf58d6d342e5fbccc96d2d329c0691f51ad18e6898ccc8aa35c3",
+    "backend/test/academy_report_archive_store.test.cjs": "16d029f63fbc10558aeebd0036cc6d23a78e1a4dbe4dc15168932fd7c981ce31",
+    "backend/test/helpers/report_archive_fixture.cjs": "a373d9e4272bdf010958e69fae388a8f1a0a4474de1b5c19d4ce87ca3b83e194",
+    "lib/core/academy/academy_learning_directory.dart": "3c445cc4822ad54be4863acdd2e5be7a4d88d727bc15731dad55445ac46126fa",
+    "lib/core/academy/academy_learning_directory_client.dart": "6728c99a5900f43f1adb980fe614e63cc73895c88dc51595c91742f05aa40f50",
+    "lib/core/academy/academy_report_archive.dart": "8bc4bdc6a1636d7d08b5b8900f2676ec917e3fb2ee8a0757e051557a9ba073ae",
+    "lib/core/academy/academy_report_archive_difference.dart": "2e5d6346d81de579df5e81ce1c66619f2a084f93274757b7d1f5cb2223734ed6",
+    "lib/features/academy/academy_learning_directory_screen.dart": "1decc495e41fc0f19e19b4d4a2e56253a7cac602daa8a4ff39e1d6d597c6e13b",
+    "lib/features/academy/widgets/academy_directory_page_list.dart": "e808a6ab83513a1a0b84343852048ca0b12110b197e7eddcb6fc15a7190cac49",
+    "lib/features/administration/foundation_report_archive_screen.dart": "c05dc4a1c381862fdf8d1c8a16ed2b67041b337884651f0cd476a26ff8b7c019",
+    "lib/features/administration/widgets/foundation_report_archive_difference_panel.dart": "5bb69b419f3619c846a21ca6496b192f779813693de06aa4c193be44b28f3f3a",
+    "test/v6168_learning_directory_test.dart": "ff7bd9f385c6ca5ea5f1df0a023921ed0259147279310464f2434bc5d887fcf3",
+    "test/v6168_report_archive_test.dart": "106b255853d0d5757623f05459a3f13f30e561c8bd7c69e5077678e5f056de5f",
+    "V6_168_ENGINEERING_REPORT_AR.md": "1ef11d43d3e75b3704e7fc16ab0bd5cb69fdb36d3415af41d658a89f402e72f4",
+    "docs/merge_history/v6168_replaced_originals.zip": "f0d7d11758c6e856468808e1311872ee0477a545e9cf1fd8225b639ebc60baa9",
+    "docs/verification/v6_168/v6168_full_tests.log": "9a5f8e933986083e0676caffb8e0d7fe0e0ef1d5bb4d3e2984b2c5ccc296ce03",
+    "docs/verification/v6_168/v6168_focused_tests.log": "804dee2936daa967d2b12e86eabca7cbc83cbb2543f8749b12d8fc317fa310ec",
+    "docs/verification/v6_168/v6168_backend_check.log": "5d43b6de31a60f049d406f9df7c22f789963614c23e143454f8db3e126fdbdd6"
+  },
+  "removed": [],
+  "tests": {
+    "passed": 1744,
+    "failed": 0,
+    "focused": 37,
+    "syntaxFiles": 312,
+    "dartTestsWrittenNotRun": 3
+  },
+  "flutterVerified": false,
+  "firebaseVerified": false
+}

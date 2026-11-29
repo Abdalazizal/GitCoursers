@@ -1,0 +1,101 @@
+{
+  "release": "6.154.0+360",
+  "base": "Smart_Horizons_V6_153_Unified_Full_Source.zip",
+  "base_sha256": "0d69b8768a07a71688ef23448b0fac7b71d263a20f73574d835738bc27a62c7c",
+  "base_files": 4828,
+  "removed": [],
+  "modified": [
+    {
+      "path": "backend/functions/academy_course_progress_logic.cjs",
+      "before_sha256": "d373c1d07028040138c0649eb85205c8e3037456a203d3f8d41048f37c36bfa7",
+      "after_sha256": "6d4de2dfa8241f10761e5b60b7c08c30ac3a3e53ce23d5c0dd3c6249bd763246"
+    },
+    {
+      "path": "backend/functions/academy_foundation_backup.cjs",
+      "before_sha256": "c127ee807b033db0f36ff7cf0a276d41c5a73c6fe04c48cbefc3d2df6c5e58f5",
+      "after_sha256": "ca8887fb98fbb46f1eccce08cf9a4397f4e22c6bef9e6b0840d1af0305b0abf1"
+    },
+    {
+      "path": "backend/functions/academy_foundation_backup_logic.cjs",
+      "before_sha256": "4a54dc07a0a27c5a8cbeecdaa82b2045d55ad28f64f6bd388ecd733fbadd7d6f",
+      "after_sha256": "df58fb68e61fd10c003b1494b10f7f0b175fa0277482770b83d7894558dccc7e"
+    },
+    {
+      "path": "backend/functions/academy_foundation_backup_transaction.cjs",
+      "before_sha256": "cf236e3fce7fd83e822964a5e35e1c730b2b3e8f0e2c2d08bd93f6a9a2d07ff2",
+      "after_sha256": "d510c4c45405c7a7bb79cdd8994e089fc28af447e55842b5acb8deb4961ee994"
+    },
+    {
+      "path": "backend/functions/academy_foundation_incident_logic.cjs",
+      "before_sha256": "4cd416200e2d66526533c3d8601e83933bd556dedde1ed5b75993e53a53e5c53",
+      "after_sha256": "da944e679adac4e4ca48775db696e9a56bb6d510c3a12c04a5c0b92c25f782b8"
+    },
+    {
+      "path": "backend/functions/academy_foundation_incident_transaction.cjs",
+      "before_sha256": "e036c5bafc4f6ff0ed318392067f703e3b0a79a3ef89e957aea4ef63b2af99fc",
+      "after_sha256": "7ccb94d25ddb0fb8f02dc00c9471488a7ae67c5b4cc8a322fe78d6e47bfb9f6b"
+    },
+    {
+      "path": "backend/functions/academy_foundation_operations.cjs",
+      "before_sha256": "f8d037f0933c021cd56c2112f752c6a409024c96b53af7c320e76ec8bcba8f2b",
+      "after_sha256": "9514aa1fb8e05c73da7951e155ac7b61316643160913b659be152344f3c18d40"
+    },
+    {
+      "path": "lib/core/academy/academy_course_progress_cloud.dart",
+      "before_sha256": "20b08ee2492c49fc706078bbe5515190ee94adf9f8d66ca7a7f88055ae6fcaca",
+      "after_sha256": "d6e92e61043f8d02ced0de28f0c6b5ff42bef27bfb38275a548a96125e460058"
+    },
+    {
+      "path": "lib/features/academy/academy_course_progress_screen.dart",
+      "before_sha256": "dfa346c58df08ff90a095dab3046c35054c9cf044f6d35b528d57c7dc409bf0e",
+      "after_sha256": "4dc141875a39c425901ffec8213120680417738d3cfb6ba3f15cddef781d142b"
+    },
+    {
+      "path": "lib/features/administration/foundation_incidents_screen.dart",
+      "before_sha256": "204068c01523fa6291702c0f291bf2c26c7048f88724bd843c7ebea158664c2a",
+      "after_sha256": "4b41623133499f8149d41d66653e497bb181c9787f83ed98e76037758085c2a4"
+    },
+    {
+      "path": "lib/features/administration/foundation_operations_console.dart",
+      "before_sha256": "298926ea8508b94ffd54b257575fdb067331ed2641593c69874fe24573296e4b",
+      "after_sha256": "768a2e4ecdfc0efddf90792d6be22d7b2f285e4eafbd071aece9648b79f382a0"
+    },
+    {
+      "path": "pubspec.yaml",
+      "before_sha256": "f1063fd5761b45c815d15d60f10ec5779213808444ff473fe1c4f6f8c881b9e1",
+      "after_sha256": "a5043c07e016b3318788b17bc507a844c95b624f5ac0d95f05071b14c1c3f299"
+    },
+    {
+      "path": "test/v628_course_progress_contract_test.dart",
+      "before_sha256": "878e23fa0e46ce0dd9570727b9b22940f2f0bad3d13a42bdcec7928071caf491",
+      "after_sha256": "b8986b3e19ad74e7734d495be2af0466161b9686cf090d311ddabde894b6bba3"
+    }
+  ],
+  "added": [
+    "backend/functions/academy_foundation_auto_escalation.cjs",
+    "backend/functions/academy_foundation_governance_policy.cjs",
+    "backend/test/phase_9_10_v6154.test.cjs",
+    "docs/merge_history/v6154_replaced_originals.zip",
+    "docs/merge_history/v6154_manifest.json",
+    "V6_154_ENGINEERING_REPORT_AR.md",
+    "docs/verification/v6_154/backend_tests.log",
+    "docs/verification/v6_154/backend_check.log"
+  ],
+  "unchanged_files": 4815,
+  "backup": "docs/merge_history/v6154_replaced_originals.zip",
+  "tests": {
+    "passed": 1538,
+    "failed": 0,
+    "skipped": 0,
+    "new": 10,
+    "log": "docs/verification/v6_154/backend_tests.log"
+  },
+  "syntax": {
+    "files": 264,
+    "failed": 0,
+    "log": "docs/verification/v6_154/backend_check.log"
+  },
+  "flutter_test_executed": false,
+  "firebase_emulator_executed": false,
+  "apk_built": false
+}

@@ -1,0 +1,117 @@
+--- a/smart_horizons_academy/lib/core/learning/home_overview.dart
++++ b/smart_horizons_academy/lib/core/learning/home_overview.dart
+@@ -1,5 +1,17 @@
+ /// Read-only snapshot for the learner's home dashboard.
+ class HomeOverview {
++  /// Accept only real calendar dates; DateTime.parse may normalize overflow days.
++  static DateTime? _dateOnly(Object? value) {
++    if (value is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)) {
++      return null;
++    }
++    final parsed = DateTime.tryParse(value);
++    if (parsed == null || parsed.toIso8601String().substring(0, 10) != value) {
++      return null;
++    }
++    return DateTime(parsed.year, parsed.month, parsed.day);
++  }
++
+   static Map<String, int> summary({
+     required List<Map<String, dynamic>> nodes,
+     required List<Map<String, dynamic>> progress,
+@@ -8,14 +20,16 @@
+     DateTime? now,
+   }) {
+     final date = now ?? DateTime.now();
+-    final today = '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
++    final today = DateTime(date.year, date.month, date.day);
+     final nodeIds = nodes.map((e) => e['id']?.toString()).toSet();
+     final completedIds = progress.where((e) => e['status'] == 2)
+         .map((e) => e['id']?.toString()).where(nodeIds.contains).toSet();
+     final completedTasks = plan.where((e) => e['done'] == true).length;
+-    final overdue = plan.where((e) => e['done'] != true &&
+-        e['date'] is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(e['date'] as String) &&
+-        (e['date'] as String).compareTo(today) < 0).length;
++    final overdue = plan.where((e) {
++      if (e['done'] == true) return false;
++      final due = _dateOnly(e['date']);
++      return due != null && due.isBefore(today);
++    }).length;
+     return {
+       'lessons': nodes.length,
+       'lessonsDone': completedIds.length,
+--- a/smart_horizons_academy/lib/core/learning/dashboard_activity.dart
++++ b/smart_horizons_academy/lib/core/learning/dashboard_activity.dart
+@@ -2,6 +2,17 @@
+ class DashboardActivity {
+   static DateTime _day(DateTime value) => DateTime(value.year, value.month, value.day);
+ 
++  static DateTime? _dateOnly(Object? value) {
++    if (value is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)) {
++      return null;
++    }
++    final parsed = DateTime.tryParse(value);
++    if (parsed == null || parsed.toIso8601String().substring(0, 10) != value) {
++      return null;
++    }
++    return _day(parsed);
++  }
++
+   /// Completion counts use recorded completion timestamps, not scheduled dates.
+   static List<int> completionsThisWeek(List<Map<String, dynamic>> plan, {DateTime? now}) {
+     final today = _day(now ?? DateTime.now());
+@@ -23,8 +34,8 @@
+     final today = _day(now ?? DateTime.now());
+     final tasks = plan.where((row) {
+       if (row['done'] == true) return false;
+-      final date = DateTime.tryParse(row['date']?.toString() ?? '');
+-      return date != null && !_day(date).isBefore(today);
++      final date = _dateOnly(row['date']);
++      return date != null && !date.isBefore(today);
+     }).map((row) => Map<String, dynamic>.from(row)).toList();
+     tasks.sort((a, b) => a['date'].toString().compareTo(b['date'].toString()));
+     return tasks.take(limit < 0 ? 0 : limit).toList();
+--- a/smart_horizons_academy/test/home_overview_test.dart
++++ b/smart_horizons_academy/test/home_overview_test.dart
+@@ -10,12 +10,14 @@
+         {'date': '2026-01-01', 'done': false},
+         {'date': '2026-01-01', 'done': true},
+         {'date': '2026-12-01', 'done': false},
++        {'date': '2026-02-31', 'done': false},
++        {'date': '2026-00-10', 'done': false},
+       ],
+       assessments: [{}], now: DateTime(2026, 11, 13),
+     );
+     expect(result['lessonsDone'], 1);
+     expect(result['tasksDone'], 1);
+-    expect(result['overdue'], 1);
++    expect(result['overdue'], 1, reason: 'invalid calendar dates must not be counted');
+     expect(result['assessments'], 1);
+   });
+ 
+--- a/smart_horizons_academy/test/dashboard_activity_test.dart
++++ b/smart_horizons_academy/test/dashboard_activity_test.dart
+@@ -21,9 +21,12 @@
+       {'id': 'today', 'date': '2026-11-13', 'done': false},
+       {'id': 'done', 'date': '2026-11-14', 'done': true},
+       {'id': 'bad', 'date': 'bad', 'done': false},
++      {'id': 'overflow', 'date': '2026-02-31', 'done': false},
+     ];
+     expect(DashboardActivity.upcoming(rows, now: DateTime(2026, 11, 13))
+         .map((e) => e['id']).toList(), ['today', 'later']);
++    expect(DashboardActivity.upcoming(rows, now: DateTime(2026, 11, 13))
++        .any((e) => e['id'] == 'overflow'), isFalse);
+     expect(DashboardActivity.ratio(2, 4), 0.5);
+     expect(DashboardActivity.ratio(0, 0), 0);
+   });
+--- a/smart_horizons_academy/CHANGELOG_AR.md
++++ b/smart_horizons_academy/CHANGELOG_AR.md
+@@ -56,3 +56,9 @@
+ - حراسة استعادة نسخ مخططات أحدث، وروابط ويب صريحة وآمنة للرئيسية وفروعها الثمانية.
+ - ستة اختبارات Dart/Widget جديدة (غير منفذة بدون Flutter SDK)، مخططات ورسومات SVG وDOT قابلة للتعديل، ومصفوفة تتبع 134+6.
+ - الرقم في pubspec بقي V3.64.0+64 حتى إثبات اختبارات القبول على Android/Chrome.
++
++## متابعة V3.82 — تشديد صحة مؤشرات لوحة الطالب
++- منع احتساب مواعيد غير صحيحة تقويمياً (مثل 31 فبراير) ضمن المهام المتأخرة أو القادمة.
++- توحيد تحقق التاريخ اليومي بين ملخص لوحة الطالب وقائمة المهام القادمة، مع الحفاظ على البيانات المخزنة كما هي.
++- إضافة حالات اختبار تغطي التواريخ المتجاوزة وغير الصالحة.
++- هذه متابعة مصدرية صغيرة ضمن النظام `section_01_item_01`؛ لا تعني اعتماد النظام أو الدفعة الأولى. لم تُشغّل اختبارات Dart لغياب Flutter/Dart SDK.

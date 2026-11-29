@@ -1,0 +1,74 @@
+{
+  "version": "6.167.0+373",
+  "source": "SHCA_V6166.zip",
+  "sourceSha256": "a835ff939c1d05a74693884e196dcfc35e3ed04d914530eebc57a76eff544b77",
+  "files": {
+    "backend/functions/index.cjs": {
+      "before": "fc7365467167c887b31b3e9a8684fcb3c93bcf10e09544c4d14f5b8be9662908",
+      "after": "274b0802f0e1f8829d813cfbc534f2e10e64f622466adbafd0ef2b3900b37289"
+    },
+    "backend/test/academy_course_progress.test.cjs": {
+      "before": "e8a80b0979f39cb7751f25a7ed0c8318b1be2feb1e6fbacfe3f8cb9c61b39d0a",
+      "after": "d2aa9cba02d4897087ed9f9a93f5882c94bf17861f6dd6cf861a9dfee8543245"
+    },
+    "firestore.indexes.json": {
+      "before": "e623d1a0f49442bdd5de1b2cb26125a62b71b56b76e596dead0ca66cd7371936",
+      "after": "ffb064382efb7167afd8d4c12db165a9e1773bdd62fb0e893753b9778253bca1"
+    },
+    "lib/features/academy/academy_course_progress_screen.dart": {
+      "before": "ef0e5b5c00a713f03c6d58ab06a8e043d0a765cb69bbcb2a3b169a9bcecaac15",
+      "after": "7207b705d9809fdd70836fae6245874cc0dc1b6c87c890600267ca2c1f42ee5a"
+    },
+    "lib/features/administration/foundation_operations_console.dart": {
+      "before": "2312d2820e1c2d9f38770dada2305b5eab1ca931ed09a359f8e3707cdac881a1",
+      "after": "d83898ee3a4772355fba46deb14876f3e9c5f4c9425dbee7f5ca3772e32b7cb7"
+    },
+    "pubspec.yaml": {
+      "before": "ba91ad6753e71f14a4bf69b08fc75bcbbe2c40734a99384e4820b17d772f4fa8",
+      "after": "f4739cf1477613e32b7bf02f71db09c3a883865c94385f3d88161b7b74a119c4"
+    }
+  },
+  "added": {
+    "backend/functions/academy_cross_course_recommendation_callable.cjs": "33bb5d2b57d2e4eef0cf6f0c1092cf24836e473a8ac30e0a2e8c53da6f1e3f4f",
+    "backend/functions/academy_cross_course_recommendation_logic.cjs": "2ba1c2e48484fcf8aa7d39da562783bfe03e4e662a2d3a3795f73a8461f24ea5",
+    "backend/functions/academy_cross_course_recommendation_service.cjs": "4c89bb20e2874fe476f4ff8233628b3f549f469077f03153e6e42f6a98cbea22",
+    "backend/functions/academy_enterprise_report_approvals.cjs": "2d9e9725143ebd7f3b5b2c3940dfbc834dec73c903b7a5b5e14e818f971161fd",
+    "backend/functions/academy_enterprise_report_backfill.cjs": "53e91fe55d4446e9d8ad3e524de191b3c5be9381302d03c5cc03f13092a8f8a7",
+    "backend/functions/academy_enterprise_report_callable.cjs": "b3a9e72ddbd5bc4bf3153c1d228f956736f3e5e4cb2797fdf77a28b0b4b85f63",
+    "backend/functions/academy_enterprise_report_certificates.cjs": "9998299933318441528a3a77255a681859b17224222415367cddeadda770702a",
+    "backend/functions/academy_enterprise_report_jobs.cjs": "57f91a7b7de30a38ffebf0c3570f137b0791349d702cf7ce8a89b0daa123edf1",
+    "backend/functions/academy_enterprise_report_query.cjs": "c9a0ba6331682779e5d7fc0e1f2255a5c7bffff84af0a61637a1c24bc961f7d5",
+    "backend/functions/academy_enterprise_report_service.cjs": "e8b0d60fc57e3b48ee7591eed03ade88627f2ac79b7343368c44e450ba4e1556",
+    "backend/functions/academy_enterprise_report_wallets.cjs": "cdc7f08431920fd88b494e259288f64ae4f407a6187571c7bdb4b66394238b42",
+    "backend/test/academy_cross_course_recommendation.test.cjs": "e61886850ad655c4d827c4b4314d4e6d5f13312e1a5447b6947cda9629ef0508",
+    "backend/test/academy_enterprise_report_certificates_approvals.test.cjs": "776eb4f8d9ca058be0492bab59f19e4ccc5d8715d6722574145e4f448374f523",
+    "backend/test/academy_enterprise_report_query.test.cjs": "d67875b90ad6dabb7589a0cc121b06ccfc31e8858629cc2412cb6a5b6562cf03",
+    "backend/test/academy_enterprise_report_service.test.cjs": "f326e4d634310d3ce59f8280d48e718865ec107a8f50b1619856d9c301e1c4d8",
+    "backend/test/academy_enterprise_report_wallets_jobs.test.cjs": "a4df9e7cb3f973e165629c1fb73bbafd487fdd446fad4d5025a8874cc2cbda48",
+    "backend/test/helpers/enterprise_report_db.cjs": "5aee2cc7b2c841fb6dfe3e6228f55bb698a163bb74509c9be53628116843f20e",
+    "lib/core/academy/academy_cross_course_recommendation.dart": "9ff38e9890997e9aa33c15e4cd2c68d13a0a51a7657ae1a19c9887a3c6c0496f",
+    "lib/core/academy/academy_enterprise_report.dart": "7fb37dedcb2f17e49b5cafef5e676f8fd919b5394ad1ffaebcb9d80f8aa557cc",
+    "lib/core/academy/academy_enterprise_report_csv.dart": "bb1fecc1a640e7b6aa27afa4031d1e7381bc21dd4086d8e666ea9cd0d4dc9df5",
+    "lib/features/academy/academy_cross_course_recommendation_screen.dart": "d673ff55407f7d93c253f9991b3118ab9e94112872a96c5dd5d120386834bd64",
+    "lib/features/academy/widgets/academy_recommendation_item.dart": "d3bb49f31113075e60c6a28e521a741cbc7017638867a8e2af7d68220ca295eb",
+    "lib/features/administration/foundation_enterprise_report_screen.dart": "e1ce8df49de107e5a4bb57338311fe5c2392998abf3a4fab26b7f89ecdf66781",
+    "lib/features/administration/widgets/foundation_enterprise_report_panel.dart": "4c4360a9c1339fed210b34b1b9077f839854b36c79163546bbb3eddca6ec697b",
+    "test/v6167_cross_course_recommendation_test.dart": "70beca9e5bc2b0ebcb0f23472cd6dd1c854fd53a0ca70caa7e76da237dc81079",
+    "test/v6167_enterprise_report_test.dart": "2314b86f53105983256c61eed85e6ce62958e0033eb5e309e1295cbfadb8c0df",
+    "V6_167_ENGINEERING_REPORT_AR.md": "7191a69f779b94a8de6ffea2edb0d558aee1db316923b34603a50ebcd681e660",
+    "docs/merge_history/v6167_replaced_originals.zip": "5fa4708842fdd9c895a104276b9cc51873335c43ddd317086a2fc36225a92368",
+    "docs/verification/v6_167/v6167_full_tests.log": "cb9a826712c3e3de7d04a7e0111d66173462e961537047a94d4def3799927817",
+    "docs/verification/v6_167/v6167_focused_tests.log": "c3d367f8b4dae3c467fd97a55a1576df7c42e4d167e2e786a820c4301cd6b24b",
+    "docs/verification/v6_167/v6167_backend_check.log": "30f5dc51d664d519343a3558deb12d238e0af918963b08f02c4830ad03d5c58e"
+  },
+  "removed": [],
+  "tests": {
+    "passed": 1729,
+    "failed": 0,
+    "focused": 36,
+    "syntaxFiles": 302,
+    "dartTestsWrittenNotRun": 7
+  },
+  "flutterVerified": false,
+  "firebaseVerified": false
+}

@@ -1,0 +1,17 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),{database}=require('./helpers/administrative_registry_db.cjs'),{run}=require('../functions/knowledge_share_receipt/transaction.cjs');
+const path='knowledge_collaboration/s',current={owner:'owner',recipient:'recipient',role:'edit',revoked:false,revision:1,title:'old',markdown:'base',lastEditor:'owner'};
+const input={id:'s',operationId:'a'.repeat(32),expectedSequence:0,expectedRevision:1,title:'new',markdown:'new text'};
+function fixture(patch={}){const f=database({[path]:{...current,...patch}}),ref=f.db.collection('knowledge_collaboration').doc('s');return {...f,call:(data=input,extra={})=>run({db:f.db,ref,uid:'recipient',data,authorize:async()=>{},timestamp:()=>10,...extra})};}
+test('receipt and edit are atomically stored with history',async()=>{const f=fixture(),r=await f.call();a.equal(r.sequence,1);a.equal(r.revision,2);a.equal(f.rows.get(path+'/history/1').title,'old');const status=await f.call(input,{readOnly:true});a.equal(status.resultRevision,2);a.equal(status.operationId,input.operationId);});
+test('same request retry returns exact existing revision',async()=>{const f=fixture();await f.call();const count=f.rows.size,r=await f.call();a.equal(r.replayed,true);a.equal(r.revision,2);a.equal(f.rows.size,count);});
+test('same operation ID cannot be reused for different content',async()=>{const f=fixture();await f.call();await a.rejects(f.call({...input,title:'different'}),/conflict/);});
+test('stale sequence is rejected even after newer receipt overwrites slot',async()=>{const f=fixture();await f.call();await f.call({...input,operationId:'b'.repeat(32),expectedSequence:1,expectedRevision:2,title:'third'});await a.rejects(f.call(),/conflict/);a.equal(f.rows.get(path).revision,3);});
+test('retry after another editor changes document returns conflict without rewriting',async()=>{const f=fixture();await f.call();f.rows.set(path,{...current,revision:3});await a.rejects(f.call(),/conflict/);a.equal((await f.call(input,{readOnly:true})).resultRevision,2);});
+test('other participant receipt is private',async()=>{const f=fixture();await f.call();a.equal((await f.call(input,{readOnly:true,uid:'owner'})).sequence,0);});
+test('revoked, expired and reader cannot read receipt or retry',async()=>{for(const p of [{revoked:true},{role:'read'},{editExpiresAtMs:1}])for(const readOnly of [true,false])await a.rejects(fixture(p).call(input,{readOnly}),/denied/);});
+test('no-op creates receipt but no new document revision',async()=>{const f=fixture(),r=await f.call({...input,title:'old',markdown:'base'});a.equal(r.unchanged,true);a.equal(r.revision,1);a.equal(r.sequence,1);a.equal(f.rows.size,2);});
+test('competing operations on same actor sequence only one succeeds',async()=>{const f=fixture(),r=await Promise.allSettled([f.call(),f.call({...input,operationId:'b'.repeat(32)})]);a.equal(r.filter(x=>x.status==='fulfilled').length,1);});
+test('transaction abort leaves neither receipt nor edit',async()=>{const f=fixture();f.abort();await a.rejects(f.call(),/abort/);a.equal(f.rows.size,1);});
+test('live verification rejects write and replay',async()=>{const f=fixture(),deny=async()=>{throw Error('denied');};await a.rejects(f.call(input,{authorize:deny}),/denied/);await f.call();await a.rejects(f.call(input,{authorize:deny}),/denied/);});
+test('invalid receipt input rejected',async()=>{for(const p of [{operationId:'z'.repeat(32)},{expectedSequence:-1},{expectedRevision:0},{title:' '}])await a.rejects(fixture().call({...input,...p}),/invalid/);});

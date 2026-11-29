@@ -1,0 +1,3 @@
+'use strict';const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),F=require('./recovery_fixture.cjs'),S=require('../../scripts/institution-recovery/schedule.cjs');
+function fixture(t){const directory=fs.mkdtempSync(path.join(os.tmpdir(),'shca-retention-'));t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));const opts={directory,inst:F.inst,source:F.source,types:F.types,password:F.password,keep:2,days:10,clock:()=>Date.parse('2026-04-01T00:00:00Z')};function save(day,version=1){const rows=F.F.structure();rows[0].revision=version;return S.save({...opts,manifest:F.archive(rows),clock:()=>new Date(day+'T00:00:00Z')});}return {...opts,save};}
+module.exports={fixture};

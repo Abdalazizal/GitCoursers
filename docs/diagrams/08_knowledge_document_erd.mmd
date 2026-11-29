@@ -1,0 +1,29 @@
+erDiagram
+  KNOWLEDGE_DOCUMENT ||--o{ DOCUMENT_REVISION : versions
+  KNOWLEDGE_DOCUMENT {
+    string id PK
+    int schemaVersion
+    string title
+    string markdown
+    string folder
+    list tags
+    string sourceRef
+    bool archived
+    int version
+    datetime createdAt
+    datetime updatedAt
+  }
+  DOCUMENT_REVISION {
+    int version
+    string title
+    string markdown
+    string folder
+    list tags
+    string sourceRef
+    datetime updatedAt
+  }
+  LOCAL_STORE ||--o{ KNOWLEDGE_DOCUMENT : "JSON collection knowledge_documents_v1"
+  LOCAL_STORE {
+    string key PK
+    string jsonValue
+  }

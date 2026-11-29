@@ -1,0 +1,20 @@
+digraph Navigation {
+ graph [rankdir=TB,bgcolor="#F7FAFE",pad=.35,fontname="Noto Sans Arabic"];
+ node [shape=box,style="rounded,filled",fillcolor="#EFF4FD",color="#A3B4CC",fontname="Noto Sans Arabic"];
+ edge [color="#5071A3",fontname="Noto Sans Arabic"];
+ start [label="App bootstrap\nتهيئة Hive ومحاولة Firebase"];
+ gate [label="AuthGate / الوضع المحلي"];
+ main [label="HomeScreen\nإدارة تحديد القسم / القائمة"];
+ child [label="section_01_item_01..08\nHomeModuleScreen"];
+ designer [label="HomeLayoutEditorScreen"];
+ other [label="القسم 02..15\nمتخصص حيث منفذ / مساحة عامة في بقية الفروع"];
+ source [label="حفظ بواجهة LocalStore"];
+ restored [label="رجوع Navigator.pop\nتحديث عبر revision"];
+ bad [label="تنسيق بيانات غير صالح\nرسالة خطأ / لا كتابة فوقها",fillcolor="#FFE6E2"];
+ start->gate->main; main->child; main->other;
+ child->designer [label="إعداد التصميم"];
+ designer->source [label="CAS + schema guard"];
+ source->restored; restored->child;
+ source->bad [label="CAS conflict / malformed",style=dashed];
+ main->other [label="مسار قسم حسب المعرف"];
+}

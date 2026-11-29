@@ -1,0 +1,6 @@
+{
+  "status": "PASS_STATIC",
+  "checks_run": 39,
+  "failures": [],
+  "limits": "No flutter analyze/test/build/web/Android/profile run by this script."
+}

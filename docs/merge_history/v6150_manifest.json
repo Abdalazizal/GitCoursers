@@ -1,0 +1,73 @@
+{
+  "base": "Smart_Horizons_V6_149_Unified_Full_Source.zip",
+  "base_sha256": "393c605a6d58cb407307cc335116800faa8e0b10dccbfc89ccffd18adc12eb7f",
+  "release": "6.150.0+356",
+  "changed": [
+    {
+      "path": "backend/functions/academy_foundation_operations.cjs",
+      "before": "ac051b40ba1e1d2005a01a53de3fd46751d1f6a7d36f555c3c67a61bf1f1d0e7",
+      "after": "6cbe482797d85faf05301e4af1177747403998689b9b79b186797ce3fee7dfcb"
+    },
+    {
+      "path": "backend/functions/academy_foundation_operations_logic.cjs",
+      "before": "8157a6392eb64e389a6e0e10b87d0572a5a4336fe033956b4b5f2682b9eb7f3f",
+      "after": "13f7327f450a211fc7bef1625dcdae47c6ac5fdfb3a58df656b71f5a73264ceb"
+    },
+    {
+      "path": "backend/functions/academy_course_progress_transaction.cjs",
+      "before": "eb548e1a52df97022d071f3068b66132601b0df8beceb36bd69c83a2d4a63436",
+      "after": "3a5f73034a9933f66092eae65546dec741280584502b3c3dd308fb0959bcbc0d"
+    },
+    {
+      "path": "firestore.rules",
+      "before": "b75f846329c8690e459d6c6290cb9b9f858281d1c1641c51a9114e15b4b49eab",
+      "after": "93e4fe3967d2f29ca7e7b706fe44ee726474279893fab1fabb8ea14c10baaa28"
+    },
+    {
+      "path": "pubspec.yaml",
+      "before": "a087b7fbed0f9ce1dab4708391df6a9d85a29619c9acd8434b2878b0202d7009",
+      "after": "5a0dbfde36984f6b6b8fa5db20de32f9e97cfb5ac01dcd64435733178f563a78"
+    },
+    {
+      "path": "lib/core/academy/academy_course_progress_cloud.dart",
+      "before": "d55b83b7c15126cbedfa7aee43d872a6c56a78d5db680ace382667331c50e567",
+      "after": "b02b1229632011fab34a13fdd840bcc5cfc7ee4bded1538ea3c1c509aa5abf60"
+    },
+    {
+      "path": "lib/features/academy/academy_course_progress_screen.dart",
+      "before": "2be870347e1487b1914b5c90998df04173691e81f7f34b121829072fbc6e677f",
+      "after": "a27f54a98b7cf2604bfc0bdee656a0dbcf6afda9bf1adc360449f83bf15bfe88"
+    },
+    {
+      "path": "lib/features/administration/foundation_operations_console.dart",
+      "before": "6f5133998db7bcda2de487d4e40bd8b2cd6369e2b283806d880ca81f8b06be1e",
+      "after": "9308108857897ba0149607194fa87261b3dc3a9895808bba52cac70e4ff08a8e"
+    },
+    {
+      "path": "backend/test/academy_course_progress.test.cjs",
+      "before": "0d5bceb4367017775a3b32b625eeb95afe05ab57431092ec1a85aeeaef4f7132",
+      "after": "7589ee6756c1fa4c152175b861ac20b5636b0c3dd24a8a19d96342d50b79ca6b"
+    },
+    {
+      "path": "test/v628_course_progress_contract_test.dart",
+      "before": "53ce18abd6860fc49402e4be09ef11f75242089c479403f134cfec782cc6b395",
+      "after": "878e23fa0e46ce0dd9570727b9b22940f2f0bad3d13a42bdcec7928071caf491"
+    }
+  ],
+  "new": [
+    "backend/functions/academy_foundation_policy.cjs",
+    "backend/test/phase_9_10_v6150.test.cjs",
+    "docs/merge_history/v6150_replaced_originals.zip",
+    "docs/verification/v6_150/backend_tests.log",
+    "docs/verification/v6_150/backend_check.log",
+    "V6_150_ENGINEERING_REPORT_AR.md",
+    "docs/merge_history/v6150_manifest.json"
+  ],
+  "deleted": [],
+  "tests": {
+    "node_pass": 1501,
+    "node_fail": 0,
+    "flutter_run": false,
+    "firebase_run": false
+  }
+}

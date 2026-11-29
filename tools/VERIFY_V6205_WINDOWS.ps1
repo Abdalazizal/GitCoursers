@@ -1,0 +1,32 @@
+param([string]$ProjectRoot=(Split-Path -Parent $PSScriptRoot), [switch]$BuildApk)
+$ErrorActionPreference='Stop'
+$root=(Resolve-Path -LiteralPath $ProjectRoot).Path
+if (!(Test-Path -LiteralPath (Join-Path $root 'pubspec.yaml'))) { throw 'ProjectRoot must contain pubspec.yaml' }
+$flutter=(Get-Command flutter -ErrorAction Stop).Source
+$logDir=Join-Path $root ('delivery\verification_v6205_'+(Get-Date -Format 'yyyyMMdd_HHmmss'))
+New-Item -ItemType Directory -Path $logDir -Force | Out-Null
+$results=[System.Collections.Generic.List[object]]::new()
+function Invoke-Step([string]$Name,[string[]]$Arguments) {
+    Write-Host "=== $Name ===" -ForegroundColor Cyan
+    $log=Join-Path $logDir ($Name+'.log')
+    $oldPreference=$ErrorActionPreference
+    try {
+        # Preserve native stderr in the log without interpreting it as a terminating PS error.
+        $ErrorActionPreference='Continue'
+        & $flutter @Arguments 2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath $log
+        $exitCode=$LASTEXITCODE
+    } finally { $ErrorActionPreference=$oldPreference }
+    $results.Add([pscustomobject]@{step=$Name;exitCode=$exitCode;log=$log})
+    @($results.ToArray()) | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $logDir 'results.json')
+    if ($exitCode -ne 0) { throw "$Name failed (exit $exitCode); review $log" }
+}
+Push-Location $root
+try {
+    Invoke-Step 'flutter_version' @('--version')
+    Invoke-Step 'flutter_pub_get' @('pub','get')
+    Invoke-Step 'flutter_analyze' @('analyze','--no-pub','--fatal-infos','--fatal-warnings')
+    Invoke-Step 'flutter_regression' @('test','--no-pub','test/v6205_catalog_history_test.dart','test/v6204_enterprise_shell_test.dart','test/v6203_analyzer_regression_test.dart','test/v6199_template_visibility_test.dart')
+    Invoke-Step 'flutter_test' @('test','--no-pub')
+    if ($BuildApk) { Invoke-Step 'apk_debug' @('build','apk','--debug','--no-pub') }
+    Write-Host "Verification logs: $logDir" -ForegroundColor Green
+} finally { Pop-Location }

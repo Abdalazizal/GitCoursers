@@ -1,0 +1,271 @@
+﻿القسم ID,القسم,النظام ID,النظام,عائلة مسار الشاشة,توثيق وظيفة,tooltip,الاعتماد التشغيلي
+section_01,الرئيسية,section_01_item_01,لوحة الطالب,لوحات رئيسية ووظائف مستقلة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_01,الرئيسية,section_01_item_02,مؤشرات الأداء,لوحات رئيسية ووظائف مستقلة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_01,الرئيسية,section_01_item_03,متابعة التقدم,لوحات رئيسية ووظائف مستقلة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_01,الرئيسية,section_01_item_04,خطة اليوم,لوحات رئيسية ووظائف مستقلة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_01,الرئيسية,section_01_item_05,المهام العاجلة,لوحات رئيسية ووظائف مستقلة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_01,الرئيسية,section_01_item_06,آخر نشاط,لوحات رئيسية ووظائف مستقلة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_01,الرئيسية,section_01_item_07,توصيات التعلم,لوحات رئيسية ووظائف مستقلة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_01,الرئيسية,section_01_item_08,اختصارات مخصصة,لوحات رئيسية ووظائف مستقلة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_01,المجالات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_02,الأقسام التعليمية,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_03,المسارات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_04,البرامج,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_05,الدورات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_06,الوحدات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_07,الأسابيع,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_08,الدروس,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_09,المهارات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_10,المتطلبات السابقة,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_02,الأكاديمية,section_02_item_11,استيراد المناهج,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_03,قاعة التعلم,section_03_item_01,مشغل الفيديو,مشغل/قارئ/مكتبة حسب النظام,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_03,قاعة التعلم,section_03_item_02,مشغل الصوت,مشغل/قارئ/مكتبة حسب النظام,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_03,قاعة التعلم,section_03_item_03,قارئ PDF,مشغل/قارئ/مكتبة حسب النظام,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_03,قاعة التعلم,section_03_item_04,العروض التفاعلية,مشغل/قارئ/مكتبة حسب النظام,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_03,قاعة التعلم,section_03_item_05,مرفقات الدروس,مشغل/قارئ/مكتبة حسب النظام,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_03,قاعة التعلم,section_03_item_06,تتبع المشاهدة,مشغل/قارئ/مكتبة حسب النظام,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_03,قاعة التعلم,section_03_item_07,الملاحظات الجانبية,مشغل/قارئ/مكتبة حسب النظام,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_03,قاعة التعلم,section_03_item_08,التعلم دون اتصال,مشغل/قارئ/مكتبة حسب النظام,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_04,استوديو الملخصات,section_04_item_01,ملخصاتي,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_04,استوديو الملخصات,section_04_item_02,المحرر الغني,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_04,استوديو الملخصات,section_04_item_03,القوالب,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_04,استوديو الملخصات,section_04_item_04,مقتطفات الأكواد,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_04,استوديو الملخصات,section_04_item_05,الوسوم,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_04,استوديو الملخصات,section_04_item_06,المجلدات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_04,استوديو الملخصات,section_04_item_07,البحث,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_04,استوديو الملخصات,section_04_item_08,المشاركة,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_04,استوديو الملخصات,section_04_item_09,الإصدارات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_04,استوديو الملخصات,section_04_item_10,التصدير,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_05,المختبرات,section_05_item_01,محرر الأكواد,مختبر/محاكي/مساحة عملية,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_05,المختبرات,section_05_item_02,مختبر الشبكات,مختبر/محاكي/مساحة عملية,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_05,المختبرات,section_05_item_03,محاكي الطرفية,مختبر/محاكي/مساحة عملية,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_05,المختبرات,section_05_item_04,التحديات,مختبر/محاكي/مساحة عملية,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_05,المختبرات,section_05_item_05,خطوات التدريب,مختبر/محاكي/مساحة عملية,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_05,المختبرات,section_05_item_06,رفع الحلول,مختبر/محاكي/مساحة عملية,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_05,المختبرات,section_05_item_07,تقييم المشاريع,مختبر/محاكي/مساحة عملية,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_05,المختبرات,section_05_item_08,سجل المحاولات,مختبر/محاكي/مساحة عملية,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_06,الاختبارات,section_06_item_01,بنك الأسئلة,اختبارات متخصصة أو صفحة قسم مشتركة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_06,الاختبارات,section_06_item_02,الاختبارات القصيرة,اختبارات متخصصة أو صفحة قسم مشتركة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_06,الاختبارات,section_06_item_03,الاختبارات النهائية,اختبارات متخصصة أو صفحة قسم مشتركة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_06,الاختبارات,section_06_item_04,الأسئلة العشوائية,اختبارات متخصصة أو صفحة قسم مشتركة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_06,الاختبارات,section_06_item_05,مستويات الصعوبة,اختبارات متخصصة أو صفحة قسم مشتركة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_06,الاختبارات,section_06_item_06,النتائج,اختبارات متخصصة أو صفحة قسم مشتركة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_06,الاختبارات,section_06_item_07,تحليل الأخطاء,اختبارات متخصصة أو صفحة قسم مشتركة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_06,الاختبارات,section_06_item_08,إعادة المحاولة,اختبارات متخصصة أو صفحة قسم مشتركة,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_07,المكتبة,section_07_item_01,الكتب,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_07,المكتبة,section_07_item_02,الفيديوهات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_07,المكتبة,section_07_item_03,الدورات المحفوظة,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_07,المكتبة,section_07_item_04,الملفات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_07,المكتبة,section_07_item_05,المفضلة,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_07,المكتبة,section_07_item_06,التنزيلات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_07,المكتبة,section_07_item_07,إدارة التخزين,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_07,المكتبة,section_07_item_08,المصادر الخارجية,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_07,المكتبة,section_07_item_09,الترخيص,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_08,التقويم,section_08_item_01,عرض اليوم,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_08,التقويم,section_08_item_02,عرض الأسبوع,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_08,التقويم,section_08_item_03,عرض الشهر,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_08,التقويم,section_08_item_04,الخطط,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_08,التقويم,section_08_item_05,المواعيد,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_08,التقويم,section_08_item_06,تسليم المشاريع,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_08,التقويم,section_08_item_07,الاختبارات,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_08,التقويم,section_08_item_08,التكرار,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_08,التقويم,section_08_item_09,إعادة الجدولة,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_08,التقويم,section_08_item_10,المنطقة الزمنية,وحدة متخصصة تتبع رقم التبويب,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_09,التنبيهات,section_09_item_01,مركز الإشعارات,مركز التنبيهات,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_09,التنبيهات,section_09_item_02,قواعد التذكير,مركز التنبيهات,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_09,التنبيهات,section_09_item_03,الجدولة,مركز التنبيهات,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_09,التنبيهات,section_09_item_04,التكرار,مركز التنبيهات,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_09,التنبيهات,section_09_item_05,قنوات الإرسال,مركز التنبيهات,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_09,التنبيهات,section_09_item_06,البريد,مركز التنبيهات,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_09,التنبيهات,section_09_item_07,واتساب,مركز التنبيهات,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_09,التنبيهات,section_09_item_08,سجل التسليم,مركز التنبيهات,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_09,التنبيهات,section_09_item_09,أوقات الهدوء,مركز التنبيهات,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_09,التنبيهات,section_09_item_10,التفضيلات,مركز التنبيهات,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_10,المساعد الذكي,section_10_item_01,المحادثات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_10,المساعد الذكي,section_10_item_02,شرح الدروس,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_10,المساعد الذكي,section_10_item_03,التلخيص,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_10,المساعد الذكي,section_10_item_04,توليد الأسئلة,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_10,المساعد الذكي,section_10_item_05,خطة المذاكرة,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_10,المساعد الذكي,section_10_item_06,البحث الدلالي,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_10,المساعد الذكي,section_10_item_07,المصادر,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_10,المساعد الذكي,section_10_item_08,الخصوصية,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_10,المساعد الذكي,section_10_item_09,مراجعة المخرجات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_11,الإنجازات,section_11_item_01,نقاط الخبرة,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_11,الإنجازات,section_11_item_02,الشارات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_11,الإنجازات,section_11_item_03,المستويات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_11,الإنجازات,section_11_item_04,سلسلة الالتزام,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_11,الإنجازات,section_11_item_05,الشهادات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_11,الإنجازات,section_11_item_06,لوحة الشرف,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_11,الإنجازات,section_11_item_07,سجل التعلم,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_11,الإنجازات,section_11_item_08,خارطة المهارات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_12,المجتمع,section_12_item_01,المنتديات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_12,المجتمع,section_12_item_02,المجموعات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_12,المجتمع,section_12_item_03,الرسائل,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_12,المجتمع,section_12_item_04,الأسئلة والأجوبة,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_12,المجتمع,section_12_item_05,الفعاليات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_12,المجتمع,section_12_item_06,التعاون,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_12,المجتمع,section_12_item_07,الإبلاغ,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_12,المجتمع,section_12_item_08,الإشراف,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_13,المشاريع,section_13_item_01,مشاريعي,متتبع المشاريع,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_13,المشاريع,section_13_item_02,المهام,متتبع المشاريع,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_13,المشاريع,section_13_item_03,الفرق,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_13,المشاريع,section_13_item_04,ملفات التسليم,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_13,المشاريع,section_13_item_05,مراجعة الأقران,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_13,المشاريع,section_13_item_06,تقييم المشرف,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_13,المشاريع,section_13_item_07,المواعيد,متتبع المشاريع,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_13,المشاريع,section_13_item_08,معرض الأعمال,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_14,الملف الشخصي,section_14_item_01,بيانات الحساب,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_14,الملف الشخصي,section_14_item_02,البريد,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_14,الملف الشخصي,section_14_item_03,الأجهزة,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_14,الملف الشخصي,section_14_item_04,الأمان,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_14,الملف الشخصي,section_14_item_05,البصمة,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_14,الملف الشخصي,section_14_item_06,الوجه,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_14,الملف الشخصي,section_14_item_07,الخصوصية,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_14,الملف الشخصي,section_14_item_08,الإنجازات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_14,الملف الشخصي,section_14_item_09,التفضيلات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_15,الإعدادات,section_15_item_01,المظهر,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_15,الإعدادات,section_15_item_02,اللغة,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_15,الإعدادات,section_15_item_03,إمكانية الوصول,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_15,الإعدادات,section_15_item_04,التخزين,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_15,الإعدادات,section_15_item_05,المزامنة,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_15,الإعدادات,section_15_item_06,النسخ الاحتياطي,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_15,الإعدادات,section_15_item_07,الاستعادة,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_15,الإعدادات,section_15_item_08,الإشعارات,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_15,الإعدادات,section_15_item_09,الدعم,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_15,الإعدادات,section_15_item_10,حول التطبيق,مساحة قسم عامة/لوحة متخصصّة حسب التوجيه,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_16,الإدارة المؤسسية,section_16_item_01,سجل المؤسسات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_16,الإدارة المؤسسية,section_16_item_02,شبكة الجامعات والمدارس والفروع,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_16,الإدارة المؤسسية,section_16_item_03,مجموعات الدراسة والفصول,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_16,الإدارة المؤسسية,section_16_item_04,الحدود والعزل البياني,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_16,الإدارة المؤسسية,section_16_item_05,النطاقات والعلامات البيضاء,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_16,الإدارة المؤسسية,section_16_item_06,كتالوج السياسات المؤسسية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_16,الإدارة المؤسسية,section_16_item_07,حصص الاستخدام والموارد,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_16,الإدارة المؤسسية,section_16_item_08,بوابة مشرف المؤسسة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_17,هندسة المناهج والاعتماد,section_17_item_01,مصمم مخطط البرامج,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_17,هندسة المناهج والاعتماد,section_17_item_02,مصفوفة مواءمة المخرجات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_17,هندسة المناهج والاعتماد,section_17_item_03,استوديو الاعتماد الأكاديمي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_17,هندسة المناهج والاعتماد,section_17_item_04,تخطيط الأعباء والساعات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_17,هندسة المناهج والاعتماد,section_17_item_05,قوالب المناهج القابلة للتركيب,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_17,هندسة المناهج والاعتماد,section_17_item_06,سير مراجعة المحتوى,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_17,هندسة المناهج والاعتماد,section_17_item_07,خريطة الاعتماد المعرفي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_17,هندسة المناهج والاعتماد,section_17_item_08,سجل حقوق المحتوى,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_18,صناعة المحتوى التفاعلي,section_18_item_01,محرر درس متعدد الوسائط,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_18,صناعة المحتوى التفاعلي,section_18_item_02,منشئ التفاعل دون كود,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_18,صناعة المحتوى التفاعلي,section_18_item_03,محرر المعادلات والرسوم,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_18,صناعة المحتوى التفاعلي,section_18_item_04,استوديو الترجمة والترجمة النصية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_18,صناعة المحتوى التفاعلي,section_18_item_05,إنشاء حزم العمل دون اتصال,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_18,صناعة المحتوى التفاعلي,section_18_item_06,عرض الطبقات والمستويات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_18,صناعة المحتوى التفاعلي,section_18_item_07,مكتبة مكونات المعلم,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_18,صناعة المحتوى التفاعلي,section_18_item_08,فاحص جودة الدرس,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_19,التعلم التكيفي,section_19_item_01,بروفايل التعلم التكيفي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_19,التعلم التكيفي,section_19_item_02,التشخيص الأولي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_19,التعلم التكيفي,section_19_item_03,مخطط المسار الشخصي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_19,التعلم التكيفي,section_19_item_04,تكرار متباعد قابل للضبط,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_19,التعلم التكيفي,section_19_item_05,محرك تدخل المعلم,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_19,التعلم التكيفي,section_19_item_06,الاختيار التكيفي للأسئلة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_19,التعلم التكيفي,section_19_item_07,تفسير التوصيات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_19,التعلم التكيفي,section_19_item_08,تقييم إنصاف التخصيص,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_20,هندسة الذكاء الاصطناعي,section_20_item_01,بوابة نماذج الذكاء,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_20,هندسة الذكاء الاصطناعي,section_20_item_02,سجل أوامر الذكاء وإصداراتها,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_20,هندسة الذكاء الاصطناعي,section_20_item_03,بحث المعرفة الموثقة RAG,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_20,هندسة الذكاء الاصطناعي,section_20_item_04,مقياس صدق الإجابة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_20,هندسة الذكاء الاصطناعي,section_20_item_05,معالجة المحتوى الحساس,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_20,هندسة الذكاء الاصطناعي,section_20_item_06,مركز التحكم بالتكلفة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_20,هندسة الذكاء الاصطناعي,section_20_item_07,تتبع منشأ المحتوى المولد,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_20,هندسة الذكاء الاصطناعي,section_20_item_08,المساعد متعدد القنوات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_21,النمذجة والمحاكاة المتقدمة,section_21_item_01,سجل النماذج العلمية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_21,النمذجة والمحاكاة المتقدمة,section_21_item_02,محرر المتغيرات والمقابض,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_21,النمذجة والمحاكاة المتقدمة,section_21_item_03,محرك التجارب الحسابية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_21,النمذجة والمحاكاة المتقدمة,section_21_item_04,لوحة القياسات الحية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_21,النمذجة والمحاكاة المتقدمة,section_21_item_05,مقارن السيناريوهات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_21,النمذجة والمحاكاة المتقدمة,section_21_item_06,مكتبة نماذج الرياضيات والفيزياء,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_21,النمذجة والمحاكاة المتقدمة,section_21_item_07,بوابة اعتماد الخبراء,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_21,النمذجة والمحاكاة المتقدمة,section_21_item_08,سجل التجارب القابل للاستعادة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_22,التقويم والتحليل المتقدم,section_22_item_01,مخطط الاختبارات المتوازن,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_22,التقويم والتحليل المتقدم,section_22_item_02,تحليل فقرات الأسئلة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_22,التقويم والتحليل المتقدم,section_22_item_03,ضبط نزاهة التقديم,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_22,التقويم والتحليل المتقدم,section_22_item_04,بدائل وإعفاءات الإتاحة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_22,التقويم والتحليل المتقدم,section_22_item_05,اعتماد التصحيح البشري,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_22,التقويم والتحليل المتقدم,section_22_item_06,مركز الطعون الأكاديمية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_22,التقويم والتحليل المتقدم,section_22_item_07,معايرة صعوبة الاختبارات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_22,التقويم والتحليل المتقدم,section_22_item_08,تبادل الأسئلة القياسي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_23,إدارة التدريس والمعلمين,section_23_item_01,مخطط التدريس الأسبوعي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_23,إدارة التدريس والمعلمين,section_23_item_02,دفتر الصفوف,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_23,إدارة التدريس والمعلمين,section_23_item_03,محرر واجبات المعلم,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_23,إدارة التدريس والمعلمين,section_23_item_04,مركز تقييم التسليمات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_23,إدارة التدريس والمعلمين,section_23_item_05,الساعات المكتبية والاستشارات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_23,إدارة التدريس والمعلمين,section_23_item_06,بنك الملاحظات التربوية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_23,إدارة التدريس والمعلمين,section_23_item_07,ساعات العمل والضغط التشغيلي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_23,إدارة التدريس والمعلمين,section_23_item_08,استوديو تدريب المعلمين,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_24,الأسرة وحماية المتعلم,section_24_item_01,ربط ولي الأمر المشروط,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_24,الأسرة وحماية المتعلم,section_24_item_02,لوحة متابعة ولي الأمر,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_24,الأسرة وحماية المتعلم,section_24_item_03,إدارة الموافقات الدقيقة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_24,الأسرة وحماية المتعلم,section_24_item_04,قواعد الاستخدام الصحي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_24,الأسرة وحماية المتعلم,section_24_item_05,إبلاغ سلامة المجتمع,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_24,الأسرة وحماية المتعلم,section_24_item_06,إعدادات عمرية ذكية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_24,الأسرة وحماية المتعلم,section_24_item_07,مسارات المساعدة التربوية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_24,الأسرة وحماية المتعلم,section_24_item_08,سجل الإفصاح والشفافية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_25,البحث العلمي والمراجعة,section_25_item_01,مدير المراجع العلمي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_25,البحث العلمي والمراجعة,section_25_item_02,دفتر البحث والتجارب,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_25,البحث العلمي والمراجعة,section_25_item_03,مستودع بيانات البحث,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_25,البحث العلمي والمراجعة,section_25_item_04,مخطط الأدلة والاقتباسات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_25,البحث العلمي والمراجعة,section_25_item_05,مراجعة الأقران البحثية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_25,البحث العلمي والمراجعة,section_25_item_06,خدمات الأصالة والنزاهة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_25,البحث العلمي والمراجعة,section_25_item_07,استوديو نشر معرفي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_25,البحث العلمي والمراجعة,section_25_item_08,خريطة المختبرات البحثية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_26,المهارات والمسار المهني,section_26_item_01,جواز المهارات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_26,المهارات والمسار المهني,section_26_item_02,شارات قابلة للتحقق,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_26,المهارات والمسار المهني,section_26_item_03,سجل تعلم شامل,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_26,المهارات والمسار المهني,section_26_item_04,محفظة أعمال احترافية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_26,المهارات والمسار المهني,section_26_item_05,تطابق المهارات والفرص,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_26,المهارات والمسار المهني,section_26_item_06,تدريبات وشراكات عملية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_26,المهارات والمسار المهني,section_26_item_07,مركز مقابلات تدريبية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_26,المهارات والمسار المهني,section_26_item_08,تحقق الجهات من الشهادات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_27,الإتاحة والترجمة,section_27_item_01,مركز الترجمة المؤسسية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_27,الإتاحة والترجمة,section_27_item_02,ملفات تفضيلات الإتاحة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_27,الإتاحة والترجمة,section_27_item_03,وضع البيانات البطيئة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_27,الإتاحة والترجمة,section_27_item_04,قاريء بدائل النص والصوت,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_27,الإتاحة والترجمة,section_27_item_05,مدير اتجاهات الكتابة والرياضيات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_27,الإتاحة والترجمة,section_27_item_06,إجراءات لوحة المفاتيح والقارئ,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_27,الإتاحة والترجمة,section_27_item_07,حزم اللغات دون اتصال,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_27,الإتاحة والترجمة,section_27_item_08,مراجعة ثقافية ولغوية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_28,التكاملات وواجهات البرمجة,section_28_item_01,بوابة واجهات API,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_28,التكاملات وواجهات البرمجة,section_28_item_02,سجل الأحداث والويب هوكس,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_28,التكاملات وواجهات البرمجة,section_28_item_03,سوق الإضافات المؤسسي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_28,التكاملات وواجهات البرمجة,section_28_item_04,مدير الموصلات التعليمية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_28,التكاملات وواجهات البرمجة,section_28_item_05,بوابة SSO مؤسسية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_28,التكاملات وواجهات البرمجة,section_28_item_06,سجل تنويهات deprecation,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_28,التكاملات وواجهات البرمجة,section_28_item_07,حزم SDK والأمثلة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_28,التكاملات وواجهات البرمجة,section_28_item_08,بوابة المطور التجريبية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_29,تحليلات المؤسسة,section_29_item_01,قاموس المقاييس المؤسسي,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_29,تحليلات المؤسسة,section_29_item_02,خط أنابيب أحداث التعلم,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_29,تحليلات المؤسسة,section_29_item_03,مخزن التحليلات المعزول,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_29,تحليلات المؤسسة,section_29_item_04,مركز لوحات الإدارة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_29,تحليلات المؤسسة,section_29_item_05,إنذار تغير المؤشرات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_29,تحليلات المؤسسة,section_29_item_06,استوديو تجارب المنتج,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_29,تحليلات المؤسسة,section_29_item_07,تقارير الخصوصية والجودة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_29,تحليلات المؤسسة,section_29_item_08,مصدّر تقارير مؤسسية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_30,الاشتراكات والمنح,section_30_item_01,خطط الاستخدام والعضوية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_30,الاشتراكات والمنح,section_30_item_02,بوابة المدفوعات الآمنة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_30,الاشتراكات والمنح,section_30_item_03,الفواتير والإيصالات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_30,الاشتراكات والمنح,section_30_item_04,المساعدات والمنح التعليمية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_30,الاشتراكات والمنح,section_30_item_05,القسائم والخصومات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_30,الاشتراكات والمنح,section_30_item_06,الموازنات المؤسسية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_30,الاشتراكات والمنح,section_30_item_07,التحصيل وحالات التعثر,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_30,الاشتراكات والمنح,section_30_item_08,الاسترداد والتسوية,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_31,الأمن والخصوصية والامتثال,section_31_item_01,مركز سياسة الوصول الدقيقة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_31,الأمن والخصوصية والامتثال,section_31_item_02,إدارة الأسرار والتشفير,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_31,الأمن والخصوصية والامتثال,section_31_item_03,سجل التدقيق غير القابل للتلاعب بسهولة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_31,الأمن والخصوصية والامتثال,section_31_item_04,طلبات خصوصية صاحب البيانات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_31,الأمن والخصوصية والامتثال,section_31_item_05,بوابة حدود البيانات العابرة للدول,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_31,الأمن والخصوصية والامتثال,section_31_item_06,برنامج اختبار اختراق مصرح,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_31,الأمن والخصوصية والامتثال,section_31_item_07,مركز أمان ملفات الطلاب,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_31,الأمن والخصوصية والامتثال,section_31_item_08,حوكمة استخدام الذكاء,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_32,هندسة تشغيل المنصة,section_32_item_01,لوحة صحة المنصة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_32,هندسة تشغيل المنصة,section_32_item_02,منظومة CI/CD متعددة المنصات,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_32,هندسة تشغيل المنصة,section_32_item_03,ترحيل قواعد البيانات الآمن,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_32,هندسة تشغيل المنصة,section_32_item_04,خطة النسخ الاحتياطي والاستعادة,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_32,هندسة تشغيل المنصة,section_32_item_05,مركز الأزمات والحوادث,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_32,هندسة تشغيل المنصة,section_32_item_06,خدمة المزامنة وحل التضارب,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_32,هندسة تشغيل المنصة,section_32_item_07,تحكم جودة تجربة المستخدم,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android
+section_32,هندسة تشغيل المنصة,section_32_item_08,جاهزية الإطلاق والرجوع,مساحة أعمال مؤسسية قابلة للتخصيص,نعم,tooltip ديناميكي من الوصف/المصفوفة,بانتظار Flutter analyze + Widget + Chrome/Android

@@ -1,0 +1,25 @@
+{
+  "from": "V4.02",
+  "version": "4.3.0+103",
+  "original_files": 960,
+  "delivered_files": 967,
+  "modified": [
+    "lib/features/calendar/academic_calendar_screen.dart",
+    "pubspec.yaml"
+  ],
+  "added": [
+    "V4_03_IMPLEMENTATION_REPORT_AR.md",
+    "lib/core/calendar/calendar_view_preferences.dart",
+    "lib/features/calendar/widgets/calendar_insight_strip.dart",
+    "lib/features/calendar/widgets/calendar_view_controls.dart",
+    "test/v403_calendar_view_preferences_test.dart",
+    "tool/v403_static_gate.py",
+    "tool/verify_v403.ps1"
+  ],
+  "missing": [],
+  "approved_reference_images": 4,
+  "original_data_files_unchanged": true,
+  "flutter_analyze": "NOT RUN - SDK unavailable",
+  "flutter_test": "NOT RUN - SDK unavailable",
+  "source_checks": "20/20 pass"
+}

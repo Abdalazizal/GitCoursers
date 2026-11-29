@@ -1,0 +1,367 @@
+{
+  "version": "6.171.0+377",
+  "source": "SHCA_V6170.zip",
+  "sourceSha256": "932512d800df5e5c4d108d6217f446f25a9ed5996f4ec3481e640d49bb2abf95",
+  "files": {
+    "backend/functions/academy_attendance.cjs": {
+      "before": "877123af06f5822a67a18c6a9d86b6d64b0ebe2865f5c1f49411995c1d8ac730",
+      "after": "fe66e4156718c520bf7097a7323edb000058370cbcb67490567e2409f47d5b10"
+    },
+    "backend/functions/academy_attendance_insights.cjs": {
+      "before": "b12b8b245ecec5b0d0e9cc5ee95c375e3166163c63c38b7ea6b791ff47b8b5ef",
+      "after": "f9a494bd855624672ee76e2381bf47bc899cc2fcca32d8a8cece47150839bb1f"
+    },
+    "backend/functions/academy_calendar_connect.cjs": {
+      "before": "02e1cddae090191ed7a2e61b660d58209b8c9b1dce0aabc67d03325d7d2c6d86",
+      "after": "b06bbc2953102488b15352aee661d06d79e369847ce44ae3cf745ed30d1d52a2"
+    },
+    "backend/functions/academy_calendar_push.cjs": {
+      "before": "69ef5cd3e2512664efedd9a8ad3d02d2fc56254072731b015aa87fc43c16a880",
+      "after": "814a01e96a7638091fd145db5bcbbf1c41ea1fccd872878d1e039702fa986710"
+    },
+    "backend/functions/academy_competencies.cjs": {
+      "before": "31dbcf7ba1cd70f911c5f588babc3224ceae1715e906c1d359596de505eacb7f",
+      "after": "831f72fca4e8885604a7783ce5fae18961b9d0bc8613099e7cced9d217897de3"
+    },
+    "backend/functions/academy_completion_certificate_callable.cjs": {
+      "before": "99dd20f220e4f5cc7185bf8fa021ff549dcfce82a965eb387a9105f1e501bc12",
+      "after": "8bb98084303d620b98d87b393d174fa0f5d1e55eb1a1e82e9ce858ed695f2db3"
+    },
+    "backend/functions/academy_course_progress.cjs": {
+      "before": "7b2f6d4ddee0e016edd5f6f95f89986baeb0bc2700f67f7933fe948fe24501a0",
+      "after": "6fc864899ce40538d656e77149df89095659353a26f35639b58269a875074270"
+    },
+    "backend/functions/academy_cross_course_recommendation_callable.cjs": {
+      "before": "33bb5d2b57d2e4eef0cf6f0c1092cf24836e473a8ac30e0a2e8c53da6f1e3f4f",
+      "after": "a5c1ac6f6e029cc6ebba451cd046edccb7c911bde67ceb182a0433551ec097b0"
+    },
+    "backend/functions/academy_curriculum_import.cjs": {
+      "before": "d39c30939677df529622c887b2b6bfc8ba67bdab732af4441221e8d73413f68c",
+      "after": "fd807070fc2412aa2e17811027fe110e842de71433ecfc2a91523869571d06be"
+    },
+    "backend/functions/academy_curriculum_ocr.cjs": {
+      "before": "1932dd6a828fd7f16daffeed9d236bc4c3cb8811c459b52ab3ada613e0f4b6de",
+      "after": "37f6a1983f605c65f12fb2dc68d668a6ad0d21f9e4b807899954299e56a1f3e7"
+    },
+    "backend/functions/academy_curriculum_ocr_batch.cjs": {
+      "before": "cba80b486ac862175a1b93df7c04368eed2257710dd36fa50d04814ee074f796",
+      "after": "edd9328526f27c54ec07267b4ebe0d39e0ddb7622deea0cdd1701ae7fe3bee26"
+    },
+    "backend/functions/academy_curriculum_storage.cjs": {
+      "before": "24ce0132cee5d15c4c37b5546ee21950548ccba96489f166b3ed5fe1728dc11b",
+      "after": "a98cf62baf6b3a555ba10de7625b8a1d6721148297bcf0156c02943769f9501c"
+    },
+    "backend/functions/academy_curriculum_workspace.cjs": {
+      "before": "1d915e76e506e7b761045ed933d899c8005ea37ac24c7599a9c23622825f01d0",
+      "after": "ef21ddbbf0c301062bce6c06a3e9300b9aeebe3a1def78e9ea1376756b514d12"
+    },
+    "backend/functions/academy_daily_schedule.cjs": {
+      "before": "77ffc43b6af11b03e8945aca9ee99b681bb9ec4253aa06c63d4defdeffe00d15",
+      "after": "be1daa2aea39cf03ef508791a16be4e604fa4cf5ce77aec6abb424652dd4f53d"
+    },
+    "backend/functions/academy_department_backup.cjs": {
+      "before": "9cbe9930e1a22508d5e4f7730899d465193b9fa043055561cb951e3f126d4c15",
+      "after": "daf31254b39273ebad6e282c1c88efe9d77ec3dae8ff9a1f6bc95cd3e1368122"
+    },
+    "backend/functions/academy_department_enterprise.cjs": {
+      "before": "2287ad2cc65a196eaabf69e3e4d1ee06ee36bf5de5c9843a07c288a9e4c055da",
+      "after": "7f44892e010dc82ceda8e7e17b56319fa777a4279560ee91f4be4fddf98fdc92"
+    },
+    "backend/functions/academy_discovery_callable.cjs": {
+      "before": "5e1e95c75ece9793aa388f4676473cb98c596f9230fb245a83a9fd52f9d3ca5d",
+      "after": "21a7312a8fc29bf3e4beef55341ef29af675f6caabca78092e326e4c84b544da"
+    },
+    "backend/functions/academy_exam_desk.cjs": {
+      "before": "18300290d6332b12cd54b19ce2c4cb24f2ebfc4225f7e361ff9e6154adf5e650",
+      "after": "3f3dd585923ae8ae6a52b68d3c2e334a655fd983d42d7a3720bbb5fe79384dfc"
+    },
+    "backend/functions/academy_exam_directory_callable.cjs": {
+      "before": "2e881ac570e90a4934a80bd77eb66282c6afa2d7179192c8d47afb1873a7b98f",
+      "after": "e1b9f8affe2ab2a8ecede4100819c94ab58a083a6faa350f5c1c125fa0839e74"
+    },
+    "backend/functions/academy_exam_question_bank_callable.cjs": {
+      "before": "e15522d83531937077b9857d08a31cce8cb5831c6f46b4c074fe14d02362937f",
+      "after": "813c1eb72e9f1471a43588f8cb6f3e5988238db9e1493ebf7165b83b612a8cff"
+    },
+    "backend/functions/academy_examinations.cjs": {
+      "before": "1f781e7ef9ba64f60c29c12a413caca1e89cfac641b70888fb9b54121fdb6d5e",
+      "after": "efd8eb978ba15528885601cb085f2ff5caeef96a9d02665263fc8b7bcfac0b7a"
+    },
+    "backend/functions/academy_external_provenance.cjs": {
+      "before": "669c23239b50dbd7002b6f7261709a2871c73367d93b0b72850aa0d9f498d156",
+      "after": "8cd586bd34399d13a34c150a655f008356bfd3822a5826979534f4f8fb00c41d"
+    },
+    "backend/functions/academy_external_sync.cjs": {
+      "before": "22340ad3470f2fb54b3c6aae75efbca085a85011c4d2eadccdf74705e1cd3f34",
+      "after": "dd61cba06577dc07bab01515d9a975d64356cc0d0e064e5119f8a483606a1793"
+    },
+    "backend/functions/academy_foundation_live_auth.cjs": {
+      "before": "593dd06504aad382da329942b6d41729aa3ae1d01aa5f16b0894f178705f035e",
+      "after": "50e8262dcd6deca0ebef34b40e6f2b316a46362a661dfad380259f640c40c169"
+    },
+    "backend/functions/academy_imported_evidence_correction.cjs": {
+      "before": "5eb9e4510763d498bf178896d0d8e58b133158a59815fe9e566b7afa529764b5",
+      "after": "e83549c06bba7d32d38a823b1cb589a2a96a397c9533da6907a63032d4ba018c"
+    },
+    "backend/functions/academy_internal_results.cjs": {
+      "before": "dd99361caa80c29606936532b042b15ead8165d21bafeaa838fb1a885ddc70b1",
+      "after": "60341fcc81b19d5f85f831bdc8f68a1ef2b8e4f6c686ecc4f9963003dece62a9"
+    },
+    "backend/functions/academy_learning_activity.cjs": {
+      "before": "4bb754b87a9f16c1f236f9d80a2c2c158cb71484b74e0ca27f516645205e66f6",
+      "after": "b346d03d4f52d54626589b48aa3456567e8df099a622ea1635eeea11baf2c0ff"
+    },
+    "backend/functions/academy_learning_hall_assistant.cjs": {
+      "before": "4bd3515ae602f073caf594fc6b68a0c8c9f734d63fedb495c1f0b29c7faf82b7",
+      "after": "c09dad0d915ea4c7d9b0f94fa67099111f0a5e15bbf0e3cc8747c82c66291767"
+    },
+    "backend/functions/academy_learning_hall_cohort_analytics.cjs": {
+      "before": "743afcc94484e1f55075868ebe4d3c4a9239a845a3d11cc1c5607e236b9b511a",
+      "after": "7d89dcf6da0572002ff6948cac87c6cd470b6f7e35a060c715ac7fb7f43544fc"
+    },
+    "backend/functions/academy_learning_hall_discussion.cjs": {
+      "before": "324764215d9191d68e0623f6bb5ca2a36e671abbeeec78a3e82460306c7f62b2",
+      "after": "7368086388552b6fbf397ad7156739cafeb1787aa6a84fc9c2b612a34bf8a951"
+    },
+    "backend/functions/academy_learning_hall_insights.cjs": {
+      "before": "eae1acab6b0a07ae5f5085d5641a8c7ee8b9589b1edc8eead1baf88125a9b1e6",
+      "after": "d73108d8ca9e186fb6d409c590caf376971046d642066f3f7d2ab2f967c0fce2"
+    },
+    "backend/functions/academy_learning_hall_journal.cjs": {
+      "before": "8e877c0d30aa7e692f2608d37abe75806a47acd55a56b1eb25765e06aed9b50e",
+      "after": "4e9961e5140bac14cc0621844686f847135f017e8f78217f109dd761a691e55b"
+    },
+    "backend/functions/academy_learning_hall_offline_entitlement_callable.cjs": {
+      "before": "5fa2e3cb09589538e8811dd581728f38de16f177fb601d2d9bf17fcfa2d9925b",
+      "after": "d881348ab675681ee0d9254fa4246894034bee3d2788ebc56ec38dbde4489347"
+    },
+    "backend/functions/academy_learning_hall_playback.cjs": {
+      "before": "4e39e91a74f1708958bbeb73612c63f4a47eaa2cbbee2edf25aa0350a9fa90bb",
+      "after": "605ca2a988b5a114ab7fc03ad9aa23f9454dda3b4bb9707f4eb1982565b72d58"
+    },
+    "backend/functions/academy_learning_hall_policy.cjs": {
+      "before": "02b61dd96213ccfdf40ab79991869875a311bc8c009c91f524b54b4ef4bdbd1d",
+      "after": "b4b902c92168ef6a1d92fc351d83f3548e944555b6032c00cb48ad0acd886042"
+    },
+    "backend/functions/academy_learning_hall_retention_callable.cjs": {
+      "before": "3635cdac7a70a4b442943961d51ed29205c7f79bbe3514a871dd822510961da3",
+      "after": "0459ca3747ae5aa613aba7136ad9eb6ab21ae3841973525f8c8813d1c1df9623"
+    },
+    "backend/functions/academy_learning_hall_sessions.cjs": {
+      "before": "082799027faad88eef3a2420d71a59bdc5976644984b2f91b2720f181c3aaec6",
+      "after": "95ef0601d5dd3657244d2fb37d2f66493fc92f968eba86c04c6a7580af1a9a00"
+    },
+    "backend/functions/academy_learning_inbox.cjs": {
+      "before": "2f0c42dd5ec147e16653d753dec3bd52676dde2aadd0eea26cb19ccff7d0330a",
+      "after": "5476caaeea326868c1e620f60f55220dbc54d677df1aa772a489c7074c3d853e"
+    },
+    "backend/functions/academy_lesson_assets.cjs": {
+      "before": "8b5ef153beee6e16ccf978a195616c09c349f57b788e37aa7870f6ddd0523a55",
+      "after": "a4b1d73fb9d9b3438755db259582b12f65d3a914a14f109a01d262b645205c93"
+    },
+    "backend/functions/academy_lesson_completion.cjs": {
+      "before": "e9294fd2ddf9121c1840e747b520f739cbf53d5643d3a9bb2587db5f85e673e0",
+      "after": "a1eb5d23ef518403870624d12da21fb1dbd40a709ee1403342d6865511a17c5b"
+    },
+    "backend/functions/academy_lesson_studio.cjs": {
+      "before": "394a5613f21ff34a45390df276a01fc1b3bc4d2d208c1a0d4b436182a7f50950",
+      "after": "8c923af8c23335062125f7e1b49af5f49efe612a45c3c1edc35d47de51175b09"
+    },
+    "backend/functions/academy_participation_wallet_callable.cjs": {
+      "before": "c6cedbd4acde67ece37be2f74319016dd3c1b183ddb28bbe47912ec50ad0519f",
+      "after": "c5855d4cdff6398879bdcd7208a170fd133679a7f5d502594a08955ad6edea29"
+    },
+    "backend/functions/academy_practice_quizzes.cjs": {
+      "before": "9b6562b608209a4a09de48f9a20d6ebb24ab5d9918007295c9805889fa7510bf",
+      "after": "e41871bf190aa9a0eb7323fbe77f4476fc68499ee8b7b5d91b2fee81f01031b6"
+    },
+    "backend/functions/academy_prerequisites.cjs": {
+      "before": "113339f9f5244eeeaeed1a7ac5c4748035410d73aede571eed08db038931eb62",
+      "after": "1af91077bb7006c13534107006303fcd42ba0441d632dd1494496858e834a8c2"
+    },
+    "backend/functions/academy_program_admissions.cjs": {
+      "before": "991feb4ec574b5e45c22304264de54d30a868d785990e817fa72ea42fc0b729f",
+      "after": "492ee3189a6c8c974ede8a36dc8381baf4385ed270d37cf1812779bb5616f840"
+    },
+    "backend/functions/academy_recognition_catalog_callable.cjs": {
+      "before": "489f7f02979499dd44d55b9159a14e012bfb0ced5c67b09f0c0f5ab8d6ab6b17",
+      "after": "cf63a1a2a58c8686305f37b7fd2765b929e47b5ba3422bfb06647b04f51824cb"
+    },
+    "backend/functions/academy_recommendation_walk_callable.cjs": {
+      "before": "32180c61626ad637b57ebd6b6fa8e896a9f56fa1e4bdcc4176e9a0e2af98a616",
+      "after": "a39620a5136d26bc671f4a726fb8e970f3727febdfce07bb978f0a98a01bb9de"
+    },
+    "backend/functions/academy_recommendation_walk_service.cjs": {
+      "before": "5644c155effb1cb639e340bc5a1280693163a5b8b22f371ea41046432a04459b",
+      "after": "5a6998d373a41361a65d00a94fc2a9bcdbe36c633016a6450e4df6c097484082"
+    },
+    "backend/functions/academy_recommendation_walk_store.cjs": {
+      "before": "f1266634480021ada19cb3367ca9de8e3edc089f1ad704474cc0517ee7042be2",
+      "after": "20f5582759b1011492ece1dd2211d0861765f82e22fa2bec72583319da4295c6"
+    },
+    "backend/functions/academy_report_schedule_contract.cjs": {
+      "before": "fbabbcbd076a376a77d7c68d88a940dda61b31b74d9c20f03454108aa7538da7",
+      "after": "80e824f04bee1a529763617c60aca8f0a341b5f720c54eede42ec437e76680af"
+    },
+    "backend/functions/academy_report_trash_contract.cjs": {
+      "before": "2ad155c040e12a2bfda9cc5da86f3812944b286601b95f83faf15ab967af6e4a",
+      "after": "25d8e8d7ecab4caa1a0199e80251a0de848099bae66c22c63b0a726159c65fe9"
+    },
+    "backend/functions/academy_training_assignments.cjs": {
+      "before": "e5ae76f08dcd540d9107210abfb81fac448433974a4082de2da1b698f6fb963e",
+      "after": "299a85d467c730cef70e767d9ab6b2bb39614855894085ebc8e4d7af7e28fea3"
+    },
+    "backend/functions/academy_training_reminders.cjs": {
+      "before": "40d816861785b1b659b936b792db53c465c56c64592c8b107bbc0af7cf57c34a",
+      "after": "76e98cbaa018b1562f9d307bbf771dd84888c86e79652c28c7a6557d94c60ecd"
+    },
+    "backend/functions/academy_unit_availability.cjs": {
+      "before": "e1c43cce9d2c244a56a9005709c60de281b501860a8b7a614a5e557412f82d11",
+      "after": "1a3dc79583bbc34031b20b4e1f4d4d96083d51f19edd61c570018b62a77259fa"
+    },
+    "backend/functions/academy_unit_batch_proof.cjs": {
+      "before": "60a02bfcd40c91bdaba720fb997b21925b19d6be1d5e1a141e3c37464bbda773",
+      "after": "055a33fffb75c143b980bd5abe6ee72075924dc3f9cd0deeb34b73d84e670dd9"
+    },
+    "backend/functions/academy_unit_lesson_moves.cjs": {
+      "before": "547954bc55fd5f702deea88344ef5a0d10ffad2b0e84c2ea71ea26688f61a6c0",
+      "after": "f7e2a775f769017b6356cfd64cce855389d973f4ef319f13822648bf914d9677"
+    },
+    "backend/functions/academy_unit_secure_assets_callable.cjs": {
+      "before": "55309466666f0af6c06ccda4559f6f18caf779cc36aeb61a260e0c816042f2c7",
+      "after": "4fe492c736307eef6c646822192bfebb02d4d4223577dd8eb9494d927c26e6e7"
+    },
+    "backend/functions/academy_units.cjs": {
+      "before": "175d3da9dea55720364ee4fe9b744ab2770bdb9783622dc2b374e761e9fda3a2",
+      "after": "80fda8ab86c0a568e72087c165ac56b93369a6798818ad3b9a25bd48043e5419"
+    },
+    "backend/functions/academy_verified_analytics.cjs": {
+      "before": "b81c2880ae955c6a1edd5d7edc3accddb2e9308267ef2ab2e8dad8770ec5851e",
+      "after": "58847303104599e5cdb38b922ed45b5f6fe7941047099dacb4a2d79fcb2f3026"
+    },
+    "backend/functions/academy_week_control.cjs": {
+      "before": "f4fda0ae142177fc2e8b307a5c7241b9701d9e5719f891e9bbbc1c8d2ab20e3b",
+      "after": "df0e0dfc113ecbb5dbc1f345d54a20d6619399b31418ae98328a34be868b00c2"
+    },
+    "backend/functions/academy_workflow.cjs": {
+      "before": "bcb8d4b7d60c406e7a17fc978135a2d9d872f087795bd4f9d8a59f6a0f355929",
+      "after": "1efb39b3cc950b6e297ef6ed4ef7a7122255edf82415ae61ceb57b16530ad081"
+    },
+    "backend/functions/index.cjs": {
+      "before": "b96baead53925686523cb22a3415e84a30b5c9feb194625d8dc7daa658825f96",
+      "after": "694db9a6b37e0a2bb1fcb73b13595b64b8b4cf50eaef7ac4b23d3a8460b8ac60"
+    },
+    "backend/test/academy_foundation_v702.test.cjs": {
+      "before": "a92b7565667a997fc33db70d925e4e94c725bc498c97fd53afe64a500b840c42",
+      "after": "9ce69f7ebc85e64e4697f94bfa92e4b5db6b9a0a3e6f9536bd2d7926838f7daf"
+    },
+    "backend/test/helpers/report_schedule_fixture.cjs": {
+      "before": "a74bdaebb32bbdada9d2d016d87af50398b64451afab73c80beed9ff246e3e2f",
+      "after": "1984d7f34ce69a50028f74a9bbd85f0e215a8df76a3160e800bcf9736792c2bf"
+    },
+    "firestore.indexes.json": {
+      "before": "5821a3195278c370cb023c0a2f96ef638feef50bdf72ed10581ae36a4380adf1",
+      "after": "ff5c2db0caf0533bfa991aefc1f4845f1ffa8fc762baea2a3c41c1fb6b92a43f"
+    },
+    "firestore.rules": {
+      "before": "d21d7ab04bca70348970f58e02bc1df0ca449529972743ca9f062a777e122b96",
+      "after": "eaf34540a2e0e12f0e3f59775989fd02fe11b8c2cd02b9f55aaf0573fa91ab47"
+    },
+    "lib/features/academy/academy_recommendation_walk_screen.dart": {
+      "before": "0f8ff27e7cea8f022db6a9f74906fa4d297e783ab1dd9df8cce97bb6a8c32b99",
+      "after": "22d4cbe6a53e01289e4015130de92ce39f48dfecc966f0dd8245de8316e7a817"
+    },
+    "lib/features/academy/widgets/academy_recommendation_walk_buffer_panel.dart": {
+      "before": "99eae944cdd45558debe039b506e15f70fd8eae7004cfb64bf5097e700bad605",
+      "after": "d3b4fae85a70fbac2ee01e775695b99909ff5ea86b81a7cd605b3207eab4693c"
+    },
+    "lib/features/academy/widgets/academy_recommendation_walk_controls.dart": {
+      "before": "162d5610fd94793eecaefadac2fd1b8aa0679b88f2169062ad419a97e0a2523e",
+      "after": "b2275334064c1044c2fdb53d2f418449f22c49dfd1226788f713b82707da5757"
+    },
+    "lib/features/administration/foundation_operations_console.dart": {
+      "before": "d83898ee3a4772355fba46deb14876f3e9c5f4c9425dbee7f5ca3772e32b7cb7",
+      "after": "f6af9843d364024979641fa0491d1c8c7fa4474517756b8d495d032d7f07fd6c"
+    },
+    "pubspec.yaml": {
+      "before": "0ed02e63202053a47491477707f7da3544dacaeac0b29834f82a4efbfadb36da",
+      "after": "beef31cd8fe6f815d32e695efef5af04d7dc23fe9bab1ae9fc38e3477034d26d"
+    }
+  },
+  "added": {
+    "backend/functions/academy_institution_live_session.cjs": "f67d870d4c91f3de751497768286db1b993a74ea836c968ed4eea320279bc01b",
+    "backend/functions/academy_recommendation_admin_status.cjs": "ec5c8c59a856c9a2c5a036f09e07a6c234e308c3dab40dfb7c2c665246672f7f",
+    "backend/functions/academy_recommendation_auto_callable.cjs": "6f00181135df4317ca25fcb9edf1444bce5bf3a28b2bd0d06fd8c4a3de254b4b",
+    "backend/functions/academy_recommendation_auto_contract.cjs": "0ef902d3380f4bcd59ba9d47464da59364183fa1d2fedef858170ea23d9a6920",
+    "backend/functions/academy_recommendation_auto_monitor.cjs": "46c9b4549e9ea2aa708eae057a2a2a5ef636e3a6b5b767802127c5a024012999",
+    "backend/functions/academy_recommendation_auto_record.cjs": "2342307a4c8af711acd2b7720be1a21e62e63b012d89c41b663fe3fed52ce334",
+    "backend/functions/academy_recommendation_auto_service.cjs": "5f41f311dd85db29c5466306828632be9090fcac42b2ffcfd43480561049b29b",
+    "backend/functions/academy_recommendation_auto_step.cjs": "c622e70cabdcc6882f6e8984e6e63bdfd235871f6abf899fa55d12ffe3c1c206",
+    "backend/functions/academy_recommendation_auto_store.cjs": "a430f493a2c658e3e8bd378cfdd2f25a86d0d8e7566978977fe2057e26d9fe96",
+    "backend/functions/academy_recommendation_auto_worker.cjs": "b3a6c5e444f80fca144491dbe4e7df84733a69c43ba3cf1db38732f14609688c",
+    "backend/functions/academy_recommendation_cleanup.cjs": "f68b213da5e2f235068840901a5b8eec4e1d0b174eb47821490c77c4de5362e8",
+    "backend/functions/academy_recommendation_identity.cjs": "e458845255bf1255c6d9fd901f40844e0fbfe84efa407e4e4e47a8af9f716500",
+    "backend/functions/academy_recommendation_policy_contract.cjs": "120e3dc5240f969e10b7317ddcce15e1674d4903edbd9aea6cf7abc2816f0fad",
+    "backend/functions/academy_recommendation_policy_service.cjs": "788f5bfd20c067f57163cecc21a5f0bc89c40d9b622e4f25fb14eeafa852de2c",
+    "backend/functions/academy_recommendation_policy_store.cjs": "2f2ed0864b059429c0cba9b27b95519f12b2934036dfce4261f0704dea93e798",
+    "backend/functions/academy_recommendation_quota.cjs": "59c9d2089879e5a06bbbc1b9d8d9005d29a641cb28b2853ef71c5a4ac7d45543",
+    "backend/functions/academy_recommendation_saved_callable.cjs": "a86f96293a4976d0272e9d3acc683bc6f6d04ca5d1573bf1ab65d21815cbe0e6",
+    "backend/functions/academy_recommendation_saved_contract.cjs": "eb18076f2e91079904cdc98fb9757fdd53c522161ad7564d00b87d3c994df773",
+    "backend/functions/academy_recommendation_saved_items.cjs": "b90e96fae9199cb9d5de77d98e3fa5df70e8c4f2c067ca026aed001b2914c6e9",
+    "backend/functions/academy_recommendation_saved_record.cjs": "77dc2e632ee1405d84d2b0fb9f27c5318343ca0f08c8362b1f3b0dc2fed93552",
+    "backend/functions/academy_recommendation_saved_service.cjs": "842c9e75676af02f43011e8d7fec5a25291dfcdca4f0a1c8d9b85c29e12a9d4c",
+    "backend/functions/academy_recommendation_saved_store.cjs": "9633fc85b94bd79f491b5488c3333e2df6346b9a1303ebf28817fbf8588dc2fe",
+    "backend/test/academy_institution_live_session.test.cjs": "b9280bd2df7fa66396746efdad71668923d21c964e07f7cabb8e9bd8b221b615",
+    "backend/test/academy_legacy_callable_session.test.cjs": "c9d1651e2803ca65b05bba6289bea97503e657ff45182edc5d225a2417ef49b4",
+    "backend/test/academy_legacy_session_coverage.test.cjs": "347daaf683fed27941c38e1e44a2d03f6be258c7734a8bffe9f20fac8f4741ee",
+    "backend/test/academy_recommendation_admin_status.test.cjs": "8d188d2c8e278f8a55ca6ca651499dbfef8344665f606f3cb1de815205211728",
+    "backend/test/academy_recommendation_auto_control.test.cjs": "a120603f501ea13c0fe73c62e436933ab6ab1229a56f72ee8abbba063a29348b",
+    "backend/test/academy_recommendation_auto_monitor.test.cjs": "edd814bdd5c11efb77d356ca95d812498866bac8ef187b6798d2a3736a0450dc",
+    "backend/test/academy_recommendation_auto_step.test.cjs": "629262bd5f7ea7a9ae709a680638e26f413269d512fd15f4d9321a6d638e4745",
+    "backend/test/academy_recommendation_cleanup.test.cjs": "8396e74a42289811666040681e46867a59ff0d55d2275694334f524c0d31a4fe",
+    "backend/test/academy_recommendation_deployment.test.cjs": "ae42077e6fc11b583598eda58ce59541c0a7aeb8d82cc2b5f1426bbcab8e8b60",
+    "backend/test/academy_recommendation_policy_quota.test.cjs": "7af6106dfedfb125c70b3b2f112866696119e99248cd63b3e8733f18c3c10540",
+    "backend/test/academy_recommendation_saved_record.test.cjs": "6e0ed04000b0de8b4dbf49d55adf1845ae207c3ae27d11625ee4cd275041f146",
+    "backend/test/academy_recommendation_saved_service.test.cjs": "319c2e417f659518b7bee8255fcf87de9fcd20f3ff273b9889c37244bbf39e8b",
+    "backend/test/helpers/recommendation_v6171_fixture.cjs": "11786cc5e92aed5e58b35985c338bc240e16f4f3e2ec1ce048eec824d688be92",
+    "lib/core/academy/academy_recommendation_admin_status.dart": "24b4d1757328f1c11f015ec3495c5b90a11817262cfbc3909037677eebb541b7",
+    "lib/core/academy/academy_recommendation_automation.dart": "d59e4a1edead477238e3696a19e3f91ccf27da7bcd82765eb18034f87b2514ec",
+    "lib/core/academy/academy_recommendation_automation_cloud.dart": "9aba4672f68a53c1d6659354c500c8fe4f80dad1db226780095527dcefe34ee0",
+    "lib/core/academy/academy_recommendation_policy.dart": "b52ecd78bb53fa1eebbfc76131534c01670e4b3d93b4af0f335503160d9ceea2",
+    "lib/core/academy/academy_recommendation_quota.dart": "8bacec265e9a435241054a9f2c32e061e67f559faf6e6f849f350d4de0d2d981",
+    "lib/core/academy/academy_recommendation_student_cloud.dart": "b54bb45d0d0f8a2ae5282f38c8c9ee0a3b0e92a9a68befc6dd85e85d14ab9a8a",
+    "lib/core/academy/academy_saved_recommendation_cloud.dart": "8c6d0e3da308af2bca944ce2b99534024ce0facb47e07990d75b69ec9c72b16e",
+    "lib/core/academy/academy_saved_recommendation_item.dart": "973515c6809883da628775dfe1332c1e494b1e5aa0584402eb6a545f6a487550",
+    "lib/core/academy/academy_saved_recommendation_response.dart": "5096bc703f9e1358a524626363a4a4721180bd921ce2eddb388f8a7a70b3cb26",
+    "lib/core/academy/academy_saved_recommendation_snapshot.dart": "a9c9f9713571f339d3975dd29d4e28884028b61b9c89d9678fbda0d1576669d8",
+    "lib/features/academy/academy_recommendation_automation_screen.dart": "eaa6b32b56fe87b090d53a4cbda62236fce383a5cfe08aa286cd43c70a3cf036",
+    "lib/features/academy/academy_recommendation_session.dart": "f1acb9dc18ffee3b6ea200e1bc847c3435dd2baec4b0a7c96655c6870c4f7b08",
+    "lib/features/academy/academy_saved_recommendations_screen.dart": "41ed35e3cdf7f41254c4677d68daf607e3d8c12578e51999b37aad4772630627",
+    "lib/features/academy/widgets/academy_recommendation_automation_panel.dart": "f7e1b27647b0e5f7b1d74b9b64c8060ef425c84d9c784fab7851b6314faa93b3",
+    "lib/features/academy/widgets/academy_recommendation_quota_panel.dart": "52c34e3dbfa364a9dfb3bc559da552c4d428868c9ae4a7fb27327609da4207b3",
+    "lib/features/academy/widgets/academy_saved_recommendation_card.dart": "b27cc07c37014f9e0d59bffb8891098068328e8dc85366c9d74bc9d32e6a0e44",
+    "lib/features/academy/widgets/academy_saved_recommendation_filter.dart": "6cb84f94d3de385af6f853b171e69099fec62ff1ecd9b4ca962dbac3f3fbaaf3",
+    "lib/features/administration/foundation_recommendation_control_screen.dart": "c060019b1096da99b94b2a3b4190d8be78a7522d1416c6e1e0d2304198292e45",
+    "lib/features/administration/widgets/foundation_recommendation_policy_editor.dart": "cb4268faec78c3fc32d38c665c0dccd9aaa2cbea4f206c89cf989e9002f8d49a",
+    "lib/features/administration/widgets/foundation_recommendation_status_panel.dart": "15607e6987cb6ff3dfc08f301f272d59bf52f4df73b852c39a3d12cb78038a37",
+    "test/v6171_recommendation_admin_test.dart": "e525737236d5b2e8b1b0f39954d46eabd89ab17c23a5492be1b55c18deccc78e",
+    "test/v6171_recommendation_automation_test.dart": "ca037ad60164a93d89920b471c9c76ab6dad030d3b41bb4ffe6de7c571431281",
+    "test/v6171_recommendation_policy_test.dart": "390f97192e75d39e7d89702cd59f7e9ba5699c700b69021fc526fe03e9548590",
+    "test/v6171_saved_recommendation_test.dart": "c66087f2ff1cedbfc22e5701da37560a936bad9c6630b4ec37c594d6d6325820",
+    "V6_171_ENGINEERING_REPORT_AR.md": "27e9a72299332f5690082fb0ac203db2d73a55ad7d6f3c1a2fa87aeb9c2b66ea",
+    "docs/merge_history/v6171_replaced_originals.zip": "9c4397214bdec5fbf7775579c24724e27234aa7acdaa428a3dfbb5468684e87f",
+    "docs/verification/v6_171/v6171_full_tests.log": "f445bda9c14882ec93acf0a5c63c6c77dd4602835cdb73d2623701bf5bc2f44e",
+    "docs/verification/v6_171/v6171_focused_tests.log": "fc60bc74a102221ac49789a1ff496448dec8797db648dd33a4c86e23fb7b8518",
+    "docs/verification/v6_171/v6171_backend_check.log": "cf00fefcb762e4cb826139bddf1dd158d6ef0ddd527bf4d064946d8ad7b76274"
+  },
+  "removed": [],
+  "tests": {
+    "passed": 1836,
+    "failed": 0,
+    "focused": 83,
+    "syntaxFiles": 365,
+    "dartTestsWrittenNotRun": 6
+  },
+  "flutterVerified": false,
+  "firebaseVerified": false
+}

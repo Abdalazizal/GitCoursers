@@ -1,0 +1,25 @@
+{
+  "source": "V4.25",
+  "target": "V4.26",
+  "changed_files": [
+    "lib/features/calendar/widgets/calendar_view_controls.dart",
+    "lib/features/home/catalog_insights_screen.dart",
+    "lib/features/home/home_focus_screen.dart",
+    "lib/features/knowledge/knowledge_studio_screen.dart"
+  ],
+  "added_files": [
+    "docs/engineering/V426_REMAINING_CONTROLS.csv",
+    "docs/engineering/V426_UNIFICATION_REPORT_AR.md",
+    "test/v426_academy_select_field_test.dart"
+  ],
+  "deleted_files": [],
+  "control_occurrences": {
+    "DropdownButton<": 37,
+    "DropdownButtonFormField<": 44,
+    "PopupMenuButton<": 37,
+    "AcademySelectField<": 30
+  },
+  "dart_sdk_available": false,
+  "flutter_analyze": "not_run",
+  "flutter_test": "not_run"
+}

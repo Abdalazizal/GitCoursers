@@ -1,0 +1,5 @@
+'use strict';
+const C=require('./contract.cjs'),W=require('../academy_week_control_logic.cjs');
+function project(id,r,inst){const revision=C.scope(r,inst);W.checkWeek(r,r.courseId,inst);if(r.recordId!==id||!Number.isSafeInteger(r.week.order)||r.week.order<1)throw Error('readiness_identity_mismatch');return {id:C.id(id),revision,courseId:C.id(r.courseId),weekId:C.id(r.week.weekId),unitId:C.id(r.week.unitId),lessonIds:C.list(r.week.lessonIds,100),previousWeekId:C.optionalId(r.week.previousWeekId),mode:C.text(r.week.mode),order:r.week.order};}
+function audit(rows,ctx,issue){for(const r of rows){if(!ctx.units.get(r.courseId)?.has(r.unitId))issue('week_unit_missing',r.id);for(const l of r.lessonIds){const lesson=ctx.catalog.get(l);if(!lesson||lesson.type!=='lesson'||lesson.parentId!==r.courseId||lesson.unitId!==r.unitId)issue('week_lesson_mismatch',r.id);}if(r.previousWeekId){const p=ctx.weeks.get(`${r.courseId}/${r.previousWeekId}`);if(!p||p.mode==='archived'||p.order>=r.order)issue('week_previous_invalid',r.id);}}}
+module.exports={project,audit};

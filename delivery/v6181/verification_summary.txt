@@ -1,0 +1,3 @@
+432 CJS files: node --check exit 0
+Flutter callable coverage: pass (textual only)
+Flutter/Dart/Firebase CLI unavailable: not run

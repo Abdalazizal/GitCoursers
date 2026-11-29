@@ -1,0 +1,8 @@
+'use strict';
+const {randomUUID}=require('node:crypto');
+const R=require('./academy_learning_delivery_record.cjs');
+function finish(status,outcome,at){return {status,outcome,leaseToken:null,readyAtMs:at,finishedAtMs:at,purgeAtMs:at+R.RETENTION};}
+function matches(row,job){return row.status==='sending'&&row.leaseToken===job.leaseToken&&row.attempts===job.attempts;}
+async function claim({db,ref,channel,at}){return db.runTransaction(async tx=>{const s=await tx.get(ref);if(!s.exists)return null;const row=R.check(s.data(),ref.id);if(R.location(ref)!==row.institutionId||row.channel!==channel)throw Error('learning_delivery_location');if(!R.ACTIVE.includes(row.status)||row.readyAtMs>at)return null;if(row.expiresAtMs<=at||row.attempts>=R.MAX_ATTEMPTS){tx.update(ref,finish(row.expiresAtMs<=at?'skipped':'failed',row.expiresAtMs<=at?'expired':'attempts_exhausted',at));return null;}const patch={status:'sending',attempts:row.attempts+1,leaseToken:randomUUID(),readyAtMs:at+R.LEASE};tx.update(ref,patch);return {...row,...patch};});}
+async function finalize({db,ref,job,outcome,at}){return db.runTransaction(async tx=>{const s=await tx.get(ref);if(!s.exists)return false;const row=R.check(s.data(),ref.id);if(!matches(row,job))return false;let patch;if(outcome.status==='retry'&&row.attempts<R.MAX_ATTEMPTS&&at+60000<row.expiresAtMs){patch={status:'queued',leaseToken:null,readyAtMs:at+row.attempts*60000,outcome:outcome.reason};}else{patch=finish(outcome.status==='retry'?'failed':outcome.status,outcome.reason,at);}tx.update(ref,patch);return patch.status;});}
+module.exports={claim,finalize,matches,finish};

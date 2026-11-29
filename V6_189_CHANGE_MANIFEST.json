@@ -1,0 +1,290 @@
+{
+  "base": "SHCA_V6.188_FULL.zip",
+  "base_sha256": "4dc865663a35c97b499bb038560c10707bd44c2825ce6166d6d3c516198af0cf",
+  "version": "6.189.0+395",
+  "added": [
+    {
+      "path": "START_V6189_HERE_AR.md",
+      "sha256": "257ec3dfebfe540ee5727e7e2673b3d8e0671f8d71afd97ec87952682fecf3a0"
+    },
+    {
+      "path": "V6_189_ENGINEERING_REPORT_AR.md",
+      "sha256": "e5570792c9fed29836502b525e5f5d28fab2c319cffa9833d3860c8a5ea9b2bf"
+    },
+    {
+      "path": "backend/integration/v6189_batch_rehearsal.emulator.cjs",
+      "sha256": "17a4dc984050d7ccbc2f55f3ad27d0d3c8d5e451c8bc5f65344f3ac136fa1ccf"
+    },
+    {
+      "path": "backend/scripts/institution-rehearsal-batch/checkpoint.cjs",
+      "sha256": "1a8fb3792de9e8a43c92ea84e2f80bf07afcc3159a1180b66b5122ab76b328f5"
+    },
+    {
+      "path": "backend/scripts/institution-rehearsal-batch/inspect.cjs",
+      "sha256": "88e29394950cd0cebace0a3f26428393cc753dee54e4e6fa4a2c7c3be77ade92"
+    },
+    {
+      "path": "backend/scripts/institution-rehearsal-batch/limits.cjs",
+      "sha256": "360363a4bacc380e4d231ee94b26106f886ca3a3d5b6f03df80744e8612965e2"
+    },
+    {
+      "path": "backend/scripts/institution-rehearsal-batch/partition.cjs",
+      "sha256": "394b27b6b5c2b14d5bbd8bbf4034bdc556fc8fe152eafeea8f98a4dbf615299e"
+    },
+    {
+      "path": "backend/scripts/institution-rehearsal-batch/plan.cjs",
+      "sha256": "e86c6daa0eb63730a297eff184db7a604e7caadaaf420b8de245261d28070fe8"
+    },
+    {
+      "path": "backend/scripts/institution-rehearsal-batch/run.cjs",
+      "sha256": "b86e0d3a190aaa61d38e3c6a184733a5558c203622de515374a80f633c2f264c"
+    },
+    {
+      "path": "backend/scripts/institution-rehearsal-batch/verify.cjs",
+      "sha256": "55da98f517ece0d50ba388061fc81493fb12fc65d9803ec691fc76c4fa06967c"
+    },
+    {
+      "path": "backend/scripts/institution-rehearsal-batch/write.cjs",
+      "sha256": "4e5ab99c24d9fe94017eee93daa9ef1166d680c3a9b340e6cf4446f1eee625e6"
+    },
+    {
+      "path": "backend/test/helpers/batch_rehearsal_fixture.cjs",
+      "sha256": "02e63a584e48d81b66cda91d86fbc66bf4c90add96d823160668084f2aff586c"
+    },
+    {
+      "path": "backend/test/v6189_batch_checkpoint.test.cjs",
+      "sha256": "07a1533efce52ca57ffacf0506ddd554cfcb1f5476c880c0d1454ac0bd3bf0ed"
+    },
+    {
+      "path": "backend/test/v6189_batch_conflict.test.cjs",
+      "sha256": "27c6f0fe2e130b36a8b897cb5bb8486dff3b805a469e5bb42f24874a645d9c19"
+    },
+    {
+      "path": "backend/test/v6189_batch_guard.test.cjs",
+      "sha256": "71ac18dca72b2c8a396cd4fee5d97ecd2b6562d8a693a04a0607419b247d3cd9"
+    },
+    {
+      "path": "backend/test/v6189_batch_partition.test.cjs",
+      "sha256": "02e7c01c797242bf3a5b2658b3aa0c256455f6714d42583836265561a72499c2"
+    },
+    {
+      "path": "backend/test/v6189_batch_plan.test.cjs",
+      "sha256": "bf57b8f21bc6321d7765efb4de502ef4e593c4c9ed7b1285a11c545545f90d5f"
+    },
+    {
+      "path": "backend/test/v6189_batch_run.test.cjs",
+      "sha256": "3e97e1c5a7504cb779fe547740709d231c0bb6dacc0246721eceac76b1b7c040"
+    },
+    {
+      "path": "backend/test/v6189_batch_scale.test.cjs",
+      "sha256": "e5354a19144a365ffd4635153c3792f517c8976608b1d5a2b4600b5785be2399"
+    },
+    {
+      "path": "lib/features/academy/widgets/academy_snow_scope.dart",
+      "sha256": "0ecacbca649898820691d30138ba93233ae863d4093ee3dc8dde8ea5fa2265b5"
+    },
+    {
+      "path": "test/v6189_academy_snow_scope_test.dart",
+      "sha256": "e19cff82dff0d86c787c617b1f77e29a05916ca5d63a67b3d6fce155cc2b983d"
+    },
+    {
+      "path": "test/v6189_document_replace_test.dart",
+      "sha256": "ed0c86f8c99afa8682f451b47e601ce0101275d09bd56ba9e4de5cca5713253c"
+    },
+    {
+      "path": "test/v6189_document_tools_dialog_test.dart",
+      "sha256": "ac20f7dcbd209a0e6d24614179c0f573bca8561b9f0887cb97383e040a501bc2"
+    },
+    {
+      "path": "test/v6189_home_account_guard_test.dart",
+      "sha256": "08e0c0959505f9890c7111eb803a5d39af6cb469430d1d00186fac18b0d72664"
+    },
+    {
+      "path": "tools/VERIFY_V6189_WINDOWS.ps1",
+      "sha256": "89742d91f7c197064e1dae5053c8945100b39815475497ae61290a7f15792ea3"
+    }
+  ],
+  "modified": [
+    {
+      "path": "backend/package.json",
+      "old_sha256": "b8b42f67ae6c0697c426ed509f7b8c74f584f8bc2c79185bff8308bebe6e6cba",
+      "sha256": "3222b7e2da20f3a77ee0484d9d9e30036372a5e60b4a08cf49df17c48d40666e"
+    },
+    {
+      "path": "backend/scripts/institution-recovery.cjs",
+      "old_sha256": "298af6745a25ca4f4464003dee90f9591e472b2fccb58193c62c31b51c9ee9b2",
+      "sha256": "4cc49e96365cb01c84c94de26c351042d8fb0aeb9243dc67a2fe3c6b93c18662"
+    },
+    {
+      "path": "lib/core/cloud/studio_encrypted_design_backup.dart",
+      "old_sha256": "dd7342b7dd2e29166fb3cadb293fd0ab55167bc2cc0c65c28d573b6899bb2af1",
+      "sha256": "4ca40520ceae1466a7115543441ea3cce90b4de8a8569377bf714dd7e027b63a"
+    },
+    {
+      "path": "lib/core/home/home_layout_service.dart",
+      "old_sha256": "86f5611b16092687e17f7489c4aefeafe78977019eecc7081a209df2a418506d",
+      "sha256": "b0daf08cc3328acfe5642f89f40369449568417ed81466e7fed50c307bd36a3b"
+    },
+    {
+      "path": "lib/core/knowledge/editor/document_search.dart",
+      "old_sha256": "fc6dfac76c9a39bdb00a754c8a8d7e5f918f376e5e10703cdf344a8938f1432a",
+      "sha256": "0c82d1fef85f5930d22267b11aa44563e3729678ee103c73bfcf8d5d46f0f85c"
+    },
+    {
+      "path": "lib/core/knowledge/knowledge_preferences_coordinator.dart",
+      "old_sha256": "4a28a26cda4f99c529d42ee5db654cdd9c8515da6583fe1fc9ca9ae65cdcbc2c",
+      "sha256": "8abc00f74079bb80e709d25ab4417ebfac94f0a1e280575450622365e9fcf788"
+    },
+    {
+      "path": "lib/features/academy/academy_attendance_screen.dart",
+      "old_sha256": "2edf13641ec9e39834a98c1de3344c0a27364dcc3f82eb08e8437bed64f216c1",
+      "sha256": "16c6f872458ea09ad17ea5e9f98cd85850b400141d214e95d3a0d14a84caf35d"
+    },
+    {
+      "path": "lib/features/academy/academy_cloud_governance_screen.dart",
+      "old_sha256": "e4b50178382026ccbf75baf2f3b4bbd8184c2a01dc5af06e14b4bb0b9048b3dc",
+      "sha256": "0941cf568a38072be2d703221206523d18b85ac378105a461af4e85860ce6216"
+    },
+    {
+      "path": "lib/features/academy/academy_department_enterprise_screen.dart",
+      "old_sha256": "3ef0799223b8b9a62fdb8d15d13ddfd665ab2cde83433b6c9e39ddb012981c61",
+      "sha256": "7d74e41cf760076b8dae0a3254b176f0e467ebc230b56d4e21c5cb342dd9820c"
+    },
+    {
+      "path": "lib/features/academy/academy_department_operations_screen.dart",
+      "old_sha256": "b5715d646157f6ace2df78bd07fb360d91700df46f551de73acc82bb73772651",
+      "sha256": "80c8e83112ef02d4d5c755bf6fa249abcef30f4b4a819a3f467ed32cbe551bdc"
+    },
+    {
+      "path": "lib/features/academy/academy_departments_screen.dart",
+      "old_sha256": "952dbe59ea44fc70a2380d71154d761f13ae2ee24bf8a3f4aadbd7480f64204a",
+      "sha256": "a411bf79d310e9bb45579a07d2fd2762e41cf0421bbd86bfa5ad851730912718"
+    },
+    {
+      "path": "lib/features/academy/academy_imported_corrections_screen.dart",
+      "old_sha256": "f58517555c594c7094c707366330270a115bdfb8d6c68197a9228e3254f1c555",
+      "sha256": "86cef2e3be02f7743e60a711305b666bf031cad6597962a4f9cfb6a2c53f7663"
+    },
+    {
+      "path": "lib/features/academy/academy_learning_hall_assets_screen.dart",
+      "old_sha256": "ac79dc0e753d50da7aa5d670b194123ae3d335b7430ddcaf37e74fd8b2545a58",
+      "sha256": "46f4c446fb465e7cce530f1d6123175cfbbcd590886b45c01b88857927a4578f"
+    },
+    {
+      "path": "lib/features/academy/academy_lesson_assets_screen.dart",
+      "old_sha256": "8938a3d6f831975eafbd8337f9b03448ea9a65467123c3e643a0da600a7b14b9",
+      "sha256": "6536ad895ed8f84401f16bf956a5192f216affc07ebf124308a2e56d6eca33e9"
+    },
+    {
+      "path": "lib/features/academy/academy_official_results_screen.dart",
+      "old_sha256": "2f2ca30d2760084b042f2d03659de70623005f2fe0a00cce4c778d7540edecc8",
+      "sha256": "8fdb75bc1b1bcadd7a3d26636b2358eb9e4482e0bd013e0c354746aa2ce64903"
+    },
+    {
+      "path": "lib/features/academy/curriculum_import_center_screen.dart",
+      "old_sha256": "6c4d690f831a064d008eec629c35c215ce415f1974b1c169a1285e45eaad3b22",
+      "sha256": "d13abccc6cdfceb611c1756a3bde0f1356ebe35e36d4c9430b7b9088df06bf9f"
+    },
+    {
+      "path": "lib/features/academy/curriculum_learning_path_screen.dart",
+      "old_sha256": "2ca5fce47914871924ccf3d885bc74c110458a9089d9820f482402cc5d8a5ecf",
+      "sha256": "4a9fbd1246b54f17dc21c65de13e478cbe764056675d3ba583a10ac99dc4bdb7"
+    },
+    {
+      "path": "lib/features/academy/curriculum_quality_screen.dart",
+      "old_sha256": "f99c715d91744cfa32087831e766d0879d6d28b2da357b3155b6d9aaeebb97fc",
+      "sha256": "0a398bb5f81c06f0eb63d2e9344e53c0f80e41c31939ef16d47bdb0e7b5833d8"
+    },
+    {
+      "path": "lib/features/academy/curriculum_studio_screen.dart",
+      "old_sha256": "ecfd4cd64dc25b258b8f1d83e632bfdba04ba7848e97b6532d7e556bc312195b",
+      "sha256": "cf5ceaeb48b29f5fba77fccdb2986d8eda2d7ad3896083f4c3ef1130c73f635c"
+    },
+    {
+      "path": "lib/features/academy/curriculum_workspace_sync_screen.dart",
+      "old_sha256": "930ac23fabc5f55894870706745539f2be3395bdf11fa0b5d579296e1264ef31",
+      "sha256": "a7c50f0cda238ce5b6ef00ba6643c6915705fd25adb1d4566104c5f164216d05"
+    },
+    {
+      "path": "lib/features/academy/domain_operations_screen.dart",
+      "old_sha256": "7bb9dbd61f4dfc8cf69ea38b0f4509bf13cde46efa428ed1eb172e2aa3624861",
+      "sha256": "5557019a10aad3c3b4d154dc33949d2af3113c8369513cabac5c8c0a4b17e06b"
+    },
+    {
+      "path": "lib/features/academy/learning_hall_community_screen.dart",
+      "old_sha256": "c70a52887029dcf272d27607d6f9b1721c6a090d74ad410ff91a55f34cd9cd6c",
+      "sha256": "76d5be5beb05e86b34b4bb878807d2161ef3490f0e9dc4bce08eaa44c7a6a542"
+    },
+    {
+      "path": "lib/features/academy/learning_hall_privacy_screen.dart",
+      "old_sha256": "59d611ed3f834dd9fb45795489a09d3c74a1a113fdff16995144bf3dc7925e96",
+      "sha256": "ae1f2fff5d150523a101b87296cb049feb3779fe243639d976cb71e075b6df47"
+    },
+    {
+      "path": "lib/features/academy/learning_hall_screen.dart",
+      "old_sha256": "950295109a1fb8e0a69c7e4a243d231a7db769f0a13c19d8bfb018715a1dce3d",
+      "sha256": "952b9c78b2f29bc3739ca2f8502faf12753693e26c8f74f4215328c9ba8e32d9"
+    },
+    {
+      "path": "lib/features/academy/learning_hall_student_rights_screen.dart",
+      "old_sha256": "7faf87b93fa6dd4bdb0f98cd77fd388640c8d379192d364b876032f0c4640daa",
+      "sha256": "18ab578fe0357c60e845a259b6e72e6588e4212cc1b71f63fd5698db604592f2"
+    },
+    {
+      "path": "lib/features/academy/learning_hall_study_guide_screen.dart",
+      "old_sha256": "298037a827d0fb0c8d474680da92639bc7008f03e9aef4480cffbf9dcbde0301",
+      "sha256": "4a851595b0f0a84bafaf71330be63844c376f6c39a26137db77cdf029d0a800f"
+    },
+    {
+      "path": "lib/features/academy/lesson_attachments_screen.dart",
+      "old_sha256": "56b086304a4fbe1968f1ff4ae06763db1fcaee79203fa6f0bc6df544d2c49743",
+      "sha256": "992ff23e748bbcfcbf257957097a7c8677cf4633b4c5c26bf07178a3ce9f2c8c"
+    },
+    {
+      "path": "lib/features/academy/lesson_presentation_screen.dart",
+      "old_sha256": "96e05eb601eb7e609c63b263c72ae84b050bbd2bca10b28655a36db86b147f43",
+      "sha256": "8150da5754396f6d0b11c2080b22b23a7f478a392b8b08d6a99c083eba70f66d"
+    },
+    {
+      "path": "lib/features/academy/media_viewing_history_screen.dart",
+      "old_sha256": "6da1f07b6bc9a04aa3b18f59823db042dfb8bdc3a16d4483223f7d0af8e49d47",
+      "sha256": "addd76865d9ccfd8c538f901a97649fde775897cce12bd7652d2fe1de8c7dbdf"
+    },
+    {
+      "path": "lib/features/academy/widgets/academy_program_visual_identity.dart",
+      "old_sha256": "bea4f1c3e6059eacfba64bb58ee18a42bd8e3d35976aea88b0496f3980c249d6",
+      "sha256": "629e32e19171ec7ff9596ed0aaeeaadeb3024df5c6c248c37abb656bc160cb8d"
+    },
+    {
+      "path": "lib/features/administration/foundation_recovery_operations_screen.dart",
+      "old_sha256": "1daf7439433bb186fa12ff195b2cbff3c9942db56d0996ca50264e2576e381b7",
+      "sha256": "2e6e89a3905967bb06498509518c4a80e58b886ba6255859b58ad289f34f40c5"
+    },
+    {
+      "path": "lib/features/home/home_layout_editor_screen.dart",
+      "old_sha256": "28fc54c04fca77de4912c3128a1a0dbc15e0320d74a6c7b9c23d0baec0cd6319",
+      "sha256": "db27d795f276b56839df2760e6064453ad1fc304550a55bc3945b01e2c4be668"
+    },
+    {
+      "path": "lib/features/knowledge/widgets/document_tools_dialog.dart",
+      "old_sha256": "7e259768172da4dc2e7a88312b3b335c956e4f12ce4d15cdff462173d472892d",
+      "sha256": "d739b8f8079cf3a0e8afaf615678d1d1ffb179109b558d9fc3d6f65dd9f62814"
+    },
+    {
+      "path": "pubspec.yaml",
+      "old_sha256": "8c9a36288e063641eec49260fe0d771ec993578e69738943ec5eebd4bd7c5311",
+      "sha256": "619ac3fa3195eae5b1e1eac75a5871dd106d817abaed1f7f06137d2a02546826"
+    }
+  ],
+  "deleted": [],
+  "counts": {
+    "implementation_added_including_ci_and_tool": 23,
+    "source_test_added": 22,
+    "existing_modified_including_rules_config": 34,
+    "source_test_modified": 32,
+    "all_added_excluding_manifest": 25,
+    "all_modified": 34,
+    "all_files_including_manifest": 5687
+  },
+  "notes": "Manifest excludes its own hash. Reports and test logs do not count as implementation."
+}

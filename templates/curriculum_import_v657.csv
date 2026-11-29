@@ -1,0 +1,9 @@
+id,type,title,parentId,description,body,outcome,sourceRef,durationSeconds
+field_example,field,المجال العلمي,,وصف المجال,,,https://example.org/source,1800
+discipline_example,discipline,الحوسبة,field_example,تخصص الحوسبة,,,https://example.org/source,1800
+track_example,track,مسار البرمجة,discipline_example,التخصص البرمجي,,,https://example.org/source,1800
+program_example,program,برنامج البرمجة,track_example,دراسة الأساسيات,,,https://example.org/source,1800
+course_example,course,دورة بايثون,program_example,مقدمة في البرمجة,,,https://example.org/source,1800
+unit_example,unit,الوحدة الأولى,course_example,أساسيات البرمجة,,,https://example.org/source,1800
+week_example,week,الأسبوع الأول,unit_example,خطة الأسبوع,,,https://example.org/source,1800
+lesson_example,lesson,الدرس الأول,week_example,المفاهيم الأساسية,شرح تمهيدي,أن يفهم الطالب الأساسيات,https://example.org/source,1200

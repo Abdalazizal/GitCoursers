@@ -1,0 +1,166 @@
+{
+  "version": "6.170.0+376",
+  "source": "SHCA_V6169.zip",
+  "sourceSha256": "1150031ea3564f119c49ae251e098b6884caa657fbe336b55d53efc451f222c2",
+  "files": {
+    "backend/functions/academy_report_archive_store.cjs": {
+      "before": "62e5dd13ab5e99cdf7281b43a39d2fd134ce9e0a77dc096dc6f9c28d08741f1e",
+      "after": "fa45fd69e57d5d45ae8f1c9dc847eab3e0a6aab6f77941467e0670c901bdab30"
+    },
+    "backend/functions/academy_report_retention_contract.cjs": {
+      "before": "f2a578e324212d8b236a58de63a79f9486276b32cd0a04ca8207b41d61db4182",
+      "after": "584a75f7a75b2e92d80af7913b4365f6fe7f8d50a62682c6f6969a6473e0eb0a"
+    },
+    "backend/functions/academy_report_retention_service.cjs": {
+      "before": "a94f82c904de743fd05f69ec119944c8688a95dc87d6b0b1c7fa82f75950fe2f",
+      "after": "0bdec85cdd7841affd15e4cdc278d0a1805f2c9f0bd8d226a7a44ac5b5f36e3a"
+    },
+    "backend/functions/academy_report_schedule_contract.cjs": {
+      "before": "1f46e8981ffd6ebbbb81a5f323c667c1b21f76a5489c9782d4277665264044a9",
+      "after": "fbabbcbd076a376a77d7c68d88a940dda61b31b74d9c20f03454108aa7538da7"
+    },
+    "backend/functions/academy_report_schedule_lease.cjs": {
+      "before": "5ca8bbf31b296da3e8b33fa013cfb876bfc7b8dcd5d343cf9237a99af6db81d2",
+      "after": "70180c48b44f0af605c2ea2c26f1b9b826b510572cb3a1815b1e941824d860c8"
+    },
+    "backend/functions/academy_report_schedule_service.cjs": {
+      "before": "6c44d40b94406288b3fc10a05120163db59429b3f48bd003f6df71726327cc06",
+      "after": "46b3db913dc930796f4c2950318173612425b00513a301e096a42e320a3a670c"
+    },
+    "backend/functions/academy_report_schedule_store.cjs": {
+      "before": "e754df91c7572090d1ffc11bea4349c2dd4549cb4ef78299e1f024d971e22828",
+      "after": "8ad6bf181331da2bd0f907266ab9f17216e4266d791c3bfec2429d91cc40d781"
+    },
+    "backend/functions/index.cjs": {
+      "before": "ce24dff7477aeb0df8e9c37ac185c78c50bf450c12f5af858106667d1a783c3a",
+      "after": "b96baead53925686523cb22a3415e84a30b5c9feb194625d8dc7daa658825f96"
+    },
+    "backend/test/academy_report_retention_service.test.cjs": {
+      "before": "975be1cb53c692406b601a5a7ca46a84a9327cdc1d37797767cf83ab456046df",
+      "after": "ceb782433cfa1ba32c0750fdbe4678c650ec934a8b430f3d4133dc0cc2fc6233"
+    },
+    "firestore.indexes.json": {
+      "before": "fedd4ad0c109b5feb63bbb6dcccd09fd671657e48e6b9021327a87fef7cb636c",
+      "after": "5821a3195278c370cb023c0a2f96ef638feef50bdf72ed10581ae36a4380adf1"
+    },
+    "firestore.rules": {
+      "before": "0e0f3ddc370cd06981e99a9b767b9923f702500da170576eedb0188da11fbc9e",
+      "after": "d21d7ab04bca70348970f58e02bc1df0ca449529972743ca9f062a777e122b96"
+    },
+    "lib/core/academy/academy_report_schedule.dart": {
+      "before": "a2d12865426f8b91b85f8794f14d9cab2140b5310c931cfe4c37ae7789383bb7",
+      "after": "eec7a49e0ebe8778afbdc98f5e98d41e40a45c6064b11f02dd07896e932c5cb3"
+    },
+    "lib/features/academy/academy_cross_course_recommendation_screen.dart": {
+      "before": "8cb94c5ee8b7592bdd314ba9548d96b18f0e96db16078bca721a81973cc53c79",
+      "after": "e699997d969a61898e708965831dad20b1a9051750947ff5284866ac9b81ba20"
+    },
+    "lib/features/administration/foundation_enterprise_report_screen.dart": {
+      "before": "7d94f074e675d78d53662166cda4baa263c233fd6e7bc46a4ae83901e00c8c5d",
+      "after": "c584fe24a33b99c826ae6c1554d5bf9c43b4c34eec8536d17deef3c59d3c5fbd"
+    },
+    "lib/features/administration/foundation_report_archive_screen.dart": {
+      "before": "dc5552f91656db79770a168e2237c5e69660932fe649bc68608a4517daf0b016",
+      "after": "db6faacdfadb82a0f9df784c44f69a169e64ef6070da603a11c1a562ec3d2cf1"
+    },
+    "lib/features/administration/foundation_report_schedule_screen.dart": {
+      "before": "e6cbcfcb20ca8b053c529182ff89be329db7901140dafecfa05dc631896c24c4",
+      "after": "984254abd05e431b098a4c38b6620fb698d577b7771d9b0d7578d251a5a63935"
+    },
+    "lib/features/administration/widgets/foundation_report_retention_panel.dart": {
+      "before": "d3e23600da3fd1f7601f766c0cd06d9a64b94f0469335ebe821948cdda8bfc9b",
+      "after": "47eac1222b3289deffbb41fe547a38dc85efb461297af555d1ecdce40d2855ea"
+    },
+    "lib/features/administration/widgets/foundation_report_schedule_policy_panel.dart": {
+      "before": "163e4b52748215b011ffc299043bce51f307c6f8463e46cc951847be84f9b226",
+      "after": "f5292a712d80eb2ea7b0c49f07c8edc5378f2e9223c9d51e13d8df5b9b8de1e0"
+    },
+    "lib/features/administration/widgets/foundation_report_schedule_status_panel.dart": {
+      "before": "692bd0ecb4e588d4ddd5cfef1f0639b3cf0106728aed3aef28488175202cfd15",
+      "after": "5fc933b112d314e9b2b620cf549adb482ef2d39a3260964ecfb9bc8d15bf1aa6"
+    },
+    "pubspec.yaml": {
+      "before": "d3b820343529cf604a94de543b3716fa94eb0921473bce76439093e5d0a1a954",
+      "after": "0ed02e63202053a47491477707f7da3544dacaeac0b29834f82a4efbfadb36da"
+    },
+    "test/v6169_report_schedule_test.dart": {
+      "before": "f97597afe46fd00def93d3377ae9a772a0a00e7f5b0002a47838023cc3e9bb71",
+      "after": "3b29a79d538ec2095777e8aac696c63d8bd0935997c55df586084b0bf47d5e08"
+    }
+  },
+  "added": {
+    "backend/functions/academy_recommendation_walk_advance.cjs": "0a73794e48f527a3bc296dde986f00848b917fb601380111cf76e34caf450bb6",
+    "backend/functions/academy_recommendation_walk_callable.cjs": "32180c61626ad637b57ebd6b6fa8e896a9f56fa1e4bdcc4176e9a0e2af98a616",
+    "backend/functions/academy_recommendation_walk_contract.cjs": "ef3f103cafd9a1d617b61976f1fed24c0485a0107f4fa8ec468abc55818d26af",
+    "backend/functions/academy_recommendation_walk_directory.cjs": "e3d0a30319ab12ef2d7602010bf39f13d5359c46d938c25f3bdc6809d9e39eb8",
+    "backend/functions/academy_recommendation_walk_progress.cjs": "de8b3fa044e001d877789003861df2eb3b86c9c062d9ee33abea6c263577d555",
+    "backend/functions/academy_recommendation_walk_service.cjs": "5644c155effb1cb639e340bc5a1280693163a5b8b22f371ea41046432a04459b",
+    "backend/functions/academy_recommendation_walk_state.cjs": "4aa37208ec8d93fa6166b1c3997e3a782cbfe6c616041493f8edae152523d50a",
+    "backend/functions/academy_recommendation_walk_store.cjs": "f1266634480021ada19cb3367ca9de8e3edc089f1ad704474cc0517ee7042be2",
+    "backend/functions/academy_recommendation_walk_tree.cjs": "66108a1264d2e5e86a3ddb92d18ff2053c247938a2b0bc20162db28ce0de9ed8",
+    "backend/functions/academy_report_alert_callable.cjs": "5c7a0289572c937d1deae124962df1aa9d1f9627e3d8bfeed565ba4979e0ea5d",
+    "backend/functions/academy_report_alert_contract.cjs": "7e02bce31625b860b89f3912ba0eb1b44fb57a8a2d07fb95f2f4df8dbc975e2e",
+    "backend/functions/academy_report_alert_service.cjs": "d55697d751b8ec34b5b74c58a5391c4a004d828897a2f8f503dd7b2494cc09f8",
+    "backend/functions/academy_report_alert_store.cjs": "5ffc5c27aba2b2369c8aa602c3251666f0cab4531baaed8cb2dbfb826a172de8",
+    "backend/functions/academy_report_policy_revision.cjs": "d47be93f0a5db968a86f70fa2a8f1e4ba2451a8dc2c0a271e2dadfe6aa587b4e",
+    "backend/functions/academy_report_schedule_clock.cjs": "e9fef27324d5b32db5e989e269e88edbed80e13ff372b22c9bb44e0a3065d40c",
+    "backend/functions/academy_report_trash_callable.cjs": "8bb8554afac9fd36c36cf159c0ccfcfd42a11b9ac5f3f5b41d8c201634c47d2b",
+    "backend/functions/academy_report_trash_contract.cjs": "2ad155c040e12a2bfda9cc5da86f3812944b286601b95f83faf15ab967af6e4a",
+    "backend/functions/academy_report_trash_service.cjs": "aba3db406d07d28c1553560772ed87fe8565be7661a8eeb2a946f934526468fc",
+    "backend/functions/academy_report_trash_store.cjs": "7c8e592e2761033c008a5da511ec42a2ba24db07e008daf4c1b6a66c060fc6c7",
+    "backend/functions/academy_report_trash_transition.cjs": "80c0b80494460d5bf8cafd7635ad1156b77b0e015b6f6300f11d7035b2bb1eba",
+    "backend/test/academy_recommendation_walk_contract.test.cjs": "0275ac8c1bf43778957f258de3a002f7f7f14e387d919e496437d25e3d3c53fd",
+    "backend/test/academy_recommendation_walk_directory.test.cjs": "9ff80cab0f16ff0fc237ccacb6c7cd8d213d96e826d9a6344b2c626e8c43907d",
+    "backend/test/academy_recommendation_walk_progress.test.cjs": "13575678413416f792091b4d767994d5f41c79be8c3f59bcd717ea5984343c60",
+    "backend/test/academy_recommendation_walk_service.test.cjs": "102fe4783da9c2f71323af5adcf4f60e5276df0b4c30f7f33cccf0ebd99f1803",
+    "backend/test/academy_recommendation_walk_tree.test.cjs": "56f320f899f58c3d8e6cc84b719a480f32901b92ff170f8c01d1926a89b6b2c4",
+    "backend/test/academy_report_alert_service.test.cjs": "8dc70df5b8fa18a05816a3c94ff3436fdb6b8f762876dedb840d756b1f754c72",
+    "backend/test/academy_report_policy_revision.test.cjs": "e405e6262a4d499f2edb3b5a46a2ded74646d3c293ca81a0da7fb6051d790722",
+    "backend/test/academy_report_schedule_clock.test.cjs": "cbc55547827d4c8866b48eedf77c8a677f9717ce9cae9cc40811e83613d44643",
+    "backend/test/academy_report_trash_contract.test.cjs": "b6d38bc47d59ae3151bc1176b3f02c11d4cc9a27e12d68834d5b9feb0e07997e",
+    "backend/test/academy_report_trash_service.test.cjs": "97df4b2fd017ab792fb84d37c9ac5f50285000eba66635abbe81ee1f95523f32",
+    "backend/test/academy_v6170_integration.test.cjs": "3fc6ca386cbfde5ab7c9f91945ef5c137680bd165f786e521b8fdba9a37423e5",
+    "backend/test/helpers/recommendation_walk_fixture.cjs": "7ccaf9d0bead6554077d190169ea64730faf28a8abbeef5710cc525108181db0",
+    "backend/test/helpers/report_trash_fixture.cjs": "ace8c65bb9318648460f786894ca312a026de45812f28196b6266632abc97e31",
+    "lib/core/academy/academy_recommendation_walk_buffer.dart": "94ee5e7ecc8dae1ce500c1a28707bc3d2bbc16a366aae4880a8efb37cc765ac6",
+    "lib/core/academy/academy_recommendation_walk_cloud.dart": "e4bb1565c4f3265d6e3756b8fe3affc082995cb53f8237701d4f0e8b8fab7f5a",
+    "lib/core/academy/academy_recommendation_walk_job.dart": "36e25232a97907271854674a7018eb338a6a0bf9a4cba2edabc83e6f922af065",
+    "lib/core/academy/academy_recommendation_walk_result.dart": "df1f45b13dff8e3f176c74003b8894bd4dc2e35dc597b667e157cd6ea41c0c55",
+    "lib/core/academy/academy_report_alert.dart": "fa2812d626dd027cc5d39885d8e1b2d8517c2ce4ece9610a65700801a67b80f0",
+    "lib/core/academy/academy_report_policy_revision.dart": "46d24c850d1247eba5f6f8b6a9a0cdc93190826e49527652e4df55d3bf56f763",
+    "lib/core/academy/academy_report_trash.dart": "938f3ee1134a8b19d974bd8ff34dc893213d7fdc4b5eeaac31d26b5aedae6930",
+    "lib/features/academy/academy_recommendation_walk_screen.dart": "0f8ff27e7cea8f022db6a9f74906fa4d297e783ab1dd9df8cce97bb6a8c32b99",
+    "lib/features/academy/widgets/academy_recommendation_walk_buffer_panel.dart": "99eae944cdd45558debe039b506e15f70fd8eae7004cfb64bf5097e700bad605",
+    "lib/features/academy/widgets/academy_recommendation_walk_controls.dart": "162d5610fd94793eecaefadac2fd1b8aa0679b88f2169062ad419a97e0a2523e",
+    "lib/features/academy/widgets/academy_recommendation_walk_results.dart": "5a78635c845734259c4f2a36508e31f0e4080295fc8455279d124c8dea40ac7a",
+    "lib/features/academy/widgets/academy_recommendation_walk_status.dart": "c661f1e52a4330cb2e2907d6394a88df98c47087c412ba8c84128ab4ef3ed8f6",
+    "lib/features/administration/foundation_report_alerts_screen.dart": "8a85d24ece6db4eb27d640a28d7fdc2426ef91d476dff69f553735fc4889f2e9",
+    "lib/features/administration/foundation_report_design.dart": "ce7d9c7bc069eab6fa42a151ace3984ebc150f3e24dc9c95dc6ff9cf93b8038c",
+    "lib/features/administration/foundation_report_policy_history_screen.dart": "ac593ca0c0dc3dfa0702a0b7063749972ed01ad01d019b98bae3e688fe8963b9",
+    "lib/features/administration/foundation_report_trash_screen.dart": "fcc8f5c33bcf7ec0c59e6c1caaae361fca84e716bba40217e0c272d8b932352e",
+    "lib/features/administration/widgets/foundation_report_alert_card.dart": "538e8b542107724230cc9ed3369f11ebdabeb61159d6c94ba9cd5c4aecfb556f",
+    "lib/features/administration/widgets/foundation_report_clock_panel.dart": "7297d7ba6c5f0fc44c3aab098bf72cabf3a267077d57f8b08155c4bbbf765fcc",
+    "lib/features/administration/widgets/foundation_report_policy_revision_card.dart": "071cc895028183dd3b0ae44ba9d517b3437f4b43ab30ff2091fc703e013b4b7a",
+    "lib/features/administration/widgets/foundation_report_trash_card.dart": "88252a3fa442d0b95c15b54a24c3bd98e26ca735f65a646d2f46f7ae8f941f54",
+    "test/v6170_recommendation_walk_buffer_test.dart": "62e61352be4d5e4cc182ab14338aaa7d59ef07be3bffeba7f2e1b8530d9d1278",
+    "test/v6170_recommendation_walk_test.dart": "fabc61e342433ae965de7a63c473a4bc6e20a35166d7df381b4706652123f616",
+    "test/v6170_report_alert_test.dart": "8e03d64f746f3612e74d946619af6e783555009f06283674ad9165cc360deedc",
+    "test/v6170_report_policy_revision_test.dart": "f2c2208078c3acd099e8308897deba955eb4102fdc33b948ed552123deeec209",
+    "test/v6170_report_trash_test.dart": "3c66bd7d5ad5cef37184a3d6653fcf793420cf28738ccb8148f45cc9e6481372",
+    "V6_170_ENGINEERING_REPORT_AR.md": "e64daac20db73051dbff90dbfaa48003bc9a44c7397fe541ecbf170ed6e05515",
+    "docs/merge_history/v6170_replaced_originals.zip": "ac1ac0a19d343c7c04251dc4367f51c83f0fb851c9fc918f3a47b4af5d7d1472",
+    "docs/verification/v6_170/v6170_full_tests.log": "24bf63db02ae79fd42f5c156749c706f05da1413df18ca75200761da313bf799",
+    "docs/verification/v6_170/v6170_focused_tests.log": "a9b09dd937808e715f75e7b7d2718ae02dbda5eaa603ff5ac530e8094c3a8684",
+    "docs/verification/v6_170/v6170_backend_check.log": "c93bcc3788aa36c756d4eeb056677278032215a8d397c1fc049421845c4b3cd2"
+  },
+  "removed": [],
+  "tests": {
+    "passed": 1802,
+    "failed": 0,
+    "focused": 68,
+    "syntaxFiles": 343,
+    "dartTestsWrittenNotRun": 10
+  },
+  "flutterVerified": false,
+  "firebaseVerified": false
+}

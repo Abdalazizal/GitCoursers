@@ -1,0 +1,10 @@
+'use strict';
+const {onCall,HttpsError}=require('firebase-functions/v2/https'),{onSchedule}=require('firebase-functions/v2/scheduler'),{getFirestore,FieldValue}=require('firebase-admin/firestore');
+const {verifyActor}=require('./academy_recommendation_identity.cjs'),{verifyLiveAuth}=require('./academy_foundation_live_auth.cjs');
+const S=require('./academy_recommendation_auto_service.cjs'),W=require('./academy_recommendation_auto_worker.cjs'),C=require('./academy_recommendation_cleanup.cjs'),A=require('./academy_recommendation_admin_status.cjs');
+const wrap=(fn,verify)=>onCall({region:'us-central1',enforceAppCheck:true,maxInstances:3,timeoutSeconds:120},async req=>{try{return await fn({db:getFirestore(),auth:req.auth,input:req.data,verifyActor:verify,timestamp:()=>FieldValue.serverTimestamp()});}catch(e){throw new HttpsError('failed-precondition',['recommendation_auto_conflict','recommendation_auto_not_allowed','recommendation_auto_already_enabled'].includes(e.message)?e.message:'recommendation_operation_failed');}});
+exports.academyRecommendationAutomation=wrap(S.run,verifyActor);
+exports.foundationRecommendationStatus=wrap(A.run,verifyLiveAuth);
+exports.foundationCleanupRecommendations=wrap(C.manual,verifyLiveAuth);
+exports.academyRecommendationWorker=onSchedule({region:'us-central1',schedule:'every 5 minutes',timeZone:'UTC',timeoutSeconds:540,maxInstances:1},async()=>console.log('recommendation_worker',JSON.stringify(await W.tick({db:getFirestore(),verifyActor}))));
+exports.academyRecommendationCleanup=onSchedule({region:'us-central1',schedule:'every 60 minutes',timeZone:'UTC',timeoutSeconds:300,maxInstances:1},async()=>console.log('recommendation_cleanup',JSON.stringify(await C.sweep({db:getFirestore()}))));

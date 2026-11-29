@@ -1,0 +1,72 @@
+name: Academy curriculum import V6.58 quality gates
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - 'lib/core/academy/curriculum_import*'
+      - 'lib/core/academy/academy_xlsx_reader.dart'
+      - 'lib/core/academy/curriculum_document_review.dart'
+      - 'lib/features/academy/curriculum_import_center_screen.dart'
+      - 'lib/features/academy/curriculum_studio_screen.dart'
+      - 'firestore.rules'
+      - '.github/workflows/academy-curriculum-import-v658-quality.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'lib/core/academy/curriculum_import*'
+      - 'lib/core/academy/academy_xlsx_reader.dart'
+      - 'lib/core/academy/curriculum_document_review.dart'
+      - 'lib/features/academy/**'
+      - 'firestore.rules'
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm run check && npm run postcheck && npm run check:v657 && npm run check:v658
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+  firestore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+        working-directory: backend
+      - name: Verify cloud import collections under Firebase Emulator
+        run: npx firebase emulators:exec --project demo-shca-v658 --config ../firebase.json --only firestore "npm run test:emulator:v658"
+        working-directory: backend
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test test/curriculum_import_governance_v657_test.dart test/curriculum_import_xlsx_safety_v657_test.dart test/curriculum_document_review_v658_test.dart test/curriculum_import_cloud_bridge_v658_test.dart
+      - run: flutter build web --release

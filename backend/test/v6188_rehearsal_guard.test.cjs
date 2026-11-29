@@ -1,0 +1,4 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),F=require('./helpers/rehearsal_fixture.cjs'),{guard}=require('../scripts/institution-rehearsal/guard.cjs');
+const a={target:F.target,inst:F.inst,source:F.source,env:F.env,confirmation:`REHEARSE:${F.target}:${F.inst}`};
+test('rehearsal requires an explicit demo project and local emulator',()=>{A.doesNotThrow(()=>guard(a));for(const host of ['', 'remote:8080','127.0.0.2:8080','localhost:65536','localhost:0','http://localhost:8080'])A.throws(()=>guard({...a,env:{...a.env,FIRESTORE_EMULATOR_HOST:host}}),/isolated/);});
+test('rehearsal refuses source project and mismatched environment or confirmation',()=>{for(const patch of [{source:F.target},{target:'production-project'},{confirmation:'yes'},{env:{...a.env,GCLOUD_PROJECT:'other-project'}},{env:{...a.env,GOOGLE_CLOUD_PROJECT:'other-project'}}])A.throws(()=>guard({...a,...patch}),/isolated/);});

@@ -1,0 +1,19 @@
+'use strict';
+const assert=require('node:assert/strict');
+const N=require('../../functions/academy_learning_inbox_logic.cjs');
+const R=require('../../functions/academy_learning_delivery_record.cjs');
+const Policy=require('../../functions/academy_learning_delivery_policy.cjs');
+const Pref=require('../../functions/academy_learning_delivery_preferences.cjs');
+const inst='school_01',uid='student_01',auth={uid,token:{institutionId:inst,role:'student',email_verified:true}},admin={uid:'root_01',token:{platformRoot:true,email_verified:true}},user={uid,email:'student@example.test',emailVerified:true,disabled:false,customClaims:{institutionId:inst,role:'student'}};
+function fixture(){let rows=new Map(),sequence=0,queue=Promise.resolve(),at=Date.now()-10000;
+ const snap=p=>({id:p.split('/').at(-1),ref:doc(p),exists:rows.has(p),data:()=>structuredClone(rows.get(p))});
+ const doc=p=>({path:p,id:p.split('/').at(-1),collection:n=>collection(`${p}/${n}`),get:async()=>snap(p)});
+ function query(matches,filters=[],field=null,n=Infinity){const q={where:(k,op,v)=>query(matches,[...filters,[k,op,v]],field,n),orderBy:k=>query(matches,filters,k,n),limit:limit=>query(matches,filters,field,limit),async get(){const docs=[...rows.keys()].filter(matches).map(snap).filter(d=>filters.every(([k,op,v])=>op==='=='?d.data()[k]===v:op==='in'?v.includes(d.data()[k]):op==='<='?typeof d.data()[k]==='number'&&d.data()[k]<=v:false));if(field)docs.sort((a,b)=>a.data()[field]-b.data()[field]||a.id.localeCompare(b.id));const page=docs.slice(0,n);return{docs:page,size:page.length};},count:()=>({get:async()=>({data:()=>({count:0})})})};q.count=()=>({get:async()=>{const x=await q.get();return{data:()=>({count:x.size})};}});return q;}
+ function collection(p){return{doc:(id=`auto_${++sequence}`)=>doc(`${p}/${id}`),...query(x=>x.startsWith(p+'/')&&!x.slice(p.length+1).includes('/'))};}
+ const db={doc,collection,collectionGroup:n=>query(p=>p.split('/').at(-2)===n),runTransaction(fn){const work=queue.then(async()=>{const next=structuredClone(rows);let written=false;const put=(ref,data,mode)=>{written=true;if(mode==='create'&&next.has(ref.path))throw Error('exists');if(mode==='update'&&!next.has(ref.path))throw Error('missing');next.set(ref.path,structuredClone(mode==='update'?{...next.get(ref.path),...data}:data));};const result=await fn({get:async ref=>{assert.equal(written,false,'all reads before writes');return ref.get();},create:(r,v)=>put(r,v,'create'),set:(r,v)=>put(r,v,'set'),update:(r,v)=>put(r,v,'update'),delete:r=>{written=true;next.delete(r.path);}});rows=next;return result;});queue=work.catch(()=>{});return work;}};
+ const root=db.collection('institutions').doc(inst),now=()=>at;
+ async function policy(patch={}){const old=await Policy.run({db,auth:admin,input:{institutionId:inst,action:'get'}});return Policy.run({db,auth:admin,now,input:{institutionId:inst,action:'save',expectedRevision:old.policy.revision,push:true,email:true,roles:['student'],reason:'Approved test notification policy',...patch}});}
+ async function pref(patch={},u=user){const old=await Pref.run({db,auth,user:u,input:{institutionId:inst,action:'get'}});return Pref.run({db,auth,user:u,now,input:{institutionId:inst,action:'save',expectedRevision:old.preferences.revision,push:true,email:true,...patch}});}
+ async function notice(recordId='source_1',eventType='approveCourse'){const row=await db.runTransaction(tx=>N.append(tx,root,{recordId,revision:1,courseId:'course_1',cohortId:'cohort_1'},eventType,uid,'teacher_1',()=>null,'2026-11-26'));const refs=Object.fromEntries(R.CHANNELS.map(c=>[c,R.jobs(root).doc(R.id(inst,row.notificationId,c))]));at=Math.max(at,...Object.values(refs).map(ref=>rows.get(ref.path)?.createdAtMs||0));return {row,refs};}
+ return {db,root,rows:()=>rows,now,advance:ms=>{at+=ms;},policy,pref,notice};}
+module.exports={fixture,inst,uid,auth,admin,user};

@@ -1,0 +1,444 @@
+TAP version 13
+# Subtest: small wallets retain complete direct reconciliation; status is not a proof
+ok 1 - small wallets retain complete direct reconciliation; status is not a proof
+  ---
+  duration_ms: 5.498584
+  type: 'test'
+  ...
+# Subtest: large wallet must have a completed current audit; claims then work and stay idempotent
+ok 2 - large wallet must have a completed current audit; claims then work and stay idempotent
+  ---
+  duration_ms: 1369.759636
+  type: 'test'
+  ...
+# Subtest: extended result permits voluntary board publication and withdrawal without valid audit
+ok 3 - extended result permits voluntary board publication and withdrawal without valid audit
+  ---
+  duration_ms: 8578.256114
+  type: 'test'
+  ...
+# Subtest: changed head and expired proof cannot be used; no award writes on failure
+ok 4 - changed head and expired proof cannot be used; no award writes on failure
+  ---
+  duration_ms: 1277.968827
+  type: 'test'
+  ...
+# Subtest: mismatched balance needs repair; repaired head qualifies
+ok 5 - mismatched balance needs repair; repaired head qualifies
+  ---
+  duration_ms: 1288.84361
+  type: 'test'
+  ...
+# Subtest: invalid or tampered audit cannot qualify; status does not expose internal digest
+ok 6 - invalid or tampered audit cannot qualify; status does not expose internal digest
+  ---
+  duration_ms: 1357.435582
+  type: 'test'
+  ...
+# Subtest: student status rejects extra identity fields and cross-institution use
+ok 7 - student status rejects extra identity fields and cross-institution use
+  ---
+  duration_ms: 0.590229
+  type: 'test'
+  ...
+# Subtest: head above extended limit fails closed before reading receipts
+ok 8 - head above extended limit fails closed before reading receipts
+  ---
+  duration_ms: 0.347898
+  type: 'test'
+  ...
+# Subtest: bitmap completeness checked independently of seal
+ok 9 - bitmap completeness checked independently of seal
+  ---
+  duration_ms: 0.416236
+  type: 'test'
+  ...
+# Subtest: verified baseline accepts bounded contiguous suffix without extending expiry
+ok 10 - verified baseline accepts bounded contiguous suffix without extending expiry
+  ---
+  duration_ms: 1282.43951
+  type: 'test'
+  ...
+# Subtest: suffix rejects missing receipt and wrong aggregate
+ok 11 - suffix rejects missing receipt and wrong aggregate
+  ---
+  duration_ms: 1285.159041
+  type: 'test'
+  ...
+# Subtest: suffix exceeds read budget and needs fresh full audit
+ok 12 - suffix exceeds read budget and needs fresh full audit
+  ---
+  duration_ms: 1234.107115
+  type: 'test'
+  ...
+# Subtest: suffix duplicate revision cannot be used
+ok 13 - suffix duplicate revision cannot be used
+  ---
+  duration_ms: 1272.105344
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19061.894266
+TAP version 13
+# Subtest: default catalog and ranks have exact boundaries and badge conditions
+ok 1 - default catalog and ranks have exact boundaries and badge conditions
+  ---
+  duration_ms: 1.955044
+  type: 'test'
+  ...
+# Subtest: reject invalid catalog order, duplicate labels, prototype metrics, unsafe names
+ok 2 - reject invalid catalog order, duplicate labels, prototype metrics, unsafe names
+  ---
+  duration_ms: 0.727199
+  type: 'test'
+  ...
+# Subtest: catalog independent per institution, revisions checked and root only
+ok 3 - catalog independent per institution, revisions checked and root only
+  ---
+  duration_ms: 2.61644
+  type: 'test'
+  ...
+# Subtest: catalog write and audit roll back together
+ok 4 - catalog write and audit roll back together
+  ---
+  duration_ms: 0.552677
+  type: 'test'
+  ...
+# Subtest: student sees configurable ranks and badges without changing wallet or grades
+ok 5 - student sees configurable ranks and badges without changing wallet or grades
+  ---
+  duration_ms: 3.427947
+  type: 'test'
+  ...
+# Subtest: disabled board and empty wallet cannot publish
+ok 6 - disabled board and empty wallet cannot publish
+  ---
+  duration_ms: 3.283388
+  type: 'test'
+  ...
+# Subtest: publishing requires consent and returns only alias and earned points to other students
+ok 7 - publishing requires consent and returns only alias and earned points to other students
+  ---
+  duration_ms: 2.168556
+  type: 'test'
+  ...
+# Subtest: withdrawal deletes entry even after policy disabled, repeated withdrawal safe
+ok 8 - withdrawal deletes entry even after policy disabled, repeated withdrawal safe
+  ---
+  duration_ms: 1.544497
+  type: 'test'
+  ...
+# Subtest: old weekly snapshot excluded and wallet snapshot does not change on next award
+ok 9 - old weekly snapshot excluded and wallet snapshot does not change on next award
+  ---
+  duration_ms: 2.43787
+  type: 'test'
+  ...
+# Subtest: corrupt wallet prevents publication and failure of audit rolls back publication
+ok 10 - corrupt wallet prevents publication and failure of audit rolls back publication
+  ---
+  duration_ms: 1.8124
+  type: 'test'
+  ...
+# Subtest: board excludes disabled and moved accounts, denies teacher and cross institution inputs
+ok 11 - board excludes disabled and moved accounts, denies teacher and cross institution inputs
+  ---
+  duration_ms: 2.765726
+  type: 'test'
+  ...
+# Subtest: board index exists and direct rules deny reads and writes
+ok 12 - board index exists and direct rules deny reads and writes
+  ---
+  duration_ms: 0.908316
+  type: 'test'
+  ...
+# Subtest: derived search advances across 200 nonmatches rather than falsely ending
+ok 13 - derived search advances across 200 nonmatches rather than falsely ending
+  ---
+  duration_ms: 6.738927
+  type: 'test'
+  ...
+# Subtest: combined priority and overdue respects current governance and excludes resolved
+ok 14 - combined priority and overdue respects current governance and excludes resolved
+  ---
+  duration_ms: 0.367731
+  type: 'test'
+  ...
+# Subtest: derived pagination does not skip matching rows between pages
+ok 15 - derived pagination does not skip matching rows between pages
+  ---
+  duration_ms: 0.612806
+  type: 'test'
+  ...
+# Subtest: catalog history records every revision; historical restore creates a new revision
+ok 16 - catalog history records every revision; historical restore creates a new revision
+  ---
+  duration_ms: 1.38767
+  type: 'test'
+  ...
+# Subtest: history write failure rolls back policy and audit
+ok 17 - history write failure rolls back policy and audit
+  ---
+  duration_ms: 0.480136
+  type: 'test'
+  ...
+# Subtest: policy history pagination preserves older revisions
+ok 18 - policy history pagination preserves older revisions
+  ---
+  duration_ms: 12.258957
+  type: 'test'
+  ...
+# Subtest: v6160 saved matrix governs search scores and priority filter
+ok 19 - v6160 saved matrix governs search scores and priority filter
+  ---
+  duration_ms: 0.585256
+  type: 'test'
+  ...
+# Subtest: v6161 permanent award claims verified eligibility once, with private snapshot
+ok 20 - v6161 permanent award claims verified eligibility once, with private snapshot
+  ---
+  duration_ms: 2.10895
+  type: 'test'
+  ...
+# Subtest: v6161 permanent awards survive catalog disablement and style edits without duplicates
+ok 21 - v6161 permanent awards survive catalog disablement and style edits without duplicates
+  ---
+  duration_ms: 2.044778
+  type: 'test'
+  ...
+# Subtest: v6161 award refuses corrupt wallet and rolls back when audit fails
+ok 22 - v6161 award refuses corrupt wallet and rolls back when audit fails
+  ---
+  duration_ms: 0.89733
+  type: 'test'
+  ...
+# Subtest: v6161 award tampering and foreign cursor fail closed
+ok 23 - v6161 award tampering and foreign cursor fail closed
+  ---
+  duration_ms: 5.078106
+  type: 'test'
+  ...
+# Subtest: v6162 revocation preserves award snapshot, displays state, and blocks repeated claim
+ok 24 - v6162 revocation preserves award snapshot, displays state, and blocks repeated claim
+  ---
+  duration_ms: 9.356771
+  type: 'test'
+  ...
+# Subtest: v6162 award management rejects non-root, wrong target, stale digest and audit failure
+ok 25 - v6162 award management rejects non-root, wrong target, stale digest and audit failure
+  ---
+  duration_ms: 1.124877
+  type: 'test'
+  ...
+# Subtest: v6162 tampered revocation fails closed instead of displaying active award
+ok 26 - v6162 tampered revocation fails closed instead of displaying active award
+  ---
+  duration_ms: 3.206725
+  type: 'test'
+  ...
+# Subtest: board freeze invalidates existing consent without affecting awards; resume requires new consent
+ok 27 - board freeze invalidates existing consent without affecting awards; resume requires new consent
+  ---
+  duration_ms: 11.250304
+  type: 'test'
+  ...
+# Subtest: board emergency is root-only and institution-scoped; stale control cannot overwrite
+ok 28 - board emergency is root-only and institution-scoped; stale control cannot overwrite
+  ---
+  duration_ms: 9.433237
+  type: 'test'
+  ...
+# Subtest: withdrawal and freeze during external identity lookup are excluded from final board response
+ok 29 - withdrawal and freeze during external identity lookup are excluded from final board response
+  ---
+  duration_ms: 2.676467
+  type: 'test'
+  ...
+# Subtest: restoring catalog values cannot undo privacy freeze
+ok 30 - restoring catalog values cannot undo privacy freeze
+  ---
+  duration_ms: 2.938288
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 253.676595
+TAP version 13
+# Subtest: course overview is private and empty activities do not imply completion
+ok 1 - course overview is private and empty activities do not imply completion
+  ---
+  duration_ms: 14.599239
+  type: 'test'
+  ...
+# Subtest: three published lessons are returned in bounded, nonoverlapping pages
+ok 2 - three published lessons are returned in bounded, nonoverlapping pages
+  ---
+  duration_ms: 11.142215
+  type: 'test'
+  ...
+# Subtest: only audited student formative evidence is counted and no answers leak
+ok 3 - only audited student formative evidence is counted and no answers leak
+  ---
+  duration_ms: 21.783473
+  type: 'test'
+  ...
+# Subtest: teacher report is published-workload only, and staff never receive student activity
+ok 4 - teacher report is published-workload only, and staff never receive student activity
+  ---
+  duration_ms: 5.035763
+  type: 'test'
+  ...
+# Subtest: bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+ok 5 - bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+  ---
+  duration_ms: 1.41875
+  type: 'test'
+  ...
+# Subtest: course ancestry, lesson unit and damaged activity audits fail closed
+ok 6 - course ancestry, lesson unit and damaged activity audits fail closed
+  ---
+  duration_ms: 5.341327
+  type: 'test'
+  ...
+# Subtest: independent page summaries reject forged pagination and do not claim full course
+ok 7 - independent page summaries reject forged pagination and do not claim full course
+  ---
+  duration_ms: 1.002325
+  type: 'test'
+  ...
+# Subtest: opt-in configured recognition uses audited activity and keeps legacy contract separate
+ok 8 - opt-in configured recognition uses audited activity and keeps legacy contract separate
+  ---
+  duration_ms: 11.09159
+  type: 'test'
+  ...
+# Subtest: v6161 historical audited participation preview and atomic claim across both kinds
+ok 9 - v6161 historical audited participation preview and atomic claim across both kinds
+  ---
+  duration_ms: 11.971821
+  type: 'test'
+  ...
+# Subtest: v6161 concurrent claims reject stale preview and do not double count
+ok 10 - v6161 concurrent claims reject stale preview and do not double count
+  ---
+  duration_ms: 8.196918
+  type: 'test'
+  ...
+# Subtest: v6161 wrong institution, role, course, and nonmember reject historical claim
+ok 11 - v6161 wrong institution, role, course, and nonmember reject historical claim
+  ---
+  duration_ms: 4.544926
+  type: 'test'
+  ...
+# Subtest: v6161 damaged source receipt rejects migration before writes
+ok 12 - v6161 damaged source receipt rejects migration before writes
+  ---
+  duration_ms: 3.99695
+  type: 'test'
+  ...
+# Subtest: v6161 policy change and failed transaction prevent stale or partial credit
+ok 13 - v6161 policy change and failed transaction prevent stale or partial credit
+  ---
+  duration_ms: 6.252397
+  type: 'test'
+  ...
+# Subtest: v6161 normal first-participation rewards are not granted again by migration
+ok 14 - v6161 normal first-participation rewards are not granted again by migration
+  ---
+  duration_ms: 3.637596
+  type: 'test'
+  ...
+# Subtest: v6163 local policy is used by verified training transactions and course progress while legacy score remains stable
+ok 15 - v6163 local policy is used by verified training transactions and course progress while legacy score remains stable
+  ---
+  duration_ms: 3.099047
+  type: 'test'
+  ...
+# Subtest: v6163 historical preview invalidated by local policy change and new receipts use exact local policy
+ok 16 - v6163 historical preview invalidated by local policy change and new receipts use exact local policy
+  ---
+  duration_ms: 7.239765
+  type: 'test'
+  ...
+# Subtest: v6166 administrative batch previews verified student and excludes foreign member, then attributes claim to administrator
+ok 17 - v6166 administrative batch previews verified student and excludes foreign member, then attributes claim to administrator
+  ---
+  duration_ms: 6.40346
+  type: 'test'
+  ...
+# Subtest: v6166 preview bound to actor, reason and evidence; replay cannot award twice
+ok 18 - v6166 preview bound to actor, reason and evidence; replay cannot award twice
+  ---
+  duration_ms: 8.041589
+  type: 'test'
+  ...
+# Subtest: v6166 batch rejects duplicate, malformed, over-limit and non-root payloads before writes
+ok 19 - v6166 batch rejects duplicate, malformed, over-limit and non-root payloads before writes
+  ---
+  duration_ms: 2.786937
+  type: 'test'
+  ...
+# Subtest: v6166 live student movement after preview prevents administrative claim
+ok 20 - v6166 live student movement after preview prevents administrative claim
+  ---
+  duration_ms: 4.46893
+  type: 'test'
+  ...
+# Subtest: v6166 stale evidence or transaction abort cannot create partial wallet or audit
+ok 21 - v6166 stale evidence or transaction abort cannot create partial wallet or audit
+  ---
+  duration_ms: 5.888164
+  type: 'test'
+  ...
+# Subtest: cross-course recommendation service integrates verified training evidence and excludes an unauthorized context
+ok 22 - cross-course recommendation service integrates verified training evidence and excludes an unauthorized context
+  ---
+  duration_ms: 4.112616
+  type: 'test'
+  ...
+# Subtest: verified learning directory uses real admission and enrollment receipts
+ok 23 - verified learning directory uses real admission and enrollment receipts
+  ---
+  duration_ms: 5.852382
+  type: 'test'
+  ...
+# Subtest: large-wallet migration requires extended audit; v6174 rechecks appended receipts without extending freshness
+ok 24 - large-wallet migration requires extended audit; v6174 rechecks appended receipts without extending freshness
+  ---
+  duration_ms: 237.971331
+  type: 'test'
+  ...
+# Subtest: v6173 large-wallet administrative migration explains missing audit and preserves source
+ok 25 - v6173 large-wallet administrative migration explains missing audit and preserves source
+  ---
+  duration_ms: 36.057075
+  type: 'test'
+  ...
+# Subtest: v6173 direct verified backfill can cross old 2000-receipt boundary
+ok 26 - v6173 direct verified backfill can cross old 2000-receipt boundary
+  ---
+  duration_ms: 104.864488
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 648.586268

@@ -1,0 +1,11 @@
+PASS: strict canonical date parser exists
+PASS: plan validation delegates to strict parser
+PASS: overflow day and month-zero tests exist
+PASS: leap-day valid and invalid tests exist
+PASS: plan-calendar sync validates both plans
+PASS: coordinator performs a guarded batch write
+PASS: LocalStore compare-and-set checks raw versions
+PASS: LocalStore rolls back partial batch writes
+PASS: Home revision events are retained during saves
+PASS: pending Home refresh runs after save completion
+10/10 focused source checks

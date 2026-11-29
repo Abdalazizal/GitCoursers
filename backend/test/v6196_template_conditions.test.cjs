@@ -1,0 +1,11 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),F=require('../functions/knowledge_validation/template_fields.cjs'),P=require('../functions/knowledge_preferences_logic.cjs');
+const markdown='{{نوع}} {{سبب}} {{خيار}}',source={name:'نوع',kind:'choice',required:true,options:['أ','ب']},dependent={name:'سبب',kind:'text',required:false,options:[],requiredWhen:{field:'نوع',equals:'ب'}},other={name:'خيار',kind:'choice',required:false,options:['ج','د']};
+const rules=[source,dependent,other];
+const payload=r=>({expectedRevision:0,payload:JSON.stringify({format:'knowledge_preferences_v1',templates:[{id:'t',title:'قالب',markdown,version:1,changeLog:[],fieldRules:r}],view:null})});
+test('valid conditional required field is accepted in cloud preferences',()=>{a.equal(F.rules(rules,markdown),true);a.equal(P.validate(payload(rules)).expectedRevision,0);});
+for(const [name,condition] of [['null',null],['unknown source',{field:'مفقود',equals:'ب'}],['self',{field:'سبب',equals:'ب'}],['unknown value',{field:'نوع',equals:'ج'}],['extra key',{field:'نوع',equals:'ب',extra:true}],['missing equals',{field:'نوع'}],['number value',{field:'نوع',equals:1}]])test('reject '+name,()=>{const r=[source,{...dependent,requiredWhen:condition}];a.equal(F.rules(r,markdown),false);a.throws(()=>P.validate(payload(r)),/invalid/);});
+test('always required cannot also have a condition',()=>a.equal(F.rules([source,{...dependent,required:true}],markdown),false));
+test('trigger must be a defined choice field',()=>a.equal(F.rules([{...source,kind:'text',options:[]},dependent],markdown),false));
+test('acyclic chained conditions accepted, cycles rejected',()=>{a.equal(F.rules([{...source,required:false,requiredWhen:{field:'خيار',equals:'ج'}},dependent,other],markdown),true);a.equal(F.rules([{...source,required:false,requiredWhen:{field:'خيار',equals:'ج'}},{...other,requiredWhen:{field:'نوع',equals:'أ'}}],markdown),false);});
+test('deleting a trigger or option makes dependent rule invalid',()=>{a.equal(F.rules([dependent],markdown),false);a.equal(F.rules([{...source,options:['أ']},dependent],markdown),false);});

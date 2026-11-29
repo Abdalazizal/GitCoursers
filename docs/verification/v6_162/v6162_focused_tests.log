@@ -1,0 +1,592 @@
+TAP version 13
+# Subtest: course overview is private and empty activities do not imply completion
+ok 1 - course overview is private and empty activities do not imply completion
+  ---
+  duration_ms: 29.767497
+  type: 'test'
+  ...
+# Subtest: three published lessons are returned in bounded, nonoverlapping pages
+ok 2 - three published lessons are returned in bounded, nonoverlapping pages
+  ---
+  duration_ms: 46.689741
+  type: 'test'
+  ...
+# Subtest: only audited student formative evidence is counted and no answers leak
+ok 3 - only audited student formative evidence is counted and no answers leak
+  ---
+  duration_ms: 26.662179
+  type: 'test'
+  ...
+# Subtest: teacher report is published-workload only, and staff never receive student activity
+ok 4 - teacher report is published-workload only, and staff never receive student activity
+  ---
+  duration_ms: 8.107678
+  type: 'test'
+  ...
+# Subtest: bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+ok 5 - bad credentials, admission and enrollment are denied; no staff role can masquerade as student
+  ---
+  duration_ms: 0.917839
+  type: 'test'
+  ...
+# Subtest: course ancestry, lesson unit and damaged activity audits fail closed
+ok 6 - course ancestry, lesson unit and damaged activity audits fail closed
+  ---
+  duration_ms: 8.315035
+  type: 'test'
+  ...
+# Subtest: independent page summaries reject forged pagination and do not claim full course
+ok 7 - independent page summaries reject forged pagination and do not claim full course
+  ---
+  duration_ms: 0.309578
+  type: 'test'
+  ...
+# Subtest: opt-in configured recognition uses audited activity and keeps legacy contract separate
+ok 8 - opt-in configured recognition uses audited activity and keeps legacy contract separate
+  ---
+  duration_ms: 36.706214
+  type: 'test'
+  ...
+# Subtest: v6161 historical audited participation preview and atomic claim across both kinds
+ok 9 - v6161 historical audited participation preview and atomic claim across both kinds
+  ---
+  duration_ms: 23.884155
+  type: 'test'
+  ...
+# Subtest: v6161 concurrent claims reject stale preview and do not double count
+ok 10 - v6161 concurrent claims reject stale preview and do not double count
+  ---
+  duration_ms: 10.686407
+  type: 'test'
+  ...
+# Subtest: v6161 wrong institution, role, course, and nonmember reject historical claim
+ok 11 - v6161 wrong institution, role, course, and nonmember reject historical claim
+  ---
+  duration_ms: 6.171871
+  type: 'test'
+  ...
+# Subtest: v6161 damaged source receipt rejects migration before writes
+ok 12 - v6161 damaged source receipt rejects migration before writes
+  ---
+  duration_ms: 8.717922
+  type: 'test'
+  ...
+# Subtest: v6161 policy change and failed transaction prevent stale or partial credit
+ok 13 - v6161 policy change and failed transaction prevent stale or partial credit
+  ---
+  duration_ms: 16.354712
+  type: 'test'
+  ...
+# Subtest: v6161 normal first-participation rewards are not granted again by migration
+ok 14 - v6161 normal first-participation rewards are not granted again by migration
+  ---
+  duration_ms: 26.226083
+  type: 'test'
+  ...
+# Subtest: complete audit calculates exact historical points by course and receipt type
+ok 15 - complete audit calculates exact historical points by course and receipt type
+  ---
+  duration_ms: 20.284453
+  type: 'test'
+  ...
+# Subtest: empty wallet audit never creates documents
+ok 16 - empty wallet audit never creates documents
+  ---
+  duration_ms: 0.465029
+  type: 'test'
+  ...
+# Subtest: student audit isolation rejects foreign institution, owner override and teacher
+ok 17 - student audit isolation rejects foreign institution, owner override and teacher
+  ---
+  duration_ms: 1.997238
+  type: 'test'
+  ...
+# Subtest: root preview and repair correct aggregate only with audit, not receipts
+ok 18 - root preview and repair correct aggregate only with audit, not receipts
+  ---
+  duration_ms: 29.829199
+  type: 'test'
+  ...
+# Subtest: repair rejects changed preview and missing or duplicate receipt history
+ok 19 - repair rejects changed preview and missing or duplicate receipt history
+  ---
+  duration_ms: 1.004598
+  type: 'test'
+  ...
+# Subtest: audit detects wrong revision even if document is omitted by ordered query
+ok 20 - audit detects wrong revision even if document is omitted by ordered query
+  ---
+  duration_ms: 0.449816
+  type: 'test'
+  ...
+# Subtest: reconciliation fails atomically if audit fails
+ok 21 - reconciliation fails atomically if audit fails
+  ---
+  duration_ms: 0.784272
+  type: 'test'
+  ...
+# Subtest: root checks target live role, institution, disabled and verified status
+ok 22 - root checks target live role, institution, disabled and verified status
+  ---
+  duration_ms: 0.480262
+  type: 'test'
+  ...
+# Subtest: extended receipt audit supports 501 receipts
+ok 23 - extended receipt audit supports 501 receipts
+  ---
+  duration_ms: 654.468264
+  type: 'test'
+  ...
+# Subtest: matching preview is a no-op and does not produce redundant audit
+ok 24 - matching preview is a no-op and does not produce redundant audit
+  ---
+  duration_ms: 0.818763
+  type: 'test'
+  ...
+# Subtest: server batch reads across pages and not other users, with bounded count
+ok 25 - server batch reads across pages and not other users, with bounded count
+  ---
+  duration_ms: 9.806544
+  type: 'test'
+  ...
+# Subtest: parallel batch requests do not duplicate audit or change foreign notifications
+ok 26 - parallel batch requests do not duplicate audit or change foreign notifications
+  ---
+  duration_ms: 29.344121
+  type: 'test'
+  ...
+# Subtest: batch read rejects invalid limit and non-root, rolls back failed audit
+ok 27 - batch read rejects invalid limit and non-root, rolls back failed audit
+  ---
+  duration_ms: 0.446842
+  type: 'test'
+  ...
+# Subtest: server incident search finds matches outside unfiltered first page
+ok 28 - server incident search finds matches outside unfiltered first page
+  ---
+  duration_ms: 1.986482
+  type: 'test'
+  ...
+# Subtest: combined incident filters and cursor scope validation
+ok 29 - combined incident filters and cursor scope validation
+  ---
+  duration_ms: 1.009205
+  type: 'test'
+  ...
+# Subtest: all incident search filter combinations have required composite indexes
+ok 30 - all incident search filter combinations have required composite indexes
+  ---
+  duration_ms: 0.84381
+  type: 'test'
+  ...
+# Subtest: v6162 audit handles 2000 receipts and detects extra or missing receipt at limit
+ok 31 - v6162 audit handles 2000 receipts and detects extra or missing receipt at limit
+  ---
+  duration_ms: 48.023927
+  type: 'test'
+  ...
+# Subtest: default catalog and ranks have exact boundaries and badge conditions
+ok 32 - default catalog and ranks have exact boundaries and badge conditions
+  ---
+  duration_ms: 3.503539
+  type: 'test'
+  ...
+# Subtest: reject invalid catalog order, duplicate labels, prototype metrics, unsafe names
+ok 33 - reject invalid catalog order, duplicate labels, prototype metrics, unsafe names
+  ---
+  duration_ms: 0.562002
+  type: 'test'
+  ...
+# Subtest: catalog independent per institution, revisions checked and root only
+ok 34 - catalog independent per institution, revisions checked and root only
+  ---
+  duration_ms: 1.274338
+  type: 'test'
+  ...
+# Subtest: catalog write and audit roll back together
+ok 35 - catalog write and audit roll back together
+  ---
+  duration_ms: 0.305693
+  type: 'test'
+  ...
+# Subtest: student sees configurable ranks and badges without changing wallet or grades
+ok 36 - student sees configurable ranks and badges without changing wallet or grades
+  ---
+  duration_ms: 6.473408
+  type: 'test'
+  ...
+# Subtest: disabled board and empty wallet cannot publish
+ok 37 - disabled board and empty wallet cannot publish
+  ---
+  duration_ms: 1.274568
+  type: 'test'
+  ...
+# Subtest: publishing requires consent and returns only alias and earned points to other students
+ok 38 - publishing requires consent and returns only alias and earned points to other students
+  ---
+  duration_ms: 6.090591
+  type: 'test'
+  ...
+# Subtest: withdrawal deletes entry even after policy disabled, repeated withdrawal safe
+ok 39 - withdrawal deletes entry even after policy disabled, repeated withdrawal safe
+  ---
+  duration_ms: 1.395957
+  type: 'test'
+  ...
+# Subtest: old weekly snapshot excluded and wallet snapshot does not change on next award
+ok 40 - old weekly snapshot excluded and wallet snapshot does not change on next award
+  ---
+  duration_ms: 1.544467
+  type: 'test'
+  ...
+# Subtest: corrupt wallet prevents publication and failure of audit rolls back publication
+ok 41 - corrupt wallet prevents publication and failure of audit rolls back publication
+  ---
+  duration_ms: 1.238093
+  type: 'test'
+  ...
+# Subtest: board excludes disabled and moved accounts, denies teacher and cross institution inputs
+ok 42 - board excludes disabled and moved accounts, denies teacher and cross institution inputs
+  ---
+  duration_ms: 1.269019
+  type: 'test'
+  ...
+# Subtest: board index exists and direct rules deny reads and writes
+ok 43 - board index exists and direct rules deny reads and writes
+  ---
+  duration_ms: 0.596314
+  type: 'test'
+  ...
+# Subtest: derived search advances across 200 nonmatches rather than falsely ending
+ok 44 - derived search advances across 200 nonmatches rather than falsely ending
+  ---
+  duration_ms: 8.991246
+  type: 'test'
+  ...
+# Subtest: combined priority and overdue respects current governance and excludes resolved
+ok 45 - combined priority and overdue respects current governance and excludes resolved
+  ---
+  duration_ms: 0.395045
+  type: 'test'
+  ...
+# Subtest: derived pagination does not skip matching rows between pages
+ok 46 - derived pagination does not skip matching rows between pages
+  ---
+  duration_ms: 0.629593
+  type: 'test'
+  ...
+# Subtest: catalog history records every revision; historical restore creates a new revision
+ok 47 - catalog history records every revision; historical restore creates a new revision
+  ---
+  duration_ms: 0.853054
+  type: 'test'
+  ...
+# Subtest: history write failure rolls back policy and audit
+ok 48 - history write failure rolls back policy and audit
+  ---
+  duration_ms: 0.181088
+  type: 'test'
+  ...
+# Subtest: policy history pagination preserves older revisions
+ok 49 - policy history pagination preserves older revisions
+  ---
+  duration_ms: 20.651226
+  type: 'test'
+  ...
+# Subtest: v6160 saved matrix governs search scores and priority filter
+ok 50 - v6160 saved matrix governs search scores and priority filter
+  ---
+  duration_ms: 0.557416
+  type: 'test'
+  ...
+# Subtest: v6161 permanent award claims verified eligibility once, with private snapshot
+ok 51 - v6161 permanent award claims verified eligibility once, with private snapshot
+  ---
+  duration_ms: 6.097621
+  type: 'test'
+  ...
+# Subtest: v6161 permanent awards survive catalog disablement and style edits without duplicates
+ok 52 - v6161 permanent awards survive catalog disablement and style edits without duplicates
+  ---
+  duration_ms: 1.631507
+  type: 'test'
+  ...
+# Subtest: v6161 award refuses corrupt wallet and rolls back when audit fails
+ok 53 - v6161 award refuses corrupt wallet and rolls back when audit fails
+  ---
+  duration_ms: 5.259569
+  type: 'test'
+  ...
+# Subtest: v6161 award tampering and foreign cursor fail closed
+ok 54 - v6161 award tampering and foreign cursor fail closed
+  ---
+  duration_ms: 0.747968
+  type: 'test'
+  ...
+# Subtest: v6162 revocation preserves award snapshot, displays state, and blocks repeated claim
+ok 55 - v6162 revocation preserves award snapshot, displays state, and blocks repeated claim
+  ---
+  duration_ms: 1.785174
+  type: 'test'
+  ...
+# Subtest: v6162 award management rejects non-root, wrong target, stale digest and audit failure
+ok 56 - v6162 award management rejects non-root, wrong target, stale digest and audit failure
+  ---
+  duration_ms: 5.397794
+  type: 'test'
+  ...
+# Subtest: v6162 tampered revocation fails closed instead of displaying active award
+ok 57 - v6162 tampered revocation fails closed instead of displaying active award
+  ---
+  duration_ms: 1.2086
+  type: 'test'
+  ...
+# Subtest: internal certificate requires actual approved course and lessons, issues exactly once concurrently
+ok 58 - internal certificate requires actual approved course and lessons, issues exactly once concurrently
+  ---
+  duration_ms: 40.996418
+  type: 'test'
+  ...
+# Subtest: reject missing, revoked and corrupt course evidence
+ok 59 - reject missing, revoked and corrupt course evidence
+  ---
+  duration_ms: 0.980773
+  type: 'test'
+  ...
+# Subtest: reject stale lesson approval and course revision
+ok 60 - reject stale lesson approval and course revision
+  ---
+  duration_ms: 0.744653
+  type: 'test'
+  ...
+# Subtest: verification becomes stale when lesson or source changed
+ok 61 - verification becomes stale when lesson or source changed
+  ---
+  duration_ms: 1.270472
+  type: 'test'
+  ...
+# Subtest: verification requires claimant and institution and does not expose student uid
+ok 62 - verification requires claimant and institution and does not expose student uid
+  ---
+  duration_ms: 6.312879
+  type: 'test'
+  ...
+# Subtest: student list isolates certificates by uid and does not allow forged owner input
+ok 63 - student list isolates certificates by uid and does not allow forged owner input
+  ---
+  duration_ms: 1.756502
+  type: 'test'
+  ...
+# Subtest: root inspection and revocation, no reissue for same approval, revision conflict
+ok 64 - root inspection and revocation, no reissue for same approval, revision conflict
+  ---
+  duration_ms: 14.143428
+  type: 'test'
+  ...
+# Subtest: audit failure rolls back certificate, link and revocation
+ok 65 - audit failure rolls back certificate, link and revocation
+  ---
+  duration_ms: 1.207799
+  type: 'test'
+  ...
+# Subtest: certificate tampering fails closed
+ok 66 - certificate tampering fails closed
+  ---
+  duration_ms: 1.126679
+  type: 'test'
+  ...
+# Subtest: student cannot issue for another institution or role; malformed code rejected
+ok 67 - student cannot issue for another institution or role; malformed code rejected
+  ---
+  duration_ms: 4.91541
+  type: 'test'
+  ...
+# Subtest: large course proof depends on both catalog and learner epochs
+ok 68 - large course proof depends on both catalog and learner epochs
+  ---
+  duration_ms: 33.263606
+  type: 'test'
+  ...
+# Subtest: new approval revision can issue new certificate, old remains stale
+ok 69 - new approval revision can issue new certificate, old remains stale
+  ---
+  duration_ms: 1.519341
+  type: 'test'
+  ...
+# Subtest: compound badge all versus any and detailed progress
+ok 70 - compound badge all versus any and detailed progress
+  ---
+  duration_ms: 23.096418
+  type: 'test'
+  ...
+# Subtest: reject duplicate conditions, unexpected icon, invalid color or incomplete compound
+ok 71 - reject duplicate conditions, unexpected icon, invalid color or incomplete compound
+  ---
+  duration_ms: 1.174229
+  type: 'test'
+  ...
+# Subtest: backup idempotence and preview current version, restore as new revision with provenance
+ok 72 - backup idempotence and preview current version, restore as new revision with provenance
+  ---
+  duration_ms: 2.175171
+  type: 'test'
+  ...
+# Subtest: backup integrity and institution isolation
+ok 73 - backup integrity and institution isolation
+  ---
+  duration_ms: 0.361565
+  type: 'test'
+  ...
+# Subtest: backup rejects student and atomically fails when audit cannot write
+ok 74 - backup rejects student and atomically fails when audit cannot write
+  ---
+  duration_ms: 0.374775
+  type: 'test'
+  ...
+# Subtest: backup list returns scoped summaries, no catalog until preview
+ok 75 - backup list returns scoped summaries, no catalog until preview
+  ---
+  duration_ms: 0.608782
+  type: 'test'
+  ...
+# Subtest: cleanup excludes current week and rechecks refreshed publication
+ok 76 - cleanup excludes current week and rechecks refreshed publication
+  ---
+  duration_ms: 0.313133
+  type: 'test'
+  ...
+# Subtest: cleanup bounds batches and never removes current institution snapshots
+ok 77 - cleanup bounds batches and never removes current institution snapshots
+  ---
+  duration_ms: 55.008256
+  type: 'test'
+  ...
+# Subtest: new collections denied directly and cleanup collection group index defined
+ok 78 - new collections denied directly and cleanup collection group index defined
+  ---
+  duration_ms: 0.81741
+  type: 'test'
+  ...
+# Subtest: v6160 grant contains no raw secret in database and verification does not reveal owner
+ok 79 - v6160 grant contains no raw secret in database and verification does not reveal owner
+  ---
+  duration_ms: 10.950799
+  type: 'test'
+  ...
+# Subtest: v6160 grant expiration is exclusive and invalid lifetime rejected
+ok 80 - v6160 grant expiration is exclusive and invalid lifetime rejected
+  ---
+  duration_ms: 1.083334
+  type: 'test'
+  ...
+# Subtest: v6160 grant owner isolation, revocation and idempotent retry
+ok 81 - v6160 grant owner isolation, revocation and idempotent retry
+  ---
+  duration_ms: 28.395811
+  type: 'test'
+  ...
+# Subtest: v6160 grants cannot be created by non-owner and honor certificate revocation and stale proof
+ok 82 - v6160 grants cannot be created by non-owner and honor certificate revocation and stale proof
+  ---
+  duration_ms: 1.518959
+  type: 'test'
+  ...
+# Subtest: v6160 grant list scoped to owner and no raw token; rollback on audit failure
+ok 83 - v6160 grant list scoped to owner and no raw token; rollback on audit failure
+  ---
+  duration_ms: 5.143332
+  type: 'test'
+  ...
+# Subtest: v6160 certificate registry is root-only and filters stored status
+ok 84 - v6160 certificate registry is root-only and filters stored status
+  ---
+  duration_ms: 5.605942
+  type: 'test'
+  ...
+# Subtest: v6160 history verifies original issuance and revocation receipts, not only latest
+ok 85 - v6160 history verifies original issuance and revocation receipts, not only latest
+  ---
+  duration_ms: 1.510858
+  type: 'test'
+  ...
+# Subtest: v6160 expired grant cleanup preserves certificate and active grants
+ok 86 - v6160 expired grant cleanup preserves certificate and active grants
+  ---
+  duration_ms: 1.219847
+  type: 'test'
+  ...
+# Subtest: v6160 expired grant sweep scoped to institution and retains other grants
+ok 87 - v6160 expired grant sweep scoped to institution and retains other grants
+  ---
+  duration_ms: 5.405086
+  type: 'test'
+  ...
+# Subtest: v6161 concurrent grant creation observes daily quota and rolls into next UTC day
+ok 88 - v6161 concurrent grant creation observes daily quota and rolls into next UTC day
+  ---
+  duration_ms: 15.829204
+  type: 'test'
+  ...
+# Subtest: v6161 all-grant revocation invalidates legacy and current grants, preserves new tokens and quota
+ok 89 - v6161 all-grant revocation invalidates legacy and current grants, preserves new tokens and quota
+  ---
+  duration_ms: 2.356891
+  type: 'test'
+  ...
+# Subtest: v6161 bulk revocation is private and rolls back when audit fails
+ok 90 - v6161 bulk revocation is private and rolls back when audit fails
+  ---
+  duration_ms: 6.477553
+  type: 'test'
+  ...
+# Subtest: v6162 policy defaults, scoped customization and revision history
+ok 91 - v6162 policy defaults, scoped customization and revision history
+  ---
+  duration_ms: 1.334832
+  type: 'test'
+  ...
+# Subtest: v6162 policy rejects unauthorized writes, malformed settings and audit failure
+ok 92 - v6162 policy rejects unauthorized writes, malformed settings and audit failure
+  ---
+  duration_ms: 0.603624
+  type: 'test'
+  ...
+# Subtest: v6162 lower daily quota and disable issuance preserve previously issued grants
+ok 93 - v6162 lower daily quota and disable issuance preserve previously issued grants
+  ---
+  duration_ms: 6.716217
+  type: 'test'
+  ...
+# Subtest: v6162 increased quota allows count above old default without invalidating controls
+ok 94 - v6162 increased quota allows count above old default without invalidating controls
+  ---
+  duration_ms: 9.322186
+  type: 'test'
+  ...
+# Subtest: v6162 share history tampering rejected and cross institution student reads denied
+ok 95 - v6162 share history tampering rejected and cross institution student reads denied
+  ---
+  duration_ms: 0.427914
+  type: 'test'
+  ...
+# Subtest: v6162 root incident response revokes prior grants without resetting quota or certificate
+ok 96 - v6162 root incident response revokes prior grants without resetting quota or certificate
+  ---
+  duration_ms: 7.719443
+  type: 'test'
+  ...
+# Subtest: v6162 root grant control denies non-root and foreign target; failure leaves token valid
+ok 97 - v6162 root grant control denies non-root and foreign target; failure leaves token valid
+  ---
+  duration_ms: 27.927692
+  type: 'test'
+  ...
+1..97
+# tests 97
+# suites 0
+# pass 97
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 934.320254

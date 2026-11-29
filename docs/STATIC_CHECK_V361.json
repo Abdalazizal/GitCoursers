@@ -1,0 +1,16 @@
+{
+  "audit_type": "STATIC_ONLY_NO_FLUTTER_RUNTIME",
+  "manifest_version": "3.61.0+61",
+  "catalog_main": 15,
+  "catalog_children": 134,
+  "traceability_rows": 134,
+  "json_assets_parsed": 3,
+  "dart_source_and_tests_files": 193,
+  "local_import_references_checked": 494,
+  "changed_dart_files_delimiter_checked": 11,
+  "flutter_analyze": "NOT_RUN_FLUTTER_SDK_MISSING",
+  "flutter_test": "NOT_RUN_FLUTTER_SDK_MISSING",
+  "android_and_web_build": "NOT_RUN_FLUTTER_SDK_MISSING",
+  "issues": [],
+  "result": "PASS_STATIC"
+}

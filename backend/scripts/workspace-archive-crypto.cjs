@@ -1,0 +1,10 @@
+'use strict';
+const crypto=require('node:crypto');
+const C=require('./workspace-archive-contract.cjs');
+const FORMAT='shca-workspace-encrypted-v1',AAD=Buffer.from(FORMAT);
+function password(p){if(typeof p!=='string'||p.length<12||p.length>128)throw Error('invalid_password');return p;}
+function derive(p,salt){return crypto.pbkdf2Sync(password(p),salt,600000,32,'sha256');}
+function bytes(v,n,max=n){if(typeof v!=='string'||v.length>Math.ceil(max/3)*4)throw Error('invalid_envelope');const b=Buffer.from(v,'base64');if(b.length<n||b.length>max||b.toString('base64')!==v)throw Error('invalid_envelope');return b;}
+function encrypt(payload,p,account){C.parse(payload);C.account(account);const plain=Buffer.from(JSON.stringify({account,payload}));if(plain.length>C.MAX_PLAIN)throw Error('archive_size');const salt=crypto.randomBytes(16),nonce=crypto.randomBytes(12),key=derive(p,salt);try{const cipher=crypto.createCipheriv('aes-256-gcm',key,nonce);cipher.setAAD(AAD);const body=Buffer.concat([cipher.update(plain),cipher.final()]);return JSON.stringify({format:FORMAT,salt:salt.toString('base64'),nonce:nonce.toString('base64'),body:body.toString('base64'),tag:cipher.getAuthTag().toString('base64')});}finally{key.fill(0);plain.fill(0);}}
+function decrypt(raw,p,account){C.account(account);if(typeof raw!=='string'||Buffer.byteLength(raw)>C.MAX_FILE)throw Error('archive_size');const v=JSON.parse(raw);if(!v||Object.keys(v).length!==5||v.format!==FORMAT)throw Error('invalid_envelope');const salt=bytes(v.salt,16),nonce=bytes(v.nonce,12),tag=bytes(v.tag,16),body=bytes(v.body,1,C.MAX_PLAIN),key=derive(p,salt);let plain;try{const cipher=crypto.createDecipheriv('aes-256-gcm',key,nonce);cipher.setAAD(AAD);cipher.setAuthTag(tag);plain=Buffer.concat([cipher.update(body),cipher.final()]);const parsed=JSON.parse(plain.toString('utf8'));if(!parsed||Object.keys(parsed).length!==2||!Object.hasOwn(parsed,'account')||parsed.account!==account||typeof parsed.payload!=='string')throw Error('archive_scope');C.parse(parsed.payload);return parsed.payload;}finally{key.fill(0);plain?.fill(0);}}
+module.exports={FORMAT,encrypt,decrypt};

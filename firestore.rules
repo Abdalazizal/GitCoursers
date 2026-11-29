@@ -1,0 +1,831 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Recovery staging is accessible only through restricted Admin SDK IAM.
+    match /shca_recovery_staging/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_participation_policies/{document=**} { allow read, write: if false; }
+    match /foundation_wallet_automation/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_wallet_audit_jobs/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_wallet_automation_policy/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_certificate_key_ring/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_certificate_emergency/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_institution_policy_bundles/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_award_revocation_requests/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_participation_wallets/{ownerHash}/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recognition_config/{id} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recognition_config/{id}/history/{revision} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recognition_board/{id} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recognition_backups/{id} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_completion_certificates/{id} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_certificate_share_policies/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_certificate_grant_controls/{id} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_completion_certificate_grants/{id} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_completion_certificate_links/{id} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_completion_certificate_audit/{id} { allow read, write: if false; }
+    // Policy is accessible only through authenticated server callables.
+    match /foundation_policies/{policyId} { allow read, write: if false; }
+    match /foundation_incident_notifications/{recipientHash}/{document=**} { allow read, write: if false; }
+    match /foundation_incidents/{incidentId} {
+      allow read, write: if false;
+      match /history/{revisionId} { allow read, write: if false; }
+    }
+    function lessonGateAllows(lesson, institutionId) {
+      let course = get(/databases/$(database)/documents/institutions/$(institutionId)/academy_catalog/$(lesson.parentId)).data;
+      let gate = ('unitAccess' in course && lesson.unitId in course.unitAccess)
+        ? course.unitAccess[lesson.unitId] : ('unitGate' in lesson ? lesson.unitGate : {'mode':'open'});
+      return (!('requiresPrevious' in gate) || gate.requiresPrevious != true) &&
+        (gate.mode == 'open' || (gate.mode == 'scheduled' &&
+          request.time >= gate.openAt && request.time < gate.closeAt));
+    }
+    // Encrypted studio-design backups. Only a verified account owner can access
+    // this single document; never store plaintext design data in this path.
+    // Curriculum records are exclusively modified through authenticated Cloud Functions.
+    // V6.59 private authoring workspace, immutable backups, and OCR quotas.
+    // The Admin SDK is the only writer/reader; it never publishes curriculum.
+    match /institutions/{institutionId}/academy_curriculum_workspaces/{userId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_workspace_backups/{revisionId} {
+      allow read, write: if false;
+    }
+    // V6.60 private, immutable authoring snapshots and media.
+    // Callable-only metadata. This is NOT the published academic catalog.
+    match /institutions/{institutionId}/academy_curriculum_storage_heads/{ownerUid} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_storage_versions/{revisionId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_storage_transfers/{transferId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_storage_assets/{assetId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_storage_quotas/{quotaId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_ocr_batch_jobs/{jobId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_ocr_quota/{quotaId} {
+      allow read, write: if false;
+    }
+    // V6.62 personally owned study checkpoints and immutable integrity receipts.
+    // Never accessible directly, including to staff. Only authenticated, App-Checked
+    // Cloud Functions can enforce current enrollment/prerequisites and retention.
+    // V6.63 approved learning-hall policy + two-person approvals; callable-only.
+    match /institutions/{institutionId}/academy_learning_hall_policies/{entryId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_policy_requests/{entryId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_policy_audit/{entryId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_download_quotas/{entryId} {
+      allow read, write: if false;
+    }
+    // V6.64 moderated discussions, quota and reports: App-Checked callable only.
+    match /institutions/{institutionId}/academy_learning_hall_discussions/{threadId} {
+      allow read, write: if false;
+      match /items/{postId} { allow read, write: if false; }
+    }
+    match /institutions/{institutionId}/academy_learning_hall_discussion_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_discussion_reports/{reportId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_discussion_report_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_discussion_quotas/{quotaId} {
+      allow read, write: if false;
+    }
+    // V6.64 provider-backed live-class schedules and immutable receipts.
+    match /institutions/{institutionId}/academy_learning_hall_live_sessions/{entryId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_live_session_audit/{entryId} {
+      allow read, write: if false;
+    }
+    // V6.64 student AI query budget; only trusted server may access.
+    match /institutions/{institutionId}/academy_learning_hall_ai_quotas/{entryId} {
+      allow read, write: if false;
+    }
+    // V6.175: assistant policy, revision history and request counters are server-only.
+    match /institutions/{institutionId}/academy_assistant_config/{entryId} {
+      allow read, write: if false;
+      match /history/{revision} { allow read, write: if false; }
+    }
+    match /institutions/{institutionId}/academy_assistant_daily_usage/{day} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_assistant_local_quotas/{entryId} { allow read, write: if false; }
+    // V6.68: private playback checkpoints are accessible only through verified callables.
+    match /institutions/{institutionId}/academy_learning_hall_playback_private/{entryId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_private/{entryId} {
+      allow read, write: if false;
+    }
+    // V6.83: retention governance is server-owned; no client can approve or delete.
+    match /institutions/{institutionId}/academy_learning_hall_retention_policies/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_retention_approvals/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_retention_audit/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_retention_tombstones/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_hall_private_audit/{entryId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_catalog/{recordId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.institutionId == institutionId
+        // Student direct lesson reads must be denied even for an open unit:
+        // only App Checked callables can verify live admission, cohort enrollment
+        // and previous-unit completion. Public course summaries are readable only
+        // when they contain no restricted unit titles; otherwise use the redacted callable.
+        && (!(resource.data.type in ['course', 'lesson']) ||
+          request.auth.token.role in ['teacher', 'admin'] ||
+          (resource.data.type == 'course' && resource.data.status == 'published' &&
+            (!('outlinePrivacy' in resource.data) || resource.data.outlinePrivacy != 'restricted')));
+      allow write: if false;
+    }
+    // V6.46: institutional skill governance and immutable audit receipts are
+    // callable-only, even to enrolled students. Never accept client mastery.
+    match /institutions/{institutionId}/academy_competencies/{skillId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_rubric_assessments/{assessmentId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_rubric_audit/{auditId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_versions/{versionId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_receipts/{receiptId} {
+      allow read, write: if false;
+    }
+    // V6.49: formative student-owned evidence metadata and immutable history
+    // never expose personally identifying artifacts via client Firestore reads.
+    match /institutions/{institutionId}/academy_competency_evidence/{evidenceId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_evidence_quotas/{quotaId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_evidence_audit/{auditId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_history/{historyId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_history_audit/{historyId} {
+      allow read, write: if false;
+    }
+    // V6.51: AV scans, independent retention decisions, criterion mappings and
+    // global reconciliation audit are Admin SDK only; client reads are denied.
+    match /institutions/{institutionId}/academy_competency_malware_scans/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_malware_scans_audit/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_retention_requests/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_retention_request_audit/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_criterion_links/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_criterion_links_audit/{id} {
+      allow read, write: if false;
+    }
+    match /academy_competency_reconciliation/{id} { allow read, write: if false; }
+    match /academy_competency_orphan_audit/{id} { allow read, write: if false; }
+    match /academy_competency_missing_file_audit/{id} { allow read, write: if false; }
+    // V6.47: complete-roster, audited competency mastery scans and the quiz
+    // evidence epochs are server-only. No student can read sibling totals.
+    // V6.52: complete-roster formative rubric gap scans and revision epochs
+    // are server-authored only. Partial and small cohort figures stay private.
+    match /institutions/{institutionId}/academy_competency_cohort_gap_scans/{scanId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_cohort_gap_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_rubric_epochs/{epochId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_cohort_scans/{scanId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_cohort_scan_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_competency_evidence_epochs/{epochId} {
+      allow read, write: if false;
+    }
+    // Calendar sync and FCM artifacts are server-only. Never expose OAuth
+    // ciphertexts, external event ids, or device registration tokens to clients.
+    match /academy_calendar_oauth_pending/{stateId} {
+      allow read, write: if false;
+    }
+    match /academy_calendar_device_bindings/{id} { allow read, write: if false; }
+    match /academy_calendar_push_jobs/{jobId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_calendar_connections/{accountId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_calendar_managed_events/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_calendar_change_reviews/{reviewId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_calendar_sync_audit/{auditId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_calendar_push_policy/{id} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_calendar_push_devices/{deviceId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_calendar_push_subscriptions/{subscriptionId} {
+      allow read, write: if false;
+    }
+    // V6.41: planner, review requests, immutable receipts and audit are
+    // available ONLY through the App-Checked callable after live authorization.
+    // V6.42 verified resource/day reservations: Admin SDK transactions only.
+    match /institutions/{institutionId}/academy_schedule_resource_days/{resourceDayId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_daily_schedules/{scheduleId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_daily_schedule_requests/{requestId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_daily_schedule_receipts/{receiptId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_daily_schedule_audit/{auditId} {
+      allow read, write: if false;
+    }
+    // V6.40: weekly plans, requests, review history and immutable receipts
+    // are accessible only through App-Checked, authorization-verifying callables.
+    match /institutions/{institutionId}/academy_course_weeks/{weekId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_course_week_receipts/{receiptId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_week_change_requests/{requestId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_week_change_audit/{auditId} {
+      allow read, write: if false;
+    }
+    // V6.36 unit access and reviewed decisions: callable access only.
+    match /institutions/{institutionId}/academy_unit_access_policies/{policyId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_unit_access_requests/{requestId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_unit_access_audit/{auditId} {
+      allow read, write: if false;
+    }
+    // V6.34 unit-plan changes. Staff can inspect institutional proposals;
+    // only App-Checked Cloud Functions may create/review/edit them.
+    match /institutions/{institutionId}/academy_unit_change_requests/{requestId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true &&
+        request.auth.token.institutionId == institutionId &&
+        request.auth.token.role in ['teacher','admin'];
+      allow write: if false;
+    }
+    // V6.35: proposed lesson transfers and approvals are private server transactions.
+    // Even staff access requires an authenticated callable; no client direct reads/writes.
+    match /institutions/{institutionId}/academy_unit_lesson_moves/{requestId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_unit_lesson_move_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_unit_change_audit/{auditId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true &&
+        request.auth.token.institutionId == institutionId &&
+        request.auth.token.role == 'admin';
+      allow write: if false;
+    }
+    // V6.41.4: historical lesson content and restoration trails are strictly
+    // server-mediated. Clients cannot insert, read or delete old revisions.
+    // Bounded-page verified course-content scans and immutable audit receipts.
+    match /institutions/{institutionId}/academy_lesson_portfolio_scans/{scanId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_lesson_portfolio_scan_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_lesson_versions/{versionId} {
+      allow read, write: if false;
+    }
+    // Lesson-level publication policies and requests are mediated by the
+    // reviewed lesson studio; the actual gate is embedded on catalog lessons.
+    // Staged JSON lesson imports, independently committed drafts and receipts.
+    match /institutions/{institutionId}/academy_lesson_import_batches/{batchId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_lesson_import_receipts/{receiptId} {
+      allow read, write: if false;
+    }
+    // V6.53 server-authorized institutional prerequisite policies and exemptions.
+    // Student evidence and overrides are never client-writable or publicly listable.
+    match /institutions/{institutionId}/academy_prerequisite_policies/{policyId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // V6.54: whole-roster reports are internal, not public dashboards.
+    match /institutions/{institutionId}/academy_prerequisite_cohort_scans/{scanId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_cohort_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // V6.57 reviewed curriculum imports. Preview and audit are callable-only.
+    match /institutions/{institutionId}/academy_curriculum_import_batches/{batchId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_import_receipts/{receiptId} {
+      allow read, write: if false;
+    }
+    // V6.58: append-only multi-page imports, operator error ledger, immutable receipts.
+    // Cloud Functions execute every write after actor and independent-review checks.
+    match /institutions/{institutionId}/academy_curriculum_import_jobs/{jobId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_import_job_pages/{pageId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_import_job_receipts/{receiptId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_import_job_errors/{errorId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_curriculum_import_job_claims/{claimId} {
+      allow read, write: if false;
+    }
+    // V6.56 credential recognition, audit epochs, private unlock delivery, and
+    // visual layout all require authenticated callable and backend permission checks.
+    match /institutions/{institutionId}/academy_prerequisite_recognitions/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_recognition_audit/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_evidence_epochs/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_evidence_epoch_audit/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_unlock_subscriptions/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_unlock_audit/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_graph_layouts/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_graph_layout_audit/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_exemptions/{exemptionId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_prerequisite_exemption_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_lesson_gate_requests/{requestId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_lesson_gate_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_lesson_restore_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_audit/{eventId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.institutionId == institutionId
+        && request.auth.token.role == 'admin';
+      allow write: if false;
+    }
+    // Attachment metadata: editing stays server-only; students only see
+    // separately approved files attached to a still-published lesson.
+    match /institutions/{institutionId}/academy_lesson_assets/{assetId} {
+      function member() {
+        return request.auth != null && request.auth.token.email_verified == true &&
+          request.auth.token.institutionId == institutionId &&
+          request.auth.token.role in ['student','teacher','admin'];
+      }
+      function lessonIsPublished() {
+        let lesson = get(/databases/$(database)/documents/institutions/$(institutionId)/academy_catalog/$(resource.data.lessonId));
+        return lesson.data.type == 'lesson' && lesson.data.status == 'published' &&
+          lesson.data.institutionId == institutionId &&
+          lesson.data.recordId == resource.data.lessonId &&
+          lessonGateAllows(lesson.data, institutionId);
+      }
+      // Metadata includes filenames and lesson IDs; students obtain only verified
+      // published metadata via academyStudentUnitAssets, never through the SDK.
+      allow get, list: if member() && request.auth.token.role in ['teacher','admin'];
+      allow create, update, delete: if false;
+    }
+    match /institutions/{institutionId}/academy_asset_audit/{eventId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true &&
+        request.auth.token.institutionId == institutionId &&
+        request.auth.token.role == 'admin';
+      allow write: if false;
+    }
+    // V6.25: private practice assignments, student responses and all immutable
+    // revision receipts live behind App Check callables. No direct reads or
+    // writes, even for an authenticated student, teacher, or admin.
+    match /institutions/{institutionId}/academy_training_assignments/{assignmentId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_training_submissions/{submissionId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_training_assignment_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_training_submission_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // V6.26: formative quizzes contain answer keys. All reads and writes are
+    // exclusively through authenticated, App Checked callables.
+    match /institutions/{institutionId}/academy_practice_quizzes/{quizId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_practice_attempts/{attemptId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_practice_quiz_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_practice_attempt_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // V6.29 internal, independently approved learning-completion evidence.
+    // Never writable/readable directly by clients. Only App Checked functions
+    // with live student membership, department grants and immutable receipts.
+    match /institutions/{institutionId}/academy_lesson_completions/{recordId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_lesson_completion_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_course_completions/{recordId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_course_completion_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // V6.33 versioned, tamper-evident course-completion batch snapshots.
+    // All reads/writes are restricted to the verified server callables.
+    match /institutions/{institutionId}/academy_course_catalog_epochs/{courseId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_completion_student_epochs/{completionId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_course_completion_batch_states/{batchId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_course_completion_batch_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // V6.38: enrollment-bound large-unit proof snapshots and immutable receipts.
+    // Never read or written directly by mobile/web clients.
+    match /institutions/{institutionId}/academy_unit_proof_states/{proofId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_unit_proof_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // V6.39: administrator-only, audited cohort-rate scans. Never client-readable.
+    match /institutions/{institutionId}/academy_unit_cohort_rate_scans/{scanId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_unit_cohort_rate_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // V6.177 external notice delivery: all records are server-only.
+    match /institutions/{institutionId}/academy_learning_delivery_jobs/{id} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_learning_delivery_preferences/{id} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_learning_delivery_policy/{id} { allow read, write: if false; }
+    // V6.31 durable internal learning notices: private server callable only.
+    match /institutions/{institutionId}/academy_learning_notifications/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_learning_notification_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // V6.32 opt-in reminders, server-side schedule and append-only receipts only.
+    match /institutions/{institutionId}/academy_training_reminder_subscriptions/{recordId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_training_reminder_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // Program-specific applications, seat counters and decisions are server-only.
+    // Student and staff clients must use App Check callables, not Firestore SDK.
+    match /institutions/{institutionId}/academy_program_admissions/{programId} {
+      allow read, write: if false;
+      match /applications/{studentUid} {
+        allow read, write: if false;
+        // The in-app programme inbox is private and served only by a callable.
+        match /messages/{messageId} { allow read, write: if false; }
+      }
+      match /audit/{eventId} { allow read, write: if false; }
+      // V6.21 preference tickets and their immutable decision trail are
+      // exposed only through App Check callables, never direct SDK reads.
+      match /cohort_requests/{studentUid} { allow read, write: if false; }
+      match /cohort_request_audit/{eventId} { allow read, write: if false; }
+    }
+    // Student-linked assessments and achievements are Admin-SDK-imported and
+    // exposed exclusively as admin-only, privacy-limited server aggregates.
+    match /institutions/{institutionId}/academy_evidence/{evidenceId} {
+      allow read, write: if false;
+    }
+    // Source-signed imported grade amendments: immutable original, two-person
+    // approval state, hash-linked audit, and event replay keys are server-only.
+    match /institutions/{institutionId}/academy_evidence_amendments/{evidenceId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_evidence_amendment_audit/{auditId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_evidence_amendment_event_keys/{eventKey} {
+      allow read, write: if false;
+    }
+    match /users/{userId}/verified_academy_evidence/{recordId} {
+      allow read, write: if false;
+    }
+    // Grade drafts, approved corrections/revocations and the append-only
+    // decision trail are exclusively accessed via App Check callable endpoints.
+    match /institutions/{institutionId}/academy_official_results/{resultId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_official_audit/{auditId} {
+      allow read, write: if false;
+    }
+    // All department staffing, terms, attendance-linked enrollment claims,
+    // departmental ACLs and audit events are server-mediated and App Checked.
+    // Approved examination definitions and append-only decisions are server-only.
+    match /institutions/{institutionId}/academy_examinations/{examId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_examination_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_exam_question_bank/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_exam_objective_keys/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_exam_question_bank_audit/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_exam_schedule_fences/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_exam_attempts/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_exam_attempt_audit/{id} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_department_records/{recordId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_department_access/{accessId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_department_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_backfill_plans/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_report_delegations/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_enterprise_report_archive/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_enterprise_report_archive_control/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_enterprise_report_trash/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recommendation_walks/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recommendation_policy/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recommendation_quota/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recommendation_saved/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recommendation_archive/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recommendation_policy_history/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_recommendation_auto/{document=**} { allow read, write: if false; }
+    match /academy_recommendation_worker_control/{document=**} { allow read, write: if false; }
+    match /academy_report_schedules/{document=**} { allow read, write: if false; }
+    match /academy_report_scheduler_control/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_department_memberships/{membershipId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_department_cohort_counters/{counterId} {
+      allow read, write: if false;
+    }
+    // Independently reviewed classroom presence and revision evidence are
+    // server-only; they must never be treated as grade or SIS evidence.
+    match /institutions/{institutionId}/academy_department_attendance/{recordId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_department_attendance_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // Backup status and restore manifests are operator-owned. No mobile client
+    // can forge a successful independent archive or access a backup payload.
+    match /institutions/{institutionId}/academy_department_backup_state/{departmentId} {
+      allow read, write: if false;
+    }
+    // Signed SIS/HR attestations, current bindings, and external record
+    // uniqueness mappings are exclusively written/read by App Check functions.
+    match /institutions/{institutionId}/academy_external_events/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_external_bindings/{bindingId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_external_unique_records/{recordId} {
+      allow read, write: if false;
+    }
+    // A client cannot grant SIS/HR trust, bypass the two-person workflow,
+    // or alter the server-authored source activation audit trail.
+    match /institutions/{institutionId}/academy_external_source_approvals/{approvalId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_external_source_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // An independently approved person-to-SIS/HR-identifier link, its unique
+    // reservation and its tamper-evident decision trail are server-only.
+    match /institutions/{institutionId}/academy_external_identity_links/{linkId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_external_identity_unique/{uniqueId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_external_identity_audit/{eventId} {
+      allow read, write: if false;
+    }
+    // Signed SIS/HR feed cursors, leases and hash-chained pull receipts are
+    // server-only. Clients access a redacted status through a callable function.
+    match /institutions/{institutionId}/academy_external_sync_state/{syncId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_external_sync_audit/{eventId} {
+      allow read, write: if false;
+    }
+    match /institutions/{institutionId}/academy_backup_write_grants/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_policy_restore_delegations/{document=**} { allow read, write: if false; }
+    match /knowledge_private_share_drafts/{actorKey} { allow read, write: if false; match /private_drafts/{shareId} { allow read, write: if false; } }
+    match /knowledge_collaboration/{id} { allow read, write: if false; match /comments/{commentId} { allow read, write: if false; } match /history/{revision} { allow read, write: if false; } match /edit_receipts/{document=**} { allow read, write: if false; } match /presence/{actor} { allow read, write: if false; } }
+    match /institution_private_visual_profiles/{document=**} { allow read, write: if false; }
+    match /knowledge_private_preferences/{uid} { allow read, write: if false; match /history/{revision} { allow read, write: if false; } }
+    match /knowledge_private_snapshots/{uid} {
+      allow read, write: if false; // callable-only private snapshots
+      match /history/{revision} { allow read, write: if false; }
+    }
+
+    match /lab_private_templates/{document=**} {
+      allow read, write: if false;
+    }
+    match /institution_labs/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId}/backups/studio_design_v1 {
+      allow read, delete: if request.auth != null &&
+        request.auth.uid == userId && request.auth.token.email_verified == true;
+      allow create, update: if request.auth != null &&
+        request.auth.uid == userId && request.auth.token.email_verified == true &&
+        request.resource.data.keys().hasOnly(['payload','schemaVersion','ownerUid','updatedAt','revision']) &&
+        request.resource.data.ownerUid == userId &&
+        request.resource.data.schemaVersion == 1 &&
+        request.resource.data.updatedAt == request.time &&
+        request.resource.data.revision is int &&
+        request.resource.data.revision >= 1 &&
+        request.resource.data.revision < 1000000000 &&
+        (!exists(/databases/$(database)/documents/users/$(userId)/backups/studio_design_v1) ||
+          request.resource.data.revision ==
+            (resource.data.get('revision', 0) + 1)) &&
+        request.resource.data.payload is string &&
+        request.resource.data.payload.size() < 680000;
+    }
+
+    // Private metadata for remote assets. Binary objects are separately
+    // protected by storage.rules. Never store tokenized download URLs here.
+    match /users/{userId}/studio_media/{assetId} {
+      function owner() {
+        return request.auth != null && request.auth.uid == userId &&
+          request.auth.token.email_verified == true &&
+          assetId.matches('^m_[A-Za-z0-9_-]{22}$');
+      }
+      allow read, delete: if owner();
+      allow create: if owner() &&
+        request.resource.data.keys().hasOnly([
+          'ownerUid','name','mimeType','size','sha256','createdAt']) &&
+        request.resource.data.ownerUid == userId &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() > 0 &&
+        request.resource.data.name.size() <= 100 &&
+        request.resource.data.mimeType in [
+          'image/png','image/jpeg','application/pdf',
+          'audio/mpeg','audio/wav','video/mp4'] &&
+        request.resource.data.size is int &&
+        request.resource.data.size > 11 &&
+        request.resource.data.size <= 30 * 1024 * 1024 &&
+        request.resource.data.sha256.matches('^[a-f0-9]{64}$') &&
+        request.resource.data.createdAt == request.time;
+      allow update: if false;
+    }
+
+    // Backend-only, validated source documents for metric aggregation.
+    // Privileged Admin SDK writes bypass rules; all clients are read-only.
+    match /users/{userId}/{source}/{recordId} {
+      allow read: if request.auth != null && request.auth.uid == userId &&
+        request.auth.token.email_verified == true &&
+        source in ['verified_tasks','verified_assessments','verified_enrollments'];
+      allow write: if false;
+    }
+
+    // Student-owned, read-only metrics generated by trusted server processes.
+    // A mobile client cannot publish or forge aggregate metric values.
+    match /users/{userId}/studio_metrics/current {
+      allow read: if request.auth != null && request.auth.uid == userId &&
+        request.auth.token.email_verified == true;
+      allow write: if false;
+    }
+
+    // Institution/role-scoped shared designs: rights are defined exclusively
+    // by trusted custom claims minted by the identity provisioning backend.
+    match /institutions/{institutionId}/studio_designs/{designId} {
+      function isVerifiedMember() {
+        return request.auth != null && request.auth.token.email_verified == true &&
+          request.auth.token.institutionId == institutionId &&
+          request.auth.token.role in ['student','teacher','admin'];
+      }
+      function canManage() {
+        return isVerifiedMember() && request.auth.token.role in ['teacher','admin'];
+      }
+      allow read: if isVerifiedMember();
+      function wellFormedDesign() {
+        return request.resource.data.keys().hasOnly(['ownerUid','content','schemaVersion','updatedAt']) &&
+          request.resource.data.ownerUid is string &&
+          request.resource.data.schemaVersion == 1 &&
+          request.resource.data.updatedAt == request.time &&
+          request.resource.data.content is string &&
+          request.resource.data.content.size() < 650000;
+      }
+      allow create: if canManage() && wellFormedDesign() &&
+        request.resource.data.ownerUid == request.auth.uid;
+      // A teacher cannot seize another user's design simply by changing ownerUid.
+      allow update: if canManage() && wellFormedDesign() &&
+        request.resource.data.ownerUid == resource.data.ownerUid &&
+        (request.auth.token.role == 'admin' ||
+          resource.data.ownerUid == request.auth.uid);
+      allow delete: if isVerifiedMember() &&
+        request.auth.token.role == 'admin';
+    }
+
+    match /users/{userId}/backups/{backupId} {
+      allow read: if request.auth != null && request.auth.uid == userId
+        && request.auth.token.email_verified == true && backupId == 'workspace_v3';
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.auth.token.email_verified == true && backupId == 'workspace_v3'
+        && request.resource.data.keys().hasOnly(['payload', 'schemaVersion', 'updatedAt', 'ownerUid'])
+        && request.resource.data.ownerUid == userId
+        && request.resource.data.schemaVersion == 3
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() < 700000;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

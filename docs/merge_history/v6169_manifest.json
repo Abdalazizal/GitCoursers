@@ -1,0 +1,78 @@
+{
+  "version": "6.169.0+375",
+  "source": "SHCA_V6168.zip",
+  "sourceSha256": "36f11f9433adf1f220f91057fff0012e6c6c6cdcccb39e7948b65aa741883725",
+  "files": {
+    "backend/functions/academy_report_archive_store.cjs": {
+      "before": "f1899981b81c9c05e7ab46d4444d237bfbb830509ba344a7646b0ae03a57d943",
+      "after": "62e5dd13ab5e99cdf7281b43a39d2fd134ce9e0a77dc096dc6f9c28d08741f1e"
+    },
+    "backend/functions/index.cjs": {
+      "before": "289a5a1dd649349f6451da89941de143c4eb154fed72f66d3237577f97a5984a",
+      "after": "ce24dff7477aeb0df8e9c37ac185c78c50bf450c12f5af858106667d1a783c3a"
+    },
+    "firestore.indexes.json": {
+      "before": "e9d1c0b1eae7ba47a3b4ede1748b9774c9219f5d6c294be36fa5f7046844791d",
+      "after": "fedd4ad0c109b5feb63bbb6dcccd09fd671657e48e6b9021327a87fef7cb636c"
+    },
+    "firestore.rules": {
+      "before": "6c3d03a4ad0434ce82b5b499cb1297c2bed5c939074f14deff76acda4bfca535",
+      "after": "0e0f3ddc370cd06981e99a9b767b9923f702500da170576eedb0188da11fbc9e"
+    },
+    "lib/features/administration/foundation_report_archive_screen.dart": {
+      "before": "c05dc4a1c381862fdf8d1c8a16ed2b67041b337884651f0cd476a26ff8b7c019",
+      "after": "dc5552f91656db79770a168e2237c5e69660932fe649bc68608a4517daf0b016"
+    },
+    "pubspec.yaml": {
+      "before": "794932a4e0539aa844b55f87e4092ba10874ebe7039656f9ef75146f09b816ed",
+      "after": "d3b820343529cf604a94de543b3716fa94eb0921473bce76439093e5d0a1a954"
+    }
+  },
+  "added": {
+    "backend/functions/academy_report_retention_callable.cjs": "c0ad688135c521d25df604a03ba1087bac57c406941e43a4326c80b6fe8778e2",
+    "backend/functions/academy_report_retention_contract.cjs": "f2a578e324212d8b236a58de63a79f9486276b32cd0a04ca8207b41d61db4182",
+    "backend/functions/academy_report_retention_plan.cjs": "5bdfdf4e7f02099f8dbd96cc0aa71175796cf7ded5fddfd39b59d54886ed4a4f",
+    "backend/functions/academy_report_retention_service.cjs": "a94f82c904de743fd05f69ec119944c8688a95dc87d6b0b1c7fa82f75950fe2f",
+    "backend/functions/academy_report_schedule_callable.cjs": "07d75d26a34efc2e60e2746bb17e64e00f5c85f83aca0097d278e52ad115a0de",
+    "backend/functions/academy_report_schedule_contract.cjs": "1f46e8981ffd6ebbbb81a5f323c667c1b21f76a5489c9782d4277665264044a9",
+    "backend/functions/academy_report_schedule_lease.cjs": "5ca8bbf31b296da3e8b33fa013cfb876bfc7b8dcd5d343cf9237a99af6db81d2",
+    "backend/functions/academy_report_schedule_service.cjs": "6c44d40b94406288b3fc10a05120163db59429b3f48bd003f6df71726327cc06",
+    "backend/functions/academy_report_schedule_store.cjs": "e754df91c7572090d1ffc11bea4349c2dd4549cb4ef78299e1f024d971e22828",
+    "backend/functions/academy_report_schedule_worker.cjs": "943b2237c491eab9b59595f97959fe8d343cb85482b9935dd84fcdf18addcb3e",
+    "backend/functions/academy_report_scheduler_monitor.cjs": "d7fd44011959ade8db6f826a0297c5afcee3cc32e87cba595d4bc53f27d7d561",
+    "backend/test/academy_report_retention_contract.test.cjs": "200d587f3a619a3149f941247ee6b29220d956f728863e715feca658132da295",
+    "backend/test/academy_report_retention_service.test.cjs": "975be1cb53c692406b601a5a7ca46a84a9327cdc1d37797767cf83ab456046df",
+    "backend/test/academy_report_schedule_contract.test.cjs": "1703fbf5ae9df2432545254fe19be1e2b009211894984b2c9d52b305ba46b03c",
+    "backend/test/academy_report_schedule_store.test.cjs": "d2b94c56efabe716c42f0081529ac1585e44752e0c607785f76d1ee2eeb2e412",
+    "backend/test/academy_report_schedule_worker.test.cjs": "be68091e3b520b04e90ffb25658756dc1d208e26a51444bac56962834d6d5105",
+    "backend/test/academy_report_scheduler_monitor.test.cjs": "cc6d98c2e0b9d4af14119019df3d58693cc25422db0ab55a58c4cf45415504de",
+    "backend/test/helpers/report_schedule_fixture.cjs": "a74bdaebb32bbdada9d2d016d87af50398b64451afab73c80beed9ff246e3e2f",
+    "lib/core/academy/academy_report_retention.dart": "0cee27175fd607e9c8ef4de87cc3df2233c1ac9af1f5da2b626e45f6b9cd5551",
+    "lib/core/academy/academy_report_schedule.dart": "a2d12865426f8b91b85f8794f14d9cab2140b5310c931cfe4c37ae7789383bb7",
+    "lib/core/academy/academy_report_schedule_history.dart": "2fef863eb0474be218932a17ff45d22234040271bdd00bc956a3fa530f57b0a7",
+    "lib/core/academy/academy_report_scheduler_monitor.dart": "48bc2bb4de26cea8e7a5729be20ea48846e2c3813084e46390fb4ec546f4560d",
+    "lib/features/administration/foundation_report_schedule_screen.dart": "e6cbcfcb20ca8b053c529182ff89be329db7901140dafecfa05dc631896c24c4",
+    "lib/features/administration/widgets/foundation_report_retention_panel.dart": "d3e23600da3fd1f7601f766c0cd06d9a64b94f0469335ebe821948cdda8bfc9b",
+    "lib/features/administration/widgets/foundation_report_schedule_history_panel.dart": "235ff08c3fef5d8b594bda768990d899693123a2e064a2e71e1698b442c141bc",
+    "lib/features/administration/widgets/foundation_report_schedule_policy_panel.dart": "163e4b52748215b011ffc299043bce51f307c6f8463e46cc951847be84f9b226",
+    "lib/features/administration/widgets/foundation_report_schedule_status_panel.dart": "692bd0ecb4e588d4ddd5cfef1f0639b3cf0106728aed3aef28488175202cfd15",
+    "lib/features/administration/widgets/foundation_report_scheduler_monitor_panel.dart": "6f4e93d64a03731f6af0b8913e4b916e3e8fc7db1b6e4375f3367880ab01d6ff",
+    "test/v6169_report_retention_test.dart": "63d12b35fa9400cf95da4cd067f2fad8b10975614a8cfec8ba989f2b53bcb6c1",
+    "test/v6169_report_schedule_test.dart": "f97597afe46fd00def93d3377ae9a772a0a00e7f5b0002a47838023cc3e9bb71",
+    "V6_169_ENGINEERING_REPORT_AR.md": "9afda09781b7378d01bfa60a499863814fb8eefa67f86bd896fb8908350391e2",
+    "docs/merge_history/v6169_replaced_originals.zip": "8232d940c49b07d80587797252530baa90e11fc1eb561ccaf8cdb7161c7128de",
+    "docs/verification/v6_169/v6169_full_tests.log": "dd3e6fe889cac577ad00f55ffd2dddbb75f517e31758f348a9d03a5b214c3e99",
+    "docs/verification/v6_169/v6169_focused_tests.log": "6223709c5ac87bdcf6ddc7f125da96e57fee2a5b86b7b29ede4f236d935eadf0",
+    "docs/verification/v6_169/v6169_backend_check.log": "e2107787810302289fcf6f5e4b47fbebda93a9d284d5f261f024d294fade1bd3"
+  },
+  "removed": [],
+  "tests": {
+    "passed": 1767,
+    "failed": 0,
+    "focused": 33,
+    "syntaxFiles": 323,
+    "dartTestsWrittenNotRun": 5
+  },
+  "flutterVerified": false,
+  "firebaseVerified": false
+}

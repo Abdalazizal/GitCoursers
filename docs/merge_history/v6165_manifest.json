@@ -1,0 +1,53 @@
+{
+  "version": "6.165.0+371",
+  "source": "SHCA_V6164.zip",
+  "sourceSha256": "67992838aaa8e5818970d5bdd01fa606f06dfb026b63d9138c7209736bd365bf",
+  "files": {
+    "backend/functions/academy_participation_wallet_callable.cjs": {
+      "before": "ef440939c9f59fb71638f41e83bd4a1268dc34a825f31b5a418385d05f6df158",
+      "after": "7a4f067bd7e7567ce532a8dd1f01945d99c84d161c5b5a9190ad17c22be5960a"
+    },
+    "backend/functions/academy_wallet_audit_jobs.cjs": {
+      "before": "5f1341c6e8ac79891c961d53794e27c4cdafbd25e88d98a5e9087137ce1d3a7c",
+      "after": "61cf9a24228bb1a51f97a63ea2912625dcf3f5374abecffb390ab3c93e6d2b33"
+    },
+    "backend/test/phase_9_10_v6164.test.cjs": {
+      "before": "2186d20eb9614e007221fdfdc91b0c694de52eb196945b347f924c8d82f23a8e",
+      "after": "b9b9c00300b6573f102a38a948ecdcc5466ef96f0392da02dbe6725a49621c29"
+    },
+    "firestore.indexes.json": {
+      "before": "8487134812e8acd278a30bfaf453cb002463bd1ba7adae57e4f49f7d3b234420",
+      "after": "f31279e4810b6240a814eef6ac37dad16d0677526f89e05fd0578d30689ef180"
+    },
+    "firestore.rules": {
+      "before": "b346823c10ad42734e400de1f7376e0743cac82a03c64787a3872bd67bec706e",
+      "after": "f433dd8b54b96120da9411a749d0182eb644e87c485ec37c6d5911bfcfe8c069"
+    },
+    "lib/features/administration/foundation_wallet_audit_job_screen.dart": {
+      "before": "aa7f04102f97304946731ab60f2d5916977294d21d09b097df803044235946cb",
+      "after": "4cdc363494562debb1f70be328e8c326e673d6c35f562d15b46601a13c82b574"
+    },
+    "pubspec.yaml": {
+      "before": "34157c1077ff87471706d0ebdcaf51bda97b2852846cbd240864bcec3d8ee6d0",
+      "after": "699aafd2c4a8e58cf7e10cb51b53fca46bd3d4014bf72c630ab01ef1e977fadf"
+    }
+  },
+  "added": {
+    "backend/functions/academy_wallet_audit_worker.cjs": "7fc84a884c4c1517c9ba8c54c27a389676dfa7bf17f488ed07b3d73220107c97",
+    "lib/features/administration/foundation_wallet_batch_dialog.dart": "3288914fa2ee8cb5b8a90b056e7f30f82d2dcf69971361150827ed28063948bf",
+    "V6_165_ENGINEERING_REPORT_AR.md": "90b037e79f9efac5cefa0a1a0dda3c4340030f6a75d461f6aa7185595cc2e821",
+    "docs/merge_history/v6165_replaced_originals.zip": "cd79a97120a3ade3fbd3b828e91fb3bdf27c73c5cbd34bc2c8d6b0d7206cb903",
+    "docs/verification/v6_165/v6165_full_tests.log": "4a3a613846ee9e8c09c481ac20ec4230564c88e701130a099b622380bf1e3e9a",
+    "docs/verification/v6_165/v6165_focused_tests.log": "4a8a1b894ccefa53768aca3fd419e786c7c7bc61e559bd49daaa76e23d699c7a",
+    "docs/verification/v6_165/v6165_backend_check.log": "fd4916b7ebafb7eab8b811f93fab8484d8c610a9516920a3c272fa1f2ff63fde"
+  },
+  "removed": [],
+  "tests": {
+    "passed": 1705,
+    "failed": 0,
+    "focused": 20,
+    "syntaxFiles": 288
+  },
+  "flutterVerified": false,
+  "firebaseVerified": false
+}

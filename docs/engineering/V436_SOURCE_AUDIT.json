@@ -1,0 +1,31 @@
+{
+  "based_on": "V4.35.2",
+  "target": "V4.36",
+  "modified_or_new_files": [
+    "pubspec.yaml",
+    "test/v436_flexible_study_times_test.dart",
+    "test/focus_target_v359_test.dart",
+    "test/v436_full_weekday_labels_test.dart",
+    "lib/app/appearance.dart",
+    "lib/features/home/home_focus_screen.dart",
+    "lib/features/home/home_coach_screen.dart",
+    "lib/features/learning/learning_graph_screen.dart",
+    "lib/features/home/widgets/premium_today_summary.dart",
+    "lib/core/home/home_intelligence.dart",
+    "lib/core/home/home_focus.dart",
+    "lib/core/learning/study_planner.dart",
+    "docs/engineering/V436_SOURCE_CHECKS.json",
+    "docs/engineering/V436_SOURCE_AUDIT.json",
+    "docs/engineering/V436_IMPLEMENTATION_REPORT_AR.md"
+  ],
+  "archive_integrity": "pass",
+  "Flutter analyzer": "not executed - SDK unavailable",
+  "Flutter tests": "not executed - SDK unavailable",
+  "runtime Chrome Android": "not executed",
+  "source_delimiter_scan_note": "heuristic only, NOT a Dart compilation",
+  "source_delimiter_scan_flagged_count": 2,
+  "source_delimiter_scan_flagged_sample": [
+    "lib/core/projects/project_tracker.dart",
+    "lib/core/labs/py_trace.dart"
+  ]
+}

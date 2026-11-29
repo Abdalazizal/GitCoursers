@@ -1,0 +1,304 @@
+TAP version 13
+# Subtest: quiz profile rejects invalid keys, duplicates and malformed answers
+ok 1 - quiz profile rejects invalid keys, duplicates and malformed answers
+  ---
+  duration_ms: 2.413606
+  type: 'test'
+  ...
+# Subtest: independent delegated review publishes and does not leak answer keys
+ok 2 - independent delegated review publishes and does not leak answer keys
+  ---
+  duration_ms: 12.189004
+  type: 'test'
+  ...
+# Subtest: enrollment and admission are checked before reading or submitting quizzes
+ok 3 - enrollment and admission are checked before reading or submitting quizzes
+  ---
+  duration_ms: 5.618733
+  type: 'test'
+  ...
+# Subtest: repeat attempt constrained and best score retained without official result
+ok 4 - repeat attempt constrained and best score retained without official result
+  ---
+  duration_ms: 5.100746
+  type: 'test'
+  ...
+# Subtest: stale revisions, tampering and unauthorized reviewer fail closed
+ok 5 - stale revisions, tampering and unauthorized reviewer fail closed
+  ---
+  duration_ms: 2.098828
+  type: 'test'
+  ...
+# Subtest: reject, revoke, due date and forbidden edits preserve established behavior
+ok 6 - reject, revoke, due date and forbidden edits preserve established behavior
+  ---
+  duration_ms: 3.443811
+  type: 'test'
+  ...
+# Subtest: server aborts do not create attempts or audit rows
+ok 7 - server aborts do not create attempts or audit rows
+  ---
+  duration_ms: 1.413213
+  type: 'test'
+  ...
+# Subtest: concurrent attempts with same revision do not double-count
+ok 8 - concurrent attempts with same revision do not double-count
+  ---
+  duration_ms: 4.728414
+  type: 'test'
+  ...
+# Subtest: a second staff member cannot submit or alter another author draft
+ok 9 - a second staff member cannot submit or alter another author draft
+  ---
+  duration_ms: 0.86452
+  type: 'test'
+  ...
+# Subtest: attempt receipt tampering fails closed before allowing another attempt
+ok 10 - attempt receipt tampering fails closed before allowing another attempt
+  ---
+  duration_ms: 1.804883
+  type: 'test'
+  ...
+# Subtest: V6.156 actual quiz attempt creates only one wallet receipt across retries
+ok 11 - V6.156 actual quiz attempt creates only one wallet receipt across retries
+  ---
+  duration_ms: 2.605129
+  type: 'test'
+  ...
+# Subtest: author drafts -> submits -> independent delegated admin publishes, with audit for each revision
+ok 12 - author drafts -> submits -> independent delegated admin publishes, with audit for each revision
+  ---
+  duration_ms: 14.355424
+  type: 'test'
+  ...
+# Subtest: student answering requires independent verified academic enrollment and admission
+ok 13 - student answering requires independent verified academic enrollment and admission
+  ---
+  duration_ms: 2.735462
+  type: 'test'
+  ...
+# Subtest: submission is private, reviewer returns once and teacher closes without official grade
+ok 14 - submission is private, reviewer returns once and teacher closes without official grade
+  ---
+  duration_ms: 5.624291
+  type: 'test'
+  ...
+# Subtest: tampered audit, stale revision and wrong reviewer grant all fail closed
+ok 15 - tampered audit, stale revision and wrong reviewer grant all fail closed
+  ---
+  duration_ms: 1.301608
+  type: 'test'
+  ...
+# Subtest: deadline, attempt count, invalid URLs, separation of duties and revoked assignment
+ok 16 - deadline, attempt count, invalid URLs, separation of duties and revoked assignment
+  ---
+  duration_ms: 4.851627
+  type: 'test'
+  ...
+# Subtest: no approval when lesson or an ancestor unpublished, or course outline mismatched
+ok 17 - no approval when lesson or an ancestor unpublished, or course outline mismatched
+  ---
+  duration_ms: 0.825964
+  type: 'test'
+  ...
+# Subtest: transaction rollback leaves no half-saved task or audit
+ok 18 - transaction rollback leaves no half-saved task or audit
+  ---
+  duration_ms: 0.539258
+  type: 'test'
+  ...
+# Subtest: feedback cannot promise a retry when all attempts are consumed
+ok 19 - feedback cannot promise a retry when all attempts are consumed
+  ---
+  duration_ms: 2.190675
+  type: 'test'
+  ...
+# Subtest: students do not see drafts, and other teachers cannot enumerate assignments
+ok 20 - students do not see drafts, and other teachers cannot enumerate assignments
+  ---
+  duration_ms: 1.173549
+  type: 'test'
+  ...
+# Subtest: learner admission revocation and tampered enrollment audit block even reading own tasks
+ok 21 - learner admission revocation and tampered enrollment audit block even reading own tasks
+  ---
+  duration_ms: 1.808288
+  type: 'test'
+  ...
+# Subtest: different institution, unverified email and students cannot author or review
+ok 22 - different institution, unverified email and students cannot author or review
+  ---
+  duration_ms: 0.707548
+  type: 'test'
+  ...
+# Subtest: no student submission ever writes official SIS or exam results
+ok 23 - no student submission ever writes official SIS or exam results
+  ---
+  duration_ms: 1.277242
+  type: 'test'
+  ...
+# Subtest: resubmission rejects stale submission revision and tampered answer
+ok 24 - resubmission rejects stale submission revision and tampered answer
+  ---
+  duration_ms: 2.620842
+  type: 'test'
+  ...
+# Subtest: live Firebase identity and custom claims must match the bearer token
+ok 25 - live Firebase identity and custom claims must match the bearer token
+  ---
+  duration_ms: 0.212735
+  type: 'test'
+  ...
+# Subtest: V6.31 training feedback creates a private audit-backed student notice in the same transaction
+ok 26 - V6.31 training feedback creates a private audit-backed student notice in the same transaction
+  ---
+  duration_ms: 1.906884
+  type: 'test'
+  ...
+# Subtest: V6.31 failed feedback never creates a notification for an unsubmitted answer
+ok 27 - V6.31 failed feedback never creates a notification for an unsubmitted answer
+  ---
+  duration_ms: 0.737071
+  type: 'test'
+  ...
+# Subtest: V6.32 due date is derived as exact prior UTC day; impossible and blank dates denied
+ok 28 - V6.32 due date is derived as exact prior UTC day; impossible and blank dates denied
+  ---
+  duration_ms: 0.150363
+  type: 'test'
+  ...
+# Subtest: V6.32 student controls private reminder; unrelated roles and stale writes denied
+ok 29 - V6.32 student controls private reminder; unrelated roles and stale writes denied
+  ---
+  duration_ms: 2.784775
+  type: 'test'
+  ...
+# Subtest: V6.32 due tick creates exactly one audited, non-official private inbox notification
+ok 30 - V6.32 due tick creates exactly one audited, non-official private inbox notification
+  ---
+  duration_ms: 3.221842
+  type: 'test'
+  ...
+# Subtest: V6.32 scheduler skips delivered, disabled accounts, submitted homework and revoked enrolments
+ok 31 - V6.32 scheduler skips delivered, disabled accounts, submitted homework and revoked enrolments
+  ---
+  duration_ms: 3.707753
+  type: 'test'
+  ...
+# Subtest: V6.32 revoked published assignment, expired deadline or changed assignment cannot notify
+ok 32 - V6.32 revoked published assignment, expired deadline or changed assignment cannot notify
+  ---
+  duration_ms: 3.987817
+  type: 'test'
+  ...
+# Subtest: V6.32 forged subscription audit or altered stored binding blocks delivery
+ok 33 - V6.32 forged subscription audit or altered stored binding blocks delivery
+  ---
+  duration_ms: 3.190466
+  type: 'test'
+  ...
+# Subtest: V6.32 subscriber must be enrolled and no reminder after deadline or submitted work
+ok 34 - V6.32 subscriber must be enrolled and no reminder after deadline or submitted work
+  ---
+  duration_ms: 2.720259
+  type: 'test'
+  ...
+# Subtest: V6.32 scheduled query is bounded and suppresses duplicate results on rerun
+ok 35 - V6.32 scheduled query is bounded and suppresses duplicate results on rerun
+  ---
+  duration_ms: 2.30918
+  type: 'test'
+  ...
+# Subtest: V6.156 actual assignment submission creates exactly one wallet receipt and rolls back with evidence
+ok 36 - V6.156 actual assignment submission creates exactly one wallet receipt and rolls back with evidence
+  ---
+  duration_ms: 2.589245
+  type: 'test'
+  ...
+# Subtest: wallet permanently accumulates first participation across courses and separates assignment and quiz ids
+ok 37 - wallet permanently accumulates first participation across courses and separates assignment and quiz ids
+  ---
+  duration_ms: 3.333909
+  type: 'test'
+  ...
+# Subtest: concurrent duplicate activity awards once; no extra points from new evidence revisions
+ok 38 - concurrent duplicate activity awards once; no extra points from new evidence revisions
+  ---
+  duration_ms: 1.197373
+  type: 'test'
+  ...
+# Subtest: historical award value is frozen; new awards use changed policy and level uses current policy
+ok 39 - historical award value is frozen; new awards use changed policy and level uses current policy
+  ---
+  duration_ms: 1.655823
+  type: 'test'
+  ...
+# Subtest: zero-point policy still creates one participation receipt
+ok 40 - zero-point policy still creates one participation receipt
+  ---
+  duration_ms: 0.414173
+  type: 'test'
+  ...
+# Subtest: wallet event write failure rolls back profile and source transaction
+ok 41 - wallet event write failure rolls back profile and source transaction
+  ---
+  duration_ms: 0.72879
+  type: 'test'
+  ...
+# Subtest: wallet private account and institution scope, forged owner parameters rejected
+ok 42 - wallet private account and institution scope, forged owner parameters rejected
+  ---
+  duration_ms: 0.542814
+  type: 'test'
+  ...
+# Subtest: wallet history cursor is bounded, contiguous and not duplicated
+ok 43 - wallet history cursor is bounded, contiguous and not duplicated
+  ---
+  duration_ms: 1.530767
+  type: 'test'
+  ...
+# Subtest: corrupt wallet event or missing history fails closed
+ok 44 - corrupt wallet event or missing history fails closed
+  ---
+  duration_ms: 0.480392
+  type: 'test'
+  ...
+# Subtest: server filter and exact full inbox counts include records outside first page
+ok 45 - server filter and exact full inbox counts include records outside first page
+  ---
+  duration_ms: 2.539672
+  type: 'test'
+  ...
+# Subtest: bulk acknowledgement idempotent and refuses duplicate or foreign ids without partial reads
+ok 46 - bulk acknowledgement idempotent and refuses duplicate or foreign ids without partial reads
+  ---
+  duration_ms: 1.177554
+  type: 'test'
+  ...
+# Subtest: bulk notification read is rolled back on any audit failure
+ok 47 - bulk notification read is rolled back on any audit failure
+  ---
+  duration_ms: 0.663924
+  type: 'test'
+  ...
+# Subtest: whole register risk matrix excludes closed risks and includes records beyond loaded pages
+ok 48 - whole register risk matrix excludes closed risks and includes records beyond loaded pages
+  ---
+  duration_ms: 32.651124
+  type: 'test'
+  ...
+# Subtest: whole register analytics respects saved threshold and root-only access
+ok 49 - whole register analytics respects saved threshold and root-only access
+  ---
+  duration_ms: 1.556195
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 145.494901

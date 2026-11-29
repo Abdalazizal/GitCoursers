@@ -1,0 +1,3 @@
+'use strict';const {test}=require('node:test'),A=require('node:assert/strict'),F=require('./helpers/rehearsal_fixture.cjs');
+test('existing institution or orphan rows are never overwritten',async()=>{for(const path of [`institutions/${F.inst}`,`institutions/${F.inst}/academy_catalog/field`]){const a=F.args();a.db.map.set(path,{institutionId:F.inst,private:'original'});await A.rejects(F.run(a),/conflict/);A.equal(a.db.map.size,1);A.equal(a.db.map.get(path).private,'original');}});
+test('unexpected or changed rows prevent reuse of an earlier rehearsal',async()=>{const a=F.args();await F.run(a);a.db.map.set(`institutions/${F.inst}/academy_catalog/unexpected`,{institutionId:F.inst});await A.rejects(F.run(a),/conflict/);A.equal(a.db.map.size,9);});

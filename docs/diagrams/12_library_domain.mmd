@@ -1,0 +1,14 @@
+flowchart RL
+    N[Navigation • section_07_items_01-09] --> UI[LibraryStudioScreen]
+    UI --> DOM[LibraryCatalog • validation/search/progress]
+    UI --> CAS[LocalStore.writeRecordsBatch • expectedRaw]
+    DOM --> CAS
+    CAS --> ITEMS[(library_catalog_items_v1)]
+    CAS --> NOTES[(library_annotations_v1)]
+    NOTES -->|itemId| ITEMS
+    UI --> BK[WorkspaceBackupCodec]
+    BK --> V[ExtendedBackupValidation.validateAll]
+    V --> ITEMS
+    V --> NOTES
+    UI --> RES[CatalogInsightsScreen]
+    note1[No remote file downloads or hosted content] -.-> UI

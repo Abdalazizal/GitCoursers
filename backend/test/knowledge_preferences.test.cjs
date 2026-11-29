@@ -1,0 +1,10 @@
+const {test}=require('node:test');const a=require('node:assert/strict');const L=require('../functions/knowledge_preferences_logic.cjs');const input=(templates=[],expectedRevision=0)=>({expectedRevision,payload:JSON.stringify({format:'knowledge_preferences_v1',templates,view:null})});
+test('preferences first revision',()=>a.equal(L.next(null,L.validate(input())).revision,1));
+test('preferences stale write',()=>a.throws(()=>L.next({revision:2},L.validate(input())),/conflict/));
+test('preferences malformed template',()=>a.throws(()=>L.validate(input([{}])),/invalid/));
+test('preferences duplicate template',()=>{const t={id:'a',title:'قالب',markdown:'نص',version:1,changeLog:[]};a.throws(()=>L.validate(input([t,t])),/invalid/);});
+test('history restore advances revision and preserves old payload',()=>{const old={revision:1,payload:input().payload};const current={revision:3,payload:input().payload};a.deepEqual(L.restore(current,old,3),{revision:4,payload:old.payload});});
+test('history restore rejects stale revision',()=>a.throws(()=>L.restore({revision:3,payload:input().payload},{revision:1,payload:input().payload},2),/conflict/));
+test('history rejects corrupt payload',()=>a.throws(()=>L.checked({revision:1,payload:'bad'}),/invalid/));
+test('history rejects invalid revision',()=>{for(const revision of [0,-1,1.5,'1',null])a.throws(()=>L.historyRevision({revision}),/invalid/);});
+test('history validates stored revision',()=>a.throws(()=>L.checked({revision:0,payload:input().payload}),/invalid/));

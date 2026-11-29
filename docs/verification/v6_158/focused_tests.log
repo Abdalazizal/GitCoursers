@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: default catalog and ranks have exact boundaries and badge conditions
+ok 1 - default catalog and ranks have exact boundaries and badge conditions
+  ---
+  duration_ms: 1.303331
+  type: 'test'
+  ...
+# Subtest: reject invalid catalog order, duplicate labels, prototype metrics, unsafe names
+ok 2 - reject invalid catalog order, duplicate labels, prototype metrics, unsafe names
+  ---
+  duration_ms: 0.537696
+  type: 'test'
+  ...
+# Subtest: catalog independent per institution, revisions checked and root only
+ok 3 - catalog independent per institution, revisions checked and root only
+  ---
+  duration_ms: 2.030178
+  type: 'test'
+  ...
+# Subtest: catalog write and audit roll back together
+ok 4 - catalog write and audit roll back together
+  ---
+  duration_ms: 0.300956
+  type: 'test'
+  ...
+# Subtest: student sees configurable ranks and badges without changing wallet or grades
+ok 5 - student sees configurable ranks and badges without changing wallet or grades
+  ---
+  duration_ms: 2.400826
+  type: 'test'
+  ...
+# Subtest: disabled board and empty wallet cannot publish
+ok 6 - disabled board and empty wallet cannot publish
+  ---
+  duration_ms: 1.266616
+  type: 'test'
+  ...
+# Subtest: publishing requires consent and returns only alias and earned points to other students
+ok 7 - publishing requires consent and returns only alias and earned points to other students
+  ---
+  duration_ms: 1.331181
+  type: 'test'
+  ...
+# Subtest: withdrawal deletes entry even after policy disabled, repeated withdrawal safe
+ok 8 - withdrawal deletes entry even after policy disabled, repeated withdrawal safe
+  ---
+  duration_ms: 1.875187
+  type: 'test'
+  ...
+# Subtest: old weekly snapshot excluded and wallet snapshot does not change on next award
+ok 9 - old weekly snapshot excluded and wallet snapshot does not change on next award
+  ---
+  duration_ms: 1.172507
+  type: 'test'
+  ...
+# Subtest: corrupt wallet prevents publication and failure of audit rolls back publication
+ok 10 - corrupt wallet prevents publication and failure of audit rolls back publication
+  ---
+  duration_ms: 1.075042
+  type: 'test'
+  ...
+# Subtest: board excludes disabled and moved accounts, denies teacher and cross institution inputs
+ok 11 - board excludes disabled and moved accounts, denies teacher and cross institution inputs
+  ---
+  duration_ms: 1.194309
+  type: 'test'
+  ...
+# Subtest: board index exists and direct rules deny reads and writes
+ok 12 - board index exists and direct rules deny reads and writes
+  ---
+  duration_ms: 0.643333
+  type: 'test'
+  ...
+# Subtest: derived search advances across 200 nonmatches rather than falsely ending
+ok 13 - derived search advances across 200 nonmatches rather than falsely ending
+  ---
+  duration_ms: 4.006114
+  type: 'test'
+  ...
+# Subtest: combined priority and overdue respects current governance and excludes resolved
+ok 14 - combined priority and overdue respects current governance and excludes resolved
+  ---
+  duration_ms: 0.307455
+  type: 'test'
+  ...
+# Subtest: derived pagination does not skip matching rows between pages
+ok 15 - derived pagination does not skip matching rows between pages
+  ---
+  duration_ms: 0.56033
+  type: 'test'
+  ...
+# Subtest: catalog history records every revision; historical restore creates a new revision
+ok 16 - catalog history records every revision; historical restore creates a new revision
+  ---
+  duration_ms: 0.892402
+  type: 'test'
+  ...
+# Subtest: history write failure rolls back policy and audit
+ok 17 - history write failure rolls back policy and audit
+  ---
+  duration_ms: 0.177543
+  type: 'test'
+  ...
+# Subtest: policy history pagination preserves older revisions
+ok 18 - policy history pagination preserves older revisions
+  ---
+  duration_ms: 9.071808
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.050883

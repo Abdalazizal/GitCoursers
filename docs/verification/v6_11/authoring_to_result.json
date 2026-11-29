@@ -1,0 +1,59 @@
+{
+  "release": "6.11.0",
+  "mechanism": "Application transaction functions on an in-memory Firestore test double; synthetic accounts and clock",
+  "bankQuestionId": "essay_one",
+  "selectedBankRevision": 1,
+  "bankStatusAfterSelection": "archived",
+  "publishedQuestionStem": "اشرح العلاقة بين المعطيات والنتيجة.",
+  "previewConflicts": [
+    {
+      "examId": "exam_algebra",
+      "sharedResource": true,
+      "sharedCohort": true,
+      "sharedProctor": true
+    }
+  ],
+  "definitionStatus": "approved",
+  "definitionRevision": 3,
+  "studentUid": "learner_one",
+  "studentSeesRubric": false,
+  "officialRevision": 3,
+  "officialPercent": 80,
+  "definitionHistory": [
+    {
+      "action": "save",
+      "revision": 1,
+      "actor": "teacher_original"
+    },
+    {
+      "action": "submit",
+      "revision": 2,
+      "actor": "teacher_original"
+    },
+    {
+      "action": "approve",
+      "revision": 3,
+      "actor": "admin_reviewer"
+    }
+  ],
+  "bankHistory": [
+    {
+      "revision": 1,
+      "action": "save",
+      "status": "active",
+      "stem": "اشرح العلاقة بين المعطيات والنتيجة."
+    },
+    {
+      "revision": 2,
+      "action": "save",
+      "status": "active",
+      "stem": "نص منقّح لورقة مستقبلية"
+    },
+    {
+      "revision": 3,
+      "action": "archive",
+      "status": "archived",
+      "stem": "نص منقّح لورقة مستقبلية"
+    }
+  ]
+}

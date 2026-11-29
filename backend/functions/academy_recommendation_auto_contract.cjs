@@ -1,0 +1,6 @@
+'use strict';
+const {exact,integer}=require('./academy_enterprise_report_query.cjs'),D=require('./academy_discovery_contract.cjs'),L=require('./academy_training_assignments_logic.cjs'),C=require('./academy_recommendation_walk_contract.cjs');
+const DELAY=300000,RETRY=900000,MAX_FAILURES=3,LIMIT=3;
+function parse(auth,input){const action=input?.action,fields=action==='get'?[]:['enable','pause'].includes(action)?['jobId','expectedRevision']:null;if(!fields||!exact(input,['institutionId','action',...fields]))throw Error('invalid_recommendation_auto_request');const inst=D.id(input.institutionId,L.INST);L.member(auth,inst,['student']);if(action!=='get'){C.jobId(input.jobId);if(!integer(input.expectedRevision))throw Error('invalid_recommendation_auto_revision');}return {...input,inst};}
+function actor(auth,inst){const t=auth?.token;if(!integer(t?.auth_time)||t.auth_time===0||t.email_verified!==true||t.role!=='student'||t.institutionId!==inst||(t.platformRoot!==undefined&&t.platformRoot!==false))throw Error('invalid_recommendation_auto_actor');return {uid:auth.uid,token:{auth_time:t.auth_time,email_verified:true,role:'student',institutionId:inst,...(t.platformRoot===false?{platformRoot:false}:{})}};}
+module.exports={DELAY,RETRY,MAX_FAILURES,LIMIT,parse,actor};

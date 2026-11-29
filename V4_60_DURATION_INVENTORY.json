@@ -1,0 +1,1946 @@
+[
+  {
+    "file": "lib/core/academy/academy_course.dart",
+    "line": 101,
+    "category": "other_minute_reference",
+    "code": "return {'units': units, 'lessons': lessons, 'minutes': AcademyDuration.legacyMinutes(seconds), 'seconds': seconds, 'withOutcome': withOutcome};"
+  },
+  {
+    "file": "lib/core/academy/academy_csv_import.dart",
+    "line": 10,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'sourceRef', 'durationMinutes', 'durationSeconds',"
+  },
+  {
+    "file": "lib/core/academy/academy_csv_import.dart",
+    "line": 120,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final rawMinutes = values['durationMinutes'];"
+  },
+  {
+    "file": "lib/core/academy/academy_csv_import.dart",
+    "line": 123,
+    "category": "other_minute_reference",
+    "code": "if (!hasSeconds && rawMinutes != null && rawMinutes.isNotEmpty) {"
+  },
+  {
+    "file": "lib/core/academy/academy_csv_import.dart",
+    "line": 124,
+    "category": "other_minute_reference",
+    "code": "final parsed = int.tryParse(rawMinutes);"
+  },
+  {
+    "file": "lib/core/academy/academy_csv_import.dart",
+    "line": 138,
+    "category": "other_minute_reference",
+    "code": "minutes = AcademyDuration.legacyMinutes(seconds);"
+  },
+  {
+    "file": "lib/core/academy/academy_csv_import.dart",
+    "line": 148,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "durationMinutes: minutes, durationSeconds: seconds,"
+  },
+  {
+    "file": "lib/core/academy/academy_csv_import.dart",
+    "line": 190,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'sourceRef', 'durationMinutes', 'durationSeconds', 'status', 'archived',"
+  },
+  {
+    "file": "lib/core/academy/academy_curriculum.dart",
+    "line": 57,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "int durationMinutes = 30,"
+  },
+  {
+    "file": "lib/core/academy/academy_curriculum.dart",
+    "line": 67,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'durationMinutes': AcademyDuration.legacyMinutes(durationSeconds ?? durationMinutes * 60),"
+  },
+  {
+    "file": "lib/core/academy/academy_curriculum.dart",
+    "line": 68,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'durationSeconds': durationSeconds ?? durationMinutes * 60,"
+  },
+  {
+    "file": "lib/core/academy/academy_curriculum.dart",
+    "line": 121,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final minutes = item['durationMinutes'];"
+  },
+  {
+    "file": "lib/core/academy/academy_curriculum.dart",
+    "line": 368,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "copy['durationMinutes'] = (seconds + 59) ~/ 60;"
+  },
+  {
+    "file": "lib/core/academy/academy_curriculum.dart",
+    "line": 413,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'body', 'outcome', 'sourceRef', 'durationMinutes', 'durationSeconds', 'status', 'archived'];"
+  },
+  {
+    "file": "lib/core/academy/academy_duration.dart",
+    "line": 6,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final minutes = item['durationMinutes'];"
+  },
+  {
+    "file": "lib/core/academy/academy_duration.dart",
+    "line": 10,
+    "category": "other_minute_reference",
+    "code": "static int legacyMinutes(int seconds) =>"
+  },
+  {
+    "file": "lib/core/academy/academy_lessons.dart",
+    "line": 83,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'title', 'body', 'outcome', 'durationMinutes', 'durationSeconds', 'activities', 'teacherInstructions', 'videoUrl',"
+  },
+  {
+    "file": "lib/core/academy/academy_track.dart",
+    "line": 88,
+    "category": "other_minute_reference",
+    "code": "return {'units': units, 'lessons': lessons, 'skills': skills, 'minutes': AcademyDuration.legacyMinutes(seconds), 'seconds': seconds};"
+  },
+  {
+    "file": "lib/core/academy/academy_weeks.dart",
+    "line": 15,
+    "category": "other_minute_reference",
+    "code": "AcademyDuration.legacyMinutes(seconds(weekId, nodes));"
+  },
+  {
+    "file": "lib/core/academy/curriculum_learning_path.dart",
+    "line": 97,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "durationMinutes: AcademyDuration.legacyMinutes(AcademyDuration.seconds(lesson)),"
+  },
+  {
+    "file": "lib/core/academy/curriculum_learning_path.dart",
+    "line": 116,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "required this.durationMinutes, required this.durationSeconds, required this.status,"
+  },
+  {
+    "file": "lib/core/academy/curriculum_learning_path.dart",
+    "line": 120,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final int durationMinutes;"
+  },
+  {
+    "file": "lib/core/academy/curriculum_quality.dart",
+    "line": 99,
+    "category": "other_minute_reference",
+    "code": "plannedMinutes: AcademyDuration.legacyMinutes(entry.value[3]),"
+  },
+  {
+    "file": "lib/core/academy/curriculum_quality.dart",
+    "line": 127,
+    "category": "other_minute_reference",
+    "code": "required this.active, required this.plannedMinutes, this.plannedSeconds = 0});"
+  },
+  {
+    "file": "lib/core/academy/curriculum_quality.dart",
+    "line": 129,
+    "category": "other_minute_reference",
+    "code": "active: 0, plannedMinutes: 0);"
+  },
+  {
+    "file": "lib/core/academy/curriculum_quality.dart",
+    "line": 130,
+    "category": "other_minute_reference",
+    "code": "final int total, completed, active, plannedMinutes, plannedSeconds;"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 40,
+    "category": "other_minute_reference",
+    "code": "List<int> reminderMinutes = const [], List<int>? reminderSeconds,"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 47,
+    "category": "timezone_or_clock_offset",
+    "code": "'fixedOffsetMinutes': startsAt.timeZoneOffset.inMinutes,"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 52,
+    "category": "other_minute_reference",
+    "code": "'reminderMinutes': List<int>.from(reminderMinutes),"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 72,
+    "category": "timezone_or_clock_offset",
+    "code": "'fixedOffsetMinutes': startsAt.timeZoneOffset.inMinutes,"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 101,
+    "category": "other_minute_reference",
+    "code": "!CalendarReminderRules.valid(row['reminderMinutes']) ||"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 104,
+    "category": "timezone_or_clock_offset",
+    "code": "row['fixedOffsetMinutes'] is! int ||"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 105,
+    "category": "timezone_or_clock_offset",
+    "code": "(row['fixedOffsetMinutes'] as int).abs() > 14 * 60) {"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 142,
+    "category": "timezone_or_clock_offset",
+    "code": "final offset = item['fixedOffsetMinutes'] as int;"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 143,
+    "category": "timezone_or_clock_offset",
+    "code": "final localBase = base.add(Duration(minutes: offset));"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 172,
+    "category": "timezone_or_clock_offset",
+    "code": ".subtract(Duration(minutes: offset));"
+  },
+  {
+    "file": "lib/core/calendar/academic_calendar.dart",
+    "line": 223,
+    "category": "timezone_or_clock_offset",
+    "code": "if (event['repeat'] == 'monthly') 'RRULE:FREQ=MONTHLY;BYMONTHDAY=${DateTime.parse(event['startUtc'] as String).add(Duration(minutes: event['fixedOffsetMinutes'] as int)).day}${even"
+  },
+  {
+    "file": "lib/core/calendar/calendar_reminder_rules.dart",
+    "line": 2,
+    "category": "other_minute_reference",
+    "code": "/// event: older events that do not have a reminderMinutes property are silent."
+  },
+  {
+    "file": "lib/core/calendar/calendar_reminder_rules.dart",
+    "line": 50,
+    "category": "other_minute_reference",
+    "code": "final raw = event['reminderMinutes'];"
+  },
+  {
+    "file": "lib/core/calendar/calendar_reminder_rules.dart",
+    "line": 78,
+    "category": "other_minute_reference",
+    "code": "minutesBefore: (seconds + 59) ~/ 60, secondsBefore: seconds));"
+  },
+  {
+    "file": "lib/core/calendar/calendar_reminder_rules.dart",
+    "line": 92,
+    "category": "other_minute_reference",
+    "code": "required this.notifyAtUtc, required this.title, required this.minutesBefore, int? secondsBefore})"
+  },
+  {
+    "file": "lib/core/calendar/calendar_reminder_rules.dart",
+    "line": 93,
+    "category": "other_minute_reference",
+    "code": ": secondsBefore = secondsBefore ?? minutesBefore * 60;"
+  },
+  {
+    "file": "lib/core/calendar/calendar_reminder_rules.dart",
+    "line": 98,
+    "category": "other_minute_reference",
+    "code": "final int minutesBefore;"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 9,
+    "category": "other_minute_reference",
+    "code": "this.dayBudgetMinutes = 180, this.maxTasksPerDay = 10, this.focusMinutes = 25, this.breakMinutes = 5, this.lockLayout = false, this.showGoals = false,"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 19,
+    "category": "other_minute_reference",
+    "code": "final int dayBudgetMinutes;"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 23,
+    "category": "other_minute_reference",
+    "code": "final int focusMinutes;"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 28,
+    "category": "other_minute_reference",
+    "code": "int get exactDayBudgetSeconds => dayBudgetSeconds ?? dayBudgetMinutes * 60;"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 29,
+    "category": "other_minute_reference",
+    "code": "int get exactFocusSeconds => focusSeconds ?? focusMinutes * 60;"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 30,
+    "category": "other_minute_reference",
+    "code": "int get exactBreakSeconds => breakSeconds ?? breakMinutes * 60;"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 32,
+    "category": "other_minute_reference",
+    "code": "final int breakMinutes;"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 55,
+    "category": "other_minute_reference",
+    "code": "dayBudgetMinutes: _bounded(record['dayBudgetMinutes'], 180, 1, 720),"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 56,
+    "category": "other_minute_reference",
+    "code": "dayBudgetSeconds: _bounded(record['dayBudgetSeconds'], _bounded(record['dayBudgetMinutes'], 180, 1, 720) * 60, 1, 43200),"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 57,
+    "category": "other_minute_reference",
+    "code": "focusSeconds: _bounded(record['focusSeconds'], _bounded(record['focusMinutes'], 25, 1, 60) * 60, 1, 3600),"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 58,
+    "category": "other_minute_reference",
+    "code": "breakSeconds: _bounded(record['breakSeconds'], _bounded(record['breakMinutes'], 5, 1, 30) * 60, 1, 1800),"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 60,
+    "category": "other_minute_reference",
+    "code": "focusMinutes: _bounded(record['focusMinutes'], 25, 1, 60),"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 61,
+    "category": "other_minute_reference",
+    "code": "breakMinutes: _bounded(record['breakMinutes'], 5, 1, 30),"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 71,
+    "category": "other_minute_reference",
+    "code": "'dayBudgetMinutes': (exactDayBudgetSeconds + 59) ~/ 60, 'maxTasksPerDay': maxTasksPerDay,"
+  },
+  {
+    "file": "lib/core/home/dashboard_settings.dart",
+    "line": 72,
+    "category": "other_minute_reference",
+    "code": "'focusMinutes': (exactFocusSeconds + 59) ~/ 60, 'breakMinutes': (exactBreakSeconds + 59) ~/ 60,"
+  },
+  {
+    "file": "lib/core/home/home_activity_view.dart",
+    "line": 138,
+    "category": "other_minute_reference",
+    "code": "/// Minutes of focus recorded on [now]'s local day, from saved session seconds."
+  },
+  {
+    "file": "lib/core/home/home_decisions.dart",
+    "line": 58,
+    "category": "other_minute_reference",
+    "code": "required int dailyMinutes,"
+  },
+  {
+    "file": "lib/core/home/home_decisions.dart",
+    "line": 62,
+    "category": "other_minute_reference",
+    "code": "if (dailyMinutes < 5 || dailyMinutes > 480 || horizonDays < 1 || horizonDays > 90) {"
+  },
+  {
+    "file": "lib/core/home/home_decisions.dart",
+    "line": 68,
+    "category": "other_minute_reference",
+    "code": "var requiredMinutes = 0;"
+  },
+  {
+    "file": "lib/core/home/home_decisions.dart",
+    "line": 75,
+    "category": "other_minute_reference",
+    "code": "requiredMinutes += estimate;"
+  },
+  {
+    "file": "lib/core/home/home_decisions.dart",
+    "line": 78,
+    "category": "other_minute_reference",
+    "code": "final capacity = dailyMinutes * horizonDays;"
+  },
+  {
+    "file": "lib/core/home/home_decisions.dart",
+    "line": 79,
+    "category": "other_minute_reference",
+    "code": "return {'tasks': dueTasks, 'requiredMinutes': requiredMinutes,"
+  },
+  {
+    "file": "lib/core/home/home_decisions.dart",
+    "line": 80,
+    "category": "other_minute_reference",
+    "code": "'availableMinutes': capacity, 'overloaded': requiredMinutes > capacity,"
+  },
+  {
+    "file": "lib/core/home/home_decisions.dart",
+    "line": 81,
+    "category": "other_minute_reference",
+    "code": "'excessMinutes': (requiredMinutes - capacity).clamp(0, requiredMinutes).toInt()};"
+  },
+  {
+    "file": "lib/core/home/home_focus.dart",
+    "line": 32,
+    "category": "other_minute_reference",
+    "code": "if (row['targetMinutes'] != null &&"
+  },
+  {
+    "file": "lib/core/home/home_focus.dart",
+    "line": 33,
+    "category": "other_minute_reference",
+    "code": "(row['targetMinutes'] is! int || (row['targetMinutes'] as int) < 1 ||"
+  },
+  {
+    "file": "lib/core/home/home_focus.dart",
+    "line": 34,
+    "category": "other_minute_reference",
+    "code": "(row['targetMinutes'] as int) > 480)) return ['هدف جلسة تركيز غير صالح'];"
+  },
+  {
+    "file": "lib/core/home/home_focus.dart",
+    "line": 75,
+    "category": "other_minute_reference",
+    "code": "if (active['targetMinutes'] is int) 'targetMinutes': active['targetMinutes'],"
+  },
+  {
+    "file": "lib/core/home/home_hub.dart",
+    "line": 23,
+    "category": "other_minute_reference",
+    "code": "final goal = input['dailyGoalMinutes'];"
+  },
+  {
+    "file": "lib/core/home/home_hub.dart",
+    "line": 43,
+    "category": "other_minute_reference",
+    "code": "'dailyGoalMinutes': goal is int && goal >= 10 && goal <= 480 ? goal : 60,"
+  },
+  {
+    "file": "lib/core/home/home_hub.dart",
+    "line": 146,
+    "category": "other_minute_reference",
+    "code": "var plannedMinutes = 0;"
+  },
+  {
+    "file": "lib/core/home/home_hub.dart",
+    "line": 147,
+    "category": "other_minute_reference",
+    "code": "var completedMinutes = 0;"
+  },
+  {
+    "file": "lib/core/home/home_hub.dart",
+    "line": 154,
+    "category": "other_minute_reference",
+    "code": "plannedMinutes += StudyDuration.roundedMinutes(exactSeconds);"
+  },
+  {
+    "file": "lib/core/home/home_hub.dart",
+    "line": 158,
+    "category": "other_minute_reference",
+    "code": "completedMinutes += StudyDuration.roundedMinutes(exactSeconds);"
+  },
+  {
+    "file": "lib/core/home/home_hub.dart",
+    "line": 166,
+    "category": "other_minute_reference",
+    "code": "'plannedMinutes': plannedMinutes,"
+  },
+  {
+    "file": "lib/core/home/home_hub.dart",
+    "line": 167,
+    "category": "other_minute_reference",
+    "code": "'completedMinutes': completedMinutes,"
+  },
+  {
+    "file": "lib/core/home/home_intelligence.dart",
+    "line": 80,
+    "category": "other_minute_reference",
+    "code": "{required int availableMinutes, int? availableSeconds}) {"
+  },
+  {
+    "file": "lib/core/home/home_intelligence.dart",
+    "line": 81,
+    "category": "other_minute_reference",
+    "code": "if (availableMinutes < 1 || availableMinutes > 480) {"
+  },
+  {
+    "file": "lib/core/home/home_intelligence.dart",
+    "line": 84,
+    "category": "other_minute_reference",
+    "code": "var left = availableSeconds ?? availableMinutes * 60;"
+  },
+  {
+    "file": "lib/core/home/home_intelligence.dart",
+    "line": 94,
+    "category": "other_minute_reference",
+    "code": "'blockMinutes': StudyDuration.roundedMinutes(block)});"
+  },
+  {
+    "file": "lib/core/home/home_intelligence.dart",
+    "line": 105,
+    "category": "other_minute_reference",
+    "code": "DateTime start, {int breakMinutes = 5, int? breakSeconds}) {"
+  },
+  {
+    "file": "lib/core/home/home_intelligence.dart",
+    "line": 106,
+    "category": "other_minute_reference",
+    "code": "if (breakSeconds == null && (breakMinutes < 0 || breakMinutes > 30)) {"
+  },
+  {
+    "file": "lib/core/home/home_intelligence.dart",
+    "line": 109,
+    "category": "other_minute_reference",
+    "code": "final gap = breakSeconds ?? breakMinutes * 60;"
+  },
+  {
+    "file": "lib/core/home/home_intelligence.dart",
+    "line": 122,
+    "category": "other_minute_reference",
+    "code": ": (block['blockMinutes'] is int ? block['blockMinutes'] as int : 0) * 60;"
+  },
+  {
+    "file": "lib/core/home/home_intelligence.dart",
+    "line": 135,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'durationMinutes': StudyDuration.roundedMinutes(seconds),"
+  },
+  {
+    "file": "lib/core/home/home_intelligence.dart",
+    "line": 179,
+    "category": "other_minute_reference",
+    "code": "static int availableMinutes(String message, {int fallback = 60}) {"
+  },
+  {
+    "file": "lib/core/home/home_journey.dart",
+    "line": 11,
+    "category": "other_minute_reference",
+    "code": "final blocks = HomeIntelligence.sessionPlan(ranked, availableMinutes: minutes);"
+  },
+  {
+    "file": "lib/core/home/home_journey.dart",
+    "line": 22,
+    "category": "other_minute_reference",
+    "code": "'minutes': blocks[i]['blockMinutes'], 'done': false,"
+  },
+  {
+    "file": "lib/core/home/home_motivation.dart",
+    "line": 20,
+    "category": "other_minute_reference",
+    "code": "final studiedMinutes = verifiedFocus.fold<int>(0, (sum, row) =>"
+  },
+  {
+    "file": "lib/core/home/home_motivation.dart",
+    "line": 32,
+    "category": "other_minute_reference",
+    "code": "('focus_60', 'سجلت 60 دقيقة تركيز', studiedMinutes, 60),"
+  },
+  {
+    "file": "lib/core/home/home_motivation.dart",
+    "line": 33,
+    "category": "other_minute_reference",
+    "code": "('focus_300', 'سجلت 300 دقيقة تركيز', studiedMinutes, 300),"
+  },
+  {
+    "file": "lib/core/home/home_recommendation_actions.dart",
+    "line": 34,
+    "category": "other_minute_reference",
+    "code": "/// Minutes still free in the daily goal for [now]'s day; never negative."
+  },
+  {
+    "file": "lib/core/home/home_recommendation_actions.dart",
+    "line": 35,
+    "category": "other_minute_reference",
+    "code": "static int remainingMinutes(List<Map<String, dynamic>> plan, DateTime now, int dailyGoal) {"
+  },
+  {
+    "file": "lib/core/home/home_recommendation_actions.dart",
+    "line": 36,
+    "category": "other_minute_reference",
+    "code": "final planned = HomeHub.dailyStats(plan, now)['plannedMinutes'] ?? 0;"
+  },
+  {
+    "file": "lib/core/home/home_recommendation_actions.dart",
+    "line": 50,
+    "category": "other_minute_reference",
+    "code": "final rawMinutes = row['minutes'];"
+  },
+  {
+    "file": "lib/core/home/home_recommendation_actions.dart",
+    "line": 51,
+    "category": "other_minute_reference",
+    "code": "final minutes = rawMinutes is int ? rawMinutes.clamp(5, 120).toInt() : 25;"
+  },
+  {
+    "file": "lib/core/home/home_recovery.dart",
+    "line": 9,
+    "category": "other_minute_reference",
+    "code": "required int dailyMinutes,"
+  },
+  {
+    "file": "lib/core/home/home_recovery.dart",
+    "line": 12,
+    "category": "other_minute_reference",
+    "code": "if (dailyMinutes < 15 || dailyMinutes > 480 || horizonDays < 1 || horizonDays > 90) {"
+  },
+  {
+    "file": "lib/core/home/home_recovery.dart",
+    "line": 18,
+    "category": "other_minute_reference",
+    "code": "final slots = List<int>.filled(horizonDays, dailyMinutes);"
+  },
+  {
+    "file": "lib/core/home/home_recovery.dart",
+    "line": 27,
+    "category": "other_minute_reference",
+    "code": "slots[offset] = (slots[offset] - duration).clamp(0, dailyMinutes).toInt();"
+  },
+  {
+    "file": "lib/core/home/home_recovery.dart",
+    "line": 34,
+    "category": "other_minute_reference",
+    "code": "if (minutes < 1 || minutes > dailyMinutes) { unassigned++; continue; }"
+  },
+  {
+    "file": "lib/core/home/home_schedule_insights.dart",
+    "line": 16,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final end = start.add(Duration(seconds: StudyDuration.seconds(session, minutesKey: 'durationMinutes')));"
+  },
+  {
+    "file": "lib/core/home/home_task_actions.dart",
+    "line": 16,
+    "category": "other_minute_reference",
+    "code": "minutes != StudyDuration.roundedMinutes(exact) ||"
+  },
+  {
+    "file": "lib/core/home/home_task_actions.dart",
+    "line": 62,
+    "category": "other_minute_reference",
+    "code": "{required String newId, required int firstMinutes, int? firstSeconds}) {"
+  },
+  {
+    "file": "lib/core/home/home_task_actions.dart",
+    "line": 72,
+    "category": "other_minute_reference",
+    "code": "final first = firstSeconds ?? firstMinutes * 60;"
+  },
+  {
+    "file": "lib/core/home/home_task_actions.dart",
+    "line": 74,
+    "category": "other_minute_reference",
+    "code": "(firstSeconds == null && (firstMinutes < 5 || totalSeconds - first < 300))) {"
+  },
+  {
+    "file": "lib/core/home/home_task_actions.dart",
+    "line": 78,
+    "category": "other_minute_reference",
+    "code": "edited[index]['minutes'] = StudyDuration.roundedMinutes(first);"
+  },
+  {
+    "file": "lib/core/home/home_task_actions.dart",
+    "line": 84,
+    "category": "other_minute_reference",
+    "code": "'date': original['date'], 'minutes': StudyDuration.roundedMinutes(totalSeconds - first),"
+  },
+  {
+    "file": "lib/core/home/home_timeline_plan.dart",
+    "line": 58,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "Duration(seconds: StudyDuration.seconds(session, minutesKey: 'durationMinutes')));"
+  },
+  {
+    "file": "lib/core/home/home_timeline_plan.dart",
+    "line": 85,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'durationMinutes': StudyDuration.roundedMinutes(StudyDuration.seconds(task)),"
+  },
+  {
+    "file": "lib/core/labs/lab_challenges.dart",
+    "line": 12,
+    "category": "other_minute_reference",
+    "code": "required this.timeLimitMinutes,"
+  },
+  {
+    "file": "lib/core/labs/lab_challenges.dart",
+    "line": 21,
+    "category": "other_minute_reference",
+    "code": "final int timeLimitMinutes;"
+  },
+  {
+    "file": "lib/core/labs/lab_challenges.dart",
+    "line": 47,
+    "category": "other_minute_reference",
+    "code": "static const maxMinutes = 180;"
+  },
+  {
+    "file": "lib/core/labs/lab_challenges.dart",
+    "line": 57,
+    "category": "other_minute_reference",
+    "code": "if (c.timeLimitMinutes < 1 || c.timeLimitMinutes > maxMinutes) {"
+  },
+  {
+    "file": "lib/core/learning/agenda_status.dart",
+    "line": 12,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final end = start.add(Duration(seconds: StudyDuration.seconds(session, minutesKey: 'durationMinutes')));"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 9,
+    "category": "other_minute_reference",
+    "code": "required int budgetMinutes,"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 11,
+    "category": "other_minute_reference",
+    "code": "required int focusMinutes,"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 12,
+    "category": "other_minute_reference",
+    "code": "required int breakMinutes,"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 17,
+    "category": "other_minute_reference",
+    "code": "final exactFocus = focusSeconds ?? (focusMinutes < 1 ? 1 : focusMinutes) * 60;"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 18,
+    "category": "other_minute_reference",
+    "code": "final exactBreak = breakSeconds ?? breakMinutes * 60;"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 19,
+    "category": "other_minute_reference",
+    "code": "final exactBudget = budgetSeconds ?? budgetMinutes * 60;"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 27,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final seconds = StudyDuration.seconds(session, minutesKey: 'durationMinutes');"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 35,
+    "category": "other_minute_reference",
+    "code": "'plannedMinutes': StudyDuration.roundedMinutes(plannedSeconds),"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 39,
+    "category": "other_minute_reference",
+    "code": "'budgetMinutes': StudyDuration.roundedMinutes(exactBudget),"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 41,
+    "category": "other_minute_reference",
+    "code": "'overBudgetMinutes': StudyDuration.roundedMinutes(plannedSeconds > exactBudget ? plannedSeconds - exactBudget : 0),"
+  },
+  {
+    "file": "lib/core/learning/day_plan_budget.dart",
+    "line": 46,
+    "category": "other_minute_reference",
+    "code": "'breakMinutes': StudyDuration.roundedMinutes(breaks),"
+  },
+  {
+    "file": "lib/core/learning/day_timeline.dart",
+    "line": 9,
+    "category": "other_minute_reference",
+    "code": "static const stepMinutes = 15;"
+  },
+  {
+    "file": "lib/core/learning/day_timeline.dart",
+    "line": 35,
+    "category": "scheduling_or_clock_increment",
+    "code": "final next = start.add(Duration(minutes: steps * stepMinutes));"
+  },
+  {
+    "file": "lib/core/learning/day_timeline.dart",
+    "line": 58,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final end = start.add(Duration(seconds: StudyDuration.seconds(target.first, minutesKey: 'durationMinutes')));"
+  },
+  {
+    "file": "lib/core/learning/day_timeline.dart",
+    "line": 63,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final otherEnd = otherStart.add(Duration(seconds: StudyDuration.seconds(other, minutesKey: 'durationMinutes')));"
+  },
+  {
+    "file": "lib/core/learning/day_timeline.dart",
+    "line": 79,
+    "category": "other_minute_reference",
+    "code": "final planned = StudyDuration.roundedMinutes(plannedSeconds);"
+  },
+  {
+    "file": "lib/core/learning/day_timeline.dart",
+    "line": 94,
+    "category": "other_minute_reference",
+    "code": "'plannedMinutes': planned,"
+  },
+  {
+    "file": "lib/core/learning/day_timeline.dart",
+    "line": 96,
+    "category": "other_minute_reference",
+    "code": "'actualMinutes': StudyDuration.roundedMinutes(seconds),"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 6,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "static const minuteFields = <String, String>{"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 8,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'plannerSessions': 'durationMinutes',"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 9,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'curriculumNodes': 'durationMinutes',"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 12,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'stage3_planner_sessions': 'durationMinutes',"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 13,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'academy_curriculum_nodes_v1': 'durationMinutes',"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 15,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'plannerSessions_v1': 'durationMinutes',"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 20,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "static bool supports(String key) => minuteFields.containsKey(key) ||"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 28,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "if (!minuteFields.containsKey(key)) return records;"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 34,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final minuteKey = minuteFields[collection];"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 58,
+    "category": "other_minute_reference",
+    "code": "('dayBudgetSeconds', 'dayBudgetMinutes'),"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 59,
+    "category": "other_minute_reference",
+    "code": "('focusSeconds', 'focusMinutes'),"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 60,
+    "category": "other_minute_reference",
+    "code": "('breakSeconds', 'breakMinutes'),"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 61,
+    "category": "other_minute_reference",
+    "code": "('longBreakSeconds', 'longBreakMinutes'),"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 62,
+    "category": "other_minute_reference",
+    "code": "('sessionSeconds', 'sessionMinutes'),"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 63,
+    "category": "other_minute_reference",
+    "code": "('dailyGoalSeconds', 'dailyGoalMinutes'),"
+  },
+  {
+    "file": "lib/core/learning/duration_migration.dart",
+    "line": 71,
+    "category": "other_minute_reference",
+    "code": "next[pair.$2] = StudyDuration.roundedMinutes(exact);"
+  },
+  {
+    "file": "lib/core/learning/lesson_review_plan.dart",
+    "line": 12,
+    "category": "other_minute_reference",
+    "code": "int dailyMinutes = 60,"
+  },
+  {
+    "file": "lib/core/learning/lesson_review_plan.dart",
+    "line": 17,
+    "category": "other_minute_reference",
+    "code": "final budget = dailySeconds ?? dailyMinutes * 60;"
+  },
+  {
+    "file": "lib/core/learning/lesson_review_plan.dart",
+    "line": 51,
+    "category": "other_minute_reference",
+    "code": "'minutes': StudyDuration.roundedMinutes(perTask),"
+  },
+  {
+    "file": "lib/core/learning/plan_adherence.dart",
+    "line": 13,
+    "category": "other_minute_reference",
+    "code": "var plannedMinutes = 0, completedMinutes = 0, remainingMinutes = 0;"
+  },
+  {
+    "file": "lib/core/learning/plan_adherence.dart",
+    "line": 19,
+    "category": "other_minute_reference",
+    "code": "final minutes = StudyDuration.roundedMinutes(seconds);"
+  },
+  {
+    "file": "lib/core/learning/plan_adherence.dart",
+    "line": 20,
+    "category": "other_minute_reference",
+    "code": "plannedMinutes += minutes;"
+  },
+  {
+    "file": "lib/core/learning/plan_adherence.dart",
+    "line": 22,
+    "category": "other_minute_reference",
+    "code": "if (done) { completedMinutes += minutes; completedSeconds += seconds; } else { remainingMinutes += minutes; remainingSeconds += seconds; }"
+  },
+  {
+    "file": "lib/core/learning/plan_adherence.dart",
+    "line": 36,
+    "category": "other_minute_reference",
+    "code": "'plannedMinutes': plannedMinutes,"
+  },
+  {
+    "file": "lib/core/learning/plan_adherence.dart",
+    "line": 37,
+    "category": "other_minute_reference",
+    "code": "'completedMinutes': completedMinutes,"
+  },
+  {
+    "file": "lib/core/learning/plan_adherence.dart",
+    "line": 38,
+    "category": "other_minute_reference",
+    "code": "'remainingMinutes': remainingMinutes,"
+  },
+  {
+    "file": "lib/core/learning/plan_calendar_bridge.dart",
+    "line": 38,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'durationMinutes': StudyDuration.roundedMinutes(exactSeconds),"
+  },
+  {
+    "file": "lib/core/learning/plan_session_sync.dart",
+    "line": 47,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "StudyDuration.seconds(s, minutesKey: 'durationMinutes') == StudyDuration.seconds(oldTask)) {"
+  },
+  {
+    "file": "lib/core/learning/plan_session_sync.dart",
+    "line": 49,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "copy['durationMinutes'] = StudyDuration.roundedMinutes(StudyDuration.seconds(newTask));"
+  },
+  {
+    "file": "lib/core/learning/study_duration.dart",
+    "line": 24,
+    "category": "other_minute_reference",
+    "code": "static int roundedMinutes(int seconds) => seconds <= 0 ? 0 : (seconds + 59) ~/ 60;"
+  },
+  {
+    "file": "lib/core/learning/study_duration.dart",
+    "line": 32,
+    "category": "other_minute_reference",
+    "code": "minutesKey: roundedMinutes(exact)};"
+  },
+  {
+    "file": "lib/core/learning/study_duration.dart",
+    "line": 34,
+    "category": "other_minute_reference",
+    "code": "static double preciseMinutes(int seconds) => seconds / 60.0;"
+  },
+  {
+    "file": "lib/core/learning/study_plan.dart",
+    "line": 15,
+    "category": "other_minute_reference",
+    "code": "int dailyMinutes = 60,"
+  },
+  {
+    "file": "lib/core/learning/study_plan.dart",
+    "line": 20,
+    "category": "other_minute_reference",
+    "code": "final budget = dailySeconds ?? dailyMinutes * 60;"
+  },
+  {
+    "file": "lib/core/learning/study_plan.dart",
+    "line": 40,
+    "category": "other_minute_reference",
+    "code": "'minutes': StudyDuration.roundedMinutes(perItem),"
+  },
+  {
+    "file": "lib/core/learning/study_plan.dart",
+    "line": 75,
+    "category": "other_minute_reference",
+    "code": "minutes != StudyDuration.roundedMinutes(seconds))) errors.add('مدة الثواني غير صالحة');"
+  },
+  {
+    "file": "lib/core/learning/study_plan.dart",
+    "line": 84,
+    "category": "other_minute_reference",
+    "code": "'minutes': StudyDuration.roundedMinutes("
+  },
+  {
+    "file": "lib/core/learning/study_planner.dart",
+    "line": 12,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final duration = item['durationMinutes'];"
+  },
+  {
+    "file": "lib/core/learning/study_planner.dart",
+    "line": 17,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final seconds = StudyDuration.seconds(item, minutesKey: 'durationMinutes');"
+  },
+  {
+    "file": "lib/core/learning/study_planner.dart",
+    "line": 19,
+    "category": "other_minute_reference",
+    "code": "(duration == null || duration == StudyDuration.roundedMinutes(exact)))) &&"
+  },
+  {
+    "file": "lib/core/learning/study_planner.dart",
+    "line": 39,
+    "category": "other_minute_reference",
+    "code": "DateTime now, {bool enabled = true, int minutesBefore = 15, int? secondsBefore}) {"
+  },
+  {
+    "file": "lib/core/learning/study_planner.dart",
+    "line": 41,
+    "category": "other_minute_reference",
+    "code": "final leadSeconds = secondsBefore ?? minutesBefore * 60;"
+  },
+  {
+    "file": "lib/core/learning/study_planner.dart",
+    "line": 47,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "!now.isAfter(start.add(Duration(seconds: StudyDuration.seconds(item, minutesKey: 'durationMinutes'))));"
+  },
+  {
+    "file": "lib/core/learning/today_agenda.dart",
+    "line": 22,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final endI = startI.add(Duration(seconds: StudyDuration.seconds(items[i], minutesKey: 'durationMinutes')));"
+  },
+  {
+    "file": "lib/core/learning/weekly_plan_report.dart",
+    "line": 34,
+    "category": "other_minute_reference",
+    "code": "final dayMinutes = StudyDuration.roundedMinutes(daySeconds);"
+  },
+  {
+    "file": "lib/core/learning/weekly_plan_report.dart",
+    "line": 35,
+    "category": "other_minute_reference",
+    "code": "final dayDoneMinutes = StudyDuration.roundedMinutes(dayDoneSeconds);"
+  },
+  {
+    "file": "lib/core/learning/weekly_plan_report.dart",
+    "line": 44,
+    "category": "other_minute_reference",
+    "code": "'completed': dayCompleted, 'minutes': dayMinutes, 'completedMinutes': dayDoneMinutes,"
+  },
+  {
+    "file": "lib/core/learning/weekly_plan_report.dart",
+    "line": 52,
+    "category": "other_minute_reference",
+    "code": "'plannedMinutes': StudyDuration.roundedMinutes(plannedSeconds),"
+  },
+  {
+    "file": "lib/core/learning/weekly_plan_report.dart",
+    "line": 53,
+    "category": "other_minute_reference",
+    "code": "'completedMinutes': StudyDuration.roundedMinutes(completedSeconds),"
+  },
+  {
+    "file": "lib/core/notifications/local_reminders.dart",
+    "line": 39,
+    "category": "other_minute_reference",
+    "code": "Future<void> sync(List<Map<String, dynamic>> sessions, {required bool enabled, required int minutesBefore, Map<String, dynamic>? preferences}) async {"
+  },
+  {
+    "file": "lib/core/notifications/local_reminders.dart",
+    "line": 60,
+    "category": "other_minute_reference",
+    "code": "final when = ReminderSchedule.scheduledAt(s, minutesBefore, now, preferences: NotificationPreferences.normalize(preferences));"
+  },
+  {
+    "file": "lib/core/notifications/local_reminders.dart",
+    "line": 134,
+    "category": "other_minute_reference",
+    "code": "alarm.minutesBefore == 0 ? 'حان وقت الموعد' :"
+  },
+  {
+    "file": "lib/core/notifications/local_reminders.dart",
+    "line": 135,
+    "category": "other_minute_reference",
+    "code": "'يبدأ الموعد بعد ${alarm.minutesBefore} دقيقة',"
+  },
+  {
+    "file": "lib/core/notifications/notification_policy.dart",
+    "line": 17,
+    "category": "other_minute_reference",
+    "code": "required bool enabled, required int minutesBefore,"
+  },
+  {
+    "file": "lib/core/notifications/notification_policy.dart",
+    "line": 21,
+    "category": "other_minute_reference",
+    "code": "final original = ReminderSchedule.scheduledAt(session, minutesBefore, now);"
+  },
+  {
+    "file": "lib/core/notifications/notification_policy.dart",
+    "line": 32,
+    "category": "other_minute_reference",
+    "code": "required bool enabled, required int minutesBefore,"
+  },
+  {
+    "file": "lib/core/notifications/notification_policy.dart",
+    "line": 38,
+    "category": "other_minute_reference",
+    "code": "minutesBefore: minutesBefore, quietStart: quietStart, quietEnd: quietEnd);"
+  },
+  {
+    "file": "lib/core/notifications/reminder_schedule.dart",
+    "line": 9,
+    "category": "other_minute_reference",
+    "code": "static DateTime? scheduledAt(Map<String, dynamic> session, int minutesBefore, DateTime now, {Map<String, dynamic>? preferences, int? secondsBefore}) {"
+  },
+  {
+    "file": "lib/core/notifications/reminder_schedule.dart",
+    "line": 11,
+    "category": "other_minute_reference",
+    "code": "if (secondsBefore == null && ![0, 5, 15, 30, 60].contains(minutesBefore)) return null;"
+  },
+  {
+    "file": "lib/core/notifications/reminder_schedule.dart",
+    "line": 12,
+    "category": "other_minute_reference",
+    "code": "final leadSeconds = secondsBefore ?? minutesBefore * 60;"
+  },
+  {
+    "file": "lib/core/notifications/reminder_schedule.dart",
+    "line": 21,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final end = start.add(Duration(seconds: StudyDuration.seconds(session, minutesKey: 'durationMinutes')));"
+  },
+  {
+    "file": "lib/core/storage/duration_storage_upgrade.dart",
+    "line": 32,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "...DurationMigration.minuteFields.keys,"
+  },
+  {
+    "file": "lib/features/academy/audio_lesson_screen.dart",
+    "line": 214,
+    "category": "display_or_precision_review",
+    "code": "final m = d.inMinutes.remainder(60);"
+  },
+  {
+    "file": "lib/features/academy/curriculum_studio_screen.dart",
+    "line": 297,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final duration = TextEditingController(text: AcademyDuration.seconds(item ?? {'durationMinutes': 30}).toString());"
+  },
+  {
+    "file": "lib/features/academy/curriculum_studio_screen.dart",
+    "line": 422,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "durationMinutes: AcademyDuration.legacyMinutes(seconds), durationSeconds: seconds, now: now)"
+  },
+  {
+    "file": "lib/features/academy/curriculum_studio_screen.dart",
+    "line": 427,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'sourceRef': source.text.trim(), 'durationMinutes': AcademyDuration.legacyMinutes(seconds), 'durationSeconds': seconds,"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 328,
+    "category": "other_minute_reference",
+    "code": "final reminderMinutes = CalendarReminderRules.offsets(source ?? const {});"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 339,
+    "category": "scheduling_or_clock_increment",
+    "code": "var end = source == null ? start.add(const Duration(minutes: 45))"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 427,
+    "category": "other_minute_reference",
+    "code": "selected: reminderMinutes.contains(option.key),"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 429,
+    "category": "other_minute_reference",
+    "code": "if (selected && reminderMinutes.length < 3) {"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 430,
+    "category": "other_minute_reference",
+    "code": "reminderMinutes.add(option.key);"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 432,
+    "category": "other_minute_reference",
+    "code": "reminderMinutes.remove(option.key);"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 494,
+    "category": "scheduling_or_clock_increment",
+    "code": "onPressed: () => update(() => end = start.add(Duration(minutes: minutes)))),"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 504,
+    "category": "scheduling_or_clock_increment",
+    "code": "? const Duration(minutes: 45) : length);"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 509,
+    "category": "scheduling_or_clock_increment",
+    "code": "start = start.add(const Duration(minutes: 15));"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 510,
+    "category": "scheduling_or_clock_increment",
+    "code": "end = end.add(const Duration(minutes: 15));"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 515,
+    "category": "scheduling_or_clock_increment",
+    "code": "start = start.subtract(const Duration(minutes: 15));"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 516,
+    "category": "scheduling_or_clock_increment",
+    "code": "end = end.subtract(const Duration(minutes: 15));"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 525,
+    "category": "scheduling_or_clock_increment",
+    "code": "? const Duration(minutes: 45) : length);"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 580,
+    "category": "other_minute_reference",
+    "code": "'reminderMinutes': List<int>.from(reminderMinutes),"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 595,
+    "category": "other_minute_reference",
+    "code": "reminderMinutes: result['reminderMinutes'] as List<int>,"
+  },
+  {
+    "file": "lib/features/calendar/academic_calendar_screen.dart",
+    "line": 606,
+    "category": "other_minute_reference",
+    "code": "'reminderMinutes': result['reminderMinutes'],"
+  },
+  {
+    "file": "lib/features/home/home_alerts_screen.dart",
+    "line": 54,
+    "category": "other_minute_reference",
+    "code": "final rawBefore = settings.isEmpty ? null : settings.single['minutesBefore'];"
+  },
+  {
+    "file": "lib/features/home/home_alerts_screen.dart",
+    "line": 64,
+    "category": "other_minute_reference",
+    "code": "enabled: enabled, minutesBefore: before, preferences: prefs);"
+  },
+  {
+    "file": "lib/features/home/home_coach_screen.dart",
+    "line": 34,
+    "category": "other_minute_reference",
+    "code": "int calendarBreakMinutes = 5;"
+  },
+  {
+    "file": "lib/features/home/home_coach_screen.dart",
+    "line": 60,
+    "category": "other_minute_reference",
+    "code": "availableMinutes: minutes); error = null; });"
+  },
+  {
+    "file": "lib/features/home/home_coach_screen.dart",
+    "line": 68,
+    "category": "other_minute_reference",
+    "code": "minutes = HomeIntelligence.availableMinutes(text, fallback: minutes);"
+  },
+  {
+    "file": "lib/features/home/home_coach_screen.dart",
+    "line": 81,
+    "category": "other_minute_reference",
+    "code": "var breaks = calendarBreakMinutes;"
+  },
+  {
+    "file": "lib/features/home/home_coach_screen.dart",
+    "line": 105,
+    "category": "other_minute_reference",
+    "code": "calendarBreakMinutes = breaks;"
+  },
+  {
+    "file": "lib/features/home/home_coach_screen.dart",
+    "line": 106,
+    "category": "scheduling_or_clock_increment",
+    "code": "final start = DateTime.now().add(Duration(minutes: startDelay));"
+  },
+  {
+    "file": "lib/features/home/home_coach_screen.dart",
+    "line": 114,
+    "category": "other_minute_reference",
+    "code": "draft = HomeIntelligence.calendarDraft(old, suggested, start, breakMinutes: breaks);"
+  },
+  {
+    "file": "lib/features/home/home_coach_screen.dart",
+    "line": 145,
+    "category": "other_minute_reference",
+    "code": "final totalSuggestedMinutes = suggested.fold<int>(0, (sum, item) => sum + (((item['blockMinutes'] as num?)?.toInt()) ?? 0));"
+  },
+  {
+    "file": "lib/features/home/home_coach_screen.dart",
+    "line": 245,
+    "category": "other_minute_reference",
+    "code": "subtitle: Text('${suggested[i]['reason']}\\nجلسة مقترحة: ${suggested[i]['blockMinutes']} دقيقة'),"
+  },
+  {
+    "file": "lib/features/home/home_coach_screen.dart",
+    "line": 273,
+    "category": "other_minute_reference",
+    "code": "Chip(label: Text('الدقائق المقترحة $totalSuggestedMinutes')),"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 109,
+    "category": "other_minute_reference",
+    "code": "var targetMinutes = 25;"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 143,
+    "category": "other_minute_reference",
+    "code": "targetMinutes = (int.tryParse(durationText.text) ?? 25) - 1;"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 144,
+    "category": "other_minute_reference",
+    "code": "targetMinutes = targetMinutes.clamp(1, 480);"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 145,
+    "category": "other_minute_reference",
+    "code": "durationText.text = '$targetMinutes';"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 155,
+    "category": "other_minute_reference",
+    "code": "targetMinutes = (int.tryParse(durationText.text) ?? 25) + 1;"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 156,
+    "category": "other_minute_reference",
+    "code": "targetMinutes = targetMinutes.clamp(1, 480);"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 157,
+    "category": "other_minute_reference",
+    "code": "durationText.text = '$targetMinutes';"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 165,
+    "category": "other_minute_reference",
+    "code": "targetMinutes = number;"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 181,
+    "category": "other_minute_reference",
+    "code": "targetMinutes = requested;"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 185,
+    "category": "other_minute_reference",
+    "code": "'taskId': taskId, 'seconds': 0, 'targetMinutes': targetMinutes,"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 293,
+    "category": "other_minute_reference",
+    "code": "if (active != null && active!['targetMinutes'] is int) ...["
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 294,
+    "category": "other_minute_reference",
+    "code": "Text('الهدف: ${active!['targetMinutes']} دقيقة · المتبقي: '"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 295,
+    "category": "other_minute_reference",
+    "code": "'${((active!['targetMinutes'] as int) - (seconds / 60)).clamp(0, 480).ceil()} دقيقة'),"
+  },
+  {
+    "file": "lib/features/home/home_focus_screen.dart",
+    "line": 297,
+    "category": "other_minute_reference",
+    "code": "LinearProgressIndicator(value: (seconds / ((active!['targetMinutes'] as int) * 60))"
+  },
+  {
+    "file": "lib/features/home/home_journey_screen.dart",
+    "line": 35,
+    "category": "other_minute_reference",
+    "code": "void _setMinutes(int value) {"
+  },
+  {
+    "file": "lib/features/home/home_journey_screen.dart",
+    "line": 136,
+    "category": "other_minute_reference",
+    "code": "onPressed: () => _setMinutes((int.tryParse(_minutesInput.text) ?? minutes) - 10),"
+  },
+  {
+    "file": "lib/features/home/home_journey_screen.dart",
+    "line": 150,
+    "category": "other_minute_reference",
+    "code": "onPressed: () => _setMinutes((int.tryParse(_minutesInput.text) ?? minutes) + 10),"
+  },
+  {
+    "file": "lib/features/home/home_journey_screen.dart",
+    "line": 157,
+    "category": "other_minute_reference",
+    "code": "onPressed: () => _setMinutes(value)),"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 428,
+    "category": "other_minute_reference",
+    "code": "firstMinutes: (first + 59) ~/ 60, firstSeconds: first));"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 669,
+    "category": "other_minute_reference",
+    "code": "dailyMinutes: preferences['dailyGoalMinutes'] as int, now: now);"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 678,
+    "category": "other_minute_reference",
+    "code": "final goal = preferences['dailyGoalMinutes'] as int;"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 694,
+    "category": "other_minute_reference",
+    "code": "child: Text('تنبيه وقت: مهام الأيام السبعة القادمة تحتاج إلى نحو ${capacity['requiredMinutes']} دقيقة،'"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 695,
+    "category": "other_minute_reference",
+    "code": "' مقابل ${capacity['availableMinutes']} دقيقة متاحة حسب هدفك اليومي. راجع جدولك.',"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 744,
+    "category": "other_minute_reference",
+    "code": "if (value != null) _writeSettings({...preferences, 'dailyGoalMinutes': value});"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 1142,
+    "category": "other_minute_reference",
+    "code": "plannedMinutes: stats['plannedMinutes'] ?? 0,"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 1143,
+    "category": "other_minute_reference",
+    "code": "completedMinutes: stats['completedMinutes'] ?? 0,"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 1233,
+    "category": "other_minute_reference",
+    "code": "dailyMinutes: preferences['dailyGoalMinutes'] as int);"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 1486,
+    "category": "other_minute_reference",
+    "code": "HorizonBarItem(label: 'وقت المؤقت الفعلي (دقائق دقيقة)', value: StudyDuration.preciseMinutes(HomeActivityView.focusSecondsOn(focusHistory, DateTime.now()))),"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 1487,
+    "category": "other_minute_reference",
+    "code": "HorizonBarItem(label: 'الوقت المخطط (د)', value: HomeHub.dailyStats(plan, DateTime.now())['plannedMinutes'] ?? 0),"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 1570,
+    "category": "other_minute_reference",
+    "code": "final goal = preferences['dailyGoalMinutes'] as int;"
+  },
+  {
+    "file": "lib/features/home/home_module_screen.dart",
+    "line": 1571,
+    "category": "other_minute_reference",
+    "code": "final remaining = HomeRecommendationActions.remainingMinutes(plan, now, goal);"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 916,
+    "category": "other_minute_reference",
+    "code": "agenda: dayAgenda, taskCount: planDay == 0 ? dueToday.length : dayAgenda.length, budgetMinutes: settings.dayBudgetMinutes,"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 917,
+    "category": "other_minute_reference",
+    "code": "maxTasks: settings.maxTasksPerDay, focusMinutes: settings.focusMinutes, breakMinutes: settings.breakMinutes,"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 932,
+    "category": "other_minute_reference",
+    "code": "final over = budget['overBudgetMinutes'] as int;"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 944,
+    "category": "other_minute_reference",
+    "code": "child: Text('المخطط: ${budget['plannedMinutes']} من ${budget['budgetMinutes']} دقيقة • اضغط لعرض مصدره'))),"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 1096,
+    "category": "other_minute_reference",
+    "code": "subtitle: Text('مخطط ${StudyDuration.label(((row['plannedSeconds'] ?? row['plannedMinutes'] * 60) as num).toInt())} • فعلي ${StudyDuration.label(((row['actualSeconds'] ?? row['actu"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 1123,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "subtitle: Text('${two(start.hour)}:${two(start.minute)} • ${StudyDuration.label(StudyDuration.seconds(session, minutesKey: 'durationMinutes'))}'"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 1163,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final seconds = StudyDuration.seconds(session, minutesKey: 'durationMinutes');"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 1181,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "subtitle: Text('${_clock(StudyPlanner.parseTime(s['startsAt'])?.toLocal())}${StudyDuration.label(StudyDuration.seconds(s, minutesKey: 'durationMinutes'))} • '"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 1196,
+    "category": "other_minute_reference",
+    "code": "final raw = settings.isEmpty ? null : settings.first['minutesBefore'];"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 1201,
+    "category": "other_minute_reference",
+    "code": "await LocalReminders.instance.sync(sessions, enabled: enabled, minutesBefore: minutes, preferences: prefs);"
+  },
+  {
+    "file": "lib/features/home/learner_dashboard_screen.dart",
+    "line": 1469,
+    "category": "other_minute_reference",
+    "code": "child: Text('${steps > 0 ? '+' : ''}${steps * DayTimeline.stepMinutes} د',"
+  },
+  {
+    "file": "lib/features/home/widgets/academic_appointments_hub.dart",
+    "line": 565,
+    "category": "other_minute_reference",
+    "code": "final reminders = <int>{...((source?['reminderMinutes'] as List?) ?? []).whereType<int>()};"
+  },
+  {
+    "file": "lib/features/home/widgets/academic_appointments_hub.dart",
+    "line": 631,
+    "category": "other_minute_reference",
+    "code": "'priority': priority, 'meetingMode': mode, 'reminderMinutes': reminders.toList()..sort()});"
+  },
+  {
+    "file": "lib/features/home/widgets/academic_appointments_hub.dart",
+    "line": 644,
+    "category": "other_minute_reference",
+    "code": "reminderMinutes: result['reminderMinutes'] as List<int>)"
+  },
+  {
+    "file": "lib/features/home/widgets/academic_appointments_hub.dart",
+    "line": 649,
+    "category": "other_minute_reference",
+    "code": "'reminderMinutes': result['reminderMinutes'],"
+  },
+  {
+    "file": "lib/features/home/widgets/dashboard_settings_studio.dart",
+    "line": 92,
+    "category": "other_minute_reference",
+    "code": "dayBudgetMinutes: (validated['dayBudgetSeconds']! + 59) ~/ 60,"
+  },
+  {
+    "file": "lib/features/home/widgets/dashboard_settings_studio.dart",
+    "line": 94,
+    "category": "other_minute_reference",
+    "code": "focusMinutes: (validated['focusSeconds']! + 59) ~/ 60,"
+  },
+  {
+    "file": "lib/features/home/widgets/dashboard_settings_studio.dart",
+    "line": 98,
+    "category": "other_minute_reference",
+    "code": "breakMinutes: (validated['breakSeconds']! + 59) ~/ 60,"
+  },
+  {
+    "file": "lib/features/home/widgets/premium_task_dialog.dart",
+    "line": 60,
+    "category": "other_minute_reference",
+    "code": "void _setMinutes(int value) {"
+  },
+  {
+    "file": "lib/features/home/widgets/premium_task_dialog.dart",
+    "line": 156,
+    "category": "other_minute_reference",
+    "code": "onPressed: () => _setMinutes((int.tryParse(_minutes.text) ?? 30) - 10),"
+  },
+  {
+    "file": "lib/features/home/widgets/premium_task_dialog.dart",
+    "line": 172,
+    "category": "other_minute_reference",
+    "code": "onPressed: () => _setMinutes((int.tryParse(_minutes.text) ?? 30) + 10),"
+  },
+  {
+    "file": "lib/features/home/widgets/premium_task_dialog.dart",
+    "line": 190,
+    "category": "other_minute_reference",
+    "code": "onSelected: (_) => _setMinutes(n)),"
+  },
+  {
+    "file": "lib/features/home/widgets/premium_today_summary.dart",
+    "line": 8,
+    "category": "other_minute_reference",
+    "code": "required this.total, required this.plannedMinutes,"
+  },
+  {
+    "file": "lib/features/home/widgets/premium_today_summary.dart",
+    "line": 9,
+    "category": "other_minute_reference",
+    "code": "required this.completedMinutes, this.plannedSeconds, this.completedSeconds, required this.onPrevious,"
+  },
+  {
+    "file": "lib/features/home/widgets/premium_today_summary.dart",
+    "line": 13,
+    "category": "other_minute_reference",
+    "code": "final int completed, total, plannedMinutes, completedMinutes;"
+  },
+  {
+    "file": "lib/features/home/widgets/premium_today_summary.dart",
+    "line": 90,
+    "category": "other_minute_reference",
+    "code": "_stat('الوقت المخطط', StudyDuration.label(plannedSeconds ?? plannedMinutes * 60), Icons.schedule_rounded,"
+  },
+  {
+    "file": "lib/features/home/widgets/premium_today_summary.dart",
+    "line": 92,
+    "category": "other_minute_reference",
+    "code": "_stat('الوقت المنجز', StudyDuration.label(completedSeconds ?? completedMinutes * 60), Icons.verified_rounded,"
+  },
+  {
+    "file": "lib/features/home/widgets/student_recent_activity.dart",
+    "line": 29,
+    "category": "display_or_precision_review",
+    "code": "if(!elapsed.isNegative && elapsed.inMinutes<60) return 'منذ ${elapsed.inMinutes} دقيقة';"
+  },
+  {
+    "file": "lib/features/labs/lab_workspace_screen.dart",
+    "line": 42,
+    "category": "other_minute_reference",
+    "code": "timeLimitMinutes: 10,"
+  },
+  {
+    "file": "lib/features/labs/lab_workspace_screen.dart",
+    "line": 51,
+    "category": "other_minute_reference",
+    "code": "timeLimitMinutes: 15,"
+  },
+  {
+    "file": "lib/features/labs/lab_workspace_screen.dart",
+    "line": 60,
+    "category": "other_minute_reference",
+    "code": "timeLimitMinutes: 45,"
+  },
+  {
+    "file": "lib/features/labs/lab_workspace_screen.dart",
+    "line": 764,
+    "category": "other_minute_reference",
+    "code": "Text('الوقت المقترح: ${current.timeLimitMinutes} دقيقة (إرشادي ولا يُفرض).'),"
+  },
+  {
+    "file": "lib/features/labs/lab_workspace_screen.dart",
+    "line": 839,
+    "category": "other_minute_reference",
+    "code": "subtitle: Text('${LabChallenges.levels[c.level]} · ${c.timeLimitMinutes} دقيقة مقترحة'),"
+  },
+  {
+    "file": "lib/features/learning/learning_graph_screen.dart",
+    "line": 29,
+    "category": "other_minute_reference",
+    "code": "int dailyMinutes = 60;"
+  },
+  {
+    "file": "lib/features/learning/learning_graph_screen.dart",
+    "line": 74,
+    "category": "other_minute_reference",
+    "code": "setState(() { planDays = days; dailyMinutes = minutes; });"
+  },
+  {
+    "file": "lib/features/learning/learning_graph_screen.dart",
+    "line": 106,
+    "category": "other_minute_reference",
+    "code": "start: DateTime.now(), days: planDays, dailyMinutes: dailyMinutes,"
+  },
+  {
+    "file": "lib/features/learning/learning_graph_screen.dart",
+    "line": 107,
+    "category": "other_minute_reference",
+    "code": "minutesPerItem: dailyMinutes < 30 ? dailyMinutes : 30);"
+  },
+  {
+    "file": "lib/features/learning/learning_graph_screen.dart",
+    "line": 282,
+    "category": "other_minute_reference",
+    "code": "AcademySelectField<int>(label: 'الدقائق اليومية', value: dailyMinutes, icon: Icons.timer_outlined,"
+  },
+  {
+    "file": "lib/features/learning/learning_graph_screen.dart",
+    "line": 284,
+    "category": "other_minute_reference",
+    "code": "if (!const [30, 60, 90, 120].contains(dailyMinutes)) dailyMinutes: '$dailyMinutes دقيقة · مخصص'},"
+  },
+  {
+    "file": "lib/features/learning/learning_graph_screen.dart",
+    "line": 285,
+    "category": "other_minute_reference",
+    "code": "onChanged: (v) => setState(() { dailyMinutes = v ?? 60; dailyMinutesInput.text = '$dailyMinutes'; })),"
+  },
+  {
+    "file": "lib/features/learning/learning_graph_screen.dart",
+    "line": 309,
+    "category": "other_minute_reference",
+    "code": "int.tryParse(dailyMinutesInput.text.trim()) == dailyMinutes) {"
+  },
+  {
+    "file": "lib/features/learning/learning_graph_screen.dart",
+    "line": 324,
+    "category": "other_minute_reference",
+    "code": "Text('دقائق الدراسة المخططة: ${adherence['plannedMinutes']} • المنجزة بحسب المهام: ${adherence['completedMinutes']} • المتبقية: ${adherence['remainingMinutes']}'),"
+  },
+  {
+    "file": "lib/features/learning/learning_graph_screen.dart",
+    "line": 350,
+    "category": "other_minute_reference",
+    "code": "Text('دقائق مخططة: ${weekly['plannedMinutes']} • محسوبة من المهام المكتملة: ${weekly['completedMinutes']}'),"
+  },
+  {
+    "file": "lib/features/notifications/notification_center.dart",
+    "line": 30,
+    "category": "scheduling_or_clock_increment",
+    "code": "timer = Timer.periodic(const Duration(minutes: 1), (_) {"
+  },
+  {
+    "file": "lib/features/notifications/notification_center.dart",
+    "line": 64,
+    "category": "other_minute_reference",
+    "code": "'title': '${alarm.title} · ${CalendarReminderRules.choices[alarm.minutesBefore]}',"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 28,
+    "category": "other_minute_reference",
+    "code": "int minutesBefore = 15;"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 40,
+    "category": "other_minute_reference",
+    "code": "await LocalReminders.instance.sync(RecurringSessions.expand(sessions, DateTime.now().subtract(const Duration(hours: 2)), DateTime.now().add(const Duration(days: 30))), enabled: rem"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 60,
+    "category": "other_minute_reference",
+    "code": "final value = settings.first['minutesBefore'];"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 61,
+    "category": "other_minute_reference",
+    "code": "if (value is int && [0, 5, 15, 30, 60].contains(value)) minutesBefore = value;"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 82,
+    "category": "other_minute_reference",
+    "code": "final value = saved.first['minutesBefore'];"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 83,
+    "category": "other_minute_reference",
+    "code": "if (value is int && [0, 5, 15, 30, 60].contains(value)) minutesBefore = value;"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 123,
+    "category": "other_minute_reference",
+    "code": "[{'enabled': remindersEnabled, 'minutesBefore': minutesBefore, ...preferences}]);"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 144,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "final existingSeconds = old.isEmpty ? 2700 : StudyDuration.seconds(old, minutesKey: 'durationMinutes');"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 179,
+    "category": "other_minute_reference",
+    "code": "final enteredMinutes = int.tryParse(duration.text.trim());"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 181,
+    "category": "other_minute_reference",
+    "code": "if (enteredMinutes == null || enteredSeconds == null || enteredMinutes < 0 ||"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 183,
+    "category": "other_minute_reference",
+    "code": "enteredMinutes * 60 + enteredSeconds < 1 || enteredMinutes * 60 + enteredSeconds > 28800) {"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 187,
+    "category": "other_minute_reference",
+    "code": "final exactDuration = enteredMinutes * 60 + enteredSeconds;"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 191,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "'startsAt': start.toIso8601String(), 'durationMinutes': StudyDuration.roundedMinutes(exactDuration), 'durationSeconds': exactDuration,"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 283,
+    "category": "other_minute_reference",
+    "code": "final due = StudyPlanner.reminders(notificationOccurrences, now, enabled: remindersEnabled, minutesBefore: minutesBefore);"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 294,
+    "category": "other_minute_reference",
+    "code": "AcademySelectField<int>(label: 'التذكير قبل الجلسة (دقائق)', value: minutesBefore,"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 297,
+    "category": "other_minute_reference",
+    "code": "onChanged: (value) { if (value != null) { setState(() => minutesBefore = value); _saveSettings(); } }),"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 331,
+    "category": "other_minute_reference",
+    "code": "for (final entry in (notificationOccurrences.map((s) => (session: s, when: ReminderSchedule.scheduledAt(s, minutesBefore, now, preferences: preferences)))"
+  },
+  {
+    "file": "lib/features/workspace/study_planner_screen.dart",
+    "line": 363,
+    "category": "legacy_compatibility_or_boundary",
+    "code": "} : null), title: Text(item['title']?.toString() ?? ''), subtitle: Text('${item['subject'] ?? ''} • ${item['startsAt'].toString().replaceFirst('T', ' ').substring(0, 16)} • ${Study"
+  }
+]

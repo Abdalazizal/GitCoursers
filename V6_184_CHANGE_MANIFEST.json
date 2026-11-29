@@ -1,0 +1,260 @@
+{
+  "base": "SHCA_V6.183_FULL.zip",
+  "base_sha256": "5180470dc12f527c94dc49a1b32dcb0323558b97ee75a9972470396fc6874b6b",
+  "version": "6.184.0+390",
+  "added": [
+    {
+      "path": ".github/workflows/shca_v6184_quality.yml",
+      "sha256": "bc3bc97d84790d3ee7fc2a111b129b06f687dc6cc231e1c5c8fbd864c5584c61"
+    },
+    {
+      "path": "START_V6184_HERE_AR.md",
+      "sha256": "092e8ef55dee7b69b7a8dc627734b9d249d689976ca9f867a9a9b1b4a01ffd94"
+    },
+    {
+      "path": "V6_184_ENGINEERING_REPORT_AR.md",
+      "sha256": "317facda5a029115727cfe7247e525e2ca586e86f2c16ea3dfb5b52d6e5d17e4"
+    },
+    {
+      "path": "backend/functions/academy_backup_write_grant_callable.cjs",
+      "sha256": "559578eaff990fc82c96e6e3a0652428da888cce514600791fc6dcfaa3b3c8d1"
+    },
+    {
+      "path": "backend/functions/academy_backup_write_grant_contract.cjs",
+      "sha256": "89b6aa1524ed77bb637bdb07684d33a4bf6a8429f488044c2ccbd74cd301430b"
+    },
+    {
+      "path": "backend/functions/academy_backup_write_grant_store.cjs",
+      "sha256": "963be76cac2c6f00a94207d0ae8c98cff856fe7a62686125648a3dfec3c410d0"
+    },
+    {
+      "path": "backend/functions/academy_delegated_policy_backup.cjs",
+      "sha256": "7968fe507e35f48fdf1b34fbbdb5b6ce1ce8a03dbdc72ed905ab07d9c146e23a"
+    },
+    {
+      "path": "backend/functions/knowledge_share_access_window.cjs",
+      "sha256": "32da112c2deb7fce6b2bac2315fbf524b769561d13aa56501962ca24af633213"
+    },
+    {
+      "path": "backend/scripts/workspace-archive-contract.cjs",
+      "sha256": "9bf8044e5000ee71f7e01672886b5a5a6ba85addc415acdb4de8a30f5fa4bb9f"
+    },
+    {
+      "path": "backend/scripts/workspace-archive-crypto.cjs",
+      "sha256": "453fd86f66108dc4072bed176552d7a0dffb38eceaadd5987b4bd392d75e3f03"
+    },
+    {
+      "path": "backend/scripts/workspace-archive-io.cjs",
+      "sha256": "7384a404024a9574a0987fa1cfb0a82fc5a2e33b7167f226a69c9013c020fa74"
+    },
+    {
+      "path": "backend/scripts/workspace-archive-plan.cjs",
+      "sha256": "112634477c95f57bcd95eeea2ee6859d71668a39bf055d5b9d3dbfa7a89e4503"
+    },
+    {
+      "path": "backend/scripts/workspace-archive-schedule.cjs",
+      "sha256": "ab43f2545684c859bca0e1ec1d2830d383b0e3096dd6fdb5c2bb33279d5e0c97"
+    },
+    {
+      "path": "backend/scripts/workspace-archive.cjs",
+      "sha256": "0b48aa0becaeec219094c661f44dd70a86ed771a7cda9be6d691ca29f3baf490"
+    },
+    {
+      "path": "backend/test/v6184_backup_write_grant.test.cjs",
+      "sha256": "7aae1418c69f377ed16e0a55e6636aaed736c30bc7c32420431f0c1144ce0785"
+    },
+    {
+      "path": "backend/test/v6184_knowledge_access_window.test.cjs",
+      "sha256": "f94fc9ac353e53dd29a51f798fcb541e1986ff4e1eecce14189955643eb76a51"
+    },
+    {
+      "path": "backend/test/v6184_workspace_archive_contract.test.cjs",
+      "sha256": "aa9988c45401a0abf178c23469ea0a0af55d2124f55000ac9afffad19bfe3874"
+    },
+    {
+      "path": "backend/test/v6184_workspace_archive_crypto.test.cjs",
+      "sha256": "ca7df063bddceba9f6e5eaabc8aecfd7425d0f1e92fb23fce00aff94fcc857a2"
+    },
+    {
+      "path": "backend/test/v6184_workspace_archive_io.test.cjs",
+      "sha256": "996ab056be437e8bd51ecd13d85b3a22ea178d69c8cb2724d48f049890176d05"
+    },
+    {
+      "path": "backend/test/v6184_workspace_archive_plan.test.cjs",
+      "sha256": "af51b53bcddf0949c7f147fe35cd453b7e43f4a6ccc088f46e7a41fee21dd913"
+    },
+    {
+      "path": "backend/test/v6184_workspace_archive_schedule.test.cjs",
+      "sha256": "ca137b811a9cabbe5a0cc1057488510a492ee06f3bcd670382973a946e2af9f3"
+    },
+    {
+      "path": "delivery/v6184/node_v6184.log",
+      "sha256": "083281150c0ed3e93560bf9c06de17811a8d3706ecf23c0a7453d376894c1cf8"
+    },
+    {
+      "path": "delivery/v6184/v6184_flutter_imports.log",
+      "sha256": "fd650896eb871b3bce396ee0e5a1ba2d62c38970deb3034c5cd108080ed85435"
+    },
+    {
+      "path": "delivery/v6184/v6184_syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "delivery/v6184/verification_summary.txt",
+      "sha256": "a2c6048323334e00dbc12880303df73a83f55a2be0c9cda30fb6aed52260a352"
+    },
+    {
+      "path": "lib/core/cloud/workspace_field_merge.dart",
+      "sha256": "18b196bb7f6e7badc9f8ae944fc6df103ea6b5fa89d6d2260abd601859172d52"
+    },
+    {
+      "path": "lib/core/storage/batch_recovery_journal.dart",
+      "sha256": "b318ea970be879da5c63ec3f5721935fb54527f4a012008170192ac51ea0ec52"
+    },
+    {
+      "path": "lib/core/storage/workspace_backup_cipher.dart",
+      "sha256": "5bd5abbd23ab708d1079cc47297aca026616645d875fe28fe5b557142a6a2d4e"
+    },
+    {
+      "path": "lib/features/administration/delegated_policy_backup_screen.dart",
+      "sha256": "98c5fe917b9aa9817f91459fff13f5eb356b8c718bf3e2ee05df11c212789d36"
+    },
+    {
+      "path": "lib/features/administration/foundation_backup_write_grant_screen.dart",
+      "sha256": "b963104e6ae681968f4db92c25b3e2fcb7b444aea793fe029b5eb36efb922057"
+    },
+    {
+      "path": "lib/features/workspace/workspace_backup_password_dialog.dart",
+      "sha256": "24775538adbaabefa1a9cc2be2b2af55fc601863efd6f2ace64ae4bd1fc2a573"
+    },
+    {
+      "path": "test/v6184_batch_recovery_journal_test.dart",
+      "sha256": "e3f41547ae29dbacc7f44156bbffd2f1b38f170824904158dc3ca88e68d10e6b"
+    },
+    {
+      "path": "test/v6184_workspace_backup_cipher_test.dart",
+      "sha256": "02cac4dd86da10d0158fe9014c22a9fc7dc534cc84e7342247d400c08b2bdce5"
+    },
+    {
+      "path": "test/v6184_workspace_field_merge_test.dart",
+      "sha256": "0ca1e4eb7e4175e2723f120ddccf70685fbcd2d503d74fd45b9ecc5056c36a8b"
+    },
+    {
+      "path": "tools/VERIFY_V6184_WINDOWS.ps1",
+      "sha256": "1f5c4bbc32863fdbb9a44a659b4dea5220012aa5cf9856f7fa30352d2d43244c"
+    }
+  ],
+  "modified": [
+    {
+      "path": "backend/emulator-tests/firestore_rules.test.cjs",
+      "old_sha256": "0afb6aac81af9c494b742486aa155b06f4f935988c73f1cca11c5a9e4b49ac81",
+      "sha256": "09111a2c545bab9faa98f5c9c7f4b3e940045a9fabadde5e7bc8902e02bdfd17"
+    },
+    {
+      "path": "backend/functions/academy_foundation_backup.cjs",
+      "old_sha256": "6e75b897a3b3d34c5957782fe84896a95fd614f16da242de1de7d4ff0b41224a",
+      "sha256": "cfb6246828e0bad3d223d4d631c423ff33bb7edc12569f28f473d964ad6786c3"
+    },
+    {
+      "path": "backend/functions/academy_institution_policy_bundle.cjs",
+      "old_sha256": "4d298fbf042d8b63db7661ccfbc23a88c8172e97bd6ed03e0f683a2205af0a6e",
+      "sha256": "424730f36effaab4ef9824106c5884d7c96d0d8150195e59052d39ed35303720"
+    },
+    {
+      "path": "backend/functions/index.cjs",
+      "old_sha256": "f94eea5b11b361b30789f7fa2c4a09e04647381d87d65f40a82d505c4fdd58f4",
+      "sha256": "f22894fa47099e4ed24b67477d3249616a566199b30ccd59ea3ff177ea93e945"
+    },
+    {
+      "path": "backend/functions/knowledge_collaboration.cjs",
+      "old_sha256": "70c94dc4f5151aeeb9c4a35e8897ea0a0929007b1e99e6a857e7b38d32e76b95",
+      "sha256": "50aa0eb172c3a573ed8d262dc7c64e8ead1fd1fa2fe5c080a4c479d004d76f08"
+    },
+    {
+      "path": "backend/functions/knowledge_collaboration_logic.cjs",
+      "old_sha256": "1ab98dab096ee30790b165ed0db8bfa0976fc5361cf10703d870bbb7cb3d6a4f",
+      "sha256": "d20e2ff34dc166fff1c3d97d3bde6b830858c1a10ce93d34de5bbbd875ce6c4a"
+    },
+    {
+      "path": "backend/functions/knowledge_share_revision.cjs",
+      "old_sha256": "fb209d663f546da06b1fa4e67a540c06ceed0ac582ec1f354d6acfe7aa6ff3d0",
+      "sha256": "455fd924a0a4e01caad6ff6aa66f3166fc37d81b1e2dd5cb6b8504b3f5175a7d"
+    },
+    {
+      "path": "firestore.rules",
+      "old_sha256": "5606c12eb2c6b3a1d77f76d4f2ccc5d643b2c40f60fbf528c0185b85cd8f32b6",
+      "sha256": "48089a3a3934d1e6ad4d5c36d7858c6b4f693eb0db32463bc68981eb30b615d0"
+    },
+    {
+      "path": "lib/core/catalog/catalog_workspace_collections.dart",
+      "old_sha256": "2d5cfd7df04f192b4ebc1260ecb9c7dd0f0e4c574ffbbb9f7721865eea7c44cf",
+      "sha256": "cd78a31e9fb9828fe819b07168bb03a5b4ed8218b6143046ee23150633f58840"
+    },
+    {
+      "path": "lib/core/cloud/cloud_backup_service.dart",
+      "old_sha256": "ff278de3cdd7c2ad0e50181fafb6c4ed195e4f7518d9c1f5d1af4ccdead57836",
+      "sha256": "3530c7086a4700f70300fcad65301591028f598241fb2a4bc582bc85776234e3"
+    },
+    {
+      "path": "lib/core/cloud/conflict_resolution.dart",
+      "old_sha256": "fd42344b132f195fd8ce9e8f779727fc94ca41aa60769bc54371148fd32cf476",
+      "sha256": "4ff6e38dc7c9b66a8f901815b7cd3053d02dac10dd2602a10e2df645830ca775"
+    },
+    {
+      "path": "lib/core/knowledge/knowledge_shared_revision.dart",
+      "old_sha256": "09ba544353dfdb1dc64b4f37cb9f45d7e9773b657d6cacf7b1f6340a66589cd7",
+      "sha256": "0fd298b64eec5ea7fecfed03774cef353b624b38e02046c96bcf52627c51f42b"
+    },
+    {
+      "path": "lib/core/storage/local_store.dart",
+      "old_sha256": "df4b2b30c6aa44e1c1bfa4c158f28045f3b6acc6e2e492c655c5b9f41a6d4522",
+      "sha256": "011ec5dc15ffffdc53efe457d6fa927496ab782b579bedd94cdcfb4b601ae7df"
+    },
+    {
+      "path": "lib/features/administration/foundation_operations_console.dart",
+      "old_sha256": "6cb3e86ca7f742150c42bd18301a3f2471491f84021b1268bb6690317e276790",
+      "sha256": "e5943590e65ff7e6ae8ebbb70325f5a78a7153666db248efbcefcce6da142ba5"
+    },
+    {
+      "path": "lib/features/auth/auth_gate.dart",
+      "old_sha256": "99ddf93d7d4a1327a2e32e44163da4d9c3c950d04e506b047c2da97cb0dc3d59",
+      "sha256": "5eeb5ab41121568ddaddd6105a7b71601ecc35697f896bf78f60f8a08d5917d4"
+    },
+    {
+      "path": "lib/features/knowledge/knowledge_studio_screen.dart",
+      "old_sha256": "61a8fff4e10ac401344f37978bed76fea1751d2c266f6aa1454527e1933731f9",
+      "sha256": "626f3b54b0edb70d651de7dbf1a9615c9f3458096ce907ad84d62e1092b9813d"
+    },
+    {
+      "path": "lib/features/workspace/cloud_sync_screen.dart",
+      "old_sha256": "01702f49005465461f58996346fa34e5ff032e23483769efc469bfed136b7a12",
+      "sha256": "0821f66ab1a6cd432291b5ef121b3258a43f3bc59cc856d7ebc8b535e321e864"
+    },
+    {
+      "path": "lib/features/workspace/study_workspace.dart",
+      "old_sha256": "062d6241ba1e7fb24e2badedde16d71c2f89467a070abf84046ccfd1e8901883",
+      "sha256": "11425f4a8a96f5b4c61d2476294f7bfde052eab7ed6a4a084e41fae24b6a3f01"
+    },
+    {
+      "path": "pubspec.yaml",
+      "old_sha256": "2340dd8e3e826418d6db9bad967b7208ee3ef5d012d47b1d97187884e482995b",
+      "sha256": "8312440008c49595818506e1d45df914c81291e87bea17bea061117689ba05c4"
+    },
+    {
+      "path": "test/catalog_workspace_collections_v359_test.dart",
+      "old_sha256": "243b9890c9c6837beb7f76ecbb06387bbcfcb1102c33252eb54551f89fa1f0a8",
+      "sha256": "26a26a32354a1069b7afc764c8f06391ef094a389f3b5d20e3d2f359f6bdf64d"
+    }
+  ],
+  "deleted": [],
+  "counts": {
+    "implementation_added_including_ci_and_tool": 29,
+    "source_test_added": 27,
+    "existing_modified_including_rules_config": 20,
+    "source_test_modified": 18,
+    "all_added_excluding_manifest": 35,
+    "all_modified": 20,
+    "all_files_including_manifest": 5470
+  },
+  "notes": "Manifest excludes its own hash. Reports and test logs do not count as implementation."
+}

@@ -1,0 +1,18 @@
+stateDiagram-v2
+  [*] --> draft : create
+  draft --> in_review : submit
+  in_review --> draft : return for edits
+  in_review --> approved : local approval
+  approved --> draft : reopen
+  approved --> published : publish (parent must be published)
+  published --> approved : unpublish
+  draft --> archived : archive
+  in_review --> archived : archive
+  approved --> archived : archive
+  published --> archived : archive only when invariants hold
+  archived --> draft : restore a draft
+  archived --> published : restore a published record if parent published
+  note right of published
+    Local publishing state only.
+    Connected access requires server enforcement.
+  end note
