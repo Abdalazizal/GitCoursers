@@ -87,6 +87,13 @@ service cloud.firestore {
     match /institutions/{institutionId}/academy_learning_hall_download_quotas/{entryId} {
       allow read, write: if false;
     }
+    // V6.207 private messages (student <-> staff within one institution):
+    // conversations, messages, inboxes, rate counters and reports are read and
+    // written only by the App-Checked academyPrivateMessages callable.
+    match /institutions/{institutionId}/academy_private_conversations/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_private_inbox/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_private_message_rates/{document=**} { allow read, write: if false; }
+    match /institutions/{institutionId}/academy_private_message_reports/{document=**} { allow read, write: if false; }
     // V6.64 moderated discussions, quota and reports: App-Checked callable only.
     match /institutions/{institutionId}/academy_learning_hall_discussions/{threadId} {
       allow read, write: if false;

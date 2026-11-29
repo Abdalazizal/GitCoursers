@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/services.dart';
 import '../../../core/home/student_dashboard_profile.dart';
 import '../../../app/widgets/academy_select_field.dart';
@@ -204,7 +205,7 @@ class _StudentCustomizationStudioState
       final pasted = await Clipboard.getData('text/plain');
       controller.text = pasted?.text ?? '';
       if (!mounted) return;
-      final raw = await showDialog<String>(
+      final raw = await showSettledDialog<String>(
           context: context,
           builder: (dialogContext) => AlertDialog(
                   title: const Text('استيراد تخصيص لوحة الطالب'),
@@ -229,7 +230,7 @@ class _StudentCustomizationStudioState
                   ]));
       if (raw == null || !mounted) return;
       final imported = StudentDashboardProfile.parse(raw);
-      final confirm = await showDialog<bool>(
+      final confirm = await showSettledDialog<bool>(
           context: context,
           builder: (dialogContext) => AlertDialog(
                   title: const Text('تطبيق التخصيص المستورد؟'),
@@ -273,7 +274,7 @@ class _StudentCustomizationStudioState
       Navigator.of(context).pop();
       return;
     }
-    final discard = await showDialog<bool>(
+    final discard = await showSettledDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
               title: const Text('إلغاء التخصيص؟'),

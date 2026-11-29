@@ -140,6 +140,7 @@ Object.assign(exports,require('./academy_learning_hall_policy.cjs'));
 
 // V6.64 gated, moderated student/teacher course discussions (not official evidence).
 Object.assign(exports,require('./academy_learning_hall_discussion.cjs'));
+Object.assign(exports,require('./academy_private_messages.cjs'));
 
 // V6.64 external meeting schedule: provider URL only, no official attendance.
 Object.assign(exports,require('./academy_learning_hall_sessions.cjs'));

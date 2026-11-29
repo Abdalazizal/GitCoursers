@@ -1169,7 +1169,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
         Map<String, dynamic>.from(prefs['customCardKinds'] as Map? ?? {});
     var kind = kinds[id]?.toString() ?? 'note';
     try {
-      final accepted = await showDialog<bool>(
+      final accepted = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, refresh) => AlertDialog(
@@ -1448,7 +1448,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     }
 
     try {
-      final ok = await showDialog<bool>(
+      final ok = await showSettledDialog<bool>(
           context: context,
           builder: (ctx) => StatefulBuilder(
               builder: (ctx, refresh) => AlertDialog(
@@ -4205,7 +4205,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                     onPressed: busy || error != null
                         ? null
                         : () async {
-                            final answer = await showDialog<bool>(
+                            final answer = await showSettledDialog<bool>(
                                 context: context,
                                 builder: (ctx) => AlertDialog(
                                         title: const Text(
@@ -4356,7 +4356,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                       return;
                     }
                     if (action == 'delete') {
-                      final ok = await showDialog<bool>(
+                      final ok = await showSettledDialog<bool>(
                           context: context,
                           builder: (ctx) => AlertDialog(
                                   title: const Text('حذف البطاقة؟'),

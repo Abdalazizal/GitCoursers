@@ -598,3 +598,23 @@ test('backup write grants, history and policy bundles cannot be forged or read d
   const principals=[ctx('admin1','admin'),ctx('teacher1','teacher'),ctx('student1','student'),env.authenticatedContext('root1',{platformRoot:true,email_verified:true,role:'admin'})];
   for(const principal of principals){for(const path of paths){const ref=doc(principal.firestore(),path);await assertFails(getDoc(ref));await assertFails(setDoc(ref,{active:true,revision:99}));await assertFails(deleteDoc(ref));}}
 });
+
+test('V6.207 private messages are server-only for every role, even participants', async () => {
+  const base = 'institutions/school1/academy_private_conversations/pm_' + 'a'.repeat(48);
+  await env.withSecurityRulesDisabled(async (admin) => {
+    await setDoc(doc(admin.firestore(), base),
+      {institutionId:'school1', participants:['student1','teacher1'], seq:1});
+    await setDoc(doc(admin.firestore(), base + '/messages/0000001'),
+      {seq:1, fromUid:'teacher1', text:'مرحبا', createdAtMs:1});
+    await setDoc(doc(admin.firestore(), 'institutions/school1/academy_private_inbox/student1/threads/x'),
+      {unread:1});
+  });
+  for (const [uid, role] of [['student1','student'], ['teacher1','teacher'], ['admin1','admin']]) {
+    const db = ctx(uid, role).firestore();
+    await assertFails(getDoc(doc(db, base)));
+    await assertFails(getDoc(doc(db, base + '/messages/0000001')));
+    await assertFails(setDoc(doc(db, base + '/messages/0000002'), {seq:2, fromUid:uid, text:'x'}));
+    await assertFails(getDoc(doc(db, 'institutions/school1/academy_private_inbox/student1/threads/x')));
+    await assertFails(getDoc(doc(db, 'institutions/school1/academy_private_message_reports/r1')));
+  }
+});

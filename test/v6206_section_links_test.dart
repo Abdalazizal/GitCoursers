@@ -44,6 +44,14 @@ void main() {
       'section_11_item_06': 'لوحة الشرف',
       'section_11_item_07': 'سجل التعلم',
       'section_11_item_08': 'خارطة المهارات',
+      'section_12_item_01': 'المنتديات',
+      'section_12_item_02': 'المجموعات',
+      'section_12_item_03': 'الرسائل',
+      'section_12_item_04': 'الأسئلة والأجوبة',
+      'section_12_item_05': 'الفعاليات',
+      'section_12_item_06': 'التعاون',
+      'section_12_item_07': 'الإبلاغ',
+      'section_12_item_08': 'الإشراف',
       'section_13_item_03': 'الفرق',
       'section_13_item_04': 'ملفات التسليم',
       'section_13_item_05': 'مراجعة الأقران',
@@ -120,9 +128,13 @@ void main() {
         HomeSectionLinks.notificationsTab);
   });
 
-  test('entries without a real implementation keep the generic template', () {
-    for (final id in ['section_12_item_01', 'section_12_item_08']) {
-      expect(HomeSectionLinks.forChild(id), isNull, reason: id);
+  test('every community entry has a focus', () {
+    for (final id in HomeSectionLinks.byChild.entries
+        .where((e) => e.value == LinkedScreen.community)
+        .map((e) => e.key)) {
+      expect(HomeSectionLinks.communityFocus.containsKey(id), isTrue,
+          reason: id);
     }
+    expect(HomeSectionLinks.communityFocus.length, 8);
   });
 }

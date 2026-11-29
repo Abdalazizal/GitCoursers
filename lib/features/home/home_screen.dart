@@ -57,6 +57,8 @@ import '../assessments/objective_quiz_screen.dart';
 import '../assessments/academy_exam_desk_screen.dart';
 import '../settings/app_info_screen.dart';
 import '../academy/assistant/assistant_hub_screen.dart';
+import '../community/community_hub_screen.dart';
+import '../community/private_messages_screen.dart';
 import '../security/app_lock_screen.dart';
 import '../settings/preferences_hub_screen.dart';
 import '../../core/assessments/quiz_practice.dart';
@@ -422,6 +424,14 @@ class _HomeScreenState extends State<HomeScreen> {
           AppLockScreen(store: widget.store, focus: AppLockFocus.face),
         LinkedScreen.preferences => PreferencesHubScreen(
             store: widget.store, appearance: widget.appearance),
+        LinkedScreen.community => CommunityHubScreen(
+            store: widget.store,
+            title: child['title'].toString(),
+            focus: HomeSectionLinks.communityFocus[child['id']] ??
+                CommunityFocus.forums,
+            messagesBuilder: (_) => InstitutionScoped(
+                title: 'الرسائل',
+                builder: (_, id) => PrivateMessagesScreen(institutionId: id))),
         LinkedScreen.assistant => AssistantHubScreen(
             store: widget.store,
             title: child['title'].toString(),

@@ -1,3 +1,4 @@
+import '../community/community_hub_screen.dart' show CommunityFocus;
 import '../academy/assistant/assistant_hub_screen.dart' show AssistantFocus;
 
 /// Menu entries whose function already exists as a dedicated screen elsewhere
@@ -8,9 +9,8 @@ import '../academy/assistant/assistant_hub_screen.dart' show AssistantFocus;
 /// did not open the real appearance editor. Found by the V6.206 functional
 /// sweep that opened all 134 sub-systems in the browser.
 ///
-/// Only exact functional matches are listed. Entries that have no real
-/// implementation yet (AI conversations, community, biometrics, …) keep the
-/// generic records manager rather than pointing at an unrelated screen.
+/// Every built-in menu entry now opens its real function (V6.207). The generic
+/// records manager remains for sections and entries the user adds.
 enum LinkedScreen {
   /// Appearance and colours editor (`AppearanceScreen`).
   appearance,
@@ -79,6 +79,9 @@ enum LinkedScreen {
   /// All stored preferences in one place (`PreferencesHubScreen`).
   preferences,
 
+  /// Community entries (`CommunityHubScreen`, one focus each).
+  community,
+
   /// Smart assistant entries (`AssistantHubScreen`, one focus each).
   assistant,
 
@@ -130,6 +133,15 @@ abstract final class HomeSectionLinks {
     'section_11_item_06': LinkedScreen.recognition, // لوحة الشرف
     'section_11_item_07': LinkedScreen.activityLog, // سجل التعلم
     'section_11_item_08': LinkedScreen.knowledgeMap, // خارطة المهارات
+    // المجتمع: نقاش كل درس وجلساته، والمشاركة، والرسائل الخاصة
+    'section_12_item_01': LinkedScreen.community, // المنتديات
+    'section_12_item_02': LinkedScreen.community, // المجموعات
+    'section_12_item_03': LinkedScreen.community, // الرسائل
+    'section_12_item_04': LinkedScreen.community, // الأسئلة والأجوبة
+    'section_12_item_05': LinkedScreen.community, // الفعاليات
+    'section_12_item_06': LinkedScreen.community, // التعاون
+    'section_12_item_07': LinkedScreen.community, // الإبلاغ
+    'section_12_item_08': LinkedScreen.community, // الإشراف
     // المشاريع
     'section_13_item_03': LinkedScreen.projectTeams, // الفرق
     'section_13_item_04': LinkedScreen.projectSubmissions, // ملفات التسليم
@@ -160,6 +172,18 @@ abstract final class HomeSectionLinks {
   };
 
   static LinkedScreen? forChild(Object? childId) => byChild[childId];
+
+  /// Focus of each community entry.
+  static const communityFocus = <String, CommunityFocus>{
+    'section_12_item_01': CommunityFocus.forums,
+    'section_12_item_02': CommunityFocus.groups,
+    'section_12_item_03': CommunityFocus.messages,
+    'section_12_item_04': CommunityFocus.questions,
+    'section_12_item_05': CommunityFocus.events,
+    'section_12_item_06': CommunityFocus.collaboration,
+    'section_12_item_07': CommunityFocus.reporting,
+    'section_12_item_08': CommunityFocus.moderation,
+  };
 
   /// Focus of each assistant entry.
   static const assistantFocus = <String, AssistantFocus>{
