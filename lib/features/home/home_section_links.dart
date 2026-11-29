@@ -1,3 +1,5 @@
+import '../academy/assistant/assistant_hub_screen.dart' show AssistantFocus;
+
 /// Menu entries whose function already exists as a dedicated screen elsewhere
 /// in the application.
 ///
@@ -70,6 +72,9 @@ enum LinkedScreen {
   projectSupervisorReview,
   projectShowcase,
 
+  /// Smart assistant entries (`AssistantHubScreen`, one focus each).
+  assistant,
+
   /// Settings → language, support and about (`AppInfoScreen` tabs).
   appLanguage,
   appSupport,
@@ -98,8 +103,17 @@ abstract final class HomeSectionLinks {
     'section_09_item_05': LinkedScreen.notificationChannels,
     'section_09_item_06': LinkedScreen.notificationChannels,
     'section_09_item_07': LinkedScreen.notificationChannels,
-    // المساعد الذكي: خطة المذاكرة
+    // المساعد الذكي: خطة المذاكرة، والبقية إلى مدخل المساعد الحقيقي
+    'section_10_item_01': LinkedScreen.assistant, // المحادثات
+    'section_10_item_02': LinkedScreen.assistant, // شرح الدروس
+    'section_10_item_03': LinkedScreen.assistant, // التلخيص (يصرّح بعدم وجوده)
+    'section_10_item_04':
+        LinkedScreen.assistant, // توليد الأسئلة (يصرّح بعدم وجوده)
     'section_10_item_05': LinkedScreen.studyPlanner,
+    'section_10_item_06': LinkedScreen.assistant, // البحث الدلالي
+    'section_10_item_07': LinkedScreen.assistant, // المصادر
+    'section_10_item_08': LinkedScreen.assistant, // الخصوصية
+    'section_10_item_09': LinkedScreen.assistant, // مراجعة المخرجات
     // الإنجازات (حساب سحابي مرتبط بمؤسسة)
     'section_11_item_01': LinkedScreen.participationWallet, // نقاط الخبرة
     'section_11_item_02': LinkedScreen.recognition, // الشارات
@@ -136,6 +150,18 @@ abstract final class HomeSectionLinks {
   };
 
   static LinkedScreen? forChild(Object? childId) => byChild[childId];
+
+  /// Focus of each assistant entry.
+  static const assistantFocus = <String, AssistantFocus>{
+    'section_10_item_01': AssistantFocus.conversations,
+    'section_10_item_02': AssistantFocus.explain,
+    'section_10_item_03': AssistantFocus.summarize,
+    'section_10_item_04': AssistantFocus.questions,
+    'section_10_item_06': AssistantFocus.search,
+    'section_10_item_07': AssistantFocus.sources,
+    'section_10_item_08': AssistantFocus.privacy,
+    'section_10_item_09': AssistantFocus.review,
+  };
 
   /// Tab to open in the notification centre for a notifications-section entry.
   static int notificationTabFor(Object? childId) =>

@@ -27,7 +27,15 @@ void main() {
       'section_09_item_05': 'قنوات الإرسال',
       'section_09_item_06': 'البريد',
       'section_09_item_07': 'واتساب',
+      'section_10_item_01': 'المحادثات',
+      'section_10_item_02': 'شرح الدروس',
+      'section_10_item_03': 'التلخيص',
+      'section_10_item_04': 'توليد الأسئلة',
       'section_10_item_05': 'خطة المذاكرة',
+      'section_10_item_06': 'البحث الدلالي',
+      'section_10_item_07': 'المصادر',
+      'section_10_item_08': 'الخصوصية',
+      'section_10_item_09': 'مراجعة المخرجات',
       'section_11_item_01': 'نقاط الخبرة',
       'section_11_item_02': 'الشارات',
       'section_11_item_03': 'المستويات',
@@ -110,11 +118,7 @@ void main() {
   });
 
   test('entries without a real implementation keep the generic template', () {
-    for (final id in [
-      'section_10_item_01',
-      'section_12_item_01',
-      'section_14_item_05'
-    ]) {
+    for (final id in ['section_12_item_01', 'section_14_item_05']) {
       expect(HomeSectionLinks.forChild(id), isNull, reason: id);
     }
   });
