@@ -429,6 +429,7 @@ class _HomeScreenState extends State<HomeScreen> {
             title: child['title'].toString(),
             builder: (_, id) =>
                 AcademyCompletionCertificateScreen(institutionId: id)),
+        LinkedScreen.knowledgeMap => LearningGraphScreen(store: widget.store),
         LinkedScreen.activityLog => HomeModuleScreen(
             store: widget.store,
             appearance: widget.appearance,

@@ -34,8 +34,12 @@ enum LinkedScreen {
   /// Study planner.
   studyPlanner,
 
-  /// Activity log (home module `section_01_item_06`).
+  /// Activity log (home module `section_01_item_06`), which also computes
+  /// the consecutive activity days.
   activityLog,
+
+  /// Knowledge and learning-path map (`LearningGraphScreen`).
+  knowledgeMap,
 
   /// My security and privacy centre (cloud account): sessions, privacy
   /// preferences, personal-data requests, consent log, account summary.
@@ -100,9 +104,11 @@ abstract final class HomeSectionLinks {
     'section_11_item_01': LinkedScreen.participationWallet, // نقاط الخبرة
     'section_11_item_02': LinkedScreen.recognition, // الشارات
     'section_11_item_03': LinkedScreen.recognition, // المستويات (الرتب)
+    'section_11_item_04': LinkedScreen.activityLog, // سلسلة الالتزام
     'section_11_item_05': LinkedScreen.certificates, // الشهادات
     'section_11_item_06': LinkedScreen.recognition, // لوحة الشرف
     'section_11_item_07': LinkedScreen.activityLog, // سجل التعلم
+    'section_11_item_08': LinkedScreen.knowledgeMap, // خارطة المهارات
     // المشاريع
     'section_13_item_03': LinkedScreen.projectTeams, // الفرق
     'section_13_item_04': LinkedScreen.projectSubmissions, // ملفات التسليم
