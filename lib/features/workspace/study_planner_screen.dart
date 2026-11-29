@@ -440,7 +440,8 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                                     TextField(
                                         controller: reminderLeads,
                                         // review-ok: comma-separated minutes; a number keyboard may
-                                        // lack the comma key.
+                                        // lack the comma key. Five values of up to three digits.
+                                        maxLength: 40,
                                         textDirection: TextDirection.ltr,
                                         decoration: const InputDecoration(
                                             labelText:

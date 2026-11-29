@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -448,7 +449,12 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
                 )),
             ],
             if (_posts.isEmpty)
-              const ListTile(title: Text('لا توجد مشاركات معروضة')),
+              HorizonEmptyState(
+                  icon: Icons.question_answer_outlined,
+                  title: 'لا توجد مشاركات معروضة',
+                  body: widget.staff
+                      ? 'تظهر هنا مشاركات الطلاب لمراجعتها واعتمادها.'
+                      : 'اكتب سؤالك أو فكرتك عن الدرس؛ تظهر لزملائك بعد مراجعة المعلم.'),
             // Teacher-featured contributions first, then server order.
             for (final item in [
               ..._posts.where((p) => p['featured'] == true),

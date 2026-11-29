@@ -225,11 +225,10 @@ write('SCREEN_COMPLETION_MATRIX.md', f"""# مصفوفة اكتمال الشاش�
 """)
 
 # ------------------------------------------------- SYSTEMS_COMPLETION --
-# Linked entries whose screen states that the named capability does not exist
-# and offers the nearest real alternative.
+# Linked entries with a note on what the linked screen leads to.
 DECLARED_MISSING = {
-    'section_10_item_03': 'التلخيص الآلي غير منفَّذ؛ الشاشة تصرّح بذلك وتقدّم استوديو الملخصات',
-    'section_10_item_04': 'توليد الأسئلة الآلي غير منفَّذ؛ الشاشة تصرّح بذلك وتقدّم بنك الأسئلة',
+    'section_10_item_03': 'يقود إلى «ملخص الدرس» في مساعد الدرس (مولّد مع المزود، واستخراجي دونه) وإلى استوديو الملخصات',
+    'section_10_item_04': 'يقود إلى «أسئلة تدريب» في مساعد الدرس (مولّدة مع المزود، وقوالب مراجعة دونه) وإلى بنك الأسئلة',
 }
 GENERIC_REASONS = {
     'section_10': 'المساعد الحقيقي موجود داخل نشاط كل درس، ويتطلب مؤسسة ودورة ودرسًا ومزود ذكاء اصطناعي خارجيًا مهيأً في الخادم',

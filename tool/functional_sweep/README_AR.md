@@ -8,6 +8,7 @@ flutter build web --release
 cd tool/functional_sweep && node sweep.cjs /path/to/output   # يحتاج Playwright وChromium
 python3 classify.py /path/to/output    # المعرّفات، القالب العام، نسبة الشاشة الرمادية، المطابقات غير الخاطئة
 SWEEP_ONLY=section_06_item_03,section_11_item_02 node sweep.cjs /path/to/out2   # عناصر محددة فقط
+SWEEP_VIEWPORT=390x844 node sweep.cjs /path/to/phone   # بمقاس الهاتف
 ```
 
 `classify.py` يقيس نسبة البكسلات الرمادية (196,196,196) في كل لقطة، ويستبعد مطابقات نمط الخطأ التي ثبت أنها ليست أخطاء: عدادات جودة صفرية مثل «تواريخ غير صالحة 0»، وتعليمات شاشة إعادة المحاولة. كل استثناء مضاف هناك تحقّق منه على لقطة الشاشة.

@@ -45,9 +45,10 @@ class AssistantHubScreen extends StatelessWidget {
     AssistantFocus.review: 'مراجعة المخرجات',
   };
 
-  /// Whether this entry is a working feature or only a pointer to one.
-  static bool available(AssistantFocus f) =>
-      f != AssistantFocus.summarize && f != AssistantFocus.questions;
+  /// Whether this entry leads to a working feature. Since V6.207 the lesson
+  /// assistant also summarises and proposes practice questions, so every
+  /// entry does.
+  static bool available(AssistantFocus f) => true;
 
   void _openLessons(BuildContext context) =>
       Navigator.of(context).push(MaterialPageRoute<void>(
@@ -87,8 +88,10 @@ class AssistantHubScreen extends StatelessWidget {
           lessonsButton,
         ],
       AssistantFocus.summarize => [
-          card(Icons.block_outlined, 'لا توجد أداة تلخيص آلي مستقلة',
-              'لم يُبنَ تلخيص آلي للدروس. يمكنك سؤال المساعد داخل الدرس عن أفكار محددة فيه، أو كتابة ملخصك في استوديو الملخصات.'),
+          card(Icons.short_text_rounded, 'ملخص الدرس داخل المساعد',
+              'افتح الدرس من برنامجك، ثم المساعد، واختر «ملخص الدرس». مع مزود الذكاء الاصطناعي يكتب ملخصًا في خمس نقاط مع رمز كل مقطع استند إليه. ودونه يعرض ملخصًا استخراجيًا: أول جملة من كل فقرة منشورة مع رمزها، دون أي توليد.'),
+          card(Icons.edit_note_outlined, 'ملخصك أنت',
+              'الملخص المولّد يحتاج مراجعة ولا يغني عن ملخصك. اكتب ملخصك واحفظه في استوديو الملخصات.'),
           lessonsButton,
           OutlinedButton.icon(
               onPressed: () => Navigator.of(context).push(
@@ -98,8 +101,11 @@ class AssistantHubScreen extends StatelessWidget {
               label: const Text('استوديو الملخصات')),
         ],
       AssistantFocus.questions => [
-          card(Icons.block_outlined, 'لا يوجد توليد آلي للأسئلة',
-              'لم يُبنَ توليد أسئلة بالذكاء الاصطناعي. أنشئ أسئلتك في بنك الأسئلة، ثم تدرّب عليها عشوائيًا أو حسب الصعوبة.'),
+          card(Icons.quiz_outlined, 'أسئلة تدريب من الدرس',
+              'في مساعد الدرس اختر «أسئلة تدريب». مع المزود: حتى أربعة أسئلة مع إجابات نموذجية واستشهادات، للمراجعة الذاتية ولا تُحتسب درجة. ودونه: أسئلة مراجعة ثابتة مبنية على عناوين أقسام الدرس.'),
+          card(Icons.library_add_check_outlined, 'بنك أسئلتك',
+              'لتدريب منظم أنشئ أسئلتك في بنك الأسئلة، ثم تدرّب عليها عشوائيًا أو حسب الصعوبة.'),
+          lessonsButton,
           FilledButton.icon(
               onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(

@@ -16,8 +16,9 @@ plus a JSON with every finding (file, line, rule):
                       (may overflow phones); dialog content and children of
                       horizontal scroll views are clamped/intended and skipped
 
-A field can be exempted with a justified `// review-ok: <reason>` comment
-inside its call (for example comma-separated numbers that need a comma key).
+A field can be exempted from the keyboard rule (never from the length limit)
+with a justified `// review-ok: <reason>` comment inside its call (for example
+comma-separated numbers that need a comma key).
 
     python3 tool/audit/screen_review.py
 """
@@ -100,11 +101,12 @@ def review(path):
     for name in ('TextField', 'TextFormField'):
         for a, b in call_spans(src, name):
             call = src[a:b]
-            if 'review-ok' in call:
-                continue
             readonly = re.search(r'readOnly:\s*true|enabled:\s*false', call)
+            # `review-ok` excuses only the keyboard rule; every field needs a limit.
             if not readonly and 'maxLength' not in call and 'LengthLimitingTextInputFormatter' not in call:
                 found.append(('field_no_limit', line(a)))
+            if 'review-ok' in call:
+                continue
             multiline = re.search(r'maxLines:\s*(null|[2-9]|\d{2,})', call)
             if NUMERIC_LABEL.search(call) and 'keyboardType' not in call and not readonly and not multiline:
                 found.append(('numeric_no_keyboard', line(a)))

@@ -25,17 +25,17 @@ void main() {
   }
 
   test(
-      'every assistant menu entry has a focus; summary and questions are '
-      'declared unavailable', () {
+      'every assistant menu entry has a focus and leads to a working '
+      'feature', () {
     for (final id in HomeSectionLinks.byChild.entries
         .where((e) => e.value == LinkedScreen.assistant)
         .map((e) => e.key)) {
       expect(HomeSectionLinks.assistantFocus.containsKey(id), isTrue,
           reason: id);
     }
-    expect(AssistantHubScreen.available(AssistantFocus.summarize), isFalse);
-    expect(AssistantHubScreen.available(AssistantFocus.questions), isFalse);
-    expect(AssistantHubScreen.available(AssistantFocus.sources), isTrue);
+    for (final focus in AssistantFocus.values) {
+      expect(AssistantHubScreen.available(focus), isTrue, reason: focus.name);
+    }
   });
 
   testWidgets('conversations lead to the lesson path', (tester) async {
@@ -50,11 +50,21 @@ void main() {
     expect(find.textContaining('ليس بحثًا دلاليًا'), findsOneWidget);
   });
 
-  testWidgets('summary says plainly it does not exist and offers the studio',
+  testWidgets('summary explains the lesson summary and its local fallback',
       (tester) async {
     await open(tester, AssistantFocus.summarize);
-    expect(find.text('لا توجد أداة تلخيص آلي مستقلة'), findsOneWidget);
+    expect(find.text('ملخص الدرس داخل المساعد'), findsOneWidget);
+    expect(find.textContaining('ملخصًا استخراجيًا'), findsOneWidget);
     expect(find.text('استوديو الملخصات'), findsOneWidget);
+    expect(find.text('اختر برنامجك ثم الدرس'), findsOneWidget);
+  });
+
+  testWidgets('questions explain practice mode, not a graded test',
+      (tester) async {
+    await open(tester, AssistantFocus.questions);
+    expect(find.text('أسئلة تدريب من الدرس'), findsOneWidget);
+    expect(find.textContaining('لا تُحتسب درجة'), findsOneWidget);
+    expect(find.text('بنك الأسئلة'), findsOneWidget);
   });
 
   testWidgets('privacy lists what is sent', (tester) async {

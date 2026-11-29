@@ -13,7 +13,9 @@ const CLOUD = /سجّل الدخول|تسجيل الدخول|يتطلب حساب
   let page, consoleErrors = [];
   async function fresh() {
     if (page) await page.close();
-    page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+    // SWEEP_VIEWPORT=390x844 sweeps at phone size (default: desktop 1366x900).
+    const [w, h] = (process.env.SWEEP_VIEWPORT || '1366x900').split('x').map(Number);
+    page = await browser.newPage({ viewport: { width: w, height: h } });
     page.on('pageerror', e => consoleErrors.push('PAGEERROR ' + e.message.slice(0, 200)));
     page.on('console', m => { const t = m.text(); if (m.type() === 'error' || /Exception|Another exception|Error:/.test(t)) consoleErrors.push(m.type() + ' ' + t.slice(0, 200)); });
     await page.goto('http://localhost:8765/', { waitUntil: 'load' });

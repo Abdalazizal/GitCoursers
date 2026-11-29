@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -224,7 +225,11 @@ class _PrivateMessagesScreenState extends State<PrivateMessagesScreen> {
         if (_error != null)
           Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
         if (_loaded && _items.isEmpty)
-          const ListTile(title: Text('لا توجد محادثات بعد')),
+          const HorizonEmptyState(
+              icon: Icons.forum_outlined,
+              title: 'لا توجد محادثات بعد',
+              body:
+                  'ابدأ محادثة مع معلم أو زميل في مؤسستك من زر «رسالة جديدة».'),
         for (final row in _items)
           ListTile(
             leading: Badge(
@@ -456,7 +461,10 @@ class _ReportsScreenState extends State<_ReportsScreen> {
             Text(_error!,
                 style: TextStyle(color: Theme.of(context).colorScheme.error)),
           if (_loaded && _items.isEmpty)
-            const ListTile(title: Text('لا توجد بلاغات مفتوحة')),
+            const HorizonEmptyState(
+                icon: Icons.verified_user_outlined,
+                title: 'لا توجد بلاغات مفتوحة',
+                body: 'تظهر هنا البلاغات عن الرسائل حين يرسلها المستخدمون.'),
           for (final row in _items)
             Card(
               child: Padding(
