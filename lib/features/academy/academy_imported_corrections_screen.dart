@@ -41,10 +41,12 @@ class _AcademyImportedCorrectionsScreenState
       final info=identity.role=='admin'
           ?await _api.importedCorrectionSourceStatus():<String,dynamic>{};
       final configured=(info['sources'] as List?)??[];
-      if(mounted)setState((){
+      if(mounted) {
+        setState((){
         _role=identity.role;_pending=rows;
         _sources=configured.map((value)=>Map<String,dynamic>.from(value as Map)).toList();
       });
+      }
     }catch(e){if(mounted)setState(()=>_error='$e');}
     finally{if(mounted)setState(()=>_busy=false);}
   }
@@ -54,12 +56,16 @@ class _AcademyImportedCorrectionsScreenState
     setState((){_busy=true;_error=null;});
     try {
       await action();
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content:Text('تم حفظ العملية وتدقيقها على الخادم')));
+      }
       return true;
     }catch(e){
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content:Text('رفض الخادم العملية: $e')));
+      }
       return false;
     }finally{if(mounted)setState(()=>_busy=false);}
   }
@@ -91,8 +97,9 @@ class _AcademyImportedCorrectionsScreenState
       final parsed=jsonDecode(_signedJson.text);
       if(parsed is! Map)throw const FormatException('صيغة التوقيع');
       envelope=Map<String,dynamic>.from(parsed);
-      if(envelope['statement'] is! Map||envelope['signature'] is! String)
+      if(envelope['statement'] is! Map||envelope['signature'] is! String) {
         throw const FormatException('يلزم statement وsignature');
+      }
     }catch(e){setState(()=>_error='بيان JSON الموقّع غير صالح: $e');return;}
     final ok=await _execute(()async{
       await _api.proposeImportedCorrection(id,envelope,rev);

@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/storage/workspace_backup_cipher.dart';
+import 'package:smart_horizons_academy/core/storage/workspace_backup_cipher.dart';
 void main(){
   const source='{"schemaVersion":3,"collections":{"notes":[{"id":"a","title":"علم"}]}}';
   const password='test-password-123';

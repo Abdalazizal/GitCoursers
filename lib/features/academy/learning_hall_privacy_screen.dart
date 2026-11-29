@@ -68,8 +68,10 @@ class _PrivacyState extends State<LearningHallPrivacyScreen> {
         dialogTitle:'حفظ سجل التعلم الشخصي',type:FileType.custom,
         allowedExtensions:const ['json'],bytes:payload,
         fileName:'smart_horizons_study_${now.millisecondsSinceEpoch}.json');
-      if(mounted&&path!=null)ScaffoldMessenger.of(context).showSnackBar(
+      if(mounted&&path!=null) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content:Text('حُفظ ملف السجلات الشخصية المحددة.')));
+      }
     }catch(e){if(mounted)setState(()=>_error='تعذر التصدير دون تغيير السجلات: $e');}
     finally{if(mounted)setState(()=>_working=false);}
   }
@@ -124,7 +126,11 @@ class _PrivacyState extends State<LearningHallPrivacyScreen> {
             title:Text(entry.value),
             subtitle:Text('${rows[entry.key]!.length} سجلًا محليًا'),
             onChanged:_working?(v){}:(value)=>setState((){
-              if(value==true)_selected.add(entry.key);else _selected.remove(entry.key);
+              if(value==true) {
+                _selected.add(entry.key);
+              } else {
+                _selected.remove(entry.key);
+              }
             })),
           if(_error!=null)SelectableText(_error!,
             style:TextStyle(color:Theme.of(context).colorScheme.error)),

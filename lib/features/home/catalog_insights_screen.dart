@@ -83,10 +83,12 @@ class _CatalogInsightsScreenState extends State<CatalogInsightsScreen> {
         final issues = ProjectTracker.validateAll(p, taskItems);
         if (issues.isNotEmpty) throw FormatException(issues.first);
       } catch (_) { invalid.add(ProjectTracker.projectsKey); p = []; taskItems = []; }
-      if (mounted) setState(() { sections = source; records = next;
+      if (mounted) {
+        setState(() { sections = source; records = next;
         knowledge = notes; calendar = schedule; library = catalog;
         projects = p; projectTasks = taskItems;
         unreadable..clear()..addAll(invalid); loading = false; });
+      }
     } catch (e) { if (mounted) setState(() { loading = false; error = e.toString(); }); }
   }
   @override Widget build(BuildContext context) {
@@ -124,8 +126,10 @@ class _CatalogInsightsScreenState extends State<CatalogInsightsScreen> {
       IconButton(tooltip: 'نسخ تقرير مساحات العمل العامة CSV', icon: const Icon(Icons.copy_all_outlined),
         onPressed: loading || error != null ? null : () async {
           await Clipboard.setData(ClipboardData(text: CatalogInsights.toCsv(summary)));
-          if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('تم نسخ تقرير CSV إلى الحافظة')));
+          }
         }),
     ]), body: loading ? const Center(child: CircularProgressIndicator())
       : error != null ? Center(child: Text('تعذر تحميل التقرير: $error'))

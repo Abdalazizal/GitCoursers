@@ -42,8 +42,9 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen>{
       if(user==null||!user.emailVerified)throw StateError('يلزم تسجيل الدخول');
       final claims=(await user.getIdTokenResult()).claims;
       final role=claims?['role'];
-      if(!const {'admin','teacher'}.contains(role)||claims?['institutionId'] is! String)
+      if(!const {'admin','teacher'}.contains(role)||claims?['institutionId'] is! String) {
         throw StateError('التقارير مخصصة للكادر المخوّل');
+      }
       final inst=claims!['institutionId'] as String;
       final doc=await FirebaseFirestore.instance.collection('institutions').doc(inst)
         .collection('academy_catalog').doc(widget.courseId)
@@ -66,10 +67,12 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen>{
     _dataset=='workload'?'unitWorkload':'unitEvidence';
   Map<String,dynamic> _query(String? cursor){
     final cohortId=_cohort.text.trim(),lessonId=_lesson.text.trim();
-    if(!_isWorkload&&!_id.hasMatch(cohortId))
+    if(!_isWorkload&&!_id.hasMatch(cohortId)) {
       throw StateError('اختر شعبة صحيحة قبل تحميل التقرير');
-    if(lessonId.isNotEmpty&&!_id.hasMatch(lessonId))
+    }
+    if(lessonId.isNotEmpty&&!_id.hasMatch(lessonId)) {
       throw StateError('معرّف الدرس غير صالح');
+    }
     return <String,dynamic>{
       'action':_action,'institutionId':_inst,'courseId':widget.courseId,'unitId':_unit,
       if(!_isWorkload)'cohortId':cohortId,
@@ -87,11 +90,13 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen>{
   Future<Map<String,dynamic>> _request(String? cursor,
       {Map<String,dynamic>? fixedQuery})async{
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||user.uid!=_uid||!user.emailVerified)
+    if(user==null||user.uid!=_uid||!user.emailVerified) {
       throw StateError('تغير الحساب');
+    }
     final claim=(await user.getIdTokenResult()).claims;
-    if(claim?['institutionId']!=_inst||claim?['role']!=_role)
+    if(claim?['institutionId']!=_inst||claim?['role']!=_role) {
       throw StateError('تغيرت الصلاحيات');
+    }
     await ensureAcademyAppCheck();
     final result=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyUnitAvailability').call(fixedQuery==null
@@ -100,10 +105,12 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen>{
     if(data['courseId']!=widget.courseId||data['unitId']!=_unit||
         data['hasMore'] is! bool||data['items'] is! List||
         data['courseRevision'] is! int||
-        (data['hasMore']==true&&data['nextCursor'] is! String))
+        (data['hasMore']==true&&data['nextCursor'] is! String)) {
       throw StateError('استجابة التقرير غير متوافقة');
-    if(data['items'] is List&&(data['items'] as List).length>6)
+    }
+    if(data['items'] is List&&(data['items'] as List).length>6) {
       throw StateError('عدد السجلات في الصفحة غير صالح');
+    }
     return data;
   }
   Future<void> _load({bool reset=false})async{
@@ -142,13 +149,17 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen>{
         fileName:'unit_${widget.courseId}_${_unit!}_${_dataset}_${full?'full':'pages'}.csv',
         type:FileType.custom,allowedExtensions:['csv'],bytes:bytes);
       if(saved==null)return;
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content:Text(full?'اكتمل التصدير: ${rows.length} سجلًا من جميع الصفحات.'
           :'تم تصدير ${rows.length} سجلًا محمّلًا فقط.')));
+      }
     }catch(_){
       await Clipboard.setData(ClipboardData(text:_csv(rows)));
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content:Text('تعذر حفظ الملف؛ نُسخت بيانات CSV إلى الحافظة')));
+      }
     }
   }
   Future<void> _export({required bool complete})async{
@@ -167,19 +178,22 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen>{
         final data=await _request(cursor,fixedQuery:fixedQuery);
         final revision=data['courseRevision'] as int;
         expectedCourseRevision??=revision;
-        if(expectedCourseRevision!=revision)
+        if(expectedCourseRevision!=revision) {
           throw StateError('تغير محتوى الدورة أثناء تصدير الصفحات؛ أعد التصدير');
+        }
         for(final raw in data['items'] as List){
           if(raw is! Map)throw StateError('سجل تقرير غير صالح');
           rows.add(Map<String,dynamic>.from(raw));
         }
         final next=data['nextCursor'] as String?;
         final more=data['hasMore']==true;
-        if(more&&(next==null||!seen.add(next)))
+        if(more&&(next==null||!seen.add(next))) {
           throw StateError('انقطاع تسلسل الصفحات أو تكراره');
+        }
         cursor=more?next:null;pages++;
-        if(rows.length>10000||pages>2000)
+        if(rows.length>10000||pages>2000) {
           throw StateError('يتجاوز التصدير حد 10000 سجل؛ يلزم تقسيم النطاق');
+        }
         if(!mounted)return;
         setState(()=>_exportScanned=rows.length);
       }while(cursor!=null);
@@ -236,8 +250,10 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen>{
             if(_isAdmin)const DropdownMenuItem(value:'assignments',child:Text('مشاركة الواجبات التدريبية')),
             if(_isAdmin)const DropdownMenuItem(value:'quizzes',child:Text('نتائج الاختبارات التدريبية')),
             const DropdownMenuItem(value:'workload',child:Text('عبء الدروس والأنشطة المنشورة')),
-          ],onChanged:_busy||_exporting?null:(v){if(v!=null)setState((){
-            _dataset=v;_status='all';_reset();});}),
+          ],onChanged:_busy||_exporting?null:(v){if(v!=null) {
+            setState((){
+            _dataset=v;_status='all';_reset();});
+          }}),
         if(_units.isNotEmpty)DropdownButtonFormField<String>(initialValue:_unit,
           decoration:const InputDecoration(labelText:'الوحدة'),
           items:[for(final u in _units)DropdownMenuItem<String>(
@@ -257,8 +273,10 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen>{
             items:const [DropdownMenuItem(value:'all',child:Text('الكل')),
               DropdownMenuItem(value:'current',child:Text('صالح حاليًا')),
               DropdownMenuItem(value:'stale',child:Text('قديم أو غير معتمد'))],
-            onChanged:_busy||_exporting?null:(v){if(v!=null)setState((){
-              _freshness=v;_reset();});}),
+            onChanged:_busy||_exporting?null:(v){if(v!=null) {
+              setState((){
+              _freshness=v;_reset();});
+            }}),
           TextField(controller:_from,enabled:!_busy&&!_exporting,decoration:const InputDecoration(
             labelText:'من تاريخ YYYY-MM-DD (اختياري)')),
           TextField(controller:_to,enabled:!_busy&&!_exporting,decoration:const InputDecoration(

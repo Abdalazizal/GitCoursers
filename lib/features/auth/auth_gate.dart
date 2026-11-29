@@ -36,7 +36,8 @@ class _AuthGateState extends State<AuthGate> {
         _confirmed = user == null;
       }
       if (user == null) { _confirmed = true; _lastSnapshot = null; _token = null; return const SignInScreen(); }
-      if (!_confirmed) return Scaffold(body: SafeArea(child: Center(child: Padding(
+      if (!_confirmed) {
+        return Scaffold(body: SafeArea(child: Center(child: Padding(
         padding: const EdgeInsets.all(24), child: Column(mainAxisSize: MainAxisSize.min, children: [
           const AcademyBrandMark(size: 88), const SizedBox(height: 20),
           Text('تسجيل الدخول', style: Theme.of(context).textTheme.headlineSmall),
@@ -48,24 +49,29 @@ class _AuthGateState extends State<AuthGate> {
             catch (_) { if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تعذر تسجيل الخروج'))); }
           }, child: const Text('استخدام حساب آخر')),
         ])))));
-      if (!user.emailVerified) return Scaffold(appBar: AppBar(title: const Text('تأكيد البريد')),
+      }
+      if (!user.emailVerified) {
+        return Scaffold(appBar: AppBar(title: const Text('تأكيد البريد')),
         body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Text('تحقق من بريدك الإلكتروني ثم سجّل الدخول مجدداً.'),
           FilledButton(onPressed: () => user.sendEmailVerification(), child: const Text('إعادة إرسال رابط التحقق')),
           TextButton(onPressed: () async { try { await user.reload(); await FirebaseAuth.instance.currentUser?.getIdToken(true); } catch (_) { if(context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تعذر تحديث حالة التحقق'))); } }, child: const Text('تحديث حالة التحقق')),
           TextButton(onPressed: () => FirebaseAuth.instance.signOut(), child: const Text('تسجيل الخروج')),
         ])));
+      }
       if (!identical(_lastSnapshot, snapshot)) {
         final refreshForNewAccount = _lastSnapshot?.data?.uid != user.uid;
         _lastSnapshot = snapshot;
         _token = user.getIdTokenResult(refreshForNewAccount);
       }
       return FutureBuilder<IdTokenResult>(future: _token, builder: (context, token) {
-        if (token.hasError) return Scaffold(body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+        if (token.hasError) {
+          return Scaffold(body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Text('تعذر التحقق من الصلاحيات'),
           OutlinedButton(onPressed: () => setState(() => _token = user.getIdTokenResult(true)), child: const Text('إعادة المحاولة')),
           TextButton(onPressed: () => FirebaseAuth.instance.signOut(), child: const Text('تسجيل الخروج')),
         ])));
+        }
         if (token.connectionState != ConnectionState.done || !token.hasData) return const Scaffold(body: Center(child: CircularProgressIndicator()));
         final role = token.data!.claims?['role'];
         final access = AccessPolicy.authenticated(role: role, emailVerified: user.emailVerified);

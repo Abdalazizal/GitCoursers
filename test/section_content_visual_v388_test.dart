@@ -5,6 +5,7 @@ import 'package:hive/hive.dart';
 import 'package:smart_horizons_academy/core/catalog/section_view_preferences.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
 import 'package:smart_horizons_academy/features/home/section_content_screen.dart';
+import 'support/widget_hive.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -12,7 +13,7 @@ void main() {
   late LocalStore store;
 
   setUp(() async {
-    directory = await Directory.systemTemp.createTemp('sh_v388_visual_');
+    directory = WidgetHive.tempDir('sh_v388_visual_');
     Hive.init(directory.path);
     final box = await Hive.openBox<String>('visual_${DateTime.now().microsecondsSinceEpoch}');
     store = LocalStore.fromBox(box);
@@ -26,11 +27,7 @@ void main() {
     ]);
   });
 
-  tearDown(() async {
-    await store.close();
-    await Hive.close();
-    await directory.delete(recursive: true);
-  });
+  WidgetHive.register(); // closes Hive outside the fake-async zone
 
   Widget screen() => MaterialApp(theme: ThemeData.dark(), home:
     SectionContentScreen(store: store, sectionId: 'section_04',

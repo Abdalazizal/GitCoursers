@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/home/home_journey.dart';
+import 'package:smart_horizons_academy/core/home/home_journey.dart';
 
 void main() {
   final original = <Map<String, dynamic>>[

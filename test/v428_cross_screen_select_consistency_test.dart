@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/app/widgets/academy_select_field.dart';
+import 'package:smart_horizons_academy/app/widgets/academy_select_field.dart';
 
 void main() {
   testWidgets('اختيار النموذج يتغير ويحفظ القيمة على العرض الضيق',

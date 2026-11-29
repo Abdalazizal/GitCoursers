@@ -24,12 +24,14 @@ class _FoundationMySecurityScreenState extends State<FoundationMySecurityScreen>
     try {
       final result=await _call('foundationGetMySecurity',{});
       final preferences=Map<String,dynamic>.from(result['preferences'] as Map);
-      if(mounted)setState((){
+      if(mounted) {
+        setState((){
         _analytics=preferences['productAnalytics']==true;
         _discoverable=preferences['profileDiscoverable']==true;
         _lastSignIn=result['lastSignInAt']?.toString();
         _error=null;
       });
+      }
     } catch (_) {if(mounted)setState(()=>_error='تعذر تحميل إعدادات الحساب');}
     finally {if(mounted)setState(()=>_loading=false);}
   }
@@ -158,8 +160,10 @@ class _FoundationMySecurityScreenState extends State<FoundationMySecurityScreen>
         });
         events.addAll((response['events'] as List? ?? []).map((e)=>Map<String,dynamic>.from(e as Map)));
         cursor=response['nextCursor']?.toString();more=cursor!=null;
-      } catch (_) {more=false;if(mounted)ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content:Text('تعذر تحميل سجل الحساب')));}
+      } catch (_) {more=false;if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content:Text('تعذر تحميل سجل الحساب')));
+      }}
       finally {if(dialogContext.mounted)refresh(()=>loading=false); }
     }
     if(!mounted)return;

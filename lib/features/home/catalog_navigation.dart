@@ -79,8 +79,10 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
     try { await widget.store.writeRecords(CatalogPreferences.key,
       CatalogPreferences.encode(favorites)); }
     catch (_) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('تعذر حفظ تفضيلات التنقل')));
+      }
     }
   }
 
@@ -211,7 +213,9 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
       if (!parentMatches && matched.isEmpty) continue;
       rows.add(_CatalogNavRow(section));
       if (expanded.contains(id) || (search.isNotEmpty && !parentMatches && matched.isNotEmpty)) {
-        for (final child in matched) rows.add(_CatalogNavRow(section, child));
+        for (final child in matched) {
+          rows.add(_CatalogNavRow(section, child));
+        }
       }
     }
 

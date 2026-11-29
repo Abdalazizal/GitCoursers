@@ -213,7 +213,9 @@ class StudioDesignTransfer {
     }
     var candidate = 1;
     for (final card in arriving) {
-      while (reserved.contains('dc_$candidate')) candidate++;
+      while (reserved.contains('dc_$candidate')) {
+        candidate++;
+      }
       if (candidate > 999999999999) {
         throw const FormatException('لا يمكن إنشاء معرف بطاقة آمن.');
       }

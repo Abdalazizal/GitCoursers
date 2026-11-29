@@ -257,7 +257,9 @@ class AcademyCurriculum {
     final visited = <String>{};
     while (current != null) {
       if ((!includeArchived && current['archived'] == true) ||
-          (!showDrafts && current['status'] != 'published')) return false;
+          (!showDrafts && current['status'] != 'published')) {
+        return false;
+      }
       final currentId = current['id']?.toString() ?? '';
       if (!visited.add(currentId)) return false;
       final parent = current['parentId'];
@@ -304,7 +306,9 @@ class AcademyCurriculum {
       if (fieldId != 'all' && AcademyLessons.fieldOf(node['id'].toString(), byId) != fieldId) return false;
       if (duration != 'all' && !AcademyLessons.inDurationSecondsBand(AcademyDuration.seconds(node), duration)) return false;
       if (author.trim().isNotEmpty &&
-          !_normalize(node['author']?.toString() ?? '').contains(_normalize(author.trim()))) return false;
+          !_normalize(node['author']?.toString() ?? '').contains(_normalize(author.trim()))) {
+        return false;
+      }
       if (level != 'all' && node['level'] != level) return false;
       if (skillId != 'all' && node['linkedSkillId'] != skillId) return false;
       if (!visible(node['id'].toString(), <String>{})) return false;
@@ -439,7 +443,9 @@ class AcademyCurriculum {
       if (keys.any((key) => jsonEncode(old[key]) != jsonEncode(n[key]))) {
         changedNodes.add(n['id'].toString());
       }
-      else identicalNodes++;
+      else {
+        identicalNodes++;
+      }
     }
     for (final l in incoming.links) {
       final old = localLinkById[l['id']];

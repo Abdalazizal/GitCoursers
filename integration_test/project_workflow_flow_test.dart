@@ -9,7 +9,7 @@ import 'package:smart_horizons_academy/core/storage/local_store.dart';
 import 'package:smart_horizons_academy/features/projects/project_tracker_screen.dart';
 
 /// Runs on a device or emulator (not in flutter test on the host):
-///   flutter test integration_test/project_workflow_flow_test.dart -d <device>
+///   flutter test integration_test/project_workflow_flow_test.dart -d DEVICE_ID
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   late Directory dir;

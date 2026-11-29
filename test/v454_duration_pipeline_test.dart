@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/learning/study_duration.dart';
-import '../lib/core/learning/study_plan.dart';
-import '../lib/core/learning/weekly_plan_report.dart';
-import '../lib/core/learning/study_planner.dart';
-import '../lib/core/learning/plan_calendar_bridge.dart';
+import 'package:smart_horizons_academy/core/learning/study_duration.dart';
+import 'package:smart_horizons_academy/core/learning/study_plan.dart';
+import 'package:smart_horizons_academy/core/learning/weekly_plan_report.dart';
+import 'package:smart_horizons_academy/core/learning/study_planner.dart';
+import 'package:smart_horizons_academy/core/learning/plan_calendar_bridge.dart';
 
 void main() {
   test('normalization preserves seconds and derives legacy minutes', () {

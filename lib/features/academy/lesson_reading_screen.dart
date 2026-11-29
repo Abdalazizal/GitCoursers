@@ -111,8 +111,9 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
   }
 
   void notice(String text) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    }
   }
 
   Future<void> _save({String? note}) async {
@@ -136,13 +137,14 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
         LessonReading.key: rawReadings,
         AcademyCurriculum.nodesKey: rawNodes
       });
-      if (mounted)
+      if (mounted) {
         setState(() {
           if (note != null) pendingNote = null;
           readings = next;
           record = row;
           rawReadings = widget.store.read(LessonReading.key);
         });
+      }
       notice(note == null
           ? 'حُفظ موضع التوقف'
           : 'حُفظت الملاحظة مع اقتباس المصدر ونسخته');
@@ -177,12 +179,14 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
       await widget.store.writeRecordsBatch({LessonReading.key: next},
           expectedRaw: {LessonReading.key: rawReadings,
             AcademyCurriculum.nodesKey: rawNodes});
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         readings = next;
         record = row;
         rawReadings = widget.store.read(LessonReading.key);
         if (text != null) pendingNote = null;
       });
+      }
       notice(archived == true ? 'أُرشفت الملاحظة دون حذفها' :
           archived == false ? 'استُعيدت الملاحظة' : 'حُفظ تعديل الملاحظة');
     } catch (e) {
@@ -260,9 +264,10 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
       final missing = LessonReading.incompletePrerequisites(
           widget.lessonId, nodes, links, progress,
           locallyAssessedSkillIds: locallyAssessed);
-      if (missing.isNotEmpty)
+      if (missing.isNotEmpty) {
         throw StateError(
             'متطلبات سابقة لم تثبت: ${missing.join(', ')}. يلزم تقييم المهارات الموضوعي المحلي.');
+      }
       await HomeProgressCoordinator.commitAcademy(
         store: widget.store, nodes: nodes, links: links,
         before: progress, lessonId: widget.lessonId, status: 2,
@@ -306,8 +311,10 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
         expectedRaw: {KnowledgeStudio.key: oldJson,
           AcademyCurriculum.nodesKey: rawNodes});
       notice('تم إنشاء الملخص وربطه بنسخة الدرس. افتح استوديو الملخصات لتحريره.');
-      if (mounted) await Navigator.of(context).push(MaterialPageRoute<void>(
+      if (mounted) {
+        await Navigator.of(context).push(MaterialPageRoute<void>(
         builder: (_) => KnowledgeStudioScreen(store: widget.store)));
+      }
     } catch (e) {
       notice('لم يُنشأ الملخص ولم تُعدّل بيانات المصدر: $e');
     } finally { if (mounted) setState(() => busy = false); }
@@ -635,8 +642,9 @@ class _ReadingNoteDialogState extends State<_ReadingNoteDialog> {
                 child: const Text('إلغاء')),
             FilledButton(
                 onPressed: () {
-                  if (text.text.trim().isNotEmpty)
+                  if (text.text.trim().isNotEmpty) {
                     Navigator.pop(context, text.text.trim());
+                  }
                 },
                 child: const Text('حفظ الملاحظة'))
           ]);

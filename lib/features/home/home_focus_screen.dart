@@ -280,9 +280,11 @@ class _HomeFocusScreenState extends State<HomeFocusScreen> with WidgetsBindingOb
       body: HorizonListView.children(padding: const EdgeInsets.all(18), children: [
         if (widget.selectedSessionId != null) Builder(builder: (context) {
           final matches = history.where((r) => r['id'] == widget.selectedSessionId).toList();
-          if (matches.length != 1) return const HorizonNotice(icon: Icons.link_off,
+          if (matches.length != 1) {
+            return const HorizonNotice(icon: Icons.link_off,
             title: 'تعذر فتح جلسة التركيز المحددة',
             body: 'الجلسة غير موجودة أو معرفها مكرر. لم يتم اختيار جلسة أخرى.');
+          }
           final session = matches.single;
           final duration = session['seconds'];
           return Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(

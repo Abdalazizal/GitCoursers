@@ -277,7 +277,7 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
         constraints: const BoxConstraints(minWidth: 210, maxWidth: 350, maxHeight: 430), position: PopupMenuPosition.under, tooltip: 'السرعة',
               onSelected: _setSpeed,
               itemBuilder: (_) => [for (final s in AudioListening.speeds)
-                AcademyPremiumMenu.action<double>(s, '${s}×', Icons.speed_rounded, selected: s == speed)],
+                AcademyPremiumMenu.action<double>(s, '$s×', Icons.speed_rounded, selected: s == speed)],
               child: Chip(label: Text('السرعة ${speed}x'))),
           ]),
           const SizedBox(height: 14),

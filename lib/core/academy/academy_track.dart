@@ -36,7 +36,9 @@ class AcademyTrack {
     if (level != null && !lessons.any((l) => l['level'] == level)) return false;
     if (band != null && !lessons.any((l) => AcademyLessons.inDurationSecondsBand(AcademyDuration.seconds(l), band))) return false;
     if (language != null && language != 'ar' &&
-        !AcademyTranslations.clean(track['translations']).containsKey(language)) return false;
+        !AcademyTranslations.clean(track['translations']).containsKey(language)) {
+      return false;
+    }
     return true;
   }
 

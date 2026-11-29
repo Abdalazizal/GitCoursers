@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_course_progress_cloud.dart';
+import 'package:smart_horizons_academy/core/academy/academy_course_progress_cloud.dart';
 void main(){
   test('filters use only matching formative actions and preserve source evidence',(){
     Map<String,dynamic> row(String id,int sequence,List<String> reasons,{String scope='student_formative_evidence'})=>{'lessonId':id,'sequence':sequence,'scope':scope,'nextSteps':reasons.map((r)=>{'reason':r}).toList()};

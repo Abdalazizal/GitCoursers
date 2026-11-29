@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/cloud/workspace_field_merge.dart';
-import '../lib/core/cloud/conflict_resolution.dart';
+import 'package:smart_horizons_academy/core/cloud/workspace_field_merge.dart';
+import 'package:smart_horizons_academy/core/cloud/conflict_resolution.dart';
 void main(){
   final local={'id':'a','title':'local','field1':'local body','done':false,'revision':1};
   final remote={'id':'a','title':'cloud','field1':'cloud body','done':true,'revision':2};

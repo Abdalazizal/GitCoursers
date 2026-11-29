@@ -64,8 +64,10 @@ class _AssessmentInsightsScreenState extends State<AssessmentInsightsScreen> {
         existing: existing, recommendations: recommendations, start: DateTime.now());
       final added = draft.length - existing.length;
       if (added == 0) {
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('لا توجد دروس جديدة لإضافتها إلى الخطة.')));
+        }
         return;
       }
       if (!mounted) return;
@@ -83,11 +85,15 @@ class _AssessmentInsightsScreenState extends State<AssessmentInsightsScreen> {
       final updated = LessonReviewPlan.merge(
         existing: latest, recommendations: recommendations, start: DateTime.now());
       await widget.store.writeRecords(StudyPlan.key, updated);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('أضيفت ${updated.length - latest.length} مهام مراجعة إلى الخطة.')));
+      }
     } catch (_) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('تعذر إنشاء خطة المراجعة؛ لم تتغير البيانات.')));
+      }
     }
   }
   Future<void> addReviewSessions() async {
@@ -116,11 +122,15 @@ class _AssessmentInsightsScreenState extends State<AssessmentInsightsScreen> {
       final updated = PlanCalendarBridge.merge(latest,
           ReviewFollowup.reviewTasks(widget.store.readRecords(StudyPlan.key)));
       await widget.store.writeRecords(StudyPlanner.sessionsKey, updated);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('أضيفت ${updated.length - latest.length} جلسة مراجعة. افتح التقويم لتحديث الإشعارات.')));
+      }
     } catch (_) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('تعذر إضافة جلسات المراجعة؛ لم تتغير بيانات التقويم.')));
+      }
     }
   }
 
@@ -196,8 +206,10 @@ class _AssessmentInsightsScreenState extends State<AssessmentInsightsScreen> {
       body: HorizonListView.children(padding: const EdgeInsets.fromLTRB(16, 16, 16, 40), children: [
         if (widget.selectedAttemptId != null) Builder(builder: (context) {
           final matches = (history ?? []).where((r) => r['id'] == widget.selectedAttemptId).toList();
-          if (matches.length != 1) return const HorizonNotice(icon: Icons.link_off,
+          if (matches.length != 1) {
+            return const HorizonNotice(icon: Icons.link_off,
             title: 'تعذر فتح المحاولة المحددة', body: 'المحاولة غير موجودة أو معرفها مكرر. لم يتم اختيار محاولة أخرى.');
+          }
           final attempt = matches.single;
           final percent = attempt['percent'];
           return Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(

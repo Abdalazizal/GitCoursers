@@ -25,8 +25,10 @@ class _CurriculumQualityScreenState extends State<CurriculumQualityScreen> {
   @override Widget build(BuildContext context) => AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) {
-    if (!widget.canEdit) return const Scaffold(body: Center(
+    if (!widget.canEdit) {
+      return const Scaffold(body: Center(
       child: Text('لا توجد صلاحية لمراجعة سجلات إعداد المناهج.')));
+    }
     final theme = Theme.of(context);
     return Scaffold(appBar: AppBar(title: const Text('جودة المناهج وتغطية الدراسة'), actions: [
       IconButton(tooltip: 'نسخ تقرير جودة المناهج دون بيانات المتعلمين',
@@ -36,11 +38,15 @@ class _CurriculumQualityScreenState extends State<CurriculumQualityScreen> {
             final links = widget.store.readRecords(AcademyCurriculum.linksKey);
             final report = CurriculumAuditExport.encode(nodes: nodes, links: links);
             await Clipboard.setData(ClipboardData(text: report));
-            if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('نُسخ تقرير الجودة المحلي دون سجلات تقدم المتعلمين')));
+            }
           } catch (e) {
-            if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('تعذر نسخ التقرير: $e')));
+            }
           }
         }),
     ]),

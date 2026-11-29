@@ -17,7 +17,9 @@ class AcademyLearningActivityCloud {
       data['cohortId']!=cohortId||data['enrollmentVerified']!=true||
       data['courseId'] is! String||data['metrics'] is! Map||
       data['assignments'] is! List||data['quizzes'] is! List||
-      data['nextSteps'] is! List)return null;
+      data['nextSteps'] is! List) {
+      return null;
+    }
     final metrics=Map<String,dynamic>.from(data['metrics'] as Map);
     for(final key in _metrics){
       final count=metrics[key];
@@ -28,7 +30,9 @@ class AcademyLearningActivityCloud {
       metrics['participatedActivities']>metrics['totalPublishedActivities']||
       metrics['submittedAssignments']+metrics['returnedAssignments']+
         metrics['reviewedAssignments']>metrics['publishedAssignments']||
-      metrics['attemptedQuizzes']>metrics['publishedQuizzes'])return null;
+      metrics['attemptedQuizzes']>metrics['publishedQuizzes']) {
+      return null;
+    }
     final percent=metrics['participationPercent'];
     if(percent!=null&&(percent is! int||percent<0||percent>100))return null;
     final total=metrics['totalPublishedActivities'] as int;
@@ -38,16 +42,24 @@ class AcademyLearningActivityCloud {
     if(average!=null&&(average is! int||average<0||average>100))return null;
     if((metrics['attemptedQuizzes']==0)!=(average==null))return null;
     if(data['assignments'].length!=metrics['publishedAssignments']||
-      data['quizzes'].length!=metrics['publishedQuizzes'])return null;
+      data['quizzes'].length!=metrics['publishedQuizzes']) {
+      return null;
+    }
     if(data['assignments'].length>40||data['quizzes'].length>25||
-      data['nextSteps'].length>4)return null;
+      data['nextSteps'].length>4) {
+      return null;
+    }
     for(final kind in ['assignments','quizzes','nextSteps']){
       for(final item in data[kind] as List){
         if(item is! Map||item['id'] is! String||
-          item['title'] is! String)return null;
+          item['title'] is! String) {
+          return null;
+        }
         // No public progress response may include answer keys or answer bodies.
         if(item.containsKey('correctIndex')||item.containsKey('answerText')||
-          item.containsKey('choices')||item.containsKey('studentUid'))return null;
+          item.containsKey('choices')||item.containsKey('studentUid')) {
+          return null;
+        }
       }
     }
     return data;

@@ -95,8 +95,10 @@ class _PdfViewState extends State<_PdfView> {
 
   @override
   Widget build(BuildContext context) {
-    if (error != null) return Center(child: Padding(
+    if (error != null) {
+      return Center(child: Padding(
       padding: const EdgeInsets.all(20), child: Text(error!)));
+    }
     return Column(children: [
       if (pages > 0) SafeArea(bottom: false, child: Row(children: [
         IconButton(tooltip: 'الصفحة السابقة',

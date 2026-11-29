@@ -95,7 +95,9 @@ class MediaViewingHistory {
     required bool continuouslyPlaying,
   }) {
     if (!continuouslyPlaying || elapsedMs <= 0 || elapsedMs > 10000 ||
-        speed < 0.5 || speed > 2 || !speed.isFinite) return 0;
+        speed < 0.5 || speed > 2 || !speed.isFinite) {
+      return 0;
+    }
     final movement = afterPositionMs - beforePositionMs;
     if (movement <= 0 || movement > elapsedMs * speed + 400) return 0;
     return (movement / speed).round().clamp(0, elapsedMs).toInt();

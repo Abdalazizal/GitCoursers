@@ -17,7 +17,9 @@ class HomeRecommendationControls {
       final instant = expires is String ? DateTime.tryParse(expires) : null;
       if (id is! String || id.length > 160 ||
           !RegExp(r'^(task|lesson|assessment):.+$').hasMatch(id) ||
-          instant == null || !instant.isUtc || !seen.add(id)) continue;
+          instant == null || !instant.isUtc || !seen.add(id)) {
+        continue;
+      }
       result.add({'key': id, 'until': instant.toIso8601String()});
       if (result.length == maxDismissals) break;
     }

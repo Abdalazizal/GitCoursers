@@ -62,8 +62,11 @@ class _LessonDirectoryState extends State<AcademyLessonDirectoryScreen> {
       }
       if (!mounted) return;
       setState(() { _uid=user.uid; _institution=institution; _role=role as String; });
-      if (_role=='student') await _chooseCohort();
-      else await _loadMore();
+      if (_role=='student') {
+        await _chooseCohort();
+      } else {
+        await _loadMore();
+      }
     } catch (error) {
       if (mounted) setState(() => _error='$error');
     }

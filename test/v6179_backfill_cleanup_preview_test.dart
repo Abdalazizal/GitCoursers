@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_backfill_cleanup_preview.dart';
+import 'package:smart_horizons_academy/core/academy/academy_backfill_cleanup_preview.dart';
 void main(){
   final hash=List.filled(64,'a').join();
   Map<String,dynamic> data()=>{'scope':'institution_backfill_plan_cleanup','institutionId':'inst','previewAtMs':100,'digest':hash,'skipped':1,'nextCursor':{'id':'invalid-old-record','expiresAtMs':2},'items':[{'id':hash,'digest':hash,'expiresAtMs':1,'status':'complete','pages':5}]};

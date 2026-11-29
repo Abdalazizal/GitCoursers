@@ -28,11 +28,13 @@ class _HistoryState extends State<AcademyCompetencyHistoryScreen> {
     _load();}
   Future<Map<String,dynamic>> _call(String action,[Map<String,dynamic> extras=const {}])async{
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||user.uid!=_userId||!user.emailVerified)
+    if(user==null||user.uid!=_userId||!user.emailVerified) {
       throw StateError('انتهت صلاحية الجلسة');
+    }
     final claims=(await user.getIdTokenResult()).claims;
-    if(claims?['role']!='admin'||claims?['institutionId']!=widget.institutionId)
+    if(claims?['role']!='admin'||claims?['institutionId']!=widget.institutionId) {
       throw StateError('تقرير المقارنات متاح للإدارة المخولة فقط');
+    }
     await ensureAcademyAppCheck();
     final reply=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyCompetencies').call({
@@ -44,8 +46,10 @@ class _HistoryState extends State<AcademyCompetencyHistoryScreen> {
     .whereType<Map>().map((v)=>Map<String,dynamic>.from(v)).toList();
   Future<void> _load({bool reset=false})async{
     if(_busy)return;
-    if(reset)setState((){_items.clear();_cursor=null;_left=null;_right=null;
+    if(reset) {
+      setState((){_items.clear();_cursor=null;_left=null;_right=null;
       _comparison=null;_more=true;});
+    }
     if(!_more)return;
     setState((){_busy=true;_error=null;});
     try{
@@ -77,8 +81,9 @@ class _HistoryState extends State<AcademyCompetencyHistoryScreen> {
           if(cursor!=null)'cursor':cursor});
         final csv='${data['csv']??''}'.replaceFirst('\ufeff','');
         final lines=csv.split('\r\n');
-        if(lines.isEmpty||!lines.first.startsWith('"'))
+        if(lines.isEmpty||!lines.first.startsWith('"')) {
           throw StateError('تنسيق تقرير غير متوقع');
+        }
         if(page==0)content.writeln('\ufeff${lines.first}');
         for(final row in lines.skip(1)){if(row.isNotEmpty)content.writeln(row);}
         if(data['hasMore']!=true){

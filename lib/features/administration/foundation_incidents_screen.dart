@@ -78,7 +78,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
           if(restricted){final ids=assigned.expand((g)=>g['uids']!).toList();if(assigned.any((g)=>g['uids']!.isEmpty||g['uids']!.length>10)||ids.toSet().length!=ids.length){update(()=>policyError='تحقق من المعتمدين وعدم التكرار');return;}}
           Navigator.pop(ctx, <String,dynamic>{'revision':current['revision'],'approvalStages':stages,'riskThreshold':threshold,'autoEscalation':automatic,'graceMinutes':minutes,'riskMatrix':matrix,'approvalStageUids':restricted?assigned:null});},child:const Text('حفظ السياسة'))],
       )));
-    } finally {grace.dispose();for(final controller in stageControllers)controller.dispose();}
+    } finally {grace.dispose();for(final controller in stageControllers) {
+      controller.dispose();
+    }}
     if(!mounted||result==null)return;
     await _run(()async{await _call('foundationSaveIncidentGovernance',result!);await _fetch(reset:true);});
   }
@@ -185,7 +187,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     final count=_required(row), old=row['approvalStageUids'] as List?;
     final controls=List.generate(count,(i)=>TextEditingController(text:old!=null?((old[i] as Map)['uids'] as List).join(', '):''));
     final reason=TextEditingController();Map<String,dynamic>? plan;
-    try{plan=await showDialog<Map<String,dynamic>>(context:context,builder:(ctx)=>AlertDialog(title:const Text('إعادة تعيين معتمدي القرار'),content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[const Text('لا ينخفض عدد المراحل، وتلغى الموافقات السابقة ويعود القرار إلى مفتوح. يلزم بدء المراجعة مجددًا.'),for(var i=0;i<count;i++)TextField(controller:controls[i],decoration:InputDecoration(labelText:'معتمدو المرحلة ${i+1} (بفاصلة)')),TextField(controller:reason,maxLength:1000,decoration:const InputDecoration(labelText:'سبب إعادة التعيين'))])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('إلغاء')),FilledButton(onPressed:(){if(reason.text.trim().length<5)return;Navigator.pop(ctx,{'id':row['id'],'expectedRevision':row['revision'],'approvalStageUids':[for(final c in controls){'uids':c.text.split(',').map((v)=>v.trim()).where((v)=>v.isNotEmpty).toList()}],'reason':reason.text.trim()});},child:const Text('إعادة التعيين وإلغاء الموافقات'))]));}finally{for(final c in controls)c.dispose();reason.dispose();}
+    try{plan=await showDialog<Map<String,dynamic>>(context:context,builder:(ctx)=>AlertDialog(title:const Text('إعادة تعيين معتمدي القرار'),content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[const Text('لا ينخفض عدد المراحل، وتلغى الموافقات السابقة ويعود القرار إلى مفتوح. يلزم بدء المراجعة مجددًا.'),for(var i=0;i<count;i++)TextField(controller:controls[i],decoration:InputDecoration(labelText:'معتمدو المرحلة ${i+1} (بفاصلة)')),TextField(controller:reason,maxLength:1000,decoration:const InputDecoration(labelText:'سبب إعادة التعيين'))])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('إلغاء')),FilledButton(onPressed:(){if(reason.text.trim().length<5)return;Navigator.pop(ctx,{'id':row['id'],'expectedRevision':row['revision'],'approvalStageUids':[for(final c in controls){'uids':c.text.split(',').map((v)=>v.trim()).where((v)=>v.isNotEmpty).toList()}],'reason':reason.text.trim()});},child:const Text('إعادة التعيين وإلغاء الموافقات'))]));}finally{for(final c in controls) {
+      c.dispose();
+    }reason.dispose();}
     if(!mounted||plan==null||!_sameAccount)return;
     await _run(()async{await _call('foundationReassignDecisionStages',plan!);await _fetch(reset:true);});
   }

@@ -89,7 +89,9 @@ class HomeLayout {
     for (final entry in raw.entries) {
       final name = entry.key;
       if (name is! String || name.trim().isEmpty || name.length > 40 ||
-          entry.value is! Map || result.length >= 8) continue;
+          entry.value is! Map || result.length >= 8) {
+        continue;
+      }
       final data = entry.value as Map;
       final gradients = data['cardGradients'] is Map ? data['cardGradients'] as Map : {};
       final shadows = data['cardShadows'] is Map ? data['cardShadows'] as Map : {};

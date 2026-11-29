@@ -64,7 +64,9 @@ class HomeRecommendationSlots {
       final dateKey = '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
       if (blockedWeekdays.contains(date.weekday) && !RecommendationStudyWindows.normalizeExceptions(dateExceptions).containsKey(dateKey)) continue;
       if (dailyCapacityMinutes != null &&
-          (plannedByDay[dayKey(date)] ?? 0) + durationSeconds > dailyCapacityMinutes * 60) continue;
+          (plannedByDay[dayKey(date)] ?? 0) + durationSeconds > dailyCapacityMinutes * 60) {
+        continue;
+      }
       final periods = RecommendationStudyWindows.periods(date, weekdayWindows,
           exceptions: dateExceptions, defaultOpeningHour: openingHour,
           defaultClosingHour: closingHour);

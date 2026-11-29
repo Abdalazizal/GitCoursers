@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_report_schedule.dart';
-import '../lib/core/academy/academy_report_schedule_history.dart';
-import '../lib/core/academy/academy_report_scheduler_monitor.dart';
+import 'package:smart_horizons_academy/core/academy/academy_report_schedule.dart';
+import 'package:smart_horizons_academy/core/academy/academy_report_schedule_history.dart';
+import 'package:smart_horizons_academy/core/academy/academy_report_scheduler_monitor.dart';
 void main(){
   Map<String,dynamic> envelope(Map<String,dynamic> body)=>{'scope':'institution_report_schedule','institutionId':'instA','days':30,...body};
   final policy={'institutionId':'instA','days':30,'revision':1,'enabled':true,'intervalDays':7,'retentionDays':90,'failures':0,'lastRunMs':null,'nextRunMs':1800000000000,'lastStatus':'never','lastSnapshotId':null,'configuredBy':'root','reason':'Approved schedule settings'};

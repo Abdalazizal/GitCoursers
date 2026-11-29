@@ -22,8 +22,9 @@ class AcademyXlsxReader {
 
   static List<List<String>> readSheet(Uint8List bytes, int sheetNumber) {
     final files = _checkedFiles(bytes);
-    if (!_numbers(files).contains(sheetNumber))
+    if (!_numbers(files).contains(sheetNumber)) {
       throw const FormatException('ورقة Excel المطلوبة غير موجودة');
+    }
     final sheet = files['xl/worksheets/sheet$sheetNumber.xml'];
     if (sheet == null) throw const FormatException('ورقة Excel المطلوبة غير موجودة');
     final shared = _sharedStrings(files['xl/sharedStrings.xml']);
@@ -47,8 +48,9 @@ class AcademyXlsxReader {
   }
 
   static Map<String, ArchiveFile> _checkedFiles(Uint8List bytes) {
-    if(bytes.isEmpty||bytes.length>maxBytes)
+    if(bytes.isEmpty||bytes.length>maxBytes) {
       throw const FormatException('حجم ملف Excel غير مسموح');
+    }
     final archive=_decode(bytes);
     if(archive.files.length>maxEntries)throw const FormatException('ملف Excel يحتوي مرفقات كثيرة');
     final out=<String,ArchiveFile>{};
@@ -61,17 +63,20 @@ class AcademyXlsxReader {
          name.contains('vbaproject')||name.contains('externallinks')||
          name.contains('activex')||name.contains('embeddings')||
          name.contains('connections.xml')||name.contains('querytables')||
-         name.contains('oleobjects'))
+         name.contains('oleobjects')) {
         throw const FormatException('ملف Excel يتضمن مكونات غير آمنة');
+      }
       size+=file.size;
-      if(file.size>8*1024*1024||size>maxExpandedBytes)
+      if(file.size>8*1024*1024||size>maxExpandedBytes) {
         throw const FormatException('ملف Excel موسع يتجاوز حد السلامة');
+      }
       out[file.name]=file;
       if(file.name.endsWith('.xml')||file.name.endsWith('.rels')){
         final xml=_xml(file);
         if(RegExp(r'<!DOCTYPE|<!ENTITY|<f(?:\s|>|/)|TargetMode\s*=\s*["\x27]External',caseSensitive:false)
-          .hasMatch(xml))
+          .hasMatch(xml)) {
           throw const FormatException('ملف Excel يحتوي صيغًا أو مراجع خارجية مرفوضة');
+        }
       }
     }
     return out;
@@ -95,7 +100,7 @@ class AcademyXlsxReader {
     return [for (final m in matches) _textRuns(m.group(1)!)];
   }
 
-  /// Concatenates every <t> run inside an element, unescaping XML entities.
+  /// Concatenates every `<t>` run inside an element, unescaping XML entities.
   static String _textRuns(String body) {
     final runs = RegExp(r'<t\b[^>]*>(.*?)</t>', dotAll: true);
     return runs.allMatches(body).map((m) => _unescape(m.group(1)!)).join();
@@ -132,8 +137,9 @@ class AcademyXlsxReader {
     if (v == null) return '';
     if (type == 's') {
       final index = int.tryParse(v);
-      if(index==null||index<0||index>=shared.length)
+      if(index==null||index<0||index>=shared.length) {
         throw const FormatException('مرجع نص Excel غير صالح');
+      }
       return shared[index];
     }
     return _unescape(v);

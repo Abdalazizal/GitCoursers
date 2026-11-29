@@ -73,8 +73,10 @@ class _State extends State<AcademyCompetencyCohortRateScreen>{
     if(cohortId==null)return;
     try{
       final r=await call('cohortRateStatus',{});
-      if(mounted)setState(()=>report=r['report'] is Map?
+      if(mounted) {
+        setState(()=>report=r['report'] is Map?
         Map<String,dynamic>.from(r['report'] as Map):null);
+      }
     }catch(e){if(mounted)setState(()=>error='تعذر التحقق من حالة التقرير: $e');}
   }
   Future<void> start()async{

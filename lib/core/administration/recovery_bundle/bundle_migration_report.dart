@@ -28,5 +28,7 @@ class BundleMigrationReport {
     if(r['readyForOfflineReview']!=ready)throw const FormatException('Migration status');
     return BundleMigrationReport._(source,target,BundleReportContract.hash(r['sourceDigest']),BundleReportContract.hash(r['targetDigest']),BundleReportContract.hash(r['sourceFingerprint']),BundleReportContract.hash(r['targetFingerprint']),rows,media,Map.unmodifiable(sections),issues,blocked,waves,dep['mediaConsistent']==true,ready,BundlePlanDigest.verify(r));
   }
-  String csv(){final b=StringBuffer('\uFEFF');void line(List<Object?> v)=>b.writeln(v.map((x)=>SafeCsv.cell(x,singleLine:true)).join(','));line(['section','add','match','conflict','retain']);for(final e in sections.entries)line([e.key,...e.value.values]);line(['all_records',...records.values]);line(['published_media',...media.values]);return b.toString();}
+  String csv(){final b=StringBuffer('\uFEFF');void line(List<Object?> v)=>b.writeln(v.map((x)=>SafeCsv.cell(x,singleLine:true)).join(','));line(['section','add','match','conflict','retain']);for(final e in sections.entries) {
+    line([e.key,...e.value.values]);
+  }line(['all_records',...records.values]);line(['published_media',...media.values]);return b.toString();}
 }

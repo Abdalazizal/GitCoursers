@@ -80,35 +80,45 @@ class _StudioRemoteMediaPlayerState extends State<StudioRemoteMediaPlayer> {
     if (!StudioRemoteMedia.validId(widget.assetId)) {
       return const Text('لم يُربط مكون الوسائط بملف صالح.');
     }
-    if (_error != null) return Column(mainAxisSize: MainAxisSize.min, children: [
+    if (_error != null) {
+      return Column(mainAxisSize: MainAxisSize.min, children: [
       Text(_error!), TextButton(onPressed: _open, child: const Text('إعادة المحاولة'))]);
-    if (_url == null) return OutlinedButton.icon(
+    }
+    if (_url == null) {
+      return OutlinedButton.icon(
       onPressed: _loading ? null : _open,
       icon: const Icon(Icons.play_circle_outline),
       label: Text(_loading ? 'جارٍ تحميل الوسيط…' : 'فتح الوسيط عبر اتصال آمن'));
+    }
     if (_item!.mime.startsWith('image/')) {
       return Semantics(image: true,
         label: widget.alt.isEmpty ? _item!.name : widget.alt,
         child: Image.network(_url.toString(), height: 200, fit: BoxFit.contain,
           errorBuilder: (_, __, ___) => const Text('تعذر عرض الصورة')));
     }
-    if (_video != null) return Column(mainAxisSize: MainAxisSize.min, children: [
+    if (_video != null) {
+      return Column(mainAxisSize: MainAxisSize.min, children: [
       AspectRatio(aspectRatio: _video!.value.aspectRatio,
         child: VideoPlayer(_video!)),
       TextButton.icon(onPressed: _toggle,
         icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
         label: Text(_playing ? 'إيقاف الفيديو مؤقتًا' : 'تشغيل الفيديو')),
     ]);
-    if (_audio != null) return Column(mainAxisSize: MainAxisSize.min, children: [
+    }
+    if (_audio != null) {
+      return Column(mainAxisSize: MainAxisSize.min, children: [
       Text(_item!.name), TextButton.icon(onPressed: _toggle,
         icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
         label: Text(_playing ? 'إيقاف الصوت مؤقتًا' : 'تشغيل الصوت')),
     ]);
+    }
     return OutlinedButton.icon(icon: const Icon(Icons.picture_as_pdf_outlined),
       label: const Text('نسخ رابط PDF مؤقت لفتحه في المتصفح'),
       onPressed: () => Clipboard.setData(ClipboardData(text: _url.toString())).then((_) {
-        if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content: Text('الرابط يحمل صلاحية وصول: لا تشاركه مع أشخاص آخرين.')));
+        }
       }));
   }
 }

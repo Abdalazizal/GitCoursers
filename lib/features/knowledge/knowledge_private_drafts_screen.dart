@@ -38,6 +38,7 @@ class _PrivateDraftsState extends State<KnowledgePrivateDraftsScreen>{
     if(!active||busy)return;setState(()=>busy=true);
     try{final current=await widget.client.read(row.id);if(!active)return;
       if(!current.canEdit){setState(()=>status='لا توجد صلاحية تحرير حالية. يمكنك حذف المسودة الخاصة.');return;}
+      if (!mounted) return;
       await Navigator.of(context).push<String>(MaterialPageRoute(builder:(_)=>KnowledgeSharedEditorScreen(client:widget.client,id:row.id,initial:current,showManagementActions:false)));
       if(active)setState(()=>status='يمكن تحديث الدليل لمراجعة آخر التغييرات.');
     }catch(_){if(active)setState(()=>status='لا يمكن فتح المشاركة الآن؛ قد تكون الصلاحية ملغاة.');}

@@ -20,9 +20,13 @@ class HomeResume {
         issues.add('مرجع محتوى غير صالح أو مكرر');
       }
       if (row['title'] is! String || (row['title'] as String).trim().isEmpty ||
-          (row['title'] as String).length > 160) issues.add('عنوان مرجع غير صالح');
+          (row['title'] as String).length > 160) {
+        issues.add('عنوان مرجع غير صالح');
+      }
       if (position is! int || total is! int || total < 1 || total > 10000000 ||
-          position < 0 || position > total) issues.add('موضع توقف غير صالح');
+          position < 0 || position > total) {
+        issues.add('موضع توقف غير صالح');
+      }
       if (DateTime.tryParse(row['updatedAt']?.toString() ?? '') == null) {
         issues.add('وقت حفظ المرجع غير صالح');
       }

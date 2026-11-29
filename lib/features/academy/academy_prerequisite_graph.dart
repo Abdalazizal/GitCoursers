@@ -49,8 +49,9 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph>{
           if(entry.value is! Map)continue;
           final v=entry.value as Map;
           final x=v['x'],y=v['y'];
-          if(x is num&&y is num&&x>=0&&y>=0&&x<=6000&&y<=6000)
+          if(x is num&&y is num&&x>=0&&y>=0&&x<=6000&&y<=6000) {
             _points['${entry.key}']=Offset(x.toDouble(),y.toDouble());
+          }
         }}
         _undo.clear();_redo.clear();_error=null;});
     }catch(e){if(mounted)setState(()=>_error='تعذر تحميل توزيع الرسم: $e');}
@@ -112,8 +113,10 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph>{
       }
     }
     final nodes=keys.toList()..sort();
-    if(nodes.isEmpty)return const Card(child:Padding(padding:EdgeInsets.all(16),
+    if(nodes.isEmpty) {
+      return const Card(child:Padding(padding:EdgeInsets.all(16),
       child:Text('لا توجد علاقات منشورة في الصفحات المحملة. أنشئ السياسات أولًا.')));
+    }
     final auto=_automatic(nodes,links);
     for(final entry in auto.entries){_points.putIfAbsent(entry.key,()=>entry.value);}
     final worldWidth=math.max(850.0,_points.values.map((e)=>e.dx+_width+24)

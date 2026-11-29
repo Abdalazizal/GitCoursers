@@ -47,8 +47,10 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
       setState(() { catalog = loaded; evidence = records; _raw = raw;
         busy = false; error = null; });
     } catch (e) {
-      if (mounted) setState(() { busy = false;
+      if (mounted) {
+        setState(() { busy = false;
         error = 'تعذرت قراءة مصفوفة المشروع دون تغيير بياناتها: $e'; });
+      }
     }
   }
 
@@ -132,10 +134,12 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
       try {
         await widget.store.writeRecordsBatch({RequirementTracker.key: next},
           expectedRaw: {RequirementTracker.key: _raw});
-        if (mounted) setState(() {
+        if (mounted) {
+          setState(() {
           evidence = next;
           _raw = widget.store.read(RequirementTracker.key);
         });
+        }
         _notice('تم حفظ حالة المتطلب محلياً');
       } catch (e) { _notice('تعارض حفظ المراجعة؛ حدّث البيانات: $e'); }
     } finally {
@@ -145,17 +149,21 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
   }
 
   void _notice(String message) {
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)));
+    }
   }
 
   @override Widget build(BuildContext context) {
     if (busy) return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    if (error != null) return Scaffold(appBar: AppBar(title: const Text('مراقبة التنفيذ')),
+    if (error != null) {
+      return Scaffold(appBar: AppBar(title: const Text('مراقبة التنفيذ')),
       body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
         Text(error!, textAlign: TextAlign.center),
         TextButton(onPressed: _load, child: const Text('إعادة المحاولة')),
       ])));
+    }
     final counts = RequirementTracker.counts(evidence, allIds);
     final batchCounts = ModuleBatches.counts(selectedBatch, evidence);
     final catalogDiff = ModuleBatches.compareCatalog(allIds);
@@ -170,7 +178,9 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
         if (filter != 'all' && status != filter) continue;
         if (search.isNotEmpty && !SectionRecords.normalized(
           '${group['title']} ${item['title']} ${item['description'] ?? ''} $id')
-            .contains(SectionRecords.normalized(search))) continue;
+            .contains(SectionRecords.normalized(search))) {
+          continue;
+        }
         visible.add((group, item));
       }
     }

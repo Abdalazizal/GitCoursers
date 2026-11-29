@@ -44,7 +44,7 @@ class AcademyDomainPortfolio {
       var s = value?.toString() ?? '';
       // Neutralize formula injection in spreadsheet programs.
       if (s.isNotEmpty && '=+-@'.contains(s[0])) s = "'$s";
-      return '"${s.replaceAll('\"', '""')}"';
+      return '"${s.replaceAll('"', '""')}"';
     }
     final columns = ['id','title','total','active','published','draft','lessons','skills','withoutOutcome'];
     return [columns.join(','), for (final row in report) columns.map((c) => escape(row[c])).join(',')].join('\r\n');

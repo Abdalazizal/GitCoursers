@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/learning/calendar_session_query.dart';
+import 'package:smart_horizons_academy/core/learning/calendar_session_query.dart';
 
 void main() {
   final rows = <Map<String, dynamic>>[

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/app/widgets/academy_select_field.dart';
-import '../lib/app/widgets/horizon_surfaces.dart';
+import 'package:smart_horizons_academy/app/widgets/academy_select_field.dart';
+import 'package:smart_horizons_academy/app/widgets/horizon_surfaces.dart';
 
 void main() {
   testWidgets('قائمة الأكاديمية تستجيب للتغيير وتعرض القيمة', (tester) async {

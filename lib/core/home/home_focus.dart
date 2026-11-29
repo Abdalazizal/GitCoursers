@@ -29,13 +29,19 @@ class HomeFocus {
     if (row['id'] is! String || (row['id'] as String).isEmpty ||
         row['title'] is! String || (row['title'] as String).trim().isEmpty ||
         row['seconds'] is! int || (row['seconds'] as int) < 0 ||
-        (row['seconds'] as int) > 86400) return ['جلسة نشطة غير صالحة'];
+        (row['seconds'] as int) > 86400) {
+      return ['جلسة نشطة غير صالحة'];
+    }
     if (row['targetSeconds'] != null &&
         (row['targetSeconds'] is! int || (row['targetSeconds'] as int) < 1 ||
-         (row['targetSeconds'] as int) > 28800)) return ['هدف الثواني غير صالح'];
+         (row['targetSeconds'] as int) > 28800)) {
+      return ['هدف الثواني غير صالح'];
+    }
     if (row['targetMinutes'] != null &&
         (row['targetMinutes'] is! int || (row['targetMinutes'] as int) < 1 ||
-         (row['targetMinutes'] as int) > 480)) return ['هدف جلسة تركيز غير صالح'];
+         (row['targetMinutes'] as int) > 480)) {
+      return ['هدف جلسة تركيز غير صالح'];
+    }
     if (row['startedAt'] != null && DateTime.tryParse(row['startedAt'].toString()) == null) {
       return ['وقت بداية الجلسة غير صالح'];
     }
@@ -59,7 +65,9 @@ class HomeFocus {
       final start = DateTime.tryParse(segment['start']?.toString() ?? '');
       final end = DateTime.tryParse(segment['end']?.toString() ?? '');
       if (start == null || end == null || !end.isAfter(start) ||
-          (lastEnd != null && start.isBefore(lastEnd))) return ['فترات التركيز متداخلة أو غير صالحة'];
+          (lastEnd != null && start.isBefore(lastEnd))) {
+        return ['فترات التركيز متداخلة أو غير صالحة'];
+      }
       total += end.difference(start).inSeconds;
       lastEnd = end;
     }

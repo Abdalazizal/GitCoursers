@@ -48,8 +48,10 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
       if (raw != null && jsonEncode(jsonDecode(raw)) != jsonEncode(records)) {
         throw StateError('تغير الفهرس أثناء التحميل؛ أعد المحاولة');
       }
-      if (mounted) setState(() { sections = records; busy = false; error = null;
+      if (mounted) {
+        setState(() { sections = records; busy = false; error = null;
         _baseline = raw; });
+      }
     } catch (e) {
       if (mounted) setState(() { error = '$e'; busy = false; });
     }
@@ -66,11 +68,15 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
     setState(() => saving = true);
     try {
       await history.save(snapshot, previous);
-      if (mounted) setState(() { sections = snapshot; error = null;
+      if (mounted) {
+        setState(() { sections = snapshot; error = null;
         _baseline = widget.store.read(SectionRepository.key); });
+      }
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذر حفظ التعديلات: $e')));
+      }
       await _load();
     } finally { if (mounted) setState(() => saving = false); }
   }
@@ -81,8 +87,10 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
       await history.move(_baseline, redo: redo);
       await _load();
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذرت الاستعادة: $e')));
+      }
       await _load();
     } finally { if (mounted) setState(() => saving = false); }
   }

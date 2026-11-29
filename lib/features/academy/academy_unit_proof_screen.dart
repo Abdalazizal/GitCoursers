@@ -27,8 +27,9 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
       if(user==null||!user.emailVerified)throw StateError('يلزم تسجيل دخول موثّق');
       final token=await user.getIdTokenResult();
       final inst=token.claims?['institutionId'];
-      if(token.claims?['role']!='student'||inst is! String||inst.isEmpty)
+      if(token.claims?['role']!='student'||inst is! String||inst.isEmpty) {
         throw StateError('التحقق مخصص للطالب المسجل');
+      }
       if(!mounted)return;
       setState((){_inst=inst;_uid=user.uid;
         _unit=widget.units.length>1?widget.units[1]['id'] as String:null;});
@@ -39,8 +40,9 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
     final user=FirebaseAuth.instance.currentUser;
     if(user==null||user.uid!=_uid||!user.emailVerified)throw StateError('تغير الحساب');
     final token=await user.getIdTokenResult();
-    if(token.claims?['institutionId']!=_inst||token.claims?['role']!='student')
+    if(token.claims?['institutionId']!=_inst||token.claims?['role']!='student') {
       throw StateError('تغيرت الصلاحيات');
+    }
     await ensureAcademyAppCheck();
     final reply=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyUnitBatchProof').call(<String,dynamic>{
@@ -70,8 +72,9 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
             'programId':widget.programId,if(cursor!=null)'cursor':cursor});
         final data=Map<String,dynamic>.from(r.data as Map);
         for(final raw in data['items'] as List? ?? []) {
-          if(raw is Map&&raw['id'] is String&&raw['title'] is String)
+          if(raw is Map&&raw['id'] is String&&raw['title'] is String) {
             items.add(Map<String,dynamic>.from(raw));
+          }
         }
         cursor=data['nextCursor'] as String?;pages++;
       }while(cursor!=null&&pages<10&&items.length<100);
@@ -122,9 +125,11 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
         data=await _call('finish',revision:state!['revision'] as int);
         _apply(data);state=Map<String,dynamic>.from(data['proof'] as Map);
       }
-      if(mounted)setState(()=>_message=state?['status']=='approved'
+      if(mounted) {
+        setState(()=>_message=state?['status']=='approved'
         ?'تم التحقق من جميع الدروس السابقة المعتمدة، ويمكن فتح الوحدة وفق بقية شروط الإتاحة.'
         :'لم يكتمل الفحص؛ اضغط استكمال بعد مراجعة المتطلبات.');
+      }
     }catch(e){if(mounted)setState(()=>_message='لم يُعتمد الإثبات: $e');}
     finally{if(mounted)setState(()=>_busy=false);}
   }

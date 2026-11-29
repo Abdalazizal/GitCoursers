@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import '../lib/core/storage/local_store.dart';
-import '../lib/core/knowledge/share_pending_operations.dart';
+import 'package:smart_horizons_academy/core/storage/local_store.dart';
+import 'package:smart_horizons_academy/core/knowledge/share_pending_operations.dart';
 void main(){
  late Directory dir;late LocalStore store;String? uid;final operation=List.filled(32,'a').join(),other=List.filled(32,'b').join();
  setUp(()async{uid='a';dir=await Directory.systemTemp.createTemp('shca_pending');Hive.init(dir.path);store=LocalStore.fromBox(await Hive.openBox<String>('pending'),account:()=>uid);});

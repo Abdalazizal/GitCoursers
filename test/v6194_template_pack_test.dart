@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/knowledge_templates.dart';
-import '../lib/core/knowledge/portable_templates/template_pack.dart';
-import '../lib/core/knowledge/portable_templates/template_import_plan.dart';
-import '../lib/core/knowledge/portable_templates/template_library_query.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_templates.dart';
+import 'package:smart_horizons_academy/core/knowledge/portable_templates/template_pack.dart';
+import 'package:smart_horizons_academy/core/knowledge/portable_templates/template_import_plan.dart';
+import 'package:smart_horizons_academy/core/knowledge/portable_templates/template_library_query.dart';
 Map<String,dynamic> row(String id,String title,{String markdown='# {{حقل}}',String priority='normal'})=>KnowledgeTemplates.create(id:id,title:title,markdown:markdown,priority:priority,now:DateTime.utc(2026,11,27));
 void main(){
  test('portable export excludes identities and revisions',(){final original=row('private-id','قالب',priority:'high'),pack=TemplatePack.fromLocal([original]);final raw=pack.encode();expect(raw, isNot(contains('private-id')));expect(raw,isNot(contains('changeLog')));expect(TemplatePack.parse(utf8.encode(raw)).entries.single.priority,'high');});

@@ -37,7 +37,9 @@ class _AcademyDepartmentOperationsScreenState
       final nodeIssues = AcademyCurriculum.validateNodes(n);
       if (nodeIssues.isNotEmpty) throw FormatException(nodeIssues.first);
       if (!n.any((row) => row['id'] == widget.departmentId &&
-          row['type'] == 'department')) throw const FormatException('القسم المطلوب غير موجود');
+          row['type'] == 'department')) {
+        throw const FormatException('القسم المطلوب غير موجود');
+      }
       final opsIssues = AcademyDepartmentOperations.validate(rows, n);
       if (opsIssues.isNotEmpty) throw FormatException(opsIssues.first);
       AcademyDepartmentOperations.validateRevisions(history);

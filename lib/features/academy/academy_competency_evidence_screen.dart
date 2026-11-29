@@ -47,11 +47,14 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
     .whereType<Map>().map((x)=>Map<String,dynamic>.from(x)).toList();
   Future<Map<String,dynamic>> _call(String action,[Map<String,dynamic> extra=const {}])async{
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||user.uid!=_ownerUid||!user.emailVerified)
+    if(user==null||user.uid!=_ownerUid||!user.emailVerified) {
       throw StateError('انتهت صلاحية الحساب؛ أعد فتح الصفحة');
+    }
     final token=await user.getIdTokenResult();
     if(token.claims?['institutionId']!=widget.institutionId||
-      token.claims?['role']!=widget.role)throw StateError('تغيّر الدور أو المؤسسة');
+      token.claims?['role']!=widget.role) {
+      throw StateError('تغيّر الدور أو المؤسسة');
+    }
     await ensureAcademyAppCheck();
     final result=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyCompetencies').call({
@@ -120,12 +123,15 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
     return 'ev_${base64UrlEncode(data).replaceAll('=','')}';}
   String? _mime(String name,Uint8List data){
     final extension=name.split('.').last.toLowerCase();
-    if(extension=='pdf'&&data.length>8&&utf8.decode(data.sublist(0,5),allowMalformed:true)=='%PDF-')
+    if(extension=='pdf'&&data.length>8&&utf8.decode(data.sublist(0,5),allowMalformed:true)=='%PDF-') {
       return 'application/pdf';
-    if(extension=='png'&&data.length>16&&data[0]==137&&data[1]==80&&data[2]==78&&data[3]==71)
+    }
+    if(extension=='png'&&data.length>16&&data[0]==137&&data[1]==80&&data[2]==78&&data[3]==71) {
       return 'image/png';
-    if((extension=='jpg'||extension=='jpeg')&&data.length>3&&data[0]==255&&data[1]==216)
+    }
+    if((extension=='jpg'||extension=='jpeg')&&data.length>3&&data[0]==255&&data[1]==216) {
       return 'image/jpeg';
+    }
     return null;
   }
   Future<void> _transfer(String path,Uint8List bytes,String mime,String hash)async{
@@ -283,8 +289,10 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
       try{
         await _call(action,{'evidenceId':item['evidenceId'],
           'expectedRevision':item['revision'],'reason':entered.trim()});
-        if(mounted)setState(()=>_error='حُفظ القرار بتوقيع صلاحيات الخادم وسجل تدقيق؛ '
+        if(mounted) {
+          setState(()=>_error='حُفظ القرار بتوقيع صلاحيات الخادم وسجل تدقيق؛ '
           'لا تُنشر أي عملية حذف قبل استيفاء السياسة.');
+        }
       }catch(e){if(mounted)setState(()=>_error='رفض الخادم إجراء الاحتفاظ: $e');}
       finally{if(mounted)setState(()=>_busy=false);}
       if(mounted)await _refresh();
@@ -299,7 +307,9 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
       final response=await http.get(Uri.parse(link));
       final bytes=response.bodyBytes;
       if(response.statusCode!=200||bytes.length>6*1024*1024||
-        bytes.length!=item['sizeBytes'])throw StateError('فشل تنزيل الملف أو تغير حجمه');
+        bytes.length!=item['sizeBytes']) {
+        throw StateError('فشل تنزيل الملف أو تغير حجمه');
+      }
       final sha=await _digest(bytes);
       // SHA256 is re-verified by the server before marking the file uploaded.
       // Local hash is checked against the server's protected evidence digest via

@@ -192,7 +192,7 @@ class _PerformanceIndicatorsScreenState extends State<PerformanceIndicatorsScree
         assessments: scope['assessments']!, now: now, duration: selectedDuration);
     final average = _selfAverage(nodes, progress, now);
     final labels = [if (track != 'all') 'المسار: $track', if (subject != 'all') subject];
-    final subjectLabel = (labels.isEmpty ? 'كل المواد والمسارات' : labels.join('، ')) + ' • الفترة الدقيقة: $durationLabel';
+    final subjectLabel = '${labels.isEmpty ? 'كل المواد والمسارات' : labels.join('، ')} • الفترة الدقيقة: $durationLabel';
     return PerformanceIndicators.reportText(days: days, subjectLabel: subjectLabel, counts: counts,
         average: average, completion: PerformanceIndicators.subjectCompletion(nodes: nodes, progress: progress))
         .replaceFirst('الفترة: آخر $days يوماً', 'الفترة: $durationLabel');
@@ -353,8 +353,10 @@ class _PerformanceIndicatorsScreenState extends State<PerformanceIndicatorsScree
         'trendBucketCount': trendBucketCount,
       });
     final guidedSkills = List<Map<String, dynamic>>.from(skillGuidance['skills'] as List);
-    if (sortSkillsByAccuracy) guidedSkills.sort((a, b) =>
+    if (sortSkillsByAccuracy) {
+      guidedSkills.sort((a, b) =>
       (a['accuracy'] as num).compareTo(b['accuracy'] as num));
+    }
     final recommendations = PerformanceDashboardInsights.recommendations(
       counts: counts, selfAverage: average, warningThreshold: warnBelow,
       tasksVisible: showTasks, lessonsVisible: showLessons, assessmentsVisible: showAssessments);
@@ -527,8 +529,10 @@ class _PerformanceIndicatorsScreenState extends State<PerformanceIndicatorsScree
                 fileName: 'performance_learning_trajectory.csv',
                 bytes: Uint8List.fromList(utf8.encode(content)),
                 type: FileType.custom, allowedExtensions: ['csv']);
-              if (path != null) messenger.showSnackBar(
+              if (path != null) {
+                messenger.showSnackBar(
                 const SnackBar(content: Text('تم حفظ تقرير استمرارية التعلم')));
+              }
             } catch (e) {
               messenger.showSnackBar(SnackBar(content: Text('تعذر حفظ التقرير: $e')));
             }
@@ -555,8 +559,10 @@ class _PerformanceIndicatorsScreenState extends State<PerformanceIndicatorsScree
                 fileName: 'performance_filter_assurance.csv',
                 bytes: Uint8List.fromList(utf8.encode(csv)),
                 type: FileType.custom, allowedExtensions: ['csv']);
-              if (path != null) messenger.showSnackBar(
+              if (path != null) {
+                messenger.showSnackBar(
                 const SnackBar(content: Text('تم حفظ تقرير مصفوفة الفلاتر')));
+              }
             } catch (e) {
               messenger.showSnackBar(SnackBar(content: Text('تعذر تصدير التقرير: $e')));
             }
@@ -590,8 +596,10 @@ class _PerformanceIndicatorsScreenState extends State<PerformanceIndicatorsScree
                 fileName: 'performance_reconciliation.csv',
                 bytes: Uint8List.fromList(utf8.encode(csv)),
                 type: FileType.custom, allowedExtensions: ['csv']);
-              if (path != null) messenger.showSnackBar(
+              if (path != null) {
+                messenger.showSnackBar(
                 const SnackBar(content: Text('تم حفظ تقرير المطابقة')));
+              }
             } catch (e) {
               messenger.showSnackBar(SnackBar(content: Text('تعذر تصدير تقرير المطابقة: $e')));
             }
@@ -636,8 +644,10 @@ class _PerformanceIndicatorsScreenState extends State<PerformanceIndicatorsScree
                 fileName: 'performance_enterprise_snapshot.csv',
                 bytes: Uint8List.fromList(utf8.encode(csv)), type: FileType.custom,
                 allowedExtensions: ['csv']);
-              if (path != null) messenger.showSnackBar(
+              if (path != null) {
+                messenger.showSnackBar(
                 const SnackBar(content: Text('تم حفظ تقرير أدلة الأداء')));
+              }
             } catch (e) {
               messenger.showSnackBar(SnackBar(content: Text('تعذر حفظ التقرير: $e')));
             }
@@ -716,8 +726,10 @@ class _PerformanceIndicatorsScreenState extends State<PerformanceIndicatorsScree
                 dialogTitle: 'تقرير أدلة التعلم', fileName: 'performance_learning_evidence.csv',
                 bytes: Uint8List.fromList(utf8.encode(csv)), type: FileType.custom,
                 allowedExtensions: ['csv']);
-              if (path != null) messenger.showSnackBar(
+              if (path != null) {
+                messenger.showSnackBar(
                 const SnackBar(content: Text('تم حفظ تقرير أدلة التعلم')));
+              }
             } catch (e) {
               messenger.showSnackBar(SnackBar(content: Text('تعذر تصدير التقرير: $e')));
             }
@@ -970,8 +982,10 @@ class _PerformanceIndicatorsScreenState extends State<PerformanceIndicatorsScree
                 dialogTitle: 'تقرير المهارات والأخطاء', fileName: 'performance_skill_evidence.csv',
                 bytes: Uint8List.fromList(utf8.encode(csv)), type: FileType.custom,
                 allowedExtensions: ['csv']);
-              if (path != null) messenger.showSnackBar(
+              if (path != null) {
+                messenger.showSnackBar(
                 const SnackBar(content: Text('تم حفظ تقرير المهارات')));
+              }
             } catch (e) { messenger.showSnackBar(SnackBar(content: Text('تعذر حفظ التقرير: $e'))); }
           }, icon: const Icon(Icons.download_outlined),
             label: const Text('تصدير المهارات والأخطاء CSV')),

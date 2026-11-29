@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_report_retention.dart';
+import 'package:smart_horizons_academy/core/academy/academy_report_retention.dart';
 void main(){
   final digest=List.filled(64,'a').join(),id='r_${List.filled(32,'b').join()}',protected='r_${List.filled(32,'c').join()}';
   final row={'id':id,'digest':digest,'createdAtMs':100};

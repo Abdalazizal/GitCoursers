@@ -14,7 +14,9 @@ class StudioComponentCanvas {
     final x = raw['x'], y = raw['y'], w = raw['w'], h = raw['h'];
     if (x is! int || y is! int || w is! int || h is! int ||
         x < 0 || y < 0 || w < minWidth || h < minHeight ||
-        x + w > width || y + h > maxY) return null;
+        x + w > width || y + h > maxY) {
+      return null;
+    }
     return {'x': x, 'y': y, 'w': w, 'h': h};
   }
 
@@ -34,7 +36,9 @@ class StudioComponentCanvas {
         final id = int.tryParse(item.key.toString());
         final rect = _rect(item.value);
         if (id == null || id < 0 || id >= maxComponents ||
-            id.toString() != item.key || rect == null) continue;
+            id.toString() != item.key || rect == null) {
+          continue;
+        }
         rects[id.toString()] = rect;
       }
       output[device] = <String, dynamic>{
@@ -51,14 +55,18 @@ class StudioComponentCanvas {
     for (final entry in raw.entries) {
       final value = entry.value;
       if (value is! Map || value.keys.any((k) => k != 'enabled' && k != 'rects') ||
-          value['enabled'] != null && value['enabled'] is! bool) return false;
+          value['enabled'] != null && value['enabled'] is! bool) {
+        return false;
+      }
       final rects = value['rects'];
       if (rects == null) continue;
       if (rects is! Map || rects.length > maxComponents) return false;
       for (final rect in rects.entries) {
         final index = int.tryParse(rect.key.toString());
         if (index == null || index < 0 || index >= count ||
-            index.toString() != rect.key || _rect(rect.value) == null) return false;
+            index.toString() != rect.key || _rect(rect.value) == null) {
+          return false;
+        }
       }
     }
     return true;
@@ -128,14 +136,18 @@ class StudioComponentCanvas {
       bool locked = false}) {
     final next = normalize(raw);
     if (locked || !devices.contains(device) || index < 0 ||
-        index >= count || count > maxComponents) return next;
+        index >= count || count > maxComponents) {
+      return next;
+    }
     final positions = resolved(count, next, device);
     final before = positions[index];
     if (before == null) return next;
     final candidate = <String, int>{'x': before['x']! + dx,
       'y': before['y']! + dy, 'w': before['w']! + dw, 'h': before['h']! + dh};
     if (_rect(candidate) == null || positions.entries.any((e) =>
-        e.key != index && _overlap(e.value, candidate))) return next;
+        e.key != index && _overlap(e.value, candidate))) {
+      return next;
+    }
     positions[index] = candidate;
     final view = Map<String, dynamic>.from(next[device] as Map);
     view['rects'] = <String, dynamic>{
@@ -151,7 +163,9 @@ class StudioComponentCanvas {
       {bool locked = false}) {
     final next = normalize(raw);
     if (locked || !devices.contains(device) || count < 0 ||
-        count > maxComponents) return next;
+        count > maxComponents) {
+      return next;
+    }
     final original = resolved(count, next, device);
     final placed = <int, Map<String, int>>{};
     for (var index = 0; index < count; index++) {
@@ -183,7 +197,9 @@ class StudioComponentCanvas {
       {bool locked = false}) {
     final next = normalize(raw);
     if (locked || !devices.contains(device) || count < 0 ||
-        count > maxComponents) return next;
+        count > maxComponents) {
+      return next;
+    }
     final positions = resolved(count, next, device);
     for (var index = 0; index < count; index++) {
       final before = positions[index]!;
@@ -193,7 +209,9 @@ class StudioComponentCanvas {
           .clamp(0, maxY - before['h']!).toInt();
       final candidate = <String, int>{...before, 'x': x, 'y': y};
       if (!positions.entries.any((other) => other.key != index &&
-          _overlap(other.value, candidate))) positions[index] = candidate;
+          _overlap(other.value, candidate))) {
+        positions[index] = candidate;
+      }
     }
     final view = Map<String, dynamic>.from(next[device] as Map);
     view['rects'] = <String, dynamic>{

@@ -109,7 +109,11 @@ class KnowledgeTemplates {
       'color': color ?? old['color'] ?? 'default',
       'version': (old['version'] as int) + 1, 'updatedAt': time,
       'changeLog': _withLog(old, _entry(time, 'edit', reason))};
-    if(fieldRules!=null){if(fieldRules.isEmpty)updated.remove('fieldRules');else updated['fieldRules']=TemplateFieldRules.encode(fieldRules);}
+    if(fieldRules!=null){if(fieldRules.isEmpty) {
+      updated.remove('fieldRules');
+    } else {
+      updated['fieldRules']=TemplateFieldRules.encode(fieldRules);
+    }}
     final issues = validate([updated]);
     if (issues.isNotEmpty) throw FormatException(issues.first);
     return updated;
@@ -239,7 +243,9 @@ class KnowledgeTemplates {
         errors.add('وصف قالب غير صالح: $id');
       }
       if (row['version'] is! int || (row['version'] as int) < 1 ||
-          row['archived'] is! bool) errors.add('حالة قالب غير صالحة: $id');
+          row['archived'] is! bool) {
+        errors.add('حالة قالب غير صالحة: $id');
+      }
       final priority = row['priority'];
       if (priority != null && !priorities.contains(priority)) {
         errors.add('أولوية قالب غير صالحة: $id');

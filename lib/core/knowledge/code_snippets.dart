@@ -6,7 +6,7 @@ import '../catalog/section_records.dart';
 /// Source documents retain ownership of the text and their revision history.
 ///
 /// The fence's info string reads: language, then optional markers.
-/// "example" or "مثال" marks a worked example. "lab=<ref>" links the snippet to a lab
+/// "example" or "مثال" marks a worked example. `lab=<ref>` links the snippet to a lab
 /// reference (at most 80 characters). Other words after the language are ignored.
 class CodeSnippets {
   static final _fence = RegExp(r'^```([^\r\n`]*)\r?\n([\s\S]*?)^```\s*$', multiLine: true);
@@ -40,7 +40,9 @@ class CodeSnippets {
           documentStatus: doc['status']?.toString() ?? 'draft');
         index++;
         if (wantedLanguage.isNotEmpty &&
-            SectionRecords.normalized(snippet.language) != wantedLanguage) continue;
+            SectionRecords.normalized(snippet.language) != wantedLanguage) {
+          continue;
+        }
         if (examplesOnly && !snippet.isExample) continue;
         // focus: 'lab' = linked to a known lab, 'source' = has a source, 'unknown' = no language.
         if (focus == 'lab' && labTabFor(snippet.labRef) == null) continue;
@@ -130,7 +132,7 @@ class CodeSnippets {
       out.writeln(fence);
       out.writeln();
     }
-    return out.toString().trimRight() + '\n';
+    return '${out.toString().trimRight()}\n';
   }
 
   static String exportJson(List<CodeSnippet> list) => jsonEncode([

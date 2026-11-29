@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/editor/document_table.dart';
-import '../lib/core/knowledge/editor/document_table_history.dart';
-import '../lib/core/knowledge/editor/document_table_index.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/document_table.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/document_table_history.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/document_table_index.dart';
 void main(){
  const source='مقدمة\r\n\r\n| اسم | درجة |\r\n| --- | ---: |\r\n| علي | 9 |\r\n\r\nخاتمة';
  test('table change preserves surrounding CRLF text',(){final t=DocumentTableIndex.scan(source).single;expect(t.table.alignment,['default','right']);expect(t.replace(source,t.table.cell(1,1,'10'),limit:1000),source.replaceFirst('| علي | 9 |','| علي | 10 |'));});

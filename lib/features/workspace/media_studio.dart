@@ -70,7 +70,9 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
 
   bool get _canTrack {
     if (selectedId == null || sourceName == null || sourceBytes == null ||
-        sourceBytes! <= 0 || player?.value.isInitialized != true) return false;
+        sourceBytes! <= 0 || player?.value.isInitialized != true) {
+      return false;
+    }
     return projects.any((row) => row['id'] == selectedId &&
         row['sourceName'] == sourceName && row['sourceBytes'] == sourceBytes);
   }

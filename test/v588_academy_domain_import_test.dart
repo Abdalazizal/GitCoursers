@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_domain_import_service.dart';
-import '../lib/core/academy/academy_curriculum.dart';
+import 'package:smart_horizons_academy/core/academy/academy_domain_import_service.dart';
+import 'package:smart_horizons_academy/core/academy/academy_curriculum.dart';
 
 void main() {
   test('import creates drafts and discards forged publication flags', () {

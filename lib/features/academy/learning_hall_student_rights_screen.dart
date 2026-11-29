@@ -24,11 +24,13 @@ class _RightsState extends State<LearningHallStudentRightsScreen> {
     setState((){_busy=true;_error='';_policy=null;});
     try{
       final user=FirebaseAuth.instance.currentUser;
-      if(user==null||!user.emailVerified||(_identity.isNotEmpty&&_identity!=user.uid))
+      if(user==null||!user.emailVerified||(_identity.isNotEmpty&&_identity!=user.uid)) {
         throw StateError('يتطلب حساب طالب موثقًا وثابتًا');
+      }
       final claims=(await user.getIdTokenResult()).claims;
-      if(claims?['role']!='student'||claims?['institutionId']!=widget.institutionId)
+      if(claims?['role']!='student'||claims?['institutionId']!=widget.institutionId) {
         throw StateError('تم تغيير الحساب أو المؤسسة');
+      }
       _identity=user.uid;
       await ensureAcademyAppCheck();
       final response=await FirebaseFunctions.instanceFor(region:'us-central1')

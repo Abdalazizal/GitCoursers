@@ -19,7 +19,7 @@ class _MonitorState extends State<SyncRunMonitorCard>{
     if(!active||yes!=true)return;
     setState(()=>clearing=true);
     try{await widget.monitor.clearDurable(widget.uid,stillValid:()=>active);if(active)setState(()=>page=0);}
-    catch(_){if(active)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر مسح السجل؛ أعد المحاولة.')));}
+    catch(_){if(active&&mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر مسح السجل؛ أعد المحاولة.')));}
     finally{if(mounted)setState(()=>clearing=false);}
   }
   @override Widget build(BuildContext context)=>ListenableBuilder(listenable:widget.monitor,builder:(context,_){

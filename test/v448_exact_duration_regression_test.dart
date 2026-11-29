@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/learning/agenda_status.dart';
-import '../lib/core/learning/study_duration.dart';
-import '../lib/core/home/dashboard_settings.dart';
+import 'package:smart_horizons_academy/core/learning/agenda_status.dart';
+import 'package:smart_horizons_academy/core/learning/study_duration.dart';
+import 'package:smart_horizons_academy/core/home/dashboard_settings.dart';
 
 void main() {
   test('one-second session expires exactly at second boundary', () {

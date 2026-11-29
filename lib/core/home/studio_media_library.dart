@@ -29,7 +29,9 @@ class StudioMediaLibrary {
     if (begins([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) {
       if (bytes.length < 45 || u32(8) != 13 ||
           !begins([73, 72, 68, 82], 12) ||
-          !sized(u32(16), u32(20))) return null;
+          !sized(u32(16), u32(20))) {
+        return null;
+      }
       var pos = 8;
       var hasData = false;
       while (pos + 12 <= bytes.length) {
@@ -40,8 +42,10 @@ class StudioMediaLibrary {
         if (begins([73, 68, 65, 84], pos + 4)) hasData = true;
         final finish = begins([73, 69, 78, 68], pos + 4);
         pos += 12 + length;
-        if (finish) return length == 0 && hasData && pos == bytes.length
+        if (finish) {
+          return length == 0 && hasData && pos == bytes.length
           ? 'image/png' : null;
+        }
       }
       return null;
     }
@@ -50,7 +54,9 @@ class StudioMediaLibrary {
       var pos = 2;
       while (pos + 4 < bytes.length) {
         if (bytes[pos] != 0xff) return null;
-        while (pos < bytes.length && bytes[pos] == 0xff) pos++;
+        while (pos < bytes.length && bytes[pos] == 0xff) {
+          pos++;
+        }
         if (pos >= bytes.length) return null;
         final marker = bytes[pos++];
         if (marker == 0xd9 || marker == 0xda) break;
@@ -69,12 +75,18 @@ class StudioMediaLibrary {
     }
     if (begins([0x25, 0x50, 0x44, 0x46, 0x2d]) &&
         utf8.decode(bytes.sublist(bytes.length > 1024 ? bytes.length - 1024 : 0),
-          allowMalformed: true).contains('%%EOF')) return 'application/pdf';
+          allowMalformed: true).contains('%%EOF')) {
+      return 'application/pdf';
+    }
     if (begins([73, 68, 51]) ||
-        (bytes[0] == 0xff && (bytes[1] & 0xe0) == 0xe0)) return 'audio/mpeg';
+        (bytes[0] == 0xff && (bytes[1] & 0xe0) == 0xe0)) {
+      return 'audio/mpeg';
+    }
     if (begins([82,73,70,70]) && begins([87,65,86,69], 8) &&
         bytes.length >= 44 && ((bytes[4]) | (bytes[5] << 8) | (bytes[6] << 16) | (bytes[7] << 24)) == bytes.length - 8 &&
-        begins([102,109,116,32], 12)) return 'audio/wav';
+        begins([102,109,116,32], 12)) {
+      return 'audio/wav';
+    }
     // Reject arbitrary files with 'ftyp' at offset 4. Require an MP4
     // compatible brand and a bounded, correctly sized first box.
     if (begins([102,116,121,112], 4) && bytes.length >= 24) {

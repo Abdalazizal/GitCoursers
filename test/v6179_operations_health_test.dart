@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_operations_health.dart';
-import '../lib/features/administration/widgets/foundation_health_group_card.dart';
+import 'package:smart_horizons_academy/core/academy/academy_operations_health.dart';
+import 'package:smart_horizons_academy/features/administration/widgets/foundation_health_group_card.dart';
 void main(){
   test('rejects inconsistent arithmetic and missing groups',(){expect(()=>OperationsHealthGroup.parse({'status':'available','total':2,'attention':1,'unclassified':0,'states':{'failed':1}},['failed']),throwsFormatException);expect(()=>AcademyOperationsHealth.parse({'scope':'institution_operations_health_stored_counts','institutionId':'inst','observedAtMs':1,'groups':{},'partial':false},'inst'),throwsFormatException);});
   testWidgets('unavailable counts are not rendered as zero',(tester)async{await tester.pumpWidget(const MaterialApp(home:Scaffold(body:FoundationHealthGroupCard(name:'المراقبة',group:OperationsHealthGroup('unavailable',null,null,null,{})))));expect(find.text('العدادات غير متاحة'),findsOneWidget);expect(find.text('0'),findsNothing);});

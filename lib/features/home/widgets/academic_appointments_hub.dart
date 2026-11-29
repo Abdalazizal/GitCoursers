@@ -588,9 +588,11 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                   firstDate: DateTime(2000), lastDate: DateTime(2100));
                 if (day == null || !ctx.mounted) return;
                 final time = await horizonShowTimePicker(context: ctx, initialTime: TimeOfDay.fromDateTime(start));
-                if (time != null) update(() { final duration = end.difference(start);
+                if (time != null) {
+                  update(() { final duration = end.difference(start);
                   start = DateTime(day.year, day.month, day.day, time.hour, time.minute);
                   end = start.add(duration); });
+                }
               }, icon: const Icon(Icons.event), label: Text('البداية: ${format(start)}')),
               OutlinedButton.icon(onPressed: () async {
                 final day = await showDatePicker(context: ctx, initialDate: end,

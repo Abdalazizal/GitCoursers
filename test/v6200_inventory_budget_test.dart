@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/administration/recovery_inventory/inventory_budget.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_inventory/inventory_budget.dart';
 void main(){
  final valid={'attempted':128,'chargedBytes':1048576,'skipped':3,'maxAttempts':128,'maxBytes':1073741824};
  test('bounded inventory reports expose skipped count',(){expect(RecoveryInventoryBudget.parse(valid).skipped,3);});

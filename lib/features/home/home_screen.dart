@@ -247,8 +247,10 @@ class _HomeScreenState extends State<HomeScreen> {
       });
       return true;
     } catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('تعذر تحديث فهرس الأقسام، بقي العرض السابق محفوظًا: $error')));
+      }
       return false;
     } finally {
       if (mounted) setState(() => _refreshingSections = false);
@@ -391,16 +393,19 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) => FutureBuilder<List<Map<String, dynamic>>>(
     future: sectionsFuture,
     builder: (context, snapshot) {
-      if (snapshot.hasError) return Scaffold(
+      if (snapshot.hasError) {
+        return Scaffold(
         appBar: AppBar(title: const Text('الأقسام'), actions: [
           IconButton(onPressed: reload, tooltip: 'إعادة المحاولة',
             icon: const Icon(Icons.refresh_rounded))]),
         body: Center(child: Padding(padding: const EdgeInsets.all(24),
           child: SelectableText('تعذر تحميل الأقسام، ويمكن إعادة المحاولة دون حذف البيانات: ${snapshot.error}'))));
+      }
       if (!snapshot.hasData) return const Scaffold(body: Center(child: CircularProgressIndicator()));
       _lastSections = _catalogCache.visible(snapshot.data!);
       final sections = _lastSections;
-      if (sections.isEmpty) return Scaffold(appBar: AppBar(title: const Text('الأكاديمية')),
+      if (sections.isEmpty) {
+        return Scaffold(appBar: AppBar(title: const Text('الأكاديمية')),
         body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Text('لا توجد أقسام ظاهرة؛ قد تكون جميعها مخفية.'),
           const SizedBox(height: 12),
@@ -413,6 +418,7 @@ class _HomeScreenState extends State<HomeScreen> {
             if (mounted) reload();
           }, child: const Text('إدارة الأقسام المخفية')),
         ])));
+      }
       final selected = sections.where((s) => s['id'] == selectedId).firstOrNull ?? sections.first;
       if (!_startupLinkConsumed) {
         _startupLinkConsumed = true;
@@ -494,9 +500,12 @@ class _HomeScreenState extends State<HomeScreen> {
               ? 'جاري تحديث الأقسام' : 'إعادة تحميل الأقسام من التخزين',
             onPressed: _refreshingSections ? null : () async {
               final updated = await reload();
-              if (updated && mounted) ScaffoldMessenger.of(context).showSnackBar(
+              if (updated && mounted) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text('تم تحديث ${_lastSections.length} قسمًا من التخزين المحلي'),
                   duration: const Duration(seconds: 2)));
+              }
             }, icon: _refreshingSections
               ? const SizedBox(width: 19, height: 19,
                   child: CircularProgressIndicator(strokeWidth: 2))
@@ -862,7 +871,9 @@ class _SectionDetailsState extends State<_SectionDetails> {
   List<Map<String, dynamic>> _sectionChildren() {
     final section = widget.section;
     if (identical(section, _childrenSection) &&
-        _childrenSortOrder == viewOptions.sortOrder) return _orderedChildren;
+        _childrenSortOrder == viewOptions.sortOrder) {
+      return _orderedChildren;
+    }
     final raw = section['children'];
     final children = raw is List ? raw.whereType<Map>()
         .where((e) => e['enabled'] != false)

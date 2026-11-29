@@ -24,12 +24,16 @@ class AcademyDomainExtensions {
       if (raw['required'] != null && raw['required'] is! bool) issues.add('field_${i}_invalid_required');
       final min = raw['min']; final max = raw['max'];
       if ((min != null && min is! num) || (max != null && max is! num) ||
-          (min is num && max is num && min > max)) issues.add('field_${i}_invalid_range');
+          (min is num && max is num && min > max)) {
+        issues.add('field_${i}_invalid_range');
+      }
       if (type == 'choice') {
         final options = raw['options'];
         if (options is! List || options.isEmpty || options.length > 100 ||
             options.any((v) => v is! String || v.trim().isEmpty) ||
-            options.toSet().length != options.length) issues.add('field_${i}_invalid_options');
+            options.toSet().length != options.length) {
+          issues.add('field_${i}_invalid_options');
+        }
       }
     }
     return issues;
@@ -52,8 +56,10 @@ class AcademyDomainExtensions {
       if (type == 'text') valid = value is String;
       if (type == 'number') valid = value is num && value.isFinite;
       if (type == 'boolean') valid = value is bool;
-      if (type == 'date') valid = value is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value) &&
+      if (type == 'date') {
+        valid = value is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value) &&
           DateTime.tryParse(value) != null && DateTime.tryParse(value)!.toIso8601String().startsWith(value);
+      }
       if (type == 'choice') valid = field['options'].contains(value);
       if (!valid) { issues.add('$key:invalid_type_or_value'); continue; }
       final size = type == 'text' ? (value as String).length : type == 'number' ? (value as num).toDouble() : null;

@@ -6,6 +6,7 @@ import 'package:hive/hive.dart';
 import 'package:smart_horizons_academy/app/appearance.dart';
 import 'package:smart_horizons_academy/app/widgets/horizon_surfaces.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
+import 'support/widget_hive.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +20,7 @@ void main() {
         return LocalStore.fromBox(await Hive.openBox<String>('v437_visual'));
       }))!;
       final appearance = Appearance(store);
-      await appearance.applyDesign('Graphite Pro');
+      await tester.runAsync(() => appearance.applyDesign('Graphite Pro'));
       expect(appearance.activeDesignName, 'Graphite Pro');
       expect(appearance.mode, ThemeMode.dark);
       expect(appearance.theme(Brightness.dark).scaffoldBackgroundColor,
@@ -35,14 +36,14 @@ void main() {
 
       final restored = Appearance(store);
       expect(restored.activeDesignName, 'Graphite Pro');
-      await restored.update(color: 0xFF2266AA);
+      await tester.runAsync(() => restored.update(color: 0xFF2266AA));
       expect(restored.activeDesignName, isNull,
           reason: 'manual palette edits should not leave a wrong selected preset');
       appearance.dispose();
       restored.dispose();
       await tester.runAsync(store.close);
     } finally {
-      await Hive.close();
+      await closeHiveInWidgetTest(tester);
       if (dir.existsSync()) dir.deleteSync(recursive: true);
     }
   });

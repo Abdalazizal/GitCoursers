@@ -31,10 +31,14 @@ class LearningHallPolicyCloud {
     final data = Map<String, dynamic>.from(response);
     if (data['scope'] != scope || data['courseRevision'] is! int ||
         data['lessonRevision'] is! int || data['settings'] is! Map ||
-        data['courseRevision'] < 0 || data['lessonRevision'] < 0) return null;
+        data['courseRevision'] < 0 || data['lessonRevision'] < 0) {
+      return null;
+    }
     final settings = Map<String, dynamic>.from(data['settings'] as Map);
     if (settings.length != defaults.length ||
-        settings.keys.any((k) => !defaults.containsKey(k))) return null;
+        settings.keys.any((k) => !defaults.containsKey(k))) {
+      return null;
+    }
     for (final key in flags.keys) {
       if (settings[key] is! bool) return null;
     }
@@ -43,12 +47,16 @@ class LearningHallPolicyCloud {
         settings['maxDownloads'] > 50 || settings['offlineDays'] is! int ||
         settings['offlineDays'] < 0 || settings['offlineDays'] > 30 ||
         settings['maxFileMiB'] is! int || settings['maxFileMiB'] < 1 ||
-        settings['maxFileMiB'] > 48) return null;
+        settings['maxFileMiB'] > 48) {
+      return null;
+    }
     if ((settings['allowOffline'] && !settings['allowDownload']) ||
         (!settings['allowDownload'] && settings['maxDownloads'] != 0) ||
         (settings['allowDownload'] && settings['maxDownloads'] == 0) ||
         (!settings['allowOffline'] && settings['offlineDays'] != 0) ||
-        (settings['allowOffline'] && settings['offlineDays'] == 0)) return null;
+        (settings['allowOffline'] && settings['offlineDays'] == 0)) {
+      return null;
+    }
     return {...data, 'settings': settings};
   }
 }

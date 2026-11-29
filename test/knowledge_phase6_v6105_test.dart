@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/knowledge_export.dart';
-import '../lib/core/knowledge/knowledge_studio.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_export.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_studio.dart';
 
 void main() {
   test('plain text includes content and source', () {

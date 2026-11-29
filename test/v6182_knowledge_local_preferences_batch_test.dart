@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import '../lib/core/storage/local_store.dart';
-import '../lib/core/knowledge/knowledge_templates.dart';
+import 'package:smart_horizons_academy/core/storage/local_store.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_templates.dart';
 void main(){
   late Directory dir;
   late LocalStore store;

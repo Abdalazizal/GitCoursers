@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_duration.dart';
-import '../lib/core/academy/academy_track.dart';
-import '../lib/core/academy/academy_course.dart';
-import '../lib/core/academy/academy_lessons.dart';
-import '../lib/core/academy/academy_weeks.dart';
+import 'package:smart_horizons_academy/core/academy/academy_duration.dart';
+import 'package:smart_horizons_academy/core/academy/academy_track.dart';
+import 'package:smart_horizons_academy/core/academy/academy_course.dart';
+import 'package:smart_horizons_academy/core/academy/academy_lessons.dart';
+import 'package:smart_horizons_academy/core/academy/academy_weeks.dart';
 
 void main() {
   final nodes = <Map<String, dynamic>>[

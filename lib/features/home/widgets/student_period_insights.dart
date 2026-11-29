@@ -77,8 +77,10 @@ class _StudentPeriodInsightsState extends State<StudentPeriodInsights> {
       'mode':mode.name,'offset':offset,'kind':kind,'chart':chart,
       'first':custom?.start.toIso8601String(),'last':custom?.end.toIso8601String(),
     }));} catch (_) {
-      if(mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content:Text('تعذر حفظ اختيار الفترة، لم تتغير أي نتائج.')));
+      }
     }
   }
   void _update(void Function() change) {setState(() {change(); selected=null;});_persist();}
@@ -117,8 +119,10 @@ class _StudentPeriodInsightsState extends State<StudentPeriodInsights> {
   }
   Future<void> _copy() async {
     await Clipboard.setData(ClipboardData(text:_report(period)));
-    if(mounted) ScaffoldMessenger.of(context).showSnackBar(
+    if(mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content:Text('تم نسخ تقرير الفترة المحددة')));
+    }
   }
   Future<void> _export() async {
     if(busy)return;
@@ -129,11 +133,15 @@ class _StudentPeriodInsightsState extends State<StudentPeriodInsights> {
         fileName:'student_activity_${period.start.year}_${period.start.month}.txt',
         dialogTitle:'حفظ تقرير الفترة المحددة',bytes:bytes,
         type:FileType.custom,allowedExtensions:['txt']);
-      if(mounted&&destination!=null) ScaffoldMessenger.of(context).showSnackBar(
+      if(mounted&&destination!=null) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content:Text('تم حفظ تقرير الفترة')));
+      }
     }catch(error){
-      if(mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content:Text('تعذر حفظ التقرير: $error')));
+      }
     }finally{if(mounted)setState(()=>busy=false);}
   }
   Future<void> _details(DashboardPeriodBucket bucket) async {
@@ -307,7 +315,11 @@ class _PeriodLinePainter extends CustomPainter {
     for(var i=0;i<values.length;i++) {
       final x=pad+(values.length==1?w/2:w*i/(values.length-1));
       final y=pad+h*(1-values[i]/max);
-      if(i==0)path.moveTo(x,y);else path.lineTo(x,y);
+      if(i==0) {
+        path.moveTo(x,y);
+      } else {
+        path.lineTo(x,y);
+      }
     }
     canvas.drawPath(path,Paint()..color=color..strokeWidth=2.8
       ..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round

@@ -184,16 +184,22 @@ class _StudentCustomizationStudioState extends State<StudentCustomizationStudio>
             FilledButton(onPressed: () => Navigator.pop(dialogContext, true),
               child: const Text('تطبيق على المسودة')),
           ]));
-      if (confirm == true && mounted) _update(() {
+      if (confirm == true && mounted) {
+        _update(() {
         _draft = imported.layout;
         _visual = imported.visual;
       });
+      }
     } on FormatException catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('تعذر الاستيراد: ${error.message}')));
+      }
     } catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('تعذر قراءة ملف التخصيص: $error')));
+      }
     } finally { controller.dispose(); }
   }
 
@@ -462,8 +468,10 @@ class _StudentCustomizationStudioState extends State<StudentCustomizationStudio>
       AcademySelectField<int>(label: 'عدد الأنشطة الأخيرة',
         icon: Icons.history_rounded, value: _visual.activityLimit,
         options: {for (final n in [3, 5, 10, 20, 30]) n: '$n أنشطة'},
-        onChanged: (n) { if (n != null) _update(() =>
-          _visual = _visual.copyWith(activityLimit: n)); }),
+        onChanged: (n) { if (n != null) {
+          _update(() =>
+          _visual = _visual.copyWith(activityLimit: n));
+        } }),
       const SizedBox(height: 12),
       SwitchListTile(contentPadding: EdgeInsets.zero,
         title: const Text('الرسوم البيانية واتجاهات التعلم'),

@@ -98,7 +98,9 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen> with Widgets
     if(!visible)return;
     final previous=presenceSession;
     setState((){_clearPresence();presenceEnabled=enabled;presenceSession=enabled?KnowledgeShareEditReceipt.newOperationId():null;});
-    if(enabled)await _pulsePresence();else if(!presenceBusy)await _leavePresence(previous);
+    if(enabled) {
+      await _pulsePresence();
+    } else if(!presenceBusy){await _leavePresence(previous);}
   }
   Future<void> _receiptHistory()async{
     if(!visible||busy||!base.canEdit)return;
@@ -166,7 +168,8 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen> with Widgets
     final store=widget.client.store;if(store==null){setState(()=>localStatus='التخزين المحلي غير متاح.');return;}
     final vault=LocalShareDraftVault(store,widget.client.uid);saveTimer?.cancel();checkpointTimer?.cancel();localTimer?.cancel();setState((){busy=true;auto=false;_stopCheckpoint();_stopLocal();});
     try{final before=await widget.client.poll(widget.id,base);if(!active||!foreground)return;if(!before.canEdit){setState(()=>_apply(before));return;}
-      final existing=vault.read(widget.id,()=>active&&foreground);if(dirty&&existing!=null){final ok=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('مراجعة المسودة المحلية'),content:const Text('استعادة نسخة محفوظة قد تستبدل التعديلات الحالية في المحرر. تابع فقط بعد حفظ التعديلات التي تريد الاحتفاظ بها.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إلغاء')),FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('متابعة'))]));if(ok!=true||!active||!foreground)return;}
+      final existing=vault.read(widget.id,()=>active&&foreground);if(dirty&&existing!=null){if(!mounted)return;final ok=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('مراجعة المسودة المحلية'),content:const Text('استعادة نسخة محفوظة قد تستبدل التعديلات الحالية في المحرر. تابع فقط بعد حفظ التعديلات التي تريد الاحتفاظ بها.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إلغاء')),FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('متابعة'))]));if(ok!=true||!active||!foreground)return;}
+      if (!mounted) return;
       final opened=await showDialog<LocalShareDraftSession>(context:context,barrierDismissible:false,builder:(_)=>KnowledgeAccountFence(account:widget.client.uid,child:LocalShareDraftDialog(vault:vault,share:widget.id,guard:()=>active&&foreground,existing:existing)));
       if(!active||!foreground||opened==null)return;final latest=await widget.client.poll(widget.id,before);if(!active||!foreground)return;if(!latest.canEdit){setState(()=>_apply(latest));return;}
       final snapshot=opened.snapshot;if(snapshot!=null){final original=snapshot.restoreBase(latest);setState((){_apply(original);applying=true;title.text=snapshot.title;body.text=snapshot.markdown;applying=false;_observedTitle=title.text;_observedBody=body.text;remote=latest.revision==original.revision?null:latest;conflict=remote!=null;status=conflict?'استُعيدت مسودة محلية قديمة؛ حل التعارض قبل النشر.':'استُعيدت المسودة المحلية؛ لم تنشر.';});}else if(latest.revision!=base.revision){if(dirty){setState((){remote=latest;conflict=true;});}else{setState(()=>_apply(latest));}}
@@ -354,6 +357,7 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen> with Widgets
       if(!current.canEdit){setState((){_apply(current);status='تغيرت الصلاحية؛ القراءة فقط.';});return;}
       setState((){busy=false;remote=current;mergePreview=null;mergeApproval=null;mergeObservedRevision=null;});
       final request=KnowledgeShareResolutionRequest(id:widget.id,base:sentBase,current:current,title:sentTitle,markdown:sentBody);
+      if (!mounted) return;
       final saved=await showDialog<KnowledgeSharedRevision>(context:context,barrierDismissible:false,builder:(_)=>KnowledgeAccountFence(account:widget.client.uid,child:ShareResolutionDialog(client:widget.client,request:request,guard:()=>active&&foreground&&resolving)));
       if(!active)return;
       _loadPending();
@@ -387,6 +391,7 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen> with Widgets
         }else{status=r.sequence==0?'لا يوجد إيصال حفظ سابق.':'آخر إيصال: ${r.sequence} • مراجعة ${r.resultRevision} • الحالية ${latest.revision}';}
       });
       if(expected!=null&&r.operationId!=expected&&active){
+        if (!mounted) return;
         final ok=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('متابعة المراجعة اليدوية؟'),content:const Text('لا يمكن تأكيد نتيجة الطلب المعلق. يمكنك إنهاء الانتظار ومراجعة النسخة الحالية يدويًا؛ قد تكون الكتابة وصلت إلى الخادم لاحقًا.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('انتظار')),FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('مراجعة يدوية'))]));
         if(active&&ok==true){await widget.client.pending.clear(widget.id,expected,()=>active&&foreground);if(active)setState(()=>pendingOperation=null);}
       }

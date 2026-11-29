@@ -34,7 +34,9 @@ class AcademyLessonAssetsCloud {
         .every((equal) => equal);
     if (at(0, [37,80,68,70,45]) &&
         latin1.decode(bytes.sublist(bytes.length > 1024 ? bytes.length - 1024 : 0))
-          .contains('%%EOF')) return 'application/pdf';
+          .contains('%%EOF')) {
+      return 'application/pdf';
+    }
     if (at(0, [137,80,78,71,13,10,26,10]) && at(12, [73,72,68,82])) {
       return 'image/png';
     }
@@ -50,7 +52,9 @@ class AcademyLessonAssetsCloud {
 
   static String? mimeFor(String filename, Uint8List bytes) {
     if (filename.length > 100 || filename.trim() != filename ||
-        filename.contains('..') || !_name.hasMatch(filename)) return null;
+        filename.contains('..') || !_name.hasMatch(filename)) {
+      return null;
+    }
     final mime = extensions[filename.split('.').last.toLowerCase()];
     return mime != null && detect(bytes) == mime ? mime : null;
   }
@@ -62,7 +66,9 @@ class AcademyLessonAssetsCloud {
 
   static String storagePath(String institutionId, String lessonId, String assetId) {
     if (!_institution.hasMatch(institutionId) || !_lesson.hasMatch(lessonId) ||
-        !_id.hasMatch(assetId)) throw const FormatException('معرف المرفق غير صالح');
+        !_id.hasMatch(assetId)) {
+      throw const FormatException('معرف المرفق غير صالح');
+    }
     return 'academy_lesson_assets/$institutionId/$lessonId/$assetId';
   }
 
@@ -73,14 +79,18 @@ class AcademyLessonAssetsCloud {
         data['institutionId'] != institutionId || data['lessonId'] != lessonId ||
         data['filename'] is! String || data['mimeType'] is! String ||
         data['sizeBytes'] is! int || data['sha256'] is! String ||
-        !_hash.hasMatch(data['sha256'] as String)) return null;
+        !_hash.hasMatch(data['sha256'] as String)) {
+      return null;
+    }
     final filename = data['filename'] as String;
     final mime = extensions[filename.split('.').last.toLowerCase()];
     if (!_name.hasMatch(filename) || filename.length > 100 ||
         filename.contains('..') || mime != data['mimeType'] ||
         (data['sizeBytes'] as int) < 12 || (data['sizeBytes'] as int) > maxBytes ||
         !const {'reserved','submitted','published','rejected','revoked'}
-          .contains(data['status'])) return null;
+          .contains(data['status'])) {
+      return null;
+    }
     if (!staff && data['status'] != 'published') return null;
     return {...data, 'assetId': id};
   }

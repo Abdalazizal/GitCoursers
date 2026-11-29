@@ -19,7 +19,9 @@ class DocumentOutline {
       final match = fence.firstMatch(line);
       if (delimiter != null) {
         if (match != null && match.group(1)!.startsWith(delimiter) &&
-            match.group(2)!.trim().isEmpty) delimiter = null;
+            match.group(2)!.trim().isEmpty) {
+          delimiter = null;
+        }
       } else if (line.trim() == r'$$') {
         formula = !formula;
       } else if (!formula && match != null) {

@@ -32,7 +32,9 @@ class LearningHallOfflineMedia {
     var removed = 0;
     await for (final entity in temp.list(followLinks: false)) {
       if (entity is! File || !entity.uri.pathSegments.last.startsWith('lh_') ||
-          !entity.path.endsWith('.mp4')) continue;
+          !entity.path.endsWith('.mp4')) {
+        continue;
+      }
       final stat = await entity.stat();
       if (DateTime.now().difference(stat.modified) > const Duration(minutes: 5)) {
         await entity.delete();
@@ -57,7 +59,9 @@ class LearningHallOfflineMedia {
         final count = ByteData.sublistView(Uint8List.fromList(header), 0, 4)
             .getUint32(0, Endian.big);
         if (count == 0 || count > 1024 * 1024 ||
-            total + count > maxItemBytes) throw const FormatException('invalid_frame');
+            total + count > maxItemBytes) {
+          throw const FormatException('invalid_frame');
+        }
         final data = await handle.read(count);
         if (data.length != count) throw const FormatException('truncated_frame');
         final plain = await _cipher.decrypt(SecretBox(data,
@@ -97,8 +101,9 @@ class LearningHallOfflineMedia {
         if (header.length != 32) throw const FormatException('truncated_frame');
         final count = ByteData.sublistView(Uint8List.fromList(header), 0, 4)
             .getUint32(0, Endian.big);
-        if (count == 0 || count > 1024 * 1024 || offset + count > maxItemBytes)
+        if (count == 0 || count > 1024 * 1024 || offset + count > maxItemBytes) {
           throw const FormatException('invalid_frame');
+        }
         final ciphertext = await handle.read(count);
         if (ciphertext.length != count) throw const FormatException('truncated_frame');
         final plain = await _cipher.decrypt(SecretBox(ciphertext,
@@ -193,8 +198,10 @@ class LearningHallOfflineMedia {
         } catch (_) { /* restart if metadata is malformed */ }
       }
       if (offset > maxItemBytes) { offset = 0; etag = null; }
-      if (offset == 0) await cancelPartial(uid: uid, lessonId: lessonId,
+      if (offset == 0) {
+        await cancelPartial(uid: uid, lessonId: lessonId,
         sourceVersion: sourceVersion);
+      }
       http.StreamedResponse response;
       var resumed = false;
       if (offset > 0 && etag != null) {
@@ -273,8 +280,10 @@ class LearningHallOfflineMedia {
       finished = true;
       await enforceQuota(uid: uid, protectId: id);
     } finally {
-      if (finished) await cancelPartial(uid: uid, lessonId: lessonId,
+      if (finished) {
+        await cancelPartial(uid: uid, lessonId: lessonId,
         sourceVersion: sourceVersion);
+      }
       // Network interruptions retain only encrypted authenticated frames.
     }
   }
@@ -341,7 +350,7 @@ class LearningHallOfflineMedia {
       try {
         final row = jsonDecode(await entity.readAsString()) as Map<String, dynamic>;
         if (row['uid'] != uid) continue;
-        final data = File(entity.path.substring(0, entity.path.length - 5) + '.enc');
+        final data = File('${entity.path.substring(0, entity.path.length - 5)}.enc');
         if (!await data.exists()) continue;
         final stat = await data.stat();
         items.add((file: data, meta: entity, bytes: stat.size, modified: stat.modified));

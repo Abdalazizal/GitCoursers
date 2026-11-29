@@ -47,7 +47,9 @@ class StudioTemplateCollections {
     final existing = HomeDynamicCards.groups(current).toSet();
     if (existing.contains(group)) {
       var index = 2;
-      while (existing.contains('$group ($index)')) index++;
+      while (existing.contains('$group ($index)')) {
+        index++;
+      }
       final suffix = ' ($index)';
       if (group.length + suffix.length > 32) {
         group = group.substring(0, 32 - suffix.length);

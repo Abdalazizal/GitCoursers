@@ -38,7 +38,9 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
     _readTimer=Timer.periodic(const Duration(seconds:75),(_){
       if(mounted&&_autoSync&&!_busy&&!_dirty&&
           WidgetsBinding.instance.lifecycleState==AppLifecycleState.resumed&&
-          (ModalRoute.of(context)?.isCurrent??false))_read();
+          (ModalRoute.of(context)?.isCurrent??false)) {
+        _read();
+      }
     });
     _read();
   }

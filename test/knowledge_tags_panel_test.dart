@@ -5,19 +5,17 @@ import 'package:hive/hive.dart';
 import 'package:smart_horizons_academy/core/knowledge/knowledge_studio.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
 import 'package:smart_horizons_academy/features/knowledge/knowledge_studio_screen.dart';
+import 'support/widget_hive.dart';
 
 void main() {
   late Directory dir;
   final at = DateTime.utc(2026, 11, 14, 10);
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('tags_panel_');
+    dir = WidgetHive.tempDir('tags_panel_');
   });
 
-  tearDown(() async {
-    await Hive.close();
-    if (dir.existsSync()) dir.deleteSync(recursive: true);
-  });
+  WidgetHive.register(); // closes Hive outside the fake-async zone
 
   Future<LocalStore> openStore(WidgetTester tester) async {
     return (await tester.runAsync(() async {
@@ -49,7 +47,7 @@ void main() {
         sourceRef: 'مصدر', folder: 'علوم', tags: ['فيزياء', 'علوم'], now: at);
     final b = KnowledgeStudio.create(id: 'n2', title: 'ب', markdown: 'y',
         sourceRef: 'مصدر', folder: 'علوم', tags: ['فيزياء'], now: at);
-    await store.writeRecords(KnowledgeStudio.key, [a, b]);
+    await tester.runAsync(() => store.writeRecords(KnowledgeStudio.key, [a, b]));
 
     await tester.pumpWidget(MaterialApp(
         home: KnowledgeStudioScreen(store: store, initialTab: 4)));

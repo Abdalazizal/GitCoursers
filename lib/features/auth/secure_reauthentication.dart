@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 Future<bool> confirmAccountPassword(BuildContext context) async {
   final user = FirebaseAuth.instance.currentUser;
   if (user == null || user.email == null ||
-      !user.providerData.any((p) => p.providerId == 'password')) return false;
+      !user.providerData.any((p) => p.providerId == 'password')) {
+    return false;
+  }
   String password = '';
   final accepted = await showDialog<bool>(context: context, builder: (ctx) =>
     AlertDialog(title: const Text('تأكيد هويتك'), content: TextField(

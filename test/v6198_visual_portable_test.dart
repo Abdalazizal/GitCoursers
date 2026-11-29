@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/app/institution_visual_options.dart';
-import '../lib/app/institution_visual_profile.dart';
-import '../lib/app/institution_visual_portable.dart';
-import '../lib/app/institution_visual_prune_plan.dart';
+import 'package:smart_horizons_academy/app/institution_visual_options.dart';
+import 'package:smart_horizons_academy/app/institution_visual_profile.dart';
+import 'package:smart_horizons_academy/app/institution_visual_portable.dart';
+import 'package:smart_horizons_academy/app/institution_visual_prune_plan.dart';
 const profile=InstitutionVisualProfile('snow',InstitutionVisualOptions(palette:'jade',spacing:'compact',radius:23));
 void main(){
   test('portable profile roundtrip preserves visual settings',(){expect(InstitutionVisualPortable.decode(InstitutionVisualPortable.encode(profile)).fingerprint,profile.fingerprint);});

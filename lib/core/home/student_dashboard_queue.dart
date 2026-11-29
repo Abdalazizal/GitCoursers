@@ -12,9 +12,13 @@ class StudentDashboardQueue {
       final date = StudyPlan.parseDateOnly(task['date']);
       if (date == null) { invalid++; continue; }
       final days = date.difference(today).inDays;
-      if (days < 0) overdue++;
-      else if (days == 0) todayCount++;
-      else upcoming++;
+      if (days < 0) {
+        overdue++;
+      } else if (days == 0) {
+        todayCount++;
+      } else {
+        upcoming++;
+      }
     }
     return {'overdue': overdue, 'today': todayCount, 'upcoming': upcoming,
       'invalid': invalid, 'done': done};
@@ -74,7 +78,9 @@ class StudentDashboardQueue {
     for (final original in tasks) {
       if (original['done'] == true) continue;
       if (priority != 'all' && original['priority'] != priority &&
-          !(priority == 'normal' && original['priority'] == null)) continue;
+          !(priority == 'normal' && original['priority'] == null)) {
+        continue;
+      }
       final date = StudyPlan.parseDateOnly(original['date']);
       if (date == null) continue; // Corrupt records belong in the health warning.
       final days = date.difference(today).inDays;
@@ -83,7 +89,9 @@ class StudentDashboardQueue {
       if (scope == 'week' && (days < 0 || days > 7)) continue;
       if (scope == 'actionable' && days > 7) continue;
       if (query.isNotEmpty && !'${original['title'] ?? ''} ${original['notes'] ?? ''}'
-          .toLowerCase().contains(query)) continue;
+          .toLowerCase().contains(query)) {
+        continue;
+      }
       selected.add({...original});
     }
     const priorities = {'urgent': 0, 'high': 1, 'normal': 2, 'low': 3};

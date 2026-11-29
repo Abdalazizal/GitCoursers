@@ -7,8 +7,9 @@ class LessonReading {
       String id, List<Map<String, dynamic>> nodes) {
     final row =
         nodes.where((n) => n['id'] == id && n['type'] == 'lesson').firstOrNull;
-    if (row == null || !AcademyCurriculum.isVisible(id, nodes))
+    if (row == null || !AcademyCurriculum.isVisible(id, nodes)) {
       throw StateError('الدرس غير متاح: حُذف أو سُحب من النشر أو أُرشف');
+    }
     return row;
   }
 
@@ -26,7 +27,9 @@ class LessonReading {
     for (final r in records) {
       final id = r['id'];
       if (id is! String || id.trim().isEmpty || id.length > 120 ||
-          !ids.add(id)) issues.add('معرف قراءة مكرر أو غير صالح');
+          !ids.add(id)) {
+        issues.add('معرف قراءة مكرر أو غير صالح');
+      }
       if (r['paragraph'] is! int || (r['paragraph'] as int) < 0) {
         issues.add('موضع قراءة غير صالح');
       }

@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/security/session_request_fence.dart';
+import 'package:smart_horizons_academy/core/security/session_request_fence.dart';
 void main(){
   final at=DateTime.utc(2026,11,26);
   SessionRequestIdentity identity({String uid='u',String role='student',String inst='i',DateTime? time})=>SessionRequestIdentity(uid,time??at,{'role':role,'institutionId':inst,'email_verified':true});

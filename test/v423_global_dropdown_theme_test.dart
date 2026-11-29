@@ -5,6 +5,7 @@ import 'package:hive/hive.dart';
 import 'package:smart_horizons_academy/app/appearance.dart';
 import 'package:smart_horizons_academy/app/widgets/academy_select_field.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
+import 'support/widget_hive.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -44,7 +45,7 @@ void main() {
       appearance.dispose();
       await tester.runAsync(store.close);
     } finally {
-      await Hive.close();
+      await closeHiveInWidgetTest(tester);
       if (dir.existsSync()) dir.deleteSync(recursive: true);
     }
   });

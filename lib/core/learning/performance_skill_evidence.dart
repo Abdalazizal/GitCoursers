@@ -21,7 +21,9 @@ class PerformanceSkillEvidence {
     final seenAttempts = <String>{};
     for (final attempt in attempts) {
       if (attempt['grading'] != 'objective_auto' ||
-          !_inWindow(attempt['completedAt'], start, end)) continue;
+          !_inWindow(attempt['completedAt'], start, end)) {
+        continue;
+      }
       if (track != 'all' && attempt['trackId']?.toString() != track) continue;
       // The attempt evidence does not store a trustworthy subject per question.
       // Do not attribute a question to the selected subject by guessing.
@@ -57,8 +59,11 @@ class PerformanceSkillEvidence {
         });
         (s['events'] as List<Map<String, dynamic>>).add({'at': at, 'correct': correct});
         s['answers'] = (s['answers'] as int) + 1;
-        if (correct) s['correct'] = (s['correct'] as int) + 1;
-        else s['incorrect'] = (s['incorrect'] as int) + 1;
+        if (correct) {
+          s['correct'] = (s['correct'] as int) + 1;
+        } else {
+          s['incorrect'] = (s['incorrect'] as int) + 1;
+        }
       }
     }
     final skillRows = skills.values.map((s) {

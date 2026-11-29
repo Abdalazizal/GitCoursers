@@ -75,8 +75,10 @@ class KnowledgeStudioScreen extends StatefulWidget {
 }
 class _KnowledgeAccountGateState extends State<KnowledgeStudioScreen> {
   @override Widget build(BuildContext context) {
-    if (Firebase.apps.isEmpty) return _KnowledgeAccountScreen(key: const ValueKey('offline'), store: widget.store,
+    if (Firebase.apps.isEmpty) {
+      return _KnowledgeAccountScreen(key: const ValueKey('offline'), store: widget.store,
       initialTab: widget.initialTab, initialQuery: widget.initialQuery);
+    }
     return StreamBuilder<User?>(
     stream: FirebaseAuth.instance.authStateChanges(),
     builder: (context, snapshot) {
@@ -235,10 +237,12 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     try {
       await widget.store.writeRecordsBatch({KnowledgeSearch.savedKey: next},
         expectedRaw: {KnowledgeSearch.savedKey: savedSearchesRaw}, guardAccount: true, expectedAccount: openedAccount, stillValid:()=>sameAccount);
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         savedSearches = next;
         savedSearchesRaw = widget.store.read(KnowledgeSearch.savedKey);
       });
+      }
       return true;
     } catch (e) {
       _notify('تعذر حفظ البحوث؛ البيانات السابقة محفوظة: $e');
@@ -323,6 +327,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     } on FormatException catch (e) { _notify(e.message); return; }
     final saved = await _saveSavedSearches(next);
     if (saved && mounted) {
+      if (!context.mounted) return;
       Navigator.of(dialogContext).pop();
       _notify('حُفظ البحث «${name.trim()}»');
     }
@@ -372,10 +377,12 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     try {
       await widget.store.writeRecordsBatch({FolderViews.key: next},
         expectedRaw: {FolderViews.key: folderViewsRaw}, guardAccount: true, expectedAccount: openedAccount, stillValid:()=>sameAccount);
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         folderViews = next;
         folderViewsRaw = widget.store.read(FolderViews.key);
       });
+      }
       return true;
     } catch (e) {
       _notify('تعذر حفظ تخصيص المجلد؛ البيانات السابقة محفوظة: $e');
@@ -412,10 +419,12 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     try {
       await widget.store.writeRecordsBatch({CodeSnippetMeta.key: next},
         expectedRaw: {CodeSnippetMeta.key: snippetMetaRaw}, guardAccount: true, expectedAccount: openedAccount, stillValid:()=>sameAccount);
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         snippetMeta = next;
         snippetMetaRaw = widget.store.read(CodeSnippetMeta.key);
       });
+      }
       return true;
     } catch (e) {
       _notify('تعذر حفظ أولوية المقتطف؛ البيانات السابقة محفوظة: $e');
@@ -434,10 +443,12 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     try {
       await widget.store.writeRecordsBatch({KnowledgeTemplates.key: next},
         expectedRaw: {KnowledgeTemplates.key: templateRaw}, guardAccount: true, expectedAccount: openedAccount, stillValid:()=>sameAccount);
-      if (sameAccount) setState(() {
+      if (sameAccount) {
+        setState(() {
         templates = next;
         templateRaw = widget.store.read(KnowledgeTemplates.key);
       });
+      }
       return sameAccount;
     } catch (e) {
       if(sameAccount)_notify('تعذر حفظ القالب؛ أعد تحميل البيانات: $e');
@@ -638,6 +649,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     if (yes != true || !mounted) return;
     final saved = await _save(preview.docs);
     if (saved && mounted) {
+      if (!context.mounted) return;
       Navigator.of(dialogContext).pop();
       _notify('دُمج الوسم في ${preview.changed} ملخص');
     }
@@ -1031,6 +1043,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     if (saved && mounted) {
       if (folderViews.isNotEmpty) await _saveFolderViews(FolderViews.renamePaths(folderViews, from, to));
       if (!mounted) return;
+      if (!context.mounted) return;
       Navigator.of(dialogContext).pop();
       _notify('أُعيدت التسمية لـ ${preview.changed} ملخص');
     }
@@ -1601,9 +1614,11 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       content: Text(next ? 'سيختفي من القائمة النشطة وتظل كل إصداراته محفوظة.' : 'سيعود إلى القائمة النشطة.'),
       actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
         FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(next ? 'أرشفة' : 'استعادة'))]));
-    if (accepted == true && mounted) await _save([for (final e in records)
+    if (accepted == true && mounted) {
+      await _save([for (final e in records)
       if (e['id'] == row['id']) {...e, 'archived': next,
         'updatedAt': DateTime.now().toUtc().toIso8601String()} else e]);
+    }
   }
 
   /// Offers only the transitions the lifecycle allows, then applies the chosen one.
@@ -1666,6 +1681,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       final bytes=await readBoundedFile(file.readStream!,size:file.size,maxBytes:TemplatePack.maxBytes,active:active);
       if(!active())return;
       final pack=TemplatePack.parse(bytes);
+      if (!mounted) return;
       final plan=await horizonShowDialog<TemplateImportPlan>(context:context,builder:(_)=>KnowledgeAccountFence(account:openedAccount,child:TemplatePackImportDialog(pack:pack,local:List.of(templates))));
       if(plan==null||!sameAccount||templateRaw!=expected||widget.store.read(KnowledgeTemplates.key)!=expected)return;
       if(await _saveTemplates(plan.next)&&sameAccount)_notify('أضيف ${plan.added} قالبًا دون استبدال');
@@ -2010,6 +2026,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         String role = 'read';
         int? editDays;
         try {
+          if (!mounted) return;
           final ok = await horizonShowDialog<bool>(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(
             title: const Text('مشاركة نسخة مستقلة'), content: SizedBox(width: 440, child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
               const Text('تُشارك العنوان والمحتوى فقط مع معرف حساب محدد. لا تتزامن النسخة مع الأصل المحلي.'),
@@ -2028,6 +2045,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       if (!same()) return;
       final initial = await client.read(choice);
       if (!same()) return;
+      if (!mounted) return;
       final action = await Navigator.of(context).push<String>(MaterialPageRoute(builder: (_) =>
         KnowledgeSharedEditorScreen(client: client, id: choice, initial: initial)));
       if (!same() || action == null) return;
@@ -2039,6 +2057,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           return;
         }
         if (action == 'role') {
+          if (!mounted) return;
           final role = await horizonShowDialog<String>(context: context, builder: (ctx) => SimpleDialog(
             title: const Text('صلاحية المستلم'), children: [
               Text('الصلاحية الحالية: ${row['role'] == 'edit' ? 'قراءة وتعديل' : 'قراءة فقط'}'),
@@ -2054,12 +2073,14 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           final result = await api.sessionCallable('knowledgeShareHistory').call({'id': choice});
           if (!same()) return;
           final items = (result.data as Map)['items'] as List;
+          if (!mounted) return;
           final selected = await horizonShowDialog<int>(context: context, builder: (ctx) => AlertDialog(
             title: const Text('سجل المساهمات'), content: SizedBox(width: 420, child: ListView(shrinkWrap: true, children: [
               for (final item in items) ListTile(title: Text('مراجعة ${item['revision']} — ${item['title']}'), subtitle: Text('${item['lastEditor']}'), onTap: () => Navigator.pop(ctx, item['revision'] as int)),
             ])), actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إغلاق'))]));
           if (!same() || selected == null) return;
           final item = items.firstWhere((v) => v['revision'] == selected) as Map;
+          if (!mounted) return;
           final restore = await horizonShowDialog<bool>(context: context, builder: (ctx) => AlertDialog(
             title: Text('${item['title']}'), content: SizedBox(width: 480, child: SingleChildScrollView(child: SelectableText('${item['markdown']}'))),
             actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إغلاق')),
@@ -2067,6 +2088,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           if (!same() || restore != true) return;
           final plan=await client.previewRestore(choice,row['revision'] as int,selected);
           if(!same())return;
+          if (!mounted) return;
           final approved=await horizonShowDialog<bool>(context:context,builder:(_)=>KnowledgeAccountFence(account:uid,child:ShareRestoreDialog(plan:plan)));
           if(!same()||approved!=true)return;
           final restored=await client.commitRestore(choice,plan,guard:same);
@@ -2074,6 +2096,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           return;
         }
         if (action == 'revoke') {
+          if (!mounted) return;
           final confirmed = await horizonShowDialog<bool>(context: context, builder: (ctx) => AlertDialog(
             title: const Text('إلغاء المشاركة؟'), content: const Text('سيُمنع المستلم من فتح هذه المشاركة مجددًا.'),
             actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
@@ -2097,6 +2120,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       final page = result.data as Map;
       final input = TextEditingController();
       try {
+        if (!mounted) return;
         final action = await horizonShowDialog<String>(context: context, builder: (ctx) => AlertDialog(
           title: const Text('إدارة التعليقات'),
           content: SizedBox(width: 480, child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -2110,6 +2134,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         if (action == 'next') { cursor = page['next'] as String; continue; }
         if (action == 'send' && input.text.trim().isNotEmpty) await api.sessionCallable('knowledgeAddShareComment').call({'id': id, 'text': input.text});
         if (action.startsWith('delete:')) {
+          if (!mounted) return;
           final confirmed = await horizonShowDialog<bool>(context: context, builder: (ctx) => AlertDialog(title: const Text('حذف التعليق؟'), actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')), FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حذف'))]));
           if (same() && confirmed == true) await api.sessionCallable('knowledgeDeleteShareComment').call({'id': id, 'commentId': action.substring(7)});
         }
@@ -2132,6 +2157,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       final response = await api.sessionCallable('knowledgeReadPreferences').call();
       if (!same()) return;
       final remote = response.data as Map;
+      if (!mounted) return;
       final choice = await horizonShowDialog<String>(context: context, builder: (ctx) => AlertDialog(
         title: const Text('القوالب والإعدادات السحابية'),
         content: Text('المراجعة ${remote['revision']} — رفع القوالب المحلية يستبدل النسخة السحابية. الاستعادة تضيف القوالب الجديدة فقط وتحافظ على المحلية.'),
@@ -2144,6 +2170,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           FilledButton(onPressed: () => Navigator.pop(ctx, 'merge'), child: const Text('معاينة دمج آمن'))]));
       if (!same() || choice == null || widget.store.read(KnowledgeTemplates.key) != expected || widget.store.read(KnowledgeTemplates.viewKey) != view) return;
       if (choice == 'sync') {
+        if (!mounted) return;
         await Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => KnowledgePreferencesSyncScreen(store: widget.store, uid: uid)));
         if (same()) setState(_loadTemplates);
         return;
@@ -2152,6 +2179,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         final result = await api.sessionCallable('knowledgeListPreferencesHistory').call();
         if (!same()) return;
         final items = (result.data as Map)['items'] as List;
+        if (!mounted) return;
         final selected = await horizonShowDialog<int>(context: context, builder: (ctx) => AlertDialog(
           title: const Text('استعادة نسخة القوالب السحابية'),
           content: SizedBox(width: 400, child: ListView(shrinkWrap: true, children: [
@@ -2160,6 +2188,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
             for (final item in items) ListTile(title: Text('المراجعة ${item['revision']}'), subtitle: Text('عدد القوالب: ${item['count']}'), onTap: () => Navigator.pop(ctx, item['revision'] as int)),
           ])), actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء'))]));
         if (!same() || selected == null) return;
+        if (!mounted) return;
         final confirm = await horizonShowDialog<bool>(context: context, builder: (ctx) => AlertDialog(title: const Text('تأكيد الاستعادة'), content: Text('استعادة المراجعة $selected؟'), actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')), FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('استعادة'))]));
         if (!same() || confirm != true) return;
         await api.sessionCallable('knowledgeRestorePreferencesHistory').call({'revision': selected, 'expectedRevision': remote['revision']});
@@ -2169,6 +2198,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         if (!same()) return;
         final plan = preview.data as Map;
         final conflicts = plan['conflicts'] as List;
+        if (!mounted) return;
         final approve = await horizonShowDialog<bool>(context: context, builder: (ctx) => AlertDialog(
           title: const Text('معاينة دمج القوالب دون حذف'),
           content: SizedBox(width: 440, child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -2223,6 +2253,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         'changed': local.keys.where((k) => other.containsKey(k) && local[k] != other[k]).length,
         'identical': local.keys.where((k) => other.containsKey(k) && local[k] == other[k]).length};
       if (raw != expected) return;
+      if (!mounted) return;
       final choice = await horizonShowDialog<String>(context: context, builder: (ctx) => AlertDialog(
         title: const Text('النسخة السحابية الخاصة'),
         content: Text('الإصدار السحابي: $revision\nعدد الملخصات السحابية: ${remote['count']}\n'
@@ -2244,6 +2275,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       if (utf8.encode(payload).length > 700000) { _notify('النسخة تتجاوز الحد السحابي'); return; }
       if (choice == 'merge') { await _resolveDocuments(functions, payload, revision, expected, remoteDocs); return; }
       if (choice == 'upload' && (diff['remoteOnly'] != 0 || diff['changed'] != 0)) {
+        if (!mounted) return;
         final confirmed = await horizonShowDialog<bool>(context: context, builder: (ctx) => AlertDialog(
           title: const Text('تأكيد استبدال النسخة السحابية'),
           content: const Text('توجد ملخصات مختلفة أو موجودة في السحابة فقط. سيُحفظ الإصدار السابق في السجل المحدود بعشر مراجعات. هل تريد المتابعة؟'),
@@ -2267,6 +2299,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     final result = await functions.sessionCallable('knowledgeListPrivateHistory').call();
     final items = (result.data as Map)['items'] as List;
     if (!sameAccount) return;
+    if (!mounted) return;
     final revision = await horizonShowDialog<int>(context: context, builder: (ctx) => AlertDialog(
       title: const Text('سجل النسخ السحابية'),
       content: SizedBox(width: 420, child: items.isEmpty ? const Text('لا توجد نسخ سابقة بعد') : ListView(shrinkWrap: true, children: [
@@ -2296,6 +2329,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       final plan = KnowledgeDocumentResolution.parse(Map<String,dynamic>.from(response.data as Map), expected: revision,
         local: KnowledgeStudio.readJson(payload), remote: remoteDocs);
       if (plan.copies.keys.any((id) => drafts.any((d) => d['id'] == KnowledgeEditorDrafts.forDocument(id)))) { _notify('توجد مسودة محلية لمستند متعارض؛ احفظها أو عالجها قبل المزامنة.'); return; }
+      if (!mounted) return;
       final yes = await horizonShowDialog<bool>(context: context, builder: (_) => DocumentSyncPreview(plan: plan, account: openedAccount!));
       if (!sameAccount || yes != true || widget.store.read(KnowledgeStudio.key) != expected || widget.store.read(KnowledgeEditorDrafts.key) != draftsRaw) return;
       final result = await functions.sessionCallable('knowledgeCommitPrivateResolution').call({...input, 'token': plan.token});

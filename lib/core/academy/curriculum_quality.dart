@@ -70,7 +70,9 @@ class CurriculumQuality {
     final totals = <String, List<int>>{};
     for (final lesson in nodes) {
       if (lesson['type'] != 'lesson' || lesson['status'] != 'published' ||
-          lesson['archived'] == true) continue;
+          lesson['archived'] == true) {
+        continue;
+      }
       var currentId = lesson['id'].toString();
       final path = <String>[];
       final visited = <String>{};
@@ -88,8 +90,11 @@ class CurriculumQuality {
       for (final id in path) {
         final values = totals.putIfAbsent(id, () => [0, 0, 0, 0]);
         values[0]++;
-        if (complete.contains(lesson['id'])) values[1]++;
-        else if (active.contains(lesson['id'])) values[2]++;
+        if (complete.contains(lesson['id'])) {
+          values[1]++;
+        } else if (active.contains(lesson['id'])) {
+          values[2]++;
+        }
         values[3] += AcademyDuration.seconds(lesson);
       }
     }

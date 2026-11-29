@@ -28,7 +28,9 @@ class HomeShortcutProfiles {
       final name = entry.key;
       final value = entry.value;
       if (name is! String || value is! Map || name.trim().isEmpty ||
-          name.trim().length > maxNameLength) continue;
+          name.trim().length > maxNameLength) {
+        continue;
+      }
       result[name.trim()] = <String, dynamic>{
         'shortcuts': cleanIds(value['shortcuts'], known),
         'styles': HomeShortcutStyles.normalize(value['styles'], known),

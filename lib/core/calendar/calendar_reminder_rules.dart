@@ -62,7 +62,9 @@ class CalendarReminderRules {
     final result = <CalendarReminder>[];
     for (final occurrence in occurrences) {
       if (occurrence['archived'] == true ||
-          occurrence['status'] != 'scheduled') continue;
+          occurrence['status'] != 'scheduled') {
+        continue;
+      }
       final id = occurrence['id'];
       if (id is! String) continue;
       final start = DateTime.tryParse(

@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/administration/recovery_bundle/enterprise_cycle_report.dart';
-import '../lib/core/administration/recovery_bundle/enterprise_cycle_audit_report.dart';
-import '../lib/core/administration/recovery_bundle/enterprise_cycle_timeline.dart';
-import '../lib/core/administration/recovery_bundle/bundle_plan_digest.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/enterprise_cycle_report.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/enterprise_cycle_audit_report.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/enterprise_cycle_timeline.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/bundle_plan_digest.dart';
 const id='11111111-1111-4111-8111-111111111111',academicId='22222222-2222-4222-8222-222222222222',start='2026-01-01T00:00:00.000Z',end='2026-01-01T00:01:00.000Z';
 Map<String,dynamic> cycle()=>{'scope':'institution_enterprise_cycle_v1','institutionId':'school_01','sourceProject':'shca-source','runId':id,'approval':'a'*64,'startedAt':start,'finishedAt':end,'stage':'complete','status':'verified','academic':{'runId':academicId,'bundleDigest':'b'*64,'fingerprint':'c'*64,'records':2,'assets':1,'bytes':100},'policy':{'fingerprint':'d'*64,'digest':'e'*64,'records':3,'bytes':500},'remoteWrites':0,'deleted':0};
 List<int> pack(Map<String,dynamic> r)=>utf8.encode(jsonEncode({...r,'planDigest':sha256.convert(utf8.encode(BundlePlanDigest.canonical(r))).toString()}));

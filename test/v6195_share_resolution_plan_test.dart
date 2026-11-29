@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/knowledge_share_resolution_plan.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_share_resolution_plan.dart';
 void main(){
  Map<String,dynamic> conflict({String? choice})=>{'id':'body_0','kind':'body','start':0,'end':1,'base':'أ','local':'ب','cloud':'ج','choice':choice};
  Map<String,dynamic> pending()=>{'baseRevision':1,'currentRevision':2,'status':'needs_choices','conflicts':[conflict()]};

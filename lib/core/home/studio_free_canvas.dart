@@ -48,7 +48,9 @@ class StudioFreeCanvas {
     final x = raw['x'], y = raw['y'], w = raw['w'], h = raw['h'];
     if (x is! int || y is! int || w is! int || h is! int ||
         x < 0 || y < 0 || w < 1 || h < 2 || w > cols || h > 12 ||
-        x + w > cols || y + h > maxRows) return null;
+        x + w > cols || y + h > maxRows) {
+      return null;
+    }
     return {'x': x, 'y': y, 'w': w, 'h': h};
   }
 
@@ -132,7 +134,9 @@ class StudioFreeCanvas {
     final candidate = {'x': before['x']! + dx, 'y': before['y']! + dy,
       'w': before['w']! + dw, 'h': before['h']! + dh};
     if (_rect(candidate, cols) == null || positions.entries.any((entry) =>
-        entry.key != id && _overlaps(candidate, entry.value))) return next;
+        entry.key != id && _overlaps(candidate, entry.value))) {
+      return next;
+    }
     positions[id] = candidate;
     final view = Map<String, dynamic>.from(next[device] as Map);
     view['tiles'] = <String, dynamic>{for (final item in positions.entries)

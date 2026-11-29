@@ -17,7 +17,9 @@ class WorkspaceFieldMerge {
     for(final field in fields){
       // Select only existing simple values; never delete a field implicitly.
       if(local.containsKey(field)&&remote.containsKey(field)&&!_equals(local[field],remote[field])&&
-          ((field=='done'&&local[field] is bool&&remote[field] is bool)||(field!='done'&&local[field] is String&&remote[field] is String)))result.add(field);
+          ((field=='done'&&local[field] is bool&&remote[field] is bool)||(field!='done'&&local[field] is String&&remote[field] is String))) {
+        result.add(field);
+      }
     }
     return result;
   }

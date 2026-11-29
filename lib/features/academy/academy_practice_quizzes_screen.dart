@@ -26,14 +26,16 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
   void initState(){super.initState();_initialize();}
   Future<void> _identity() async {
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||!user.emailVerified||(_uid!=null&&_uid!=user.uid))
+    if(user==null||!user.emailVerified||(_uid!=null&&_uid!=user.uid)) {
       throw StateError('يجب تسجيل الدخول ببريد مؤسسي مؤكد');
+    }
     final claims=(await user.getIdTokenResult()).claims;
     final inst=claims?['institutionId'],role=claims?['role'];
     if(inst is! String||inst.isEmpty||
       !const {'student','teacher','admin'}.contains(role)||
-      (_institution!=null&&_institution!=inst)||(_role!=null&&_role!=role))
+      (_institution!=null&&_institution!=inst)||(_role!=null&&_role!=role)) {
       throw StateError('تغيرت صلاحيات الحساب؛ أعد فتح الصفحة');
+    }
     _institution=inst;_uid=user.uid;_role=role as String;
   }
   Future<Map<String,dynamic>> _call(String action,Map<String,dynamic> fields) async {
@@ -47,8 +49,10 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
     try{await _identity();if(!mounted)return;setState((){});if(_staff)await _refresh();}
     catch(e){if(mounted)setState(()=>_error='$e');}
   }
-  void _notice(String value){if(mounted)ScaffoldMessenger.of(context)
-    .showSnackBar(SnackBar(content:Text(value)));}
+  void _notice(String value){if(mounted) {
+    ScaffoldMessenger.of(context)
+    .showSnackBar(SnackBar(content:Text(value)));
+  }}
   Future<void> _refresh() async {
     if(_busy||_institution==null||(!_staff&&_cohortId==null))return;
     setState((){_busy=true;_error=null;});
@@ -75,8 +79,9 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
             'programId':widget.programId,if(cursor!=null)'cursor':cursor});
         final data=Map<String,dynamic>.from(response.data as Map);
         for(final raw in data['items'] as List? ?? []){
-          if(raw is Map&&raw['id'] is String&&raw['title'] is String)
+          if(raw is Map&&raw['id'] is String&&raw['title'] is String) {
             items.add(Map<String,dynamic>.from(raw));
+          }
         }
         cursor=data['nextCursor'] as String?;
         if(items.length>=100||++pages>=10)break;
@@ -297,7 +302,9 @@ class _QuestionControllers {
   final TextEditingController prompt;
   final List<TextEditingController> options;
   int correct;
-  void dispose(){prompt.dispose();for(final item in options)item.dispose();}
+  void dispose(){prompt.dispose();for(final item in options) {
+    item.dispose();
+  }}
   Map<String,dynamic> toData()=>{'prompt':prompt.text.trim(),
     'options':options.map((e)=>e.text.trim()).toList(),'correctIndex':correct};
 }
@@ -320,7 +327,9 @@ class _QuizEditorDialogState extends State<_QuizEditorDialog> {
   }
   @override
   void dispose(){title.dispose();description.dispose();dueOn.dispose();
-    for(final q in questions)q.dispose();super.dispose();}
+    for(final q in questions) {
+      q.dispose();
+    }super.dispose();}
   void _save(){
     final rows=questions.map((q)=>q.toData()).toList();
     if(title.text.trim().length<3||title.text.length>140||
@@ -368,8 +377,9 @@ class _QuizEditorDialogState extends State<_QuizEditorDialog> {
           Row(children:[
             if(questions[index].options.length>2)TextButton.icon(
               onPressed:(){final last=questions[index].options.removeLast();
-                if(questions[index].correct>=questions[index].options.length)
+                if(questions[index].correct>=questions[index].options.length) {
                   questions[index].correct=0;
+                }
                 setState((){});
                 WidgetsBinding.instance.addPostFrameCallback((_)=>last.dispose());},
               icon:const Icon(Icons.remove_circle_outline),label:const Text('حذف خيار')),

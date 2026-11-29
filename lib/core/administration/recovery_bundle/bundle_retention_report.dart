@@ -40,5 +40,7 @@ class BundleRetentionReport {
     return BundleRetentionReport._(checked,minDistinct,minRuns,minDays,catalog,matched,unmatched,invalid,distinct,List<String>.unmodifiable(why),List.unmodifiable(rows),candidates,hold,BundlePlanDigest.verify(r));
   }
   List<BundleRetentionRow> filter(String decision,String query)=>rows.where((x)=>(decision=='all'||x.decision==decision)&&(x.runId.contains(query.trim().toLowerCase())||x.fingerprint.contains(query.trim().toLowerCase()))).toList();
-  static String csv(List<BundleRetentionRow> rows){final out=StringBuffer('\uFEFF');void line(List<Object?> v)=>out.writeln(v.map((x)=>SafeCsv.cell(x,singleLine:true)).join(','));line(['run_id','fingerprint','bundle_digest','reported_finished_utc','bytes','decision']);for(final r in rows)line([r.runId,r.fingerprint,r.bundleDigest,r.finished.toIso8601String(),r.bytes,r.decision]);return out.toString();}
+  static String csv(List<BundleRetentionRow> rows){final out=StringBuffer('\uFEFF');void line(List<Object?> v)=>out.writeln(v.map((x)=>SafeCsv.cell(x,singleLine:true)).join(','));line(['run_id','fingerprint','bundle_digest','reported_finished_utc','bytes','decision']);for(final r in rows) {
+    line([r.runId,r.fingerprint,r.bundleDigest,r.finished.toIso8601String(),r.bytes,r.decision]);
+  }return out.toString();}
 }

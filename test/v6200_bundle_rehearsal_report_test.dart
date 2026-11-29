@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/administration/recovery_bundle/bundle_rehearsal_report.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/bundle_rehearsal_report.dart';
 void main(){
  final common={'institutionId':'school','sourceProject':'source-project','targetProject':'demo-shca-rehearsal','bundleDigest':List.filled(64,'a').join(),'fingerprint':List.filled(64,'b').join(),'approval':List.filled(64,'c').join(),'records':8,'assets':1,'plaintextLocalMedia':true,'productionWrites':0};
  final plan={...common,'scope':'academic_media_bundle_rehearsal_preview_v1','batches':1,'issues':0,'blocked':0,'invalidValues':0,'ready':true};

@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/editor/template_required_condition.dart';
-import '../lib/core/knowledge/editor/template_field_rules.dart';
-import '../lib/core/knowledge/editor/template_rule_rename.dart';
-import '../lib/core/knowledge/knowledge_templates.dart';
-import '../lib/core/knowledge/portable_templates/template_pack.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/template_required_condition.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/template_field_rules.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/template_rule_rename.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_templates.dart';
+import 'package:smart_horizons_academy/core/knowledge/portable_templates/template_pack.dart';
 void main(){
  const source='{{a}} {{b}} {{c}} {{detail}}';
  final condition=TemplateRequiredCondition.group('all',[const TemplateRequiredCondition('a','yes'),TemplateRequiredCondition.group('any',[const TemplateRequiredCondition('b','yes'),const TemplateRequiredCondition('c','yes')])]);

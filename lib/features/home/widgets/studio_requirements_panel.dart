@@ -88,8 +88,10 @@ class _StudioRequirementsPanelState extends State<StudioRequirementsPanel> {
                     cards: widget.cards, groups: widget.groups);
                   await Clipboard.setData(ClipboardData(
                     text: const JsonEncoder.withIndent('  ').convert(document)));
-                  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('نُسخ محضر التدقيق؛ المتطلبات غير معتمدة تشغيليًا.')));
+                  }
                 },
               ),
             ],

@@ -87,33 +87,41 @@ class ProjectBoard {
           !AcceptanceRecord.statuses.contains(r['status']) ||
           !priorities.contains(r['priority']) ||
           r['title'] is! String ||
-          (r['title'] as String).trim().isEmpty)
+          (r['title'] as String).trim().isEmpty) {
         errors.add('عنوان أو تصنيف أو حالة غير صالحة');
-      if (r['phase'] is! int || r['phase'] < 1 || r['phase'] > 10)
+      }
+      if (r['phase'] is! int || r['phase'] < 1 || r['phase'] > 10) {
         errors.add('مرحلة غير صالحة');
-      if (!['متطلب أصلي', 'اقتراح هندسي'].contains(r['origin']))
+      }
+      if (!['متطلب أصلي', 'اقتراح هندسي'].contains(r['origin'])) {
         errors.add('مصدر غير صالح');
+      }
       final req = r['requirementId'] ?? '';
-      if (req != '' && !known.contains(req))
+      if (req != '' && !known.contains(req)) {
         errors.add('متطلب غير معروف: $req');
+      }
       for (final field in ['start', 'due']) {
         final value = r[field] ?? '';
-        if (value is! String || (value.isNotEmpty && !validDate(value)))
+        if (value is! String || (value.isNotEmpty && !validDate(value))) {
           errors.add('تاريخ $field غير صالح');
+        }
       }
       if ((r['start'] is String) &&
           (r['due'] is String) &&
           validDate(r['start']) &&
           validDate(r['due']) &&
-          (r['start'] as String).compareTo(r['due']) > 0)
+          (r['start'] as String).compareTo(r['due']) > 0) {
         errors.add('الاستحقاق قبل البداية');
+      }
       if (r['dependencies'] is! List ||
-          (r['dependencies'] as List).any((d) => d is! String))
+          (r['dependencies'] as List).any((d) => d is! String)) {
         errors.add('تبعيات غير صالحة');
+      }
       if (r['status'] == 'مكتمل') {
         errors.addAll(AcceptanceRecord.validate([r]));
-        if (r['verifiedOn'] is! String || !validDate(r['verifiedOn']))
+        if (r['verifiedOn'] is! String || !validDate(r['verifiedOn'])) {
           errors.add('تاريخ التحقق مطلوب');
+        }
       }
     }
     final visiting = <String>{}, visited = <String>{};
@@ -132,8 +140,9 @@ class ProjectBoard {
           errors.add('تبعية مفقودة: $d');
           continue;
         }
-        if (row['status'] == 'مكتمل' && byId[d]!['status'] != 'مكتمل')
+        if (row['status'] == 'مكتمل' && byId[d]!['status'] != 'مكتمل') {
           errors.add('لا يُعتمد سجل قبل إنجاز تبعياته');
+        }
         visit(d);
       }
       visiting.remove(id);

@@ -35,8 +35,10 @@ class _SectionViewDesignerState extends State<SectionViewDesigner> {
       await widget.onSave(draft);
       if (mounted) Navigator.of(context).pop();
     } catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('تعذر حفظ التخصيص: $error')));
+      }
     } finally { if (mounted) setState(() => busy = false); }
   }
 

@@ -6,19 +6,22 @@ import 'package:smart_horizons_academy/core/storage/local_store.dart';
 import 'package:smart_horizons_academy/core/labs/code_solutions.dart';
 import 'package:smart_horizons_academy/features/labs/lab_workspace_screen.dart';
 
+import 'support/widget_hive.dart';
+
 void main() {
   late Directory dir;
+  WidgetHive.register();
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('labs_widget_');
+    dir = WidgetHive.tempDir('labs_widget_');
   });
 
-  tearDown(() async {
-    await Hive.close();
-    if (dir.existsSync()) dir.deleteSync(recursive: true);
-  });
 
   Future<LocalStore> openStore(WidgetTester tester) async {
+    // The workspace is a long form; the default 800x600 surface puts the
+    // action buttons off-screen, so taps silently miss.
+    await tester.binding.setSurfaceSize(const Size(900, 3000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     return (await tester.runAsync(() async {
       Hive.init(dir.path);
       final box = await Hive.openBox<String>(
@@ -137,6 +140,8 @@ void main() {
     await tester.tap(find.text('أظهر التلميح 1 من 1'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('يعيد true للعدد 4'));
+    // Let the Hive write finish in real time before reading it back.
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
 
     final saved = store.readRecords('labs_challenge_progress_v1');
@@ -226,8 +231,7 @@ void main() {
     expect(find.text('حل من النسخة'), findsOneWidget);
 
     await tester.tap(find.byTooltip('استعادة'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
-    await tester.pumpAndSettle();
+    await settleStorage(tester); // two sequential writes, then setState
     expect(store.readRecords(CodeSolutions.backupKey), isEmpty);
     final restored = store.readRecords(CodeSolutions.key)
         .firstWhere((r) => r['id'] == 's2');

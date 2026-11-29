@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/learning/study_duration.dart';
+import 'package:smart_horizons_academy/core/learning/study_duration.dart';
 
 void main() {
   test('seconds remain visible and do not round up', () {

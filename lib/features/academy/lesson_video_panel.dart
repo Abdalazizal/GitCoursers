@@ -60,7 +60,9 @@ class _LessonVideoPanelState extends State<LessonVideoPanel> with WidgetsBinding
   Future<void> _downloadOffline() async {
     final uid = _offlineUid;
     if (kIsWeb || uid == null || _offlineBusy ||
-        widget.institutionId == null || widget.cohortId == null) return;
+        widget.institutionId == null || widget.cohortId == null) {
+      return;
+    }
     setState(() { _offlineBusy = true; _offlineDownloaded = 0;
       _offlineTotal = null; _offlineMessage = 'التحقق من صلاحية تنزيل الدرس…'; });
     try {
@@ -90,14 +92,18 @@ class _LessonVideoPanelState extends State<LessonVideoPanel> with WidgetsBinding
         sourceVersion: source, url: url, verifiedExpiry: expiry,
         expectedSha256: hash, expectedBytes: size,
         progress: (done, total) {
-          if (mounted) setState(() { _offlineDownloaded = done;
+          if (mounted) {
+            setState(() { _offlineDownloaded = done;
             _offlineTotal = total; });
+          }
         });
       if (mounted) setState(() => _offlineMessage = 'اكتمل تنزيل الدرس المشفر.');
       await _checkOffline();
     } catch (_) {
-      if (mounted) setState(() => _offlineMessage =
+      if (mounted) {
+        setState(() => _offlineMessage =
           'توقف التنزيل أو تعذر إكماله. يمكنك المحاولة مجددًا لاستئناف الأجزاء المحفوظة.');
+      }
     } finally {
       if (mounted) setState(() => _offlineBusy = false);
     }
@@ -105,8 +111,10 @@ class _LessonVideoPanelState extends State<LessonVideoPanel> with WidgetsBinding
 
   void _pauseOffline() {
     _offline.pauseTransfer();
-    if (mounted) setState(() => _offlineMessage =
+    if (mounted) {
+      setState(() => _offlineMessage =
       'تم إيقاف النقل. اضغط تنزيل الدرس لاستئناف الأجزاء المشفرة.');
+    }
   }
 
   Future<void> _removeOffline() async {
@@ -117,10 +125,12 @@ class _LessonVideoPanelState extends State<LessonVideoPanel> with WidgetsBinding
       await _controller?.pause();
       await _offline.delete(uid: uid, lessonId: widget.lessonId,
         sourceVersion: widget.sourceVersion);
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _offlineAvailable = false;
         _offlineMessage = 'حُذف تنزيل الدرس من الجهاز.';
       });
+      }
     } catch (_) {
       if (mounted) setState(() => _offlineMessage = 'تعذر حذف التنزيل.');
     } finally { if (mounted) setState(() => _offlineBusy = false); }
@@ -192,7 +202,9 @@ class _LessonVideoPanelState extends State<LessonVideoPanel> with WidgetsBinding
       if (point is! Map || _disposed || !identical(controller, _controller)) return;
       final duration = controller.value.duration.inMilliseconds;
       if (point['durationMs'] != duration || point['positionMs'] is! int ||
-          point['revision'] is! int) return;
+          point['revision'] is! int) {
+        return;
+      }
       _cloudRevision = point['revision'] as int;
       final cloudPosition = point['positionMs'] as int;
       // Never rewind a locally resumed lesson when a second device is behind.
@@ -209,12 +221,16 @@ class _LessonVideoPanelState extends State<LessonVideoPanel> with WidgetsBinding
     final controller = _controller;
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (!_cloudConfigured || uid == null || controller == null ||
-        !controller.value.isInitialized) return;
+        !controller.value.isInitialized) {
+      return;
+    }
     if (_cloudBusy) { _cloudQueued = true; return; }
     final position = controller.value.position.inMilliseconds;
     final duration = controller.value.duration.inMilliseconds;
     if (duration <= 0 || duration > 86400000 ||
-        position == _cloudLastPosition) return;
+        position == _cloudLastPosition) {
+      return;
+    }
     _cloudBusy = true;
     try {
       final response = await _cloud.save(institutionId: widget.institutionId!,
@@ -395,7 +411,9 @@ class _LessonVideoPanelState extends State<LessonVideoPanel> with WidgetsBinding
       return;
     }
     if (controller == null || identity == null ||
-        !controller.value.isInitialized) return;
+        !controller.value.isInitialized) {
+      return;
+    }
     final value = controller.value;
     final at = DateTime.now().toUtc();
     final position = value.position.inMilliseconds;
@@ -498,11 +516,15 @@ class _LessonVideoPanelState extends State<LessonVideoPanel> with WidgetsBinding
       await widget.store.writeRecordsBatch(
         {LearningHallVideoObservation.key: next},
         expectedRaw: {LearningHallVideoObservation.key: original});
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('حُفظت العلامة محليًا دون تغيير التقدم الرسمي.')));
+      }
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('لم تُحفظ العلامة: $e')));
+      }
     }
   }
 
@@ -659,7 +681,7 @@ class _LessonTransport extends StatelessWidget {
             tooltip: 'سرعة التشغيل',
             onSelected: (speed) => controller.setPlaybackSpeed(speed),
             itemBuilder: (_) => [for (final speed in const [.75, 1.0, 1.25, 1.5, 2.0])
-              AcademyPremiumMenu.action<double>(speed, '${speed}×', Icons.speed_rounded, selected: speed == value.playbackSpeed)],
+              AcademyPremiumMenu.action<double>(speed, '$speed×', Icons.speed_rounded, selected: speed == value.playbackSpeed)],
             child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text('${value.playbackSpeed}×',
                 style: Theme.of(context).textTheme.labelMedium)),

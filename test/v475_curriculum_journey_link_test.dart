@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_curriculum.dart';
-import '../lib/core/home/home_journey.dart';
-import '../lib/core/home/home_doctor.dart';
+import 'package:smart_horizons_academy/core/academy/academy_curriculum.dart';
+import 'package:smart_horizons_academy/core/home/home_journey.dart';
+import 'package:smart_horizons_academy/core/home/home_doctor.dart';
 
 void main() {
   final nodes = <Map<String, dynamic>>[

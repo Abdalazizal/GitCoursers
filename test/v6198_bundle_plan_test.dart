@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/administration/recovery_bundle/bundle_migration_report.dart';
-import '../lib/core/administration/recovery_bundle/bundle_retention_report.dart';
-import '../lib/core/administration/recovery_bundle/bundle_plan_digest.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/bundle_migration_report.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/bundle_retention_report.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/bundle_plan_digest.dart';
 String hash(String c)=>List.filled(64,c).join();
 List<int> signed(Map<String,dynamic> m)=>utf8.encode(jsonEncode({...m,'planDigest':sha256.convert(utf8.encode(BundlePlanDigest.canonical(m))).toString()}));
 Map<String,int> counts([int add=0])=>{'add':add,'match':0,'conflict':0,'retain':0};

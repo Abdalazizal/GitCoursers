@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/editor/share_resolution_selection.dart';
-import '../lib/core/knowledge/knowledge_share_resolution_plan.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/share_resolution_selection.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_share_resolution_plan.dart';
 void main(){
  const rows=[ShareResolutionConflict('title','title',0,0,'a','b','c',null),ShareResolutionConflict('body_0','body',1,2,'a','b','c',null)];
  test('bulk choice preserves explicit decisions',(){expect(ShareResolutionSelection.chooseMissing(rows,{'title':'local'},'cloud'),{'title':'local','body_0':'cloud'});});

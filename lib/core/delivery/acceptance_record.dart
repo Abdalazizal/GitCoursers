@@ -10,7 +10,9 @@ class AcceptanceRecord {
     for (final r in rows) {
       if (r['id'] is! String ||
           (r['id'] as String).trim().isEmpty ||
-          !ids.add(r['id'] as String)) errors.add('معرّف مكرر أو غير صالح');
+          !ids.add(r['id'] as String)) {
+        errors.add('معرّف مكرر أو غير صالح');
+      }
       if (!statuses.contains(r['status'])) errors.add('حالة غير صالحة');
       if (r['status'] == 'مكتمل') {
         for (final field in [
@@ -20,15 +22,17 @@ class AcceptanceRecord {
           'reviewer',
           'files'
         ]) {
-          if (r[field] is! String || (r[field] as String).trim().isEmpty)
+          if (r[field] is! String || (r[field] as String).trim().isEmpty) {
             errors.add('الاعتماد يتطلب $field');
+          }
         }
         if (r['result'] != 'ناجح') errors.add('لا يمكن اعتماد اختبار لم ينجح');
       }
       final start = DateTime.tryParse(r['start']?.toString() ?? '');
       final due = DateTime.tryParse(r['due']?.toString() ?? '');
-      if (start != null && due != null && start.isAfter(due))
+      if (start != null && due != null && start.isAfter(due)) {
         errors.add('الاستحقاق يسبق البداية');
+      }
     }
     return errors;
   }

@@ -182,7 +182,8 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
         if (mounted) setState(() => _preview = result);
       }
     } catch (e) {
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         final message = e.toString();
         if (message.contains('revision_conflict') || message.contains('exam_locked')) {
           _stale = true;
@@ -194,6 +195,7 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
           _error = 'تعذر ${save ? 'حفظ المسودة' : 'فحص الجدول'}. $message';
         }
       });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -297,10 +299,12 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('رجوع')),
           FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('إزالة')),
         ]));
-    if (mounted && ok == true) _change(() {
+    if (mounted && ok == true) {
+      _change(() {
       _answerKeys.remove(_questions[index]['id']);
       _questions.removeAt(index);
     });
+    }
   }
 
   void _move(int index, int delta) => _change(() {

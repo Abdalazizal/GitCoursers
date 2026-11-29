@@ -29,7 +29,9 @@ class PerformanceSkillTrends {
       final row = rows[index];
       for (final e in raw) {
         if (e is! Map || e['correct'] is! bool ||
-            (e['questionId']?.toString().trim() ?? '').isEmpty) continue;
+            (e['questionId']?.toString().trim() ?? '').isEmpty) {
+          continue;
+        }
         final skill = e['skillId']?.toString().trim() ?? '';
         if (skill.isEmpty || (skillId != null && skill != skillId)) continue;
         (row['events'] as List<Map<String, dynamic>>).add(<String, dynamic>{

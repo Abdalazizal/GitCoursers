@@ -1,6 +1,7 @@
 /// Bounded local audit of user-confirmed study-plan changes. Each event is a
 /// record, so it can travel through the existing backup and optional sync.
 /// This is an activity journal, not an unalterable forensic log.
+library;
 import '../learning/study_duration.dart';
 
 class HomeEventLog {
@@ -14,11 +15,15 @@ class HomeEventLog {
     if (rows.length > limit) issues.add('عدد أحداث يزيد على الحد المسموح');
     for (final event in rows) {
       if (event['id'] is! String || (event['id'] as String).isEmpty ||
-          !ids.add(event['id'] as String)) issues.add('حدث بلا معرف فريد');
+          !ids.add(event['id'] as String)) {
+        issues.add('حدث بلا معرف فريد');
+      }
       if (!kinds.contains(event['kind']) || event['entityId'] is! String ||
           (event['entityId'] as String).isEmpty || event['title'] is! String ||
           (event['title'] as String).trim().isEmpty ||
-          (event['title'] as String).length > 200) issues.add('بيانات حدث غير صحيحة');
+          (event['title'] as String).length > 200) {
+        issues.add('بيانات حدث غير صحيحة');
+      }
       if (DateTime.tryParse(event['at']?.toString() ?? '') == null) {
         issues.add('وقت حدث غير صحيح');
       }
@@ -56,7 +61,9 @@ class HomeEventLog {
             before['notes'] != current['notes'] ||
             before['priority'] != current['priority'] ||
             before['startAt'] != current['startAt'] ||
-            before['nodeId'] != current['nodeId']) changes.add('edited');
+            before['nodeId'] != current['nodeId']) {
+          changes.add('edited');
+        }
       }
       for (final kind in changes) {
         var id = 'action_${now.microsecondsSinceEpoch}_${sequence++}_$entityId';

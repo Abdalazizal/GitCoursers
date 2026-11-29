@@ -42,8 +42,10 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
   Future<void> _syncPhone() async {
     if (syncing || error != null) return;
     if (!LocalReminders.instance.supported) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('إشعارات النظام مدعومة على Android فقط؛ تبقى التذكيرات داخل التطبيق متاحة.')));
+      }
       return;
     }
     setState(() => syncing = true);
@@ -66,11 +68,15 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
       await LocalReminders.instance.syncReview(
         questions: widget.store.readRecords('stage3_questions'),
         states: widget.store.readRecords(SpacedReview.key), preferences: prefs);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('تم تحديث إشعارات Android وفق إعدادات التقويم.')));
+      }
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('تعذر تحديث إشعارات Android: $e')));
+      }
     } finally { if (mounted) setState(() => syncing = false); }
   }
 
@@ -112,8 +118,10 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
         constraints: const BoxConstraints(minWidth: 210, maxWidth: 350, maxHeight: 430), position: PopupMenuPosition.under, tooltip: 'إجراءات', onSelected: (choice) {
           if (choice == 'snooze') _snooze(row['id'].toString());
           if (choice == 'complete') _complete(row['sourceId'].toString());
-          if (choice == 'calendar') Navigator.of(context).push(MaterialPageRoute(
+          if (choice == 'calendar') {
+            Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => StudyPlannerScreen(store: widget.store))).then((_) => _reload());
+          }
         }, itemBuilder: (_) => [
           if (row['type'] == 'task') AcademyPremiumMenu.action<String>('complete', 'إكمال المهمة', Icons.tune_rounded),
           AcademyPremiumMenu.action<String>('snooze', 'اختيار تاريخ ووقت التأجيل', Icons.snooze_rounded),

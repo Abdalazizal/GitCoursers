@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/local_share_draft/snapshot.dart';
-import '../lib/core/knowledge/local_share_draft/cipher.dart';
-import '../lib/core/knowledge/knowledge_shared_revision.dart';
+import 'package:smart_horizons_academy/core/knowledge/local_share_draft/snapshot.dart';
+import 'package:smart_horizons_academy/core/knowledge/local_share_draft/cipher.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_shared_revision.dart';
 void main(){
  const current=KnowledgeSharedRevision(title:'base',markdown:'body',revision:3,canEdit:true,isOwner:false,role:'edit');
  final snapshot=LocalShareDraftSnapshot.capture(current,'draft','private content');

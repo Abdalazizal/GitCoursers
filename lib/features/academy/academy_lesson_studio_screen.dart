@@ -45,8 +45,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       if(user==null||!user.emailVerified)throw StateError('تتطلب الإدارة حسابًا مؤسسيًا موثقًا');
       final token=await user.getIdTokenResult();
       final inst=token.claims?['institutionId'],role=token.claims?['role'];
-      if(inst is! String||inst.isEmpty||!const {'teacher','admin'}.contains(role))
+      if(inst is! String||inst.isEmpty||!const {'teacher','admin'}.contains(role)) {
         throw StateError('مركز تأليف الدروس مخصص للمعلم أو الإدارة المفوضة');
+      }
       if(!mounted)return;
       setState((){_inst=inst;_role=role as String;_uid=user.uid;});
       await _load();
@@ -54,8 +55,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
   }
   Future<Map<String,dynamic>> _call(String action,[Map<String,dynamic> more=const {}]) async {
     final user=FirebaseAuth.instance.currentUser;
-    if(_inst==null||user==null||user.uid!=_uid||!user.emailVerified)
+    if(_inst==null||user==null||user.uid!=_uid||!user.emailVerified) {
       throw StateError('تغير الحساب. افتح الصفحة مجددًا');
+    }
     await ensureAcademyAppCheck();
     final result=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyLessonStudio').call({
@@ -77,8 +79,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         _summary=Map<String,dynamic>.from(data['pageMetrics'] as Map? ?? {});
         _courseRevision=(data['courseRevision'] as num?)?.toInt()??0;
         _more=data['hasMore']==true;_ready=true;
-        if(_cursors.length==_page+1 && _more && data['nextCursor'] is String)
+        if(_cursors.length==_page+1 && _more && data['nextCursor'] is String) {
           _cursors.add(data['nextCursor'] as String);
+        }
       });
     }catch(e){if(mounted)setState(()=>_error='تعذر تحميل مركز الدروس: $e');}
     finally{if(mounted)setState(()=>_busy=false);}
@@ -91,7 +94,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
     finally{if(mounted)setState(()=>_busy=false);}
   }
   String _unitName(String? id){
-    for(final row in _units)if(row['id']==id)return '${row['title']}';
+    for(final row in _units) {
+      if(row['id']==id)return '${row['title']}';
+    }
     return id==null||id.isEmpty?'دون وحدة':id;
   }
   Future<void> _openEditor([Map<String,dynamic>? row]) async {
@@ -148,8 +153,10 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
     await _toast(()async{
       await _call('clone',{'lessonId':row['id'],'newLessonId':id,
         'expectedSourceRevision':row['revision']});
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content:Text('أُنشئت مسودة جديدة: $id')));
+      }
     });
     if(mounted)await _load();
   }
@@ -187,8 +194,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
               subtitle:Text('المنفذ: ${event['actorUid']} • ${event['newStatus']??''}')),
             const Text('هذه أحداث تدقيق؛ النسخ المؤرشفة متاحة من زر الإصدارات والاستعادة.'),
             if(hasMore)OutlinedButton(onPressed:()async{
-              try{await read();refresh((){});}catch(e){if(ctx.mounted)
-                ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content:Text('$e')));}
+              try{await read();refresh((){});}catch(e){if(ctx.mounted) {
+                ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content:Text('$e')));
+              }}
             },child:const Text('عرض المزيد من القرارات')),
           ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('إغلاق'))])));
     }catch(e){if(mounted)setState(()=>_error='تعذر عرض سجل القرارات: $e');}
@@ -258,8 +266,10 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         await _call('restoreVersion',{'lessonId':lesson['id'],
           'versionRevision':revision,'expectedRevision':lesson['revision'],
           'reason':why});
-        if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        if(mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content:Text('أُنشئت مسودة جديدة من النسخة التاريخية، وتحتاج مراجعة واعتمادًا.')));
+        }
       });
       if(parent.mounted)Navigator.pop(parent);
       if(mounted)await _load();
@@ -386,9 +396,13 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         if(!restart){try{reply=await _call('portfolioScan',{'operation':'status'});}
           catch(_){reply=await _call('portfolioScan',{
             'operation':'start','expectedRevision':0,'restart':true});}}
-        else reply=await _call('portfolioScan',{
+        else {
+          reply=await _call('portfolioScan',{
           'operation':'start','expectedRevision':_scanState?['revision']??0,'restart':true});
-      }else reply=await _call('portfolioScan',{'operation':'status'});
+        }
+      }else {
+        reply=await _call('portfolioScan',{'operation':'status'});
+      }
       var state=Map<String,dynamic>.from(reply['scan'] as Map);
       // A bounded, foreground-only sequence; no unrequested background tasks.
       for(var i=0;i<40&&state['complete']!=true;i++){
@@ -414,8 +428,10 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
               const Text('النسبة/النتائج الرسمية للطلاب لا تدخل في هذا الجرد.'),
             ]))),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),
             child:const Text('إغلاق'))]));
-      }else setState(()=>_error='اكتمل فحص ${state['inspectedRecords']} سجلًا في '
+      }else {
+        setState(()=>_error='اكتمل فحص ${state['inspectedRecords']} سجلًا في '
         '${state['pages']} صفحات. اختر «استكمال المسح» للمتابعة. لا يوجد إجمالي نهائي حتى الآن.');
+      }
     }catch(e){if(mounted)setState(()=>_error='تعذر استكمال المسح، أو تغير المصدر: $e');}
     finally{if(mounted)setState(()=>_busy=false);}
   }
@@ -486,14 +502,18 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                 type:FileType.custom,allowedExtensions:const ['csv'],
                 bytes:Uint8List.fromList(utf8.encode(csv)));
               if(path!=null&&ctx.mounted)Navigator.pop(ctx);
-            }catch(e){if(ctx.mounted)ScaffoldMessenger.of(ctx).showSnackBar(
-              SnackBar(content:Text('تعذر حفظ المحفظة: $e')));}
+            }catch(e){if(ctx.mounted) {
+              ScaffoldMessenger.of(ctx).showSnackBar(
+              SnackBar(content:Text('تعذر حفظ المحفظة: $e')));
+            }}
           },icon:const Icon(Icons.save_alt_outlined),label:const Text('حفظ CSV شامل')),
           TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('إغلاق')),
         ],
       ));
-    }catch(e){if(mounted)setState(()=>_error='تعذر إعداد محفظة الدروس: $e. '
-      'إن تجاوزت الدورة 300 سجل، استخدم صفحات التقرير بدلًا من اعتبار النتائج مكتملة.');}
+    }catch(e){if(mounted) {
+      setState(()=>_error='تعذر إعداد محفظة الدروس: $e. '
+      'إن تجاوزت الدورة 300 سجل، استخدم صفحات التقرير بدلًا من اعتبار النتائج مكتملة.');
+    }}
   }
   Future<void> _importJson() async {
     if(_busy||!_ready)return;
@@ -502,13 +522,15 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         allowedExtensions:const ['json'],withData:true);
       if(files==null||files.files.isEmpty)return;
       final file=files.files.single;
-      if(file.size>230000||file.bytes==null)
+      if(file.size>230000||file.bytes==null) {
         throw StateError('ملف JSON أكبر من حد الدفعة أو لا يمكن قراءته');
+      }
       final value=jsonDecode(utf8.decode(file.bytes!));
       final entries=value is List?value:
         value is Map && value['lessons'] is List?value['lessons'] as List:const [];
-      if(entries.isEmpty||entries.length>20||entries.any((row)=>row is! Map))
+      if(entries.isEmpty||entries.length>20||entries.any((row)=>row is! Map)) {
         throw StateError('اختر قائمة من 1 إلى 20 درسًا في دفعة واحدة');
+      }
       if(!mounted)return;
       final yes=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(
         title:const Text('معاينة الاستيراد المؤسسي'),
@@ -566,11 +588,15 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         batch=Map<String,dynamic>.from(result['batch'] as Map);
         if(mounted)setState(()=>_importBatchState=batch);
       }
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content:Text('تم إنشاء ${batch['processed']} من ${batch['total']} مسودة. '
           '${batch['status']=='completed'?'انتهى الاستيراد؛ راجع الدروس قبل النشر.':'يمكن استكمال البقية من الدفعة.'}')));
-    }catch(e){if(mounted)setState(()=>_error='تعذر متابعة الدفعة. '
-      'المسودات المكتملة محفوظة، ويمكن استئناف التالية: $e');}
+      }
+    }catch(e){if(mounted) {
+      setState(()=>_error='تعذر متابعة الدفعة. '
+      'المسودات المكتملة محفوظة، ويمكن استئناف التالية: $e');
+    }}
     finally{if(mounted)setState(()=>_busy=false);}
     if(mounted)await _load();
   }
@@ -608,8 +634,10 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         fileName:'lessons_${widget.courseId}_page_${_page+1}.csv',
         type:FileType.custom,allowedExtensions:const ['csv'],
         bytes:Uint8List.fromList(utf8.encode(csv)));
-      if(path!=null&&mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if(path!=null&&mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content:Text('حُفظ تقرير هذه الصفحة؛ ليس تقريرًا شاملًا لكل دروس الدورة.')));
+      }
     }catch(e){if(mounted)setState(()=>_error='تعذر تصدير الصفحة: $e');}
   }
   @override Widget build(BuildContext context){
@@ -780,8 +808,8 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
 }
 
 class _ContentEditor{
-  _ContentEditor({String kind='text',String title='',String value=''})
-    :kind=kind,title=TextEditingController(text:title),
+  _ContentEditor({this.kind='text',String title='',String value=''})
+    :title=TextEditingController(text:title),
       value=TextEditingController(text:value);
   String kind;
   final TextEditingController title,value;
@@ -820,8 +848,10 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen>{
     if(_unit==null||_unit!.isEmpty)_unit=widget.units.isNotEmpty?'${widget.units.first['id']}':null;
     _revision=(row['revision'] as num?)?.toInt()??0;
     for(final raw in (row['contentBlocks'] as List? ?? [])){
-      if(raw is Map)_blocks.add(_ContentEditor(kind:'${raw['kind']??'text'}',
+      if(raw is Map) {
+        _blocks.add(_ContentEditor(kind:'${raw['kind']??'text'}',
         title:'${raw['title']??''}',value:'${raw['kind']=='text'?raw['body']??'':raw['url']??''}'));
+      }
     }
     if(_blocks.isEmpty)_blocks.add(_ContentEditor());
   }

@@ -45,11 +45,12 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
         loading = false;
       });
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           error = 'تعذر فتح بيانات المتابعة، لم تُستبدل البيانات: $e';
           loading = false;
         });
+      }
     }
   }
 
@@ -57,8 +58,9 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
       records.where((r) => r['id'] == id).firstOrNull ??
       {'id': id, 'status': 'يحتاج قرارًا'};
   void notify(String s) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s)));
+    }
   }
 
   Future<void> _save(Map<String, dynamic> row) async {
@@ -184,7 +186,9 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                           },
                           child: const Text('حفظ القرار'))
                     ])));
-    for (final c in controls.values) c.dispose();
+    for (final c in controls.values) {
+      c.dispose();
+    }
     if (saved != null && mounted) await _save(saved);
   }
 

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:smart_horizons_academy/app/appearance.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
+import 'support/widget_hive.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -29,7 +30,7 @@ void main() {
       reopened.dispose();
       await tester.runAsync(store.close);
     } finally {
-      await Hive.close();
+      await closeHiveInWidgetTest(tester);
       if (dir.existsSync()) dir.deleteSync(recursive: true);
     }
   });

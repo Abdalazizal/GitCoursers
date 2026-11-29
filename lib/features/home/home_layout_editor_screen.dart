@@ -81,8 +81,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
   Future<bool> _save(Map<String, dynamic> next, {bool track = true, String? expectedAccount}) async {
     if (error != null || busy || (expectedAccount != null && widget.store.activeAccount != expectedAccount)) return false;
     if (!StudioCardMedia.withinBudget(next['dynamicCards'])) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('تجاوز إجمالي الصور 2 ميجابايت أو الحد المسموح لكل بطاقة.')));
+      }
       return false;
     }
     setState(() => busy = true);
@@ -100,7 +102,8 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
       final valid = await HomeLayoutService(widget.store, expectedAccount: expectedAccount).save(audited,
           expectedRaw: _expectedRaw);
       _expectedRaw = widget.store.read(HomeHub.settingsKey);
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         if (track) {
           undoHistory.add(HomeHub.normalizeSettings(prefs));
           if (undoHistory.length > 20) undoHistory.removeAt(0);
@@ -110,10 +113,13 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
         columnsDraft = (valid['layoutColumns'] as int).toDouble();
         gapDraft = (valid['layoutGap'] as num).toDouble();
       });
+      }
       return true;
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذر حفظ التخطيط: $e. لم تفقد بيانات التصميم السابق؛ أعد فتح المصمم عند التعارض.')));
+      }
       return false;
     } finally { if (mounted) setState(() => busy = false); }
   }
@@ -172,8 +178,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
       final next = StudioDesignTransfer.apply(prefs, incoming, mode: mode);
       await _save(next);
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('لم يتم الاستيراد؛ بقي التصميم محفوظًا: $e')));
+      }
     } finally { controller.dispose(); }
   }
 
@@ -181,17 +189,21 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     if (undoHistory.isEmpty || busy) return;
     final previous = undoHistory.last;
     final present = HomeHub.normalizeSettings(prefs);
-    if (await _save(previous, track: false) && mounted) setState(() {
+    if (await _save(previous, track: false) && mounted) {
+      setState(() {
       undoHistory.removeLast(); redoHistory.add(present);
     });
+    }
   }
   Future<void> _redo() async {
     if (redoHistory.isEmpty || busy) return;
     final next = redoHistory.last;
     final present = HomeHub.normalizeSettings(prefs);
-    if (await _save(next, track: false) && mounted) setState(() {
+    if (await _save(next, track: false) && mounted) {
+      setState(() {
       redoHistory.removeLast(); undoHistory.add(present);
     });
+    }
   }
   Future<void> _color(String id) async {
     final raw = (prefs['cardColors'] as Map)[id]?.toString();
@@ -715,8 +727,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     final target = HomeLayout.customIds.firstWhere(
       (id) => !visible.contains(id), orElse: () => '');
     if (target.isEmpty) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('كل خانات البطاقات المخصصة مستخدمة. أخفِ بطاقة أولًا.')));
+      }
       return;
     }
     final titles = Map<String, dynamic>.from(prefs['cardTitles'] as Map? ?? {});
@@ -985,9 +999,13 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                     channel == 'foreground' ? foregroundColor : gradientEndColor;
                   final hsv = HSVColor.fromColor(decode(current));
                   void update(HSVColor next) => refresh(() {
-                    if (channel == 'background') backgroundColor = encode(next.toColor());
-                    else if (channel == 'foreground') foregroundColor = encode(next.toColor());
-                    else gradientEndColor = encode(next.toColor());
+                    if (channel == 'background') {
+                      backgroundColor = encode(next.toColor());
+                    } else if (channel == 'foreground') {
+                      foregroundColor = encode(next.toColor());
+                    } else {
+                      gradientEndColor = encode(next.toColor());
+                    }
                   });
                   return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(channel == 'background' ? 'الخلفية' : channel == 'foreground' ? 'النص' : 'نهاية التدرج'),
@@ -1017,9 +1035,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                 final endRatio = contrast(decode(gradientEndColor), decode(foregroundColor));
                 final safe = ratio >= 4.5 && (gradientStrength == 0 || endRatio >= 4.5);
                 return Semantics(liveRegion: true, child: Text(
-                  'تباين النص: ${ratio.toStringAsFixed(1)}:1' +
-                  (gradientStrength > 0 ? ' / نهاية التدرج ${endRatio.toStringAsFixed(1)}:1' : '') +
-                  (safe ? ' — جيد' : ' — تحذير: قد يصعب قراءة النص'),
+                  'تباين النص: ${ratio.toStringAsFixed(1)}:1${gradientStrength > 0 ? ' / نهاية التدرج ${endRatio.toStringAsFixed(1)}:1' : ''}${safe ? ' — جيد' : ' — تحذير: قد يصعب قراءة النص'}',
                   style: TextStyle(color: safe ? Theme.of(ctx).colorScheme.primary : Theme.of(ctx).colorScheme.error)));
               }),
               const Divider(),
@@ -1161,14 +1177,18 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                           final bytes = result.files.single.bytes;
                           final encoded = bytes == null ? null : StudioCardMedia.encode(bytes);
                           if (encoded == null) {
+                            if (!mounted) return;
                             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:
                               Text('صورة غير صالحة أو أكبر من 96 كيلوبايت.')));
                             return;
                           }
                           refresh(() => draftComponents[i]['data'] = encoded);
                         } catch (_) {
-                          if (ctx.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                          if (ctx.mounted) {
+                            if (!mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
                             content: Text('تعذر قراءة الصورة من الجهاز.')));
+                          }
                         }
                       }),
                     OutlinedButton.icon(icon: const Icon(Icons.collections_outlined),
@@ -1211,9 +1231,11 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                       label: const Text('اختيار صورة/صوت/فيديو/PDF من المكتبة السحابية'),
                       onPressed: () async {
                         final item = await _chooseRemoteMedia();
-                        if (item != null && ctx.mounted) refresh(() {
+                        if (item != null && ctx.mounted) {
+                          refresh(() {
                           draftComponents[i]['assetId'] = item.id;
                         });
+                        }
                       }),
                     if (StudioRemoteMedia.validId(draftComponents[i]['assetId']))
                       TextButton(onPressed: () => refresh(() => draftComponents[i].remove('assetId')),
@@ -1301,8 +1323,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
       final images = draftComponents.where((c) => c['type'] == 'image').toList();
       if (images.length > StudioCardMedia.maxCardImages ||
           images.any((c) => StudioCardMedia.decode(c['data']) == null)) {
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content: Text('يسمح بصورة محلية واحدة صالحة لكل بطاقة.')));
+        }
         return;
       }
       final entry = <String, dynamic>{'id': existing?['id'] ?? HomeDynamicCards.nextId(cards),
@@ -1495,7 +1519,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     final cards = HomeDynamicCards.normalize(prefs['dynamicCards']);
     final ordered = HomeDynamicCards.orderedCards(cards, dynamicOrderDevice);
     if (fromIndex < 0 || toIndex < 0 || fromIndex >= ordered.length ||
-        toIndex >= ordered.length || fromIndex == toIndex) return;
+        toIndex >= ordered.length || fromIndex == toIndex) {
+      return;
+    }
     if (ordered[fromIndex]['locked'] == true ||
         ordered[toIndex]['locked'] == true) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
@@ -1646,6 +1672,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
       if (snapshot == null) {
         if (!unchanged()) return;
         setState(() => busy = false);
+        if (!mounted) return;
         final approved = await horizonShowDialog<bool>(context: context,
           builder: (ctx) => AlertDialog(
             title: const Text('إنشاء أول نقطة مزامنة مشفرة'),
@@ -1702,6 +1729,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
       final needsUpload = canonical != snapshot.designJson || snapshot.revision == 0;
       if (!unchanged()) return;
       setState(() => busy = false);
+      if (!mounted) return;
       final approved = await horizonShowDialog<bool>(context: context,
         builder: (dialog) => AlertDialog(
           title: const Text('معاينة مزامنة آمنة دون تعارض'),
@@ -1770,6 +1798,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
         }
         if (!unchanged()) return;
         setState(() => busy = false);
+        if (!mounted) return;
         final approved = await horizonShowDialog<bool>(context: context,
           builder: (dialog) => AlertDialog(
             title: const Text('النسخ المشفر مع حماية تعارض الأجهزة'),
@@ -1803,6 +1832,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
         final canAppend = (preview['incomingCards'] as int) > 0 &&
           (preview['incomingCards'] as int) + (preview['currentCards'] as int) <=
             HomeDynamicCards.maxCards;
+        if (!mounted) return;
         final restoreMode = await horizonShowDialog<String>(context: context,
           builder: (dialog) => AlertDialog(
             title: const Text('مراجعة استعادة نسخة مشفرة'),
@@ -2018,8 +2048,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                     await Clipboard.setData(ClipboardData(text: jsonEncode(
                       StudioDesignDiagnostics.summary(prefs['dynamicCards'],
                         prefs['studioCanvasLayouts']))));
-                    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('تم نسخ تقرير الفحص المحلي.')));
+                    }
                   }),
               ]),
               if (findings.isEmpty) const ListTile(
@@ -2260,8 +2292,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
             Builder(builder: (context) {
               final allCards = HomeDynamicCards.orderedCards(
                 prefs['dynamicCards'], dynamicOrderDevice);
-              if (allCards.isEmpty) return const Padding(
+              if (allCards.isEmpty) {
+                return const Padding(
                 padding: EdgeInsets.all(16), child: Text('أضف بطاقة أولًا لتفعيل الترتيب.'));
+              }
               return SizedBox(height: (allCards.length * 64.0).clamp(90.0, 450.0),
                 child: ReorderableListView.builder(
                   buildDefaultDragHandles: false,
@@ -2311,9 +2345,11 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                   content: const Text('سيعاد توزيع البطاقات تلقائيًا لهذا الجهاز فقط. يمكنك التراجع عن العملية.'),
                   actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
                     FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('إعادة الضبط'))]));
-                if (answer == true) await _save({...prefs,
+                if (answer == true) {
+                  await _save({...prefs,
                   'studioCanvasLayouts': StudioFreeCanvas.reset(
                     prefs['studioCanvasLayouts'], dynamicOrderDevice)});
+                }
               }, icon: const Icon(Icons.restart_alt), label: const Text('إعادة توزيع هذا الجهاز')),
               OutlinedButton.icon(onPressed: busy || error != null ? null : _compactStudioCanvas,
                 icon: const Icon(Icons.auto_fix_high_outlined),
@@ -2497,8 +2533,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                   if (action == 'size') _size(id);
                   if (action == 'visibility') _visibility(id);
                   if (action == 'context') _contextRule(id);
-                  if (action == 'hide') _save({...prefs,
+                  if (action == 'hide') {
+                    _save({...prefs,
                     'layoutCards': HomeLayout.setVisible(visible, id, false)});
+                  }
                 },
                 itemBuilder: (_) => [
                   if (HomeLayout.customIds.contains(id)) AcademyPremiumMenu.action<String>('content', 'تحرير محتوى البطاقة', Icons.edit_note_outlined),

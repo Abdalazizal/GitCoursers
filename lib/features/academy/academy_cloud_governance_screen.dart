@@ -538,8 +538,9 @@ class _AcademyCloudGovernanceScreenState extends State<AcademyCloudGovernanceScr
                 builder: (context,snapshot) {
                   if (snapshot.hasError) return Text('تعذر قراءة وحدات الدورة: ${snapshot.error}');
                   final row=snapshot.data?.data();
-                  if (row?['type']!='course'||row?['status']!='published')
+                  if (row?['type']!='course'||row?['status']!='published') {
                     return const Text('أدخل معرف دورة منشورة لاختيار الوحدة.');
+                  }
                   final units=row?['outline'];
                   if (units is! List) return const Text('لا توجد وحدات في خطة الدورة.');
                   return Wrap(spacing:6,runSpacing:6,children:[
@@ -614,12 +615,14 @@ class _AcademyCloudGovernanceScreenState extends State<AcademyCloudGovernanceScr
                 return _listSearch.isEmpty || doc.id.toLowerCase().contains(_listSearch) ||
                   (row['title']?.toString().toLowerCase() ?? '').contains(_listSearch);
               }).toList();
-              if (snapshot.data!.docs.isEmpty) return Column(children: [
+              if (snapshot.data!.docs.isEmpty) {
+                return Column(children: [
                 const Text('لا توجد سجلات في هذه الصفحة.'),
                 if (_pageAfter != null) TextButton(onPressed: () => setState(() {
                   _pageAfter = _previousPages.isEmpty ? null : _previousPages.removeLast();
                 }), child: const Text('العودة للصفحة السابقة')),
               ]);
+              }
               return Column(children: [
                 Text('الصفحة ${_previousPages.length + 1} • النتائج المطابقة هنا ${docs.length} • البحث والفرز المعروضان ضمن هذه الصفحة فقط'),
                 if (docs.isEmpty) const Text('لا توجد عناصر مطابقة لهذه التصفية؛ جرّب صفحة أخرى.'),

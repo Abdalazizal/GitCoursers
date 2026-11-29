@@ -58,8 +58,10 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
       await widget.store.writeRecordsBatch({HomeResume.key: after},
         expectedRaw: {HomeResume.key: beforeRaw});
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذر حفظ موضع القراءة: $e')));
+      }
     } finally { if (mounted) setState(() => saving = false); }
   }
 

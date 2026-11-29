@@ -96,11 +96,15 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         }
       });
       await _syncNotifications();
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('تم تحديث التقويم: ${fresh.length} جلسة محفوظة')));
+      }
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('تعذر قراءة بيانات التقويم: $e')));
+      }
     }
   }
 
@@ -117,8 +121,10 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
           await widget.store.writeRecords(StudyPlan.key, updated);
         }
       } catch (syncError) {
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('حُفظ التقويم، لكن تعذرت مزامنة الخطة: $syncError')));
+        }
       }
       if (mounted) setState(() => sessions = next);
       await _syncNotifications();
@@ -432,7 +438,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         SwitchListTile(title: const Text('تنبيهات الاختبارات على Android'),
           subtitle: const Text('حدد نوع الموعد «اختبار» عند إنشاء جلسة'),
           value: preferences['exam'] == true, onChanged: (v) { setState(() => preferences['exam'] = v); _saveSettings(); }),
-        HorizonListRow(title: const Text('وقت تذكير المراجعة اليومي'), subtitle: Text('${NotificationPreferences.clock((preferences['reviewHour'] as int) * 60 + (preferences['reviewMinute'] as int))}'), trailing: const Icon(Icons.access_time), onTap: () async {
+        HorizonListRow(title: const Text('وقت تذكير المراجعة اليومي'), subtitle: Text(NotificationPreferences.clock((preferences['reviewHour'] as int) * 60 + (preferences['reviewMinute'] as int))), trailing: const Icon(Icons.access_time), onTap: () async {
             final picked = await horizonShowTimePicker(context: context, initialTime: TimeOfDay(
               hour: preferences['reviewHour'] as int, minute: preferences['reviewMinute'] as int));
             if (picked == null || !mounted) return;
@@ -532,6 +538,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
             if (index < 0) return;
             if (choice == 'edit') { await _edit(index); }
             if (choice == 'delete') {
+              if (!context.mounted) return;
               final confirmed = await showDialog<bool>(context: context, builder: (dialogContext) => AlertDialog(
                 title: const Text('حذف الجلسة؟'),
                 content: const Text('سيتم حذف الجلسة من التقويم وإلغاء تنبيهاتها المحلية. لا يمكن التراجع عن الحذف.'),
@@ -541,8 +548,11 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
               final next = [...sessions]..removeAt(index);
               if (await _saveSessions(next)) {
                 try { await LocalReminders.instance.cancelSession(item['id']); }
-                catch (_) { if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('حُذفت الجلسة، لكن تعذر إلغاء تنبيهها المحلي.'))); }
+                catch (_) { if (mounted) {
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('حُذفت الجلسة، لكن تعذر إلغاء تنبيهها المحلي.')));
+                } }
               }
             }
           }, itemBuilder: (_) => [

@@ -29,14 +29,16 @@ class _TrainingAssignmentsState extends State<AcademyTrainingAssignmentsScreen> 
 
   Future<void> _identity() async {
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||!user.emailVerified||(_uid!=null&&_uid!=user.uid))
+    if(user==null||!user.emailVerified||(_uid!=null&&_uid!=user.uid)) {
       throw StateError('يلزم تسجيل الدخول ببريد موثّق إلى حسابك المؤسسي');
+    }
     final claims=(await user.getIdTokenResult()).claims;
     final inst=claims?['institutionId'], role=claims?['role'];
     if(inst is! String||inst.isEmpty||
       !const {'student','teacher','admin'}.contains(role)||
-      (_inst!=null&&_inst!=inst)||(_role!=null&&_role!=role))
+      (_inst!=null&&_inst!=inst)||(_role!=null&&_role!=role)) {
       throw StateError('تغيّرت صلاحيات المستخدم؛ أعد فتح الشاشة');
+    }
     if(_inst==null){
       _inst=inst;_role=role as String;_uid=user.uid;
     }

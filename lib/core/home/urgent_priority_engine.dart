@@ -32,7 +32,9 @@ class UrgentPriorityEngine {
       final overdue = HomeUrgency.isOverdue(task, now);
       if (!overdue && (at != null
           ? at.isAfter(now.add(Duration(hours: horizonHours)))
-          : days > (horizonHours + 23) ~/ 24)) continue;
+          : days > (horizonHours + 23) ~/ 24)) {
+        continue;
+      }
       final reasons = <String>[];
       var score = 0;
       if (overdue) {

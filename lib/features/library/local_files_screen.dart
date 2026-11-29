@@ -50,8 +50,9 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
         if (f['id'] is! String ||
             f['name'] is! String ||
             f['data'] is! String ||
-            f['size'] is! int)
+            f['size'] is! int) {
           throw const FormatException('بيانات ملف غير صالحة');
+        }
       }
       raw = widget.store.read(key);
       // Broken bookmarks never prevent the owner from opening the source file.
@@ -73,8 +74,9 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
   }
 
   void notify(String s) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s)));
+    }
   }
 
   Future<void> _upload() async {
@@ -90,20 +92,25 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
       final bytes = f.bytes;
       if (bytes == null ||
           bytes.isEmpty ||
-          bytes.length > BookFileImporter.maxBytes)
+          bytes.length > BookFileImporter.maxBytes) {
         throw const FormatException(
             'الحد الأقصى 15 ميغابايت، والملف لا يكون فارغًا');
+      }
       if (files.fold<int>(0, (s, f) => s + (f['size'] as int)) + bytes.length >
-          60 * 1024 * 1024)
+          60 * 1024 * 1024) {
         throw const FormatException(
             'مساحة الملفات المحلية تجاوزت 60 ميغابايت؛ صدّر الملفات قبل إضافة المزيد');
+      }
       final ext = f.name.split('.').last.toLowerCase();
-      if (!['pdf', 'txt', 'md'].contains(ext))
+      if (!['pdf', 'txt', 'md'].contains(ext)) {
         throw const FormatException('صيغة غير مدعومة');
+      }
       if (ext == 'pdf' &&
           (bytes.length < 5 ||
               ascii.decode(bytes.take(5).toList(), allowInvalid: true) !=
-                  '%PDF-')) throw const FormatException('توقيع PDF غير صالح');
+                  '%PDF-')) {
+        throw const FormatException('توقيع PDF غير صالح');
+      }
       String text = '', warning = '';
       try {
         final extracted = BookFileImporter.extract(f.name, bytes);
@@ -167,7 +174,9 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
       final old = previous.where((p) =>
         p['id'] == 'pdf::$id').toList();
       if (old.length == 1 && old.single['position'] == pageIndex + 1 &&
-          old.single['total'] == count) return;
+          old.single['total'] == count) {
+        return;
+      }
       final name = file['name'].toString().trim();
       final title = name.length > 160 ? name.substring(0, 160) : name;
       final updated = HomeResume.upsert(previous, kind: 'pdf',
@@ -175,9 +184,11 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
         total: count, now: DateTime.now());
       await widget.store.writeRecordsBatch({HomeResume.key: updated},
         expectedRaw: {HomeResume.key: previousRaw});
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         pdfBookmarks[id] = updated.singleWhere((p) => p['id'] == 'pdf::$id');
       });
+      }
     }).catchError((Object e) {
       notify('تعذر حفظ صفحة PDF؛ بقي ملفك دون تغيير: $e');
     });

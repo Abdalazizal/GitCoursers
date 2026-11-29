@@ -81,7 +81,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       [Map<String, dynamic> extra = const {}]) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null || user.uid != _uid || !user.emailVerified ||
-        _institution == null) throw StateError('تغير الحساب أو انتهت الجلسة');
+        _institution == null) {
+      throw StateError('تغير الحساب أو انتهت الجلسة');
+    }
     await ensureAcademyAppCheck();
     final reply = await FirebaseFunctions.instanceFor(region:'us-central1')
         .sessionCallable('academyPrerequisites').call({
@@ -150,8 +152,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     if(type=='course'&&id==widget.courseId)return widget.courseTitle;
     final rows=type=='lesson'?_lessons:type=='unit'?_units:<Map<String,dynamic>>[];
     for(final row in rows){
-      if(row['id']==id||row['lessonId']==id||row['recordId']==id)
+      if(row['id']==id||row['lessonId']==id||row['recordId']==id) {
         return row['title']?.toString()??id;
+      }
     }
     return id;
   }
@@ -453,6 +456,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     final clipboard=await Clipboard.getData('text/plain');
     final controller=TextEditingController(text:clipboard?.text??'');
     try{
+      if (!mounted) return;
       final raw=await showDialog<String>(context:context,builder:(ctx)=>AlertDialog(
         title:const Text('استيراد السياسات بصيغة JSON'),
         content:SizedBox(width:650,child:Column(mainAxisSize:MainAxisSize.min,children:[
@@ -469,11 +473,13 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       if(value is! Map)throw FormatException('صيغة الملف غير صحيحة');
       final map=Map<String,dynamic>.from(value);
       if(map['schema']!='smart_horizons_prerequisite_export_v1'||
-        map['courseId']!=widget.courseId||map['partial']==true)
+        map['courseId']!=widget.courseId||map['partial']==true) {
         throw FormatException('ملف غير مطابق للدورة أو تصدير جزئي');
+      }
       final policies=map['policies'];
-      if(policies is! List||policies.isEmpty||policies.length>80)
+      if(policies is! List||policies.isEmpty||policies.length>80) {
         throw FormatException('يجب أن يحتوي الملف على 1 إلى 80 سياسة');
+      }
       const allowed={'title','description','targetType','targetId','cohortId',
         'strategy','requiredCount','effect','startOn','endOn','conditions','replacesPolicyId'};
       final batch=<Map<String,dynamic>>[];
@@ -486,7 +492,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         batch.add({'policyId':_randomId(),'profile':profile});
       }
       final chunks=<List<Map<String,dynamic>>>[];
-      for(var i=0;i<batch.length;i+=8)chunks.add(batch.skip(i).take(8).toList());
+      for(var i=0;i<batch.length;i+=8) {
+        chunks.add(batch.skip(i).take(8).toList());
+      }
       setState(()=>_busy=true);
       for(final group in chunks){
         final bytes=jsonEncode({'items':group}).length;
@@ -513,11 +521,13 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       }
       if(mounted){setState(()=>_busy=false);await _load(reset:true);
         _notice('نجح $success من ${batch.length}، وتعذّر إنشاء ${batch.length-success}');
-        if(failed.isNotEmpty&&mounted)await showDialog<void>(context:context,
+        if(failed.isNotEmpty&&mounted) {
+          await showDialog<void>(context:context,
           builder:(ctx)=>AlertDialog(title:const Text('تفاصيل الدفعات غير المنفذة'),
             content:SizedBox(width:500,height:240,child:ListView(children:[
               for(final e in failed)ListTile(title:Text(e))])),
             actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('إغلاق'))]));
+        }
       }
     }catch(e){if(mounted)setState(()=>_error='رفض الاستيراد: $e');}
     finally{controller.dispose();if(mounted)setState(()=>_busy=false);}
@@ -530,8 +540,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         type:FileType.custom,allowedExtensions:const ['xlsx'],withData:true);
       if(selected==null||selected.files.isEmpty)return;
       final file=selected.files.single;
-      if(file.bytes==null||file.bytes!.lengthInBytes>90000)
+      if(file.bytes==null||file.bytes!.lengthInBytes>90000) {
         throw StateError('يجب اختيار ملف XLSX صالح لا يتجاوز 90 كيلوبايت');
+      }
       final encoded=base64Encode(file.bytes!);
       setState(()=>_busy=true);
       final preview=await _call('xlsxPreview',{'xlsxBase64':encoded});
@@ -643,6 +654,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     if(target.length>8){_notice('يمكن إيقاف 8 سياسات كحد أقصى لكل دفعة');return;}
     final why=await _reason('إيقاف ${target.length} سياسات منشورة معًا');
     if(why==null||why.length<8)return;
+    if (!mounted) return;
     final accepted=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(
       title:const Text('تأكيد إيقاف جماعي'),
       content:Text('سيُوقف الخادم ${target.length} سياسات في معاملة واحدة، أو يرفض الدفعة '
@@ -701,6 +713,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       var working=false;
       String? failure;
       Map<String,dynamic>? comparison;
+      if (!mounted) return;
       await showDialog<void>(context:context,builder:(ctx)=>StatefulBuilder(
         builder:(ctx,update)=>AlertDialog(
           title:const Text('مقارنة شُعب المتطلب المعتمد'),
@@ -755,6 +768,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       String? reportError;
       bool working=false;
       Future<void> Function(void Function(void Function()) update,String action)? execute;
+      if (!mounted) return;
       await showDialog<void>(context:context,builder:(ctx)=>StatefulBuilder(
         builder:(ctx,update){
           execute=(u,action)async{
@@ -780,10 +794,12 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                     'backgroundEnabled':report?['backgroundEnabled']!=true});
                 report=Map<String,dynamic>.from(response['report'] as Map);
                 // Advance in small bounded steps; every step is a new server transaction.
-                if(action=='cohortAdvance')for(var i=0;i<19&&report?['status']=='scanning';i++){
-                  response=await _call('cohortAdvance',{'policyId':policy['policyId'],
-                    'cohortId':cohortId,'expectedRevision':report?['revision']});
-                  report=Map<String,dynamic>.from(response['report'] as Map);
+                if(action=='cohortAdvance'){
+                  for(var i=0;i<19&&report?['status']=='scanning';i++){
+                    response=await _call('cohortAdvance',{'policyId':policy['policyId'],
+                      'cohortId':cohortId,'expectedRevision':report?['revision']});
+                    report=Map<String,dynamic>.from(response['report'] as Map);
+                  }
                 }
               }
               reportError=null;
@@ -1022,9 +1038,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         if(_tab==0&&_role=='admin'&&status=='published')Checkbox(
           value:_batchSelection.contains('${row['policyId']}'),
           onChanged:(checked)=>setState((){
-            if(checked==true&&_batchSelection.length<8)
+            if(checked==true&&_batchSelection.length<8) {
               _batchSelection.add('${row['policyId']}');
-            else if(checked!=true)_batchSelection.remove('${row['policyId']}');
+            } else if(checked!=true){_batchSelection.remove('${row['policyId']}');}
           })),
         Expanded(child:Text('${row['title']}',
         style:const TextStyle(fontWeight:FontWeight.w800,fontSize:16))),

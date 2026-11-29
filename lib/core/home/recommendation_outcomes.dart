@@ -22,7 +22,9 @@ class RecommendationOutcomes {
       if (task['source'] != 'home_recommendation') continue;
       final day = DateTime.tryParse(task['date']?.toString() ?? '');
       if (day == null || day.isBefore(DateTime(start.year, start.month, start.day)) ||
-          !day.isBefore(DateTime(end.year, end.month, end.day))) continue;
+          !day.isBefore(DateTime(end.year, end.month, end.day))) {
+        continue;
+      }
       final key = task['done'] == true ? 'completed' : 'open';
       actions[key] = actions[key]! + 1;
     }

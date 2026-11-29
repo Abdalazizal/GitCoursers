@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_curriculum.dart';
-import '../lib/core/learning/duration_migration.dart';
-import '../lib/core/learning/study_duration.dart';
-import '../lib/core/learning/study_planner.dart';
+import 'package:smart_horizons_academy/core/academy/academy_curriculum.dart';
+import 'package:smart_horizons_academy/core/learning/duration_migration.dart';
+import 'package:smart_horizons_academy/core/learning/study_duration.dart';
+import 'package:smart_horizons_academy/core/learning/study_planner.dart';
 
 void main() {
   test('new curriculum nodes always store exact seconds', () {

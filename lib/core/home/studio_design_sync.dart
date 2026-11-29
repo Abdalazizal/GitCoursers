@@ -27,7 +27,9 @@ class StudioDesignSync {
         !RegExp(r'^[A-Za-z0-9_-]{1,128}$').hasMatch(raw['ownerUid'] as String) ||
         (raw['revision'] as int) < 0 || (raw['revision'] as int) >= 1000000000 ||
         raw['design'] is! String ||
-        utf8.encode(raw['design'] as String).length > maxBaselineBytes) return null;
+        utf8.encode(raw['design'] as String).length > maxBaselineBytes) {
+      return null;
+    }
     try {
       final settings = StudioDesignTransfer.decode(raw['design'] as String);
       if (settings.isEmpty) return null;

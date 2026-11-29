@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/learning/duration_migration.dart';
-import '../lib/core/learning/study_duration.dart';
-import '../lib/core/academy/academy_lessons.dart';
+import 'package:smart_horizons_academy/core/learning/duration_migration.dart';
+import 'package:smart_horizons_academy/core/learning/study_duration.dart';
+import 'package:smart_horizons_academy/core/academy/academy_lessons.dart';
 
 void main() {
   test('old minute records migrate exactly and repeatedly', () {

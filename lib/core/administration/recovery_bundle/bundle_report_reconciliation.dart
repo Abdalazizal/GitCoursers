@@ -19,5 +19,7 @@ class BundleReportReconciliation {
     final ids={...c.keys,...a.keys}.toList()..sort();
     return ids.map((id){final cycle=c[id],row=a[id];final status=cycle==null?'no_cycle':row==null?'no_audit':audit.checkedAt.isBefore(cycle.finished)?'older_audit':cycle.bundleDigest==null?'no_expected_digest':row.status!='matched'?'storage_gap':!matches(cycle,row.primary)||!matches(cycle,row.replica)?'different_content':cycle.status!='verified'?'failed_cycle':'matched';return BundleReconciliationRow(id,status,cycle,row);}).toList(growable:false);
   }
-  static String csv(Iterable<BundleReconciliationRow> rows){final b=StringBuffer('\uFEFF');void line(List<Object?> cells)=>b.writeln(cells.map((v)=>SafeCsv.cell(v,singleLine:true)).join(','));line(['run_id','comparison','cycle_status','cycle_finished_utc','expected_digest','audit_status','primary_digest','replica_digest']);for(final r in rows)line([r.runId,r.status,r.cycle?.status,r.cycle?.finished.toIso8601String(),r.cycle?.bundleDigest,r.audit?.status,r.audit?.primary.bundleDigest,r.audit?.replica.bundleDigest]);return b.toString();}
+  static String csv(Iterable<BundleReconciliationRow> rows){final b=StringBuffer('\uFEFF');void line(List<Object?> cells)=>b.writeln(cells.map((v)=>SafeCsv.cell(v,singleLine:true)).join(','));line(['run_id','comparison','cycle_status','cycle_finished_utc','expected_digest','audit_status','primary_digest','replica_digest']);for(final r in rows) {
+    line([r.runId,r.status,r.cycle?.status,r.cycle?.finished.toIso8601String(),r.cycle?.bundleDigest,r.audit?.status,r.audit?.primary.bundleDigest,r.audit?.replica.bundleDigest]);
+  }return b.toString();}
 }

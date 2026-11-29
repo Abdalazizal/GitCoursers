@@ -36,13 +36,15 @@ class _ActivityState extends State<AcademyLearningActivityScreen> {
 
   Future<void> _identity() async {
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||!user.emailVerified||(_uid!=null&&_uid!=user.uid))
+    if(user==null||!user.emailVerified||(_uid!=null&&_uid!=user.uid)) {
       throw StateError('يجب تسجيل الدخول ببريد مؤسسي موثق');
+    }
     final claims=(await user.getIdTokenResult()).claims;
     final inst=claims?['institutionId'];
     if(inst is! String||inst.isEmpty||claims?['role']!='student'||
-      (_institution!=null&&_institution!=inst))
+      (_institution!=null&&_institution!=inst)) {
       throw StateError('يلزم حساب طالب مُخوّل في المؤسسة نفسها');
+    }
     if(!mounted)return;
     setState((){_uid=user.uid;_institution=inst;});
   }

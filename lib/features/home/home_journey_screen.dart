@@ -78,7 +78,9 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
       final progress = widget.store.readRecords(LessonProgress.key);
       final assessments = widget.store.readRecords(AssessmentEngine.historyKey);
       if (StudyPlan.validate(tasks).isNotEmpty || LearningGraph.validate(nodes).isNotEmpty ||
-          LessonProgress.validate(progress).isNotEmpty) throw const FormatException('invalid study data');
+          LessonProgress.validate(progress).isNotEmpty) {
+        throw const FormatException('invalid study data');
+      }
       ranked = HomeDecisions.withGoals(
         ranked: HomeIntelligence.rank(tasks: tasks, nodes: nodes, progress: progress,
           subjects: AssessmentInsights.bySubject(assessments),
@@ -102,12 +104,14 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
       final issues = HomeJourney.validate(next);
       if (issues.isNotEmpty) throw FormatException(issues.first);
       await widget.store.writeRecords(HomeJourney.key, next);
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         journeys = next;
         if (selectedId == null || !next.any((r) => r['id'] == selectedId)) {
           selectedId = next.isEmpty ? null : next.last['id'].toString();
         }
       });
+      }
     } catch (e) { _toast('تعذر حفظ الرحلة الدراسية: $e'); }
     finally { if (mounted) setState(() => busy = false); }
   }

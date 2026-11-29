@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/private_draft_checkpoint.dart';
-import '../lib/core/knowledge/knowledge_private_share_draft.dart';
-import '../lib/core/knowledge/knowledge_shared_revision.dart';
+import 'package:smart_horizons_academy/core/knowledge/private_draft_checkpoint.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_private_share_draft.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_shared_revision.dart';
 void main(){
  const current=KnowledgeSharedRevision(title:'t',markdown:'base',revision:1,canEdit:true,isOwner:true,role:'edit');
  test('checkpoint requires exact existing private draft',(){const state=KnowledgePrivateDraftState(1,KnowledgePrivateShareDraft(1,'t','other',100),current:current);expect(()=>PrivateDraftCheckpoint.start(state,1,'t','local'),throwsFormatException);});

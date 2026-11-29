@@ -132,12 +132,16 @@ class KnowledgeStudio {
       }
       if (doc['schemaVersion'] != 1) issues.add('إصدار بنية غير مدعوم: $id');
       if (doc['title'] is! String || (doc['title'] as String).trim().isEmpty ||
-          (doc['title'] as String).length > 180) issues.add('عنوان غير صالح: $id');
+          (doc['title'] as String).length > 180) {
+        issues.add('عنوان غير صالح: $id');
+      }
       if (doc['markdown'] is! String || (doc['markdown'] as String).length > 100000) {
         issues.add('محتوى طويل أو غير صالح: $id');
       }
       if (doc['folder'] is! String ||
-          KnowledgeFolders.validatePath(doc['folder'] as String) != null) issues.add('مجلد غير صالح: $id');
+          KnowledgeFolders.validatePath(doc['folder'] as String) != null) {
+        issues.add('مجلد غير صالح: $id');
+      }
       if (doc['sourceRef'] is! String || (doc['sourceRef'] as String).length > 1000) {
         issues.add('مرجع مصدر غير صالح: $id');
       }
@@ -267,8 +271,11 @@ class KnowledgeStudio {
         final same = fields.every((key) =>
           jsonEncode(old[key]) == jsonEncode(item[key]));
         final sameStatus = statusOf(old) == statusOf(item);
-        if (!(same && sameStatus)) conflicts.add(id);
-        else skippedIdentical++;
+        if (!(same && sameStatus)) {
+          conflicts.add(id);
+        } else {
+          skippedIdentical++;
+        }
       }
     }
     final issues = validate(next);

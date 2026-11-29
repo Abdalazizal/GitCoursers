@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/features/academy/assistant/assistant_quota_status_model.dart';
-import '../lib/features/academy/assistant/assistant_quota_card.dart';
+import 'package:smart_horizons_academy/features/academy/assistant/assistant_quota_status_model.dart';
+import 'package:smart_horizons_academy/features/academy/assistant/assistant_quota_card.dart';
 Map<String,dynamic> response()=>{'policy':{'revision':1,'externalEnabled':true,'localEnabled':true,'dailyLimit':8,'institutionDailyLimit':1000,'localDailyLimit':30},'dayUtc':'2026-11-26','externalRemaining':2,'localRemaining':15};
 void main(){
   test('quota model validates UTC date and policy limits',(){final raw=response();final s=AssistantQuotaStatusModel.fromMap(raw);expect(s.localRemaining,15);expect(s.externalRemaining,2);expect(()=>AssistantQuotaStatusModel.fromMap({...raw,'externalRemaining':9}),throwsFormatException);expect(()=>AssistantQuotaStatusModel.fromMap({...raw,'dayUtc':'2026-02-30'}),throwsFormatException);});

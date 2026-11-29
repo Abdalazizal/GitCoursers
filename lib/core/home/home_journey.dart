@@ -47,22 +47,34 @@ class HomeJourney {
     final seen = <String>{};
     for (final row in rows) {
       if (row['id'] is! String || (row['id'] as String).isEmpty ||
-          !seen.add(row['id'] as String)) errors.add('معرف رحلة مفقود أو مكرر');
+          !seen.add(row['id'] as String)) {
+        errors.add('معرف رحلة مفقود أو مكرر');
+      }
       if (row['title'] is! String || (row['title'] as String).trim().isEmpty) errors.add('عنوان رحلة غير صالح');
       if (row['planTaskId'] != null && (row['planTaskId'] is! String ||
-          (row['planTaskId'] as String).trim().isEmpty)) errors.add('ربط الخطة غير صالح');
+          (row['planTaskId'] as String).trim().isEmpty)) {
+        errors.add('ربط الخطة غير صالح');
+      }
       if (row['learningNodeId'] != null && (row['learningNodeId'] is! String ||
-          (row['learningNodeId'] as String).trim().isEmpty)) errors.add('ربط المسار التعليمي غير صالح');
+          (row['learningNodeId'] as String).trim().isEmpty)) {
+        errors.add('ربط المسار التعليمي غير صالح');
+      }
       if (row['curriculumNodeId'] != null && (row['curriculumNodeId'] is! String ||
-          (row['curriculumNodeId'] as String).trim().isEmpty)) errors.add('ربط البرنامج الأكاديمي غير صالح');
+          (row['curriculumNodeId'] as String).trim().isEmpty)) {
+        errors.add('ربط البرنامج الأكاديمي غير صالح');
+      }
       if (row['goalId'] != null && (row['goalId'] is! String ||
-          (row['goalId'] as String).trim().isEmpty)) errors.add('ربط الهدف غير صالح');
+          (row['goalId'] as String).trim().isEmpty)) {
+        errors.add('ربط الهدف غير صالح');
+      }
       if (HomeHub.validDate(row['date']) == null) errors.add('تاريخ رحلة غير صالح');
       if (DateTime.tryParse(row['createdAt']?.toString() ?? '') == null) errors.add('وقت إنشاء غير صالح');
       final minutes = row['minutes'];
       final journeySeconds = StudyDuration.seconds(row);
       if (minutes is! int || journeySeconds < 300 || journeySeconds > 28800 ||
-          minutes != StudyDuration.roundedMinutes(journeySeconds)) errors.add('وقت الرحلة غير صالح');
+          minutes != StudyDuration.roundedMinutes(journeySeconds)) {
+        errors.add('وقت الرحلة غير صالح');
+      }
       final steps = row['steps'];
       if (steps is! List || steps.length > 96) {
         errors.add('قائمة خطوات الرحلة غير صالحة');

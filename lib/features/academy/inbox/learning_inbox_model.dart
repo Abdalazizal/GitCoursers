@@ -38,7 +38,9 @@ class LearningInboxPage {
     cursor=data['nextCursor']==null?null:Map<String,dynamic>.from(data['nextCursor'] as Map){
     if(data['scope']!=learningInboxScope||data['pageSize']!=20||items.length>20||
       items.map((v)=>v.id).toSet().length!=items.length||items.any((v)=>(status!=null&&v.status!=status)||(eventType!=null&&v.eventType!=eventType))||
-      (cursor!=null&&(cursor!['id'] is! String||cursor!['status']!=status||cursor!['eventType']!=eventType||items.isEmpty||cursor!['id']!=items.last.id)))throw const FormatException('invalid inbox page');
+      (cursor!=null&&(cursor!['id'] is! String||cursor!['status']!=status||cursor!['eventType']!=eventType||items.isEmpty||cursor!['id']!=items.last.id))) {
+      throw const FormatException('invalid inbox page');
+    }
   }
   final List<LearningInboxItem> items;
   final Map<String,dynamic>? cursor;

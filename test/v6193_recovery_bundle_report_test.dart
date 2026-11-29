@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/administration/recovery_bundle/bundle_report.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/bundle_report.dart';
 
 Map<String,dynamic> report()=>{'scope':'academic_media_bundle_verified_v1','institutionId':'school_1','sourceProject':'source-project','fingerprint':List.filled(64,'a').join(),'records':8,'assets':1,'files':4,'bytes':400,'bundleDigest':List.filled(64,'b').join(),'remoteWrites':0,'checkedAt':'2026-11-27T00:00:00.000Z'};
 RecoveryBundleReport parse(Map<String,dynamic> m)=>RecoveryBundleReport.parse(Uint8List.fromList(utf8.encode(jsonEncode(m))),'school_1','source-project');

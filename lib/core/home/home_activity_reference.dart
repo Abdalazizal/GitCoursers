@@ -85,7 +85,9 @@ class HomeActivityReference {
       // Direct navigation must have a stable, unique session identifier.
       final sessionId = session['id'];
       if (sessionId is! String || sessionId.isEmpty ||
-          focus.where((row) => row['id'] == sessionId).length != 1) return null;
+          focus.where((row) => row['id'] == sessionId).length != 1) {
+        return null;
+      }
       final seconds = session['seconds'];
       return <String, String>{
         'type': 'focus', 'id': session['id']?.toString() ?? '',

@@ -136,13 +136,17 @@ class ProjectTracker {
       }
       if (project['schemaVersion'] != 1 || project['title'] is! String ||
           (project['title'] as String).trim().isEmpty ||
-          (project['title'] as String).length > 200) errors.add('بيانات مشروع غير صالحة: $id');
+          (project['title'] as String).length > 200) {
+        errors.add('بيانات مشروع غير صالحة: $id');
+      }
       if (project['description'] is! String ||
           (project['description'] as String).length > 5000 ||
           !priorities.containsKey(project['priority']) ||
           !statuses.containsKey(project['status']) || project['archived'] is! bool ||
           !_deadline(project['dueUtc']) || !_timestamp(project['createdAt']) ||
-          !_timestamp(project['updatedAt'])) errors.add('حقول مشروع غير صالحة: $id');
+          !_timestamp(project['updatedAt'])) {
+        errors.add('حقول مشروع غير صالحة: $id');
+      }
     }
     return errors;
   }
@@ -159,14 +163,18 @@ class ProjectTracker {
       if (task['schemaVersion'] != 1 || task['projectId'] is! String ||
           (task['projectId'] as String).isEmpty ||
           task['title'] is! String || (task['title'] as String).trim().isEmpty ||
-          (task['title'] as String).length > 200) errors.add('بيانات مهمة غير صالحة: $id');
+          (task['title'] as String).length > 200) {
+        errors.add('بيانات مهمة غير صالحة: $id');
+      }
       if (task['description'] is! String || (task['description'] as String).length > 5000 ||
           task['assignee'] is! String || (task['assignee'] as String).length > 120 ||
           task['evidence'] is! String || (task['evidence'] as String).length > 3000 ||
           !priorities.containsKey(task['priority']) ||
           !taskStatuses.containsKey(task['status']) ||
           !_deadline(task['dueUtc']) || !_timestamp(task['createdAt']) ||
-          !_timestamp(task['updatedAt'])) errors.add('حقول مهمة غير صالحة: $id');
+          !_timestamp(task['updatedAt'])) {
+        errors.add('حقول مهمة غير صالحة: $id');
+      }
       final dependencies = task['dependsOn'];
       if (dependencies is! List || dependencies.length > 100 ||
           dependencies.any((e) => e is! String || e.isEmpty) ||

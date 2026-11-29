@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/serialization/bounded_json.dart';
+import 'package:smart_horizons_academy/core/serialization/bounded_json.dart';
 void main(){
  test('ignores braces and escapes inside strings',(){expect(BoundedJson.decode(r'{"markdown":"{[\"nested\"]}"}'),{'markdown':'{["nested"]}'});});
  test('rejects excessive nesting before JSON decode',(){final raw='${List.filled(30,'[').join()}0${List.filled(30,']').join()}';expect(()=>BoundedJson.decode(raw),throwsFormatException);});

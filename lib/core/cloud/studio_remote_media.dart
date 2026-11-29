@@ -34,11 +34,15 @@ class StudioRemoteMedia {
         List.generate(signature.length, (i) => b[i + offset] == signature[i])
             .every((equal) => equal);
     if (at(0, [137,80,78,71,13,10,26,10]) && at(12, [73,72,68,82]) &&
-        at(b.length - 12, [0,0,0,0,73,69,78,68])) return 'image/png';
+        at(b.length - 12, [0,0,0,0,73,69,78,68])) {
+      return 'image/png';
+    }
     if (at(0, [255,216,255]) && at(b.length - 2, [255,217])) return 'image/jpeg';
     if (at(0, [37,80,68,70,45]) &&
         String.fromCharCodes(b.sublist(b.length > 1024 ? b.length - 1024 : 0))
-            .contains('%%EOF')) return 'application/pdf';
+            .contains('%%EOF')) {
+      return 'application/pdf';
+    }
     if (at(0, [73,68,51]) || (b[0] == 255 && (b[1] & 224) == 224)) return 'audio/mpeg';
     if (at(0, [82,73,70,70]) && at(8, [87,65,86,69])) return 'audio/wav';
     if (at(4, [102,116,121,112]) && b.length >= 16) return 'video/mp4';
@@ -114,7 +118,9 @@ class StudioRemoteMedia {
         !allowed.contains(map['mimeType']) || map['size'] is! int ||
         map['size'] < 12 || map['size'] > maxBytes ||
         map['sha256'] is! String ||
-        !RegExp(r'^[a-f0-9]{64}$').hasMatch(map['sha256'] as String)) return null;
+        !RegExp(r'^[a-f0-9]{64}$').hasMatch(map['sha256'] as String)) {
+      return null;
+    }
     return StudioRemoteMediaItem(id: id, name: map['name'] as String,
       mime: map['mimeType'] as String, bytes: map['size'] as int);
   }

@@ -362,11 +362,13 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       final device = await _deviceIdentity();
       final result = await HomePlanCoordinator.commit(store: widget.store,
         before: plan, after: updated, sessions: sessions, device: device);
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         plan = updated;
         sessions = result.sessions;
         actionEvents = widget.store.readRecords(HomeEventLog.key);
       });
+      }
       await _syncDigest();
       return true;
     } catch (e) {
@@ -1066,7 +1068,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         final visibleCanvasCards = <Map<String, dynamic>>[];
         for (final entry in HomeDynamicCards.orderedCards(dynamicCards, device)) {
           if (!HomeDynamicCards.visibleForContext(entry, DateTime.now(),
-            hasTasks: plan.isNotEmpty, hasResults: history.isNotEmpty)) continue;
+            hasTasks: plan.isNotEmpty, hasResults: history.isNotEmpty)) {
+            continue;
+          }
           final title = entry['title'].toString();
           final content = entry['body'].toString();
           final kind = entry['kind'].toString();
@@ -1187,8 +1191,10 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                         errorBuilder: (_, __, ___) => const Icon(Icons.broken_image_outlined)));
                   case 'action': return OutlinedButton.icon(
                     onPressed: () => Clipboard.setData(ClipboardData(text: text)).then((_) {
-                      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text('تم نسخ محتوى البطاقة')));
+                      }
                     }), icon: const Icon(Icons.copy_outlined),
                     label: Text(text.isEmpty ? 'نسخ النص' : text));
                   case 'remote_media': return StudioRemoteMediaPlayer(
@@ -1792,7 +1798,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         for (final exam in exams.take(5)) HorizonListRow(
           leading: const Icon(Icons.event_note_outlined),
           title: Text(exam['title']?.toString() ?? 'اختبار'),
-          subtitle: Text('${HomeHub.day(DateTime.parse(exam['instanceStartUtc'].toString()).toLocal())}')),
+          subtitle: Text(HomeHub.day(DateTime.parse(exam['instanceStartUtc'].toString()).toLocal()))),
       ],
       ListTile(leading: const Icon(Icons.access_time_rounded),
         title: const Text('وقت التذكير اليومي بالمهام المتأخرة'),
@@ -2504,9 +2510,11 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
               value: (preferences['recommendationOpeningHour'] == 6) ? 'early' : 'regular',
               items: const [DropdownMenuItem(value: 'regular', child: Text('08:00–21:00')),
                 DropdownMenuItem(value: 'early', child: Text('06:00–23:00'))],
-              onChanged: (v) { if (v != null) _writeSettings({...preferences,
+              onChanged: (v) { if (v != null) {
+                _writeSettings({...preferences,
                 'recommendationOpeningHour': v == 'early' ? 6 : 8,
-                'recommendationClosingHour': v == 'early' ? 23 : 21}); })),
+                'recommendationClosingHour': v == 'early' ? 23 : 21});
+              } })),
           const ListTile(title: Text('تخصيص نافذة كل يوم بالدقيقة'),
             subtitle: Text('اختر بداية ونهاية مختلفة لكل يوم؛ يمكن تعديل أيام الراحة بشكل مستقل.')),
           for (final day in const {1:'الإثنين', 2:'الثلاثاء', 3:'الأربعاء', 4:'الخميس', 5:'الجمعة', 6:'السبت', 7:'الأحد'}.entries)
@@ -2622,8 +2630,10 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
               trailing: SizedBox(width: 160, child: AcademySelectField<int>(label: 'الوزن', icon: Icons.tune,
                 value: HomeRecommendationWeights.normalize(preferences['recommendationWeights'])[group.key],
                 options: {for (final w in HomeRecommendationWeights.options) w: '$w%'},
-                onChanged: (v) { if (v != null) _writeSettings({...preferences, 'recommendationWeights':
-                  {...HomeRecommendationWeights.normalize(preferences['recommendationWeights']), group.key: v}}); }))),
+                onChanged: (v) { if (v != null) {
+                  _writeSettings({...preferences, 'recommendationWeights':
+                  {...HomeRecommendationWeights.normalize(preferences['recommendationWeights']), group.key: v}});
+                } }))),
         ]),
       Builder(builder: (_) {
         final quality = HomeRecommendationActions.qualityStats(plan, preferences['recommendationDismissals']);
@@ -2864,8 +2874,10 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     final height = size == 'small' ? 56.0 : size == 'large' ? 104.0 : 76.0;
     final ids = selected;
     if (ids.isEmpty) return const SizedBox.shrink();
-    if (mode == 'list') return Column(children: [for (final id in ids)
+    if (mode == 'list') {
+      return Column(children: [for (final id in ids)
       SizedBox(height: height, child: Card(child: Center(child: Text(shortcutNames[id] ?? id))))]);
+    }
     return GridView.builder(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
       itemCount: ids.length, gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: mode == 'grid3' ? 3 : 2, mainAxisExtent: height < 88 ? 100 : height + 16),
@@ -3200,6 +3212,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         break;
       case 'search':
         if (widget.onSearch == null) { _message('البحث غير متاح من هذه الشاشة'); break; }
+        if (!mounted) return;
         Navigator.of(context).pop();
         widget.onSearch!();
         break;

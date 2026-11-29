@@ -18,7 +18,9 @@ class RecoveryBundleReport {
       r['sourceProject']!=project||r['remoteWrites']!=0||
       !RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(institution)||
       RegExp(r'^__.*__$').hasMatch(institution)||
-      !RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$').hasMatch(project))throw const FormatException('report scope');
+      !RegExp(r'^[a-z][a-z0-9-]{4,28}[a-z0-9]$').hasMatch(project)) {
+      throw const FormatException('report scope');
+    }
     String hash(String key){final v=r[key];if(v is! String||!RegExp(r'^[a-f0-9]{64}$').hasMatch(v))throw const FormatException('report fingerprint');return v;}
     int count(String key,int min,int max){final v=r[key];if(v is! int||v<min||v>max)throw const FormatException('report count');return v;}
     final records=count('records',0,6000),assets=count('assets',0,1200),files=count('files',3,1203),bytes=count('bytes',1,180*1024*1024);

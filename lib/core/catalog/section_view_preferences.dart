@@ -80,7 +80,8 @@ class SectionViewPreferences {
     final issues = validate(rows);
     if (issues.isNotEmpty) throw FormatException(issues.first);
     for (final row in rows) {
-      if (row['id'] == id) return SectionViewOptions(
+      if (row['id'] == id) {
+        return SectionViewOptions(
         layout: row['layout'] as String,
         density: row['density'] as String,
         columns: row['columns'] as int,
@@ -91,6 +92,7 @@ class SectionViewPreferences {
         animateCards: row['animateCards'] as bool? ?? false,
         cardShape: row['cardShape'] as String? ?? 'rounded',
         sortOrder: row['sortOrder'] as String? ?? 'catalog');
+      }
     }
     return const SectionViewOptions();
   }

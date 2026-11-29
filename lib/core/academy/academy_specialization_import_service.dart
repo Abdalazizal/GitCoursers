@@ -15,7 +15,9 @@ class AcademySpecializationImportService {
       return _invalid('invalid_json');
     }
     if (decoded is! Map || decoded['format'] != 'shca-specializations-v1' ||
-        decoded['specializations'] is! List) return _invalid('invalid_envelope');
+        decoded['specializations'] is! List) {
+      return _invalid('invalid_envelope');
+    }
     final rows = decoded['specializations'] as List;
     if (rows.length > 1000) return _invalid('batch_too_large');
     final rejected = <Map<String, dynamic>>[];

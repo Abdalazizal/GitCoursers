@@ -36,7 +36,9 @@ class HomeMetricsTrends {
     for (final record in assessments) {
       if (subject != null &&
           (record['bySubject'] is! Map ||
-           !(record['bySubject'] as Map).containsKey(subject))) continue;
+           !(record['bySubject'] as Map).containsKey(subject))) {
+        continue;
+      }
       if (within(when(record['completedAt']))) selfTests++;
     }
     return {'due': due, 'completed': completed, 'selfAssessments': selfTests};

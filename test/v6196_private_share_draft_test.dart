@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/knowledge_private_share_draft.dart';
-import '../lib/core/knowledge/knowledge_share_edit_receipt.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_private_share_draft.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_share_edit_receipt.dart';
 void main(){
  Map<String,dynamic> rev(int n)=>{'revision':n,'title':'عنوان','markdown':'نص','role':'edit','canEdit':true,'isOwner':false};
  Map<String,dynamic> state()=>{'version':1,'draft':{'baseRevision':1,'title':'','markdown':'مسودة','updatedAtMs':1234},'base':rev(1),'current':rev(2)};

@@ -8,7 +8,9 @@ class StudioRolePolicy {
   static StudioInstitutionRole? fromClaims(Map<String, dynamic>? claims,
       String institutionId) {
     if (claims == null || institutionId.isEmpty ||
-        claims['institutionId'] != institutionId) return null;
+        claims['institutionId'] != institutionId) {
+      return null;
+    }
     return switch (claims['role']) {
       'student' => StudioInstitutionRole.student,
       'teacher' => StudioInstitutionRole.teacher,

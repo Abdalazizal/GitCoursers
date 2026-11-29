@@ -156,7 +156,9 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
       try {
         final current = _entry(await _call('get', {'questionId': question['id']}));
         if (current['revision'] == revision + 1 && current['status'] == 'active' &&
-            _sameQuestion(current['question'] as _Row, question)) return;
+            _sameQuestion(current['question'] as _Row, question)) {
+          return;
+        }
       } catch (_) { /* Keep the original save failure for the editor. */ }
       throw StateError(_message(error));
     }
@@ -374,7 +376,8 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
       body: SafeArea(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 820),
         child: ListView.builder(padding: const EdgeInsets.all(16), itemCount: items.length + 2,
           itemBuilder: (_, i) {
-            if (i == 0) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (i == 0) {
+              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               _filters(),
               if (!widget.picking && widget.canEdit && _status == 'active')
                 Align(alignment: AlignmentDirectional.centerStart,
@@ -393,11 +396,16 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
                   child: const Text('إعادة تحميل القائمة')),
               ]),
             ]);
+            }
             if (i <= items.length) return _card(items[i - 1]);
-            if (_next != null) return TextButton(onPressed: _busy ? null : () => _load(append: true),
+            if (_next != null) {
+              return TextButton(onPressed: _busy ? null : () => _load(append: true),
               child: const Text('عرض المزيد'));
-            if (!_busy && _error == null && items.isEmpty) return const Padding(
+            }
+            if (!_busy && _error == null && items.isEmpty) {
+              return const Padding(
               padding: EdgeInsets.symmetric(vertical: 24), child: Text('لا توجد أسئلة مطابقة.'));
+            }
             return const SizedBox.shrink();
           })))),
       bottomNavigationBar: widget.picking ? SafeArea(top: false, child: Padding(

@@ -30,7 +30,9 @@ class AcademyPracticeQuizCloud {
          options is! List||options.length<2||options.length>4||
          options.any((o)=>o is! String||o.trim().isEmpty||o.length>150)||
          options.map((o)=>o.toString().trim().toLowerCase()).toSet().length!=options.length||
-         correct is! int||correct<0||correct>=options.length)return false;
+         correct is! int||correct<0||correct>=options.length) {
+        return false;
+      }
     }
     return true;
   }
@@ -46,7 +48,9 @@ class AcademyPracticeQuizCloud {
         !statuses.containsKey(row['status'])||
         (!staff&&row['status']!='published')||
         row['title'] is! String||row['questions'] is! List||
-        (row['questions'] as List).length<2)continue;
+        (row['questions'] as List).length<2) {
+        continue;
+      }
       // A student must never be asked to handle a leaked answer key.
       if(!staff&&(row['questions'] as List).any((q)=>q is! Map||q.containsKey('correctIndex'))){
         continue;

@@ -47,7 +47,9 @@ class StudioDesignVersions {
           DateTime.tryParse(created) == null || data is! Map || data.isEmpty ||
           data.keys.any((k) => k is! String || !designKeys.contains(k)) ||
           (data.containsKey('dynamicCards') &&
-              !StudioCardMedia.withinBudget(data['dynamicCards']))) continue;
+              !StudioCardMedia.withinBudget(data['dynamicCards']))) {
+        continue;
+      }
       try {
         final size = _size(item);
         if (size > maxOneBytes || total + size > maxAllBytes) continue;
@@ -76,7 +78,9 @@ class StudioDesignVersions {
       throw const FormatException('التصميم أو الصور غير صالحة للحفظ.');
     }
     var serial = now.microsecondsSinceEpoch;
-    while (old.any((e) => e['id'] == 'sv_$serial')) serial++;
+    while (old.any((e) => e['id'] == 'sv_$serial')) {
+      serial++;
+    }
     final entry = <String, dynamic>{'id': 'sv_$serial', 'name': name,
       'createdAt': now.toIso8601String(), 'design': design};
     if (_size(entry) > maxOneBytes || _size([...old, entry]) > maxAllBytes) {

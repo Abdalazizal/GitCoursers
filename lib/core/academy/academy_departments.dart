@@ -101,7 +101,9 @@ class AcademyDepartments {
     }
     for (final dept in nodes.where((n) => n['type'] == type && n['archived'] == true)) {
       if (nodes.any((n) => n['type'] == 'discipline' && n['departmentId'] == dept['id'] &&
-          n['archived'] != true)) issues.add('قسم مؤرشف مرتبط بتخصص نشط: ${dept['id']}');
+          n['archived'] != true)) {
+        issues.add('قسم مؤرشف مرتبط بتخصص نشط: ${dept['id']}');
+      }
     }
     return issues;
   }

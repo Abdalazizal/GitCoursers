@@ -48,6 +48,7 @@ class _DraftState extends State<PrivateShareDraftDialog>{
     setState(()=>busy=true);
     try{final fresh=await widget.client.readPrivateDraft(widget.id);if(!active)return;
       if(fresh.version!=before!.version||fresh.base==null||fresh.draft==null){setState((){state=fresh;message='تغيرت المسودة أو لم تعد المراجعة الأساسية متاحة.';});return;}
+      if (!mounted) return;
       Navigator.pop(context,fresh);
     }catch(_){if(active)setState(()=>message='تعذر تأكيد صلاحية الاسترجاع.');}
     finally{if(mounted)setState(()=>busy=false);}

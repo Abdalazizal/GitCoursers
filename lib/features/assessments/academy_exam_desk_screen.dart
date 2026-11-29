@@ -390,7 +390,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
     if (action == 'submit' && _answeredCount(_answers) == 0) { _notice('سجّل إجابة واحدة على الأقل قبل التسليم.'); return; }
     if (action == 'submit' && !await _confirm('تسليم الإجابات',
         'ستُرسل الإجابات الحالية ويُغلق تحرير هذه المحاولة. أجبت عن ${_answeredCount(_answers)} من ${_questions.length} سؤالًا. المتبقي: ${_questions.length - _answeredCount(_answers)}.',
-        'تسليم نهائي')) return;
+        'تسليم نهائي')) {
+      return;
+    }
     if (!_current(account)) return;
     if (_windowAt(_clock) != _Window.open) { _trackWindow(); return; }
     await _write(action, {'expectedRevision': _attempt!['revision'], 'answers': _answers},
@@ -409,25 +411,33 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
           {'studentUid': uid, 'expectedRevision': revision});
       if (!_current(generation) || _identity != identity || !_canMark || !_selectedRecord ||
           examId != _examId || uid != _studentUid || revision != _attempt?['revision'] ||
-          form != _formVersion) return;
+          form != _formVersion) {
+        return;
+      }
       const invalid = FormatException('تعذّر مطابقة اقتراح التصحيح مع المحاولة الحالية.');
       final marks = _row(preview['suggestedMarks']);
       final manual = preview['manualQuestionIds'];
       if (preview['examId'] != examId || preview['studentUid'] != uid ||
           preview['revision'] is! int || preview['revision'] != revision ||
           preview['available'] is! bool || marks == null || manual is! List ||
-          manual.any((id) => id is! String)) throw invalid;
+          manual.any((id) => id is! String)) {
+        throw invalid;
+      }
       final questions = {for (final q in _questions) q['id'] as String: q};
       final covered = manual.cast<String>().toSet();
       if (covered.length != manual.length || !questions.keys.toSet().containsAll(covered) ||
-          (preview['available'] == false && marks.isNotEmpty)) throw invalid;
+          (preview['available'] == false && marks.isNotEmpty)) {
+        throw invalid;
+      }
       final scores = <String, int>{};
       for (final entry in marks.entries) {
         final question = questions[entry.key];
         final score = entry.value;
         if (question == null || !covered.add(entry.key) ||
             !const {'true_false', 'multiple_choice'}.contains(question['kind']) ||
-            score is! int || (score != 0 && score != question['points'])) throw invalid;
+            score is! int || (score != 0 && score != question['points'])) {
+          throw invalid;
+        }
         scores[entry.key] = score;
       }
       if (covered.length != questions.length || preview['available'] != scores.isNotEmpty) throw invalid;
@@ -447,9 +457,13 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
     if (changed.isEmpty) return;
     if (replace && !await _confirm('استبدال الدرجات الموضوعية',
         'سيُعدّل النموذج درجات ${changed.length} من الأسئلة الموضوعية التي تختلف عن الاقتراح.',
-        'استبدال الدرجات')) return;
+        'استبدال الدرجات')) {
+      return;
+    }
     if (!_current(generation) || !identical(_suggestedMarks, preview) ||
-        !_selectedRecord || !_canMark) return;
+        !_selectedRecord || !_canMark) {
+      return;
+    }
     setState(() {
       for (final entry in changed.entries) { _scores[entry.key] = entry.value.toString(); }
       _formVersion++;
@@ -508,7 +522,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
     final account = _generation;
     if (!await _confirm('إرسال التصحيح للمراجعة',
         'سيُحفظ تصحيح ${_batch.length} من الطلاب على الخادم بانتظار قرار المراجع.',
-        'حفظ وإرسال') || !_current(account)) return;
+        'حفظ وإرسال') || !_current(account)) {
+      return;
+    }
     await _write('mark', {'rows': _batch.values.toList()}, 'حُفظت الدفعة وأُرسلت للمراجعة');
   }
 
@@ -522,7 +538,9 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
     }
     final account = _generation;
     if (action == 'approve' && !await _confirm('اعتماد الدرجة',
-        'ستظهر الدرجة التي راجعتها في سجل النتائج الرسمية للطالب.', 'اعتماد')) return;
+        'ستظهر الدرجة التي راجعتها في سجل النتائج الرسمية للطالب.', 'اعتماد')) {
+      return;
+    }
     if (!_current(account)) return;
     await _write(action, {
       if (!_student) 'studentUid': _studentUid!,

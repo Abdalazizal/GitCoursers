@@ -136,8 +136,10 @@ class _HomeCoachScreenState extends State<HomeCoachScreen> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('أُضيفت $newItems جلسات. افتح التقويم لتحديث إشعارات Android.')));
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذر حفظ الجلسات: $e')));
+      }
     } finally { if (mounted) setState(() => saving = false); }
   }
   @override

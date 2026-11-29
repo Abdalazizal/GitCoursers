@@ -26,7 +26,7 @@ class LessonSummaryBridge {
       title: summaryTitle.length > 180 ? summaryTitle.substring(0, 180) : summaryTitle,
       markdown: '## مقتطف من الدرس\n\n$quote\n\n## أفكاري وملاحظاتي\n\n',
       folder: 'ملخصات الدروس', tags: const ['من درس'],
-      sourceRef: 'academy:${publishedLesson['id']}@${version}#paragraph=${paragraph + 1}',
+      sourceRef: 'academy:${publishedLesson['id']}@$version#paragraph=${paragraph + 1}',
       now: now);
   }
 
@@ -60,7 +60,9 @@ class LessonSummaryReference {
     final version = match.group(2)!;
     final paragraph = int.tryParse(match.group(3)!);
     if (DateTime.tryParse(version) == null || paragraph == null ||
-        paragraph > 100000) return null;
+        paragraph > 100000) {
+      return null;
+    }
     return LessonSummaryReference(
       lessonId: match.group(1)!, sourceVersion: version,
       paragraph: paragraph);

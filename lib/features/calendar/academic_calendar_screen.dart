@@ -459,16 +459,20 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                             throw const FormatException('ملفات المكتبة غير سليمة');
                           }
                           if (loaded.isEmpty) {
-                            if (ctx.mounted) update(() => attachmentError =
+                            if (ctx.mounted) {
+                              update(() => attachmentError =
                               'لا توجد ملفات؛ أضف PDF أو نصًا من المكتبة أولًا.');
+                            }
                             return;
                           }
                           final selected = await _chooseAttachments(linkedIds, loaded);
-                          if (selected != null && ctx.mounted) update(() {
+                          if (selected != null && ctx.mounted) {
+                            update(() {
                             libraryFiles = loaded;
                             attachmentError = null;
                             linkedIds..clear()..addAll(selected);
                           });
+                          }
                         } catch (e) {
                           if (ctx.mounted) update(() => attachmentError = '$e');
                         }
@@ -518,12 +522,14 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
               ]),
               const SizedBox(height: 7),
               HorizonListRow(leading: const Icon(Icons.play_circle_outline), title: const Text('البداية'), subtitle: Text(_time(start)), trailing: const Icon(Icons.edit_calendar), onTap: () async { final value = await _pickDateTime(start);
-                  if (value != null) update(() {
+                  if (value != null) {
+                    update(() {
                     final length = end.difference(start);
                     start = value;
                     end = start.add(length <= Duration.zero
                       ? const Duration(minutes: 45) : length);
-                  }); }),
+                  });
+                  } }),
               HorizonListRow(leading: const Icon(Icons.stop_circle_outlined), title: const Text('النهاية'), subtitle: Text(_time(end)), trailing: const Icon(Icons.edit_calendar), onTap: () async { final value = await _pickDateTime(end);
                   if (value != null) update(() => end = value); }),
               if (!rescheduleOnly) AcademySelectField<String>(

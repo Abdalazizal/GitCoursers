@@ -51,8 +51,10 @@ class _LessonAttachmentsScreenState extends State<LessonAttachmentsScreen> {
   }
 
   void _notice(String message) {
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)));
+    }
   }
 
   Future<void> _commit(List<Map<String, dynamic>> next) async {

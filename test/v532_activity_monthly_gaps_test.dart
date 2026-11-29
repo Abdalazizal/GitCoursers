@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/home/home_activity_insights.dart';
+import 'package:smart_horizons_academy/core/home/home_activity_insights.dart';
 
 void main() {
   Map<String, dynamic> event(String time) => {'timestamp': time, 'type': 'task'};

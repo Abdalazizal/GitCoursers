@@ -28,7 +28,9 @@ class RecurringSessions {
         final date = DateTime(start.year, start.month, start.day + n * step,
             start.hour, start.minute, start.second);
         if (date.isAfter(until.add(const Duration(days: 31))) ||
-            (repeatUntil != null && date.isAfter(repeatUntil))) break;
+            (repeatUntil != null && date.isAfter(repeatUntil))) {
+          break;
+        }
         final key = occurrenceKey(session, date);
         final override = overrides[key] is Map
             ? Map<String, dynamic>.from(overrides[key] as Map) : <String, dynamic>{};

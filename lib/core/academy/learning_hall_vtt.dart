@@ -36,7 +36,9 @@ class LearningHallVtt {
         if (block.length > 16) throw const FormatException('Caption block too large');
       }
       if (block.isEmpty || block.first.startsWith('NOTE') ||
-          block.first.startsWith('STYLE') || block.first.startsWith('REGION')) continue;
+          block.first.startsWith('STYLE') || block.first.startsWith('REGION')) {
+        continue;
+      }
       final timingIndex = block.indexWhere((line) => line.contains(' --> '));
       if (timingIndex < 0 || timingIndex > 1 || timingIndex + 1 >= block.length) continue;
       final parts = block[timingIndex].split(' --> ');

@@ -109,10 +109,14 @@ class KnowledgeVersions {
   /// lines `'+'`. A removed line comes before an added line at the same point.
   static List<({String op, String text})> diffLines(List<String> a, List<String> b) {
     var head = 0;
-    while (head < a.length && head < b.length && a[head] == b[head]) head++;
+    while (head < a.length && head < b.length && a[head] == b[head]) {
+      head++;
+    }
     var tail = 0;
     while (tail < a.length - head && tail < b.length - head &&
-        a[a.length - 1 - tail] == b[b.length - 1 - tail]) tail++;
+        a[a.length - 1 - tail] == b[b.length - 1 - tail]) {
+      tail++;
+    }
     final middle = _myers(a.sublist(head, a.length - tail), b.sublist(head, b.length - tail));
     return [
       for (var k = 0; k < head; k++) (op: ' ', text: a[k]),

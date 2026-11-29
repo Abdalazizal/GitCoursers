@@ -46,7 +46,9 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
       final claims = (await user.getIdTokenResult()).claims;
       final institution = claims?['institutionId'];
       if (claims?['role'] != 'admin' || institution is! String ||
-          !_idPattern.hasMatch(institution)) throw StateError('صلاحية المسؤول المؤسسي مطلوبة');
+          !_idPattern.hasMatch(institution)) {
+        throw StateError('صلاحية المسؤول المؤسسي مطلوبة');
+      }
       await ensureAcademyAppCheck();
       final response = await FirebaseFunctions.instanceFor(region: 'us-central1')
           .sessionCallable('academyLearningHallCohortAnalytics').call(<String, dynamic>{
@@ -78,11 +80,15 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
     try {
       final csv = buildLearningHallCohortCsv(report);
       await Clipboard.setData(ClipboardData(text: csv));
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('تم نسخ تقرير CSV غير الرسمي؛ يمكن حفظه كملف CSV.')));
+      }
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذر تصدير التقرير: $e')));
+      }
     }
   }
 

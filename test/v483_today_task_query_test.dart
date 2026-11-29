@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/features/home/widgets/today_task_query.dart';
+import 'package:smart_horizons_academy/features/home/widgets/today_task_query.dart';
 
 void main() {
   final tasks = <Map<String, dynamic>>[

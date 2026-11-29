@@ -55,12 +55,16 @@ class _NetworkLinkLabScreenState extends State<NetworkLinkLabScreen> {
     try {
       await widget.store.writeRecordsBatch({keyName: [item, ...scenarios]},
         expectedRaw: {keyName: _scenariosRaw});
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         scenarios = [item, ...scenarios]; _scenariosRaw = widget.store.read(keyName);
       });
+      }
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذر حفظ التجربة: $e')));
+      }
     } finally { if (mounted) setState(() => saving = false); }
   }
 
@@ -75,12 +79,16 @@ class _NetworkLinkLabScreenState extends State<NetworkLinkLabScreen> {
     try {
       await widget.store.writeRecordsBatch({keyName: next},
         expectedRaw: {keyName: _scenariosRaw});
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         scenarios = next; _scenariosRaw = widget.store.read(keyName);
       });
+      }
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذر الحذف: $e')));
+      }
     }
   }
 

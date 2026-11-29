@@ -61,13 +61,17 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
       final policy = ReviewPolicy.encode(selected, DateTime.now());
       await widget.store.writeRecordsBatch({ReviewPolicy.key: [policy]},
         expectedRaw: {ReviewPolicy.key: _policyRaw});
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         multiplier = selected;
         _policyRaw = widget.store.read(ReviewPolicy.key);
       });
+      }
     } catch (e) {
-      if (mounted) setState(() => error =
+      if (mounted) {
+        setState(() => error =
         'لم تُحفظ سياسة الجدولة؛ قد تكون تغيرت في نافذة أخرى: $e');
+      }
     } finally {
       if (mounted) setState(() => policySaving = false);
     }
@@ -143,7 +147,8 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
       try {
         await widget.store.writeRecordsBatch({'stage3_questions': next},
           expectedRaw: {'stage3_questions': _bankRaw});
-        if (mounted) setState(() {
+        if (mounted) {
+          setState(() {
           _allBank = next;
           _bankRaw = widget.store.read('stage3_questions');
           questions = next.where((q) => q['archived'] != true &&
@@ -151,6 +156,7 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
             (q['field1']?.toString().trim().isNotEmpty ?? false)).toList();
           revealed = false;
         });
+        }
       } catch (e) {
         if (mounted) setState(() => error = 'تعذر حفظ البطاقة بسبب تعارض أو خطأ: $e');
       } finally {
@@ -185,7 +191,8 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
     try {
       await widget.store.writeRecordsBatch({'stage3_questions': next},
         expectedRaw: {'stage3_questions': _bankRaw});
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _allBank = next;
         _bankRaw = widget.store.read('stage3_questions');
         questions = next.where((q) => q['archived'] != true &&
@@ -193,6 +200,7 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
           (q['field1']?.toString().trim().isNotEmpty ?? false)).toList();
         revealed = false;
       });
+      }
     } catch (e) {
       if (mounted) setState(() => error = 'تعذر تغيير حالة البطاقة: $e');
     } finally {

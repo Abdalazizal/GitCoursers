@@ -84,18 +84,26 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
     if (_live) {
       final data = await _call('academyLearningHallSessions', 'list', {});
       if (data['scope'] != 'scheduled_external_live_class_not_attendance_evidence' ||
-          data['items'] is! List) throw const FormatException('بيانات الجلسات غير معتمدة');
-      if (mounted) setState(() => _sessions = [for (final row in data['items'] as List)
+          data['items'] is! List) {
+        throw const FormatException('بيانات الجلسات غير معتمدة');
+      }
+      if (mounted) {
+        setState(() => _sessions = [for (final row in data['items'] as List)
         if (row is Map) Map<String, dynamic>.from(row)]);
+      }
     } else {
       final data = await _call('academyLearningHallDiscussion', 'list', {});
       if (data['scope'] != 'moderated_discussion_not_official_evidence' ||
-          data['items'] is! List) throw const FormatException('بيانات النقاشات غير معتمدة');
-      if (mounted) setState(() {
+          data['items'] is! List) {
+        throw const FormatException('بيانات النقاشات غير معتمدة');
+      }
+      if (mounted) {
+        setState(() {
         _posts = [for (final row in data['items'] as List)
           if (row is Map) Map<String, dynamic>.from(row)];
         _next = data['nextPage'] as String?;
       });
+      }
     }
   });
 
@@ -104,12 +112,16 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
     if (after == null) return;
     final data = await _call('academyLearningHallDiscussion', 'list', {'afterId': after});
     if (data['scope'] != 'moderated_discussion_not_official_evidence' ||
-        data['items'] is! List) throw const FormatException('صفحة غير متوافقة');
-    if (mounted) setState(() {
+        data['items'] is! List) {
+      throw const FormatException('صفحة غير متوافقة');
+    }
+    if (mounted) {
+      setState(() {
       _posts = [..._posts, for (final row in data['items'] as List)
         if (row is Map) Map<String, dynamic>.from(row)];
       _next = data['nextPage'] as String?;
     });
+    }
   });
 
   Future<void> _postQuestion() => _run(() async {
@@ -124,8 +136,10 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
       if (editing != null) 'expectedRevision': editing['revision'],
     });
     _post.clear(); _editingPost = null;
-    if (mounted) setState(() => _error = editing == null
+    if (mounted) {
+      setState(() => _error = editing == null
       ? 'أُرسلت المشاركة للمراجعة، ولم تُنشر بعد.' : 'حُفظ تعديل المشاركة المعلقة.');
+    }
   });
 
   Future<void> _action(Map<String, dynamic> item, String action,
@@ -139,8 +153,10 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
       if (action == 'moderate') 'reason': _reason.text.trim(),
     };
     await _call('academyLearningHallDiscussion', action, fields);
-    if (mounted) setState(() => _error = action == 'report'
+    if (mounted) {
+      setState(() => _error = action == 'report'
       ? 'سُجل البلاغ للمراجعة' : 'نُفذ القرار على الخادم. حدّث الصفحة.');
+    }
   });
 
   Future<void> _chooseStart() async {
@@ -170,13 +186,17 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
       if (editing != null) 'expectedRevision': editing['revision'],
     });
     _editingSession = null;
-    if (mounted) setState(() => _error = editing == null
+    if (mounted) {
+      setState(() => _error = editing == null
       ? 'أُنشئ موعد عبر المزود الخارجي. ليس إثبات حضور.' : 'حُفظ تعديل موعد الجلسة.');
+    }
   });
 
   Future<void> _cancelMeeting(Map<String, dynamic> row) => _run(() async {
     if (row['id'] is! String || row['revision'] is! int ||
-        _reason.text.trim().length < 8) throw const FormatException('أدخل سبب إلغاء من 8 أحرف');
+        _reason.text.trim().length < 8) {
+      throw const FormatException('أدخل سبب إلغاء من 8 أحرف');
+    }
     await _call('academyLearningHallSessions', 'cancel', {
       'sessionId': row['id'], 'expectedRevision': row['revision'],
       'reason': _reason.text.trim(),
@@ -187,12 +207,16 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
   Future<void> _loadReports() => _run(() async {
     final data = await _call('academyLearningHallDiscussion', 'reports', {});
     if (data['scope'] != 'moderated_discussion_not_official_evidence' ||
-        data['items'] is! List) throw const FormatException('قائمة البلاغات غير موثوقة');
-    if (mounted) setState(() {
+        data['items'] is! List) {
+      throw const FormatException('قائمة البلاغات غير موثوقة');
+    }
+    if (mounted) {
+      setState(() {
       _showReports = true;
       _reports = [for (final raw in data['items'] as List)
         if (raw is Map) Map<String, dynamic>.from(raw)];
     });
+    }
   });
 
   Future<void> _resolveReport(Map<String, dynamic> report, String decision) => _run(() async {

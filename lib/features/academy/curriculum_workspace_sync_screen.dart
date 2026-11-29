@@ -41,8 +41,10 @@ class _CurriculumWorkspaceSyncScreenState extends State<CurriculumWorkspaceSyncS
   }
   Future<void> _sync()async=>_run(()async{
     final result=await _service.sync();
-    if(mounted)setState((){_result=result;_decisions.clear();_backupSaved=false;
+    if(mounted) {
+      setState((){_result=result;_decisions.clear();_backupSaved=false;
       _message=result.message;});
+    }
   });
   Future<void> _backup()async=>_run(()async{
     final local=_service.current();
@@ -57,11 +59,14 @@ class _CurriculumWorkspaceSyncScreenState extends State<CurriculumWorkspaceSyncS
   Future<void> _resolve()async=>_run(()async{
     final pending=_result?.pending;
     if(pending==null||!_backupSaved)throw StateError('احفظ النسخة الاحتياطية قبل حل التعارض');
-    if(_result!.conflicts.any((key)=>!_decisions.containsKey(key)))
+    if(_result!.conflicts.any((key)=>!_decisions.containsKey(key))) {
       throw StateError('اتخذ قرارًا لكل تعارض');
+    }
     await _service.applyExplicit(pending,_decisions);
-    if(mounted)setState((){_result=null;_message='نُفّذت قرارات التعارض بعد حفظ النسخة المحلية؛ أعد فتح الاستوديو لتحديث عرضه.';
+    if(mounted) {
+      setState((){_result=null;_message='نُفّذت قرارات التعارض بعد حفظ النسخة المحلية؛ أعد فتح الاستوديو لتحديث عرضه.';
       _backupSaved=false;_decisions.clear();});
+    }
   });
   Future<void> _getHistory()async=>_run(()async{
     final h=await _service.history();
@@ -71,10 +76,12 @@ class _CurriculumWorkspaceSyncScreenState extends State<CurriculumWorkspaceSyncS
     if(_restoreVersion==null||!_backupSaved)throw StateError('احفظ نسخة محلية وحدد مراجعة للاستعادة');
     await _service.restoreCloud(_restoreVersion!);
     final result=await _service.sync();
-    if(mounted)setState((){_message=result.pending==null?
+    if(mounted) {
+      setState((){_message=result.pending==null?
       'استُعيدت النسخة السحابية والمحلية بعد إنشاء نسخة محلية احتياطية.':
       'استُعيدت السحابة؛ لم تُمسّ البيانات المحلية بسبب تعارض يحتاج قرارك.';
       _result=result;_backupSaved=result.pending!=null;_decisions.clear();});
+    }
   });
   static String? _mime(String name){
     final lower=name.toLowerCase();
@@ -100,12 +107,15 @@ class _CurriculumWorkspaceSyncScreenState extends State<CurriculumWorkspaceSyncS
     final mime=_mime(file.name);
     final bytes=file.bytes;
     if(mime==null||bytes==null)throw StateError('تعذر قراءة الملف؛ يجب اختيار ملف حتى 48 ميجابايت');
-    if(bytes.length>CurriculumWorkspaceSync.maxAssetBytes)
+    if(bytes.length>CurriculumWorkspaceSync.maxAssetBytes) {
       throw StateError('حد المرفق الواحد 48 ميجابايت؛ الملفات الأكبر تحتاج مسار رفع مؤسسي مستقل');
+    }
     final asset=await _service.uploadMedia(file.name,mime,bytes);
     final items=await _service.mediaLibrary();
-    if(mounted)setState((){_media=items;
+    if(mounted) {
+      setState((){_media=items;
       _message='حُفظ ${asset['fileName']} بأمان في مكتبة المرفقات الخاصة بعد التحقق من البصمة.';});
+    }
   });
   Future<void> _downloadMedia(Map<String,dynamic> item)async=>_run(()async{
     final bytes=await _service.downloadMedia(item);

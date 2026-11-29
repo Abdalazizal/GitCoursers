@@ -52,7 +52,9 @@ class HomeTimelinePlan {
     final conflicts = <String>[];
     for (final session in sessions) {
       if (session['done'] == true ||
-          (linked.isNotEmpty && session['id'] == linked.single['id'])) continue;
+          (linked.isNotEmpty && session['id'] == linked.single['id'])) {
+        continue;
+      }
       final existingStart = StudyPlanner.parseTime(session['startsAt'])!;
       final existingEnd = existingStart.add(
         Duration(seconds: StudyDuration.seconds(session, minutesKey: 'durationMinutes')));

@@ -38,16 +38,26 @@ class StudentDashboardRecommendations {
     void add(String title, String reason, String action) => suggestions.add({
       'title': title, 'reason': reason, 'action': action,
     });
-    if (issues > 0) add('مراجعة سلامة بيانات الدراسة',
+    if (issues > 0) {
+      add('مراجعة سلامة بيانات الدراسة',
         'اكتُشفت $issues مشكلة محتملة؛ راجع السجلات قبل الاعتماد على المؤشرات.', 'refresh');
-    if (overdue > 0) add('معالجة المهام المتأخرة',
+    }
+    if (overdue > 0) {
+      add('معالجة المهام المتأخرة',
         'لديك $overdue مهمة متأخرة غير منجزة.', 'urgent');
-    if (due > 0) add('ابدأ بمهام اليوم',
+    }
+    if (due > 0) {
+      add('ابدأ بمهام اليوم',
         'توجد $due مهمة مستحقة اليوم.', 'tasks');
-    if (pendingSessions > 0) add('الاستعداد للجلسات القادمة',
+    }
+    if (pendingSessions > 0) {
+      add('الاستعداد للجلسات القادمة',
         'لديك $pendingSessions جلسة خلال الأربع والعشرين ساعة القادمة.', 'focus');
-    if (unfinishedJourneys > 0) add('استكمال الرحلات الدراسية',
+    }
+    if (unfinishedJourneys > 0) {
+      add('استكمال الرحلات الدراسية',
         'توجد $unfinishedJourneys رحلة بها خطوات غير مكتملة.', 'plan');
+    }
     // Assessment results are self-reported practice signals, not certified mastery.
     final weak = AssessmentInsights.bySubject(assessments).where((row) =>
         (row['questions'] as int) >= 3 && (row['percent'] as int) < 60).toList();
@@ -58,12 +68,18 @@ class StudentDashboardRecommendations {
           'نتيجة التدريب المسجلة في $subject هي $percent٪؛ راجع الأخطاء وأعد التدريب.', 'assessments');
     }
     final unfinishedLessons = progress.where((row) => row['status'] == 1).length;
-    if (unfinishedLessons > 0) add('استكمال الدروس المفتوحة',
+    if (unfinishedLessons > 0) {
+      add('استكمال الدروس المفتوحة',
         'هناك $unfinishedLessons درسًا مسجلًا قيد الدراسة.', 'progress');
-    if (activeGoals == 0) add('تحديد هدف تعليمي',
+    }
+    if (activeGoals == 0) {
+      add('تحديد هدف تعليمي',
         'لا توجد أهداف نشطة في السجلات المحلية.', 'plan');
-    if (suggestions.isEmpty) add('خطط لخطوتك التعليمية التالية',
+    }
+    if (suggestions.isEmpty) {
+      add('خطط لخطوتك التعليمية التالية',
         'لا توجد استحقاقات أو تنبيهات من البيانات المتاحة حاليًا.', 'new_task');
+    }
     return suggestions.take(limit).toList(growable: false);
   }
 }

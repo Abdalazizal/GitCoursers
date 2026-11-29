@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/knowledge_templates.dart';
-import '../lib/core/knowledge/knowledge_preferences_sync.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_templates.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_preferences_sync.dart';
 void main(){
   final a=KnowledgeTemplates.create(id:'a',title:'أ',markdown:'نص');
   final b=KnowledgeTemplates.create(id:'b',title:'ب',markdown:'نص');

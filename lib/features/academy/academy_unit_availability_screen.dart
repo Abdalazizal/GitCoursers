@@ -61,7 +61,9 @@ class _AcademyUnitAvailabilityState extends State<AcademyUnitAvailabilityScreen>
         .get(const GetOptions(source:Source.server));
       final data=course.data();
       if(data==null || data['status']!='published' || data['type']!='course' ||
-          data['outline'] is! List) throw StateError('الدورة غير منشورة');
+          data['outline'] is! List) {
+        throw StateError('الدورة غير منشورة');
+      }
       final response=await _call({'action':'list'});
       final units=(data['outline'] as List).whereType<Map>()
         .map((v)=>Map<String,dynamic>.from(v)).toList();

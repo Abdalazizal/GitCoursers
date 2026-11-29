@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/learning/study_planner.dart';
-import '../lib/core/learning/study_duration.dart';
-import '../lib/core/academy/academy_duration.dart';
-import '../lib/core/academy/academy_curriculum.dart';
+import 'package:smart_horizons_academy/core/learning/study_planner.dart';
+import 'package:smart_horizons_academy/core/learning/study_duration.dart';
+import 'package:smart_horizons_academy/core/academy/academy_duration.dart';
+import 'package:smart_horizons_academy/core/academy/academy_curriculum.dart';
 
 void main() {
   test('calendar session preserves 75 seconds, with compatible minutes', () {

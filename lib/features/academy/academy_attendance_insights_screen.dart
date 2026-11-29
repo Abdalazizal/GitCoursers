@@ -91,8 +91,10 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
         fileName:'attendance_${widget.departmentId}_page_$_currentPage.csv',
         type:FileType.custom,allowedExtensions:const ['csv'],
         bytes:Uint8List.fromList(utf8.encode(csv)));
-      if(file!=null&&mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if(file!=null&&mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content:Text('أُرسل التقرير للحفظ. يغطي الصفحة الحالية فقط وليس كل الطلاب.')));
+      }
     }catch(e){if(mounted)setState(()=>_error='تعذر تصدير CSV: $e');}
     finally{if(mounted)setState(()=>_busy=false);}
   }

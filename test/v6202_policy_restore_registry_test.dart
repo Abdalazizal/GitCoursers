@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/administration/backup_grants/policy_restore_registry.dart';
+import 'package:smart_horizons_academy/core/administration/backup_grants/policy_restore_registry.dart';
 const now=1800000000000;
 Map<String,dynamic> directoryRow(String uid)=>{'uid':uid,'scope':'restore_exact_policy_bundle','revision':1,'status':'active','backupId':'a'*64,'issuedAtMs':now-1000,'expiresAtMs':now+600000,'resolvedAtMs':null};
 Map<String,dynamic> directory(List rows)=>{'scope':'institution_policy_restore_directory_v1','institutionId':'school_01','observedAtMs':now,'items':rows,'nextCursor':null};

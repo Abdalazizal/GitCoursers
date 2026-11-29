@@ -61,11 +61,13 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
         ProjectTracker.tasksKey: nextTasks,
       }, expectedRaw: {ProjectTracker.projectsKey: projectsRaw,
         ProjectTracker.tasksKey: tasksRaw});
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         projects = nextProjects; tasks = nextTasks;
         projectsRaw = widget.store.read(ProjectTracker.projectsKey);
         tasksRaw = widget.store.read(ProjectTracker.tasksKey);
       });
+      }
       return true;
     } catch (e) {
       _toast('تغيرت البيانات أو فشل الحفظ. أعد تحميل الشاشة: $e');
@@ -652,8 +654,10 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
     final usable = selected ?? (list.isEmpty ? null : list.first);
     final related = usable == null ? <Map<String, dynamic>>[]
       : tasks.where((t) => t['projectId'] == usable['id']).toList();
-    if (mode == 2) related.sort((a, b) =>
+    if (mode == 2) {
+      related.sort((a, b) =>
       (a['dueUtc']?.toString() ?? '9999').compareTo(b['dueUtc']?.toString() ?? '9999'));
+    }
     return Scaffold(appBar: AppBar(title: const Text('إدارة المشاريع التعليمية'), bottom: const HorizonAppBarAccent(), actions: [
       IconButton(tooltip: 'نسخ تقرير مشاريع CSV', onPressed: loadError == null ? () async {
         await Clipboard.setData(ClipboardData(text: ProjectTracker.toCsv(projects, tasks)));

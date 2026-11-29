@@ -73,7 +73,9 @@ class StudyPlan {
       if (minutes is! int || minutes < 1 || minutes > 480) errors.add('مدة غير صالحة');
       final seconds = row['durationSeconds'];
       if (seconds != null && (seconds is! int || seconds < 1 || seconds > 28800 ||
-          minutes != StudyDuration.roundedMinutes(seconds))) errors.add('مدة الثواني غير صالحة');
+          minutes != StudyDuration.roundedMinutes(seconds))) {
+        errors.add('مدة الثواني غير صالحة');
+      }
       if (row['done'] is! bool) errors.add('حالة إنجاز غير صالحة');
       if (row.containsKey('startAt') && DayPlanSchedule.start(row) == null) {
         errors.add('وقت بداية المهمة غير صالح أو لا يطابق تاريخها');

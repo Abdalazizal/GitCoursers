@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_learning_completion_cloud.dart';
+import 'package:smart_horizons_academy/core/academy/academy_learning_completion_cloud.dart';
 
 void main() {
   const scope = AcademyLearningCompletionCloud.scope;

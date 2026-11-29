@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/home/home_layout.dart';
+import 'package:smart_horizons_academy/core/home/home_layout.dart';
 
 void main() {
   test('new custom cards do not unexpectedly appear in existing default layouts', () {

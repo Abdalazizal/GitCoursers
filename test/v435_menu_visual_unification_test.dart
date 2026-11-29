@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/app/widgets/academy_premium_menu.dart';
-import '../lib/app/widgets/academy_ui_kit.dart';
+import 'package:smart_horizons_academy/app/widgets/academy_premium_menu.dart';
+import 'package:smart_horizons_academy/app/widgets/academy_ui_kit.dart';
 
 void main() {
   testWidgets('The premium menu preserves selection and uses its shared action style',

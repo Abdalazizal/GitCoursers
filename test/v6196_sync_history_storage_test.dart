@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import '../lib/core/storage/local_store.dart';
-import '../lib/core/knowledge/sync_run_monitor.dart';
+import 'package:smart_horizons_academy/core/storage/local_store.dart';
+import 'package:smart_horizons_academy/core/knowledge/sync_run_monitor.dart';
 void main(){
  late Directory dir;late LocalStore store;String? uid;const key='knowledge_document_sync_history_v1';
  final e=SyncRunEvent(at:DateTime.utc(2026),status:'success',revision:1);

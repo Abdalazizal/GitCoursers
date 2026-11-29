@@ -41,6 +41,7 @@ class _ShareResolutionState extends State<ShareResolutionDialog>{
   Future<void> _commit()async{final p=plan;if(!active||busy||p==null||!p.ready||!showResult||p.conflicts.any((r)=>choices[r.id]!=r.choice))return;
     setState(()=>busy=true);try{final saved=await widget.client.commitResolution(widget.request,Map<String,String>.from(choices),p,guard:()=>active);if(!active)return;
       if(saved.title!=p.title||saved.markdown!=p.markdown||saved.revision<widget.request.current.revision||saved.revision>widget.request.current.revision+1)throw const FormatException('Unexpected result');
+      if (!mounted) return;
       Navigator.pop(context,saved);
     }catch(e){_fail(e);if(mounted){setState(()=>invalid=true);}}finally{if(mounted)setState(()=>busy=false);}}
   @override Widget build(BuildContext context){final p=plan,rows=p?.conflicts??const <ShareResolutionConflict>[],count=rows.where((r)=>choices.containsKey(r.id)).length,allChosen=count==rows.length;final filtered=ShareResolutionSelection.filtered(rows,choices,filter),pages=filtered.isEmpty?1:(filtered.length+7)~/8,index=page.clamp(0,pages-1).toInt();

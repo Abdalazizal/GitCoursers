@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/editor/document_table.dart';
-import '../lib/core/knowledge/editor/document_table_analysis.dart';
-import '../lib/core/knowledge/editor/document_table_history.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/document_table.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/document_table_analysis.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/document_table_history.dart';
 void main(){
  final t=DocumentTable.checked([['student','score'],['A','2'],['A','10'],['B','2'],['B',''],['C','text']],['default','right']);
  test('statistics distinguish numeric values, empty and invalid',(){final r=DocumentColumnAnalysis.inspect(t,1);expect([r.count,r.numeric,r.blank,r.invalid,r.distinct],[5,3,1,1,3]);expect(r.sum,14);expect(r.average,closeTo(14/3,.00001));expect(r.min,2);expect(r.max,10);});

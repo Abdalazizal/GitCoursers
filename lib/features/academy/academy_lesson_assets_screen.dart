@@ -67,8 +67,11 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
         'a_0123456789ABCDEFGHIJKL');
       if(!mounted)return;
       setState(() {_uid=user.uid;_institution=institution;_role=role;});
-      if(!_staff)await _chooseCohort();
-      else await _loadMore();
+      if(!_staff) {
+        await _chooseCohort();
+      } else {
+        await _loadMore();
+      }
     }catch(error){if(mounted)setState(()=>_error='$error');}
   }
 
@@ -164,8 +167,10 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
   }
 
   void _notice(String content) {
-    if(mounted)ScaffoldMessenger.of(context).showSnackBar(
+    if(mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content:Text(content)));
+    }
   }
 
   Future<void> _upload() async {
@@ -216,7 +221,9 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
 
   Future<void> _finalize(Map<String,dynamic> item) async {
     if(!_staff||_busy||item['ownerUid']!=_uid||
-        item['status']!='reserved')return;
+        item['status']!='reserved') {
+      return;
+    }
     setState(()=>_busy=true);
     try {
       await _call('academyAssetFinalize',{
@@ -279,11 +286,13 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
           'assetId':item['assetId'],'cohortId':_cohortId,
         });
         final raw=release['url'];
-        if(raw is! String||!raw.startsWith('https://'))
+        if(raw is! String||!raw.startsWith('https://')) {
           throw StateError('فشل الحصول على رابط مؤقت مصرح به');
+        }
         final response=await http.get(Uri.parse(raw));
-        if(response.statusCode!=200||response.bodyBytes.length>AcademyLessonAssetsCloud.maxBytes)
+        if(response.statusCode!=200||response.bodyBytes.length>AcademyLessonAssetsCloud.maxBytes) {
           throw StateError('تعذر استلام الملف ضمن المدة المحددة');
+        }
         bytes=response.bodyBytes;
       }
       if(bytes==null||bytes.length!=item['sizeBytes']||

@@ -26,8 +26,10 @@ class _PortableState extends State<InstitutionVisualPortableCard>{
     final local=widget.readLocal(),picked=await FilePicker.platform.pickFiles(type:FileType.custom,allowedExtensions:['json'],withData:false,withReadStream:true);
     if(picked==null||!active)return;final file=picked.files.single;if(file.readStream==null)throw const FormatException('Visual file stream unavailable');
     final incoming=InstitutionVisualPortable.decode(await readBoundedFile(file.readStream!,size:file.size,maxBytes:InstitutionVisualPortable.maxBytes,active:()=>active));if(!active)return;
+    if (!mounted) return;
     final result=await showDialog<InstitutionVisualProfile>(context:context,builder:(_)=>KnowledgeAccountFence(account:widget.uid,child:InstitutionVisualMergeDialog(merge:InstitutionVisualMerge(local,incoming),sourceLabel:'الملف',globalRadius:widget.globalRadius)));
     if(result==null||!active)return;
+    if (!mounted) return;
     final approved=await showDialog<bool>(context:context,builder:(ctx)=>KnowledgeAccountFence(account:widget.uid,child:AlertDialog(title:const Text('اعتماد المظهر على الجهاز؟'),content:const Text('تُطبق الحقول المختارة على الإعدادات المشتركة في هذا الجهاز فقط. لن تُرسل إلى السحابة.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إلغاء')),FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('تطبيق'))])));
     if(approved!=true||!active)return;if(widget.readLocal().fingerprint!=local.fingerprint)throw StateError('Local profile changed');await widget.applyLocal(widget.uid,result,local);if(active)setState(()=>message='تم تطبيق الحقول المختارة على الجهاز.');
   }

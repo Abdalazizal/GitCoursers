@@ -70,10 +70,12 @@ class DayPlanSchedule {
         final a = intervals[i], b = intervals[j];
         final overlapEnd = a.end.isBefore(b.end) ? a.end : b.end;
         final seconds = overlapEnd.difference(b.start).inSeconds;
-        if (seconds > 0) result.add({
+        if (seconds > 0) {
+          result.add({
           'firstId': a.id, 'secondId': b.id,
           'overlapSeconds': seconds, 'startsAt': b.start.toIso8601String(),
         });
+        }
       }
     }
     return result;

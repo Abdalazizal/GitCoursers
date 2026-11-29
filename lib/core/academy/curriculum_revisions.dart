@@ -19,8 +19,9 @@ class CurriculumRevisions {
 
   static Map<String, dynamic> edit(
       Map<String, dynamic> old, Map<String, dynamic> changed) {
-    if (old['status'] == 'published')
+    if (old['status'] == 'published') {
       throw StateError('اسحب العنصر المنشور إلى المراجعة قبل تعديل محتواه');
+    }
     return {
       ...changed,
       'id': old['id'],
@@ -37,8 +38,9 @@ class CurriculumRevisions {
           !ids.add(r['id']) ||
           r['bundle'] is! String ||
           r['reason'] is! String ||
-          DateTime.tryParse(r['at']?.toString() ?? '') == null)
+          DateTime.tryParse(r['at']?.toString() ?? '') == null) {
         throw const FormatException('سجل إصدارات غير صالح');
+      }
       AcademyCurriculum.readBundle(r['bundle']);
     }
   }

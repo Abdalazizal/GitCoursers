@@ -36,12 +36,14 @@ class CurriculumWorkspaceMerge {
         final before=bm[id],ours=lm[id],theirs=rm[id];
         final oursChanged=!equal(ours,before),theirsChanged=!equal(theirs,before);
         Map<String,dynamic>? chosen;
-        if(!oursChanged)chosen=theirs;
-        else if(!theirsChanged||equal(ours,theirs))chosen=ours;
+        if(!oursChanged) {
+          chosen=theirs;
+        } else if(!theirsChanged||equal(ours,theirs)){chosen=ours;}
         else {
           final key='$scope:$id',selection=choices[key];
-          if(selection=='local')chosen=ours;
-          else if(selection=='cloud')chosen=theirs;
+          if(selection=='local') {
+            chosen=ours;
+          } else if(selection=='cloud'){chosen=theirs;}
           else {conflicts.add(key);chosen=ours;}
         }
         if(chosen!=null)out.add(Map<String,dynamic>.from(chosen));

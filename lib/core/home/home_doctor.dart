@@ -99,9 +99,11 @@ class HomeDoctor {
         .where((row) => row['sourcePlanId'] is String &&
           (row['sourcePlanId'] as String).isNotEmpty &&
           !tasks.contains(row['sourcePlanId'])).length;
-      if (missing > 0) results.add({'key': 'calendar_links', 'severity': 'warning',
+      if (missing > 0) {
+        results.add({'key': 'calendar_links', 'severity': 'warning',
         'title': 'روابط الخطة بالتقويم',
         'detail': '$missing جلسة تشير إلى مهمة غير موجودة؛ لا تُحذف الجلسات تلقائياً.'});
+      }
     }
     // Read-only cross-module integrity: a deleted goal must not silently
     // produce progress in an unrelated goal. Historical journeys are retained.
@@ -268,7 +270,7 @@ class HomeDoctor {
         'key': 'educational_tools_overview', 'severity': 'ok',
         'title': 'ترابط الأدوات التعليمية الأربع',
         'detail': '${goals.length} هدف • ${journeys.length} رحلة '
-            '(${linkedToGoal} مرتبطة بهدف، ${linkedToPlan} مرتبطة بمهمة خطة) '
+            '($linkedToGoal مرتبطة بهدف، $linkedToPlan مرتبطة بمهمة خطة) '
             '• $finishedSteps خطوة موثقة • ${plan.length} مهمة خطة '
             '• ${bookmarks.length} نقطة متابعة. هذه أعداد مستقلة وليست مجموع إنجاز واحد.',
       });

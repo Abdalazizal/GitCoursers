@@ -13,7 +13,9 @@ class HomeCardVisibility {
       final days = value['weekdays'];
       if (start is! int || end is! int || start < 0 || end > 1440 ||
           start > 1439 || end < 0 || start == end || days is! List || days.isEmpty || days.length > 7 ||
-          days.any((d) => d is! int || d < 1 || d > 7)) continue;
+          days.any((d) => d is! int || d < 1 || d > 7)) {
+        continue;
+      }
       final from = value['fromDate'];
       final until = value['untilDate'];
       bool validDate(Object? date) => date == null || (date is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(date) && DateTime.tryParse(date) != null && DateTime.parse(date).toIso8601String().substring(0, 10) == date);

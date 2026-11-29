@@ -7,6 +7,7 @@ import 'package:smart_horizons_academy/app/performance_profile.dart';
 import 'package:smart_horizons_academy/app/widgets/horizon_motion_list.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
 import 'package:smart_horizons_academy/features/home/catalog_navigation.dart';
+import 'support/widget_hive.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -60,7 +61,7 @@ void main() {
       appearance.dispose();
       await tester.runAsync(store.close);
     } finally {
-      await Hive.close();
+      await closeHiveInWidgetTest(tester);
       if (directory.existsSync()) directory.deleteSync(recursive: true);
     }
   });
@@ -84,7 +85,7 @@ void main() {
       reloaded.dispose();
       await tester.runAsync(store.close);
     } finally {
-      await Hive.close();
+      await closeHiveInWidgetTest(tester);
       if (directory.existsSync()) directory.deleteSync(recursive: true);
     }
   });

@@ -28,17 +28,21 @@ class AcademyCourseProgressCloud {
          'only_loaded_page_not_entire_course'||
        (mode=='student'?v['cohortId']!=cohortId:v['cohortId']!=null)||
        v['pageSize']!=2||v['pageMetrics'] is! Map||v['lessons'] is! List||
-       v['hasMore'] is! bool||v['pageCount'] is! int)return null;
+       v['hasMore'] is! bool||v['pageCount'] is! int) {
+      return null;
+    }
     final rows=v['lessons'] as List;
     if(rows.length!=v['pageCount']||rows.length>2)return null;
     if(v['hasMore']==true){
       final next=v['nextCursor'];
       if(next is! String||!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(next)||
-         (requestedCursor!=null&&next.compareTo(requestedCursor)<=0))return null;
+         (requestedCursor!=null&&next.compareTo(requestedCursor)<=0)) {
+        return null;
+      }
       if(v['cursorScope']=='scanned_catalog_page'){
         if(mode!='student'||rows.length>=2||rows.any((r)=>r is! Map||r['lessonId'] is! String||(r['lessonId'] as String).compareTo(next)>0))return null;
-      }else if(v.containsKey('cursorScope')||rows.length!=2||rows.last is! Map||next!=rows.last['lessonId'])return null;
-    }else if(v['nextCursor']!=null)return null;
+      }else if(v.containsKey('cursorScope')||rows.length!=2||rows.last is! Map||next!=rows.last['lessonId']){return null;}
+    }else if(v['nextCursor']!=null){return null;}
     final seen=<String>{};
     if(requestedCursor!=null)seen.add(requestedCursor);
     var total=0,assignments=0,quizzes=0,participated=0,
@@ -51,9 +55,13 @@ class AcademyCourseProgressCloud {
          (requestedCursor!=null&&id.compareTo(requestedCursor)<=0)||
          title is! String||title.isEmpty||row['unitId'] is! String||
          !_count(row['sequence'],100)||!_count(row['durationSeconds'],86400)||
-         row['metrics'] is! Map||row['nextSteps'] is! List)return null;
+         row['metrics'] is! Map||row['nextSteps'] is! List) {
+        return null;
+      }
       if(row.containsKey('studentUid')||row.containsKey('answerText')||
-         row.containsKey('correctIndex')||row.containsKey('choices'))return null;
+         row.containsKey('correctIndex')||row.containsKey('choices')) {
+        return null;
+      }
       final m=Map<String,dynamic>.from(row['metrics'] as Map);
       if(mode=='student'){
         if(row['scope']!='student_formative_evidence')return null;
@@ -64,29 +72,39 @@ class AcademyCourseProgressCloud {
           m['submittedAssignments']+m['returnedAssignments']+
             m['reviewedAssignments']>m['publishedAssignments']||
           m['participatedActivities']!=m['submittedAssignments']+m['returnedAssignments']+
-            m['reviewedAssignments']+m['attemptedQuizzes'])return null;
+            m['reviewedAssignments']+m['attemptedQuizzes']) {
+          return null;
+        }
         final expected=m['totalPublishedActivities']==0?null:
           (100*m['participatedActivities']/m['totalPublishedActivities']).round();
         if(m['participationPercent']!=expected)return null;
         if(m['averageBestPracticePercent']!=null&&
-           !_count(m['averageBestPracticePercent'],100))return null;
+           !_count(m['averageBestPracticePercent'],100)) {
+          return null;
+        }
         if((m['attemptedQuizzes']==0)!=(m['averageBestPracticePercent']==null))return null;
         if(row['nextSteps'].length>4)return null;
         for(final rawNext in row['nextSteps'] as List){
           if(rawNext is! Map||rawNext['lessonId']!=id||
              rawNext['id'] is! String||rawNext['title'] is! String||
              !{'quiz','assignment'}.contains(rawNext['kind'])||
-             !{'needs_revision','not_started'}.contains(rawNext['reason']))return null;
+             !{'needs_revision','not_started'}.contains(rawNext['reason'])) {
+            return null;
+          }
         }
         participated+=m['participatedActivities'] as int;
         if(m['participatedActivities']>0)lessonsWith++;
         if(m['totalPublishedActivities']>0&&
-           m['participatedActivities']==m['totalPublishedActivities'])lessonsAll++;
+           m['participatedActivities']==m['totalPublishedActivities']) {
+          lessonsAll++;
+        }
       }else{
         if(row['scope']!='staff_published_workload_only'||row['nextSteps'].isNotEmpty||
            m.length!=3||m.containsKey('participatedActivities')||
            !_count(m['totalPublishedActivities'],65)||
-           !_count(m['publishedAssignments'],40)||!_count(m['publishedQuizzes'],25))return null;
+           !_count(m['publishedAssignments'],40)||!_count(m['publishedQuizzes'],25)) {
+          return null;
+        }
       }
       if(m['totalPublishedActivities']!=m['publishedAssignments']+m['publishedQuizzes'])return null;
       total+=m['totalPublishedActivities'] as int;
@@ -103,12 +121,16 @@ class AcademyCourseProgressCloud {
        page['practiceBestPercentageCount']>(mode=='student'?quizzes:0)||
        (mode=='staff'&&(page['practiceBestPercentageSum']!=0||
          page['practiceBestPercentageCount']!=0))||
-       page['practiceBestPercentageSum']>100*page['practiceBestPercentageCount'])return null;
+       page['practiceBestPercentageSum']>100*page['practiceBestPercentageCount']) {
+      return null;
+    }
     // Older servers can omit recognition. Never trust an inconsistent award.
     if(v.containsKey('recognition')){
       final r=v['recognition'];
       if(mode!='student'||r is! Map||r.length!=3||r['scope']!='private_formative_loaded_page_only'||
-         r['points']!=participated*10||r['badges'] is! List)return null;
+         r['points']!=participated*10||r['badges'] is! List) {
+        return null;
+      }
       final expected=recognitionBadges(total,participated,lessonsAll);
       final badges=r['badges'] as List;
       if(badges.length!=expected.length||!expected.every((b)=>badges.contains(b)))return null;
@@ -188,7 +210,9 @@ class AcademyCourseProgressCloud {
     final values={for(final key in keys)key:0};
     for(final page in pages){
       final m=Map<String,dynamic>.from(page['pageMetrics'] as Map);
-      for(final key in keys)values[key]=values[key]!+(m[key] as int);
+      for(final key in keys) {
+        values[key]=values[key]!+(m[key] as int);
+      }
     }
     return values;
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/features/home/widgets/educational_tools_header.dart';
+import 'package:smart_horizons_academy/features/home/widgets/educational_tools_header.dart';
 
 void main() {
   testWidgets('shared educational tools surfaces render in RTL', (tester) async {

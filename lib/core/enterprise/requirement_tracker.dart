@@ -17,7 +17,7 @@ class RequirementTracker {
     if (entry['status'] == 'user_verified') {
       for (final field in const ['check', 'result', 'environment', 'reviewer']) {
         if (entry[field] is! String || (entry[field] as String).trim().isEmpty) {
-          errors.add('لا يمكن توثيق مراجعة دون ${field}');
+          errors.add('لا يمكن توثيق مراجعة دون $field');
         }
       }
     }

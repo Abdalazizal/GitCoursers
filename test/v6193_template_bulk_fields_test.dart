@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/editor/template_bulk_fields.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/template_bulk_fields.dart';
 void main(){
   test('renames simultaneously and supports swaps',(){
     expect(TemplateBulkFields.rename('{{أ}} {{ب}} {{أ}}',{'أ':'ب','ب':'أ'},limit:100),'{{ب}} {{أ}} {{ب}}');

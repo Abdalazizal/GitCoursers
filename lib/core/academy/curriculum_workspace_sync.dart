@@ -41,15 +41,18 @@ class CurriculumWorkspaceSync {
     final token=await user.getIdTokenResult();
     final inst=token.claims?['institutionId'],role=token.claims?['role'];
     if(inst is! String||!RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(inst)||
-      !const {'admin','teacher'}.contains(role))throw StateError('تحتاج إلى صلاحية مؤسسية');
+      !const {'admin','teacher'}.contains(role)) {
+      throw StateError('تحتاج إلى صلاحية مؤسسية');
+    }
     return (uid:user.uid,inst:inst);
   }
   static Future<Map<String,dynamic>> call(String action,Map<String,dynamic> input,
       {String? expectedUid,String? expectedInstitution})async{
     final user=await identity();
     if((expectedUid!=null&&expectedUid!=user.uid)||
-       (expectedInstitution!=null&&expectedInstitution!=user.inst))
+       (expectedInstitution!=null&&expectedInstitution!=user.inst)) {
       throw StateError('تغيّر الحساب المؤسسي أثناء المزامنة');
+    }
     await ensureAcademyAppCheck();
     final answer=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyCurriculumWorkspace').call({
@@ -62,8 +65,9 @@ class CurriculumWorkspaceSync {
       {String? expectedUid,String? expectedInstitution})async{
     final who=await identity();
     if((expectedUid!=null&&who.uid!=expectedUid)||
-       (expectedInstitution!=null&&who.inst!=expectedInstitution))
+       (expectedInstitution!=null&&who.inst!=expectedInstitution)) {
       throw StateError('تغيّر الحساب المؤسسي');
+    }
     await ensureAcademyAppCheck();
     final res=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyCurriculumStorage').call({
@@ -80,11 +84,13 @@ class CurriculumWorkspaceSync {
     final hash=head['sha256'];
     final size=head['sizeBytes'];
     if(path is! String||!path.startsWith('academy_curriculum_sync/${who.inst}/${who.uid}/snapshots/')||
-      hash is! String||size is! int||size<=0||size>maxSnapshotBytes)
+      hash is! String||size is! int||size<=0||size>maxSnapshotBytes) {
       throw StateError('مرجع سحابي غير صالح');
+    }
     final data=await FirebaseStorage.instance.ref(path).getData(maxSnapshotBytes);
-    if(data==null||data.length!=size||sha256.convert(data).toString()!=hash)
+    if(data==null||data.length!=size||sha256.convert(data).toString()!=hash) {
       throw StateError('فشل التحقق من سلامة النسخة السحابية؛ لم تُلمس بيانات الجهاز');
+    }
     final remote=jsonDecode(utf8.decode(data));
     if(remote is! Map)throw const FormatException('نسخة سحابية غير صالحة');
     return {...head,'bundle':remote};
@@ -93,8 +99,10 @@ class CurriculumWorkspaceSync {
   static Future<Map<String,dynamic>> _uploadBundle(({String uid,String inst}) who,
       AcademyImport data,int expectedRevision)async{
     final bytes=Uint8List.fromList(utf8.encode(AcademyCurriculum.exportBundle(data.nodes,data.links)));
-    if(bytes.length>maxSnapshotBytes)throw StateError(
+    if(bytes.length>maxSnapshotBytes) {
+      throw StateError(
       'تجاوز المنهج حد 32 ميجابايت للنسخة الواحدة. قسّمه قبل المزامنة.');
+    }
     final sum=sha256.convert(bytes).toString();
     final reservation=await callStorage('start',{
       'kind':'snapshot','expectedRevision':expectedRevision,
@@ -102,8 +110,9 @@ class CurriculumWorkspaceSync {
     },expectedUid:who.uid,expectedInstitution:who.inst);
     final id=reservation['transferId'];final path=reservation['storagePath'];
     if(id is! String||path is! String||
-      !path.startsWith('academy_curriculum_sync/${who.inst}/${who.uid}/snapshots/'))
+      !path.startsWith('academy_curriculum_sync/${who.inst}/${who.uid}/snapshots/')) {
       throw StateError('حجز تخزين غير صالح');
+    }
     try{
       await FirebaseStorage.instance.ref(path).putData(bytes,SettableMetadata(
         contentType:'application/json',customMetadata:{'ownerUid':who.uid,'sha256':sum}));
@@ -125,8 +134,9 @@ class CurriculumWorkspaceSync {
       expectedUid:who.uid,expectedInstitution:who.inst);
     final path=reserve['storagePath'];final id=reserve['transferId'];
     if(path is! String||id is! String||
-      !path.startsWith('academy_curriculum_sync/${who.inst}/${who.uid}/assets/'))
+      !path.startsWith('academy_curriculum_sync/${who.inst}/${who.uid}/assets/')) {
       throw StateError('مرجع المرفق غير صالح');
+    }
     await FirebaseStorage.instance.ref(path).putData(bytes,SettableMetadata(
       contentType:mimeType,customMetadata:{'ownerUid':who.uid,'sha256':sum}));
     return callStorage('finish',{'transferId':id},
@@ -141,11 +151,13 @@ class CurriculumWorkspaceSync {
     final who=await identity();checkBinding(who.uid,who.inst);
     final path=media['storagePath'];final hash=media['sha256'];final size=media['sizeBytes'];
     if(path is! String||!path.startsWith('academy_curriculum_sync/${who.inst}/${who.uid}/assets/')||
-       hash is! String||size is! int||size<12||size>maxAssetBytes)
+       hash is! String||size is! int||size<12||size>maxAssetBytes) {
       throw StateError('مرجع مرفق غير صالح');
+    }
     final bytes=await FirebaseStorage.instance.ref(path).getData(maxAssetBytes);
-    if(bytes==null||bytes.length!=size||sha256.convert(bytes).toString()!=hash)
+    if(bytes==null||bytes.length!=size||sha256.convert(bytes).toString()!=hash) {
       throw StateError('فشل التحقق من سلامة المرفق');
+    }
     return bytes;
   }
 
@@ -154,8 +166,9 @@ class CurriculumWorkspaceSync {
     final old=current();
     final nodesRaw=store.read(AcademyCurriculum.nodesKey);
     final revisionsRaw=store.read(CurriculumRevisions.key);
-    if(media['assetId'] is! String||media['sha256'] is! String)
+    if(media['assetId'] is! String||media['sha256'] is! String) {
       throw StateError('المرفق غير معتمد');
+    }
     // Never accept a fabricated media reference: verify it against the
     // server-side finalized private asset manifest.
     final valid=(await mediaLibrary()).any((a)=>a['assetId']==media['assetId']&&
@@ -193,8 +206,9 @@ class CurriculumWorkspaceSync {
   }
   void checkBinding(String uid,String inst){
     final previous=store.read(binding);
-    if(previous!=null&&previous!='$inst:$uid')
+    if(previous!=null&&previous!='$inst:$uid') {
       throw StateError('بيانات الجهاز مرتبطة بحساب مؤسسي آخر؛ احفظ نسخة وأعد فتح الحساب الصحيح قبل المزامنة');
+    }
   }
   Future<void> remember(String uid,int revision,AcademyImport bundle) async{
     final who=await identity();
@@ -207,7 +221,9 @@ class CurriculumWorkspaceSync {
   Future<void> _apply(AcademyImport initial,AcademyImport desired,{required String reason,
       required String? expectedNodes,required String? expectedLinks,required String? expectedRevisions}) async{
     if(CurriculumWorkspaceMerge.equal(initial.nodes,desired.nodes)&&
-       CurriculumWorkspaceMerge.equal(initial.links,desired.links))return;
+       CurriculumWorkspaceMerge.equal(initial.links,desired.links)) {
+      return;
+    }
     final previousRevisions=store.readRecords(CurriculumRevisions.key);
     await store.writeRecordsBatch({
       AcademyCurriculum.nodesKey:desired.nodes,
@@ -274,8 +290,9 @@ class CurriculumWorkspaceSync {
       rawLinks=store.read(AcademyCurriculum.linksKey),
       rawRevisions=store.read(CurriculumRevisions.key);
     if(!CurriculumWorkspaceMerge.equal(local.nodes,pending.local.nodes)||
-       !CurriculumWorkspaceMerge.equal(local.links,pending.local.links))
+       !CurriculumWorkspaceMerge.equal(local.links,pending.local.links)) {
       throw StateError('تغيّر المنهج المحلي؛ أعد المعاينة');
+    }
     final initial=choices['initial:workspace'];
     final plan=initial=='local'
       ? CurriculumMergeResult(pending.local,const [],const [])

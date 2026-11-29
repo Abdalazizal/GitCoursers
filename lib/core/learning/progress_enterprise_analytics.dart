@@ -81,7 +81,9 @@ class ProgressEnterpriseAnalytics {
       if (target == null) missingPlanNodes++;
       if (target != null && target['level'] != 5 && target['level'] != 6) invalidPlanTargets++;
       if (target != null && target['level'] == 5 && item['done'] == true &&
-          state[nodeId]?['status'] != 2) inconsistentPlanCompletion++;
+          state[nodeId]?['status'] != 2) {
+        inconsistentPlanCompletion++;
+      }
       // Plan dates are calendar days, unlike timestamped transition events.
       final firstDay = DateTime(start.year, start.month, start.day);
       final lastDay = DateTime(end.year, end.month, end.day);

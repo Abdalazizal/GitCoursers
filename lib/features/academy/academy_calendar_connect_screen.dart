@@ -65,8 +65,9 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
   }
 
   Future<Map<String,dynamic>> _call(String fn,Map<String,dynamic> data)async{
-    if(_invalid||_inst==null||FirebaseAuth.instance.currentUser?.uid!=_uid)
+    if(_invalid||_inst==null||FirebaseAuth.instance.currentUser?.uid!=_uid) {
       throw StateError('انتهت صلاحية حساب المستخدم');
+    }
     await ensureAcademyAppCheck();
     if(_invalid||FirebaseAuth.instance.currentUser?.uid!=_uid)throw StateError('account changed');
     final result=await FirebaseFunctions.instanceFor(region:'us-central1')
@@ -98,7 +99,9 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
     final data=await _call('academyCalendarConnect',{'action':'start','provider':provider});
     final uri=Uri.tryParse('${data['url']}');
     if(uri==null||uri.scheme!='https'||!const {'accounts.google.com','login.microsoftonline.com'}
-        .contains(uri.host))throw StateError('رابط تفويض غير معروف');
+        .contains(uri.host)) {
+      throw StateError('رابط تفويض غير معروف');
+    }
     if(!await launchUrl(uri,mode:LaunchMode.externalApplication)){
       await Clipboard.setData(ClipboardData(text:uri.toString()));
       if(mounted)setState(()=>_error='تعذر فتح المتصفح؛ تم نسخ رابط الربط للحافظة.');
@@ -117,17 +120,21 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
         FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('فصل الاتصال'))]));
     if(confirmed!=true)return;
     final data=await _call('academyCalendarConnect',{'action':'disconnect','provider':provider});
-    if(mounted)setState((){_connected[provider]=false;
+    if(mounted) {
+      setState((){_connected[provider]=false;
       _error=data['providerRevocationConfirmed']==true
         ?'تم فصل الربط وإلغاء الرمز لدى المزود.'
         :'تم فصل الربط من النظام. يلزم التحقق من إلغاء الموافقة لدى المزود.';});
+    }
   });
 
   Future<void> _sync(String provider)async=>_do(()async{
     final data=await _call('academyCalendarReconcile',{'action':'sync','provider':provider});
     final numbers=Map<String,dynamic>.from(data['summary'] as Map? ?? {});
-    if(mounted)setState(()=>_error='المزامنة: أُنشئ ${numbers['created']??0}، '
+    if(mounted) {
+      setState(()=>_error='المزامنة: أُنشئ ${numbers['created']??0}، '
       'حُدّث ${numbers['updated']??0}، وتحتاج مراجعة ${numbers['remoteChanges']??0}.');
+    }
     await _loadReviews(provider);
   });
 
@@ -141,9 +148,11 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
   Future<void> _review(String provider,Map<String,dynamic> row,bool propose)async=>_do(()async{
     final data=await _call('academyCalendarReconcile',{'action':propose?'proposeRemote':'dismiss',
       'provider':provider,'reviewId':row['reviewId']});
-    if(mounted)setState(()=>_error=propose
+    if(mounted) {
+      setState(()=>_error=propose
       ?'أُرسل طلب المراجعة ${data['requestId']} للإدارة. لم يتغير الجدول المعتمد.'
       :'أُغلقت ملاحظة التغيير دون تعديل الجدول الأكاديمي.');
+    }
     await _loadReviews(provider);
   });
 
@@ -166,15 +175,18 @@ class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
     final messaging=FirebaseMessaging.instance;
     final permission=await messaging.requestPermission(alert:true,badge:true,sound:true);
     if(permission.authorizationStatus!=AuthorizationStatus.authorized &&
-      permission.authorizationStatus!=AuthorizationStatus.provisional)
+      permission.authorizationStatus!=AuthorizationStatus.provisional) {
       throw StateError('لم يمنح المستخدم صلاحية الإشعارات');
+    }
     final token=await messaging.getToken(vapidKey:kIsWeb?_webVapid:null);
     if(token==null||token.isEmpty)throw StateError('تعذر الحصول على رمز FCM');
     await _register(token);
     final result=await _call('academyCalendarPush',{'action':'subscribe',
       'cohortId':_role=='student'?_cohort.text.trim():null,'enabled':true});
-    if(mounted)setState((){_pushEnabled=true;
+    if(mounted) {
+      setState((){_pushEnabled=true;
       _error='تم الاشتراك. جُهزت ${result['remindersQueued']??0} مهمة تنبيه.';});
+    }
     _refreshSubscription??=messaging.onTokenRefresh.listen((newToken){
       if(_pushEnabled&&mounted)_register(newToken).catchError((Object _){});
     });

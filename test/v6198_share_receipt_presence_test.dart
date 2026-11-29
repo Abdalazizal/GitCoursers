@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/knowledge_receipt_history.dart';
-import '../lib/core/knowledge/knowledge_share_presence.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_receipt_history.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_share_presence.dart';
 Map<String,dynamic> receipt(int seq)=>{'sequence':seq,'operationId':seq.toRadixString(16).padLeft(32,'0'),'resultRevision':seq};
 Map<String,dynamic> page()=>{'currentRevision':12,'retained':12,'items':List.generate(10,(i)=>receipt(12-i)),'nextCursor':3};
 void main(){

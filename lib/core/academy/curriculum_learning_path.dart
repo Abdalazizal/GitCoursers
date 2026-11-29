@@ -44,7 +44,9 @@ class CurriculumLearningPath {
         if (known != null) { answer = known; break; }
         final row = byId[cursor];
         if (row == null || row['status'] != 'published' ||
-            row['archived'] == true || !seen.add(cursor)) break;
+            row['archived'] == true || !seen.add(cursor)) {
+          break;
+        }
         path.add(cursor);
         final parent = row['parentId'];
         if (parent == null) { answer = true; break; }
@@ -65,7 +67,9 @@ class CurriculumLearningPath {
     final results = <LessonAvailability>[];
     for (final lesson in nodes) {
       if (lesson['type'] != 'lesson' ||
-          !visible(lesson['id'].toString())) continue;
+          !visible(lesson['id'].toString())) {
+        continue;
+      }
       final id = lesson['id'].toString();
       final needed = <String>{};
       final visited = <String>{id};

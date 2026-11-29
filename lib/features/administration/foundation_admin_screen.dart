@@ -113,7 +113,9 @@ class _FoundationAdminScreenState extends State<FoundationAdminScreen> {
     final uid = _selectedUid;
     if (uid == null) return;
     if (!await _confirm('تغيير صلاحيات الحساب',
-      'سيتم تعيين الدور «$_role» للحساب $_selectedEmail. يجب أن يكون الاعتماد صالحًا عند ترقية مدير.')) return;
+      'سيتم تعيين الدور «$_role» للحساب $_selectedEmail. يجب أن يكون الاعتماد صالحًا عند ترقية مدير.')) {
+      return;
+    }
     await _execute(() async {
       await _call('foundationSetRole', {'uid': uid, 'role': _role,
         'approvalTicket': _ticket.text.trim()});
@@ -125,7 +127,9 @@ class _FoundationAdminScreenState extends State<FoundationAdminScreen> {
     final uid = _selectedUid;
     if (uid == null) return;
     if (!await _confirm(disabled ? 'تعطيل الحساب' : 'تفعيل الحساب',
-      'هل تريد ${disabled ? 'تعطيل' : 'تفعيل'} حساب $_selectedEmail؟ قد تتأثر جلساته الحالية.')) return;
+      'هل تريد ${disabled ? 'تعطيل' : 'تفعيل'} حساب $_selectedEmail؟ قد تتأثر جلساته الحالية.')) {
+      return;
+    }
     await _execute(() async => _call('foundationSetAccountDisabled',
       {'uid': uid, 'disabled': disabled}).then((_) {}));
     if (mounted && _error == null) await _refresh();
@@ -135,11 +139,15 @@ class _FoundationAdminScreenState extends State<FoundationAdminScreen> {
     final uid = _selectedUid;
     if (uid == null) return;
     if (!await _confirm('إبطال جلسات الدخول',
-      'سيتم إبطال رموز تحديث الدخول للحساب $_selectedEmail. قد تظل رموز الوصول الحالية صالحة حتى انتهاء مدتها.')) return;
+      'سيتم إبطال رموز تحديث الدخول للحساب $_selectedEmail. قد تظل رموز الوصول الحالية صالحة حتى انتهاء مدتها.')) {
+      return;
+    }
     await _execute(() async => _call('foundationRevokeUserSessions',
       {'uid': uid}).then((_) {}));
-    if (mounted && _error == null) ScaffoldMessenger.of(context).showSnackBar(
+    if (mounted && _error == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('تم إرسال طلب إبطال رموز التحديث')));
+    }
   }
 
   void _select(Map<String, dynamic> user) {

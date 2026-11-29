@@ -24,7 +24,9 @@ class PublishedBookContent {
     final title = book['title']?.toString() ?? '';
     final chapters = [...all];
     if (chapters.isNotEmpty && chapters.first.heading == title &&
-        chapters.first.body.contains('قالب:')) chapters.removeAt(0);
+        chapters.first.body.contains('قالب:')) {
+      chapters.removeAt(0);
+    }
     if (chapters.isNotEmpty && chapters.first.heading == 'الفهرس') chapters.removeAt(0);
     return chapters;
   }

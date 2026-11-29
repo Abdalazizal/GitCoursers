@@ -10,7 +10,9 @@ class RecommendationDecisionLog {
       final timestamp = item['at'];
       if (!const {'accepted', 'scheduled', 'dismissed', 'postponed'}.contains(action) ||
           key is! String || key.isEmpty || key.length > 160 ||
-          timestamp is! String || DateTime.tryParse(timestamp) == null) continue;
+          timestamp is! String || DateTime.tryParse(timestamp) == null) {
+        continue;
+      }
       output.add({'action': action, 'key': key, 'at': timestamp,
         'reason': item['reason'] is String ? (item['reason'] as String).substring(0,
           (item['reason'] as String).length > 200 ? 200 : (item['reason'] as String).length) : ''});

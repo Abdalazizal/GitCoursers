@@ -54,8 +54,12 @@ class PerformanceEnterpriseReport {
       'consistentTrendTotals','limitations']) {
       rows.add(['summary','all',key,report[key]]);
     }
-    for (final entry in (report['filters'] as Map).entries) rows.add(['filter','selected',entry.key,entry.value]);
-    for (final entry in (report['issues'] as Map).entries) rows.add(['integrity','all',entry.key,entry.value]);
+    for (final entry in (report['filters'] as Map).entries) {
+      rows.add(['filter','selected',entry.key,entry.value]);
+    }
+    for (final entry in (report['issues'] as Map).entries) {
+      rows.add(['integrity','all',entry.key,entry.value]);
+    }
     for (final row in (report['trend'] as List)) {
       for (final key in ['answers','correct','incorrect','accuracy']) {
         rows.add(['trend',row['index'],key,row[key]]);

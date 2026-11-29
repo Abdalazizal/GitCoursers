@@ -41,12 +41,16 @@ class _AcademyOfficialResultsScreenState extends State<AcademyOfficialResultsScr
     setState(()=>_busy=true);
     try {
       await action();
-      if(mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content:Text('حُفظت العملية على الخادم مع سجل تدقيق')));
+      }
       return true;
     } catch(e) {
-      if(mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content:Text('تعذرت العملية دون تغيير النتيجة: $e')));
+      }
       return false;
     } finally {if(mounted) setState(()=>_busy=false);}
   }
@@ -91,8 +95,10 @@ class _AcademyOfficialResultsScreenState extends State<AcademyOfficialResultsScr
     final lines=<String>['المراجع: ${event['actorUid']} • ${event['at']}'];
     if(event['reason'] is String) lines.add('سبب القرار: ${event['reason']}');
     final snapshot=event['approvedSnapshot'];
-    if(snapshot is Map) lines.add('نتيجة الاعتماد: '
+    if(snapshot is Map) {
+      lines.add('نتيجة الاعتماد: '
       '${snapshot['percent'] ?? 'إنجاز'} • ساري: ${snapshot['active']}');
+    }
     return lines.join('\n');
   }
 

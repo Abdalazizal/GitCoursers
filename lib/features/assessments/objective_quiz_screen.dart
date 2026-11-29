@@ -76,10 +76,12 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
     try {
       await widget.store.writeRecordsBatch({ObjectiveQuiz.questionsKey: next},
         expectedRaw: {ObjectiveQuiz.questionsKey: _questionsRaw});
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         bank = next;
         _questionsRaw = widget.store.read(ObjectiveQuiz.questionsKey);
       });
+      }
     } catch (e) {
       if (mounted) _message('تعذر حفظ السؤال: $e');
     } finally {
@@ -208,9 +210,13 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
       final ids = <String>{};
       for (final question in bank) {
         if (widget.initialSkillId != null &&
-            question['skillId'] != widget.initialSkillId) continue;
+            question['skillId'] != widget.initialSkillId) {
+          continue;
+        }
         if (question['archived'] == true ||
-            ObjectiveQuiz.validate(question) != null) continue;
+            ObjectiveQuiz.validate(question) != null) {
+          continue;
+        }
         if (!ids.add(question['id'].toString())) {
           throw const FormatException('بنك الأسئلة يحتوي معرّفات متكررة');
         }
@@ -268,11 +274,13 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
           ObjectiveQuiz.questionsKey: _questionsRaw,
           AcademyCurriculum.nodesKey: _curriculumRaw,
         });
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         attempts = [attempt, ...attempts];
         _attemptsRaw = widget.store.read(ObjectiveQuiz.attemptsKey);
         result = attempt; takingQuiz = false;
       });
+      }
     } catch (e) {
       if (mounted) _message('لم تُحفظ النتيجة، حاول مجدداً: $e');
     } finally { if (mounted) setState(() => saving = false); }

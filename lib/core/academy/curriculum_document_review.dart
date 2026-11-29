@@ -48,12 +48,14 @@ class CurriculumDocumentExtractor {
       tableBytes=b.getUint32(eocd+12,Endian.little),
       offset=b.getUint32(eocd+16,Endian.little);
     if(count>250||count==0||offset+tableBytes>bytes.length||
-      count==0xffff||offset==0xffffffff||tableBytes==0xffffffff)
+      count==0xffff||offset==0xffffffff||tableBytes==0xffffffff) {
       throw const FormatException('أرشيف Word يتجاوز حدود الأمان');
+    }
     var p=offset,total=0;
     for(var n=0;n<count;n++){
-      if(p+46>bytes.length||b.getUint32(p,Endian.little)!=0x02014b50)
+      if(p+46>bytes.length||b.getUint32(p,Endian.little)!=0x02014b50) {
         throw const FormatException('جدول محتويات Word غير صالح');
+      }
       final flags=b.getUint16(p+8,Endian.little),
         packed=b.getUint32(p+20,Endian.little),
         plain=b.getUint32(p+24,Endian.little),
@@ -61,11 +63,13 @@ class CurriculumDocumentExtractor {
         extra=b.getUint16(p+30,Endian.little),
         comment=b.getUint16(p+32,Endian.little);
       if((flags&1)!=0||packed==0xffffffff||plain==0xffffffff||
-        packed==0&&plain>0||packed>0&&plain>packed*150)
+        packed==0&&plain>0||packed>0&&plain>packed*150) {
         throw const FormatException('مكون Word مضغوط أو مشفر بصورة غير آمنة');
+      }
       total+=plain;
-      if(total>maxUnpacked||p+46+name+extra+comment>bytes.length)
+      if(total>maxUnpacked||p+46+name+extra+comment>bytes.length) {
         throw const FormatException('حجم DOCX بعد فك الضغط غير آمن');
+      }
       p+=46+name+extra+comment;
     }
     if(p!=offset+tableBytes)throw const FormatException('انتهاء جدول ZIP غير متوقع');
@@ -76,21 +80,24 @@ class CurriculumDocumentExtractor {
     if(archive.length>250)throw const FormatException('عدد مكونات DOCX غير آمن');
     var total=0;ArchiveFile? document;
     for(final f in archive){
-      if(f.name.contains('..')||f.name.startsWith('/')||f.name.contains('\\'))
+      if(f.name.contains('..')||f.name.startsWith('/')||f.name.contains('\\')) {
         throw const FormatException('مسار غير آمن في DOCX');
+      }
       total+=f.size;
       if(total>maxUnpacked)throw const FormatException('بيانات Word المضغوطة تتجاوز الحدود');
       final name=f.name.toLowerCase();
       if(name.endsWith('vbaproject.bin')||name.endsWith('.exe')||
-         name.startsWith('word/embeddings/')||name.contains('activex/'))
+         name.startsWith('word/embeddings/')||name.contains('activex/')) {
         throw const FormatException('مرفق نشط أو كائن تنفيذي داخل Word');
+      }
       if(f.name=='word/document.xml')document=f;
       if(name.endsWith('.rels')&&f.size<200000){
         final content=f.content;
         if(content is List<int> && RegExp(r'TargetMode\s*=',caseSensitive:false)
           .hasMatch(utf8.decode(content,allowMalformed:true)) &&
-          utf8.decode(content,allowMalformed:true).toLowerCase().contains('external'))
+          utf8.decode(content,allowMalformed:true).toLowerCase().contains('external')) {
           throw const FormatException('العلاقات الخارجية في Word غير مسموحة');
+        }
       }
     }
     if(document==null||document.size>maxText*6)throw const FormatException('المستند غير صالح');
@@ -156,23 +163,27 @@ class CurriculumDocumentExtractor {
     if(lower.endsWith('.docx')){
       text=docxText(bytes);
     }else if(lower.endsWith('.pdf')){
-      if(bytes.length<5||ascii.decode(bytes.sublist(0,5),allowInvalid:true)!='%PDF-')
+      if(bytes.length<5||ascii.decode(bytes.sublist(0,5),allowInvalid:true)!='%PDF-') {
         throw const FormatException('توقيع PDF غير صالح');
+      }
       final doc=PdfDocument(inputBytes:bytes);
       try{
         if(doc.pages.count>100)throw const FormatException('ملف PDF أكبر من 100 صفحة');
         text=PdfTextExtractor(doc).extractText();
       }finally{doc.dispose();}
-      if(text.trim().isEmpty)throw const FormatException(
+      if(text.trim().isEmpty) {
+        throw const FormatException(
         'الملف الممسوح ضوئيًا لا يحتوي طبقة نصية؛ يلزم OCR موثوق أو تفريغ بشري');
+      }
     }else if(RegExp(r'\.(png|jpg|jpeg|webp)$').hasMatch(lower)){
       final png=bytes.length>8&&bytes[0]==137&&bytes[1]==80&&bytes[2]==78&&bytes[3]==71;
       final jpg=bytes.length>3&&bytes[0]==255&&bytes[1]==216&&bytes[2]==255;
       final webp=bytes.length>12&&String.fromCharCodes(bytes.sublist(0,4))=='RIFF'&&
         String.fromCharCodes(bytes.sublist(8,12))=='WEBP';
       if(!png&&!jpg&&!webp)throw const FormatException('توقيع ملف الصورة غير صالح');
-      if(imageTranscript==null||imageTranscript.trim().length<8)
+      if(imageTranscript==null||imageTranscript.trim().length<8) {
         throw const FormatException('الصورة تحتاج تفريغًا يدويًا قبل المعاينة');
+      }
       text=imageTranscript.trim();
     }else{
       throw const FormatException('الصيغ المدعومة: PDF وDOCX والصور مع تفريغ يدوي');
@@ -181,16 +192,19 @@ class CurriculumDocumentExtractor {
   }
   static List<Map<String,dynamic>> reviewedRecords(CurriculumDocumentReview review,
     String courseId,{required bool confirmed}){
-    if(!confirmed||!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(courseId))
+    if(!confirmed||!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(courseId)) {
       throw const FormatException('لا يتم إنشاء مسودات دون مراجعة بشرية وتحديد الدورة');
+    }
     final result=<Map<String,dynamic>>[];
-    if(review.candidates.where((c)=>c.selected).length>80)
+    if(review.candidates.where((c)=>c.selected).length>80) {
       throw const FormatException('اختر 80 عنصرًا أو أقل للمراجعة الواحدة');
+    }
     for(var i=0;i<review.candidates.length;i++){
       final c=review.candidates[i];if(!c.selected)continue;
       if(c.title.trim().length<3||c.title.length>160||
-        c.outcome.length>400||c.body.length>60000||c.body.contains('\u0000'))
+        c.outcome.length>400||c.body.length>60000||c.body.contains('\u0000')) {
         throw FormatException('المرشح ${i+1} يحتاج تصحيح عنوانه أو نصه');
+      }
       final hash=sha256.convert(utf8.encode('${review.sha256Hex}|$i|$courseId|${c.kind}'));
       final id='doc_${hash.toString().substring(0,28)}';
       if(c.kind=='unit'){

@@ -34,11 +34,15 @@ class CurriculumSkillEvidence {
       if (attempt['grading'] != 'objective_auto') continue;
       final raw = attempt['questionEvidence'];
       if (raw is! List || raw.length != attempt['total'] ||
-          raw.length > 2000) continue;
+          raw.length > 2000) {
+        continue;
+      }
       final total = attempt['total'];
       final correct = attempt['correct'];
       if (total is! int || total <= 0 || correct is! int ||
-          correct < 0 || correct > total) continue;
+          correct < 0 || correct > total) {
+        continue;
+      }
       final grouped = <String, List<bool>>{};
       final ids = <String>{};
       var countedCorrect = 0;
@@ -59,12 +63,16 @@ class CurriculumSkillEvidence {
             !AcademyCurriculum.isVisible(skillId, nodes) ||
             skill['updatedAt'] != rawRow['skillVersion'] ||
             question['skillId'] != skillId ||
-            question['updatedAt'] != rawRow['questionVersion']) continue;
+            question['updatedAt'] != rawRow['questionVersion']) {
+          continue;
+        }
         grouped.putIfAbsent(skillId, () => <bool>[])
             .add(rawRow['correct'] as bool);
       }
       if (!valid || countedCorrect != correct ||
-          attempt['percent'] != (100 * correct / total).round()) continue;
+          attempt['percent'] != (100 * correct / total).round()) {
+        continue;
+      }
       for (final entry in grouped.entries) {
         final skillQuestions = entry.value;
         if (skillQuestions.length >= minimumQuestions &&

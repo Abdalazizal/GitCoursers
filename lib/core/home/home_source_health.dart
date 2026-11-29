@@ -37,18 +37,24 @@ class HomeSourceHealth {
       if (id is! String || id.trim().isEmpty || !ids.add(id) ||
           DateTime.tryParse(stamp?.toString() ?? '') == null ||
           percent is! num || !percent.isFinite || percent < 0 || percent > 100 ||
-          row['bySubject'] is! Map) return false;
+          row['bySubject'] is! Map) {
+        return false;
+      }
       final breakdown = row['bySubject'] as Map;
       var totalQuestions = 0;
       var totalRecalled = 0;
       for (final entry in breakdown.entries) {
         if (entry.key is! String || (entry.key as String).trim().isEmpty ||
-            entry.value is! Map) return false;
+            entry.value is! Map) {
+          return false;
+        }
         final counts = entry.value as Map;
         final total = counts['total'];
         final correct = counts['correct'];
         if (total is! int || total <= 0 || correct is! int ||
-            correct < 0 || correct > total) return false;
+            correct < 0 || correct > total) {
+          return false;
+        }
         totalQuestions += total;
         totalRecalled += correct;
       }
@@ -58,9 +64,13 @@ class HomeSourceHealth {
         final total = row['total'];
         final correct = row['correct'];
         if (total is! int || total < 0 || correct is! int ||
-            correct < 0 || correct > total) return false;
+            correct < 0 || correct > total) {
+          return false;
+        }
         if (breakdown.isNotEmpty &&
-            (totalQuestions != total || totalRecalled != correct)) return false;
+            (totalQuestions != total || totalRecalled != correct)) {
+          return false;
+        }
         if (total > 0 && (100 * correct / total).round() != percent) return false;
       }
     }

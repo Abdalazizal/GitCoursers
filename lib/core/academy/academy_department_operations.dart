@@ -239,7 +239,9 @@ class AcademyDepartmentOperations {
       for (var j = i + 1; j < liveSessions.length; j++) {
         final b = liveSessions[j];
         if (a['weekday'] != b['weekday'] || b['startMinute'] is! int || b['endMinute'] is! int ||
-            a['startMinute'] >= b['endMinute'] || b['startMinute'] >= a['endMinute']) continue;
+            a['startMinute'] >= b['endMinute'] || b['startMinute'] >= a['endMinute']) {
+          continue;
+        }
         if (a['staffId'] == b['staffId']) errors.add('تعارض جلسات الكادر: ${a['id']} و${b['id']}');
         if (a['resourceId'] == b['resourceId']) errors.add('تعارض قاعات الجلسات: ${a['id']} و${b['id']}');
       }

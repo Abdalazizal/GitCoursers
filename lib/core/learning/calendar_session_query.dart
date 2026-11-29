@@ -11,7 +11,9 @@ class CalendarSessionQuery {
       if (status == 'cancelled' && row['cancelled'] != true) return false;
       if (priority != 'all' && row['priority'] != priority) return false;
       if (term.isNotEmpty && ![row['title'], row['subject'], row['notes']]
-          .any((value) => (value?.toString() ?? '').toLowerCase().contains(term))) return false;
+          .any((value) => (value?.toString() ?? '').toLowerCase().contains(term))) {
+        return false;
+      }
       return true;
     }).map((row) => Map<String, dynamic>.from(row)).toList();
     const ranks = {'urgent': 0, 'high': 1, 'normal': 2, 'low': 3};

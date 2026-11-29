@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/learning/study_duration.dart';
-import '../lib/core/learning/study_plan.dart';
-import '../lib/core/learning/day_timeline.dart';
-import '../lib/core/learning/plan_adherence.dart';
+import 'package:smart_horizons_academy/core/learning/study_duration.dart';
+import 'package:smart_horizons_academy/core/learning/study_plan.dart';
+import 'package:smart_horizons_academy/core/learning/day_timeline.dart';
+import 'package:smart_horizons_academy/core/learning/plan_adherence.dart';
 
 void main() {
   test('one second remains exact, legacy minutes still work', () {

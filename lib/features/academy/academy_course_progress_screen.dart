@@ -34,15 +34,17 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
 
   Future<void> _identity() async {
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||!user.emailVerified||(_uid!=null&&_uid!=user.uid))
+    if(user==null||!user.emailVerified||(_uid!=null&&_uid!=user.uid)) {
       throw StateError('يلزم تسجيل الدخول ببريد مؤسسي موثق');
+    }
     final token=await user.getIdTokenResult();
     final institution=token.claims?['institutionId'],role=token.claims?['role'];
     if(institution is! String||institution.isEmpty||
        !const {'student','teacher','admin'}.contains(role)||
        (_institution!=null&&_institution!=institution)||
-       (_role!=null&&_role!=role))
+       (_role!=null&&_role!=role)) {
       throw StateError('ليست لديك صلاحية مؤسسية لعرض متابعة الدورة');
+    }
     if(mounted)setState((){_uid=user.uid;_institution=institution;_role=role as String;});
   }
 
@@ -61,8 +63,9 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
             'programId':widget.programId,if(next!=null)'cursor':next});
         final data=Map<String,dynamic>.from(reply.data as Map);
         for(final row in (data['items'] as List? ?? [])){
-          if(row is Map&&row['id'] is String&&row['title'] is String)
+          if(row is Map&&row['id'] is String&&row['title'] is String) {
             items.add(Map<String,dynamic>.from(row));
+          }
         }
         next=data['nextCursor'] as String?;
         pages++;
@@ -99,7 +102,9 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
 
   Future<void> _loadMore() async {
     if(_loading||!_hasMore||_institution==null||
-       (_role=='student'&&_cohortId==null))return;
+       (_role=='student'&&_cohortId==null)) {
+      return;
+    }
     final generation=_generation,cursor=_cursor;
     setState((){_loading=true;_error=null;});
     try {
@@ -119,20 +124,23 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
         courseId:widget.courseId,mode:mode,cohortId:selected,
         requestedCursor:cursor);
       if(parsed==null)throw StateError('بيانات التقدم غير متوافقة مع عقد الأمان');
-      if(mode=='student'&&_pages.isNotEmpty&&!AcademyCourseProgressCloud.samePolicy(_pages.first,parsed))
+      if(mode=='student'&&_pages.isNotEmpty&&!AcademyCourseProgressCloud.samePolicy(_pages.first,parsed)) {
         throw StateError('تغيرت سياسة الإنجازات أثناء التحميل؛ حدّث التقرير من البداية');
+      }
       final rows=(parsed['lessons'] as List)
         .map((raw)=>Map<String,dynamic>.from(raw as Map)).toList();
       final known=_lessons.map((row)=>row['lessonId']).toSet();
-      if(rows.any((row)=>!known.add(row['lessonId'])))
+      if(rows.any((row)=>!known.add(row['lessonId']))) {
         throw StateError('تم تكرار درس في صفحات التقدم');
+      }
       setState((){
         _pages.add(parsed);_lessons.addAll(rows);
         _cursor=parsed['nextCursor'] as String?;
         _hasMore=parsed['hasMore'] as bool;
       });
-    }catch(e){if(mounted&&generation==_generation)
-      setState(()=>_error='تعذر تحميل التقدم: $e');}
+    }catch(e){if(mounted&&generation==_generation) {
+      setState(()=>_error='تعذر تحميل التقدم: $e');
+    }}
     finally{if(mounted)setState(()=>_loading=false);}
   }
 
@@ -152,8 +160,11 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
             DropdownMenuItem(value:'unit',child:Text('وحدة')),
             DropdownMenuItem(value:'lesson',child:Text('درس'))],
             onChanged:working?null:(value)=>update((){
-              type=value??'course';if(type=='course')id.text=widget.courseId;
-              else id.clear();}),),
+              type=value??'course';if(type=='course') {
+                id.text=widget.courseId;
+              } else {
+                id.clear();
+              }}),),
           TextField(controller:id,decoration:const InputDecoration(
             labelText:'المعرّف المؤسسي للعنصر المقفل')),
           if(message.isNotEmpty)Text(message),
@@ -175,8 +186,9 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
                 final prior=Map<String,dynamic>.from((await callable.call({
                   ...core,'action':'unlockStatus'})).data as Map);
                 final item=prior['item'];
-                if(item is Map&&item['status']=='armed')message='الاشتراك موجود بالفعل.';
-                else{
+                if(item is Map&&item['status']=='armed') {
+                  message='الاشتراك موجود بالفعل.';
+                } else{
                   final reply=Map<String,dynamic>.from((await callable.call({
                     ...core,'action':'unlockSubscribe',
                     'expectedRevision':item is Map?(item['revision'] as num).toInt():0,
@@ -339,11 +351,12 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
       final preview=Map<String,dynamic>.from((await callable.call({...base,'action':'preview','previewDigest':null})).data as Map);
       if(!same())return;
       if(preview['scope']!='verified_lesson_participation_backfill'||preview['eligible'] is! int||preview['points'] is! int||preview['previewDigest'] is! String)throw StateError('preview');
+      if (!mounted) return;
       final yes=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('ترحيل المشاركات الموثقة'),content:Text('مشاركات قابلة للترحيل: ${preview['eligible']}\nمسجلة سابقًا: ${preview['already']}\nغير مطابقة للتسجيل الحالي: ${preview['excluded']}\nالنقاط وفق السياسة الحالية: ${preview['points']}\nالسعة المتبقية: ${preview['remainingCapacity']??'غير معروفة'} إيصال. المحافظ الكبيرة تتطلب تدقيقًا ممتدًا صالحًا؛ السقف 100 ألف إيصال. بعد تغير الرصيد يلزم تحديث التدقيق. لا تُعدل الدرجات الرسمية.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إغلاق')),FilledButton(onPressed:preview['eligible']==0||preview['canClaim']==false?null:()=>Navigator.pop(ctx,true),child:const Text('تأكيد الترحيل'))]));
       if(yes!=true||!same())return;
       final result=Map<String,dynamic>.from((await callable.call({...base,'action':'claim','previewDigest':preview['previewDigest']})).data as Map);
-      if(same())ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('تم ترحيل ${result['claimed']} مشاركة؛ ${result['points']} نقطة.')));
-    }catch(_){if(same())ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر الترحيل؛ أعد المعاينة وتحقق من التسجيل والأدلة. إذا تجاوزت المحفظة 2000 إيصال فراجع جاهزية التدقيق الممتد.')));}
+      if(same()&&mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('تم ترحيل ${result['claimed']} مشاركة؛ ${result['points']} نقطة.')));
+    }catch(_){if(same()&&mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر الترحيل؛ أعد المعاينة وتحقق من التسجيل والأدلة. إذا تجاوزت المحفظة 2000 إيصال فراجع جاهزية التدقيق الممتد.')));}
     finally{if(mounted)setState(()=>_loading=false);}
   }
   Widget _lessonCard(Map<String,dynamic> lesson){
@@ -396,7 +409,8 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
           padding:const EdgeInsets.all(16),
           itemCount:_lessons.length+2,
           itemBuilder:(context,index){
-            if(index==0)return Column(children:[
+            if(index==0) {
+              return Column(children:[
               _header(),
               if(_loading)const LinearProgressIndicator(),
               if(_error!=null)Card(child:Padding(padding:const EdgeInsets.all(14),
@@ -406,6 +420,7 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
                   child:Text('اختر الشعبة لعرض النشاط، أو انتظر تحميل تقرير المؤسسة.')),
               const SizedBox(height:10),
             ]);
+            }
             if(index<=_lessons.length)return _lessonCard(_lessons[index-1]);
             return Padding(padding:const EdgeInsets.all(12),
               child:_hasMore&&(_role!='student'||_cohortId!=null)

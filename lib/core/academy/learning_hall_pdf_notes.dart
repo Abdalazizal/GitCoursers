@@ -64,7 +64,9 @@ class LearningHallPdfNotes {
       final marks=<int>{},noteIds=<String>{};
       for(final raw in bookmarks){
         if(raw is! Map||raw['page'] is! int||raw['page']<0||raw['page']>50000||
-          !marks.add(raw['page'] as int))errors.add('علامة صفحة PDF مكررة أو غير صالحة');
+          !marks.add(raw['page'] as int)) {
+          errors.add('علامة صفحة PDF مكررة أو غير صالحة');
+        }
       }
       for(final raw in notes){
         if(raw is! Map||raw['id'] is! String||!noteIds.add(raw['id'] as String)||
@@ -107,8 +109,9 @@ class LearningHallPdfNotes {
   }
   static Map<String,dynamic> note(Map<String,dynamic> r,
       {required int page,required String text,DateTime? now}){
-    if(page<0||page>=r['pageCount']||text.trim().isEmpty||text.length>1200)
+    if(page<0||page>=r['pageCount']||text.trim().isEmpty||text.length>1200) {
       throw const FormatException('ملاحظة صفحة PDF غير صالحة');
+    }
     final stamp=(now??DateTime.now()).toUtc().toIso8601String();
     final entries=[...((r['notes'] as List).whereType<Map>().map((x)=>Map<String,dynamic>.from(x))),
       {'id':'note_${DateTime.parse(stamp).microsecondsSinceEpoch}_${(r['notes'] as List).length}',

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/local_share_draft/flush_policy.dart';
-import '../lib/core/knowledge/editor/document_preview_settings.dart';
+import 'package:smart_horizons_academy/core/knowledge/local_share_draft/flush_policy.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/document_preview_settings.dart';
 void main(){
  bool start({bool active=true,bool foreground=false,bool transition=true,bool editable=true,bool dirty=true,bool writing=false,bool unlocked=true})=>LocalDraftFlushPolicy.canStart(active:active,foreground:foreground,transitionFlush:transition,editable:editable,dirty:dirty,writing:writing,unlocked:unlocked);
  test('transition may flush already unlocked dirty local draft',(){expect(start(),true);expect(start(transition:false),false);expect(start(foreground:true,transition:false),true);});

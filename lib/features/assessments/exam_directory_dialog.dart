@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-typedef _Row = Map<String, dynamic>;
+typedef ExamDirectoryRow = Map<String, dynamic>;
 
 /// Browse one server query at a time, keeping its cursor separate from other queries.
 class ExamDirectoryDialog extends StatefulWidget {
@@ -9,14 +9,14 @@ class ExamDirectoryDialog extends StatefulWidget {
   final String action, title;
   final String Function(dynamic) statusLabel;
   final String Function(Object) errorLabel;
-  final Future<_Row> Function(String? cursor) load;
+  final Future<ExamDirectoryRow> Function(String? cursor) load;
 
   @override
   State<ExamDirectoryDialog> createState() => _ExamDirectoryDialogState();
 }
 
 class _ExamDirectoryDialogState extends State<ExamDirectoryDialog> {
-  final _items = <String, _Row>{};
+  final _items = <String, ExamDirectoryRow>{};
   final _cursors = <String>{};
   String? _next, _error;
   bool _busy = false, _retryReset = false;
@@ -39,7 +39,7 @@ class _ExamDirectoryDialogState extends State<ExamDirectoryDialog> {
           (!reset && next != null && _cursors.contains(next))) {
         throw const FormatException('تعذرت قراءة صفحة الدليل.');
       }
-      final page = <String, _Row>{};
+      final page = <String, ExamDirectoryRow>{};
       for (final item in raw) {
         if (item is! Map || item['id'] is! String || (item['id'] as String).isEmpty) {
           throw const FormatException('السجل المستلم غير صالح.');
@@ -59,7 +59,7 @@ class _ExamDirectoryDialogState extends State<ExamDirectoryDialog> {
     }
   }
 
-  String? _subtitle(_Row row) {
+  String? _subtitle(ExamDirectoryRow row) {
     if (widget.action == 'attempts') {
       final appeal = row['appealStatus'];
       return [widget.statusLabel(row['status']),
@@ -72,7 +72,7 @@ class _ExamDirectoryDialogState extends State<ExamDirectoryDialog> {
     return '${strings.formatMediumDate(start)}، ${strings.formatTimeOfDay(TimeOfDay.fromDateTime(start))}';
   }
 
-  Widget _item(_Row row) {
+  Widget _item(ExamDirectoryRow row) {
     final subtitle = _subtitle(row);
     return ListTile(title: Text((row['title'] ?? row['id']).toString()),
         subtitle: subtitle == null ? null : Text(subtitle),

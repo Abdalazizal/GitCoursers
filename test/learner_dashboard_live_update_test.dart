@@ -5,6 +5,7 @@ import 'package:hive/hive.dart';
 import 'package:smart_horizons_academy/core/learning/study_plan.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
 import 'package:smart_horizons_academy/features/home/learner_dashboard_screen.dart';
+import 'support/widget_hive.dart';
 
 /// Section 01 item 01: the learner dashboard must refresh its counts after a
 /// stored task changes, without the screen being reopened.
@@ -12,13 +13,10 @@ void main() {
   late Directory dir;
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('dashboard_live_');
+    dir = WidgetHive.tempDir('dashboard_live_');
   });
 
-  tearDown(() async {
-    await Hive.close();
-    if (dir.existsSync()) dir.deleteSync(recursive: true);
-  });
+  WidgetHive.register(); // closes Hive outside the fake-async zone
 
   Map<String, dynamic> task({required bool done}) => {
         'id': '2026-11-16:t1',

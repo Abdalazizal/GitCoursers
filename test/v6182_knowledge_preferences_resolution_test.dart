@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/knowledge_templates.dart';
-import '../lib/core/knowledge/knowledge_preferences_sync.dart';
-import '../lib/core/knowledge/knowledge_preferences_resolution.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_templates.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_preferences_sync.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_preferences_resolution.dart';
 
 void main() {
   final local = KnowledgeTemplates.create(id:'a',title:'محلي',markdown:'محتوى محلي');

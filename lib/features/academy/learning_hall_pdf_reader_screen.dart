@@ -38,15 +38,17 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
     final errors=AcademyCurriculum.validateNodes(nodes);
     if(errors.isNotEmpty)throw FormatException(errors.first);
     final lesson=nodes.where((n)=>n['id']==widget.lessonId).firstOrNull;
-    if(lesson==null||lesson['type']!='lesson'||lesson['status']!='published'||lesson['archived']==true)
+    if(lesson==null||lesson['type']!='lesson'||lesson['status']!='published'||lesson['archived']==true) {
       throw StateError('الدرس غير منشور أو أصبح غير متاح');
+    }
     final available=CurriculumLearningPath.build(nodes:nodes,
       links:widget.store.readRecords(AcademyCurriculum.linksKey),
       progress:widget.store.readRecords(LessonProgress.key),
       questions:widget.store.readRecords(ObjectiveQuiz.questionsKey),
       attempts:widget.store.readRecords(ObjectiveQuiz.attemptsKey));
-    if(!available.any((l)=>l.id==widget.lessonId&&l.status!=CurriculumLearningPath.blocked))
+    if(!available.any((l)=>l.id==widget.lessonId&&l.status!=CurriculumLearningPath.blocked)) {
       throw StateError('لم تستوفِ المتطلبات المحلية لفتح هذا الدرس');
+    }
     _sourceVersion=lesson['updatedAt'].toString();
   }
   Future<void> _pick() async {
@@ -58,8 +60,9 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
         allowedExtensions:const ['pdf'],withData:true);
       if(picked==null||picked.files.isEmpty)return;
       final file=picked.files.single;
-      if(file.bytes==null||file.size>LearningHallPdfNotes.maxBytes)
+      if(file.bytes==null||file.size>LearningHallPdfNotes.maxBytes) {
         throw const FormatException('اختر PDF بحد أقصى 24 MiB');
+      }
       final bytes=file.bytes!,digest=LearningHallPdfNotes.fingerprint(bytes);
       final all=widget.store.readRecords(LearningHallPdfNotes.key);
       final errors=LearningHallPdfNotes.validate(all);
@@ -81,8 +84,9 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
     final all=widget.store.readRecords(LearningHallPdfNotes.key);
     final stored=all.where((r)=>r['id']==next['id']).firstOrNull;
     // If another screen updated this PDF, do not overwrite its notes.
-    if(_record!=null&&stored!=null&&stored['updatedAt']!=_record!['updatedAt'])
+    if(_record!=null&&stored!=null&&stored['updatedAt']!=_record!['updatedAt']) {
       throw StateError('تغير دفتر PDF على الجهاز؛ أعد تحميل الملف');
+    }
     _access();
     if(_stale)throw StateError('تغير إصدار الدرس؛ راجع الملاحظات قبل إعادة ربطها');
     final updated=LearningHallPdfNotes.upsert(all,next);

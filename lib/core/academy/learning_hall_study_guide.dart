@@ -61,7 +61,9 @@ class LearningHallStudyGuide {
     final matches = <StudyExcerpt>[];
     for (final node in nodes) {
       if (node['type'] != 'lesson' ||
-          !AcademyCurriculum.isVisible(node['id'].toString(), nodes)) continue;
+          !AcademyCurriculum.isVisible(node['id'].toString(), nodes)) {
+        continue;
+      }
       final paragraphs = LessonReading.paragraphs(node);
       for (var index = 0; index < paragraphs.length; index++) {
         final paragraph = paragraphs[index];

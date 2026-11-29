@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import '../lib/core/storage/local_store.dart';
-import '../lib/core/knowledge/local_share_draft/vault.dart';
-import '../lib/core/knowledge/local_share_draft/cipher.dart';
-import '../lib/core/knowledge/local_share_draft/snapshot.dart';
+import 'package:smart_horizons_academy/core/storage/local_store.dart';
+import 'package:smart_horizons_academy/core/knowledge/local_share_draft/vault.dart';
+import 'package:smart_horizons_academy/core/knowledge/local_share_draft/cipher.dart';
+import 'package:smart_horizons_academy/core/knowledge/local_share_draft/snapshot.dart';
 void main(){
  late Directory dir;late LocalStore store;String? uid;
  const snapshot=LocalShareDraftSnapshot(baseRevision:1,baseTitle:'base',baseMarkdown:'base',title:'draft',markdown:'secret',updatedAtMs:1);

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/editor/document_section_operations.dart';
-import '../lib/core/knowledge/editor/document_health.dart';
-import '../lib/core/knowledge/editor/template_quality.dart';
-import '../lib/core/knowledge/markdown_preview.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/document_section_operations.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/document_health.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/template_quality.dart';
+import 'package:smart_horizons_academy/core/knowledge/markdown_preview.dart';
 void main(){
  const source='# مقدمة\nتمهيد\n## أول\n### تابع\nنص\n## ثان\nآخر';
  test('section partition preserves exact source and child headings',(){final m=DocumentSectionOperations.parse(source,2);expect(m.compose([0,1],limit:1000),source);expect(m.sections.first.text,contains('### تابع'));expect(m.compose([1,0],limit:1000),startsWith('# مقدمة\nتمهيد\n## ثان'));});

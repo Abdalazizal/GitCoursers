@@ -11,8 +11,11 @@ class PerformanceSkillGuidance {
     for (final node in nodes) {
       final id = node['id']?.toString().trim() ?? '';
       if (id.isEmpty) continue;
-      if (byId.containsKey(id)) duplicateIds.add(id);
-      else byId[id] = node;
+      if (byId.containsKey(id)) {
+        duplicateIds.add(id);
+      } else {
+        byId[id] = node;
+      }
     }
     final rows = <Map<String, dynamic>>[];
     var linked = 0, unlinked = 0, ambiguous = 0;
@@ -23,9 +26,13 @@ class PerformanceSkillGuidance {
       final node = byId[id];
       final duplicate = duplicateIds.contains(id);
       final valid = node != null && !duplicate && node['level'] == 8;
-      if (duplicate) ambiguous++;
-      else if (valid) linked++;
-      else unlinked++;
+      if (duplicate) {
+        ambiguous++;
+      } else if (valid) {
+        linked++;
+      } else {
+        unlinked++;
+      }
       final prerequisites = valid && node['prerequisites'] is List
           ? (node['prerequisites'] as List).map((v) => v.toString()).where((v) => v.isNotEmpty).toList()
           : <String>[];

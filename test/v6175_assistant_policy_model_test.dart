@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/features/academy/assistant/assistant_policy_model.dart';
-import '../lib/features/academy/assistant/assistant_result_model.dart';
+import 'package:smart_horizons_academy/features/academy/assistant/assistant_policy_model.dart';
+import 'package:smart_horizons_academy/features/academy/assistant/assistant_result_model.dart';
 void main(){
   final policy=<String,dynamic>{'revision':1,'externalEnabled':false,'localEnabled':true,'dailyLimit':8,'institutionDailyLimit':1000,'localDailyLimit':30};
   test('policy roundtrip and rejects out-of-range quota',(){expect(AssistantPolicyModel.fromMap(policy).toMap(),policy);expect(()=>AssistantPolicyModel.fromMap({...policy,'dailyLimit':31}),throwsFormatException);});

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/home/home_journey.dart';
-import '../lib/core/home/home_doctor.dart';
-import '../lib/core/learning/study_plan.dart';
+import 'package:smart_horizons_academy/core/home/home_journey.dart';
+import 'package:smart_horizons_academy/core/home/home_doctor.dart';
+import 'package:smart_horizons_academy/core/learning/study_plan.dart';
 
 void main() {
   final task = <String, dynamic>{

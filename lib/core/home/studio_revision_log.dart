@@ -18,7 +18,9 @@ class StudioRevisionLog {
       if (id is! String || !RegExp(r'^sr_[0-9]{1,18}$').hasMatch(id) ||
           seen.contains(id) || when is! String || when.length > 40 ||
           DateTime.tryParse(when) == null || !actions.contains(action) ||
-          !categories.contains(category)) continue;
+          !categories.contains(category)) {
+        continue;
+      }
       seen.add(id);
       output.add({'id': id, 'at': when, 'action': action,
         'category': category});
@@ -34,7 +36,9 @@ class StudioRevisionLog {
     if (!categories.contains(category)) return records;
     // Keep identifiers unique even for operations in the same microsecond.
     var serial = timestamp.microsecondsSinceEpoch;
-    while (records.any((e) => e['id'] == 'sr_$serial')) serial++;
+    while (records.any((e) => e['id'] == 'sr_$serial')) {
+      serial++;
+    }
     records.add({'id': 'sr_$serial', 'at': timestamp.toIso8601String(),
       'action': replay ? 'undo_redo' : 'edit', 'category': category});
     if (records.length > maxEntries) records.removeRange(0, records.length - maxEntries);

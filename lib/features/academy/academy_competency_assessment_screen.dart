@@ -47,13 +47,18 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
     }
   }
   @override void dispose(){cohort.dispose();learner.dispose();cycle.dispose();overall.dispose();
-    for(final c in scores.values)c.dispose();for(final c in comments.values)c.dispose();super.dispose();}
+    for(final c in scores.values) {
+      c.dispose();
+    }for(final c in comments.values) {
+      c.dispose();
+    }super.dispose();}
   List<Map<String,dynamic>> rows(dynamic value)=>(value as List? ??const [])
     .whereType<Map>().map((x)=>Map<String,dynamic>.from(x)).toList();
   Future<Map<String,dynamic>> call(String action,Map<String,dynamic> extra)async{
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||user.uid!=identityUid||!user.emailVerified)
+    if(user==null||user.uid!=identityUid||!user.emailVerified) {
       throw StateError('تغير الحساب أو انتهت صلاحية الجلسة');
+    }
     await ensureAcademyAppCheck();
     final result=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyCompetencies').call({
@@ -99,8 +104,9 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
         if(choice==null)return;
         if(choice['_next']==true){next=r['nextCursor'] as String?;continue;}
         setState((){
-          if(students)learner.text='${choice['studentUid']}';
-          else{cohort.text='${choice['id']}';learner.clear();}
+          if(students) {
+            learner.text='${choice['studentUid']}';
+          } else{cohort.text='${choice['id']}';learner.clear();}
           performanceFiles.clear();
           currentRevision=null;detail=null;items=[];cursor=null;more=false;pageMetrics=null;
         });
@@ -123,8 +129,11 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
           scores[id]?.text='${c['score']}';comments[id]?.text='${c['feedback']}';
           quizzes[id]='${c['evidenceQuizId']}';
           final selected=c['evidenceId'];
-          if(selected is String&&selected.isNotEmpty)performanceFiles[id]=selected;
-          else performanceFiles.remove(id);
+          if(selected is String&&selected.isNotEmpty) {
+            performanceFiles[id]=selected;
+          } else {
+            performanceFiles.remove(id);
+          }
         }
       }
     }catch(e){if(mounted)setState(()=>error='لا يوجد تقييم معتمد أو قابل للعرض لهذه الدورة: $e');}
@@ -219,8 +228,11 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
         if(chosen==null)return;
         if(chosen['_next']==true){cursor=r['nextCursor'] as String?;continue;}
         setState((){
-          if(chosen['_clear']==true)performanceFiles.remove(criterionId);
-          else performanceFiles[criterionId]='${chosen['evidenceId']}';
+          if(chosen['_clear']==true) {
+            performanceFiles.remove(criterionId);
+          } else {
+            performanceFiles[criterionId]='${chosen['evidenceId']}';
+          }
         });
         return;
       }

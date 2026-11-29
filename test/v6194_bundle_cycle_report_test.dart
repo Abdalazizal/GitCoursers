@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/administration/recovery_bundle/bundle_cycle_report.dart';
-import '../lib/core/administration/recovery_bundle/bundle_cycle_timeline.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/bundle_cycle_report.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/bundle_cycle_timeline.dart';
 final sha=List.filled(64,'a').join();
 Map<String,dynamic> report()=>{'scope':'academic_media_bundle_cycle_v1','institutionId':'school01','sourceProject':'source-project','runId':'12345678-1234-4abc-8abc-123456789abc','approval':sha,'startedAt':'2026-11-27T00:00:00.000Z','finishedAt':'2026-11-27T00:01:00.000Z','stage':'complete','status':'verified','fingerprint':sha,'bundleDigest':sha,'records':8,'assets':1,'bytes':400,'remoteWrites':0,'deleted':0};
 List<int> bytes(Map m)=>utf8.encode(jsonEncode(m));

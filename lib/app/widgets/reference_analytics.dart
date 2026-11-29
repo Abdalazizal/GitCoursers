@@ -158,10 +158,12 @@ class _DonutPainter extends CustomPainter {
     var start = -math.pi / 2;
     for (var i = 0; i < metrics.length; i++) {
       final sweep = 2 * math.pi * metrics[i] / total;
-      if (sweep > 0) canvas.drawArc(rect, start, sweep, false,
+      if (sweep > 0) {
+        canvas.drawArc(rect, start, sweep, false,
         Paint()..color = colors[i % colors.length]
         ..strokeWidth = 15..strokeCap = StrokeCap.butt
         ..style = PaintingStyle.stroke);
+      }
       start += sweep;
     }
   }

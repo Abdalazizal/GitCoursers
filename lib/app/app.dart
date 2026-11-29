@@ -189,18 +189,24 @@ class _SmartHorizonsAppState extends State<SmartHorizonsApp> with WidgetsBinding
               child: child ?? const SizedBox.shrink())))));
       },
       home: FutureBuilder<LocalStore>(future: _storage, builder: (context, snapshot) {
-        if (snapshot.hasError) return _StartupError(
+        if (snapshot.hasError) {
+          return _StartupError(
           onRetry: () => setState(() => _storage = _initialize()), details: 'تعذر فتح التخزين المحلي. لم تُحذف البيانات.');
+        }
         if (!snapshot.hasData || _appearance == null) return const _StartupLoading();
-        if (_offlineGuest && _canOpenGuest) return HomeScreen(
+        if (_offlineGuest && _canOpenGuest) {
+          return HomeScreen(
           store: snapshot.data!, appearance: _appearance!, canManageSections: AccessPolicy.offline.canManageSections,
           offlineMode: true,
           onToggleTheme: () => _appearance!.update(themeMode: _appearance!.mode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark),
           accountActions: [IconButton(tooltip: 'العودة إلى تسجيل الدخول', onPressed: _connectCloud, icon: const Icon(Icons.login_rounded))]);
-        if (!_firebaseReady) return SignInScreen(
+        }
+        if (!_firebaseReady) {
+          return SignInScreen(
           cloudAvailable: false, connecting: _cloudPending,
           onRetry: _cloudPending ? null : _connectCloud,
           onGuest: !_cloudPending && _canOpenGuest ? () => setState(() => _offlineGuest = true) : null);
+        }
         return AuthGate(store: snapshot.data!, appearance: _appearance!,
           onToggleTheme: () => _appearance!.update(
             themeMode: _appearance!.mode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark));

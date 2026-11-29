@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_cross_course_recommendation.dart';
+import 'package:smart_horizons_academy/core/academy/academy_cross_course_recommendation.dart';
 const req=[AcademyRecommendationCourse('c1','cohort1')];
 Map<String,dynamic> data()=>{'scope':AcademyCrossCourseRecommendation.scope,'institutionId':'school_01','partial':true,'courses':[{'courseId':'c1','cohortId':'cohort1','status':'available','scannedLessons':1,'hasMore':true,'nextCursor':'l1'}],'items':[{'courseId':'c1','cohortId':'cohort1','courseTitle':'الدورة','lessonId':'l1','title':'الدرس','sequence':1,'remaining':2,'returned':1}]};
 void main(){

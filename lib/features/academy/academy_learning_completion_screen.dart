@@ -47,14 +47,16 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen>{
   void dispose(){_staffCohort.dispose();_staffStudent.dispose();_note.dispose();super.dispose();}
   Future<void> _identity()async{
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||!user.emailVerified||(_uid!=null&&_uid!=user.uid))
+    if(user==null||!user.emailVerified||(_uid!=null&&_uid!=user.uid)) {
       throw StateError('يلزم حساب مؤسسي موثّق');
+    }
     final claims=(await user.getIdTokenResult()).claims;
     final inst=claims?['institutionId'],role=claims?['role'];
     if(inst is! String||inst.isEmpty||
        !const {'student','teacher','admin'}.contains(role)||
-       (_inst!=null&&_inst!=inst)||(_role!=null&&_role!=role))
+       (_inst!=null&&_inst!=inst)||(_role!=null&&_role!=role)) {
       throw StateError('صلاحية المؤسسة لا تطابق طلب التوثيق');
+    }
     if(mounted)setState((){_uid=user.uid;_inst=inst;_role=role as String;});
   }
   Future<void> _chooseCohort()async{
@@ -108,8 +110,10 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen>{
     setState((){_busy=true;_error=null;_report=null;_batch=null;});
     try{
       await _identity();await ensureAcademyAppCheck();
-      if(_course&&_role=='teacher')throw StateError(
+      if(_course&&_role=='teacher') {
+        throw StateError(
         'تقرير إتمام الدورة مخصص للطالب أو الإدارة المفوضة.');
+      }
       final action=_course?'courseStatus':'lessonStatus';
       final reply=await FirebaseFunctions.instanceFor(region:'us-central1')
         .sessionCallable('academyLearningCompletion').call(<String,dynamic>{
@@ -143,8 +147,9 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen>{
       if(!mounted||generation!=_generation)return;
       setState((){_report=parsed;_batch=snapshot;
         _loadedStudent=student;_loadedCohort=cohort;});
-    }catch(e){if(mounted&&generation==_generation)
-      setState(()=>_error='تعذّر عرض توثيق الإنجاز: $e');}
+    }catch(e){if(mounted&&generation==_generation) {
+      setState(()=>_error='تعذّر عرض توثيق الإنجاز: $e');
+    }}
     finally{if(mounted)setState(()=>_busy=false);}
   }
   Future<void> _action(String action)async{
@@ -202,7 +207,9 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen>{
         });
       final payload=Map<String,dynamic>.from(reply.data as Map);
       if(payload['scope']!=AcademyLearningCompletionCloud.scope||
-         payload['batch'] is! Map)throw StateError('استجابة دفعات غير متوافقة');
+         payload['batch'] is! Map) {
+        throw StateError('استجابة دفعات غير متوافقة');
+      }
     }catch(e){if(mounted)setState(()=>_error='تعذّر الفحص الدفعي: $e');}
     finally{if(mounted)setState(()=>_busy=false);}
     if(mounted&&_error==null)await _load();
@@ -223,20 +230,27 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen>{
     final largeCourse=_course&&data['largeCourse']==true;
     final admin=_role=='admin',teacher=_role=='teacher';
     final actions=<String,String>{};
-    if(!_course&&_student&&const {'not_requested','rejected','revoked','stale'}.contains(status))
+    if(!_course&&_student&&const {'not_requested','rejected','revoked','stale'}.contains(status)) {
       actions['requestLesson']='إرسال طلب تحقق من إنجاز الدرس';
-    if(!_course&&teacher&&status=='requested')
+    }
+    if(!_course&&teacher&&status=='requested') {
       actions['verifyLesson']='توثيق تحقق المعلم';
-    if(!_course&&admin&&status=='verified')
+    }
+    if(!_course&&admin&&status=='verified') {
       actions['approveLesson']='اعتماد إنجاز الدرس';
-    if(!_course&&admin&&const {'requested','verified'}.contains(status))
+    }
+    if(!_course&&admin&&const {'requested','verified'}.contains(status)) {
       actions['rejectLesson']='رفض الطلب مع السبب';
-    if(!_course&&admin&&const {'approved','stale'}.contains(status))
+    }
+    if(!_course&&admin&&const {'approved','stale'}.contains(status)) {
       actions['revokeLesson']='سحب اعتماد الدرس';
-    if(_course&&admin&&!largeCourse&&data['allApproved']==true&&status!='approved')
+    }
+    if(_course&&admin&&!largeCourse&&data['allApproved']==true&&status!='approved') {
       actions['approveCourse']='اعتماد إتمام الدورة داخليًا';
-    if(_course&&admin&&status=='approved')
+    }
+    if(_course&&admin&&status=='approved') {
       actions['revokeCourse']='سحب اعتماد الدورة';
+    }
     return HorizonPanel(padding:const EdgeInsets.all(16),child:Column(
       crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text('الحالة: ${_status(status)}',style:Theme.of(context)

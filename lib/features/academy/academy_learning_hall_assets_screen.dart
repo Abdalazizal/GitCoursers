@@ -29,11 +29,13 @@ class _AssetsState extends State<AcademyLearningHallAssetsScreen> {
   @override void initState(){super.initState();_load();}
   Future<void> _auth() async{
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||!user.emailVerified||(_userId!=null&&user.uid!=_userId))
+    if(user==null||!user.emailVerified||(_userId!=null&&user.uid!=_userId)) {
       throw StateError('تغير حساب الطالب أو البريد غير موثق');
+    }
     final claims=(await user.getIdTokenResult()).claims;
-    if(claims?['role']!='student'||claims?['institutionId']!=widget.institutionId)
+    if(claims?['role']!='student'||claims?['institutionId']!=widget.institutionId) {
       throw StateError('حساب الطالب أو المؤسسة غير معتمد');
+    }
     _userId=user.uid;
     await ensureAcademyAppCheck();
   }
@@ -57,8 +59,9 @@ class _AssetsState extends State<AcademyLearningHallAssetsScreen> {
       if(!mounted)return;
       final all=<Map<String,dynamic>>[if(!refresh)..._items,...page];
       final ids=<String>{};
-      if(all.any((r)=>!ids.add(r['recordId'] as String)))
+      if(all.any((r)=>!ids.add(r['recordId'] as String))) {
         throw StateError('تكرار ملف في صفحات الخادم');
+      }
       setState((){_items..clear()..addAll(all);
         _cursor=data['nextCursor'] as String?;_hasMore=data['hasMore'] as bool;});
     }catch(e){if(mounted)setState(()=>_error='تعذر جلب الملفات: $e');}
@@ -69,8 +72,10 @@ class _AssetsState extends State<AcademyLearningHallAssetsScreen> {
     final url=AcademyLearningHallAssetsCloud.downloadUrl(info);
     if(url==null)throw const FormatException('رابط التنزيل لم يمر بعقد الأمان');
     final declared=item['sizeBytes'] as int;
-    if(declared>24*1024*1024)throw const FormatException(
+    if(declared>24*1024*1024) {
+      throw const FormatException(
       'الملف يتجاوز 24 MiB؛ معاينته أو حفظه من هذه الشاشة غير مدعوم');
+    }
     final client=http.Client();
     try{
       final reply=await client.send(http.Request('GET',url));
@@ -103,8 +108,10 @@ class _AssetsState extends State<AcademyLearningHallAssetsScreen> {
           dialogTitle:'حفظ نسخة شخصية من ملف الدرس',
           fileName:item['filename'] as String,bytes:data,
           type:FileType.any);
-        if(mounted&&path!=null)ScaffoldMessenger.of(context).showSnackBar(
+        if(mounted&&path!=null) {
+          ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content:Text('حُفظ الملف في الموقع الذي اخترته.')));
+        }
       }else{
         final mime=item['mimeType'] as String;
         Widget viewer;

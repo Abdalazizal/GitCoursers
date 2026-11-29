@@ -102,8 +102,10 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
       if (!mounted) return;
       Navigator.pop(context, true);
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('لم تُحفظ إعدادات الحقول: $e')));
+      }
     } finally {
       if (mounted) setState(() => saving = false);
     }

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/academy/academy_domain_extensions.dart';
+import 'package:smart_horizons_academy/core/academy/academy_domain_extensions.dart';
 
 void main() {
   final schema = <Map<String, dynamic>>[

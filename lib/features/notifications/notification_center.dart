@@ -48,8 +48,9 @@ class _NotificationCenterState extends State<NotificationCenter> {
       drafts = widget.store.readRecords(draftsKey);
       if (StudyPlan.validate(plan).isNotEmpty ||
           AcademicCalendar.validate(events).isNotEmpty ||
-          HomeAlerts.validateSnoozes(snoozes).isNotEmpty)
+          HomeAlerts.validateSnoozes(snoozes).isNotEmpty) {
         throw const FormatException('مصدر تنبيهات غير صالح');
+      }
       final now = DateTime.now();
       feed = HomeAlerts.upcoming(
           plan: plan, sessions: sessions, snoozes: snoozes, now: now);
@@ -70,7 +71,9 @@ class _NotificationCenterState extends State<NotificationCenter> {
       // calendar entry, so the notification center never loses legacy events.
       for (final e in calendarOccurrences) {
         if (e['status'] == 'done' ||
-            CalendarReminderRules.offsets(e).isNotEmpty) continue;
+            CalendarReminderRules.offsets(e).isNotEmpty) {
+          continue;
+        }
         feed.add({
           'id': 'calendar:${e['id']}:${e['instanceStartUtc'] ?? e['startUtc']}',
           'title': e['title'],
@@ -94,8 +97,9 @@ class _NotificationCenterState extends State<NotificationCenter> {
   }
 
   void notify(String s) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s)));
+    }
   }
 
   Future<void> _mark(Map<String, dynamic> n) async {
@@ -104,7 +108,7 @@ class _NotificationCenterState extends State<NotificationCenter> {
     try {
       final raw = widget.store.read(readKey);
       final old = widget.store.readRecords(readKey);
-      if (!old.any((r) => r['id'] == n['id']))
+      if (!old.any((r) => r['id'] == n['id'])) {
         await widget.store.writeRecordsBatch({
           readKey: [
             ...old,
@@ -117,6 +121,7 @@ class _NotificationCenterState extends State<NotificationCenter> {
         }, expectedRaw: {
           readKey: raw
         });
+      }
       if (mounted) setState(_load);
     } catch (e) {
       notify('تعذر تحديث القراءة: $e');

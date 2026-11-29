@@ -39,8 +39,11 @@ class StudentDashboardOperations {
       }
       if (session['done'] == true || session['status'] == 'cancelled') continue;
       final start = StudyPlanner.parseTime(session['startsAt'])!;
-      if (start.isBefore(now)) overdueSessions++;
-      else if (!start.isAfter(now.add(const Duration(days: 7)))) upcomingSessions++;
+      if (start.isBefore(now)) {
+        overdueSessions++;
+      } else if (!start.isAfter(now.add(const Duration(days: 7)))) {
+        upcomingSessions++;
+      }
     }
     for (final record in focus) {
       final seconds = record['seconds'];

@@ -70,7 +70,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
     for(var date=start;date.isBefore(end);date=date.add(const Duration(days:1))) {
       if(date.weekday-1!=_selectedDay)continue;
       final key=date.toIso8601String().substring(0,10);
-      for(final exception in _exceptions)if(exception['date']==key)return exception;
+      for(final exception in _exceptions) {
+        if(exception['date']==key)return exception;
+      }
     }
     return null;
   }
@@ -136,8 +138,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
   }
   Future<Map<String,dynamic>> _call(String action,
       [Map<String,dynamic> fields=const {}]) async {
-    if(_inst==null||FirebaseAuth.instance.currentUser?.uid!=_uid)
+    if(_inst==null||FirebaseAuth.instance.currentUser?.uid!=_uid) {
       throw StateError('انتهت جلسة المستخدم، أعد فتح الصفحة');
+    }
     final reply=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyDailySchedule').call({
         'institutionId':_inst,'courseId':widget.courseId,'weekId':widget.weekId,
@@ -202,8 +205,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
           const Text('ساعات الحصص أوقات محلية في المنطقة المحددة؛ الأوقات لا تُقرب إلى 5 دقائق.'),
         ]))),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إلغاء')),
           FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('تطبيق محلي'))])));
-    if(changed==true&&mounted)_change((p){p['title']=title.text.trim();
+    if(changed==true&&mounted) {
+      _change((p){p['title']=title.text.trim();
       p['timezone']=timezone.text.trim();p['notes']=notes.text.trim();p['mode']=mode;});
+    }
     title.dispose();timezone.dispose();notes.dispose();
   }
   Future<void> _dayProperties() async {
@@ -221,8 +226,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
             onChanged:(v)=>refresh(()=>enabled=v)),
         ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إلغاء')),
           FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('حفظ'))])));
-    if(changed==true&&mounted)_change((p){final d=(p['days'] as List)[_selectedDay] as Map;
+    if(changed==true&&mounted) {
+      _change((p){final d=(p['days'] as List)[_selectedDay] as Map;
       d['enabled']=enabled;d['title']=title.text.trim();d['notes']=notes.text.trim();});
+    }
     title.dispose();notes.dispose();
   }
   Future<void> _slotDialog({Map<String,dynamic>? source,int? exceptionIndex}) async {
@@ -331,7 +338,11 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
           :(p['exceptions'] as List)[exceptionIndex] as Map;
         final entries=(target['slots'] as List).cast<dynamic>();
         final idx=entries.indexWhere((s)=>s is Map&&s['id']==item['id']);
-        if(idx<0)entries.add(item);else entries[idx]=item;
+        if(idx<0) {
+          entries.add(item);
+        } else {
+          entries[idx]=item;
+        }
         entries.sort((a,b)=>((a['startSecond'] as num).toInt())
           .compareTo((b['startSecond'] as num).toInt()));
       });
@@ -534,10 +545,12 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
         ]),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('إلغاء')),
           FilledButton(onPressed:()=>Navigator.pop(ctx,reason.text.trim().length>=2),
             child:const Text('إضافة الاستثناء'))])));
-    if(approved==true&&mounted)_change((p){(p['exceptions'] as List).add({
+    if(approved==true&&mounted) {
+      _change((p){(p['exceptions'] as List).add({
       'date':date,'day':(picked.weekday+6)%7,'closed':closed,
       'reason':reason.text.trim(),'slots':<Map<String,dynamic>>[],
     });});
+    }
     reason.dispose();
   }
   Future<String?> _askReason(String title,{String? initial}) async {
@@ -561,8 +574,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
         'expectedWeekRevision':_weekRevision,
         'expectedScheduleRevision':_scheduleRevision});
       submitted=true;
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content:Text('أُرسل المقترح للمراجعة. لن يتغير جدول الطلاب حتى الاعتماد.')));
+      }
     }catch(e){if(mounted)setState(()=>_error='تعذر إرسال الخطة؛ تحقق من التعارضات والحقول: $e');}
     finally {if(mounted){setState(()=>_busy=false);if(submitted)await _load();}}
   }
@@ -583,8 +598,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
       await _call(action,{'requestId':request['requestId'],'expectedRevision':request['revision'],
         if(reason!=null)'decisionReason':reason});
       decided=true;
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content:Text('حُفظ قرار المراجعة في سجل التدقيق.')));
+      }
     }catch(e){if(mounted)setState(()=>_error='تعذر اتخاذ القرار: $e');}
     finally{if(mounted){setState(()=>_busy=false);if(decided)await _load();}}
   }
@@ -595,8 +612,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
       if(!mounted)return;
       if(export){
         await Clipboard.setData(ClipboardData(text:'${response['csv']??''}'));
-        if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        if(mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content:Text('نُسخ CSV الكامل لهذا الأسبوع إلى الحافظة.')));
+        }
       }else{
         final values=Map<String,dynamic>.from(response['statistics'] as Map);
         await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(
@@ -689,9 +708,11 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
       for(final exception in _rows(plan['exceptions'])){
         content.writeln('\n# ${exception['date']} — ${exception['reason']}');
         if(exception['closed']==true)content.writeln('عطلة / إغلاق');
-        for(final slot in _rows(exception['slots']))content.writeln(
+        for(final slot in _rows(exception['slots'])) {
+          content.writeln(
           '${_clock((slot['startSecond'] as num).toInt())}–'
           '${_clock((slot['endSecond'] as num).toInt())}  ${slot['title']}');
+        }
       }
       final bytes=await BookPdfExport.render(content.toString());
       await Printing.layoutPdf(onLayout:(_) async=>bytes,name:'academy_week_schedule');
@@ -873,9 +894,11 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                       _weekDays[index]['enabled'] == true,
                     onAcceptWithDetails:(details) {
                       final matches=_slots.where((row)=>row['id']==details.data).toList();
-                      if(matches.isNotEmpty)_visualMove(details.data,
+                      if(matches.isNotEmpty) {
+                        _visualMove(details.data,
                         '${matches.first['track']}',
                         (matches.first['startSecond'] as num).toInt(),targetDay:index);
+                      }
                     },
                     builder:(ctx,candidates,rejected)=>ChoiceChip(
                       label:Text(candidates.isNotEmpty?'إسقاط ← ${_days[index]}':_days[index]),

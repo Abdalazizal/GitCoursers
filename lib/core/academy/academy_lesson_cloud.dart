@@ -97,11 +97,15 @@ abstract final class AcademyLessonCloud {
     for (final item in blocks) {
       if (item is! Map || !labels.containsKey(item['kind']) ||
           item['title'] is! String || (item['title'] as String).trim().isEmpty ||
-          (item['title'] as String).length > 160) return null;
+          (item['title'] as String).length > 160) {
+        return null;
+      }
       if (item['kind'] == 'text') {
         if (item.length != 3 || item['body'] is! String ||
             (item['body'] as String).trim().isEmpty ||
-            (item['body'] as String).length > 3000) return null;
+            (item['body'] as String).length > 3000) {
+          return null;
+        }
         safeBlocks.add({'kind':'text','title':item['title'] as String,
           'body':item['body'] as String});
       } else {

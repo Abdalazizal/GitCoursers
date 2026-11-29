@@ -32,8 +32,9 @@ class _ReviewQueueState extends State<AcademyCompletionReviewQueueScreen>{
       final user=FirebaseAuth.instance.currentUser;
       if(user==null||!user.emailVerified)throw StateError('الحساب غير موثق');
       final claims=(await user.getIdTokenResult()).claims;
-      if(claims?['role']!='admin'||claims?['institutionId'] is! String)
+      if(claims?['role']!='admin'||claims?['institutionId'] is! String) {
         throw StateError('تحتاج إلى اعتماد مستقل وتفويض القسم');
+      }
       await ensureAcademyAppCheck();
       final response=await FirebaseFunctions.instanceFor(region:'us-central1')
         .sessionCallable('academyLearningCompletion').call(<String,dynamic>{
@@ -45,8 +46,9 @@ class _ReviewQueueState extends State<AcademyCompletionReviewQueueScreen>{
       final map=Map<String,dynamic>.from(response.data as Map);
       if(map['scope']!='internal_verified_course_completion_not_official_grade_or_certificate'||
         map['courseId']!=widget.courseId||map['cohortId']!=widget.cohortId||
-        map['status']!=_status||map['items'] is! List)
+        map['status']!=_status||map['items'] is! List) {
         throw StateError('عدم تطابق استجابة الشعبة والدورة');
+      }
       final next=map['nextCursor'];
       if(next!=null&&next is! String)throw StateError('مؤشر صفحة غير صالح');
       final incoming=<Map<String,dynamic>>[];
@@ -55,8 +57,9 @@ class _ReviewQueueState extends State<AcademyCompletionReviewQueueScreen>{
         final record=Map<String,dynamic>.from(raw);
         if(record['studentUid'] is! String||record['lessonId'] is! String||
           record['lessonTitle'] is! String||record['status']!=_status||
-          record['revision'] is! int||record['stale'] is! bool)
+          record['revision'] is! int||record['stale'] is! bool) {
           throw StateError('سجل مراجعة ناقص');
+        }
         incoming.add(record);
       }
       setState((){_rows.addAll(incoming);_cursor=next as String?;_done=next==null;});

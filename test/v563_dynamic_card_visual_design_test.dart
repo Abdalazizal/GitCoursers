@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/home/home_dynamic_cards.dart';
+import 'package:smart_horizons_academy/core/home/home_dynamic_cards.dart';
 
 void main() {
   test('visual design channels are validated and clamped', () {

@@ -201,8 +201,10 @@ class _RingPainter extends CustomPainter {
       ..strokeWidth = 13..style = PaintingStyle.stroke..strokeCap = StrokeCap.round;
     canvas.drawArc(rect, -math.pi / 2, math.pi * 2, false, paint);
     paint.color = color;
-    if (value > 0) canvas.drawArc(rect, -math.pi / 2,
+    if (value > 0) {
+      canvas.drawArc(rect, -math.pi / 2,
       math.pi * 2 * value.clamp(0.0, 1.0), false, paint);
+    }
   }
   @override bool shouldRepaint(covariant _RingPainter old) =>
     value != old.value || color != old.color || track != old.track;

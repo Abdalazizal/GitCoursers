@@ -8,7 +8,9 @@ import 'notification_preferences.dart';
 class ReminderSchedule {
   static DateTime? scheduledAt(Map<String, dynamic> session, int minutesBefore, DateTime now, {Map<String, dynamic>? preferences, int? secondsBefore}) {
     if (!StudyPlanner.validSession(session) || session['done'] == true ||
-        session['reminderEnabled'] == false) return null;
+        session['reminderEnabled'] == false) {
+      return null;
+    }
     // An individual session may override the calendar-wide lead time.
     final override = session['reminderMinutesBefore'];
     if (override != null && (override is! int || override < 0 || override > 480)) return null;
@@ -38,7 +40,9 @@ class ReminderSchedule {
       return value >= 0 && value <= 480 ? [value] : const [];
     }
     if (raw is! List || raw.isEmpty || raw.length > 5 ||
-        raw.any((v) => v is! int || v < 0 || v > 480)) return const [];
+        raw.any((v) => v is! int || v < 0 || v > 480)) {
+      return const [];
+    }
     return raw.cast<int>().toSet().toList()..sort((a, b) => b.compareTo(a));
   }
 

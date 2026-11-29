@@ -47,19 +47,22 @@ class CurriculumImportGovernance {
     required AcademyImport incoming,
     CurriculumImportPolicy policy=CurriculumImportPolicy.addOnly}) {
     if(incoming.nodes.length>AcademyCurriculum.maxNodes||
-        incoming.links.length>AcademyCurriculum.maxLinks)
+        incoming.links.length>AcademyCurriculum.maxLinks) {
       throw const FormatException('الملف يتجاوز الحد الأقصى للمنهج');
+    }
     final incomingNodeIds=<String>{},incomingLinkIds=<String>{};
     for(final item in incoming.nodes){
       final id=item['id'];
       if(id is! String||id.isEmpty||!incomingNodeIds.add(id)||
-          !AcademyCurriculum.nodeTypes.contains(item['type']))
+          !AcademyCurriculum.nodeTypes.contains(item['type'])) {
         throw const FormatException('معرّف مكرر أو نوع غير صالح داخل الملف');
+      }
     }
     for(final link in incoming.links){
       final id=link['id'];
-      if(id is! String||id.isEmpty||!incomingLinkIds.add(id))
+      if(id is! String||id.isEmpty||!incomingLinkIds.add(id)) {
         throw const FormatException('رابط مكرر أو غير صالح داخل الملف');
+      }
     }
     final original=AcademyCurriculum.validateAll(current.nodes,current.links);
     if(original.isNotEmpty)throw FormatException('المنهج الحالي غير سليم: ${original.first}');
@@ -110,9 +113,11 @@ class CurriculumImportGovernance {
     }
     for(final row in newNodes){
       final key=nameKey(row),other=knownNames[key];
-      if(other!=null&&other!=row['id'])
+      if(other!=null&&other!=row['id']) {
         blockers.add('عنوان متكرر بمُعرّف مختلف: ${row['id']} مع $other');
-      else knownNames[key]=row['id'].toString();
+      } else {
+        knownNames[key]=row['id'].toString();
+      }
     }
     final updatedIds={for(final r in changed)r['id']};
     final result=AcademyImport(nodes:[

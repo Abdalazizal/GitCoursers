@@ -1,5 +1,7 @@
+include: package:flutter_lints/flutter.yaml
+
 # V6.204: the redundant historical source tree is no longer shipped.
-# No analyzer rules are suppressed for the active application.
+# V6.206: the standard flutter_lints set is enabled; no rule is suppressed.
 analyzer:
   exclude:
     - build/**

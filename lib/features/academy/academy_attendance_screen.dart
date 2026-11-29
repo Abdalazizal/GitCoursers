@@ -86,17 +86,20 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
   }
   Future<void> _loadAccess()=>_run(()async{
     final data=await _call('academyDepartmentAccess',{});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _rights=Set<String>.from(data['rights'] as List? ?? []);
       _message='الصلاحيات الفعلية: ${_rights.join('، ')}';
     });
+    }
   });
   Future<void> _prepare()=>_run(()async{
     if(!_canSchedule)throw StateError('صلاحية إعداد الحضور غير متاحة.');
     final response=await _call('academyDepartmentAttendancePrepare',{
       'sessionId':_session.text.trim(),'date':_date.text.trim()});
     final uids=List<String>.from(response['students'] as List);
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _occurrence=_map(response['occurrence']);
       _recordId=response['recordId']?.toString();
       final previous=Map<String,String>.from(_attendance);
@@ -105,12 +108,14 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
       _message='حُضّر كشف ${uids.length} طالب من عضوية الشعبة المعتمدة. '
         'اختر الحالة لكل طالب ثم احفظ المسودة.';
     });
+    }
   });
   Future<void> _save()=>_run(()async{
     if(!_canSchedule)throw StateError('لا تملك صلاحية الجدولة.');
     if(_recordId==null)throw StateError('حضّر كشف الحصة أولًا أو اختر سجلًا للمراجعة.');
-    if(_mode!='revoke'&&_attendance.isEmpty)
+    if(_mode!='revoke'&&_attendance.isEmpty) {
       throw StateError('الكشف فارغ؛ أعد تحميل قائمة الطلاب من الخادم.');
+    }
     final result=await _call('academyDepartmentAttendanceSave',{
       'recordId':_recordId,'sessionId':_session.text.trim(),
       'date':_date.text.trim(),'mode':_mode,'expectedRevision':_revision,
@@ -120,12 +125,14 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
       if(_mode!='revoke')'evidenceReference':_reference.text.trim(),
       if(_mode!='record')'reason':_reason.text.trim(),
     });
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _recordId=result['recordId']?.toString();
       _revision=(result['revision'] as num).toInt();
       _status=result['status']?.toString()??'draft';
       _message='حُفظت المسودة رقم $_revision. تحتاج إلى تقديم واعتماد مستقل.';
     });
+    }
   });
   Future<void> _decide(String action,{Map<String,dynamic>? sheet})=>_run(()async{
     final id=sheet?['recordId']?.toString()??_recordId;
@@ -133,20 +140,24 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
     final revision=(sheet?['revision'] as num?)?.toInt()??_revision;
     final result=await _call('academyDepartmentAttendanceDecision',{
       'recordId':id,'expectedRevision':revision,'action':action});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       if(id==_recordId){
         _revision=(result['revision'] as num).toInt();
         _status=result['status']?.toString()??_status;
       }
       _message='قرار $action: ${result['status']} • النسخة ${result['revision']}';
     });
+    }
   });
   Future<void> _loadSheets()=>_run(()async{
     if(!_canReview)throw StateError('الكشوف التفصيلية محصورة بالمراجعين الإداريين.');
     final result=await _call('academyDepartmentAttendanceList',{});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _sheets=_maps(result['records']);_message='كشوف قابلة للتدقيق: ${_sheets.length}';
     });
+    }
   });
   Future<void> _loadMySheets()=>_run(()async{
     final result=await _call('academyDepartmentAttendanceMySheets',{});
@@ -165,11 +176,13 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
   Future<void> _loadAudit(Map<String,dynamic> sheet)=>_run(()async{
     final result=await _call('academyDepartmentAttendanceAudit',{
       'recordId':sheet['recordId']});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _audit=_maps(result['events']);
       _message='تدقيق السجل: ${result['latestIntegrity']} • '
         'أحداث مفقودة: ${result['missingEvents']}';
     });
+    }
   });
   void _edit(Map<String,dynamic> sheet,String mode){
     final current=sheet['current'] is Map?_map(sheet['current']):<String,dynamic>{};

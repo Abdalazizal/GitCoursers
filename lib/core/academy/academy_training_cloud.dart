@@ -58,7 +58,9 @@ class AcademyTrainingCloud {
           (!staff && status != 'published') ||
           row['title'] is! String || row['instructions'] is! String ||
           row['revision'] is! int || (row['revision'] as int) < 1 ||
-          row['maxAttempts'] is! int) continue;
+          row['maxAttempts'] is! int) {
+        continue;
+      }
       result.add(row);
     }
     return result;

@@ -155,7 +155,9 @@ class Appearance extends ChangeNotifier {
           font is! num || font < .85 || font > 1.3 ||
           radius is! num || radius < 8 || radius > 30 ||
           !['light','dark','system'].contains(mode) ||
-          palette['motion'] is! bool || palette['glass'] is! bool) continue;
+          palette['motion'] is! bool || palette['glass'] is! bool) {
+        continue;
+      }
       var bad = false;
       for (final field in colors) {
         final value = palette[field];
@@ -903,8 +905,10 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
       }
       await widget.appearance.saveNamedTheme(name);
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذر حفظ التصميم: $e')));
+      }
     } finally { ctrl.dispose(); }
   }
   Future<void> _deleteNamedTheme(String name) async {
@@ -1043,7 +1047,7 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
         Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           Text('الهوية المؤسسية والتقارير والأكاديمية',style:Theme.of(context).textTheme.titleLarge),
           const Text('اختر الثلجي الموحد أو ألوان التطبيق أو الهوية السابقة. يمتد الثلجي إلى بطاقات وخلفيات شاشات أكاديمية مختارة.'),
-          Wrap(spacing:8,runSpacing:8,children:[for(final item in const [('legacy','الهوية السابقة'),('snow','ثلجي موحد'),('application','اتباع مظهر التطبيق')])ChoiceChip(label:Text(item.$2),selected:a.institutionVisualMode==item.$1,onSelected:(_)async{try{await a.updateInstitutionVisualMode(item.$1);}catch(_){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ المظهر المؤسسي')));}})]),
+          Wrap(spacing:8,runSpacing:8,children:[for(final item in const [('legacy','الهوية السابقة'),('snow','ثلجي موحد'),('application','اتباع مظهر التطبيق')])ChoiceChip(label:Text(item.$2),selected:a.institutionVisualMode==item.$1,onSelected:(_)async{try{await a.updateInstitutionVisualMode(item.$1);}catch(_){if(context.mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('تعذر حفظ المظهر المؤسسي')));}})]),
         ]))),
         if(a.institutionVisualMode=='snow') InstitutionVisualOptionsCard(current:a.institutionOptions,globalRadius:a.radius,onSave:a.updateInstitutionOptions),
         InstitutionVisualSyncCard(readLocal:()=>a.institutionProfile,applyLocal:a.applyInstitutionCloudProfile,globalRadius:a.radius),
@@ -1062,11 +1066,15 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
               try {
                 await a.applyDesign(design.key);
               } catch (error) {
-                if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+                if (mounted) {
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('تعذر تطبيق التصميم: $error')));
+                }
                 return;
               }
               if (!mounted) return;
+              if (!context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                 content: Text('تم تطبيق «${design.key}» على الواجهة والقائمة والترويسة')));
               _syncFields();

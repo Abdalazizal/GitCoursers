@@ -35,8 +35,9 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
       final user=FirebaseAuth.instance.currentUser;
       if(user==null||!user.emailVerified)throw StateError('يلزم تسجيل الدخول الموثّق');
       final claims=(await user.getIdTokenResult()).claims;
-      if(claims?['role']!='admin'||claims?['institutionId'] is! String)
+      if(claims?['role']!='admin'||claims?['institutionId'] is! String) {
         throw StateError('تقرير النسب مخصص للإدارة المفوضة فقط');
+      }
       if(!mounted)return;
       setState((){_uid=user.uid;_inst=claims!['institutionId'] as String;
         _unit=widget.units.isEmpty?null:widget.units.first['id'] as String;});
@@ -44,14 +45,17 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
   }
   Future<Map<String,dynamic>> _call(String action,{int? revision})async{
     final cohort=_cohort.text.trim();
-    if(_inst==null||_unit==null||!_id.hasMatch(cohort))
+    if(_inst==null||_unit==null||!_id.hasMatch(cohort)) {
       throw StateError('اختر الوحدة وأدخل معرّف شعبة معتمدًا');
+    }
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||user.uid!=_uid||!user.emailVerified)
+    if(user==null||user.uid!=_uid||!user.emailVerified) {
       throw StateError('تغير الحساب');
+    }
     final claims=(await user.getIdTokenResult()).claims;
-    if(claims?['role']!='admin'||claims?['institutionId']!=_inst)
+    if(claims?['role']!='admin'||claims?['institutionId']!=_inst) {
       throw StateError('تغيرت صلاحيات المستخدم');
+    }
     await ensureAcademyAppCheck();
     final reply=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyUnitAvailability').call(<String,dynamic>{
@@ -62,15 +66,17 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
       });
     final data=Map<String,dynamic>.from(reply.data as Map);
     if(data['scope']!='verified_active_admitted_unique_enrollments_internal_unit_completion'
-       ||data['current'] is! bool||(data['report']!=null&&data['report'] is! Map))
+       ||data['current'] is! bool||(data['report']!=null&&data['report'] is! Map)) {
       throw StateError('استجابة المؤشر غير معتمدة');
+    }
     if(data['report']==null)return data;
     final report=Map<String,dynamic>.from(data['report'] as Map);
     if(report['courseId']!=widget.courseId||report['unitId']!=_unit||
       report['cohortId']!=cohort||report['revision'] is! int||
       report['verifiedEnrolled'] is! int||report['completedCount'] is! int||
-      report['status'] is! String||report['officialGrades']!=false)
+      report['status'] is! String||report['officialGrades']!=false) {
       throw StateError('بيانات غير متطابقة مع الوحدة والشعبة');
+    }
     return data;
   }
   void _apply(Map<String,dynamic> data){
@@ -132,12 +138,16 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
         fileName:'unit_cohort_rate_${widget.courseId}_${_unit!}.csv',
         type:FileType.custom,allowedExtensions:['csv'],
         bytes:Uint8List.fromList(utf8.encode(csv)));
-      if(saved!=null&&mounted)ScaffoldMessenger.of(context).showSnackBar(
+      if(saved!=null&&mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content:Text('تم حفظ تقرير النسبة المكتمل.')));
+      }
     }catch(_){
       await Clipboard.setData(ClipboardData(text:csv));
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content:Text('تعذر الحفظ؛ نُسخ التقرير إلى الحافظة.')));
+      }
     }
   }
   @override

@@ -169,13 +169,15 @@ class _QuestionEditorState extends State<_QuestionEditor> {
       try {
         await send(question);
       } catch (e) {
-        if (mounted) setState(() {
+        if (mounted) {
+          setState(() {
           _saving = false;
           final message = e.toString();
           _error = message.contains('revision_conflict') ?
               'تغيّر إصدار سؤال البنك. أعد فتح الإصدار الحالي قبل الحفظ.' :
               'تعذر حفظ سؤال البنك. $message';
         });
+        }
         return;
       }
     }

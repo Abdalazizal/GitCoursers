@@ -19,7 +19,9 @@ class RecommendationStudyWindows {
       if (value is! Map) continue;
       final start = value['start']; final end = value['end'];
       if (start is! int || end is! int || start < 0 || start >= 1440 ||
-          end > 1440 || end <= start) continue;
+          end > 1440 || end <= start) {
+        continue;
+      }
       result.add({'start': start, 'end': end});
     }
     result.sort((a, b) => a['start']!.compareTo(b['start']!));
@@ -36,7 +38,9 @@ class RecommendationStudyWindows {
       final key = entry.key.toString();
       final date = DateTime.tryParse(key);
       if (date == null || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(key) ||
-          '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}' != key) continue;
+          '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}' != key) {
+        continue;
+      }
       if (entry.value == 'off') { result[key] = 'off'; continue; }
       final periods = _periods(entry.value);
       if (periods.isNotEmpty) result[key] = {'periods': periods};

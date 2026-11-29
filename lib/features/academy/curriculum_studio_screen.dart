@@ -126,8 +126,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       final wrote = await AcademyProgramSeed.seedIfEmpty(widget.store);
       if (wrote && mounted) setState(_load);
     } catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('تعذر إضافة البرامج التجريبية: $error')));
+      }
     }
   }
 
@@ -247,11 +249,13 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         AcademyCurriculum.linksKey: rawLinks,
         ...expectedUnchanged,
       });
-      if (mounted) setState(() { nodes = n; links = l; revisions = nextRevisions;
+      if (mounted) {
+        setState(() { nodes = n; links = l; revisions = nextRevisions;
         rawRevisions = widget.store.read(CurriculumRevisions.key);
         rawNodes = widget.store.read(AcademyCurriculum.nodesKey);
         rawLinks = widget.store.read(AcademyCurriculum.linksKey);
       });
+      }
       return true;
     } catch (e) {
       _notice('تعذر الحفظ دون فقد البيانات: $e. أعد تحميل الصفحة.');
@@ -265,7 +269,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
     if (saving || readError != null) return;
     final item = nodes.where((n) => n['id'] == lessonId).firstOrNull;
     if (item == null || item['type'] != 'lesson' ||
-        !AcademyCurriculum.isVisible(lessonId, nodes)) return;
+        !AcademyCurriculum.isVisible(lessonId, nodes)) {
+      return;
+    }
     final questionRaw = widget.store.read(ObjectiveQuiz.questionsKey);
     final attemptRaw = widget.store.read(ObjectiveQuiz.attemptsKey);
     if (nextStatus == 2) {
@@ -296,10 +302,12 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
           ObjectiveQuiz.questionsKey: questionRaw,
           ObjectiveQuiz.attemptsKey: attemptRaw,
         });
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         lessonProgress = updated;
         rawProgress = widget.store.read(LessonProgress.key);
       });
+      }
     } catch (e) { _notice('تعذر حفظ تقدم الدرس: $e'); }
     finally { if (mounted) setState(() => saving = false); }
   }
@@ -392,8 +400,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                         final picked = await showDatePicker(context: dialogCtx,
                           initialDate: DateTime.tryParse(startCtl.text) ?? DateTime.now(),
                           firstDate: DateTime(1900), lastDate: DateTime(2200, 12, 31));
-                        if (picked != null) startCtl.text =
+                        if (picked != null) {
+                          startCtl.text =
                           '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+                        }
                       }))),
                   TextField(controller: endCtl, decoration: InputDecoration(
                     labelText: 'تاريخ النهاية YYYY-MM-DD (اختياري)',
@@ -402,8 +412,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                         final picked = await showDatePicker(context: dialogCtx,
                           initialDate: DateTime.tryParse(endCtl.text) ?? DateTime.now(),
                           firstDate: DateTime(1900), lastDate: DateTime(2200, 12, 31));
-                        if (picked != null) endCtl.text =
+                        if (picked != null) {
+                          endCtl.text =
                           '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+                        }
                       }))),
                   TextField(controller: deadlineCtl, decoration: InputDecoration(
                     labelText: 'آخر موعد للالتحاق YYYY-MM-DD (اختياري، حتى نهاية البرنامج)',
@@ -412,8 +424,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                         final picked = await showDatePicker(context: dialogCtx,
                           initialDate: DateTime.tryParse(deadlineCtl.text) ?? DateTime.now(),
                           firstDate: DateTime(1900), lastDate: DateTime(2200, 12, 31));
-                        if (picked != null) deadlineCtl.text =
+                        if (picked != null) {
+                          deadlineCtl.text =
                           '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+                        }
                       }))),
                   TextField(controller: capacityCtl, keyboardType: TextInputType.number,
                     decoration: const InputDecoration(labelText: 'السعة المخططة للمقاعد (اختياري، دون تسجيل طلاب فعلي)')),
@@ -882,6 +896,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
           if(sheets.isEmpty)throw const FormatException('ملف Excel بلا أوراق');
           var selected=sheets.first;
           if(sheets.length>1){
+            if (!mounted) return;
             final chosen=await horizonShowDialog<int>(context:context,
               builder:(dialog)=>SimpleDialog(title:const Text('اختر ورقة المنهج'),
                 children:[for(final sheet in sheets)SimpleDialogOption(
@@ -921,8 +936,10 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
             const SizedBox(height:8),
             RadioGroup<CurriculumImportPolicy>(
               groupValue:policy,
-              onChanged:(v){if(v!=null)update((){policy=v;plan=CurriculumImportGovernance.plan(
-                current:current,incoming:incoming,policy:policy);});},
+              onChanged:(v){if(v!=null) {
+                update((){policy=v;plan=CurriculumImportGovernance.plan(
+                current:current,incoming:incoming,policy:policy);});
+              }},
               child:const Column(mainAxisSize:MainAxisSize.min,children:[
                 RadioListTile<CurriculumImportPolicy>(
                   title:Text('أضف الجديد فقط — احتفظ بالموجود'),
@@ -962,8 +979,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       final fresh=CurriculumImportGovernance.plan(
         current:AcademyImport(nodes:nodes,links:links),incoming:incoming,policy:policy);
       if(!fresh.ready)throw FormatException(fresh.blockers.join(' • '));
-      if(fresh.newNodes+fresh.newLinks+fresh.updatedDrafts==0)
+      if(fresh.newNodes+fresh.newLinks+fresh.updatedDrafts==0) {
         throw StateError('لم يُضف أو يُعدّل أي عنصر؛ لم تتغير البيانات');
+      }
       if(rejectWarnings&&warnings.isNotEmpty)throw StateError('التحذيرات تتطلب إصلاحًا');
       final runId='import:${DateTime.now().toUtc().microsecondsSinceEpoch}';
       final nextAudit=CurriculumImportGovernance.appendAudit(oldAudit,{

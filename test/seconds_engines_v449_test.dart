@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/learning/day_plan_budget.dart';
-import '../lib/core/learning/study_plan.dart';
-import '../lib/core/learning/lesson_review_plan.dart';
+import 'package:smart_horizons_academy/core/learning/day_plan_budget.dart';
+import 'package:smart_horizons_academy/core/learning/study_plan.dart';
+import 'package:smart_horizons_academy/core/learning/lesson_review_plan.dart';
 
 void main() {
   test('Pomodoro splits exact seconds, without rounding up each block', () {

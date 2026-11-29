@@ -144,7 +144,9 @@ class LibraryCatalog {
       }
       if (row['schemaVersion'] != 1) errors.add('إصدار سجل غير مدعوم: $id');
       if (row['title'] is! String || (row['title'] as String).trim().isEmpty ||
-          (row['title'] as String).length > 200) errors.add('عنوان مادة غير صالح: $id');
+          (row['title'] as String).length > 200) {
+        errors.add('عنوان مادة غير صالح: $id');
+      }
       if (!types.containsKey(row['type'])) errors.add('نوع مادة غير معروف: $id');
       if (!licenses.containsKey(row['license'])) errors.add('حالة ترخيص غير معروفة: $id');
       for (final field in ['author', 'description', 'text', 'collection']) {
@@ -231,7 +233,9 @@ class LibraryCatalog {
           collection.isNotEmpty && e['collection'] != collection ||
           license.isNotEmpty && e['license'] != license ||
           favoritesOnly && e['favorite'] != true ||
-          offlineTextOnly && (e['text'] as String).trim().isEmpty) return false;
+          offlineTextOnly && (e['text'] as String).trim().isEmpty) {
+        return false;
+      }
       final searchable = '${e['title']} ${e['author']} ${e['description']} '
         '${e['text']} ${e['collection']} ${(e['tags'] as List).join(' ')} ${e['sourceUrl']}';
       return SectionRecords.normalized(searchable).contains(needle);

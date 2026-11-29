@@ -44,6 +44,7 @@ class LocalStore implements PlanStorage {
   @visibleForTesting
   static LocalStore fromBox(Box<String> box, {String? Function()? account}) => LocalStore._(box, account);
   String? get activeAccount => _account?.call();
+  @override
   String? read(String key) {
     if (_box.containsKey(BatchRecoveryJournal.key)) {
       // While a batch is in flight, expose its original values, not a partial restore.
@@ -86,6 +87,7 @@ class LocalStore implements PlanStorage {
   /// Applies related record updates with one revision notification and a
   /// persisted rollback journal; recovery runs before storage migrations.
   /// Callers must validate all collections before invoking this method.
+  @override
   Future<void> writeRecordsBatch(Map<String, List<Map<String, dynamic>>> updates,
       {Map<String, String?>? expectedRaw, bool guardAccount = false, String? expectedAccount, bool Function()? stillValid}) {
     if (guardAccount && activeAccount != expectedAccount) {
@@ -201,6 +203,7 @@ class LocalStore implements PlanStorage {
     });
   }
 
+  @override
   List<Map<String, dynamic>> readRecords(String key) {
     final value = read(key);
     if (value == null) return [];

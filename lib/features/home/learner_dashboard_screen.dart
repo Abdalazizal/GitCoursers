@@ -189,8 +189,10 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
     try {
       await _reloadDashboardForStudio();
     } catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('تعذر تحديث لوحة الطالب: $error')));
+      }
     }
   }
 
@@ -261,24 +263,30 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
               value: visual.density,
               options: const {'comfortable':'عرض مريح',
                 'balanced':'عرض متوازن', 'compact':'عرض مكثف'},
-              onChanged: (value) {if (value!=null) setState(() =>
-                visual=visual.copyWith(density:value));},
+              onChanged: (value) {if (value!=null) {
+                setState(() =>
+                visual=visual.copyWith(density:value));
+              }},
             )),
             SizedBox(width: 192, child: AcademySelectField<String>(
               label: 'لون اللوحة', icon: Icons.palette_outlined,
               value: visual.accent,
               options: const {'ocean':'أزرق سماوي',
                 'emerald':'زمردي', 'violet':'بنفسجي'},
-              onChanged: (value) {if (value!=null) setState(() =>
-                visual=visual.copyWith(accent:value));},
+              onChanged: (value) {if (value!=null) {
+                setState(() =>
+                visual=visual.copyWith(accent:value));
+              }},
             )),
             SizedBox(width: 192, child: AcademySelectField<int>(
               label: 'آخر الأنشطة', icon: Icons.history_outlined,
               value: visual.activityLimit,
               options: const {3:'آخر 3 أنشطة', 5:'آخر 5 أنشطة',
                 10:'آخر 10 أنشطة', 20:'آخر 20 نشاطًا', 30:'آخر 30 نشاطًا'},
-              onChanged: (value) {if (value!=null) setState(() =>
-                visual=visual.copyWith(activityLimit:value));},
+              onChanged: (value) {if (value!=null) {
+                setState(() =>
+                visual=visual.copyWith(activityLimit:value));
+              }},
             )),
             FilterChip(label:const Text('اتجاهات التعلم'),
               selected:visual.showTrends,onSelected:(v)=>setState(() =>
@@ -518,8 +526,10 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('حُفظت إعدادات الطالب وطُبّقت على لوحة المتابعة')));
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('تعذر حفظ إعدادات لوحة الطالب: $e')));
+      }
     }
   }
 
@@ -991,8 +1001,10 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
       await widget.store.write(DashboardLayout.key, DashboardLayout.encode(draft));
       if (mounted) setState(() => layout = DashboardLayout.normalize(draft));
     }catch(error){
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content:Text('تعذر حفظ ترتيب الأقسام: $error')));
+      }
     }
   }
 
@@ -1090,8 +1102,10 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
   /// No task is written until the user confirms a complete draft.
   Future<void> _addTask() async {
     if (_busy || planWarning != null || error != null) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('لا يمكن إضافة مهمة قبل معالجة مشكلة بيانات خطة الدراسة.')));
+      }
       return;
     }
     final draft = await showDialog<PremiumTaskDraft>(
@@ -1119,8 +1133,10 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('تمت إضافة المهمة إلى خطتك الدراسية بنجاح')));
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('لم تُضف المهمة؛ لم تُغيَّر بياناتك: $e')));
+      }
     }
   }
 

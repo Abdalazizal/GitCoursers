@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import '../lib/core/storage/local_store.dart';
+import 'package:smart_horizons_academy/core/storage/local_store.dart';
 void main(){late Directory dir;late LocalStore store;String? uid;
  setUp(()async{uid='a';dir=await Directory.systemTemp.createTemp('visual-profile');Hive.init(dir.path);store=LocalStore.fromBox(await Hive.openBox<String>('visual'),account:()=>uid);});
  tearDown(()async{await store.close();await Hive.close();await dir.delete(recursive:true);});

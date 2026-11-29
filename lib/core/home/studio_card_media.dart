@@ -29,7 +29,9 @@ class StudioCardMedia {
         bytes[6] == 0x1a && bytes[7] == 0x0a) {
       // IHDR must start immediately after the 8-byte PNG signature.
       if (_u32(bytes, 8) != 13 || bytes[12] != 73 || bytes[13] != 72 ||
-          bytes[14] != 68 || bytes[15] != 82) return null;
+          bytes[14] != 68 || bytes[15] != 82) {
+        return null;
+      }
       if (!_dimensions(_u32(bytes, 16), _u32(bytes, 20))) return null;
       // Require complete, framed PNG chunks including IDAT and the final IEND;
       // otherwise a truncated IHDR-only upload could be saved as an image.
@@ -38,7 +40,9 @@ class StudioCardMedia {
       while (offset + 12 <= bytes.length) {
         final chunkLength = _u32(bytes, offset);
         if (chunkLength < 0 || chunkLength > maxBytes ||
-            offset + 12 + chunkLength > bytes.length) return null;
+            offset + 12 + chunkLength > bytes.length) {
+          return null;
+        }
         final start = offset + 4;
         final isData = bytes[start] == 73 && bytes[start + 1] == 68 &&
             bytes[start + 2] == 65 && bytes[start + 3] == 84;
@@ -46,8 +50,10 @@ class StudioCardMedia {
             bytes[start + 2] == 78 && bytes[start + 3] == 68;
         if (isData) hasData = true;
         offset += 12 + chunkLength;
-        if (isEnd) return chunkLength == 0 && hasData &&
+        if (isEnd) {
+          return chunkLength == 0 && hasData &&
             offset == bytes.length ? 'image/png' : null;
+        }
       }
       return null;
     }
@@ -57,7 +63,9 @@ class StudioCardMedia {
       var i = 2;
       while (i + 3 < bytes.length) {
         if (bytes[i] != 0xff) return null;
-        while (i < bytes.length && bytes[i] == 0xff) i++;
+        while (i < bytes.length && bytes[i] == 0xff) {
+          i++;
+        }
         if (i >= bytes.length) return null;
         final marker = bytes[i++];
         if (marker == 0xd9 || marker == 0xda) break;
@@ -83,7 +91,9 @@ class StudioCardMedia {
   static Uint8List? decode(Object? text) {
     if (text is! String || text.isEmpty ||
         text.length > ((maxBytes + 2) ~/ 3) * 4 + 4 ||
-        !RegExp(r'^[A-Za-z0-9+/]+={0,2}$').hasMatch(text)) return null;
+        !RegExp(r'^[A-Za-z0-9+/]+={0,2}$').hasMatch(text)) {
+      return null;
+    }
     try {
       final bytes = base64Decode(text);
       return mime(bytes) != null ? bytes : null;

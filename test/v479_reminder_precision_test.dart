@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/notifications/reminder_schedule.dart';
+import 'package:smart_horizons_academy/core/notifications/reminder_schedule.dart';
 
 void main() {
   final now = DateTime(2026, 11, 19, 8);

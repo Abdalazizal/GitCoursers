@@ -43,10 +43,12 @@ class DashboardVisualPrefs {
     final errors = validate(records);
     if (errors.isNotEmpty) throw FormatException(errors.first);
     for (final row in records) {
-      if (row['id'] == scope) return DashboardVisualOptions(
+      if (row['id'] == scope) {
+        return DashboardVisualOptions(
         showCharts: row['showCharts'] as bool,
         compact: row['compact'] as bool,
         recent: row['recent'] as int);
+      }
     }
     return const DashboardVisualOptions();
   }

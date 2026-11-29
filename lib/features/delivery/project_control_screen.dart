@@ -35,9 +35,10 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
   List<Map<String, dynamic>> get rows =>
       state == null ? [] : ProjectBoard.records(state!);
   void message(String value) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(value)));
+    }
   }
 
   Future<void> _load() async {
@@ -45,8 +46,9 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
       final loaded = Map<String, dynamic>.from(jsonDecode(
           await rootBundle.loadString('assets/data/project_scope.json')));
       final data = widget.store.readRecords(ProjectBoard.key);
-      if (data.length > 1)
+      if (data.length > 1) {
         throw const FormatException('عدد سجلات الجذر غير صالح');
+      }
       final current = data.isEmpty ? ProjectBoard.seed(loaded) : data.single;
       final issues = ProjectBoard.validate(current, loaded);
       if (issues.isNotEmpty) throw FormatException(issues.join('؛ '));
@@ -61,8 +63,9 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
         error = null;
       });
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() => error = 'تعذر فتح اللوحة دون تغيير بياناتك: $e');
+      }
     }
   }
 
@@ -281,14 +284,16 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
           type: FileType.custom, allowedExtensions: ['json'], withData: true);
       if (picked == null) return;
       final bytes = picked.files.single.bytes;
-      if (bytes == null || bytes.length > 15 * 1024 * 1024)
+      if (bytes == null || bytes.length > 15 * 1024 * 1024) {
         throw const FormatException('الحد 15MB');
+      }
       final data = jsonDecode(utf8.decode(bytes));
       if (data is! Map ||
           data['format'] != 'smart-horizons-project-control' ||
           data['version'] != 1 ||
-          data['state'] is! Map)
+          data['state'] is! Map) {
         throw const FormatException('نسخة غير متوافقة');
+      }
       final next = Map<String, dynamic>.from(data['state']);
       final issues = ProjectBoard.validate(next, scope!);
       if (issues.isNotEmpty) throw FormatException(issues.join('؛ '));
@@ -336,9 +341,10 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                       onPressed: () => Navigator.pop(ctx),
                       child: const Text('إغلاق'))
                 ]));
-    if (selected != null)
+    if (selected != null) {
       await _save(Map<String, dynamic>.from(selected['previous'] as Map),
           'تراجع عن: ${selected['reason']}');
+    }
   }
 
   Widget _recordList(String kind) {
@@ -431,10 +437,11 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
             (phase == 0 || r['phase'] == phase))
         .toList();
     dated.sort((a, b) => (a['due'] as String).compareTo(b['due'] as String));
-    if (dated.isEmpty)
+    if (dated.isEmpty) {
       return const Center(
           child:
               Text('لا مواعيد مسجلة. حدد البداية والاستحقاق في مهمة أو قرار.'));
+    }
     final today = DateTime.now().toIso8601String().substring(0, 10);
     return HorizonListView.children(
         children: dated
@@ -486,12 +493,13 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                               builder: (_) => const OfficialSystemOrderScreen()));
                             break;
                           case 'legacy':
-                            if (mounted)
+                            if (mounted) {
                               await Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                       builder: (_) => EnterprisePlanScreen(
                                           store: widget.store)));
+                            }
                             break;
                         }
                       },

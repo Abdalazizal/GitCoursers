@@ -161,8 +161,9 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
     if(_busy)return;
     setState((){_busy=true;_message=null;});
     try{
-      if(!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(_dept))
+      if(!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(_dept)) {
         throw StateError('اختر معرّف قسم منشور وصحيح أولًا.');
+      }
       await action();
     }catch(e){if(mounted)setState(()=>_message='رفض الخادم/التحقق: $e');}
     finally{if(mounted)setState(()=>_busy=false);}
@@ -214,7 +215,9 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
         if(const ['ownerStaffId','trackId','planId'].contains(name)||
           ((name=='termId'||name=='cohortId')&&_type=='plan')||
           ((name=='resourceId'||name=='newDate')&&
-          _type=='exception'))continue;
+          _type=='exception')) {
+          continue;
+        }
         throw StateError('أدخل ${fieldNames[name]??name}');
       }
       if(numericFields.contains(name)){
@@ -230,25 +233,29 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
   Future<void> _save({bool retire=false})=>_execute(()async{
     if(!_rights.contains(_writeRight))throw StateError('لا تملك صلاحية $_writeRight في هذا القسم.');
     final id=_recordId.text.trim();
-    if(!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(id))
+    if(!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(id)) {
       throw StateError('معرّف السجل يجب أن يكون لاتينيًا فريدًا.');
+    }
     final result=await _call('academyDepartmentSave',{
       'recordId':id,'type':_type,'mode':retire?'retire':'upsert',
       'payload':retire?null:_payload(),
       if(retire)'reason':_retireReason.text.trim(),
       'expectedRevision':_revision,
     });
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _revision=(result['revision'] as num).toInt();
       _message='حُفظت المسودة الخادمية، المراجعة $_revision. قدمها للاعتماد المنفصل.';
     });
+    }
   });
   void _stageDraft(){
     try{
       if(!_rights.contains(_writeRight))throw StateError('ليس لديك حق التعديل لهذا النوع.');
       final id=_recordId.text.trim();
-      if(!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(id))
+      if(!RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(id)) {
         throw StateError('أدخل معرّف سجل صحيحًا قبل إضافته إلى الدفعة.');
+      }
       final item=<String,dynamic>{'recordId':id,'type':_type,'mode':'upsert',
         'payload':_payload(),'expectedRevision':_revision};
       setState((){
@@ -261,8 +268,10 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
     }catch(error){setState(()=>_message='خطأ تجهيز الدفعة: $error');}
   }
   List<Map<String,dynamic>> _batchItems(){
-    if(_bulkJson.text.trim().isEmpty)return _batchQueue.map((item)=>
+    if(_bulkJson.text.trim().isEmpty) {
+      return _batchQueue.map((item)=>
       Map<String,dynamic>.from(item)).toList();
+    }
     final parsed=jsonDecode(_bulkJson.text.trim());
     if(parsed is! List)throw StateError('أدخل مصفوفة JSON من سجلات التعديل.');
     return parsed.map((item)=>_map(item)).toList();
@@ -272,7 +281,8 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
     if(items.isEmpty||items.length>12)throw StateError('الدفعة تتطلب 1 إلى 12 سجلًا.');
     final result=await _call('academyDepartmentBatchSave',{
       'items':items,'preview':preview});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _batchPreview=result;
       if(!preview){_batchQueue.clear();_bulkJson.clear();}
       _message=preview?'تحقق الخادم من ${items.length} تعديلًا بلا حفظ. '
@@ -280,27 +290,34 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
         'حُفظت ${items.length} مسودة معًا، رقم الدفعة ${result['batchId']}. '
         'تحتاج كل واحدة تقديمًا واعتمادًا منفصلًا.';
     });
+    }
   });
   Future<void> _reconcileDepartment()=>_execute(()async{
-    if(!_admin||!_rights.contains('approve'))
+    if(!_admin||!_rights.contains('approve')) {
       throw StateError('المصالحة الأكاديمية لمسؤول اعتماد القسم فقط.');
+    }
     final report=await _call('academyDepartmentReconciliation',{});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _reconciliation=report;
       _message='انتهى فحص العلاقات من الخادم: '
         '${(_map(report['counts']))['criticalIssues']} ملاحظات حرجة. '
         'النتائج المحتسبة داخلية معتمدة ومدققة فقط، وليست إثبات SIS/LMS خارجيًا.';
     });
+    }
   });
   Future<void> _loadBackupStatus()=>_execute(()async{
-    if(!_admin||!_rights.contains('approve'))
+    if(!_admin||!_rights.contains('approve')) {
       throw StateError('مراقبة النسخ الاحتياطي لمسؤول اعتماد القسم فقط.');
+    }
     final status=await _call('academyDepartmentBackupStatus',{});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _backupStatus=status;
       _message='فحص حالة النسخة المؤسسية المستقلة. '
         'لا تعتبر قابلة للاستعادة حتى يجتاز ملفها اختبار السلامة.';
     });
+    }
   });
   Future<void> _decide(Map<String,dynamic> row,String action)=>_execute(()async{
     final result=await _call('academyDepartmentDecision',{
@@ -315,21 +332,25 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
       'expectedRevision':_grantRevision,
     });
     final updated=await _call('academyDepartmentGrantList',{});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _grantRevision=(result['revision'] as num).toInt();
       _grants=_maps(updated['grants']);
       _message='أُرسل طلب منح/تغيير الصلاحيات بالمراجعة $_grantRevision. لا ينفذ قبل اعتماد مدير آخر.';
     });
+    }
   });
   Future<void> _grantDecision(Map<String,dynamic> grant,String action)=>_execute(()async{
     if(!_admin)throw StateError('صلاحية المدير مطلوبة');
     final result=await _call('academyDepartmentGrantDecision',{
       'userUid':grant['userUid'],'expectedRevision':grant['revision'],'action':action});
     final updated=await _call('academyDepartmentGrantList',{});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _grants=_maps(updated['grants']);
       _message='قرار منح الصلاحيات: ${result['status']}.';
     });
+    }
   });
   void _editGrant(Map<String,dynamic> grant){
     setState((){
@@ -343,18 +364,22 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
   Future<void> _calendar()=>_execute(()async{
     final result=await _call('academyDepartmentCalendar',{
       'from':_from.text.trim(),'to':_to.text.trim()});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _events=_maps(result['events']);_holidays=_maps(result['holidays']);
       _message='تقويم معتمد داخل المنصة: ${_events.length} حصة. الربط مع SIS خارجي غير مثبت.';
     });
+    }
   });
   Future<void> _audit(String recordId,{bool next=false})=>_execute(()async{
-    if(!_admin||!_rights.contains('approve'))
+    if(!_admin||!_rights.contains('approve')) {
       throw StateError('تدقيق السجل يحتاج صلاحية الاعتماد في القسم.');
+    }
     final result=await _call('academyDepartmentAudit',{
       'recordId':recordId,if(next&&_nextAuditRevision!=null)
         'afterRevision':_nextAuditRevision});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       if(!next)_auditEvents=[];
       _auditEvents.addAll((result['history'] as List? ?? [])
         .whereType<Map>().map((row)=>_map(row)));
@@ -364,16 +389,20 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
       _tab='audit';
       _message='سجل تدقيق خادمي؛ أحداث مفقودة في الصفحة: ${result['missingEvents']}.';
     });
+    }
   });
   Future<void> _openRoster(String cohortId)=>_execute(()async{
-    if(!_admin||!_rights.contains('view'))
+    if(!_admin||!_rights.contains('view')) {
       throw StateError('لا تعرض هويات الطلاب إلا لمسؤول المؤسسة المصرح له.');
+    }
     final data=await _call('academyDepartmentRoster',{'cohortId':cohortId});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _roster=_maps(data['students']);_rosterCohort=cohortId;_tab='roster';
       _message='عدد المسجلين داخليًا: ${data['enrolledCount']} / ${data['capacityStudents']}. '
         'المطابقون لمصدر SIS موقّع: ${data['externalSISVerifiedCount']??0}.';
     });
+    }
   });
   static const sourceStates=<String,String>{
     'corroborated':'مطابق داخليًا وخارجيًا بتوقيع معتمد',
@@ -384,8 +413,9 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
     'internal_inactive':'السجل الداخلي غير نشط',
   };
   Future<void> _loadSources()=>_execute(()async{
-    if(!_admin||!_rights.contains('view'))
+    if(!_admin||!_rights.contains('view')) {
       throw StateError('تدقيق المصادر يتطلب مديرًا مخولًا بالاطلاع على القسم.');
+    }
     final responses=await Future.wait([
       _call('academyDepartmentExternalStatus',{}),
       _call('academyDepartmentExternalSourceList',{}),
@@ -394,7 +424,8 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
     final data=responses[0],governance=responses[1],sync=responses[2];
     final identity=_rights.contains('approve')
       ?await _call('academyDepartmentExternalIdentityList',{}):<String,dynamic>{'links':[]};
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _sourceRecords=_maps(data['records']);
       _sourcePolicies=_maps(governance['sources']);
       _identityLinks=_maps(identity['links']);
@@ -405,6 +436,7 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
       _message='فحص المطابقة مع الأدلة الموقعة محفوظة الخادم مكتمل. '
         'هذا الفحص لا يصدر درجات أو شهادات.';
     });
+    }
   });
   void _selectIdentitySource(Map<String,dynamic> source){
     setState((){
@@ -428,11 +460,13 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
     });
   }
   Future<void> _proposeIdentity(String action)=>_execute(()async{
-    if(!_admin||!_rights.contains('approve'))
+    if(!_admin||!_rights.contains('approve')) {
       throw StateError('مطابقة الهوية تتطلب صلاحية اعتماد القسم.');
+    }
     final source=_selectedIdentitySource;
-    if(source==null||source['active']!=true)
+    if(source==null||source['active']!=true) {
       throw StateError('اختر مصدر SIS/HR مفعّلًا بقرار مستقل أولًا.');
+    }
     final result=await _call('academyDepartmentExternalIdentityPropose',{
       'sourceId':source['sourceId'],'keyId':source['keyId'],'kind':source['kind'],
       'subjectUid':_identityUid.text.trim(),
@@ -441,36 +475,43 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
       'reason':_identityReason.text.trim(),'action':action,
       'expectedRevision':_identityRevision});
     final data=await _call('academyDepartmentExternalIdentityList',{});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _identityLinks=_maps(data['links']);
       _identityRevision=(result['revision'] as num).toInt();
       _message='سُجل طلب هوية $action، المراجعة $_identityRevision. '
         'لا يعتمد الربط حتى يراجعه مسؤول آخر.';
     });
+    }
   });
   Future<void> _decideIdentity(Map<String,dynamic> link,String action)=>_execute(()async{
-    if(!_admin||!_rights.contains('approve'))
+    if(!_admin||!_rights.contains('approve')) {
       throw StateError('مراجعة مطابقة الهوية تحتاج مسؤول اعتماد مستقلًا.');
+    }
     final result=await _call('academyDepartmentExternalIdentityDecision',{
       'sourceId':link['sourceId'],'keyId':link['keyId'],'kind':link['kind'],
       'subjectUid':link['subjectUid'],'externalPersonId':link['externalPersonId'],
       'action':action,'expectedRevision':link['revision']});
     final data=await _call('academyDepartmentExternalIdentityList',{});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _identityLinks=_maps(data['links']);
       _message='قرار مطابقة الهوية $action: ${result['status']}. '
         'أعد تحميل المصادر لتحديث المطابقة الخارجية.';
     });
+    }
   });
   Future<void> _loadIdentityAudit(Map<String,dynamic> link,{bool next=false})=>_execute(()async{
-    if(!_admin||!_rights.contains('approve'))
+    if(!_admin||!_rights.contains('approve')) {
       throw StateError('سجل مطابقة الهويات مخصص لمدير مخول.');
+    }
     final key='${link['sourceId']}/${link['keyId']}/${link['kind']}/${link['subjectUid']}';
     final result=await _call('academyDepartmentExternalIdentityAudit',{
       'sourceId':link['sourceId'],'keyId':link['keyId'],'kind':link['kind'],
       'subjectUid':link['subjectUid'],'externalPersonId':link['externalPersonId'],
       if(next&&_identityAuditCursor!=null)'afterRevision':_identityAuditCursor});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       if(!next||key!=_identityAuditKey)_identityAuditEvents=[];
       _identityAuditEvents.addAll(_maps(result['history']));
       _identityAuditCursor=(result['nextRevision'] as num?)?.toInt();
@@ -478,43 +519,52 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
       _message='تحقق سجل مطابقة الهوية: ${result['integrity']}، '
         'المراجعات: ${result['totalRevisions']}.';
     });
+    }
   });
   Future<void> _proposeSource(Map<String,dynamic> source,String action)=>_execute(()async{
-    if(!_admin||!_rights.contains('approve'))
+    if(!_admin||!_rights.contains('approve')) {
       throw StateError('تغيير حالة المصدر يحتاج حق اعتماد القسم.');
+    }
     final result=await _call('academyDepartmentExternalSourcePropose',{
       'sourceId':source['sourceId'],'keyId':source['keyId'],'kind':source['kind'],
       'action':action,'reason':_sourceReason.text.trim(),
       'expectedRevision':source['revision']});
     final updated=await _call('academyDepartmentExternalSourceList',{});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _sourcePolicies=_maps(updated['sources']);
       _message='سُجل طلب $action بالمراجعة ${result['revision']}. '
         'يحتاج قرارًا من مدير آخر قبل سريان التغيير.';
     });
+    }
   });
   Future<void> _decideSource(Map<String,dynamic> source,String action)=>_execute(()async{
-    if(!_admin||!_rights.contains('approve'))
+    if(!_admin||!_rights.contains('approve')) {
       throw StateError('المراجعة تحتاج حق اعتماد القسم، وتمنع مراجعة صاحب الطلب.');
+    }
     final result=await _call('academyDepartmentExternalSourceDecision',{
       'sourceId':source['sourceId'],'keyId':source['keyId'],'kind':source['kind'],
       'action':action,'expectedRevision':source['revision']});
     final updated=await _call('academyDepartmentExternalSourceList',{});
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _sourcePolicies=_maps(updated['sources']);
       _message='قرار $action للمصدر: ${result['status']}. '
         'أعد تحميل المطابقة لتحديث حالة الإفادات.';
     });
+    }
   });
   Future<void> _loadSourceAudit(Map<String,dynamic> source,{bool next=false})=>_execute(()async{
-    if(!_admin||!_rights.contains('approve'))
+    if(!_admin||!_rights.contains('approve')) {
       throw StateError('سجل قرارات المصادر متاح للمسؤول المخوّل بالاعتماد فقط.');
+    }
     final key='${source['sourceId']}/${source['keyId']}/${source['kind']}';
     final response=await _call('academyDepartmentExternalSourceAudit',{
       'sourceId':source['sourceId'],'keyId':source['keyId'],'kind':source['kind'],
       if(next&&_sourceAuditCursor!=null)'afterRevision':_sourceAuditCursor,
     });
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       if(!next||_sourceAuditKey!=key)_sourceAuditEvents=[];
       _sourceAuditEvents.addAll(_maps(response['history']));
       _sourceAuditCursor=(response['nextRevision'] as num?)?.toInt();
@@ -522,24 +572,29 @@ class _AcademyDepartmentEnterpriseScreenState extends State<AcademyDepartmentEnt
       _message='تم التحقق من سلسلة قرارات المصدر: ${response['integrity']}. '
         'مراجعات: ${response['totalRevisions']}.';
     });
+    }
   });
   Future<void> _importSignedSource()=>_execute(()async{
-    if(!_admin||!_rights.contains('approve'))
+    if(!_admin||!_rights.contains('approve')) {
       throw StateError('استقبال الشهادة الموقعة يتطلب صلاحية اعتماد مستقل للقسم.');
+    }
     dynamic decoded;
     try{decoded=jsonDecode(_signedEnvelope.text.trim());}
     catch(_){throw StateError('محتوى JSON الموقّع غير صحيح.');}
     if(decoded is! Map)throw StateError('أدخل مظروفًا رسميًا يحوي statement وsignature.');
     final result=await _call('academyDepartmentExternalImport',{
       'envelope':Map<String,dynamic>.from(decoded)});
-    if(mounted)setState(()=>_message=
+    if(mounted) {
+      setState(()=>_message=
       'تمت مراجعة توقيع المصدر: ${result['status']} — التسلسل: ${result['sequence']}. '
       'أعد تحميل حالة المطابقة لعرض النتيجة.');
+    }
   });
   Widget _fieldWidget(String name){
     final cancel=_type=='exception'&&_field('action').text=='cancel';
-    if(cancel&&const ['startMinute','endMinute','resourceId','newDate'].contains(name))
+    if(cancel&&const ['startMinute','endMinute','resourceId','newDate'].contains(name)) {
       return const SizedBox.shrink();
+    }
     final options=choices[name]?.where((choice)=>name!='progress'||
       (_type=='plan'?!const ['open','closed'].contains(choice):
         _type=='review'?!const ['planned','completed'].contains(choice):true)).toList();

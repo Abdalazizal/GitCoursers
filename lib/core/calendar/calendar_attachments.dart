@@ -12,7 +12,9 @@ class CalendarAttachments {
     for (final id in raw) {
       if (id is! String ||
           !RegExp(r'^file_[A-Za-z0-9_-]{1,120}$').hasMatch(id) ||
-          !ids.add(id)) return false;
+          !ids.add(id)) {
+        return false;
+      }
     }
     return true;
   }

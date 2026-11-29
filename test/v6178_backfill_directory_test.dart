@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/features/administration/widgets/foundation_backfill_directory_panel.dart';
-import '../lib/features/administration/widgets/foundation_backfill_plan_summary.dart';
+import 'package:smart_horizons_academy/features/administration/widgets/foundation_backfill_directory_panel.dart';
+import 'package:smart_horizons_academy/features/administration/widgets/foundation_backfill_plan_summary.dart';
 void main(){
   testWidgets('completed plan does not claim full migration',(tester)async{await tester.pumpWidget(MaterialApp(home:Scaffold(body:SingleChildScrollView(child:FoundationBackfillPlanSummary(job:{'status':'complete','courseId':'c','cohortId':'h','revision':5,'counts':{'pages':1,'directoryPages':1,'catalogExcluded':0,'scanned':8,'claimed':2,'points':20,'skipped':1,'partial':0,'excluded':0,'blocked':0,'recoveries':0}})))));expect(find.textContaining('ليس إثبات ترحيل كامل'),findsOneWidget);});
   testWidgets('directory selection and pagination remain explicit',(tester)async{

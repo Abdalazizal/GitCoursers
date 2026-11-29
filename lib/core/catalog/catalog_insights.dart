@@ -56,7 +56,9 @@ class CatalogInsights {
           if (status != 'all' && row['status'] != status) continue;
           if (!SectionRecords.normalized(
             "${row['title'] ?? ''} ${row['body'] ?? ''} ${row['extra'] ?? ''} ${row['tags'] ?? ''} "
-            "${section['title']} ${child['title']}").contains(q)) continue;
+            "${section['title']} ${child['title']}").contains(q)) {
+            continue;
+          }
           matches.add({...row, '_sectionId': sid, '_childId': child['id'],
             '_sectionTitle': section['title'], '_childTitle': child['title'],
             '_childKind': child['kind'], '_color': child['color'] ?? section['color']});

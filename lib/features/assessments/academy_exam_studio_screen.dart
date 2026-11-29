@@ -341,7 +341,9 @@ class _PaperState extends State<_Paper> {
       final exam = result['exam'];
       if (exam is! Map || exam['examId'] != widget.examId || exam['departmentId'] != _dept ||
           exam['institutionId'] != widget.api.actor.institutionId || exam['revision'] is! int ||
-          exam['questions'] is! List) throw const FormatException('لم تتطابق الورقة مع القسم والطلب.');
+          exam['questions'] is! List) {
+        throw const FormatException('لم تتطابق الورقة مع القسم والطلب.');
+      }
       examUsesAnswerKey(exam); // Reject malformed metadata before offering an approval or an edit.
       setState(() {
         _exam = _Row.from(exam);

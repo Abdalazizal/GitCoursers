@@ -37,7 +37,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen>{
     if(user==null||!user.emailVerified)throw StateError('تتطلب العملية تسجيل دخول موثقًا');
     final token=await user.getIdTokenResult();
     if(token.claims?['institutionId']!=widget.institutionId||
-      token.claims?['role']!=widget.role)throw StateError('تغيرت صلاحيات الحساب');
+      token.claims?['role']!=widget.role) {
+      throw StateError('تغيرت صلاحيات الحساب');
+    }
     await ensureAcademyAppCheck();
     final res=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyCompetencies').call({
@@ -150,8 +152,10 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen>{
       if(action=='cohortGapExport'){
         final data=await call(action,{'cohortId':cohortId});
         await Clipboard.setData(ClipboardData(text:'${data['csv']}'));
-        if(mounted)ScaffoldMessenger.of(context).showSnackBar(
+        if(mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content:Text('نُسخ تقرير المعايير المكتمل بصيغة CSV')));
+        }
         return;
       }
       final args=<String,dynamic>{'cohortId':cohortId};

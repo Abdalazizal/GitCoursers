@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/home/home_journey.dart';
-import '../lib/core/home/home_doctor.dart';
-import '../lib/core/learning/learning_graph.dart';
+import 'package:smart_horizons_academy/core/home/home_journey.dart';
+import 'package:smart_horizons_academy/core/home/home_doctor.dart';
+import 'package:smart_horizons_academy/core/learning/learning_graph.dart';
 
 void main() {
   final now = DateTime.utc(2026, 11, 18);

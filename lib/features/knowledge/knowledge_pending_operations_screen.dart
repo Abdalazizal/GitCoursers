@@ -27,6 +27,7 @@ class _PendingState extends State<KnowledgePendingOperationsScreen>{
     if(!active||busy)return;setState(()=>busy=true);
     try{final current=await widget.client.read(id);if(!active)return;
       if(!current.canEdit){setState(()=>message='لا توجد صلاحية تحرير حالية. لا يمكن تأكيد الإيصال.');return;}
+      if (!mounted) return;
       await Navigator.of(context).push<String>(MaterialPageRoute(builder:(_)=>KnowledgeSharedEditorScreen(client:widget.client,id:id,initial:current,showManagementActions:false)));
       if(active)_reload();
     }catch(_){if(active)setState(()=>message='تعذر فتح المشاركة أو قراءة صلاحيتها. لم يتغير السجل.');}

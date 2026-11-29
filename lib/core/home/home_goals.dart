@@ -106,7 +106,9 @@ class HomeGoals {
             if (journey['goalId'] != goal['id'] || journey['steps'] is! List) continue;
             for (final raw in journey['steps'] as List) {
               if (raw is! Map || raw['done'] != true ||
-                  !_within(raw['completedAt'], start, upper)) continue;
+                  !_within(raw['completedAt'], start, upper)) {
+                continue;
+              }
               counted.add('${journey['id']}:${raw['id']}');
             }
           }

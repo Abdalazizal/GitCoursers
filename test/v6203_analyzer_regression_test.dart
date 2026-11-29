@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/editor/template_required_condition.dart';
-import '../lib/core/administration/recovery_bundle/bundle_migration_counts.dart';
-import '../lib/core/administration/recovery_cycle/cycle_inventory.dart';
-import '../lib/features/administration/widgets/bundle_migration_counts_card.dart';
-import '../lib/features/administration/widgets/recovery_cycle_inventory_card.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/template_required_condition.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_bundle/bundle_migration_counts.dart';
+import 'package:smart_horizons_academy/core/administration/recovery_cycle/cycle_inventory.dart';
+import 'package:smart_horizons_academy/features/administration/widgets/bundle_migration_counts_card.dart';
+import 'package:smart_horizons_academy/features/administration/widgets/recovery_cycle_inventory_card.dart';
 
 void main() {
   test('condition group invokes the validated factory and round trips', () {

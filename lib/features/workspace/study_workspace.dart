@@ -125,8 +125,10 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
       await widget.store.writeRecords(c.key, data[c.key]!);
       if (mounted) setState(() {});
     } catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تعذّر حفظ البيانات: $error')));
+      }
     }
   }
   bool _due(Map<String, dynamic> record) {
@@ -358,9 +360,11 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
     if (questions.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('أضف أسئلة أولاً'))); return; }
     var pos = 0, correct = 0;
     horizonShowDialog<void>(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, refresh) {
-      if (pos >= questions.length) return AlertDialog(title: const Text('نتيجة الاختبار'),
+      if (pos >= questions.length) {
+        return AlertDialog(title: const Text('نتيجة الاختبار'),
         content: Text('أجبت عن $correct من ${questions.length} إجابات صحيحة'),
         actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('إنهاء'))]);
+      }
       final q = questions[pos];
       return AlertDialog(title: Text('السؤال ${pos + 1} من ${questions.length}'),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start,
@@ -390,6 +394,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
       LibraryCatalog.itemsKey, LibraryCatalog.annotationsKey,
       ProjectTracker.projectsKey, ProjectTracker.tasksKey,
     ];
+    if (!mounted) return;
     final restored = await Navigator.of(context).push<bool>(MaterialPageRoute(
       builder: (_) => CloudSyncScreen(store: widget.store, keys: keys)));
     if (restored == true && mounted) {
@@ -479,8 +484,10 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
         bytes: Uint8List.fromList(utf8.encode(output)),
       );
       if (destination != null) {
-        if (mounted && widget.store.activeAccount==account) ScaffoldMessenger.of(context).showSnackBar(
+        if (mounted && widget.store.activeAccount==account) {
+          ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('تم طلب حفظ النسخة. تأكد من وجود الملف في جهازك.')));
+        }
         return;
       }
     } catch (_) {
@@ -516,8 +523,10 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
             final content = utf8.decode(file.bytes!, allowMalformed: false);
             if (ctx.mounted) Navigator.pop(ctx, content);
           } catch (_) {
-            if (ctx.mounted) ScaffoldMessenger.of(ctx).showSnackBar(
+            if (ctx.mounted) {
+              ScaffoldMessenger.of(ctx).showSnackBar(
               const SnackBar(content: Text('تعذر قراءة ملف النسخة الاحتياطية')));
+            }
           }
         }, child: const Text('اختيار JSON أو نسخة مشفرة')),
         FilledButton(onPressed: () => Navigator.pop(ctx, controller.text), child: const Text('استيراد النص'))]));

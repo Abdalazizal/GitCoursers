@@ -124,7 +124,9 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
     if (LearningHallPolicyCloud.parseEffective({
       'scope': LearningHallPolicyCloud.scope, 'settings': config,
       'courseRevision': 0, 'lessonRevision': 0,
-    }) == null) throw const FormatException('حدود سياسة القاعة غير صالحة');
+    }) == null) {
+      throw const FormatException('حدود سياسة القاعة غير صالحة');
+    }
     if (_reason.text.trim().length < 12) {
       throw const FormatException('سبب المقترح يجب أن يكون 12 حرفًا على الأقل');
     }
@@ -177,6 +179,7 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
                 throw const FormatException('أدخل معرف الدورة والدرس والشعبة');
               }
               if (!mounted) return;
+              if (!context.mounted) return;
               Navigator.push<void>(context, MaterialPageRoute(builder: (_) =>
                 LearningHallCommunityScreen(institutionId: _institution,
                   courseId: _course.text.trim(), lessonId: _lesson.text.trim(),
@@ -192,6 +195,7 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
               await _auth();
               if (_role != 'admin') throw StateError('التقارير التشغيلية للمسؤول فقط');
               if (!mounted) return;
+              if (!context.mounted) return;
               Navigator.push<void>(context, MaterialPageRoute(
                 builder: (_) => const LearningHallInsightsScreen()));
             } catch (e) { if (mounted) setState(() => _message = '$e'); }
@@ -220,8 +224,10 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
           decoration: const InputDecoration(labelText: 'الحد الأعلى لسرعة تشغيل الوسائط'),
           items: const [1.0, 1.25, 1.5, 1.75, 2.0].map((speed) =>
             DropdownMenuItem(value: speed, child: Text('${speed}x'))).toList(),
-          onChanged: _busy ? null : (v) { if (v != null) setState(() =>
-            _values = {..._values, 'maxPlaybackSpeed': v}); },
+          onChanged: _busy ? null : (v) { if (v != null) {
+            setState(() =>
+            _values = {..._values, 'maxPlaybackSpeed': v});
+          } },
         ),
         const SizedBox(height: 10),
         TextField(controller: _downloads, keyboardType: TextInputType.number,

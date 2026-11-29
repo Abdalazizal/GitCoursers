@@ -109,7 +109,9 @@ class _StudentActivityLogScreenState extends State<StudentActivityLogScreen> {
         if(date==null||date.isBefore(floor))return false;
       }
       if(keyword.isNotEmpty && !'${e['title']} ${e['detail']} ${e['source']}'
-        .toLowerCase().contains(keyword.toLowerCase()))return false;
+        .toLowerCase().contains(keyword.toLowerCase())) {
+        return false;
+      }
       return true;
     }).toList();
     if (!newestFirst) return rows.reversed.toList();

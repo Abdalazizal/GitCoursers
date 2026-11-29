@@ -12,6 +12,6 @@ class AcademyRecommendationWalkCloud {
     await ensureAcademyAppCheck();if(!same)throw StateError('account');
     final token=await FirebaseAuth.instance.currentUser!.getIdTokenResult();if(!same||token.claims?['role']!='student'||token.claims?['institutionId']!=institutionId)throw StateError('scope');
     final r=await FirebaseFunctions.instanceFor(region:'us-central1').sessionCallable('academyRecommendationWalk',options:HttpsCallableOptions(timeout:const Duration(seconds:180))).call({'action':action,'institutionId':institutionId,if(action!='get')...{'jobId':job?.id,'expectedRevision':job?.revision??0}});
-    if(!same)throw StateError('account');final result=AcademyRecommendationWalkResult.parse(Map<String,dynamic>.from(r.data as Map),institutionId);if(action=='start'){if(result.job==null||result.job!.revision!=1||result.job!.id==job?.id||result.job!.status!='scanning')throw const FormatException('walk start');}else if(action!='get'&&(job==null||result.job?.id!=job.id||result.job?.revision!=job.revision+1))throw const FormatException('walk revision');return result;
+    if(!same)throw StateError('account');final result=AcademyRecommendationWalkResult.parse(Map<String,dynamic>.from(r.data as Map),institutionId);if(action=='start'){if(result.job==null||result.job!.revision!=1||result.job!.id==job?.id||result.job!.status!='scanning')throw const FormatException('walk start');}else if(action!='get'&&(job==null||result.job?.id!=job.id||result.job?.revision!=job.revision+1)){throw const FormatException('walk revision');}return result;
   }
 }

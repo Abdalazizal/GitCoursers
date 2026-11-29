@@ -103,7 +103,9 @@ abstract final class AcademyCourseCloud {
       if (unitId is! String || !_id.hasMatch(unitId) || !seen.add(unitId) ||
           unitTitle is! String || unitTitle.trim().isEmpty || unitTitle.length > 160 ||
           outcome is! String || outcome.trim().isEmpty || outcome.length > 300 ||
-          duration is! int || duration < 1 || duration > 86400) return null;
+          duration is! int || duration < 1 || duration > 86400) {
+        return null;
+      }
       sum += duration;
       units.add({'id': unitId, 'title': unitTitle,
         'outcome': outcome, 'durationSeconds': duration});

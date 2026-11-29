@@ -36,7 +36,9 @@ class LessonReviewPlan {
       final title = item['title'];
       final missed = item['missedCount'];
       if (nodeId is! String || nodeId.isEmpty || title is! String || title.trim().isEmpty ||
-          missed is! int || missed <= 0 || existingNodes.contains(nodeId)) continue;
+          missed is! int || missed <= 0 || existingNodes.contains(nodeId)) {
+        continue;
+      }
       final date = DateTime(start.year, start.month, start.day + (added ~/ capacity));
       final day = date.toIso8601String().substring(0, 10);
       final id = 'review:$day:$nodeId';

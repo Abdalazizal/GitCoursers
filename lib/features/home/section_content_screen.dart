@@ -127,8 +127,10 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
   }
 
   Widget _visibleRecords(List<Map<String, dynamic>> visible) {
-    if (visible.isEmpty) return const Center(
+    if (visible.isEmpty) {
+      return const Center(
       child: Text('لا توجد سجلات مطابقة. اضغط إضافة للبدء.'));
+    }
     return LayoutBuilder(builder: (context, constraints) {
       final width = constraints.maxWidth;
       final grid = viewOptions.layout == 'grid' ||
@@ -195,8 +197,10 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
         expectedRaw: {keyName: _loadedRaw});
       if (mounted) setState(() { entries = next; _loadedRaw = widget.store.read(keyName); });
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('تعذر حفظ سجلات القسم. لم تُستبدل النسخة المحفوظة: $e')));
+      }
     }
   }
   Future<void> _edit([int? index]) async {
@@ -275,8 +279,10 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
       IconButton(tooltip: 'نسخ سجلات القسم بصيغة JSON', icon: const Icon(Icons.copy_all_outlined),
         onPressed: () async {
           await Clipboard.setData(ClipboardData(text: const JsonEncoder.withIndent('  ').convert(entries)));
-          if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text('نُسخت بيانات هذا القسم إلى الحافظة؛ احتفظ بها في مكان آمن.')));
+          }
         }),
       PopupMenuButton<String>(
         constraints: const BoxConstraints(minWidth: 210, maxWidth: 350, maxHeight: 430), position: PopupMenuPosition.under, tooltip: 'خيارات عرض السجلات',

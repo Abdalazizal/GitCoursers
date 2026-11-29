@@ -146,7 +146,9 @@ class CurriculumRestoreGuard {
     // because the referenced child itself is in changedIds.
     for (final id in refs.keys) {
       if (removedIds.contains(id) || changedIds.contains(id) ||
-          !before.containsKey(id) || !after.containsKey(id)) continue;
+          !before.containsKey(id) || !after.containsKey(id)) {
+        continue;
+      }
       if (AcademyCurriculum.isVisible(id, currentNodes) &&
           !AcademyCurriculum.isVisible(id, target.nodes)) {
         blockers.add('استعادة الفرع ستخفي «${label(id)}» المرتبط ببيانات طالب');

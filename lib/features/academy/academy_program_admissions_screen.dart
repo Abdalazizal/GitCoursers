@@ -121,10 +121,12 @@ class _AcademyProgramAdmissionsViewState
       });
       await _loadPrograms();
     } catch (error) {
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _message = 'تعذر تحميل الحساب: $error';
         _messageError = true;
       });
+      }
     }
   }
 
@@ -188,10 +190,12 @@ class _AcademyProgramAdmissionsViewState
         }
       });
     } catch (error) {
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _message = 'تعذر قراءة قائمة البرامج: $error';
         _messageError = true;
       });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -285,10 +289,12 @@ class _AcademyProgramAdmissionsViewState
         }
       }
     } catch (error) {
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _message = 'تعذر تحديث طلبات البرنامج: $error';
         _messageError = true;
       });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -302,10 +308,12 @@ class _AcademyProgramAdmissionsViewState
       final result = await _call('roster', {
         'programId': id, 'cursor': _nextRoster,
       });
-      if (mounted && _selected?['id'] == id) setState(() {
+      if (mounted && _selected?['id'] == id) {
+        setState(() {
         _roster.addAll(_items(result));
         _nextRoster = result['nextCursor'] as String?;
       });
+      }
     } catch (error) {
       if (mounted) setState(() => _message = 'تعذر تحميل بقية الطلبات: $error');
     } finally {
@@ -321,15 +329,19 @@ class _AcademyProgramAdmissionsViewState
       final response = await _call('cohortRequests', {
         'programId': id, 'cursor': _nextCohortRequests,
       });
-      if (mounted && _selected?['id'] == id) setState(() {
+      if (mounted && _selected?['id'] == id) {
+        setState(() {
         _cohortRequests.addAll(_items(response));
         _nextCohortRequests = response['nextCursor'] as String?;
       });
+      }
     } catch (error) {
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _message = 'تعذر تحميل بقية طلبات الشعب: $error';
         _messageError = true;
       });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -389,8 +401,10 @@ class _AcademyProgramAdmissionsViewState
                     cursor = page['nextCursor'] as String?;
                   });
                 } catch (error) {
-                  if (ctx.mounted) updateDialog(() =>
+                  if (ctx.mounted) {
+                    updateDialog(() =>
                     errorText = 'تعذر تحميل المزيد: $error');
+                  }
                 } finally {
                   if (ctx.mounted) updateDialog(() => loading = false);
                 }
@@ -421,13 +435,17 @@ class _AcademyProgramAdmissionsViewState
         if (_cohortRequest?['revision'] is int)
           'expectedRevision': _cohortRequest!['revision'],
       });
-      if (mounted) setState(() => _message =
+      if (mounted) {
+        setState(() => _message =
         'سُجل طلب الشعبة وأُحيل إلى قائمة مراجعة القسم. لم يتم تسجيل الطالب بعد.');
+      }
     } catch (error) {
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _message = 'تعذر إرسال طلب الشعبة: $error';
         _messageError = true;
       });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -438,7 +456,9 @@ class _AcademyProgramAdmissionsViewState
     final id = _selected?['id'];
     final revision = _cohortRequest?['revision'];
     if (_busy || _role != 'student' || id is! String ||
-        _cohortRequest?['status'] != 'pending' || revision is! int) return;
+        _cohortRequest?['status'] != 'pending' || revision is! int) {
+      return;
+    }
     final confirmed = await showDialog<bool>(context: context, builder: (ctx) =>
       AlertDialog(
         title: const Text('إلغاء طلب الشعبة'),
@@ -456,9 +476,11 @@ class _AcademyProgramAdmissionsViewState
         'expectedRevision': revision});
       if (mounted) setState(() => _message = 'أُلغي طلب الشعبة قبل ترحيله.');
     } catch (error) {
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _message = 'تعذر إلغاء طلب الشعبة: $error'; _messageError = true;
       });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -469,7 +491,9 @@ class _AcademyProgramAdmissionsViewState
       {required bool stage}) async {
     final id = _selected?['id'];
     if (_busy || _role != 'admin' || id is! String ||
-        row['status'] != 'pending' || row['revision'] is! int) return;
+        row['status'] != 'pending' || row['revision'] is! int) {
+      return;
+    }
     final reasonController = TextEditingController();
     try {
       final confirmed = await showDialog<bool>(context: context,
@@ -502,14 +526,18 @@ class _AcademyProgramAdmissionsViewState
           'expectedRevision': row['revision'],
           if (!stage) 'reason': reasonController.text.trim(),
         });
-        if (mounted) setState(() => _message = stage
+        if (mounted) {
+          setState(() => _message = stage
           ? 'أُنشئت مسودة التسجيل ${result['recordId']} في إدارة القسم. '
             'قدّمها للمراجعة ويجب اعتمادها من شخص آخر.'
           : 'حُفظ قرار الاعتذار مع سجل تدقيق الطلب.');
+        }
       } catch (error) {
-        if (mounted) setState(() {
+        if (mounted) {
+          setState(() {
           _message = 'تعذر معالجة طلب الشعبة: $error'; _messageError = true;
         });
+        }
       } finally {
         if (mounted) setState(() => _busy = false);
       }
@@ -526,10 +554,12 @@ class _AcademyProgramAdmissionsViewState
     try {
       final response = await _call('messages',
           {'programId': id, 'cursor': _nextMessage});
-      if (mounted && _selected?['id'] == id) setState(() {
+      if (mounted && _selected?['id'] == id) {
+        setState(() {
         _messages.addAll(_items(response));
         _nextMessage = response['nextCursor'] as String?;
       });
+      }
     } catch (error) {
       if (mounted) setState(() => _message = 'تعذر تحميل التنبيهات: $error');
     } finally {
@@ -561,7 +591,9 @@ class _AcademyProgramAdmissionsViewState
     final program = _selected?['id'];
     final candidate = _queueCandidate;
     if (_busy || _role != 'admin' || program is! String ||
-        candidate == null || _queueSeats <= 0) return;
+        candidate == null || _queueSeats <= 0) {
+      return;
+    }
     final confirmed = await showDialog<bool>(context: context, builder: (ctx) =>
       AlertDialog(
         title: const Text('اعتماد أقدم طلب في قائمة الانتظار'),
@@ -656,8 +688,10 @@ class _AcademyProgramAdmissionsViewState
                       cursor = response['nextCursor'] as String?;
                     });
                   } catch (error) {
-                    if (ctx.mounted) updateDialog(() =>
+                    if (ctx.mounted) {
+                      updateDialog(() =>
                         pageError = 'تعذر تحميل بقية الشعب: $error');
+                    }
                   } finally {
                     if (ctx.mounted) updateDialog(() => loadingMore = false);
                   }
@@ -681,13 +715,19 @@ class _AcademyProgramAdmissionsViewState
     final programId = _selected?['id'];
     final role = _role;
     if (_busy || programId is! String ||
-        (role != 'student' && role != 'admin')) return;
+        (role != 'student' && role != 'admin')) {
+      return;
+    }
     if (role == 'student' &&
         !AcademyProgramAdmissions.canCheckAcademicRegistration(
-            _application?['status']?.toString())) return;
+            _application?['status']?.toString())) {
+      return;
+    }
     if (role == 'admin' &&
         !AcademyProgramAdmissions.canCheckAcademicRegistration(
-            applicant?['status']?.toString())) return;
+            applicant?['status']?.toString())) {
+      return;
+    }
     setState(() { _busy = true; _message = null; });
     try {
       final cohortId = await _chooseAcademicCohort(programId, applicant: applicant);
@@ -715,8 +755,10 @@ class _AcademyProgramAdmissionsViewState
           child: const Text('إغلاق'))],
       ));
     } catch (error) {
-      if (mounted) setState(() =>
+      if (mounted) {
+        setState(() =>
           _message = 'لم يثبت وجود تسجيل أكاديمي داخلي صالح: $error');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -728,7 +770,9 @@ class _AcademyProgramAdmissionsViewState
     final programId = _selected?['id'];
     final role = _role;
     if (_busy || programId is! String ||
-        (role != 'student' && role != 'admin')) return;
+        (role != 'student' && role != 'admin')) {
+      return;
+    }
     final statusRecord = role == 'admin' ? applicant : _application;
     final status = statusRecord?['status']?.toString();
     if (!AcademyProgramAdmissions.canCheckAcademicRegistration(status)) return;
@@ -752,10 +796,12 @@ class _AcademyProgramAdmissionsViewState
         ),
       ));
     } catch (error) {
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _message = 'تعذر فتح جدول الشعبة: $error';
         _messageError = true;
       });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -794,9 +840,11 @@ class _AcademyProgramAdmissionsViewState
       setState(() => _message = 'حفظ الخادم الطلب: '
           '${AcademyProgramAdmissions.statusLabel(result['status']?.toString())}');
     } catch (error) {
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _message = 'لم يغيّر الخادم الطلب: $error'; _messageError = true;
       });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -839,13 +887,17 @@ class _AcademyProgramAdmissionsViewState
         'expectedRevision': application['revision'],
         if (reason != null) 'reason': reason,
       });
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _message = 'حُفظ قرار الإدارة مع سجل المراجعة.'; _messageError = false;
       });
+      }
     } catch (error) {
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         _message = 'رفض الخادم القرار: $error'; _messageError = true;
       });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1077,11 +1129,15 @@ class _AcademyProgramAdmissionsViewState
         padding: const EdgeInsets.fromLTRB(14, 14, 14, 26),
         itemCount: 2 + filtered.length + (empty ? 1 : 0) + (footer ? 1 : 0),
         itemBuilder: (context, index) {
-          if (index == 0) return Padding(
+          if (index == 0) {
+            return Padding(
             padding: const EdgeInsets.only(bottom: 14),
             child: _directoryIntro());
-          if (index == 1) return Padding(
+          }
+          if (index == 1) {
+            return Padding(
             padding: const EdgeInsets.only(bottom: 14), child: _filters());
+          }
           final row = index - 2;
           if (row < filtered.length) return _programCard(filtered[row]);
           if (empty && row == 0) {
@@ -1550,8 +1606,10 @@ class _AcademyProgramAdmissionsViewState
               if (_busy) const LinearProgressIndicator(minHeight: 2),
               Expanded(child: LayoutBuilder(builder: (context, constraints) {
                 final wide = constraints.maxWidth >= 1000;
-                if (!wide) return _selected == null
+                if (!wide) {
+                  return _selected == null
                   ? _directoryPane() : _detailsPane(compact: true);
+                }
                 return Row(crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(flex: 5, child: _directoryPane()),

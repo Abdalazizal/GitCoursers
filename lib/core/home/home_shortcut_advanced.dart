@@ -43,7 +43,9 @@ class HomeShortcutAdvanced {
       final from = r['from']; final to = r['to']; final context = r['context'];
       if (id is! String || !known.contains(id) || day is! int || day < 0 || day > 7 ||
           from is! int || to is! int || from < 0 || to > 1440 || from >= to ||
-          !['any', 'study', 'exams', 'urgent', 'automatic'].contains(context)) continue;
+          !['any', 'study', 'exams', 'urgent', 'automatic'].contains(context)) {
+        continue;
+      }
       result.add({'id': id, 'weekday': day, 'from': from, 'to': to, 'context': context});
     }
     return result;
@@ -64,7 +66,9 @@ class HomeShortcutAdvanced {
     for (final entry in raw.entries) {
       if (result.length >= 12) break;
       if (entry.key is! String || (entry.key as String).trim().isEmpty ||
-          (entry.key as String).length > 32 || entry.value is! List) continue;
+          (entry.key as String).length > 32 || entry.value is! List) {
+        continue;
+      }
       final actions = (entry.value as List).whereType<String>().toList();
       if (actions.isEmpty || actions.length > 6 || actions.any((a) => !known.contains(a))) continue;
       result[entry.key as String] = actions;

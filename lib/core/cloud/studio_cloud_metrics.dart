@@ -26,7 +26,9 @@ class StudioCloudMetrics {
       String source, String expectedUid, DateTime now) {
     final field = fields[source];
     if (field == null || data == null || data['ownerUid'] != expectedUid ||
-        data['schemaVersion'] != 1 || data['updatedAt'] is! Timestamp) return null;
+        data['schemaVersion'] != 1 || data['updatedAt'] is! Timestamp) {
+      return null;
+    }
     final timestamp = (data['updatedAt'] as Timestamp).toDate().toUtc();
     final age = now.toUtc().difference(timestamp);
     if (age.isNegative || age > const Duration(hours: 24)) return null;

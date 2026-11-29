@@ -313,10 +313,12 @@ class _PremiumTaskDialogState extends State<PremiumTaskDialog> {
                   onTap: () async {
                     final picked = await HorizonDateTimeControl.pick(context,
                       initial: _startAt ?? DateTime(_day.year, _day.month, _day.day, 9));
-                    if (picked != null && mounted) setState(() {
+                    if (picked != null && mounted) {
+                      setState(() {
                       _day = DateTime(picked.year, picked.month, picked.day);
                       _startAt = picked;
                     });
+                    }
                   },
                   trailing: _startAt == null ? const Icon(Icons.edit_calendar_outlined) :
                     IconButton(tooltip: 'إزالة وقت البداية', icon: const Icon(Icons.close),

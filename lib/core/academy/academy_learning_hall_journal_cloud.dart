@@ -22,7 +22,9 @@ class AcademyLearningHallJournalCloud {
     final data = Map<String, dynamic>.from(value);
     final revision = data['revision'];
     if (data['scope'] != scope || revision is! int || revision < 0 ||
-        revision > 100000 || data['sourceChanged'] is! bool) return null;
+        revision > 100000 || data['sourceChanged'] is! bool) {
+      return null;
+    }
     final raw = data['item'];
     if (raw == null) return data;
     if (revision == 0 || raw is! Map) return null;
@@ -40,7 +42,9 @@ class AcademyLearningHallJournalCloud {
         (kind == 'pdf' && item['positionMs'] != 0) ||
         item['anchors'] is! List || (item['anchors'] as List).length > 24 ||
         item['updatedAt'] is! String ||
-        DateTime.tryParse(item['updatedAt'] as String) == null) return null;
+        DateTime.tryParse(item['updatedAt'] as String) == null) {
+      return null;
+    }
     final seen = <String>{};
     for (final anchor in item['anchors'] as List) {
       if (anchor is! Map || anchor['at'] is! int ||
@@ -49,7 +53,9 @@ class AcademyLearningHallJournalCloud {
           anchor['label'] is! String ||
           (anchor['label'] as String).trim().isEmpty ||
           (anchor['label'] as String).length > 100 ||
-          !seen.add('${anchor['at']}|${anchor['label']}')) return null;
+          !seen.add('${anchor['at']}|${anchor['label']}')) {
+        return null;
+      }
     }
     return data;
   }

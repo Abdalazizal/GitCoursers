@@ -65,8 +65,11 @@ class _HomeDoctorScreenState extends State<HomeDoctorScreen> {
               for (final row in checks) '[${row['severity']}] ${row['title']}: ${row['detail']}',
             ].join('\n');
             await Clipboard.setData(ClipboardData(text: report));
-            if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+            if (mounted) {
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('تم نسخ تقرير الفحص دون تعديل البيانات')));
+            }
           }),
         HorizonNotice(icon: errors == 0 ? Icons.verified_outlined : Icons.report_problem_outlined, title: errors == 0 ? 'الفحص البنيوي دون أخطاء ظاهرة' : 'هناك مصادر تحتاج إلى مراجعة', body: '${checks.length} فحوص • $errors أخطاء • $warnings ملاحظات — الفحص محلي للبيانات فقط؛ ليس بديلاً عن flutter analyze أو اختبار الهاتف.', isError: errors != 0),
         const SizedBox(height: 10),

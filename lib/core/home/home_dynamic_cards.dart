@@ -283,7 +283,9 @@ class HomeDynamicCards {
       if (id is! String || !RegExp(r'^dc_[0-9]{1,12}$').hasMatch(id) ||
           seen.contains(id) || title is! String || title.trim().isEmpty ||
           title.length > 55 || body is! String || body.length > 2000 ||
-          !kinds.contains(kind)) continue;
+          !kinds.contains(kind)) {
+        continue;
+      }
       seen.add(id);
       result.add(normalizeCard(value));
     }

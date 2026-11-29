@@ -12,7 +12,9 @@ class EnterpriseDraftContract {
     if (type == 'url') {
       final uri = Uri.tryParse(value.trim());
       if (uri == null || !const {'http', 'https'}.contains(uri.scheme) ||
-          uri.host.isEmpty) return 'أدخل رابط http/https صالحاً';
+          uri.host.isEmpty) {
+        return 'أدخل رابط http/https صالحاً';
+      }
     }
     if (type == 'email' &&
         !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value.trim())) {

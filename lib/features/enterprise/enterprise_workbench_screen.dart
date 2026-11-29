@@ -386,10 +386,12 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
     try {
       await widget.store.writeRecordsBatch({keyName: next},
           expectedRaw: {keyName: _raw});
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         records = next;
         _raw = widget.store.read(keyName);
       });
+      }
       _notice('حُفظت البيانات محلياً بنجاح');
     } catch (e) {
       _notice('لم يُحفظ التغيير؛ قد تكون البيانات تغيرت: $e');

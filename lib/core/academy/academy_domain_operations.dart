@@ -120,7 +120,9 @@ class AcademyDomainOperations {
       final level = score >= 5 ? 'high' : score > 0 ? 'medium' : 'clear';
       if (severity != 'all' && severity != level) continue;
       if (q.isNotEmpty && !AcademyCurriculum.normalizeText(
-          '${row['title']} ${row['id']} ${issues.join(' ')}').contains(q)) continue;
+          '${row['title']} ${row['id']} ${issues.join(' ')}').contains(q)) {
+        continue;
+      }
       queue.add({...row, 'riskScore': score, 'severity': level});
     }
     queue.sort((a, b) {

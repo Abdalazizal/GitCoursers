@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/app/widgets/academy_filter_menu.dart';
-import '../lib/app/widgets/academy_action_toolbar.dart';
+import 'package:smart_horizons_academy/app/widgets/academy_filter_menu.dart';
+import 'package:smart_horizons_academy/app/widgets/academy_action_toolbar.dart';
 
 void main() {
   testWidgets('القائمة المشتركة تفتح وتختار وتعرض الحالة الحالية', (tester) async {

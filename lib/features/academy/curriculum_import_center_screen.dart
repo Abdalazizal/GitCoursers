@@ -56,17 +56,21 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
       final inst=token.claims?['institutionId'];
       final role=token.claims?['role'];
       if(inst is! String||!RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(inst)||
-        !const {'teacher','admin'}.contains(role))throw StateError('حساب موظف أكاديمي مخول مطلوب');
+        !const {'teacher','admin'}.contains(role)) {
+        throw StateError('حساب موظف أكاديمي مخول مطلوب');
+      }
       if(!mounted)return;
       setState((){_institution=inst;_uid=user.uid;_role=role.toString();_owner.text=user.uid;_jobOwner.text=user.uid;});
       final raw=widget.store.read(_pendingOcrKey(inst,user.uid));
       if(raw!=null){
         final saved=jsonDecode(raw);
         if(saved is Map&&saved['jobId'] is String&&saved['sha256'] is String&&saved['fileName'] is String){
-          if(mounted)setState((){_ocrBatchId=saved['jobId'].toString();
+          if(mounted) {
+            setState((){_ocrBatchId=saved['jobId'].toString();
             _ocrBatchSourceHash=saved['sha256'].toString();
             _ocrBatchSourceName=saved['fileName'].toString();
             _ocrBatchStatus='تم استرجاع مهمة OCR غير المكتملة: $_ocrBatchId';});
+          }
           _startPolling();
         }
       }
@@ -74,8 +78,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
   }
   Future<Map<String,dynamic>> _call(String action,[Map<String,dynamic> args=const {}])async{
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||user.uid!=_uid||!user.emailVerified||_institution==null)
+    if(user==null||user.uid!=_uid||!user.emailVerified||_institution==null) {
       throw StateError('الحساب تغير؛ افتح الصفحة مجددًا');
+    }
     await ensureAcademyAppCheck();
     final response=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyCurriculumImport').call({
@@ -105,16 +110,21 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
       if(bytes==null)throw const FormatException('تعذر قراءة الملف');
       final name=file.name.toLowerCase();
       final isMedia=RegExp(r'\.(pdf|jpg|jpeg|png|webp)$').hasMatch(name);
-      if(bytes.length>(isMedia?48:8)*1024*1024)
+      if(bytes.length>(isMedia?48:8)*1024*1024) {
         throw const FormatException('حجم الملف يتجاوز الحد المسموح');
+      }
       if(RegExp(r'\.(pdf|docx|jpg|jpeg|png|webp)$').hasMatch(name)){
         if(RegExp(r'\.(jpg|jpeg|png|webp)$').hasMatch(name)){
-          if(mounted)setState((){_pendingImage=bytes;_imageName=file.name;
+          if(mounted) {
+            setState((){_pendingImage=bytes;_imageName=file.name;
             _ocrConsent=false;_document=null;});
+          }
         }else{
           if(name.endsWith('.pdf')&&bytes.length>8*1024*1024){
-            if(mounted)setState((){_pendingImage=bytes;_imageName=file.name;
+            if(mounted) {
+              setState((){_pendingImage=bytes;_imageName=file.name;
               _ocrConsent=false;_document=null;});
+            }
             return;
           }
           try{
@@ -122,8 +132,10 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
             if(mounted)setState((){_document=extracted;_pendingImage=null;_confirmedDoc=false;});
           }on FormatException catch(e){
             if(name.endsWith('.pdf')&&e.message.contains('OCR')){
-              if(mounted)setState((){_pendingImage=bytes;_imageName=file.name;
+              if(mounted) {
+                setState((){_pendingImage=bytes;_imageName=file.name;
                 _ocrConsent=false;_document=null;});
+              }
             }else{rethrow;}
           }
         }
@@ -152,11 +164,14 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
           rows=AcademyCsvImport.parseCsv(utf8.decode(bytes,allowMalformed:false));
         }
         final mapping=AcademyCsvImport.defaultMapping(AcademyCsvImport.headersOf(rows));
-        if(AcademyCsvImport.mappingIssues(mapping).isNotEmpty)
+        if(AcademyCsvImport.mappingIssues(mapping).isNotEmpty) {
           throw const FormatException('أعمدة الملف غير مطابقة. اربط الأعمدة في الاستيراد المحلي أولاً');
+        }
         final parsed=AcademyCsvImport.fromRows(rows,mapping:mapping);
-        if(parsed.warnings.isNotEmpty)throw FormatException(
+        if(parsed.warnings.isNotEmpty) {
+          throw FormatException(
           'يوجد ${parsed.warnings.length} صفوف/أعمدة بحاجة لتصحيح: ${parsed.warnings.first}');
+        }
         bundle=AcademyImport(nodes:parsed.nodes,links:const []);
       }
       _prepare(bundle,file.name,sourceHash:sha256.convert(bytes).toString());
@@ -179,8 +194,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
         'mimeType':mime,'base64':base64Encode(bytes),
       });
     final parsed=Map<String,dynamic>.from(result.data as Map);
-    if(parsed['requiresHumanReview']!=true||parsed['sourceSha256']!=sha256.convert(bytes).toString())
+    if(parsed['requiresHumanReview']!=true||parsed['sourceSha256']!=sha256.convert(bytes).toString()) {
       throw StateError('تعذر التحقق من مصدر الاستجابة؛ لا تحفظ أي نتيجة');
+    }
     final text=(parsed['text']??'').toString();
     final reviewed=CurriculumDocumentExtractor.fromText(text,name,
       parsed['sourceSha256'].toString());
@@ -191,8 +207,10 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
         'نص OCR غير معتمد؛ الصفحات: ${parsed['pages']}، الثقة التقديرية: ${parsed['confidence']??'غير متاحة'}. يلزم مطابقته بصريًا بالأصل.',
         if(parsed['truncated']==true)'نتيجة طويلة قُطعت؛ قسم الوثيقة إلى ملفات أصغر',
       ]);
-    if(mounted)setState((){_document=finalReview;_pendingImage=null;
+    if(mounted) {
+      setState((){_document=finalReview;_pendingImage=null;
       _ocrConsent=false;_confirmedDoc=false;});
+    }
   });
   /// PDF >5 MiB: immutable private Storage upload, then Document AI batch job.
   /// The text remains an unapproved candidate requiring visual comparison.
@@ -202,7 +220,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
     _ocrPolling=Timer.periodic(const Duration(seconds:30),(_){
       if(mounted&&!_busy&&_ocrBatchId!=null&&
           WidgetsBinding.instance.lifecycleState==AppLifecycleState.resumed&&
-          (ModalRoute.of(context)?.isCurrent??false))unawaited(_pollLargeOcr());
+          (ModalRoute.of(context)?.isCurrent??false)) {
+        unawaited(_pollLargeOcr());
+      }
     });
   }
   Future<Map<String,dynamic>> _batchCall(String action,Map<String,dynamic> input)async{
@@ -217,8 +237,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
     if(_ocrBatchId!=null)throw StateError('لديك مهمة OCR سابقة؛ أكمل مراجعتها أو احذف مخرجاتها أولًا');
     final bytes=_pendingImage,name=_imageName;
     if(bytes==null||name==null||!name.toLowerCase().endsWith('.pdf')||
-       bytes.length<=5*1024*1024||bytes.length>48*1024*1024)
+       bytes.length<=5*1024*1024||bytes.length>48*1024*1024) {
       throw StateError('يتطلب المسار المجزأ PDF بين 5 و48 ميجابايت');
+    }
     final uid=_uid,inst=_institution;
     if(uid==null||inst==null)throw StateError('حساب موظف موثق مطلوب');
     final hash=sha256.convert(bytes).toString();
@@ -227,8 +248,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
       'sha256':hash,'fileName':name},expectedUid:uid,expectedInstitution:inst);
     final path=res['storagePath'],id=res['transferId'];
     if(path is! String||id is! String||
-       !path.startsWith('academy_curriculum_sync/$inst/$uid/assets/'))
+       !path.startsWith('academy_curriculum_sync/$inst/$uid/assets/')) {
       throw StateError('حجز تخزين غير صالح');
+    }
     await FirebaseStorage.instance.ref(path).putData(bytes,SettableMetadata(
       contentType:'application/pdf',customMetadata:{'ownerUid':uid,'sha256':hash}));
     await CurriculumWorkspaceSync.callStorage('finish',{'transferId':id},
@@ -237,10 +259,12 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
     if(job['jobId'] is! String)throw StateError('تعذر إنشاء مهمة OCR');
     await widget.store.write(_pendingOcrKey(inst,uid),jsonEncode({
       'jobId':job['jobId'],'sha256':hash,'fileName':name}));
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _ocrBatchId=job['jobId'] as String;_ocrBatchSourceHash=hash;
       _ocrBatchSourceName=name;_ocrBatchStatus='معالجة الكتاب في الخلفية — ${job['jobId']}';
       _pendingImage=null;_ocrConsent=false;});
+    }
     _startPolling();
   });
   Future<void> _pollLargeOcr()async=>_run(()async{
@@ -250,7 +274,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
     final state=response['status']?.toString()??'unknown';
     if(state=='complete'){
       if(response['sourceSha256']!=_ocrBatchSourceHash||
-         response['requiresHumanReview']!=true)throw StateError('مصدر OCR غير مطابق');
+         response['requiresHumanReview']!=true) {
+        throw StateError('مصدر OCR غير مطابق');
+      }
       final text=(response['text']??'').toString();
       final sourceName=_ocrBatchSourceName??'كتاب مصور';
       final draft=CurriculumDocumentExtractor.fromText(text,sourceName,_ocrBatchSourceHash!);
@@ -260,8 +286,10 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
           'نتيجة OCR للكتاب المصور غير معتمدة؛ تحقق بصريًا من جميع الصفحات والعناوين.',
           if(response['truncated']==true)'تم قص النص الطويل؛ قسّم الكتاب إلى أجزاء مستقلة']);
       _ocrPolling?.cancel();
-      if(mounted)setState((){_document=reviewed;_ocrBatchStatus='اكتمل OCR؛ راجع النص، ثم احذف مخرجات المعالجة السحابية';
+      if(mounted) {
+        setState((){_document=reviewed;_ocrBatchStatus='اكتمل OCR؛ راجع النص، ثم احذف مخرجات المعالجة السحابية';
         _confirmedDoc=false;});
+      }
     }else if(state=='failed'||state=='purged'){
       _ocrPolling?.cancel();
       if(mounted)setState(()=>_ocrBatchStatus='تعذرت المعالجة: ${response['failureCode']??state}');
@@ -272,8 +300,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
     if(id==null)return;
     await _batchCall('purge',{'jobId':id});
     _ocrPolling?.cancel();
-    if(_institution!=null&&_uid!=null)
+    if(_institution!=null&&_uid!=null) {
       await widget.store.remove(_pendingOcrKey(_institution!,_uid!));
+    }
     if(mounted)setState((){_ocrBatchId=null;_ocrBatchStatus='حُذفت مخرجات مهمة OCR السحابية';});
   });
   Future<void> _extractImageTranscript()async{
@@ -308,10 +337,12 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
     'jobId':_jobId.text.trim(),'ownerUid':_jobOwner.text.trim()};
   Future<void> _startLongJob()async=>_run(()async{
     if(_records.isEmpty||_issues.isNotEmpty)throw StateError('فحص السجلات مطلوب');
-    if(_source=='المنهج المحلي الحالي'&&!_backupSaved)
+    if(_source=='المنهج المحلي الحالي'&&!_backupSaved) {
       throw StateError('احفظ نسخة كاملة من المناهج المحلية أولاً');
-    if(_excluded.isNotEmpty&&!_ackExcluded)
+    }
+    if(_excluded.isNotEmpty&&!_ackExcluded) {
       throw StateError('راجع الروابط والعناصر التي تتطلب قرارات منفصلة');
+    }
     final pages=(_records.length+11)~/12;
     if(pages>200)throw StateError('الحد 2400 عنصر لكل مهمة؛ قسم المنهج إلى مهام مستقلة');
     _jobId.text=_newBatch();_jobOwner.text=_uid!;
@@ -333,13 +364,15 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
     if(action=='jobBackground')extra['enabled']=!(_longJob?['backgroundEnabled']==true);
     if(action=='jobErrors')extra['from']=_errorCursor;
     final res=await _call(action,extra);
-    if(mounted)setState((){
+    if(mounted) {
+      setState((){
       _longJob=Map<String,dynamic>.from(res['job'] as Map);
       if(action=='jobErrors'){
         _jobErrors=List<dynamic>.from(res['items'] as List);
         _nextErrorCursor=(res['nextFrom'] as int?)??_errorCursor;
       }
     });
+    }
   });
   Future<void> _run(Future<void> Function() task)async{
     if(_busy)return;
@@ -362,8 +395,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
     if(_excluded.isNotEmpty&&!_ackExcluded)throw StateError('راجع الأنواع المستثناة ووافق على استبعادها');
     final start=_page*12,subset=_records.skip(start).take(12).toList();
     if(_serverPreview==null)throw StateError('نفّذ المعاينة الخادمية قبل الحفظ');
-    if((_serverPreview!['conflicts'] as List? ?? const []).isNotEmpty)
+    if((_serverPreview!['conflicts'] as List? ?? const []).isNotEmpty) {
       throw StateError('هناك عناصر موجودة بالفعل على الخادم؛ لا يسمح باستبدالها');
+    }
     if(subset.isEmpty)throw StateError('صفحة خالية');
     _batch.text=_newBatch();_owner.text=_uid!;
     final result=await _call('start',{'records':subset,'sourceLabel':_source??'ملف مناهج'});

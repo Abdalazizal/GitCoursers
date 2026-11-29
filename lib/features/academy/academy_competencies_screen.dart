@@ -38,8 +38,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
       if(user==null||!user.emailVerified)throw StateError('يجب تسجيل الدخول بحساب موثّق');
       final result=await user.getIdTokenResult();
       final inst=result.claims?['institutionId'],role=result.claims?['role'];
-      if(inst is! String||inst.isEmpty||!const {'student','teacher','admin'}.contains(role))
+      if(inst is! String||inst.isEmpty||!const {'student','teacher','admin'}.contains(role)) {
         throw StateError('لا توجد صلاحية أكاديمية لهذا الحساب');
+      }
       if(!mounted)return;
       setState((){_institution=inst;_role=role as String;_userId=user.uid;});
       if(role!='student')await _load();
@@ -47,8 +48,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
   }
   Future<Map<String,dynamic>> _call(String action,[Map<String,dynamic> extra=const {}])async{
     final user=FirebaseAuth.instance.currentUser;
-    if(user==null||user.uid!=_userId||!user.emailVerified||_institution==null)
+    if(user==null||user.uid!=_userId||!user.emailVerified||_institution==null) {
       throw StateError('تغير الحساب؛ افتح الصفحة مجددًا');
+    }
     await ensureAcademyAppCheck();
     final reply=await FirebaseFunctions.instanceFor(region:'us-central1')
       .sessionCallable('academyCompetencies').call({
@@ -59,8 +61,10 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
     .whereType<Map>().map((e)=>Map<String,dynamic>.from(e)).toList();
   Future<void> _load({bool reset=false})async{
     if(_busy||_institution==null||_role=='student'&&_cohortId==null)return;
-    if(reset)setState((){_items.clear();_cursor=null;_more=true;_ready=false;
+    if(reset) {
+      setState((){_items.clear();_cursor=null;_more=true;_ready=false;
       _exportCursor=null;_exportPart=0;_exportFinished=false;});
+    }
     if(!_more)return;
     setState((){_busy=true;_error=null;});
     try{
@@ -127,6 +131,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
       if(reason==null||reason.trim().length<8)return;
     }
     if(action=='approve'||action=='retireDecide'){
+      if (!mounted) return;
       accepted=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(
         title:Text(action=='approve'?'اعتماد الكفاءة':'اعتماد إيقاف الكفاءة'),
         content:Text(action=='approve'
@@ -206,9 +211,12 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
         'sourceRevision':revision,'expectedRevision':skill['revision'],
         'newCompetencyId':newId});
       if(!mounted)return;
+      if (!context.mounted) return;
       Navigator.pop(dialog);await _load(reset:true);
-      if(mounted)ScaffoldMessenger.of(context).showSnackBar(
+      if(mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content:Text('تمت الاستعادة كمسودة مستقلة تحتاج مراجعة واعتمادًا.')));
+      }
     }catch(e){if(mounted)setState(()=>_error='تعذرت الاستعادة: $e');}
   }
   Future<void> _history(Map<String,dynamic> row)async{
@@ -252,8 +260,11 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
         final csv='${response['csv']??''}';
         final line=csv.indexOf('\r\n');
         if(line<0)throw StateError('تقرير الخادم غير مكتمل');
-        if(pages==0)buffer.write('$csv\r\n');
-        else buffer.write('${csv.substring(line+2)}\r\n');
+        if(pages==0) {
+          buffer.write('$csv\r\n');
+        } else {
+          buffer.write('${csv.substring(line+2)}\r\n');
+        }
         records+=_rows(response['items']).length;
         more=response['hasMore']==true;
         cursor=response['nextCursor'] as String?;
@@ -511,7 +522,9 @@ class _CompetencyEditorState extends State<_CompetencyEditor> {
       'passingScore':TextEditingController(text:val('passingScore','70')),
     };
   }
-  @override void dispose(){for(final ctrl in _fields.values)ctrl.dispose();super.dispose();}
+  @override void dispose(){for(final ctrl in _fields.values) {
+    ctrl.dispose();
+  }super.dispose();}
   String f(String key)=>_fields[key]!.text.trim();
   List<String> lines(String key)=>f(key).split(RegExp(r'[\n,]'))
     .map((e)=>e.trim()).where((e)=>e.isNotEmpty).toList();

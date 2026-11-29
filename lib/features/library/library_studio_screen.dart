@@ -85,8 +85,10 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
   }
 
   void _toast(String message) {
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)));
+    }
   }
 
   String _newId(String prefix) => '${prefix}_${DateTime.now().microsecondsSinceEpoch}_${_nextNumber++}';
@@ -105,11 +107,13 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
         LibraryCatalog.itemsKey: itemsRaw,
         LibraryCatalog.annotationsKey: annotationsRaw,
       });
-      if (mounted) setState(() {
+      if (mounted) {
+        setState(() {
         items = nextItems; annotations = nextAnnotations;
         itemsRaw = widget.store.read(LibraryCatalog.itemsKey);
         annotationsRaw = widget.store.read(LibraryCatalog.annotationsKey);
       });
+      }
       return true;
     } catch (e) {
       _toast('تعذر الحفظ؛ لم تُعتمد التغييرات. أعد فتح الشاشة. $e');

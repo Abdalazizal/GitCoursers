@@ -23,7 +23,11 @@ class _QrPainter extends CustomPainter{
     final n=image.moduleCount,step=(size.shortestSide/(n+8)).floorToDouble();
     if(step<1)return;
     final offset=(size.shortestSide-n*step)/2,paint=Paint()..color=Colors.black..isAntiAlias=false;
-    for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(image.isDark(y,x))canvas.drawRect(Rect.fromLTWH(offset+x*step,offset+y*step,step,step),paint);
+    for(var y=0;y<n;y++){
+      for(var x=0;x<n;x++){
+        if(image.isDark(y,x))canvas.drawRect(Rect.fromLTWH(offset+x*step,offset+y*step,step,step),paint);
+      }
+    }
   }
   @override
   bool shouldRepaint(covariant _QrPainter oldDelegate)=>oldDelegate.image!=image;

@@ -172,8 +172,10 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
       final merged = PlanCalendarBridge.merge(existing, plan);
       final added = merged.length - existing.length;
       if (added == 0) {
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('جميع مهام الخطة موجودة بالفعل في التقويم')));
+        }
         return;
       }
       final approved = await horizonShowDialog<bool>(context: context, builder: (ctx) => AlertDialog(
@@ -183,8 +185,10 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
           FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('إضافة'))]));
       if (approved != true) return;
       await widget.store.writeRecords(StudyPlanner.sessionsKey, merged);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('تمت إضافة $added جلسة. افتح التقويم لمزامنة إشعارات الهاتف.')));
+      }
     } catch (e) {
       if (mounted) setState(() => error = 'تعذر نقل الخطة إلى التقويم: $e');
     }

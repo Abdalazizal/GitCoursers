@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/core/knowledge/editor/template_field_rules.dart';
-import '../lib/core/knowledge/knowledge_templates.dart';
-import '../lib/core/knowledge/portable_templates/template_pack.dart';
-import '../lib/core/knowledge/portable_templates/template_import_plan.dart';
-import '../lib/core/knowledge/portable_templates/template_library_query.dart';
+import 'package:smart_horizons_academy/core/knowledge/editor/template_field_rules.dart';
+import 'package:smart_horizons_academy/core/knowledge/knowledge_templates.dart';
+import 'package:smart_horizons_academy/core/knowledge/portable_templates/template_pack.dart';
+import 'package:smart_horizons_academy/core/knowledge/portable_templates/template_import_plan.dart';
+import 'package:smart_horizons_academy/core/knowledge/portable_templates/template_library_query.dart';
 void main(){
  const source='{{اسم}} {{عدد}} {{تاريخ}} {{خيار}} {{اسم}}';
  const rules=[TemplateFieldRule('اسم','text',true,[]),TemplateFieldRule('عدد','integer',true,[]),TemplateFieldRule('تاريخ','date',false,[]),TemplateFieldRule('خيار','choice',true,['أ','ب'])];

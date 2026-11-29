@@ -14,13 +14,17 @@ class ExamResultFeedback extends StatelessWidget {
     final items = data['items'];
     final outcomes = data['outcomes'];
     if (data['officialRevision'] != officialRevision || items is! List ||
-        outcomes is! List || items.length != questions.length) return const SizedBox.shrink();
+        outcomes is! List || items.length != questions.length) {
+      return const SizedBox.shrink();
+    }
     final lines = <Widget>[];
     for (var i = 0; i < questions.length; i++) {
       final row = items[i];
       final q = questions[i];
       if (row is! Map || row['id'] != q['id'] || row['possible'] != q['points'] ||
-          !_validPoints(row)) return const SizedBox.shrink();
+          !_validPoints(row)) {
+        return const SizedBox.shrink();
+      }
       lines.add(ListTile(contentPadding: EdgeInsets.zero,
         title: Text('${i + 1}. ${q['stem']}'),
         subtitle: Text('${row['earned']} من ${row['possible']}')));
@@ -28,7 +32,9 @@ class ExamResultFeedback extends StatelessWidget {
     final outcomeRows = <Widget>[];
     for (final row in outcomes) {
       if (row is! Map || row['id'] is! String || row['questions'] is! int ||
-          (row['questions'] as int) < 1 || !_validPoints(row)) return const SizedBox.shrink();
+          (row['questions'] as int) < 1 || !_validPoints(row)) {
+        return const SizedBox.shrink();
+      }
       outcomeRows.add(ListTile(contentPadding: EdgeInsets.zero,
         title: Text('${row['id']}'),
         subtitle: Text("${row['earned']} من ${row['possible']} • عدد الأسئلة ${row['questions']}")));
