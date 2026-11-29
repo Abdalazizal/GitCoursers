@@ -633,6 +633,9 @@ class _AcademyDepartmentOperationsScreenState
                     .entries)
               Chip(label: Text('ميزانية تقديرية ${entry.value} ${entry.key}')),
           ]),
+          _StaffWorkloadPanel(
+              rows: AcademyDepartmentOperations.staffWorkload(
+                  records, widget.departmentId)),
           Wrap(spacing: 8, runSpacing: 8, children: [
             if (widget.canEdit &&
                 dept?['archived'] != true &&
@@ -715,5 +718,67 @@ class _AcademyDepartmentOperationsScreenState
                     ]),
             )),
         ]));
+  }
+}
+
+/// Weekly planned load per staff member against their capacity.
+class _StaffWorkloadPanel extends StatelessWidget {
+  const _StaffWorkloadPanel({required this.rows});
+  final List<Map<String, dynamic>> rows;
+
+  static String _hours(int minutes) {
+    final h = minutes ~/ 60, m = minutes % 60;
+    return m == 0 ? '$h س' : '$h س $m د';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (rows.isEmpty) return const SizedBox.shrink();
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('عبء الكادر الأسبوعي',
+            style: Theme.of(context).textTheme.titleMedium),
+        const Text(
+            'ساعات الجلسات المجدولة غير الملغاة مقابل الحد الأسبوعي لكل عضو.'),
+        for (final r in rows)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+                r['overCapacity'] == true
+                    ? Icons.warning_amber_rounded
+                    : Icons.person_outline,
+                color: r['overCapacity'] == true ? scheme.error : null),
+            title: Text('${r['title']}'),
+            subtitle:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text([
+                _hours(r['plannedMinutes'] as int),
+                if (r['capacityMinutes'] != null)
+                  'من ${_hours(r['capacityMinutes'] as int)}',
+                '${r['sessions']} جلسة',
+                if ((r['weekdays'] as List).isNotEmpty)
+                  (r['weekdays'] as List)
+                      .map((d) => AcademyDepartmentOperations.weekdayNames[d])
+                      .join('، '),
+              ].join(' • ')),
+              if (r['utilization'] != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Semantics(
+                    label: 'نسبة العبء ${r['utilization']}٪',
+                    child: LinearProgressIndicator(
+                        value:
+                            ((r['utilization'] as int) / 100).clamp(0.0, 1.0),
+                        color: r['overCapacity'] == true ? scheme.error : null),
+                  ),
+                ),
+            ]),
+            trailing:
+                Text(r['utilization'] == null ? '—' : '${r['utilization']}٪'),
+          ),
+      ]),
+    );
   }
 }

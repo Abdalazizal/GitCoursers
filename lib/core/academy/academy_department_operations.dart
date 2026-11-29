@@ -462,6 +462,75 @@ class AcademyDepartmentOperations {
     };
   }
 
+  static const weekdayNames = {
+    1: 'الإثنين',
+    2: 'الثلاثاء',
+    3: 'الأربعاء',
+    4: 'الخميس',
+    5: 'الجمعة',
+    6: 'السبت',
+    7: 'الأحد',
+  };
+
+  /// Planned weekly load of each staff member of [departmentId]: scheduled
+  /// (not cancelled) session minutes against `weeklyCapacityHours`.
+  /// Highest utilisation first; staff without sessions are listed with 0.
+  static List<Map<String, dynamic>> staffWorkload(
+      List<Map<String, dynamic>> records, String departmentId) {
+    final rows = records.where((r) => r['departmentId'] == departmentId);
+    final staff = {
+      for (final r in rows.where((r) => r['type'] == 'staff'))
+        r['id'].toString(): r
+    };
+    final minutes = <String, int>{}, sessions = <String, int>{};
+    final days = <String, Set<int>>{};
+    for (final s in rows
+        .where((r) => r['type'] == 'session' && r['status'] != 'cancelled')) {
+      final id = s['staffId']?.toString();
+      if (id == null || !staff.containsKey(id)) continue;
+      final start = s['startMinute'], end = s['endMinute'];
+      if (start is int && end is int && end > start) {
+        minutes.update(id, (m) => m + end - start, ifAbsent: () => end - start);
+      }
+      sessions.update(id, (n) => n + 1, ifAbsent: () => 1);
+      if (s['weekday'] is int) {
+        days.putIfAbsent(id, () => <int>{}).add(s['weekday'] as int);
+      }
+    }
+    final out = [
+      for (final entry in staff.entries)
+        () {
+          final capacity = entry.value['weeklyCapacityHours'];
+          final capacityMinutes = capacity is int ? capacity * 60 : null;
+          final planned = minutes[entry.key] ?? 0;
+          return <String, dynamic>{
+            'staffId': entry.key,
+            'title': entry.value['title']?.toString() ?? entry.key,
+            'role': entry.value['role'],
+            'status': entry.value['status'],
+            'plannedMinutes': planned,
+            'capacityMinutes': capacityMinutes,
+            'sessions': sessions[entry.key] ?? 0,
+            'weekdays': (days[entry.key]?.toList() ?? <int>[])..sort(),
+            'utilization': capacityMinutes == null || capacityMinutes == 0
+                ? null
+                : (100 * planned / capacityMinutes).round(),
+            'overCapacity':
+                capacityMinutes != null && planned > capacityMinutes,
+          };
+        }()
+    ];
+    out.sort((a, b) {
+      final ua = a['utilization'] as int? ?? -1,
+          ub = b['utilization'] as int? ?? -1;
+      final byUse = ub.compareTo(ua);
+      return byUse != 0
+          ? byUse
+          : (a['title'] as String).compareTo(b['title'] as String);
+    });
+    return out;
+  }
+
   static String jsonReport(List<Map<String, dynamic>> records,
           List<Map<String, dynamic>> nodes, String departmentId) =>
       const JsonEncoder.withIndent('  ').convert({
