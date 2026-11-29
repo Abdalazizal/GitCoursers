@@ -1,13 +1,11 @@
 {
  "summary": {
-  "head": "d059002",
-  "dart_lib_files": 883,
-  "dart_test_files": 677,
-  "screens": 204,
-  "screens_tested": 28,
-  "screens_unreachable": [
-   "LearningRoomScreen"
-  ],
+  "head": "f02e2df",
+  "dart_lib_files": 885,
+  "dart_test_files": 681,
+  "screens": 203,
+  "screens_tested": 189,
+  "screens_unreachable": [],
   "menu_entries": 134,
   "client_callables": 336,
   "server_oncall": 345,
@@ -44,9 +42,9 @@
     "lib/features/home/home_screen.dart",
     "lib/features/settings/preferences_hub_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "PerformanceDiagnosticsScreen",
@@ -58,28 +56,28 @@
     "lib/app/appearance.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyAttendanceInsightsScreen",
    "file": "lib/features/academy/academy_attendance_insights_screen.dart",
-   "lines": 315,
+   "lines": 332,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_attendance_insights_screen.dart",
     "lib/features/academy/academy_attendance_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyAttendanceScreen",
    "file": "lib/features/academy/academy_attendance_screen.dart",
-   "lines": 473,
+   "lines": 491,
    "cloud": true,
    "local": false,
    "callers": [
@@ -87,37 +85,37 @@
     "lib/features/academy/academy_daily_schedule_screen.dart",
     "lib/features/academy/academy_department_enterprise_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCalendarConnectScreen",
    "file": "lib/features/academy/academy_calendar_connect_screen.dart",
-   "lines": 648,
+   "lines": 673,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_calendar_connect_screen.dart",
     "lib/features/academy/academy_daily_schedule_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCloudGovernanceScreen",
    "file": "lib/features/academy/academy_cloud_governance_screen.dart",
-   "lines": 1224,
+   "lines": 1310,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_departments_screen.dart",
     "lib/features/academy/curriculum_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCohortCompletionReportScreen",
@@ -129,84 +127,84 @@
     "lib/features/academy/academy_cohort_completion_report_screen.dart",
     "lib/features/academy/academy_learning_completion_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCompetenciesScreen",
    "file": "lib/features/academy/academy_competencies_screen.dart",
-   "lines": 1159,
+   "lines": 1172,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_competencies_screen.dart",
     "lib/features/academy/academy_course_directory_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCompetencyAssessmentScreen",
    "file": "lib/features/academy/academy_competency_assessment_screen.dart",
-   "lines": 741,
+   "lines": 795,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_competencies_screen.dart",
     "lib/features/academy/academy_competency_assessment_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCompetencyCohortRateScreen",
    "file": "lib/features/academy/academy_competency_cohort_rate_screen.dart",
-   "lines": 449,
+   "lines": 476,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_competencies_screen.dart",
     "lib/features/academy/academy_competency_cohort_rate_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCompetencyEvidenceScreen",
    "file": "lib/features/academy/academy_competency_evidence_screen.dart",
-   "lines": 846,
+   "lines": 885,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_competencies_screen.dart",
     "lib/features/academy/academy_competency_evidence_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCompetencyHistoryScreen",
    "file": "lib/features/academy/academy_competency_history_screen.dart",
-   "lines": 330,
+   "lines": 355,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_competencies_screen.dart",
     "lib/features/academy/academy_competency_history_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCompletionCertificateScreen",
    "file": "lib/features/academy/academy_completion_certificate_screen.dart",
-   "lines": 758,
+   "lines": 799,
    "cloud": true,
    "local": false,
    "callers": [
@@ -216,9 +214,9 @@
     "lib/features/administration/foundation_operations_console.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCompletionReviewQueueScreen",
@@ -230,27 +228,27 @@
     "lib/features/academy/academy_completion_review_queue_screen.dart",
     "lib/features/academy/academy_learning_completion_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCourseDirectoryScreen",
    "file": "lib/features/academy/academy_course_directory_screen.dart",
-   "lines": 386,
+   "lines": 391,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_program_admissions_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCourseProgressScreen",
    "file": "lib/features/academy/academy_course_progress_screen.dart",
-   "lines": 768,
+   "lines": 782,
    "cloud": true,
    "local": false,
    "callers": [
@@ -258,106 +256,106 @@
     "lib/features/academy/academy_course_progress_screen.dart",
     "lib/features/academy/academy_lesson_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCriterionInsightsScreen",
    "file": "lib/features/academy/academy_criterion_insights_screen.dart",
-   "lines": 681,
+   "lines": 717,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_competencies_screen.dart",
     "lib/features/academy/academy_criterion_insights_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyCrossCourseRecommendationScreen",
    "file": "lib/features/academy/academy_cross_course_recommendation_screen.dart",
-   "lines": 251,
+   "lines": 283,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_course_progress_screen.dart",
     "lib/features/academy/academy_cross_course_recommendation_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyDailyScheduleScreen",
    "file": "lib/features/academy/academy_daily_schedule_screen.dart",
-   "lines": 1833,
+   "lines": 1933,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_daily_schedule_screen.dart",
     "lib/features/academy/academy_week_control_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyDepartmentEnterpriseScreen",
    "file": "lib/features/academy/academy_department_enterprise_screen.dart",
-   "lines": 1675,
+   "lines": 1742,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_cloud_governance_screen.dart",
     "lib/features/academy/academy_department_enterprise_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyDepartmentOperationsScreen",
    "file": "lib/features/academy/academy_department_operations_screen.dart",
-   "lines": 785,
+   "lines": 800,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/academy_department_operations_screen.dart",
     "lib/features/academy/academy_departments_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyDepartmentsScreen",
    "file": "lib/features/academy/academy_departments_screen.dart",
-   "lines": 875,
+   "lines": 947,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/academy_departments_screen.dart",
     "lib/features/academy/curriculum_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyImportedCorrectionsScreen",
    "file": "lib/features/academy/academy_imported_corrections_screen.dart",
-   "lines": 355,
+   "lines": 381,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/academy/academy_official_results_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLearningActivityScreen",
@@ -370,14 +368,14 @@
     "lib/features/academy/academy_learning_activity_screen.dart",
     "lib/features/academy/academy_lesson_directory_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLearningCompletionScreen",
    "file": "lib/features/academy/academy_learning_completion_screen.dart",
-   "lines": 630,
+   "lines": 638,
    "cloud": true,
    "local": false,
    "callers": [
@@ -386,83 +384,83 @@
     "lib/features/academy/academy_course_progress_screen.dart",
     "lib/features/academy/academy_learning_completion_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLearningDeliverySettingsScreen",
    "file": "lib/features/academy/academy_learning_delivery_settings_screen.dart",
-   "lines": 193,
+   "lines": 206,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_learning_inbox_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLearningDirectoryScreen",
    "file": "lib/features/academy/academy_learning_directory_screen.dart",
-   "lines": 159,
+   "lines": 176,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_cross_course_recommendation_screen.dart",
     "lib/features/academy/academy_learning_directory_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLearningHallAssetsScreen",
    "file": "lib/features/academy/academy_learning_hall_assets_screen.dart",
-   "lines": 252,
+   "lines": 253,
    "cloud": true,
    "local": true,
    "callers": [
     "lib/features/academy/academy_learning_activity_screen.dart",
     "lib/features/academy/academy_learning_hall_assets_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLearningHallJournalScreen",
    "file": "lib/features/academy/academy_learning_hall_journal_screen.dart",
-   "lines": 431,
+   "lines": 446,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_learning_activity_screen.dart",
     "lib/features/academy/academy_learning_hall_journal_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLearningInboxScreen",
    "file": "lib/features/academy/academy_learning_inbox_screen.dart",
-   "lines": 286,
+   "lines": 299,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_calendar_connect_screen.dart",
     "lib/features/academy/academy_learning_completion_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLessonAssetsScreen",
    "file": "lib/features/academy/academy_lesson_assets_screen.dart",
-   "lines": 528,
+   "lines": 531,
    "cloud": true,
    "local": false,
    "callers": [
@@ -471,9 +469,9 @@
     "lib/features/academy/academy_lesson_directory_screen.dart",
     "lib/features/academy/academy_lesson_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLessonDirectoryScreen",
@@ -485,28 +483,28 @@
     "lib/features/academy/academy_course_directory_screen.dart",
     "lib/features/academy/academy_lesson_directory_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLessonStudioScreen",
    "file": "lib/features/academy/academy_lesson_studio_screen.dart",
-   "lines": 1886,
+   "lines": 1950,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_course_directory_screen.dart",
     "lib/features/academy/academy_lesson_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyLessonEditorScreen",
    "file": "lib/features/academy/academy_lesson_studio_screen.dart",
-   "lines": 1886,
+   "lines": 1950,
    "cloud": true,
    "local": false,
    "callers": [
@@ -519,20 +517,20 @@
   {
    "name": "AcademyOfficialResultsScreen",
    "file": "lib/features/academy/academy_official_results_screen.dart",
-   "lines": 542,
+   "lines": 627,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/academy/curriculum_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyParticipationWalletScreen",
    "file": "lib/features/academy/academy_participation_wallet_screen.dart",
-   "lines": 287,
+   "lines": 304,
    "cloud": true,
    "local": false,
    "callers": [
@@ -540,14 +538,14 @@
     "lib/features/academy/academy_participation_wallet_screen.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyPracticeQuizzesScreen",
    "file": "lib/features/academy/academy_practice_quizzes_screen.dart",
-   "lines": 781,
+   "lines": 786,
    "cloud": true,
    "local": false,
    "callers": [
@@ -556,14 +554,14 @@
     "lib/features/academy/academy_lesson_studio_screen.dart",
     "lib/features/academy/academy_practice_quizzes_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyPrerequisitesScreen",
    "file": "lib/features/academy/academy_prerequisites_screen.dart",
-   "lines": 2304,
+   "lines": 2357,
    "cloud": true,
    "local": false,
    "callers": [
@@ -571,14 +569,14 @@
     "lib/features/academy/academy_prerequisites_screen.dart",
     "lib/features/academy/curriculum_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyProgramAdmissionsScreen",
    "file": "lib/features/academy/academy_program_admissions_screen.dart",
-   "lines": 1981,
+   "lines": 1992,
    "cloud": true,
    "local": false,
    "callers": [
@@ -587,9 +585,9 @@
     "lib/features/academy/curriculum_studio_screen.dart",
     "lib/features/community/community_hub_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyProgramWeekScreen",
@@ -608,77 +606,77 @@
   {
    "name": "AcademyRecognitionScreen",
    "file": "lib/features/academy/academy_recognition_screen.dart",
-   "lines": 297,
+   "lines": 314,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_participation_wallet_screen.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyRecommendationArchiveScreen",
    "file": "lib/features/academy/academy_recommendation_archive_screen.dart",
-   "lines": 170,
+   "lines": 186,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/academy/academy_recommendation_archive_screen.dart",
     "lib/features/academy/academy_saved_recommendations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyRecommendationAutomationScreen",
    "file": "lib/features/academy/academy_recommendation_automation_screen.dart",
-   "lines": 59,
+   "lines": 75,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/academy/academy_recommendation_automation_screen.dart",
     "lib/features/academy/academy_recommendation_walk_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyRecommendationWalkScreen",
    "file": "lib/features/academy/academy_recommendation_walk_screen.dart",
-   "lines": 197,
+   "lines": 212,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_cross_course_recommendation_screen.dart",
     "lib/features/academy/academy_recommendation_walk_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademySavedRecommendationsScreen",
    "file": "lib/features/academy/academy_saved_recommendations_screen.dart",
-   "lines": 126,
+   "lines": 141,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/academy/academy_recommendation_walk_screen.dart",
     "lib/features/academy/academy_saved_recommendations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyTrainingAssignmentsScreen",
    "file": "lib/features/academy/academy_training_assignments_screen.dart",
-   "lines": 661,
+   "lines": 664,
    "cloud": true,
    "local": false,
    "callers": [
@@ -687,96 +685,96 @@
     "lib/features/academy/academy_lesson_studio_screen.dart",
     "lib/features/academy/academy_training_assignments_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyUnitAvailabilityScreen",
    "file": "lib/features/academy/academy_unit_availability_screen.dart",
-   "lines": 412,
+   "lines": 425,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_units_management_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyUnitCohortRateScreen",
    "file": "lib/features/academy/academy_unit_cohort_rate_screen.dart",
-   "lines": 332,
+   "lines": 337,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_unit_cohort_rate_screen.dart",
     "lib/features/academy/academy_unit_report_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyUnitLessonTransfersScreen",
    "file": "lib/features/academy/academy_unit_lesson_transfers_screen.dart",
-   "lines": 405,
+   "lines": 413,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_lesson_studio_screen.dart",
     "lib/features/academy/academy_units_management_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyUnitProofScreen",
    "file": "lib/features/academy/academy_unit_proof_screen.dart",
-   "lines": 312,
+   "lines": 313,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_course_directory_screen.dart",
     "lib/features/academy/academy_unit_proof_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyUnitReportScreen",
    "file": "lib/features/academy/academy_unit_report_screen.dart",
-   "lines": 556,
+   "lines": 577,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_units_management_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyUnitsManagementScreen",
    "file": "lib/features/academy/academy_units_management_screen.dart",
-   "lines": 763,
+   "lines": 783,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_cloud_governance_screen.dart",
     "lib/features/academy/academy_course_directory_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyWeekControlScreen",
    "file": "lib/features/academy/academy_week_control_screen.dart",
-   "lines": 981,
+   "lines": 1046,
    "cloud": true,
    "local": false,
    "callers": [
@@ -812,14 +810,14 @@
     "lib/features/academy/learning_hall_screen.dart",
     "lib/features/academy/lesson_reading_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "CurriculumImportCenterScreen",
    "file": "lib/features/academy/curriculum_import_center_screen.dart",
-   "lines": 1147,
+   "lines": 1182,
    "cloud": true,
    "local": true,
    "callers": [
@@ -833,91 +831,90 @@
   {
    "name": "CurriculumLearningPathScreen",
    "file": "lib/features/academy/curriculum_learning_path_screen.dart",
-   "lines": 258,
+   "lines": 263,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/curriculum_studio_screen.dart",
-    "lib/features/academy/learning_hall_screen.dart",
-    "lib/features/academy/lesson_reading_screen.dart"
+    "lib/features/academy/learning_hall_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "CurriculumQualityScreen",
    "file": "lib/features/academy/curriculum_quality_screen.dart",
-   "lines": 257,
+   "lines": 261,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/curriculum_quality_screen.dart",
     "lib/features/academy/curriculum_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "CurriculumStudioScreen",
    "file": "lib/features/academy/curriculum_studio_screen.dart",
-   "lines": 3606,
+   "lines": 3773,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/curriculum_studio_screen.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "CurriculumWorkspaceSyncScreen",
    "file": "lib/features/academy/curriculum_workspace_sync_screen.dart",
-   "lines": 374,
+   "lines": 380,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/curriculum_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "DomainOperationsScreen",
    "file": "lib/features/academy/domain_operations_screen.dart",
-   "lines": 623,
+   "lines": 653,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/curriculum_studio_screen.dart",
     "lib/features/academy/domain_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LearningHallAssistantScreen",
    "file": "lib/features/academy/learning_hall_assistant_screen.dart",
-   "lines": 253,
+   "lines": 324,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_learning_activity_screen.dart",
     "lib/features/academy/learning_hall_assistant_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LearningHallCommunityScreen",
    "file": "lib/features/academy/learning_hall_community_screen.dart",
-   "lines": 596,
+   "lines": 656,
    "cloud": true,
    "local": false,
    "callers": [
@@ -925,49 +922,49 @@
     "lib/features/academy/learning_hall_community_screen.dart",
     "lib/features/academy/learning_hall_control_center_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LearningHallControlCenterScreen",
    "file": "lib/features/academy/learning_hall_control_center_screen.dart",
-   "lines": 441,
+   "lines": 465,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/learning_hall_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LearningHallInsightsScreen",
    "file": "lib/features/academy/learning_hall_insights_screen.dart",
-   "lines": 266,
+   "lines": 274,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/learning_hall_control_center_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LearningHallPdfReaderScreen",
    "file": "lib/features/academy/learning_hall_pdf_reader_screen.dart",
-   "lines": 325,
+   "lines": 328,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/learning_hall_pdf_reader_screen.dart",
     "lib/features/academy/learning_hall_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LearningHallPrivacyScreen",
@@ -978,14 +975,14 @@
    "callers": [
     "lib/features/academy/learning_hall_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LearningHallRetentionScreen",
    "file": "lib/features/academy/learning_hall_retention_screen.dart",
-   "lines": 207,
+   "lines": 215,
    "cloud": true,
    "local": false,
    "callers": [
@@ -999,42 +996,42 @@
   {
    "name": "LearningHallScreen",
    "file": "lib/features/academy/learning_hall_screen.dart",
-   "lines": 458,
+   "lines": 463,
    "cloud": true,
    "local": true,
    "callers": [
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LearningHallStudentRightsScreen",
    "file": "lib/features/academy/learning_hall_student_rights_screen.dart",
-   "lines": 119,
+   "lines": 121,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/academy_learning_activity_screen.dart",
     "lib/features/academy/learning_hall_student_rights_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LearningHallStudyGuideScreen",
    "file": "lib/features/academy/learning_hall_study_guide_screen.dart",
-   "lines": 206,
+   "lines": 211,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/learning_hall_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LessonAttachmentsScreen",
@@ -1046,9 +1043,9 @@
     "lib/features/academy/lesson_attachments_screen.dart",
     "lib/features/academy/lesson_reading_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LessonPresentationScreen",
@@ -1060,14 +1057,14 @@
     "lib/features/academy/learning_hall_screen.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LessonReadingScreen",
    "file": "lib/features/academy/lesson_reading_screen.dart",
-   "lines": 796,
+   "lines": 717,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1086,168 +1083,157 @@
    "status": "مختبرة"
   },
   {
-   "name": "LearningRoomScreen",
-   "file": "lib/features/academy/lesson_reading_screen.dart",
-   "lines": 796,
-   "cloud": false,
-   "local": true,
-   "callers": [],
-   "tested": false,
-   "reachable": false,
-   "status": "غير مرتبطة (لا يفتحها أي مسار)"
-  },
-  {
    "name": "MediaViewingHistoryScreen",
    "file": "lib/features/academy/media_viewing_history_screen.dart",
-   "lines": 345,
+   "lines": 350,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/learning_hall_screen.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "OfflineStudyScreen",
    "file": "lib/features/academy/offline_study_screen.dart",
-   "lines": 557,
+   "lines": 561,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/academy/learning_hall_screen.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "DelegatedPolicyBackupScreen",
    "file": "lib/features/administration/delegated_policy_backup_screen.dart",
-   "lines": 107,
+   "lines": 125,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/auth/auth_gate.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "DelegatedPolicyRestoreScreen",
    "file": "lib/features/administration/delegated_policy_restore_screen.dart",
-   "lines": 126,
+   "lines": 143,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/delegated_policy_backup_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationAdminScreen",
    "file": "lib/features/administration/foundation_admin_screen.dart",
-   "lines": 547,
+   "lines": 574,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/auth/auth_gate.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationAssistantControlScreen",
    "file": "lib/features/administration/foundation_assistant_control_screen.dart",
-   "lines": 251,
+   "lines": 271,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/academy/assistant/assistant_hub_screen.dart",
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationAssistantRetentionScreen",
    "file": "lib/features/administration/foundation_assistant_retention_screen.dart",
-   "lines": 192,
+   "lines": 212,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationAwardApprovalScreen",
    "file": "lib/features/administration/foundation_award_approval_screen.dart",
-   "lines": 210,
+   "lines": 233,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart",
     "lib/features/administration/foundation_recognition_security_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationBackfillCleanupScreen",
    "file": "lib/features/administration/foundation_backfill_cleanup_screen.dart",
-   "lines": 95,
+   "lines": 108,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationBackfillPlanScreen",
    "file": "lib/features/administration/foundation_backfill_plan_screen.dart",
-   "lines": 201,
+   "lines": 217,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_wallet_backfill_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationBackupGrantDirectoryScreen",
    "file": "lib/features/administration/foundation_backup_grant_directory_screen.dart",
-   "lines": 146,
+   "lines": 169,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_backup_grant_directory_screen.dart",
     "lib/features/administration/foundation_backup_write_grant_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationBackupGrantHistoryScreen",
    "file": "lib/features/administration/foundation_backup_grant_history_screen.dart",
-   "lines": 96,
+   "lines": 115,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1255,162 +1241,162 @@
     "lib/features/administration/foundation_backup_grant_history_screen.dart",
     "lib/features/administration/foundation_backup_write_grant_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationBackupWriteGrantScreen",
    "file": "lib/features/administration/foundation_backup_write_grant_screen.dart",
-   "lines": 188,
+   "lines": 207,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationBundleAuditScreen",
    "file": "lib/features/administration/foundation_bundle_audit_screen.dart",
-   "lines": 214,
+   "lines": 236,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_bundle_screen.dart",
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationBundleCycleScreen",
    "file": "lib/features/administration/foundation_bundle_cycle_screen.dart",
-   "lines": 297,
+   "lines": 320,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_bundle_screen.dart",
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationBundleMigrationScreen",
    "file": "lib/features/administration/foundation_bundle_migration_screen.dart",
-   "lines": 190,
+   "lines": 213,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_bundle_screen.dart",
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationBundleRehearsalScreen",
    "file": "lib/features/administration/foundation_bundle_rehearsal_screen.dart",
-   "lines": 140,
+   "lines": 164,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationBundleRetentionScreen",
    "file": "lib/features/administration/foundation_bundle_retention_screen.dart",
-   "lines": 192,
+   "lines": 215,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_bundle_screen.dart",
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationCalendarDeliveryMonitorScreen",
    "file": "lib/features/administration/foundation_calendar_delivery_monitor_screen.dart",
-   "lines": 174,
+   "lines": 194,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationCalendarPushPolicyScreen",
    "file": "lib/features/administration/foundation_calendar_push_policy_screen.dart",
-   "lines": 101,
+   "lines": 115,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationCertificateEmergencyScreen",
    "file": "lib/features/administration/foundation_certificate_emergency_screen.dart",
-   "lines": 101,
+   "lines": 114,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationCertificateKeyRingScreen",
    "file": "lib/features/administration/foundation_certificate_key_ring_screen.dart",
-   "lines": 214,
+   "lines": 232,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationEnterpriseCycleScreen",
    "file": "lib/features/administration/foundation_enterprise_cycle_screen.dart",
-   "lines": 301,
+   "lines": 325,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_bundle_screen.dart",
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationEnterpriseReportScreen",
    "file": "lib/features/administration/foundation_enterprise_report_screen.dart",
-   "lines": 225,
+   "lines": 245,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1418,53 +1404,53 @@
     "lib/features/administration/foundation_operations_console.dart",
     "lib/features/auth/auth_gate.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationIdentityScreen",
    "file": "lib/features/administration/foundation_identity_screen.dart",
-   "lines": 193,
+   "lines": 194,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_my_security_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationIncidentInboxScreen",
    "file": "lib/features/administration/foundation_incident_inbox_screen.dart",
-   "lines": 292,
+   "lines": 305,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_incidents_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationIncidentsScreen",
    "file": "lib/features/administration/foundation_incidents_screen.dart",
-   "lines": 1202,
+   "lines": 1278,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "_IncidentHistoryScreen",
    "file": "lib/features/administration/foundation_incidents_screen.dart",
-   "lines": 1202,
+   "lines": 1278,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1477,60 +1463,60 @@
   {
    "name": "FoundationInstitutionParticipationScreen",
    "file": "lib/features/administration/foundation_institution_participation_screen.dart",
-   "lines": 197,
+   "lines": 223,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationInstitutionPolicyBackupScreen",
    "file": "lib/features/administration/foundation_institution_policy_backup_screen.dart",
-   "lines": 291,
+   "lines": 304,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationInstitutionReadinessScreen",
    "file": "lib/features/administration/foundation_institution_readiness_screen.dart",
-   "lines": 130,
+   "lines": 143,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart",
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationLearningDeliveryScreen",
    "file": "lib/features/administration/foundation_learning_delivery_screen.dart",
-   "lines": 194,
+   "lines": 208,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationMySecurityScreen",
    "file": "lib/features/administration/foundation_my_security_screen.dart",
-   "lines": 420,
+   "lines": 437,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1539,27 +1525,27 @@
     "lib/features/home/home_screen.dart",
     "lib/features/settings/preferences_hub_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationOperationsConsole",
    "file": "lib/features/administration/foundation_operations_console.dart",
-   "lines": 1086,
+   "lines": 1153,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_admin_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationOperationsHealthScreen",
    "file": "lib/features/administration/foundation_operations_health_screen.dart",
-   "lines": 107,
+   "lines": 125,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1567,55 +1553,55 @@
     "lib/features/administration/foundation_operations_console.dart",
     "lib/features/administration/foundation_operations_health_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationPolicyHistoryArchiveScreen",
    "file": "lib/features/administration/foundation_policy_history_archive_screen.dart",
-   "lines": 164,
+   "lines": 185,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_bundle_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationPolicyRestoreDelegationScreen",
    "file": "lib/features/administration/foundation_policy_restore_delegation_screen.dart",
-   "lines": 238,
+   "lines": 267,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_institution_policy_backup_screen.dart",
     "lib/features/administration/foundation_policy_restore_delegation_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationPolicyRestoreDirectoryScreen",
    "file": "lib/features/administration/foundation_policy_restore_directory_screen.dart",
-   "lines": 152,
+   "lines": 176,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_policy_restore_delegation_screen.dart",
     "lib/features/administration/foundation_policy_restore_directory_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationPolicyRestoreHistoryScreen",
    "file": "lib/features/administration/foundation_policy_restore_history_screen.dart",
-   "lines": 167,
+   "lines": 195,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1624,228 +1610,228 @@
     "lib/features/administration/foundation_policy_restore_directory_screen.dart",
     "lib/features/administration/foundation_policy_restore_history_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationRecognitionCatalogScreen",
    "file": "lib/features/administration/foundation_recognition_catalog_screen.dart",
-   "lines": 657,
+   "lines": 688,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationRecognitionSecurityScreen",
    "file": "lib/features/administration/foundation_recognition_security_screen.dart",
-   "lines": 448,
+   "lines": 482,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationRecommendationControlScreen",
    "file": "lib/features/administration/foundation_recommendation_control_screen.dart",
-   "lines": 158,
+   "lines": 172,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationRecommendationHistoryScreen",
    "file": "lib/features/administration/foundation_recommendation_history_screen.dart",
-   "lines": 171,
+   "lines": 188,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recommendation_control_screen.dart",
     "lib/features/administration/foundation_recommendation_history_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationRecoveryBundleScreen",
    "file": "lib/features/administration/foundation_recovery_bundle_screen.dart",
-   "lines": 204,
+   "lines": 222,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationRecoveryCycleScreen",
    "file": "lib/features/administration/foundation_recovery_cycle_screen.dart",
-   "lines": 266,
+   "lines": 288,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationRecoveryInventoryScreen",
    "file": "lib/features/administration/foundation_recovery_inventory_screen.dart",
-   "lines": 112,
+   "lines": 131,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationRecoveryOperationsScreen",
    "file": "lib/features/administration/foundation_recovery_operations_screen.dart",
-   "lines": 513,
+   "lines": 515,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationRecoveryReplicaScreen",
    "file": "lib/features/administration/foundation_recovery_replica_screen.dart",
-   "lines": 149,
+   "lines": 169,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_recovery_operations_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationReportAlertsScreen",
    "file": "lib/features/administration/foundation_report_alerts_screen.dart",
-   "lines": 134,
+   "lines": 152,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_report_alerts_screen.dart",
     "lib/features/administration/foundation_report_schedule_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationReportArchiveScreen",
    "file": "lib/features/administration/foundation_report_archive_screen.dart",
-   "lines": 269,
+   "lines": 290,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_enterprise_report_screen.dart",
     "lib/features/administration/foundation_report_archive_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationReportDelegationDirectoryScreen",
    "file": "lib/features/administration/foundation_report_delegation_directory_screen.dart",
-   "lines": 116,
+   "lines": 136,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_report_delegation_directory_screen.dart",
     "lib/features/administration/foundation_report_delegation_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationReportDelegationHistoryScreen",
    "file": "lib/features/administration/foundation_report_delegation_history_screen.dart",
-   "lines": 103,
+   "lines": 122,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_report_delegation_history_screen.dart",
     "lib/features/administration/foundation_report_delegation_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationReportDelegationScreen",
    "file": "lib/features/administration/foundation_report_delegation_screen.dart",
-   "lines": 275,
+   "lines": 296,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationReportPolicyHistoryScreen",
    "file": "lib/features/administration/foundation_report_policy_history_screen.dart",
-   "lines": 133,
+   "lines": 152,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_report_policy_history_screen.dart",
     "lib/features/administration/foundation_report_schedule_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationReportScheduleScreen",
    "file": "lib/features/administration/foundation_report_schedule_screen.dart",
-   "lines": 288,
+   "lines": 302,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_report_archive_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationReportTrashScreen",
    "file": "lib/features/administration/foundation_report_trash_screen.dart",
-   "lines": 176,
+   "lines": 194,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1853,53 +1839,53 @@
     "lib/features/administration/foundation_report_schedule_screen.dart",
     "lib/features/administration/foundation_report_trash_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationWalletAuditJobScreen",
    "file": "lib/features/administration/foundation_wallet_audit_job_screen.dart",
-   "lines": 459,
+   "lines": 480,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationWalletBackfillScreen",
    "file": "lib/features/administration/foundation_wallet_backfill_screen.dart",
-   "lines": 388,
+   "lines": 404,
    "cloud": false,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "FoundationWalletReconciliationScreen",
    "file": "lib/features/administration/foundation_wallet_reconciliation_screen.dart",
-   "lines": 199,
+   "lines": 221,
    "cloud": true,
    "local": false,
    "callers": [
     "lib/features/administration/foundation_operations_console.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AcademyExamDeskScreen",
    "file": "lib/features/assessments/academy_exam_desk_screen.dart",
-   "lines": 1089,
+   "lines": 1103,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1916,7 +1902,7 @@
   {
    "name": "AcademyExamStudioScreen",
    "file": "lib/features/assessments/academy_exam_studio_screen.dart",
-   "lines": 891,
+   "lines": 892,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1943,7 +1929,7 @@
   {
    "name": "ObjectiveQuizScreen",
    "file": "lib/features/assessments/objective_quiz_screen.dart",
-   "lines": 845,
+   "lines": 872,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1960,7 +1946,7 @@
   {
    "name": "SignInScreen",
    "file": "lib/features/auth/auth_gate.dart",
-   "lines": 504,
+   "lines": 514,
    "cloud": true,
    "local": true,
    "callers": [
@@ -1974,7 +1960,7 @@
   {
    "name": "AcademicCalendarScreen",
    "file": "lib/features/calendar/academic_calendar_screen.dart",
-   "lines": 1875,
+   "lines": 1922,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1984,9 +1970,9 @@
     "lib/features/home/home_screen.dart",
     "lib/features/home/learner_dashboard_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "CommunityHubScreen",
@@ -2005,7 +1991,7 @@
   {
    "name": "PrivateMessagesScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "lines": 480,
+   "lines": 485,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2019,7 +2005,7 @@
   {
    "name": "_ThreadScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "lines": 480,
+   "lines": 485,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2032,7 +2018,7 @@
   {
    "name": "_ReportsScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "lines": 480,
+   "lines": 485,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2045,20 +2031,20 @@
   {
    "name": "EnterprisePlanScreen",
    "file": "lib/features/delivery/enterprise_plan_screen.dart",
-   "lines": 368,
+   "lines": 377,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/delivery/project_control_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "OfficialSystemOrderScreen",
    "file": "lib/features/delivery/official_system_order_screen.dart",
-   "lines": 112,
+   "lines": 118,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2071,34 +2057,34 @@
   {
    "name": "ProjectControlScreen",
    "file": "lib/features/delivery/project_control_screen.dart",
-   "lines": 681,
+   "lines": 690,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "EnterpriseFieldStudioScreen",
    "file": "lib/features/enterprise/enterprise_field_studio_screen.dart",
-   "lines": 313,
+   "lines": 314,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/enterprise/enterprise_field_studio_screen.dart",
     "lib/features/enterprise/enterprise_workbench_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "EnterprisePortfolioScreen",
    "file": "lib/features/enterprise/enterprise_portfolio_screen.dart",
-   "lines": 532,
+   "lines": 562,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2112,41 +2098,41 @@
   {
    "name": "EnterpriseWorkbenchScreen",
    "file": "lib/features/enterprise/enterprise_workbench_screen.dart",
-   "lines": 1196,
+   "lines": 1214,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "CatalogInsightsScreen",
    "file": "lib/features/home/catalog_insights_screen.dart",
-   "lines": 561,
+   "lines": 565,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "CatalogManagerScreen",
    "file": "lib/features/home/catalog_manager_screen.dart",
-   "lines": 824,
+   "lines": 859,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "HomeAlertsScreen",
@@ -2157,28 +2143,28 @@
    "callers": [
     "lib/features/home/home_module_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "HomeCoachScreen",
    "file": "lib/features/home/home_coach_screen.dart",
-   "lines": 501,
+   "lines": 512,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/home/home_module_screen.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "HomeDoctorScreen",
    "file": "lib/features/home/home_doctor_screen.dart",
-   "lines": 155,
+   "lines": 159,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2186,14 +2172,14 @@
     "lib/features/home/home_screen.dart",
     "lib/features/settings/app_info_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "HomeFocusScreen",
    "file": "lib/features/home/home_focus_screen.dart",
-   "lines": 655,
+   "lines": 673,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2204,14 +2190,14 @@
     "lib/features/home/home_screen.dart",
     "lib/features/home/learner_dashboard_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "HomeGoalsScreen",
    "file": "lib/features/home/home_goals_screen.dart",
-   "lines": 455,
+   "lines": 473,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2220,14 +2206,14 @@
     "lib/features/home/home_screen.dart",
     "lib/features/home/learner_dashboard_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "HomeJourneyScreen",
    "file": "lib/features/home/home_journey_screen.dart",
-   "lines": 835,
+   "lines": 843,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2235,56 +2221,56 @@
     "lib/features/home/home_screen.dart",
     "lib/features/home/learner_dashboard_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "HomeLayoutEditorScreen",
    "file": "lib/features/home/home_layout_editor_screen.dart",
-   "lines": 4816,
+   "lines": 4978,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/home/home_module_screen.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "HomeModuleScreen",
    "file": "lib/features/home/home_module_screen.dart",
-   "lines": 5763,
+   "lines": 5791,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/home/home_module_screen.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "HomeResumeScreen",
    "file": "lib/features/home/home_resume_screen.dart",
-   "lines": 390,
+   "lines": 407,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/home/home_module_screen.dart",
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "HomeScreen",
    "file": "lib/features/home/home_screen.dart",
-   "lines": 2226,
+   "lines": 2236,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2313,15 +2299,15 @@
   {
    "name": "PerformanceIndicatorsScreen",
    "file": "lib/features/home/performance_indicators_screen.dart",
-   "lines": 1995,
+   "lines": 1998,
    "cloud": false,
    "local": true,
    "callers": [
     "lib/features/home/learner_dashboard_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "ProgressTrackingScreen",
@@ -2332,14 +2318,14 @@
    "callers": [
     "lib/features/home/learner_dashboard_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "SectionContentScreen",
    "file": "lib/features/home/section_content_screen.dart",
-   "lines": 1494,
+   "lines": 1531,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2354,7 +2340,7 @@
   {
    "name": "DashboardSettingsStudio",
    "file": "lib/features/home/widgets/dashboard_settings_studio.dart",
-   "lines": 325,
+   "lines": 330,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2368,7 +2354,7 @@
   {
    "name": "StudentCustomizationStudio",
    "file": "lib/features/home/widgets/student_customization_studio.dart",
-   "lines": 996,
+   "lines": 997,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2382,7 +2368,7 @@
   {
    "name": "StudentActivityLogScreen",
    "file": "lib/features/home/widgets/student_recent_activity.dart",
-   "lines": 278,
+   "lines": 283,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2395,7 +2381,7 @@
   {
    "name": "KnowledgeLocalDraftDirectoryScreen",
    "file": "lib/features/knowledge/knowledge_local_draft_directory_screen.dart",
-   "lines": 147,
+   "lines": 152,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2409,7 +2395,7 @@
   {
    "name": "KnowledgePendingOperationsScreen",
    "file": "lib/features/knowledge/knowledge_pending_operations_screen.dart",
-   "lines": 286,
+   "lines": 292,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2423,21 +2409,21 @@
   {
    "name": "KnowledgePreferencesSyncScreen",
    "file": "lib/features/knowledge/knowledge_preferences_sync_screen.dart",
-   "lines": 474,
+   "lines": 493,
    "cloud": true,
    "local": true,
    "callers": [
     "lib/features/knowledge/knowledge_preferences_sync_screen.dart",
     "lib/features/knowledge/knowledge_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "KnowledgePrivateDraftsScreen",
    "file": "lib/features/knowledge/knowledge_private_drafts_screen.dart",
-   "lines": 198,
+   "lines": 203,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2451,7 +2437,7 @@
   {
    "name": "KnowledgeSharedEditorScreen",
    "file": "lib/features/knowledge/knowledge_shared_editor_screen.dart",
-   "lines": 1510,
+   "lines": 1516,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2467,7 +2453,7 @@
   {
    "name": "KnowledgeStudioScreen",
    "file": "lib/features/knowledge/knowledge_studio_screen.dart",
-   "lines": 5530,
+   "lines": 5589,
    "cloud": true,
    "local": true,
    "callers": [
@@ -2486,7 +2472,7 @@
   {
    "name": "_KnowledgeAccountScreen",
    "file": "lib/features/knowledge/knowledge_studio_screen.dart",
-   "lines": 5530,
+   "lines": 5589,
    "cloud": true,
    "local": true,
    "callers": [
@@ -2506,14 +2492,14 @@
     "lib/features/knowledge/widgets/document_sections_workspace.dart",
     "lib/features/knowledge/widgets/document_tools_dialog.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "DocumentTableWorkspace",
    "file": "lib/features/knowledge/widgets/document_table_workspace.dart",
-   "lines": 389,
+   "lines": 392,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2527,7 +2513,7 @@
   {
    "name": "InstitutionLabScreen",
    "file": "lib/features/labs/institution_lab_screen.dart",
-   "lines": 645,
+   "lines": 649,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2540,7 +2526,7 @@
   {
    "name": "LabWorkspaceScreen",
    "file": "lib/features/labs/lab_workspace_screen.dart",
-   "lines": 1228,
+   "lines": 1243,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2561,14 +2547,14 @@
    "callers": [
     "lib/features/home/home_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "NetworkTopologyScreen",
    "file": "lib/features/labs/network_topology_screen.dart",
-   "lines": 268,
+   "lines": 285,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2602,9 +2588,9 @@
     "lib/features/home/home_screen.dart",
     "lib/features/labs/lab_workspace_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "ContentLinksScreen",
@@ -2615,14 +2601,14 @@
    "callers": [
     "lib/features/workspace/study_workspace.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LearningGraphScreen",
    "file": "lib/features/learning/learning_graph_screen.dart",
-   "lines": 819,
+   "lines": 850,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2632,14 +2618,14 @@
     "lib/features/home/learner_dashboard_screen.dart",
     "lib/features/workspace/study_workspace.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LibraryStudioScreen",
    "file": "lib/features/library/library_studio_screen.dart",
-   "lines": 1185,
+   "lines": 1221,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2647,14 +2633,14 @@
     "lib/features/home/home_screen.dart",
     "lib/features/library/library_studio_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "LocalFilesScreen",
    "file": "lib/features/library/local_files_screen.dart",
-   "lines": 354,
+   "lines": 359,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2665,14 +2651,14 @@
     "lib/features/library/library_studio_screen.dart",
     "lib/features/library/local_files_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "NotificationCenter",
    "file": "lib/features/notifications/notification_center.dart",
-   "lines": 306,
+   "lines": 320,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2681,14 +2667,14 @@
     "lib/features/notifications/notification_center.dart",
     "lib/features/settings/preferences_hub_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "ProjectTrackerScreen",
    "file": "lib/features/projects/project_tracker_screen.dart",
-   "lines": 1427,
+   "lines": 1495,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2757,9 +2743,9 @@
     "lib/features/workspace/assessment_insights_screen.dart",
     "lib/features/workspace/study_workspace.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "AssessmentScreen",
@@ -2771,14 +2757,14 @@
     "lib/features/workspace/assessment_insights_screen.dart",
     "lib/features/workspace/study_workspace.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "BookPublishingStudio",
    "file": "lib/features/workspace/book_publishing_studio.dart",
-   "lines": 361,
+   "lines": 381,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2786,9 +2772,9 @@
     "lib/features/home/home_resume_screen.dart",
     "lib/features/workspace/study_workspace.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "BookReaderScreen",
@@ -2801,14 +2787,14 @@
     "lib/features/workspace/book_publishing_studio.dart",
     "lib/features/workspace/book_reader_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "CloudSyncScreen",
    "file": "lib/features/workspace/cloud_sync_screen.dart",
-   "lines": 393,
+   "lines": 394,
    "cloud": true,
    "local": true,
    "callers": [
@@ -2821,7 +2807,7 @@
   {
    "name": "MediaStudio",
    "file": "lib/features/workspace/media_studio.dart",
-   "lines": 1161,
+   "lines": 1189,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2846,14 +2832,14 @@
    "callers": [
     "lib/features/workspace/study_workspace.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "SpacedReviewScreen",
    "file": "lib/features/workspace/spaced_review_screen.dart",
-   "lines": 505,
+   "lines": 529,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2861,14 +2847,14 @@
     "lib/features/workspace/progress_dashboard_screen.dart",
     "lib/features/workspace/study_workspace.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "StudyPlannerScreen",
    "file": "lib/features/workspace/study_planner_screen.dart",
-   "lines": 1026,
+   "lines": 1086,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2878,14 +2864,14 @@
     "lib/features/home/home_screen.dart",
     "lib/features/workspace/study_workspace.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "StudyWorkspace",
    "file": "lib/features/workspace/study_workspace.dart",
-   "lines": 1512,
+   "lines": 1554,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2895,9 +2881,9 @@
     "lib/features/home/home_screen.dart",
     "lib/features/home/learner_dashboard_screen.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   },
   {
    "name": "UnifiedProgressScreen",
@@ -2908,9 +2894,9 @@
    "callers": [
     "lib/features/workspace/study_workspace.dart"
    ],
-   "tested": false,
+   "tested": true,
    "reachable": true,
-   "status": "غير مختبرة آليًا"
+   "status": "مختبرة"
   }
  ],
  "design": [
@@ -3447,15 +3433,6 @@
   },
   {
    "name": "LessonReadingScreen",
-   "file": "lib/features/academy/lesson_reading_screen.dart",
-   "uses": [
-    "HorizonPanel",
-    "AcademySnowScope/InstitutionVisualTheme"
-   ],
-   "hardColors": 0
-  },
-  {
-   "name": "LearningRoomScreen",
    "file": "lib/features/academy/lesson_reading_screen.dart",
    "uses": [
     "HorizonPanel",

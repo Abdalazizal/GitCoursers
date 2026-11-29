@@ -72,6 +72,10 @@
   "findings": []
  },
  {
+  "file": "lib/app/text_limits.dart",
+  "findings": []
+ },
+ {
   "file": "lib/app/widgets/academy_action_toolbar.dart",
   "findings": []
  },
@@ -157,12 +161,7 @@
  },
  {
   "file": "lib/app/widgets/institution_visual_merge_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 46
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/app/widgets/institution_visual_options_card.dart",
@@ -226,16 +225,7 @@
  },
  {
   "file": "lib/features/academy/academy_competencies_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 359
-   },
-   {
-    "rule": "fixed_width",
-    "line": 424
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_competency_assessment_screen.dart",
@@ -271,20 +261,7 @@
  },
  {
   "file": "lib/features/academy/academy_criterion_insights_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 135
-   },
-   {
-    "rule": "fixed_width",
-    "line": 360
-   },
-   {
-    "rule": "fixed_width",
-    "line": 413
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_cross_course_recommendation_screen.dart",
@@ -292,20 +269,7 @@
  },
  {
   "file": "lib/features/academy/academy_daily_schedule_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 305
-   },
-   {
-    "rule": "fixed_width",
-    "line": 454
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1344
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_department_enterprise_screen.dart",
@@ -313,50 +277,15 @@
  },
  {
   "file": "lib/features/academy/academy_department_operations_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 226
-   },
-   {
-    "rule": "fixed_width",
-    "line": 468
-   },
-   {
-    "rule": "fixed_width",
-    "line": 559
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_departments_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 156
-   },
-   {
-    "rule": "fixed_width",
-    "line": 451
-   },
-   {
-    "rule": "fixed_width",
-    "line": 524
-   },
-   {
-    "rule": "fixed_width",
-    "line": 645
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_imported_corrections_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 190
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_learning_activity_screen.dart",
@@ -376,12 +305,7 @@
  },
  {
   "file": "lib/features/academy/academy_learning_hall_assets_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 183
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_learning_hall_journal_screen.dart",
@@ -401,49 +325,11 @@
  },
  {
   "file": "lib/features/academy/academy_lesson_studio_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 330
-   },
-   {
-    "rule": "fixed_width",
-    "line": 377
-   },
-   {
-    "rule": "fixed_width",
-    "line": 428
-   },
-   {
-    "rule": "fixed_width",
-    "line": 522
-   },
-   {
-    "rule": "fixed_width",
-    "line": 808
-   },
-   {
-    "rule": "fixed_width",
-    "line": 903
-   },
-   {
-    "rule": "fixed_width",
-    "line": 988
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_official_results_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 112
-   },
-   {
-    "rule": "fixed_width",
-    "line": 196
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_participation_wallet_screen.dart",
@@ -451,16 +337,7 @@
  },
  {
   "file": "lib/features/academy/academy_practice_quizzes_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 272
-   },
-   {
-    "rule": "fixed_width",
-    "line": 634
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_prerequisite_graph.dart",
@@ -468,68 +345,7 @@
  },
  {
   "file": "lib/features/academy/academy_prerequisites_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 393
-   },
-   {
-    "rule": "fixed_width",
-    "line": 437
-   },
-   {
-    "rule": "fixed_width",
-    "line": 471
-   },
-   {
-    "rule": "fixed_width",
-    "line": 534
-   },
-   {
-    "rule": "fixed_width",
-    "line": 596
-   },
-   {
-    "rule": "fixed_width",
-    "line": 705
-   },
-   {
-    "rule": "fixed_width",
-    "line": 790
-   },
-   {
-    "rule": "fixed_width",
-    "line": 829
-   },
-   {
-    "rule": "fixed_width",
-    "line": 945
-   },
-   {
-    "rule": "fixed_width",
-    "line": 988
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1056
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1268
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1314
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1484
-   },
-   {
-    "rule": "fixed_width",
-    "line": 2137
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_program_admissions_screen.dart",
@@ -565,12 +381,7 @@
  },
  {
   "file": "lib/features/academy/academy_training_assignments_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 440
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/academy_unit_availability_screen.dart",
@@ -598,28 +409,7 @@
  },
  {
   "file": "lib/features/academy/academy_week_control_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 199
-   },
-   {
-    "rule": "fixed_width",
-    "line": 535
-   },
-   {
-    "rule": "fixed_width",
-    "line": 599
-   },
-   {
-    "rule": "fixed_width",
-    "line": 637
-   },
-   {
-    "rule": "fixed_width",
-    "line": 688
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/assistant/assistant_cloud_client.dart",
@@ -667,56 +457,7 @@
  },
  {
   "file": "lib/features/academy/curriculum_studio_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 244
-   },
-   {
-    "rule": "fixed_width",
-    "line": 512
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1145
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1345
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1446
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1555
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1651
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1804
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1839
-   },
-   {
-    "rule": "fixed_width",
-    "line": 2665
-   },
-   {
-    "rule": "fixed_width",
-    "line": 2755
-   },
-   {
-    "rule": "fixed_width",
-    "line": 3052
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/curriculum_workspace_sync_screen.dart",
@@ -732,12 +473,7 @@
  },
  {
   "file": "lib/features/academy/domain_values_editor.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 75
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/inbox/learning_delivery_devices_card.dart",
@@ -801,12 +537,7 @@
  },
  {
   "file": "lib/features/academy/learning_hall_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 439
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/learning_hall_student_rights_screen.dart",
@@ -818,12 +549,7 @@
  },
  {
   "file": "lib/features/academy/lesson_attachments_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 152
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/lesson_presentation_screen.dart",
@@ -831,12 +557,7 @@
  },
  {
   "file": "lib/features/academy/lesson_reading_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 697
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/academy/lesson_video_panel.dart",
@@ -1312,12 +1033,7 @@
  },
  {
   "file": "lib/features/assessments/academy_exam_studio_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 627
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/assessments/exam_answer_key.dart",
@@ -1357,12 +1073,7 @@
  },
  {
   "file": "lib/features/assessments/objective_quiz_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 153
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/assessments/track_picker.dart",
@@ -1378,12 +1089,7 @@
  },
  {
   "file": "lib/features/calendar/academic_calendar_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 532
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/calendar/widgets/calendar_date_shortcuts.dart",
@@ -1415,16 +1121,7 @@
  },
  {
   "file": "lib/features/delivery/enterprise_plan_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 126
-   },
-   {
-    "rule": "fixed_width",
-    "line": 240
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/delivery/official_system_order_screen.dart",
@@ -1432,16 +1129,7 @@
  },
  {
   "file": "lib/features/delivery/project_control_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 157
-   },
-   {
-    "rule": "fixed_width",
-    "line": 334
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/enterprise/enterprise_field_studio_screen.dart",
@@ -1449,21 +1137,11 @@
  },
  {
   "file": "lib/features/enterprise/enterprise_portfolio_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 111
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/enterprise/enterprise_workbench_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 354
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/home/catalog_insights_screen.dart",
@@ -1507,21 +1185,11 @@
  },
  {
   "file": "lib/features/home/home_layout_editor_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 999
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/home/home_module_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 2900
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/home/home_resume_screen.dart",
@@ -1561,33 +1229,11 @@
  },
  {
   "file": "lib/features/home/section_content_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 355
-   },
-   {
-    "rule": "fixed_width",
-    "line": 540
-   },
-   {
-    "rule": "fixed_width",
-    "line": 699
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/home/widgets/academic_appointments_hub.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 582
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1040
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/home/widgets/academy_hero.dart",
@@ -1643,12 +1289,7 @@
  },
  {
   "file": "lib/features/home/widgets/student_customization_studio.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 212
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/home/widgets/student_dashboard_command.dart",
@@ -1748,49 +1389,11 @@
  },
  {
   "file": "lib/features/knowledge/knowledge_studio_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 668
-   },
-   {
-    "rule": "fixed_width",
-    "line": 756
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1272
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1844
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1910
-   },
-   {
-    "rule": "fixed_width",
-    "line": 2342
-   },
-   {
-    "rule": "fixed_width",
-    "line": 2546
-   },
-   {
-    "rule": "fixed_width",
-    "line": 3069
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/document_batch_replace_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 79
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/document_conflict_detail.dart",
@@ -1814,69 +1417,27 @@
  },
  {
   "file": "lib/features/knowledge/widgets/document_sections_workspace.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 90
-   },
-   {
-    "rule": "fixed_width",
-    "line": 185
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/document_sync_preview.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 46
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/document_table_analysis_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 53
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/document_table_batch_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 78
-   },
-   {
-    "rule": "fixed_width",
-    "line": 318
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/document_table_picker.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 59
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/document_table_workspace.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 158
-   },
-   {
-    "rule": "fixed_width",
-    "line": 362
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/document_tools_action.dart",
@@ -1884,12 +1445,7 @@
  },
  {
   "file": "lib/features/knowledge/widgets/document_tools_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 155
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/knowledge_account_fence.dart",
@@ -1901,21 +1457,11 @@
  },
  {
   "file": "lib/features/knowledge/widgets/local_share_draft_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 96
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/private_share_draft_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 158
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/share_editor_status_panel.dart",
@@ -1927,12 +1473,7 @@
  },
  {
   "file": "lib/features/knowledge/widgets/share_receipt_history_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 66
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/share_resolution_conflict_card.dart",
@@ -1940,21 +1481,11 @@
  },
  {
   "file": "lib/features/knowledge/widgets/share_resolution_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 180
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/share_restore_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 25
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/sync_run_monitor_card.dart",
@@ -1962,12 +1493,7 @@
  },
  {
   "file": "lib/features/knowledge/widgets/template_bulk_fields_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 45
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/template_condition_editor.dart",
@@ -1975,43 +1501,19 @@
  },
  {
   "file": "lib/features/knowledge/widgets/template_dependency_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 34
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/template_field_rule_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 78
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/template_field_rules_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 50
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/template_fill_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 92
-   },
-   {
-    "rule": "fixed_width",
-    "line": 196
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/template_layout_action.dart",
@@ -2019,68 +1521,23 @@
  },
  {
   "file": "lib/features/knowledge/widgets/template_layout_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 217
-   },
-   {
-    "rule": "fixed_width",
-    "line": 250
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/template_pack_import_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 47
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/template_sample_preview_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 33
-   },
-   {
-    "rule": "fixed_width",
-    "line": 60
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/knowledge/widgets/template_sections_dialog.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 30
-   },
-   {
-    "rule": "fixed_width",
-    "line": 69
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/labs/institution_lab_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 200
-   },
-   {
-    "rule": "fixed_width",
-    "line": 288
-   },
-   {
-    "rule": "fixed_width",
-    "line": 375
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/labs/lab_overview_banner.dart",
@@ -2112,42 +1569,15 @@
  },
  {
   "file": "lib/features/learning/content_links_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 71
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/learning/learning_graph_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 308
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/library/library_studio_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 191
-   },
-   {
-    "rule": "fixed_width",
-    "line": 387
-   },
-   {
-    "rule": "fixed_width",
-    "line": 482
-   },
-   {
-    "rule": "fixed_width",
-    "line": 636
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/library/local_files_screen.dart",
@@ -2171,25 +1601,11 @@
  },
  {
   "file": "lib/features/notifications/notification_center.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 153
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/projects/project_tracker_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 174
-   },
-   {
-    "rule": "fixed_width",
-    "line": 296
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/security/app_lock_gate.dart",
@@ -2217,12 +1633,7 @@
  },
  {
   "file": "lib/features/workspace/book_publishing_studio.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 102
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/workspace/book_reader_screen.dart",
@@ -2230,12 +1641,7 @@
  },
  {
   "file": "lib/features/workspace/cloud_sync_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 120
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/workspace/media_source_stub.dart",
@@ -2247,20 +1653,7 @@
  },
  {
   "file": "lib/features/workspace/media_studio.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 732
-   },
-   {
-    "rule": "fixed_width",
-    "line": 768
-   },
-   {
-    "rule": "fixed_width",
-    "line": 884
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/workspace/progress_dashboard_screen.dart",
@@ -2268,12 +1661,7 @@
  },
  {
   "file": "lib/features/workspace/spaced_review_screen.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 114
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/workspace/study_planner_screen.dart",
@@ -2281,36 +1669,7 @@
  },
  {
   "file": "lib/features/workspace/study_workspace.dart",
-  "findings": [
-   {
-    "rule": "fixed_width",
-    "line": 242
-   },
-   {
-    "rule": "fixed_width",
-    "line": 354
-   },
-   {
-    "rule": "fixed_width",
-    "line": 416
-   },
-   {
-    "rule": "fixed_width",
-    "line": 496
-   },
-   {
-    "rule": "fixed_width",
-    "line": 893
-   },
-   {
-    "rule": "fixed_width",
-    "line": 917
-   },
-   {
-    "rule": "fixed_width",
-    "line": 1140
-   }
-  ]
+  "findings": []
  },
  {
   "file": "lib/features/workspace/unified_progress_screen.dart",

@@ -369,7 +369,7 @@
   "title": "الذكاء الاصطناعي والأتمتة",
   "ui": 16,
   "backend": 10,
-  "tests": 5,
+  "tests": 6,
   "ui_sample": [
    "academy_recommendation_automation.dart",
    "academy_recommendation_automation_cloud.dart",

@@ -1,7 +1,7 @@
 # مصفوفة تغطية التصميم
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `d059002`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `f02e2df`. أعد تشغيله بعد أي تعديل.
 
-- شاشات تستخدم مكونًا واحدًا على الأقل من نظام التصميم المشترك: **91 من 204**.
+- شاشات تستخدم مكونًا واحدًا على الأقل من نظام التصميم المشترك: **90 من 203**.
 - شاشات فيها ألوان ثابتة `Color(0x…)`: **13**، وهي لا تتبع إعدادات المظهر ما لم تكن ألوان علامة أو معاينة مقصودة.
 - المحرك المركزي للمظهر: `lib/app/appearance.dart` (`Appearance.theme`) مع `InstitutionVisualTheme` و`HorizonThemeExtension`.
 - الوضع الليلي والنهاري واتجاه RTL مطبّقان على مستوى `MaterialApp`.
@@ -196,7 +196,6 @@
 | LearningHallScreen | HorizonPanel، HorizonSectionHeader، AcademySnowScope/InstitutionVisualTheme، HorizonEmptyState |
 | LearningHallStudentRightsScreen | AcademySnowScope/InstitutionVisualTheme |
 | LearningHallStudyGuideScreen | AcademySnowScope/InstitutionVisualTheme |
-| LearningRoomScreen | HorizonPanel، AcademySnowScope/InstitutionVisualTheme |
 | LessonAttachmentsScreen | HorizonPanel، AcademySnowScope/InstitutionVisualTheme، HorizonEmptyState |
 | LessonPresentationScreen | AcademySelectField، AcademySnowScope/InstitutionVisualTheme |
 | LessonReadingScreen | HorizonPanel، AcademySnowScope/InstitutionVisualTheme |

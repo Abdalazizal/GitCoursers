@@ -1,0 +1,2374 @@
+{
+ "phone_light_large_text": {
+  "AppearanceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "PerformanceDiagnosticsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyAttendanceInsightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyAttendanceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCalendarConnectScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCloudGovernanceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCohortCompletionReportScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompetenciesScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompetencyAssessmentScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompetencyCohortRateScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompetencyEvidenceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompetencyHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompletionCertificateScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompletionReviewQueueScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCourseDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCourseProgressScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCriterionInsightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCrossCourseRecommendationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyDailyScheduleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyDepartmentEnterpriseScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyDepartmentOperationsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyDepartmentsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyImportedCorrectionsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningActivityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningCompletionScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningDeliverySettingsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningHallAssetsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningHallJournalScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningInboxScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLessonAssetsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLessonDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLessonStudioScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyOfficialResultsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyParticipationWalletScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyPracticeQuizzesScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyPrerequisitesScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyProgramAdmissionsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyRecognitionScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyRecommendationArchiveScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyRecommendationAutomationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyRecommendationWalkScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademySavedRecommendationsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyTrainingAssignmentsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitAvailabilityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitCohortRateScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitLessonTransfersScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitProofScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitReportScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitsManagementScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyWeekControlScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AudioLessonScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CurriculumLearningPathScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CurriculumQualityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CurriculumStudioScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CurriculumWorkspaceSyncScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "DomainOperationsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallAssistantScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallCommunityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallControlCenterScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallInsightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallPdfReaderScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallPrivacyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallRetentionScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallStudentRightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallStudyGuideScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LessonAttachmentsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LessonPresentationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LessonReadingScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "MediaViewingHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "OfflineStudyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "DelegatedPolicyBackupScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "DelegatedPolicyRestoreScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationAdminScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationAssistantControlScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationAssistantRetentionScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationAwardApprovalScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBackfillCleanupScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBackfillPlanScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBackupGrantDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBackupGrantHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBackupWriteGrantScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBundleAuditScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBundleCycleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBundleMigrationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBundleRehearsalScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBundleRetentionScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationCalendarDeliveryMonitorScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationCalendarPushPolicyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationCertificateEmergencyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationCertificateKeyRingScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationEnterpriseCycleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationEnterpriseReportScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationIdentityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationIncidentInboxScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationIncidentsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationInstitutionParticipationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationInstitutionPolicyBackupScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationInstitutionReadinessScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationLearningDeliveryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationMySecurityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationOperationsConsole": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationOperationsHealthScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationPolicyHistoryArchiveScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationPolicyRestoreDelegationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationPolicyRestoreDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationPolicyRestoreHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecognitionCatalogScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecognitionSecurityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecommendationControlScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecommendationHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecoveryBundleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecoveryCycleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecoveryInventoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecoveryOperationsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecoveryReplicaScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportAlertsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportArchiveScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportDelegationDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportDelegationHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportDelegationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportPolicyHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportScheduleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportTrashScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationWalletAuditJobScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationWalletBackfillScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationWalletReconciliationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyExamDeskScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "ObjectiveQuizScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "SignInScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademicCalendarScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "PrivateMessagesScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "EnterprisePlanScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "OfficialSystemOrderScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "ProjectControlScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "EnterpriseFieldStudioScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "EnterpriseWorkbenchScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CatalogInsightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CatalogManagerScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeAlertsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeCoachScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeDoctorScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeFocusScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeGoalsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeJourneyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeLayoutEditorScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeModuleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeResumeScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearnerDashboardScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "PerformanceIndicatorsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "ProgressTrackingScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "SectionContentScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "KnowledgePreferencesSyncScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "KnowledgeStudioScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "DocumentSectionsWorkspace": {
+   "status": "ok",
+   "errors": []
+  },
+  "InstitutionLabScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LabWorkspaceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "NetworkLinkLabScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "NetworkTopologyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "PythonTraceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "ScienceLabScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "ContentLinksScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningGraphScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LibraryStudioScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LocalFilesScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "NotificationCenter": {
+   "status": "ok",
+   "errors": []
+  },
+  "ProjectTrackerScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AppLockScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AppInfoScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "PreferencesHubScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AssessmentInsightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AssessmentScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "BookPublishingStudio": {
+   "status": "ok",
+   "errors": []
+  },
+  "BookReaderScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CloudSyncScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "MediaStudio": {
+   "status": "ok",
+   "errors": []
+  },
+  "ProgressDashboardScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "SpacedReviewScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "StudyPlannerScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "StudyWorkspace": {
+   "status": "ok",
+   "errors": []
+  },
+  "UnifiedProgressScreen": {
+   "status": "ok",
+   "errors": []
+  }
+ },
+ "tablet_dark": {
+  "AppearanceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "PerformanceDiagnosticsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyAttendanceInsightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyAttendanceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCalendarConnectScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCloudGovernanceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCohortCompletionReportScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompetenciesScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompetencyAssessmentScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompetencyCohortRateScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompetencyEvidenceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompetencyHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompletionCertificateScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCompletionReviewQueueScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCourseDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCourseProgressScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCriterionInsightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyCrossCourseRecommendationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyDailyScheduleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyDepartmentEnterpriseScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyDepartmentOperationsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyDepartmentsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyImportedCorrectionsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningActivityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningCompletionScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningDeliverySettingsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningHallAssetsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningHallJournalScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLearningInboxScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLessonAssetsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLessonDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyLessonStudioScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyOfficialResultsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyParticipationWalletScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyPracticeQuizzesScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyPrerequisitesScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyProgramAdmissionsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyRecognitionScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyRecommendationArchiveScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyRecommendationAutomationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyRecommendationWalkScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademySavedRecommendationsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyTrainingAssignmentsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitAvailabilityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitCohortRateScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitLessonTransfersScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitProofScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitReportScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyUnitsManagementScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyWeekControlScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AudioLessonScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CurriculumLearningPathScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CurriculumQualityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CurriculumStudioScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CurriculumWorkspaceSyncScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "DomainOperationsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallAssistantScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallCommunityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallControlCenterScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallInsightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallPdfReaderScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallPrivacyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallRetentionScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallStudentRightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningHallStudyGuideScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LessonAttachmentsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LessonPresentationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LessonReadingScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "MediaViewingHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "OfflineStudyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "DelegatedPolicyBackupScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "DelegatedPolicyRestoreScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationAdminScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationAssistantControlScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationAssistantRetentionScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationAwardApprovalScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBackfillCleanupScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBackfillPlanScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBackupGrantDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBackupGrantHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBackupWriteGrantScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBundleAuditScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBundleCycleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBundleMigrationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBundleRehearsalScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationBundleRetentionScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationCalendarDeliveryMonitorScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationCalendarPushPolicyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationCertificateEmergencyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationCertificateKeyRingScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationEnterpriseCycleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationEnterpriseReportScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationIdentityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationIncidentInboxScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationIncidentsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationInstitutionParticipationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationInstitutionPolicyBackupScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationInstitutionReadinessScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationLearningDeliveryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationMySecurityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationOperationsConsole": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationOperationsHealthScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationPolicyHistoryArchiveScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationPolicyRestoreDelegationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationPolicyRestoreDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationPolicyRestoreHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecognitionCatalogScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecognitionSecurityScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecommendationControlScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecommendationHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecoveryBundleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecoveryCycleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecoveryInventoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecoveryOperationsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationRecoveryReplicaScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportAlertsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportArchiveScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportDelegationDirectoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportDelegationHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportDelegationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportPolicyHistoryScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportScheduleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationReportTrashScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationWalletAuditJobScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationWalletBackfillScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "FoundationWalletReconciliationScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademyExamDeskScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "ObjectiveQuizScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "SignInScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AcademicCalendarScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "PrivateMessagesScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "EnterprisePlanScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "OfficialSystemOrderScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "ProjectControlScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "EnterpriseFieldStudioScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "EnterpriseWorkbenchScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CatalogInsightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CatalogManagerScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeAlertsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeCoachScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeDoctorScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeFocusScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeGoalsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeJourneyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeLayoutEditorScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeModuleScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "HomeResumeScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearnerDashboardScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "PerformanceIndicatorsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "ProgressTrackingScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "SectionContentScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "KnowledgePreferencesSyncScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "KnowledgeStudioScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "DocumentSectionsWorkspace": {
+   "status": "ok",
+   "errors": []
+  },
+  "InstitutionLabScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LabWorkspaceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "NetworkLinkLabScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "NetworkTopologyScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "PythonTraceScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "ScienceLabScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "ContentLinksScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LearningGraphScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LibraryStudioScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LocalFilesScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "NotificationCenter": {
+   "status": "ok",
+   "errors": []
+  },
+  "ProjectTrackerScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AppLockScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AppInfoScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "PreferencesHubScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AssessmentInsightsScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "AssessmentScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "BookPublishingStudio": {
+   "status": "ok",
+   "errors": []
+  },
+  "BookReaderScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "CloudSyncScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "MediaStudio": {
+   "status": "ok",
+   "errors": []
+  },
+  "ProgressDashboardScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "SpacedReviewScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "StudyPlannerScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "StudyWorkspace": {
+   "status": "ok",
+   "errors": []
+  },
+  "UnifiedProgressScreen": {
+   "status": "ok",
+   "errors": []
+  }
+ },
+ "phone_a11y": {
+  "AppearanceScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "PerformanceDiagnosticsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyAttendanceInsightsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyAttendanceScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCalendarConnectScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCloudGovernanceScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCohortCompletionReportScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCompetenciesScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCompetencyAssessmentScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCompetencyCohortRateScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCompetencyEvidenceScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCompetencyHistoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCompletionCertificateScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCompletionReviewQueueScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCourseDirectoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCourseProgressScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCriterionInsightsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyCrossCourseRecommendationScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyDailyScheduleScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyDepartmentEnterpriseScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyDepartmentOperationsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyDepartmentsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyImportedCorrectionsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyLearningActivityScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyLearningCompletionScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyLearningDeliverySettingsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyLearningDirectoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyLearningHallAssetsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyLearningHallJournalScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyLearningInboxScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyLessonAssetsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyLessonDirectoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyLessonStudioScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyOfficialResultsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyParticipationWalletScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyPracticeQuizzesScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyPrerequisitesScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyProgramAdmissionsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyRecognitionScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyRecommendationArchiveScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyRecommendationAutomationScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyRecommendationWalkScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademySavedRecommendationsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyTrainingAssignmentsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyUnitAvailabilityScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyUnitCohortRateScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyUnitLessonTransfersScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyUnitProofScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyUnitReportScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyUnitsManagementScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyWeekControlScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AudioLessonScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "CurriculumLearningPathScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "CurriculumQualityScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "CurriculumStudioScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "CurriculumWorkspaceSyncScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "DomainOperationsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningHallAssistantScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningHallCommunityScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningHallControlCenterScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningHallInsightsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningHallPdfReaderScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningHallPrivacyScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningHallRetentionScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningHallScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningHallStudentRightsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningHallStudyGuideScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LessonAttachmentsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LessonPresentationScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LessonReadingScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "MediaViewingHistoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "OfflineStudyScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "DelegatedPolicyBackupScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "DelegatedPolicyRestoreScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationAdminScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationAssistantControlScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationAssistantRetentionScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationAwardApprovalScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationBackfillCleanupScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationBackfillPlanScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationBackupGrantDirectoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationBackupGrantHistoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationBackupWriteGrantScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationBundleAuditScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationBundleCycleScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationBundleMigrationScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationBundleRehearsalScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationBundleRetentionScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationCalendarDeliveryMonitorScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationCalendarPushPolicyScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationCertificateEmergencyScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationCertificateKeyRingScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationEnterpriseCycleScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationEnterpriseReportScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationIdentityScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationIncidentInboxScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationIncidentsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationInstitutionParticipationScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationInstitutionPolicyBackupScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationInstitutionReadinessScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationLearningDeliveryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationMySecurityScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationOperationsConsole": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationOperationsHealthScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationPolicyHistoryArchiveScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationPolicyRestoreDelegationScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationPolicyRestoreDirectoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationPolicyRestoreHistoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationRecognitionCatalogScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationRecognitionSecurityScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationRecommendationControlScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationRecommendationHistoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationRecoveryBundleScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationRecoveryCycleScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationRecoveryInventoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationRecoveryOperationsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationRecoveryReplicaScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationReportAlertsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationReportArchiveScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationReportDelegationDirectoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationReportDelegationHistoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationReportDelegationScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationReportPolicyHistoryScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationReportScheduleScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationReportTrashScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationWalletAuditJobScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationWalletBackfillScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "FoundationWalletReconciliationScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademyExamDeskScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "ObjectiveQuizScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "SignInScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AcademicCalendarScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "PrivateMessagesScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "EnterprisePlanScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "OfficialSystemOrderScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "ProjectControlScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "EnterpriseFieldStudioScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "EnterpriseWorkbenchScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "CatalogInsightsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "CatalogManagerScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "HomeAlertsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "HomeCoachScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "HomeDoctorScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "HomeFocusScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "HomeGoalsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "HomeJourneyScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "HomeLayoutEditorScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "HomeModuleScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "HomeResumeScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearnerDashboardScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "PerformanceIndicatorsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "ProgressTrackingScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "SectionContentScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "KnowledgePreferencesSyncScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "KnowledgeStudioScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "DocumentSectionsWorkspace": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "InstitutionLabScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LabWorkspaceScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "NetworkLinkLabScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "NetworkTopologyScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "PythonTraceScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "ScienceLabScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "ContentLinksScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LearningGraphScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LibraryStudioScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LocalFilesScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "NotificationCenter": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "ProjectTrackerScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AppLockScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AppInfoScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "PreferencesHubScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AssessmentInsightsScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "AssessmentScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "BookPublishingStudio": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "BookReaderScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "CloudSyncScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "MediaStudio": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "ProgressDashboardScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "SpacedReviewScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "StudyPlannerScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "StudyWorkspace": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "UnifiedProgressScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  }
+ }
+}
