@@ -31,7 +31,11 @@ void main() {
   test('PDF annotations are source bound and fail on duplicates',(){
     final row=LearningHallPdfNotes.create(lessonId:'l1',digest:List.filled(64,'b').join(),
       fileName:'book.pdf',sourceVersion:version,now:now);
-    expect(()=>LearningHallPdfNotes.upsert([row,row],row),throwsFormatException);
+    // Stored duplicates are reported; upsert replaces by id so it can never
+    // produce a duplicate (it heals a duplicated list into a single row).
+    expect(LearningHallPdfNotes.validate([row,row]),isNotEmpty);
+    expect(LearningHallPdfNotes.upsert([row,row],row),[row]);
+    expect(LearningHallPdfNotes.upsert([row],row),hasLength(1));
     expect(()=>LearningHallPdfNotes.move(row,20,20),throwsFormatException);
     expect(()=>LearningHallPdfNotes.note(row,page:1,text:'x'),throwsFormatException);
   });

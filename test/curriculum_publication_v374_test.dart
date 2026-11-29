@@ -20,8 +20,10 @@ void main() {
     item('p', 'program', 't', outcome: 'تطبيق المبادئ'),
     item('c', 'course', 'p', outcome: 'تعلم أساسيات الدرس'),
     item('u', 'unit', 'c'),
-    item('lesson', 'lesson', 'u', status: 'approved',
+    // V6.23+: a lesson needs a mastery mark (1–100) before publishing.
+    {...item('lesson', 'lesson', 'u', status: 'approved',
       outcome: 'شرح المفهوم', body: 'محتوى دراسي', source: 'ترخيص داخلي'),
+      'masteryPercent': 70},
   ];
 
   test('publishes an approved lesson with parent, source and outcome', () {

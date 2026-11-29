@@ -30,7 +30,14 @@ void main() {
 
   test('rejects unknown and unsupported graph nodes', () {
     expect(() => HomeJourney.linkLearningNode([journey()], 'j1', 'absent', nodes), throwsFormatException);
-    expect(() => HomeJourney.linkLearningNode([journey()], 'j1', 'lesson-1', nodes), throwsFormatException);
+    // Paths, courses, units and lessons (levels 2–5) are linkable; a level-1
+    // root is not a learning target.
+    expect(HomeJourney.linkLearningNode([journey()], 'j1', 'lesson-1', nodes).single['learningNodeId'], 'lesson-1');
+    final withRoot = [{'id': 'root-1', 'title': 'جذر', 'level': 1}, ...nodes];
+    if (LearningGraph.validate(withRoot).isEmpty) {
+      expect(() => HomeJourney.linkLearningNode([journey()], 'j1', 'root-1', withRoot), throwsFormatException);
+    }
+    expect(() => HomeJourney.linkLearningNode([journey()], 'missing', 'course-1', nodes), throwsFormatException);
   });
 
   test('doctor detects broken journey and lesson checkpoint references', () {

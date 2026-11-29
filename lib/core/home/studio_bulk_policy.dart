@@ -76,18 +76,28 @@ class StudioBulkPolicy {
       changed: changed, lockedSkipped: skipped, after: result);
   }
 
-  static bool _equals(Map<String, dynamic> a, Map<String, dynamic> b) {
-    if (a.length != b.length) return false;
-    for (final key in a.keys) {
-      if (!b.containsKey(key)) return false;
-      if (a[key] is List && b[key] is List) {
-        final x = a[key] as List, y = b[key] as List;
-        if (x.length != y.length) return false;
-        for (var i = 0; i < x.length; i++) {
-          if (x[i].toString() != y[i].toString()) return false;
-        }
-      } else if (a[key] != b[key]) return false;
+  static bool _equals(Map<String, dynamic> a, Map<String, dynamic> b) => _deepEquals(a, b);
+
+  /// Structural equality. Nested maps were previously compared by identity,
+  /// so every card with a nested map was reported as changed and repeated
+  /// policies were never idempotent.
+  static bool _deepEquals(Object? x, Object? y) {
+    if (x is Map && y is Map) {
+      if (x.length != y.length) return false;
+      for (final key in x.keys) {
+        if (!y.containsKey(key) || !_deepEquals(x[key], y[key])) return false;
+      }
+      return true;
     }
-    return true;
+    if (x is List && y is List) {
+      if (x.length != y.length) return false;
+      for (var i = 0; i < x.length; i++) {
+        if (!_deepEquals(x[i], y[i])) return false;
+      }
+      return true;
+    }
+    if (x is num && y is num) return x == y;
+    return x == y;
   }
+
 }

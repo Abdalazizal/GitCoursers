@@ -32,8 +32,15 @@ class HomeHub {
     final input = raw ?? const <String, dynamic>{};
     final exactGoal = input['dailyGoalSeconds'];
     final goal = input['dailyGoalMinutes'];
-    final goalSeconds = exactGoal is int && exactGoal >= 600 && exactGoal <= 28800
-        ? exactGoal : (goal is int && goal >= 10 && goal <= 480 ? goal * 60 : 3600);
+    final validExact = exactGoal is int && exactGoal >= 600 && exactGoal <= 28800;
+    final validMinutes = goal is int && goal >= 10 && goal <= 480;
+    // Seconds are canonical, but a minute-precision editor that changes only
+    // dailyGoalMinutes leaves the pair inconsistent: that minutes value is the
+    // newer user intent and must not be silently discarded.
+    final goalSeconds = validExact &&
+            !(validMinutes && goal != StudyDuration.roundedMinutes(exactGoal))
+        ? exactGoal
+        : (validMinutes ? goal * 60 : 3600);
     final rawShortcuts = input['shortcuts'];
     final values = rawShortcuts is List
         ? rawShortcuts.whereType<String>().toList()

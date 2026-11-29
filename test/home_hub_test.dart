@@ -24,6 +24,7 @@ void main() {
     expect(HomeHub.dailyStats(tasks, today), {
       'total': 2, 'completed': 1, 'remaining': 1,
       'plannedMinutes': 65, 'completedMinutes': 20,
+      'plannedSeconds': 3900, 'completedSeconds': 1200,
     });
   });
 
@@ -58,7 +59,10 @@ void main() {
     expect(result.last, containsPair('done', false));
     expect(() => HomeHub.createQuickTask(tasks, 'x', today, 30, id: 'a'), throwsFormatException);
     expect(() => HomeHub.createQuickTask(tasks, '', today, 30, id: 'other'), throwsFormatException);
-    expect(() => HomeHub.createQuickTask(tasks, 'x', today, 1, id: 'other'), throwsFormatException);
+    // V4.45: one minute is a valid duration; zero and >480 are not.
+    expect(HomeHub.createQuickTask(tasks, 'x', today, 1, id: 'one').last, containsPair('minutes', 1));
+    expect(() => HomeHub.createQuickTask(tasks, 'x', today, 0, id: 'other'), throwsFormatException);
+    expect(() => HomeHub.createQuickTask(tasks, 'x', today, 481, id: 'other'), throwsFormatException);
   });
 
   test('settings normalize goal and shortcuts without duplicate keys', () {

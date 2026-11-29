@@ -30,8 +30,12 @@ void main() {
     expect(StudyPlan.validate([row, row]), isNotEmpty);
   });
   test('rejects out-of-range minutes, empty node ids and non-boolean done flags', () {
-    final row = StudyPlan.generate(nodes, [], start: DateTime(2026, 11, 13)).first;
-    // Bounds are 1..480 minutes inclusive, including sub-minute tasks via durationSeconds.
+    final generated = StudyPlan.generate(nodes, [], start: DateTime(2026, 11, 13)).first;
+    // Legacy minute-only rows: bounds are 1..480 minutes inclusive. Generated
+    // rows also carry durationSeconds, which must agree with minutes.
+    final row = {...generated}..remove('durationSeconds');
+    expect(StudyPlan.validate([{...generated, 'minutes': 0}]),
+        ['مدة غير صالحة', 'مدة الثواني غير صالحة']);
     expect(StudyPlan.validate([{...row, 'minutes': 0}]), ['مدة غير صالحة']);
     expect(StudyPlan.validate([{...row, 'minutes': 481}]), ['مدة غير صالحة']);
     expect(StudyPlan.validate([{...row, 'minutes': 5}]), isEmpty);

@@ -11,7 +11,8 @@ void main() {
       '8': {'start': 1, 'end': 5},
     });
     expect(windows.keys.toList(), ['1']);
-    expect((windows['1'] as Map)['start'], 495);
+    // Canonical form since multi-period days: {'periods': [{start, end}]}.
+    expect(windows['1'], {'periods': [{'start': 495, 'end': 645}]});
     expect(HomeHub.normalizeSettings({'recommendationWeekdayWindows': windows})['recommendationWeekdayWindows'], windows);
   });
 

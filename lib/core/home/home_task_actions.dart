@@ -1,5 +1,6 @@
 import '../learning/study_plan.dart';
 import '../learning/study_duration.dart';
+import '../learning/day_plan_schedule.dart';
 import 'home_hub.dart';
 
 /// Pure edits of existing study-plan records. Never changes an ID or marks a
@@ -46,8 +47,9 @@ class HomeTaskActions {
     if (original['done'] == true) throw const FormatException('Only an unfinished task can be postponed');
     final edited = tasks.map((e) => Map<String, dynamic>.from(e)).toList();
     edited[index] = {...original, 'date': targetDay,
-      if (original['startAt'] != null) 'startAt':
-        DateTime(to.year, to.month, to.day, to.hour, to.minute).toIso8601String(),
+      // Canonical local 'YYYY-MM-DDTHH:MM:00' form required by StudyPlan.
+      // toIso8601String() appends milliseconds and was always rejected.
+      if (original['startAt'] != null) 'startAt': DayPlanSchedule.encode(to),
       'postponedFrom': original['postponedFrom'] ?? original['date'],
       'postponeReason': cause};
     final issues = StudyPlan.validate(edited);

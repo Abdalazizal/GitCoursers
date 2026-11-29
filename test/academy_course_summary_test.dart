@@ -12,7 +12,7 @@ void main() {
 
   test('the sample course counts two units, six lessons, 180 minutes and full outcome coverage', () {
     final s = AcademyCourse.summary(course, nodes);
-    expect(s, {'units': 2, 'lessons': 6, 'minutes': 180, 'withOutcome': 6});
+    expect(s, {'units': 2, 'lessons': 6, 'minutes': 180, 'seconds': 10800, 'withOutcome': 6});
     expect(AcademyCourse.outcomePercent(s), 100);
     expect(AcademyCourse.readinessIssues(course, nodes), isEmpty);
   });
@@ -34,7 +34,7 @@ void main() {
         n['id'] == 'seed_program_basics_lesson_3' ? {...n, 'archived': true} : n,
     ];
     expect(AcademyCourse.summary(course, archived),
-        {'units': 2, 'lessons': 5, 'minutes': 150, 'withOutcome': 5});
+        {'units': 2, 'lessons': 5, 'minutes': 150, 'seconds': 9000, 'withOutcome': 5});
     expect(AcademyCourse.readinessIssues(course, archived), isEmpty);
   });
 

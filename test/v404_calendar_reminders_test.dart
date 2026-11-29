@@ -23,9 +23,13 @@ void main() {
   });
 
   test('Reject duplicate, unsupported, and excessive reminder selections', () {
-    expect(AcademicCalendar.validate([event(reminders: [15, 15])]), isNotEmpty);
-    expect(AcademicCalendar.validate([event(reminders: [7])]), isNotEmpty);
-    expect(AcademicCalendar.validate([event(reminders: [0, 5, 15, 60])]), isNotEmpty);
+    // create() validates up front, so invalid lists are injected into a
+    // valid record to exercise validate(), and create() must refuse them.
+    Map<String, dynamic> withReminders(List<int> r) => {...event(), 'reminderMinutes': r};
+    for (final bad in const [[15, 15], [7], [0, 5, 15, 60]]) {
+      expect(AcademicCalendar.validate([withReminders(bad)]), isNotEmpty, reason: '$bad');
+      expect(() => event(reminders: bad), throwsFormatException, reason: '$bad');
+    }
     expect(AcademicCalendar.validate([event(reminders: [])]), isEmpty);
   });
 

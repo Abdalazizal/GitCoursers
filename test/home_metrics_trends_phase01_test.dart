@@ -26,7 +26,7 @@ void main() {
     final math = HomeMetricsTrends.window(tasks:tasks, assessments:tests,
       now:now, days:30, subject:'الرياضيات');
     expect(math['selfAssessments'], 1);
-    expect(math['due'], 3);
+    expect(math['due'], 4); // a, b, c and d fall inside 16 Oct – 14 Nov
     expect(() => HomeMetricsTrends.window(tasks:tasks, assessments:tests,
       now:now, days:31), throwsFormatException);
   });

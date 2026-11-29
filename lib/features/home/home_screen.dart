@@ -67,6 +67,7 @@ import '../learning/learning_graph_screen.dart';
 import '../workspace/study_workspace.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import '../../app/design_tokens.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/horizon_motion_surface.dart';

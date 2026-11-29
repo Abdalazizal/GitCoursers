@@ -23,7 +23,9 @@ void main() {
       AcademyCurriculum.create(id:'program', type:'program', title:'برنامج', parentId:'track'),
       AcademyCurriculum.create(id:'course', type:'course', title:'دورة', parentId:'program'),
       AcademyCurriculum.create(id:'unit', type:'unit', title:'وحدة', parentId:'course'),
-      AcademyCurriculum.create(id:'lesson', type:'lesson', title:'درس', parentId:'unit'),
+      // A published lesson must state content and a learning outcome.
+      AcademyCurriculum.create(id:'lesson', type:'lesson', title:'درس', parentId:'unit',
+        body:'محتوى الدرس', outcome:'يشرح الطالب المفهوم'),
     ];
     for (final node in nodes) { node['status'] = 'published'; }
     await store.writeRecords(AcademyCurriculum.nodesKey, nodes);

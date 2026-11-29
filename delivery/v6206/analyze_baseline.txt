@@ -1,0 +1,9 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Analyzing GitCoursers...                                        
+
+  error • Undefined name 'ScrollCacheExtent'. Try correcting the name to one that is defined, or defining the name • lib/features/home/home_screen.dart:1077:32 • undefined_identifier
+
+1 issue found. (ran in 35.1s)

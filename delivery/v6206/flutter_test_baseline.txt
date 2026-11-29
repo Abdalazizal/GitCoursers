@@ -1,0 +1,2231 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
++79 -1: /home/user/GitCoursers/test/v573_enterprise_studio_test.dart: bulk policies are idempotent and handle unknown commands [E]
+  Expected: <0>
+    Actual: <2>
+  readability
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/v573_enterprise_studio_test.dart 183:7         main.<fn>
+  
++79 -2: /home/user/GitCoursers/test/v573_enterprise_studio_test.dart: requirements index remains unapproved with auditable scope [E]
+  Expected: 'V5.76'
+    Actual: 'V5.77'
+     Which: is different.
+            Expected: V5.76
+              Actual: V5.77
+                          ^
+             Differ at offset 4
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/v573_enterprise_studio_test.dart 191:5         main.<fn>
+  
++124 -2: /home/user/GitCoursers/test/lesson_reading_widget_test.dart: reader stores a sourced note and checkpoint without awarding progress; withdrawal hides content
+
+Warning: A call to tap() with finder "Found 1 widget with text "حفظ موضع التوقف": [
+  Text("حفظ موضع التوقف", dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(167.0, 616.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+Indeed, Offset(167.0, 616.0) is outside the bounds of the root of the render tree, Size(800.0, 600.0).
+The finder corresponds to this RenderBox: RenderParagraph#f615a relayoutBoundary=up19
+The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#bed37(_ReusableRenderView#6d67e), HitTestEntry<HitTestTarget>#1386d(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/user/GitCoursers/test/lesson_reading_widget_test.dart:44:20)
+#4      AutomatedTestWidgetsFlutterBinding.runAsync.<anonymous closure> (package:flutter_test/src/binding.dart:2308:17)
+#5      _rootRun (dart:async/zone_root.dart:35:13)
+#6      _CustomZone.run (dart:async/zone.dart:810:35)
+#7      AutomatedTestWidgetsFlutterBinding.runAsync (package:flutter_test/src/binding.dart:2304:26)
+#8      WidgetTester.runAsync (package:flutter_test/src/widget_tester.dart:838:17)
+#9      main.<anonymous closure> (file:///home/user/GitCoursers/test/lesson_reading_widget_test.dart:43:18)
+<asynchronous suspension>
+#10     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+#12     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
++133 -2: /home/user/GitCoursers/test/lesson_reading_widget_test.dart: reader stores a sourced note and checkpoint without awarding progress; withdrawal hides content
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      List.single (dart:core-patch/growable_array.dart:362:22)
+#1      main.<anonymous closure> (file:///home/user/GitCoursers/test/lesson_reading_widget_test.dart:48:49)
+<asynchronous suspension>
+#2      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  reader stores a sourced note and checkpoint without awarding progress; withdrawal hides content
+════════════════════════════════════════════════════════════════════════════════════════════════════
++133 -3: /home/user/GitCoursers/test/lesson_reading_widget_test.dart: reader stores a sourced note and checkpoint without awarding progress; withdrawal hides content [E]
+  Test failed. See exception logs above.
+  The test description was: reader stores a sourced note and checkpoint without awarding progress; withdrawal hides content
+  
++163 -3: /home/user/GitCoursers/test/v434_unified_navigation_regression_test.dart: new task editor remains usable in a compact viewport
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: FlutterError:<A RenderFlex overflowed by 112 pixels on the right.>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/v434_unified_navigation_regression_test.dart:58:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/v434_unified_navigation_regression_test.dart line 58
+The test description was:
+  new task editor remains usable in a compact viewport
+════════════════════════════════════════════════════════════════════════════════════════════════════
++163 -4: /home/user/GitCoursers/test/v434_unified_navigation_regression_test.dart: new task editor remains usable in a compact viewport [E]
+  Test failed. See exception logs above.
+  The test description was: new task editor remains usable in a compact viewport
+  
++192 -5: /home/user/GitCoursers/test/dashboard_settings_test.dart: name is trimmed and an unknown mode falls back to normal [E]
+  Expected: [
+              {
+                'name': 'أ',
+                'mode': 'morning',
+                'phonePreview': false,
+                'weakThreshold': 60,
+                'chartType': 'bars',
+                'dayBudgetMinutes': 180,
+                'maxTasksPerDay': 10,
+                'focusMinutes': 25,
+                'breakMinutes': 5,
+                'lockLayout': false,
+                'showGoals': false,
+                'studyStartHour': 8,
+                'studyEndHour': 22
+              }
+            ]
+    Actual: [
+              {
+                'name': 'أ',
+                'mode': 'morning',
+                'phonePreview': false,
+                'weakThreshold': 60,
+                'chartType': 'bars',
+                'dayBudgetMinutes': 180,
+                'maxTasksPerDay': 10,
+                'focusMinutes': 25,
+                'breakMinutes': 5,
+                'dayBudgetSeconds': 10800,
+                'focusSeconds': 1500,
+                'breakSeconds': 300,
+                'lockLayout': false,
+                'showGoals': false,
+                'studyStartHour': 8,
+                'studyEndHour': 22
+              }
+            ]
+     Which: at location [0] is {
+              'name': 'أ',
+              'mode': 'morning',
+              'phonePreview': false,
+              'weakThreshold': 60,
+              'chartType': 'bars',
+              'dayBudgetMinutes': 180,
+              'maxTasksPerDay': 10,
+              'focusMinutes': 25,
+              'breakMinutes': 5,
+              'dayBudgetSeconds': 10800,
+              'focusSeconds': 1500,
+              'breakSeconds': 300,
+              'lockLayout': false,
+              'showGoals': false,
+              'studyStartHour': 8,
+              'studyEndHour': 22
+            } which has different length and has extra map key 'dayBudgetSeconds'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/dashboard_settings_test.dart 16:5              main.<fn>
+  
++194 -5: /home/user/GitCoursers/test/horizon_motion_list_test.dart: master switch off shows the row with no animation wrapper
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TypeWidgetFinder:<Found 5 widgets with type "FadeTransition": [
+            FadeTransition(opacity: kAlwaysCompleteAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.75))➩Tween<double>(0.0 → 1.0)➩1.0, renderObject: RenderAnimatedOpacity#8a387),
+            FadeTransition(opacity: AnimationController#6bf5b(⏭ 1.000; paused; for
+MaterialPageRoute<dynamic>(/))➩ProxyAnimation➪ReverseAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.25))➩Tween<double>(1.0 → 0.0)➩1.0, renderObject: RenderAnimatedOpacity#592cc),
+            FadeTransition(opacity: kAlwaysCompleteAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.75))➩Tween<double>(0.0 → 1.0)➩1.0, renderObject: RenderAnimatedOpacity#7df8b),
+            FadeTransition(opacity:
+kAlwaysDismissedAnimation➩ProxyAnimation➩ProxyAnimation➪ReverseAnimation➪ReverseAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.25))➩Tween<double>(1.0 → 0.0)➩1.0, renderObject: RenderAnimatedOpacity#b13be),
+            FadeTransition(opacity: AlwaysStoppedAnimation<double>#de30f(▶ 1.0; paused),
+renderObject: RenderAnimatedOpacity#0ceee relayoutBoundary=up1),
+          ]>
+   Which: means some were found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/horizon_motion_list_test.dart:14:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/horizon_motion_list_test.dart line 14
+The test description was:
+  master switch off shows the row with no animation wrapper
+════════════════════════════════════════════════════════════════════════════════════════════════════
++194 -6: /home/user/GitCoursers/test/horizon_motion_list_test.dart: master switch off shows the row with no animation wrapper [E]
+  Test failed. See exception logs above.
+  The test description was: master switch off shows the row with no animation wrapper
+  
++197 -6: /home/user/GitCoursers/test/horizon_motion_list_test.dart: system reduced motion shows the row at once
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TypeWidgetFinder:<Found 5 widgets with type "FadeTransition": [
+            FadeTransition(opacity: kAlwaysCompleteAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.75))➩Tween<double>(0.0 → 1.0)➩1.0, renderObject: RenderAnimatedOpacity#35d1b),
+            FadeTransition(opacity: AnimationController#0b497(⏭ 1.000; paused; for
+MaterialPageRoute<dynamic>(/))➩ProxyAnimation➪ReverseAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.25))➩Tween<double>(1.0 → 0.0)➩1.0, renderObject: RenderAnimatedOpacity#0a56b),
+            FadeTransition(opacity: kAlwaysCompleteAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.75))➩Tween<double>(0.0 → 1.0)➩1.0, renderObject: RenderAnimatedOpacity#2f97d),
+            FadeTransition(opacity:
+kAlwaysDismissedAnimation➩ProxyAnimation➩ProxyAnimation➪ReverseAnimation➪ReverseAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.25))➩Tween<double>(1.0 → 0.0)➩1.0, renderObject: RenderAnimatedOpacity#d998e),
+            FadeTransition(opacity: AlwaysStoppedAnimation<double>#de30f(▶ 1.0; paused),
+renderObject: RenderAnimatedOpacity#fe511 relayoutBoundary=up1),
+          ]>
+   Which: means some were found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/horizon_motion_list_test.dart:33:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/horizon_motion_list_test.dart line 33
+The test description was:
+  system reduced motion shows the row at once
+════════════════════════════════════════════════════════════════════════════════════════════════════
++197 -7: /home/user/GitCoursers/test/horizon_motion_list_test.dart: system reduced motion shows the row at once [E]
+  Test failed. See exception logs above.
+  The test description was: system reduced motion shows the row at once
+  
++197 -7: /home/user/GitCoursers/test/horizon_motion_list_test.dart: app-wide scope drives every wrapped list, and off removes the reveal
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TypeWidgetFinder:<Found 7 widgets with type "FadeTransition": [
+            FadeTransition(opacity: kAlwaysCompleteAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.75))➩Tween<double>(0.0 → 1.0)➩1.0, renderObject: RenderAnimatedOpacity#88ee0),
+            FadeTransition(opacity: AnimationController#33fbc(⏭ 1.000; paused; for
+MaterialPageRoute<dynamic>(/))➩ProxyAnimation➪ReverseAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.25))➩Tween<double>(1.0 → 0.0)➩1.0, renderObject: RenderAnimatedOpacity#4bf62),
+            FadeTransition(opacity: kAlwaysCompleteAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.75))➩Tween<double>(0.0 → 1.0)➩1.0, renderObject: RenderAnimatedOpacity#e2d54),
+            FadeTransition(opacity:
+kAlwaysDismissedAnimation➩ProxyAnimation➩ProxyAnimation➪ReverseAnimation➪ReverseAnimation➩ProxyAnimation➩CurveTween(curve:
+Interval(0.0⋯0.25))➩Tween<double>(1.0 → 0.0)➩1.0, renderObject: RenderAnimatedOpacity#78292),
+            FadeTransition(opacity: AlwaysStoppedAnimation<double>#de30f(▶ 1.0; paused),
+renderObject: RenderAnimatedOpacity#df2a4 relayoutBoundary=up5),
+            FadeTransition(opacity: AlwaysStoppedAnimation<double>#de30f(▶ 1.0; paused),
+renderObject: RenderAnimatedOpacity#b67ec relayoutBoundary=up5),
+            FadeTransition(opacity: AlwaysStoppedAnimation<double>#de30f(▶ 1.0; paused),
+renderObject: RenderAnimatedOpacity#a912e relayoutBoundary=up5),
+          ]>
+   Which: means some were found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/horizon_motion_list_test.dart:44:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/horizon_motion_list_test.dart line 44
+The test description was:
+  app-wide scope drives every wrapped list, and off removes the reveal
+════════════════════════════════════════════════════════════════════════════════════════════════════
++197 -8: /home/user/GitCoursers/test/horizon_motion_list_test.dart: app-wide scope drives every wrapped list, and off removes the reveal [E]
+  Test failed. See exception logs above.
+  The test description was: app-wide scope drives every wrapped list, and off removes the reveal
+  
++210 -8: /home/user/GitCoursers/test/horizon_motion_list_test.dart: reorderable rows keep their keys and reveal once
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 2 widgets with key [<'x'>]: [
+            HorizonStaggerIn-[<'x'>](dependencies: [MediaQuery, MotionScope], state:
+_HorizonStaggerInState#7470f(ticker inactive)),
+            ListTile-[<'x'>](dependencies: [Directionality, InheritedCupertinoTheme,
+_InheritedTheme, _LocalizationsScope-[GlobalKey#ccf06]]),
+          ]>
+   Which: is too many
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/horizon_motion_list_test.dart:81:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/horizon_motion_list_test.dart line 81
+The test description was:
+  reorderable rows keep their keys and reveal once
+════════════════════════════════════════════════════════════════════════════════════════════════════
++210 -9: /home/user/GitCoursers/test/horizon_motion_list_test.dart: reorderable rows keep their keys and reveal once [E]
+  Test failed. See exception logs above.
+  The test description was: reorderable rows keep their keys and reveal once
+  
++243 -10: /home/user/GitCoursers/test/academy_course_test.dart: a copy is a new draft with new IDs and keeps only internal links [E]
+  FormatException: ارتباط أب غير صالح: P (يلزم track أو بديل مصرح)
+  package:smart_horizons_academy/core/academy/academy_course.dart 65:28  AcademyCourse.copyCourse
+  test/academy_course_test.dart 28:34                                    main.<fn>
+  
++243 -11: /home/user/GitCoursers/test/academy_course_test.dart: the original course is left unchanged by copying [E]
+  FormatException: ارتباط أب غير صالح: P (يلزم track أو بديل مصرح)
+  package:smart_horizons_academy/core/academy/academy_course.dart 65:28  AcademyCourse.copyCourse
+  test/academy_course_test.dart 43:34                                    main.<fn>
+  
++293 -11: /home/user/GitCoursers/test/v420_calendar_shortcuts_and_task_editor_test.dart: Shared task editor validates numeric duration
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "أدخل مدة بين 5 و480 دقيقة": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/v420_calendar_shortcuts_and_task_editor_test.dart:37:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/v420_calendar_shortcuts_and_task_editor_test.dart line 37
+The test description was:
+  Shared task editor validates numeric duration
+════════════════════════════════════════════════════════════════════════════════════════════════════
++293 -12: /home/user/GitCoursers/test/v420_calendar_shortcuts_and_task_editor_test.dart: Shared task editor validates numeric duration [E]
+  Test failed. See exception logs above.
+  The test description was: Shared task editor validates numeric duration
+  
++328 -13: /home/user/GitCoursers/test/home_hub_test.dart: daily tasks and planned-minute summary ignore invalid records [E]
+  Expected: {
+              'total': 2,
+              'completed': 1,
+              'remaining': 1,
+              'plannedMinutes': 65,
+              'completedMinutes': 20
+            }
+    Actual: {
+              'total': 2,
+              'completed': 1,
+              'remaining': 1,
+              'plannedMinutes': 65,
+              'completedMinutes': 20,
+              'plannedSeconds': 3900,
+              'completedSeconds': 1200
+            }
+     Which: has different length and has extra map key 'plannedSeconds'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/home_hub_test.dart 24:5                        main.<fn>
+  
++331 -14: /home/user/GitCoursers/test/home_hub_test.dart: quick task has valid study plan schema and rejects duplicates [E]
+  Expected: throws <Instance of 'FormatException'>
+    Actual: <Closure: () => List<Map<String, dynamic>>>
+     Which: returned [
+                       {
+                         'id': 'a',
+                         'nodeId': 'n1',
+                         'title': 'أقدم',
+                         'date': '2026-11-10',
+                         'minutes': 30,
+                         'done': false
+                       },
+                       {
+                         'id': 'b',
+                         'nodeId': 'n2',
+                         'title': 'اليوم',
+                         'date': '2026-11-13',
+                         'minutes': 45,
+                         'done': false
+                       },
+                       {
+                         'id': 'c',
+                         'nodeId': 'n3',
+                         'title': 'مكتملة',
+                         'date': '2026-11-13',
+                         'minutes': 20,
+                         'done': true,
+                         'completedAt': '2026-11-13T12:00:00'
+                       },
+                       {
+                         'id': 'd',
+                         'nodeId': 'n4',
+                         'title': 'لاحقة',
+                         'date': '2026-11-14',
+                         'minutes': 60,
+                         'done': false
+                       },
+                       {
+                         'id': 'bad',
+                         'nodeId': 'n5',
+                         'title': 'تاريخ غير صالح',
+                         'date': '2026-02-30',
+                         'minutes': 10,
+                         'done': false
+                       },
+                       {
+                         'id': 'other',
+                         'nodeId': 'manual:other',
+                         'title': 'x',
+                         'date': '2026-11-13',
+                         'minutes': 1,
+                         'durationSeconds': 60,
+                         'done': false,
+                         'source': 'home_quick_task'
+                       }
+                     ]
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/home_hub_test.dart 61:5                        main.<fn>
+  
++347 -15: /home/user/GitCoursers/test/v572_enterprise_studio_test.dart: requirements catalog is explicit and never approves untested code [E]
+  Expected: <30>
+    Actual: <56>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/v572_enterprise_studio_test.dart 165:5         main.<fn>
+  
++352 -16: /home/user/GitCoursers/test/home_plan_coordinator_test.dart: invalid plan duration is refused before any write [E]
+  Expected: throws <Instance of 'FormatException'>
+    Actual: <Instance of 'Future<HomePlanResult>'>
+     Which: emitted <Instance of 'HomePlanResult'>
+  
+  package:matcher                                    expectLater
+  package:flutter_test/src/widget_tester.dart 507:8  expectLater
+  test/home_plan_coordinator_test.dart 126:11        main.<fn>
+  
++372 -17: /home/user/GitCoursers/test/academy_track_test.dart: summary counts active units, lessons and skills and sums lesson minutes only [E]
+  Expected: {'units': 1, 'lessons': 2, 'skills': 1, 'minutes': 75}
+    Actual: {'units': 1, 'lessons': 2, 'skills': 1, 'minutes': 75, 'seconds': 4500}
+     Which: has different length and has extra map key 'seconds'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/academy_track_test.dart 23:5                   main.<fn>
+  
++404 -18: /home/user/GitCoursers/test/learning_hall_v662_test.dart: PDF annotations are source bound and fail on duplicates [E]
+  Expected: throws <Instance of 'FormatException'>
+    Actual: <Closure: () => List<Map<String, dynamic>>>
+     Which: returned [
+                       {
+                         'id': '96dc6b999cef04d8eec392a31e442dadb1fc0a5522ed6b4051559c880f1ab091',
+                         'lessonId': 'l1',
+                         'digest': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+                         'fileName': 'book.pdf',
+                         'sourceVersion': '2026-11-22T00:00:00.000Z',
+                         'pageIndex': 0,
+                         'pageCount': 0,
+                         'bookmarks': [],
+                         'notes': [],
+                         'updatedAt': '2026-11-22T00:00:00.000Z'
+                       }
+                     ]
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/learning_hall_v662_test.dart 34:5              main.<fn>
+  
++406 -18: /home/user/GitCoursers/test/v516_progress_large_data_benchmark_test.dart: 10k lessons: analyze and audit real generated reference data
+V5.16 10000 lessons: analyze=60ms audit=23ms
++414 -19: /home/user/GitCoursers/test/curriculum_publication_v374_test.dart: publishes an approved lesson with parent, source and outcome [E]
+  Expected: empty
+    Actual: ['حدد علامة الإتقان للدرس (1–100) قبل النشر']
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/curriculum_publication_v374_test.dart 31:5     main.<fn>
+  
++456 -19: /home/user/GitCoursers/test/android_pdf_reader_v379_widget_test.dart: renders pages, disables invalid navigation and closes the native session
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following _TypeError was thrown running a test:
+type 'RawTooltip' is not a subtype of type 'IconButton' in type cast
+
+When the exception was thrown, this was the stack:
+#0      WidgetController.widget (package:flutter_test/src/controller.dart:828:44)
+#1      main.<anonymous closure> (file:///home/user/GitCoursers/test/android_pdf_reader_v379_widget_test.dart:38:25)
+<asynchronous suspension>
+#2      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  renders pages, disables invalid navigation and closes the native session
+════════════════════════════════════════════════════════════════════════════════════════════════════
++456 -20: /home/user/GitCoursers/test/android_pdf_reader_v379_widget_test.dart: renders pages, disables invalid navigation and closes the native session [E]
+  Test failed. See exception logs above.
+  The test description was: renders pages, disables invalid navigation and closes the native session
+  
++460 -20: /home/user/GitCoursers/test/v521_day_plan_focus_reconciliation_test.dart: large data set reconciliation is deterministic
+V5.21 reconciliation 10k tasks + 10k sessions: 294 ms
++499 -20: /home/user/GitCoursers/test/v6204_enterprise_shell_test.dart: large select filters and returns the selected actual value
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+The finder "Found 2 widgets with text "قسم 23": [
+  EditableText-[LabeledGlobalKey<EditableTextState>#ff6e9](controller:
+TextEditingController#133c4(TextEditingValue(text: ┤قسم 23├, selection:
+TextSelection.collapsed(offset: 6, affinity: TextAffinity.downstream, isDirectional: false),
+composing: TextRange(start: -1, end: -1))), focusNode: FocusNode#fe224([PRIMARY FOCUS]),
+autocorrect: true, debugLabel: ((englishLike bodyLarge 2021).merge((blackMountainView
+bodyLarge).apply)).merge(unknown), inherit: false, color: Color(alpha: 1.0000, red: 0.1137, green:
+0.1059, blue: 0.1255, colorSpace: ColorSpace.sRGB), family: Roboto, size: 16.0, weight: 400,
+letterSpacing: 0.5, baseline: alphabetic, height: 1.5x, leadingDistribution: even, decoration:
+Color(alpha: 1.0000, red: 0.1137, green: 0.1059, blue: 0.1255, colorSpace: ColorSpace.sRGB)
+TextDecoration.none, textAlign: start, autofocus: true, keyboardType: TextInputType(name:
+TextInputType.text, signed: null, decimal: null), autofillHints: [], spellCheckConfiguration:
+SpellCheckConfiguration(disabled, service: null, text style: null, toolbar builder: null),
+dependencies: [Directionality, MediaQuery, _EffectiveTickerMode, _FocusInheritedScope, _ViewScope],
+state: EditableTextState#85d9a(tickers: tracking 1 ticker)),
+  Text("قسم 23", dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" (used in a call to "tap()") ambiguously found multiple matching widgets. The "tap()" method needs
+a single target.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2100:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///home/user/GitCoursers/test/v6204_enterprise_shell_test.dart:70:18)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  large select filters and returns the selected actual value
+════════════════════════════════════════════════════════════════════════════════════════════════════
++499 -21: /home/user/GitCoursers/test/v6204_enterprise_shell_test.dart: large select filters and returns the selected actual value [E]
+  Test failed. See exception logs above.
+  The test description was: large select filters and returns the selected actual value
+  
++617 -22: /home/user/GitCoursers/test/today_agenda_edges_test.dart: duration bounds are 5 to 480 minutes inclusive [E]
+  Expected: ['خمس', 'ثمانمئة']
+    Actual: ['أربع', 'خمس', 'ثمانمئة']
+     Which: at location [0] is 'أربع' instead of 'خمس'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/today_agenda_edges_test.dart 30:5              main.<fn>
+  
++696 -22: /home/user/GitCoursers/test/v397_visual_navigation_regression_test.dart: academy hero shows live section count and does not overflow
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: FlutterError:<A RenderFlex overflowed by 27 pixels on the right.>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/v397_visual_navigation_regression_test.dart:83:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/v397_visual_navigation_regression_test.dart line 83
+The test description was:
+  academy hero shows live section count and does not overflow
+════════════════════════════════════════════════════════════════════════════════════════════════════
++696 -23: /home/user/GitCoursers/test/v397_visual_navigation_regression_test.dart: academy hero shows live section count and does not overflow [E]
+  Test failed. See exception logs above.
+  The test description was: academy hero shows live section count and does not overflow
+  
++737 -24: /home/user/GitCoursers/test/v571_studio_enterprise_batch_test.dart: requirements remain unapproved until runtime evidence exists [E]
+  Expected: 'V5.76'
+    Actual: 'V5.77'
+     Which: is different.
+            Expected: V5.76
+              Actual: V5.77
+                          ^
+             Differ at offset 4
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/v571_studio_enterprise_batch_test.dart 164:5   main.<fn>
+  
++745 -25: /home/user/GitCoursers/test/v595_verified_analytics_contract_test.dart: rejects stale, partial, and disclosed small cohort [E]
+  type '_Map<String, int>' is not a subtype of type 'String?' of 'value'
+  dart:_compact_hash                                     _LinkedHashMapMixin.[]=
+  test/v595_verified_analytics_contract_test.dart 41:47  main.<fn>
+  
++745 -25: /home/user/GitCoursers/test/v618_scroll_and_catalog_widget_test.dart: large expanded catalogue keeps offscreen children lazy
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a ColoredBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this ColoredBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate ColoredBox.
+
+ListTile:
+  ListTile(dense: true, visualDensity: VisualDensity#e0ee2(h: -2.0, v: -2.0)(horizontal: -2.0, vertical: -2.0), shape: RoundedRectangleBorder(BorderSide(width: 0.0, style: none), BorderRadius.circular(12.0)), contentPadding: EdgeInsetsDirectional(12.0, 0.0, 8.0, 0.0), onTap: Closure: () => void)
+ColoredBox:
+  ColoredBox(color: Color(alpha: 1.0000, red: 0.8824, green: 0.9294, blue: 0.9647, colorSpace: ColorSpace.sRGB))
+════════════════════════════════════════════════════════════════════════════════════════════════════
++747 -26: /home/user/GitCoursers/test/academy_units_test.dart: a moved unit keeps its position and its lessons links [E]
+  FormatException: ارتباط أب غير صالح: P (يلزم track أو بديل مصرح)
+  unparsed                            #0      AcademyTree.move ()
+  test/academy_units_test.dart 51:31  main.<fn>
+  
++836 -26: /home/user/GitCoursers/test/v416_dashboard_settings_studio_test.dart: daily budget can be entered directly and saved
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.state (package:flutter_test/src/controller.dart:932:42)
+#2      WidgetTester.showKeyboard.<anonymous closure> (package:flutter_test/src/widget_tester.dart:1125:42)
+#5      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#6      WidgetTester.showKeyboard (package:flutter_test/src/widget_tester.dart:1124:27)
+#7      WidgetTester.enterText.<anonymous closure> (package:flutter_test/src/widget_tester.dart:1160:13)
+#10     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#11     WidgetTester.enterText (package:flutter_test/src/widget_tester.dart:1159:27)
+#12     main.<anonymous closure> (file:///home/user/GitCoursers/test/v416_dashboard_settings_studio_test.dart:23:18)
+<asynchronous suspension>
+#13     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#14     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+The test description was:
+  daily budget can be entered directly and saved
+════════════════════════════════════════════════════════════════════════════════════════════════════
++836 -27: /home/user/GitCoursers/test/v416_dashboard_settings_studio_test.dart: daily budget can be entered directly and saved [E]
+  Test failed. See exception logs above.
+  The test description was: daily budget can be entered directly and saved
+  
++839 -27: /home/user/GitCoursers/test/v416_dashboard_settings_studio_test.dart: saving refuses an invalid budget
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.state (package:flutter_test/src/controller.dart:932:42)
+#2      WidgetTester.showKeyboard.<anonymous closure> (package:flutter_test/src/widget_tester.dart:1125:42)
+#5      TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#6      WidgetTester.showKeyboard (package:flutter_test/src/widget_tester.dart:1124:27)
+#7      WidgetTester.enterText.<anonymous closure> (package:flutter_test/src/widget_tester.dart:1160:13)
+#10     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#11     WidgetTester.enterText (package:flutter_test/src/widget_tester.dart:1159:27)
+#12     main.<anonymous closure> (file:///home/user/GitCoursers/test/v416_dashboard_settings_studio_test.dart:37:18)
+<asynchronous suspension>
+#13     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#14     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+The test description was:
+  saving refuses an invalid budget
+════════════════════════════════════════════════════════════════════════════════════════════════════
++839 -28: /home/user/GitCoursers/test/v416_dashboard_settings_studio_test.dart: saving refuses an invalid budget [E]
+  Test failed. See exception logs above.
+  The test description was: saving refuses an invalid budget
+  
++868 -29: /home/user/GitCoursers/test/v552_card_color_channels_test.dart: contrast calculation and gradient orientation are deterministic [E]
+  Expected: MaterialColor:<MaterialColor(primary value: Color(alpha: 1.0000, red: 0.1294, green: 0.5882, blue: 0.9529, colorSpace: ColorSpace.sRGB))>
+    Actual: Color:<Color(alpha: 1.0000, red: 0.1294, green: 0.5882, blue: 0.9529, colorSpace: ColorSpace.sRGB)>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/v552_card_color_channels_test.dart 43:5        main.<fn>
+  
++886 -30: /home/user/GitCoursers/test/v534_activity_hive_undo_calendar_test.dart: completion and safe undo are persisted with calendar and journal [E]
+  Bad state: تغيرت الخطة أو التقويم في شاشة أخرى. حدّث الصفحة أولاً.
+  package:smart_horizons_academy/core/home/home_plan_coordinator.dart 36:7  HomePlanCoordinator.commit
+  test/v534_activity_hive_undo_calendar_test.dart 41:31                     main.<fn>
+  
++904 -30: /home/user/GitCoursers/test/v412_studio_extended_controls_test.dart: studio exposes performance and tooltip controls
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "الحركة وسرعة الاستجابة": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/v412_studio_extended_controls_test.dart:29:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/v412_studio_extended_controls_test.dart line 29
+The test description was:
+  studio exposes performance and tooltip controls
+════════════════════════════════════════════════════════════════════════════════════════════════════
++904 -31: /home/user/GitCoursers/test/v412_studio_extended_controls_test.dart: studio exposes performance and tooltip controls [E]
+  Test failed. See exception logs above.
+  The test description was: studio exposes performance and tooltip controls
+  
++919 -31: /home/user/GitCoursers/test/v415_approved_customization_test.dart: studio exposes active refresh and live preview controls
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'tooltip_10'>]: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/v415_approved_customization_test.dart:32:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/v415_approved_customization_test.dart line 32
+The test description was:
+  studio exposes active refresh and live preview controls
+════════════════════════════════════════════════════════════════════════════════════════════════════
++919 -32: /home/user/GitCoursers/test/v415_approved_customization_test.dart: studio exposes active refresh and live preview controls [E]
+  Test failed. See exception logs above.
+  The test description was: studio exposes active refresh and live preview controls
+  
++933 -33: /home/user/GitCoursers/test/v539_recommendation_weekday_windows_test.dart: rejects invalid weekday windows and preserves valid minutes [E]
+  Expected: <495>
+    Actual: <null>
+  
+  package:matcher                                          expect
+  package:flutter_test/src/widget_tester.dart 473:18       expect
+  test/v539_recommendation_weekday_windows_test.dart 14:5  main.<fn>
+  
++959 -33: /home/user/GitCoursers/test/v6183_institution_theme_test.dart: snow unifies administration, application mode respects parent
+══╡ EXCEPTION CAUGHT BY WIDGETS LIBRARY ╞═══════════════════════════════════════════════════════════
+The following TestFailure was thrown building Builder(dependencies: [InheritedCupertinoTheme,
+_InheritedTheme, _LocalizationsScope-[GlobalKey#36054]]):
+Expected: ThemeData:<ThemeData#8b305>
+  Actual: ThemeData:<ThemeData#235ba>
+
+The relevant error-causing widget was:
+  Builder Builder:file:///home/user/GitCoursers/test/v6183_institution_theme_test.dart:7:123
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect (package:matcher/src/expect/expect.dart:182:3)
+#2      expect (package:matcher/src/expect/expect.dart:65:3)
+#3      expect (package:flutter_test/src/widget_tester.dart:473:18)
+#4      main.<anonymous closure>.<anonymous closure> (file:///home/user/GitCoursers/test/v6183_institution_theme_test.dart:10:29)
+#5      Builder.build (package:flutter/src/widgets/basic.dart:8301:48)
+#6      StatelessElement.build (package:flutter/src/widgets/framework.dart:5902:49)
+#7      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5830:15)
+#8      Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#9      StatelessElement.update (package:flutter/src/widgets/framework.dart:5908:5)
+#10     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#11     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#12     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#13     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#14     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#15     StatelessElement.update (package:flutter/src/widgets/framework.dart:5908:5)
+#16     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#17     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#18     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#19     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#20     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#21     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#22     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#23     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#24     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#25     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#26     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#27     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#28     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#29     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#30     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#31     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#32     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#33     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#34     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#35     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#36     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#37     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#38     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#39     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#40     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#41     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#42     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#43     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#44     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#45     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#46     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#47     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#48     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#49     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#50     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#51     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#52     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#53     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#54     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#55     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#56     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#57     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#58     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#59     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#60     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#61     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#62     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#63     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#64     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#65     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#66     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#67     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#68     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#69     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#70     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#71     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#72     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#73     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#74     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#75     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#76     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#77     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#78     StatelessElement.update (package:flutter/src/widgets/framework.dart:5908:5)
+#79     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#80     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#81     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#82     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#83     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#84     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#85     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#86     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#87     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#88     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#89     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#90     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#91     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#92     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#93     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#94     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#95     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#96     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#97     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#98     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#99     ProxyElement.update (package:flutter/src/widgets/framework.dart:6162:5)
+#100    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#101    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#102    SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#103    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#104    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#105    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#106    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#107    StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#108    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#109    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#110    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#111    ProxyElement.update (package:flutter/src/widgets/framework.dart:6162:5)
+#112    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#113    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#114    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#115    ProxyElement.update (package:flutter/src/widgets/framework.dart:6162:5)
+#116    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#117    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#118    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#119    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#120    StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#121    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#122    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#123    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#124    StatelessElement.update (package:flutter/src/widgets/framework.dart:5908:5)
+#125    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#126    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#127    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#128    StatelessElement.update (package:flutter/src/widgets/framework.dart:5908:5)
+#129    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#130    SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#131    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#132    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#133    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#134    ProxyElement.update (package:flutter/src/widgets/framework.dart:6162:5)
+#135    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#136    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#137    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#138    ProxyElement.update (package:flutter/src/widgets/framework.dart:6162:5)
+#139    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#140    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#141    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#142    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#143    StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#144    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#145    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#146    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#147    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#148    StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#149    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#150    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#151    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#152    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#153    BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2763:15)
+#154    BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2820:11)
+#155    BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3124:18)
+#156    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2432:19)
+#157    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#158    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#159    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#160    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:2261:9)
+#163    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#164    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2250:27)
+#165    WidgetTester.pumpWidget.<anonymous closure> (package:flutter_test/src/widget_tester.dart:598:22)
+#168    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#169    WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#170    main.<anonymous closure> (file:///home/user/GitCoursers/test/v6183_institution_theme_test.dart:7:17)
+<asynchronous suspension>
+#171    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#172    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGETS LIBRARY ╞═══════════════════════════════════════════════════════════
+The following TestFailure was thrown building Builder(dependencies: [InheritedCupertinoTheme,
+_InheritedTheme, _LocalizationsScope-[GlobalKey#36054]]):
+Expected: Brightness:<Brightness.dark>
+  Actual: Brightness:<Brightness.light>
+
+The relevant error-causing widget was:
+  Builder Builder:file:///home/user/GitCoursers/test/v6183_institution_theme_test.dart:7:123
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect (package:matcher/src/expect/expect.dart:182:3)
+#2      expect (package:matcher/src/expect/expect.dart:65:3)
+#3      expect (package:flutter_test/src/widget_tester.dart:473:18)
+#4      main.<anonymous closure>.<anonymous closure> (file:///home/user/GitCoursers/test/v6183_institution_theme_test.dart:11:24)
+#5      Builder.build (package:flutter/src/widgets/basic.dart:8301:48)
+#6      StatelessElement.build (package:flutter/src/widgets/framework.dart:5902:49)
+#7      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5830:15)
+#8      Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#9      StatelessElement.update (package:flutter/src/widgets/framework.dart:5908:5)
+#10     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#11     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#12     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#13     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#14     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#15     StatelessElement.update (package:flutter/src/widgets/framework.dart:5908:5)
+#16     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#17     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#18     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#19     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#20     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#21     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#22     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#23     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#24     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#25     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#26     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#27     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#28     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#29     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#30     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#31     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#32     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#33     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#34     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#35     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#36     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#37     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#38     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#39     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#40     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#41     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#42     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#43     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#44     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#45     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#46     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#47     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#48     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#49     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#50     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#51     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#52     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#53     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#54     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#55     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#56     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#57     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#58     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#59     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#60     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#61     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#62     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#63     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#64     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#65     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#66     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#67     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#68     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#69     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#70     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#71     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#72     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#73     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#74     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#75     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#76     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#77     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#78     StatelessElement.update (package:flutter/src/widgets/framework.dart:5908:5)
+#79     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#80     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#81     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#82     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#83     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#84     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#85     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#86     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#87     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#88     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#89     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#90     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#91     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#92     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#93     StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#94     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#95     SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#96     Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#97     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#98     Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#99     ProxyElement.update (package:flutter/src/widgets/framework.dart:6162:5)
+#100    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#101    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#102    SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#103    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#104    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#105    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#106    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#107    StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#108    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#109    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#110    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#111    ProxyElement.update (package:flutter/src/widgets/framework.dart:6162:5)
+#112    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#113    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#114    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#115    ProxyElement.update (package:flutter/src/widgets/framework.dart:6162:5)
+#116    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#117    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#118    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#119    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#120    StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#121    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#122    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#123    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#124    StatelessElement.update (package:flutter/src/widgets/framework.dart:5908:5)
+#125    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#126    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#127    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#128    StatelessElement.update (package:flutter/src/widgets/framework.dart:5908:5)
+#129    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#130    SingleChildRenderObjectElement.update (package:flutter/src/widgets/framework.dart:7135:14)
+#131    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#132    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#133    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#134    ProxyElement.update (package:flutter/src/widgets/framework.dart:6162:5)
+#135    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#136    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#137    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#138    ProxyElement.update (package:flutter/src/widgets/framework.dart:6162:5)
+#139    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#140    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#141    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#142    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#143    StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#144    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#145    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#146    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#147    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#148    StatefulElement.update (package:flutter/src/widgets/framework.dart:6020:5)
+#149    Element.updateChild (package:flutter/src/widgets/framework.dart:4050:15)
+#150    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5854:16)
+#151    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5995:11)
+#152    Element.rebuild (package:flutter/src/widgets/framework.dart:5542:7)
+#153    BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2763:15)
+#154    BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2820:11)
+#155    BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3124:18)
+#156    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2432:19)
+#157    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#158    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#159    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#160    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:2261:9)
+#163    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#164    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2250:27)
+#165    WidgetTester.pumpWidget.<anonymous closure> (package:flutter_test/src/widget_tester.dart:598:22)
+#168    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#169    WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#170    main.<anonymous closure> (file:///home/user/GitCoursers/test/v6183_institution_theme_test.dart:7:17)
+<asynchronous suspension>
+#171    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#172    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following message was thrown:
+Multiple exceptions (2) were detected during the running of the current test, and at least one was
+unexpected.
+════════════════════════════════════════════════════════════════════════════════════════════════════
++959 -34: /home/user/GitCoursers/test/v6183_institution_theme_test.dart: snow unifies administration, application mode respects parent [E]
+  Test failed. See exception logs above.
+  The test description was: snow unifies administration, application mode respects parent
+  
++984 -34: /home/user/GitCoursers/test/v6192_visual_merge_dialog_test.dart: dialog selects remote palette only and returns a draft
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a DecoratedBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this DecoratedBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate DecoratedBox.
+
+ListTile:
+  ListTile(selectedColor: Color(alpha: 1.0000, red: 0.1373, green: 0.4039, blue: 0.5059, colorSpace: ColorSpace.sRGB), onTap: Closure: () => void)
+DecoratedBox:
+  DecoratedBox(bg: BoxDecoration(color: Color(alpha: 1.0000, red: 0.9412, green: 0.9686, blue: 0.9882, colorSpace: ColorSpace.sRGB), border: Border.all(BorderSide(color: Color(alpha: 1.0000, red: 0.7765, green: 0.8588, blue: 0.9608, colorSpace: ColorSpace.sRGB))), borderRadius: BorderRadius.circular(20.0)))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a DecoratedBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this DecoratedBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate DecoratedBox.
+
+ListTile:
+  ListTile(selectedColor: Color(alpha: 1.0000, red: 0.1255, green: 0.4157, blue: 0.3765, colorSpace: ColorSpace.sRGB), onTap: Closure: () => void)
+DecoratedBox:
+  DecoratedBox(bg: BoxDecoration(color: Color(alpha: 1.0000, red: 0.9412, green: 0.9725, blue: 0.9647, colorSpace: ColorSpace.sRGB), border: Border.all(BorderSide(color: Color(alpha: 1.0000, red: 0.7216, green: 0.8510, blue: 0.8196, colorSpace: ColorSpace.sRGB))), borderRadius: BorderRadius.circular(20.0)))
+════════════════════════════════════════════════════════════════════════════════════════════════════
++986 -35: /home/user/GitCoursers/test/academy_weeks_test.dart: a delayed week hands its unfinished lessons to the next week, keeping their IDs [E]
+  FormatException: ارتباط أب غير صالح: P (يلزم track أو بديل مصرح)
+  lib/core/academy/academy_weeks.dart 57:28  AcademyWeeks.redistribute
+  test/academy_weeks_test.dart 33:33         main.<fn>
+  
++988 -36: /home/user/GitCoursers/test/academy_weeks_test.dart: weeks are optional: a unit with lessons directly under it stays valid [E]
+  Expected: empty
+    Actual: ['ارتباط أب غير صالح: P (يلزم track أو بديل مصرح)']
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/academy_weeks_test.dart 58:5                   main.<fn>
+  
++989 -36: /home/user/GitCoursers/test/v6192_visual_merge_dialog_test.dart: dialog selects remote palette only and returns a draft
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following message was thrown:
+Multiple exceptions (2) were detected during the running of the current test, and at least one was
+unexpected.
+════════════════════════════════════════════════════════════════════════════════════════════════════
++989 -37: /home/user/GitCoursers/test/v6192_visual_merge_dialog_test.dart: dialog selects remote palette only and returns a draft [E]
+  Test failed. See exception logs above.
+  The test description was: dialog selects remote palette only and returns a draft
+  
++1032 -38: /home/user/GitCoursers/test/v579_free_canvas_lock_priority_test.dart: locked cards cannot move or resize [E]
+  Expected: <true>
+    Actual: <false>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/v579_free_canvas_lock_priority_test.dart 24:5  main.<fn>
+  
++1053 -39: /home/user/GitCoursers/test/home_layout_v355_test.dart: presets and card visibility do not lose stable IDs [E]
+  Expected: <19>
+    Actual: <15>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/home_layout_v355_test.dart 8:5                 main.<fn>
+  
++1054 -40: /home/user/GitCoursers/test/home_layout_v355_test.dart: home settings migrate older data and validate card colors [E]
+  Expected: [
+              'welcome',
+              'recommendation',
+              'summary',
+              'today',
+              'focus',
+              'alerts',
+              'progress',
+              'calendar',
+              'activity',
+              'shortcuts',
+              'smart_day',
+              'goals',
+              'resume',
+              'quick_actions',
+              'health',
+              'custom_1',
+              'custom_2',
+              'custom_3',
+              'custom_4'
+            ]
+    Actual: [
+              'welcome',
+              'recommendation',
+              'summary',
+              'today',
+              'focus',
+              'alerts',
+              'progress',
+              'calendar',
+              'activity',
+              'shortcuts',
+              'smart_day',
+              'goals',
+              'resume',
+              'quick_actions',
+              'health'
+            ]
+     Which: at location [15] is [
+              'welcome',
+              'recommendation',
+              'summary',
+              'today',
+              'focus',
+              'alerts',
+              'progress',
+              'calendar',
+              'activity',
+              'shortcuts',
+              'smart_day',
+              'goals',
+              'resume',
+              'quick_actions',
+              'health'
+            ] which shorter than expected
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/home_layout_v355_test.dart 31:5                main.<fn>
+  
++1079 -41: /home/user/GitCoursers/test/home_metrics_trends_phase01_test.dart: subject filter applies to self-assessment attempts only [E]
+  Expected: <3>
+    Actual: <4>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/home_metrics_trends_phase01_test.dart 29:5     main.<fn>
+  
++1132 -41: /home/user/GitCoursers/test/section_content_visual_v388_test.dart: Grid visual layout persists using existing section profile
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: 'grid'
+  Actual: 'inherit'
+   Which: is different.
+          Expected: grid
+            Actual: inherit
+                    ^
+           Differ at offset 0
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/section_content_visual_v388_test.dart:66:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/section_content_visual_v388_test.dart line 66
+The test description was:
+  Grid visual layout persists using existing section profile
+════════════════════════════════════════════════════════════════════════════════════════════════════
++1132 -42: /home/user/GitCoursers/test/section_content_visual_v388_test.dart: Grid visual layout persists using existing section profile [E]
+  Test failed. See exception logs above.
+  The test description was: Grid visual layout persists using existing section profile
+  
++1159 -43: /home/user/GitCoursers/test/py_trace_test.dart: an unsupported statement such as import is refused with its line [E]
+  Expected: contains 'جملة غير مدعومة'
+    Actual: 'الاستيراد غير مدعوم في هذا التتبّع'
+     Which: does not contain 'جملة غير مدعومة'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/py_trace_test.dart 64:5                        main.<fn>
+  
++1181 -43: /home/user/GitCoursers/test/v6189_academy_snow_scope_test.dart: snow scope selects palette and radius while legacy preserves parent
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: Brightness:<Brightness.dark>
+  Actual: Brightness:<Brightness.light>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/v6189_academy_snow_scope_test.dart:10:24)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/v6189_academy_snow_scope_test.dart line 10
+The test description was:
+  snow scope selects palette and radius while legacy preserves parent
+════════════════════════════════════════════════════════════════════════════════════════════════════
++1181 -44: /home/user/GitCoursers/test/v6189_academy_snow_scope_test.dart: snow scope selects palette and radius while legacy preserves parent [E]
+  Test failed. See exception logs above.
+  The test description was: snow scope selects palette and radius while legacy preserves parent
+  
++1199 -45: /home/user/GitCoursers/test/academy_course_summary_test.dart: the sample course counts two units, six lessons, 180 minutes and full outcome coverage [E]
+  Expected: {'units': 2, 'lessons': 6, 'minutes': 180, 'withOutcome': 6}
+    Actual: {'units': 2, 'lessons': 6, 'minutes': 180, 'seconds': 10800, 'withOutcome': 6}
+     Which: has different length and has extra map key 'seconds'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/academy_course_summary_test.dart 15:5          main.<fn>
+  
++1200 -46: /home/user/GitCoursers/test/academy_course_summary_test.dart: an archived lesson leaves the counts, minutes and readiness [E]
+  Expected: {'units': 2, 'lessons': 5, 'minutes': 150, 'withOutcome': 5}
+    Actual: {'units': 2, 'lessons': 5, 'minutes': 150, 'seconds': 9000, 'withOutcome': 5}
+     Which: has different length and has extra map key 'seconds'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/academy_course_summary_test.dart 36:5          main.<fn>
+  
++1316 -46: /home/user/GitCoursers/test/v533_activity_source_undo_integration_test.dart: journal and activity processing scales to thousands of rows
+V5.33 4000-task journal scan: 20ms
++1361 -47: /home/user/GitCoursers/test/academy_indicators_test.dart: indicators count live records only and report orphans [E]
+  Expected: {
+              'total': 5,
+              'reviewedPercent': 20,
+              'outcomePercent': 50,
+              'publishedTracks': 1,
+              'orphans': 1,
+              'circularLinks': 0
+            }
+    Actual: {
+              'total': 5,
+              'reviewedPercent': 40,
+              'outcomePercent': 50,
+              'publishedTracks': 1,
+              'orphans': 1,
+              'circularLinks': 0
+            }
+     Which: at location ['reviewedPercent'] is <40> instead of <20>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/academy_indicators_test.dart 22:5              main.<fn>
+  
++1430 -48: /home/user/GitCoursers/test/v574_enterprise_studio_test.dart: offline media signatures reject executable and unrecognized data [E]
+  Expected: 'video/mp4'
+    Actual: <null>
+     Which: not an <Instance of 'String'>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/v574_enterprise_studio_test.dart 100:5         main.<fn>
+  
++1445 -49: /home/user/GitCoursers/test/v404_calendar_reminders_test.dart: Reject duplicate, unsupported, and excessive reminder selections [E]
+  FormatException: حقول موعد غير صالحة: event_calendar_reminder_1
+  package:smart_horizons_academy/core/calendar/academic_calendar.dart 59:28  AcademicCalendar.create
+  test/v404_calendar_reminders_test.dart 14:52                               main.event
+  test/v404_calendar_reminders_test.dart 26:39                               main.<fn>
+  
++1466 -50: /home/user/GitCoursers/test/v398_media_exit_test.dart: the media studio lets the user return after a safe local checkpoint [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++1469 -51: /home/user/GitCoursers/test/study_plan_test.dart: rejects out-of-range minutes, empty node ids and non-boolean done flags [E]
+  Expected: ['مدة غير صالحة']
+    Actual: ['مدة غير صالحة', 'مدة الثواني غير صالحة']
+     Which: at location [1] is ['مدة غير صالحة', 'مدة الثواني غير صالحة'] which longer than expected
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/study_plan_test.dart 35:5                      main.<fn>
+  
++1479 -52: /home/user/GitCoursers/test/home_phase01_repository_test.dart: stale concurrent settings edit cannot overwrite newer design [E]
+  Expected: throws <Instance of 'StateError'>
+    Actual: <Instance of 'Future<Map<String, dynamic>>'>
+     Which: emitted {
+                      'dailyGoalMinutes': 60,
+                      'dailyGoalSeconds': 3600,
+                      'shortcuts': ['learning', 'planner', 'assessments', 'books'],
+                      'shortcutStyles': {},
+                      'shortcutProfiles': {},
+                      'shortcutContext': 'automatic',
+                      'shortcutDensity': 'balanced',
+                      'shortcutTracking': false,
+                      'shortcutUsage': [],
+                      'shortcutRules': [],
+                      'shortcutWorkflows': {},
+                      'shortcutLayout': 'list',
+                      'shortcutSize': 'medium',
+                      'recommendationOpeningHour': 8,
+                      'recommendationClosingHour': 21,
+                      'recommendationRestDays': [],
+                      'recommendationWeekdayWindows': {},
+                      'recommendationDateExceptions': {},
+                      'recommendationWeights': {'task': 100, 'review': 100, 'progress': 100, 'assessment': 100},
+                      'recommendationDecisionLog': [],
+                      'recommendationDismissals': [],
+                      'overdueDigest': true,
+                      'overdueDigestHour': 18,
+                      'overdueDigestMinute': 0,
+                      ...
+                    }
+  
+  package:matcher                                    expectLater
+  package:flutter_test/src/widget_tester.dart 507:8  expectLater
+  test/home_phase01_repository_test.dart 42:11       main.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                         _CustomZone.registerUnaryCallback
+  test/home_phase01_repository_test.dart 38:5        main.<fn>
+  
++1533 -53: /home/user/GitCoursers/test/v618_scroll_and_catalog_widget_test.dart: large expanded catalogue keeps offscreen children lazy [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++1546 -53: /home/user/GitCoursers/test/academy_exam_studio_screen_test.dart: a reviewer pages through scoped departments, previews conflicts and approves a specific revision
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.last (dart:core/iterable.dart:679:7)
+#1      _LastFinderMixin.filter (package:flutter_test/src/finders.dart:1410:28)
+#3      Iterable.single (dart:core/iterable.dart:694:13)
+#4      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#5      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#6      _tap (file:///home/user/GitCoursers/test/academy_exam_studio_screen_test.dart:91:16)
+#7      main.<anonymous closure> (file:///home/user/GitCoursers/test/academy_exam_studio_screen_test.dart:117:11)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 2 frames from dart:async-patch and package:stack_trace)
+
+The test description was:
+  a reviewer pages through scoped departments, previews conflicts and approves a specific revision
+════════════════════════════════════════════════════════════════════════════════════════════════════
++1546 -54: /home/user/GitCoursers/test/academy_exam_studio_screen_test.dart: a reviewer pages through scoped departments, previews conflicts and approves a specific revision [E]
+  Test failed. See exception logs above.
+  The test description was: a reviewer pages through scoped departments, previews conflicts and approves a specific revision
+  
++1570 -54: /home/user/GitCoursers/test/section_content_visual_v388_test.dart: Grid visual layout persists using existing section profile [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++1592 -55: /home/user/GitCoursers/test/v516_academy_progress_integration_test.dart: Academy coordinator saves history and repeated status is idempotent [E]
+  FormatException: Invalid academy progress source
+  package:smart_horizons_academy/core/home/home_progress_coordinator.dart 65:7  HomeProgressCoordinator.commitAcademy
+  test/v516_academy_progress_integration_test.dart 39:49                        main.<fn>
+  
++1592 -56: /home/user/GitCoursers/test/v516_academy_progress_integration_test.dart: Concurrent updates from the same snapshot cannot both commit [E]
+  Expected: <1>
+    Actual: <0>
+  
+  package:matcher                                        expect
+  package:flutter_test/src/widget_tester.dart 473:18     expect
+  test/v516_academy_progress_integration_test.dart 56:5  main.<fn>
+  
++1592 -57: /home/user/GitCoursers/test/v516_academy_progress_integration_test.dart: Stale curriculum or evidence rejects without writing progress [E]
+  Expected: throws <Instance of 'StateError'>
+    Actual: <Instance of 'Future<List<Map<String, dynamic>>>'>
+     Which: threw FormatException:<FormatException: Invalid academy progress source>
+            stack package:smart_horizons_academy/core/home/home_progress_coordinator.dart 65:7  HomeProgressCoordinator.commitAcademy
+                  test/v516_academy_progress_integration_test.dart 60:47                        main.<fn>
+                  ===== asynchronous gap ===========================
+                  package:matcher                                                               expectLater
+                  package:flutter_test/src/widget_tester.dart 507:8                             expectLater
+                  test/v516_academy_progress_integration_test.dart 60:11                        main.<fn>
+                  
+            which is not an instance of 'StateError'
+  
+  package:matcher                                         expectLater
+  package:flutter_test/src/widget_tester.dart 507:8       expectLater
+  test/v516_academy_progress_integration_test.dart 60:11  main.<fn>
+  
++1598 -57: /home/user/GitCoursers/test/academy_brand_v368_widget_test.dart: global search sends the selected visible module to caller
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 2 widgets with text "قارئ الكتب": [
+            EditableText-[LabeledGlobalKey<EditableTextState>#5e658](controller:
+TextEditingController#52ef4(TextEditingValue(text: ┤قارئ الكتب├, selection:
+TextSelection.collapsed(offset: 10, affinity: TextAffinity.downstream, isDirectional: false),
+composing: TextRange(start: -1, end: -1))), focusNode: FocusNode#db332([PRIMARY FOCUS]),
+autocorrect: true, debugLabel: ((englishLike bodyLarge 2021).merge((blackMountainView
+bodyLarge).apply)).merge(unknown), inherit: false, color: Color(alpha: 1.0000, red: 0.1137, green:
+0.1059, blue: 0.1255, colorSpace: ColorSpace.sRGB), family: Roboto, size: 16.0, weight: 400,
+letterSpacing: 0.5, baseline: alphabetic, height: 1.5x, leadingDistribution: even, decoration:
+Color(alpha: 1.0000, red: 0.1137, green: 0.1059, blue: 0.1255, colorSpace: ColorSpace.sRGB)
+TextDecoration.none, textAlign: start, autofocus: true, keyboardType: TextInputType(name:
+TextInputType.text, signed: null, decimal: null), autofillHints: [], spellCheckConfiguration:
+SpellCheckConfiguration(disabled, service: null, text style: null, toolbar builder: null),
+dependencies: [Directionality, MediaQuery, _EffectiveTickerMode, _FocusInheritedScope, _ViewScope],
+state: EditableTextState#71e0c(tickers: tracking 1 ticker)),
+            Text("قارئ الكتب", dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+          ]>
+   Which: is too many
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/academy_brand_v368_widget_test.dart:33:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/academy_brand_v368_widget_test.dart line 33
+The test description was:
+  global search sends the selected visible module to caller
+════════════════════════════════════════════════════════════════════════════════════════════════════
++1598 -58: /home/user/GitCoursers/test/academy_brand_v368_widget_test.dart: global search sends the selected visible module to caller [E]
+  Test failed. See exception logs above.
+  The test description was: global search sends the selected visible module to caller
+  
++1617 -59: /home/user/GitCoursers/test/v576_enterprise_hardening_test.dart: 50 evidence-scoped studio requirements cannot claim production approval [E]
+  Expected: 'V5.76'
+    Actual: 'V5.77'
+     Which: is different.
+            Expected: V5.76
+              Actual: V5.77
+                          ^
+             Differ at offset 4
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/v576_enterprise_hardening_test.dart 63:5       main.<fn>
+  
++1709 -59: /home/user/GitCoursers/test/v519_day_plan_enterprise_test.dart: ten thousand tasks are counted without fabricated appointments
+day-plan 10000 task metrics: 9 ms
++1717 -60: /home/user/GitCoursers/test/home_journey_learning_link_test.dart: rejects unknown and unsupported graph nodes [E]
+  Expected: throws <Instance of 'FormatException'>
+    Actual: <Closure: () => List<Map<String, dynamic>>>
+     Which: returned [
+                       {
+                         'id': 'j1',
+                         'title': 'رحلة',
+                         'date': '2026-11-18',
+                         'createdAt': '2026-11-18T00:00:00.000Z',
+                         'minutes': 30,
+                         'durationSeconds': 1800,
+                         'steps': [],
+                         'learningNodeId': 'lesson-1'
+                       }
+                     ]
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/home_journey_learning_link_test.dart 33:5      main.<fn>
+  
++1757 -61: /home/user/GitCoursers/test/v619_program_directory_view_test.dart: Arabic search normalizes spelling and respects word order [E]
+  Bad state: No element
+  dart:core                                         List.single
+  test/v619_program_directory_view_test.dart 19:27  main.<fn>
+  
++1815 -61: /home/user/GitCoursers/test/v394_responsive_ui_test.dart: Stat cards collapse safely at 390dp with enlarged text
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value greater than <77.0>
+  Actual: <77.0>
+   Which: is not a value greater than <77.0>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/v394_responsive_ui_test.dart:44:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/v394_responsive_ui_test.dart line 44
+The test description was:
+  Stat cards collapse safely at 390dp with enlarged text
+════════════════════════════════════════════════════════════════════════════════════════════════════
++1815 -62: /home/user/GitCoursers/test/v394_responsive_ui_test.dart: Stat cards collapse safely at 390dp with enlarged text [E]
+  Test failed. See exception logs above.
+  The test description was: Stat cards collapse safely at 390dp with enlarged text
+  
++1837 -63: /home/user/GitCoursers/test/project_schedule_test.dart: calendar export: all-day events with DATE values and escaped summaries [E]
+  Expected: true
+    Actual: <false>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/project_schedule_test.dart 82:5                main.<fn>
+  
++1841 -63: /home/user/GitCoursers/test/v430_global_design_consistency_test.dart: إيقاف القائمة يمنع تغيير القيمة
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _IconWidgetFinder:<Found 0 widgets with icon "IconData(U+0F888)": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/v430_global_design_consistency_test.dart:39:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/v430_global_design_consistency_test.dart line 39
+The test description was:
+  إيقاف القائمة يمنع تغيير القيمة
+════════════════════════════════════════════════════════════════════════════════════════════════════
++1841 -64: /home/user/GitCoursers/test/v430_global_design_consistency_test.dart: إيقاف القائمة يمنع تغيير القيمة [E]
+  Test failed. See exception logs above.
+  The test description was: إيقاف القائمة يمنع تغيير القيمة
+  
++1889 -65: /home/user/GitCoursers/test/v524_urgent_time_controls_test.dart: postponement keeps user-selected clock and task identity [E]
+  FormatException: وقت بداية المهمة غير صالح أو لا يطابق تاريخها
+  package:smart_horizons_academy/core/home/home_task_actions.dart 54:28  HomeTaskActions.postpone
+  test/v524_urgent_time_controls_test.dart 31:35                         main.<fn>
+  
++1928 -66: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: completing a training step is persisted [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++1930 -66: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: saving the editor draft writes a write-only draft record
+
+Warning: A call to tap() with finder "Found 1 widget with text "حفظ المسودة": [
+  Text("حفظ المسودة", dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(400.0, 612.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+Indeed, Offset(400.0, 612.0) is outside the bounds of the root of the render tree, Size(800.0, 600.0).
+The finder corresponds to this RenderBox: RenderParagraph#aa430 relayoutBoundary=up17
+The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#7d475(_ReusableRenderView#9df77), HitTestEntry<HitTestTarget>#cbc55(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///home/user/GitCoursers/test/lab_workspace_widget_test.dart:63:18)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
++1937 -66: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: saving the editor draft writes a write-only draft record
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      List.single (dart:core-patch/growable_array.dart:362:22)
+#1      main.<anonymous closure> (file:///home/user/GitCoursers/test/lab_workspace_widget_test.dart:68:19)
+<asynchronous suspension>
+#2      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  saving the editor draft writes a write-only draft record
+════════════════════════════════════════════════════════════════════════════════════════════════════
++1937 -67: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: saving the editor draft writes a write-only draft record [E]
+  Test failed. See exception logs above.
+  The test description was: saving the editor draft writes a write-only draft record
+  
++1966 -67: /home/user/GitCoursers/test/v421_calendar_navigation_and_preferences_test.dart: calendar dropdown offers all ten original sections
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.last (dart:core/iterable.dart:679:7)
+#1      _LastFinderMixin.filter (package:flutter_test/src/finders.dart:1410:28)
+#3      Iterable.length (dart:core/iterable.dart:544:15)
+#4      _FindsCountMatcher.describeMismatch (package:flutter_test/src/matchers.dart:1379:36)
+#5      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:105:13)
+#6      _expect (package:matcher/src/expect/expect.dart:182:17)
+#7      expect (package:matcher/src/expect/expect.dart:65:3)
+#8      expect (package:flutter_test/src/widget_tester.dart:473:18)
+#9      main.<anonymous closure> (file:///home/user/GitCoursers/test/v421_calendar_navigation_and_preferences_test.dart:27:5)
+<asynchronous suspension>
+#10     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 2 frames from dart:async-patch and package:stack_trace)
+
+The test description was:
+  calendar dropdown offers all ten original sections
+════════════════════════════════════════════════════════════════════════════════════════════════════
++1966 -68: /home/user/GitCoursers/test/v421_calendar_navigation_and_preferences_test.dart: calendar dropdown offers all ten original sections [E]
+  Test failed. See exception logs above.
+  The test description was: calendar dropdown offers all ten original sections
+  
++1993 -69: /home/user/GitCoursers/test/v529_urgent_hive_integration_test.dart: Hive commit updates task, linked calendar and event log atomically [E]
+  Bad state: تغيرت الخطة أو التقويم في شاشة أخرى. حدّث الصفحة أولاً.
+  package:smart_horizons_academy/core/home/home_plan_coordinator.dart 36:7  HomePlanCoordinator.commit
+  test/v529_urgent_hive_integration_test.dart 41:31                         main.<fn>
+  
++2023 -70: /home/user/GitCoursers/test/day_plan_budget_test.dart: dashboard settings clamp the day-plan values and keep defaults for missing ones [E]
+  Expected: <30>
+    Actual: <5>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/day_plan_budget_test.dart 49:5                 main.<fn>
+  
++2060 -71: /home/user/GitCoursers/test/learner_dashboard_initial_render_v395_test.dart: empty student data shows a real dashboard rather than a blank route [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++2138 -71: /home/user/GitCoursers/test/learner_dashboard_live_update_test.dart: task counts update live after the task is completed
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "0 / 1": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/learner_dashboard_live_update_test.dart:46:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/learner_dashboard_live_update_test.dart line 46
+The test description was:
+  task counts update live after the task is completed
+════════════════════════════════════════════════════════════════════════════════════════════════════
++2138 -72: /home/user/GitCoursers/test/learner_dashboard_live_update_test.dart: task counts update live after the task is completed [E]
+  Test failed. See exception logs above.
+  The test description was: task counts update live after the task is completed
+  
++2140 -72: /home/user/GitCoursers/test/learner_dashboard_live_update_test.dart: the dashboard shows the same counts after being closed and reopened
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "1 / 1": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/learner_dashboard_live_update_test.dart:108:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/learner_dashboard_live_update_test.dart line 108
+The test description was:
+  the dashboard shows the same counts after being closed and reopened
+════════════════════════════════════════════════════════════════════════════════════════════════════
++2140 -73: /home/user/GitCoursers/test/learner_dashboard_live_update_test.dart: the dashboard shows the same counts after being closed and reopened [E]
+  Test failed. See exception logs above.
+  The test description was: the dashboard shows the same counts after being closed and reopened
+  
++2163 -74: /home/user/GitCoursers/test/week_comparison_and_progress_test.dart: completionsInWeek counts only completions inside the requested week [E]
+  Expected: <0>
+    Actual: <1>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/week_comparison_and_progress_test.dart 21:5    main.<fn>
+  
++2197 -75: /home/user/GitCoursers/test/v553_card_visibility_test.dart: invalid rules and unknown cards are rejected [E]
+  Expected: empty
+    Actual: {
+              'today': {'enabled': true, 'startMinute': 900, 'endMinute': 500, 'weekdays': [1]}
+            }
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/v553_card_visibility_test.dart 18:5            main.<fn>
+  
++2249 -75: /home/user/GitCoursers/test/v424_unified_selection_test.dart: long menu is limited to a scrollable popup
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+The finder "Found 0 widgets with type "DropdownButtonFormField<int>": []" (used in a call to
+"tap()") could not find any matching widgets.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2095:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///home/user/GitCoursers/test/v424_unified_selection_test.dart:49:18)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  long menu is limited to a scrollable popup
+════════════════════════════════════════════════════════════════════════════════════════════════════
++2249 -76: /home/user/GitCoursers/test/v424_unified_selection_test.dart: long menu is limited to a scrollable popup [E]
+  Test failed. See exception logs above.
+  The test description was: long menu is limited to a scrollable popup
+  
++2378 -77: /home/user/GitCoursers/test/v437_global_visual_identity_test.dart: library preset changes the global palette, panel radius and saved identity [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++2380 -78: /home/user/GitCoursers/test/v633_large_course_batch_contract_test.dart: unverified large course cannot be represented as approved [E]
+  Expected: null
+    Actual: {
+              'scope': 'internal_verified_course_completion_not_official_grade_or_certificate',
+              'largeCourse': true,
+              'status': 'approved',
+              'record': {
+                'recordId': 'cc_sample',
+                'kind': 'course',
+                'status': 'approved',
+                'revision': 1,
+                'courseId': 'course_1',
+                'lessonId': null,
+                'cohortId': 'cohort_1',
+                'studentUid': 'student_01'
+              },
+              'allApproved': false,
+              'lessonCount': null,
+              'lessons': []
+            }
+  
+  package:matcher                                       expect
+  package:flutter_test/src/widget_tester.dart 473:18    expect
+  test/v633_large_course_batch_contract_test.dart 24:5  main.<fn>
+  
++2382 -79: /home/user/GitCoursers/test/academy_week_redistribute_edges_test.dart: redistribution moves the live drafts and leaves the archived lesson in its week [E]
+  FormatException: معرّف مفقود أو مكرر
+  unparsed                                              #0      AcademyWeeks.redistribute ()
+  test/academy_week_redistribute_edges_test.dart 46:33  main.<fn>
+  
++2423 -80: /home/user/GitCoursers/test/knowledge_share_test.dart: overlapping occurrences are merged into one marker [E]
+  Expected: '[مُنقَّح] [مُنقَّح]'
+    Actual: '[مُنقَّح] ال[مُنقَّح]'
+     Which: is different.
+            Expected: [مُنقَّح] [مُنقَّح]
+              Actual: [مُنقَّح] ال[مُنقَّح ...
+                                ^
+             Differ at offset 10
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/knowledge_share_test.dart 27:5                 main.<fn>
+  
++2452 -80: /home/user/GitCoursers/test/v410_customization_studio_test.dart: customization studio shows save and cancel actions
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "معاينة فورية للوحة": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/v410_customization_studio_test.dart:17:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/v410_customization_studio_test.dart line 17
+The test description was:
+  customization studio shows save and cancel actions
+════════════════════════════════════════════════════════════════════════════════════════════════════
++2452 -81: /home/user/GitCoursers/test/v410_customization_studio_test.dart: customization studio shows save and cancel actions [E]
+  Test failed. See exception logs above.
+  The test description was: customization studio shows save and cancel actions
+  
++2455 -81: /home/user/GitCoursers/test/v410_customization_studio_test.dart: studio offers layout and color choices
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "كثافة التخطيط": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/v410_customization_studio_test.dart:26:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/v410_customization_studio_test.dart line 26
+The test description was:
+  studio offers layout and color choices
+════════════════════════════════════════════════════════════════════════════════════════════════════
++2455 -82: /home/user/GitCoursers/test/v410_customization_studio_test.dart: studio offers layout and color choices [E]
+  Test failed. See exception logs above.
+  The test description was: studio offers layout and color choices
+  
++2525 -83: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: challenges: search, hint reveal and self-check explanation [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++2525 -84: /home/user/GitCoursers/test/knowledge_tags_panel_test.dart: tags tab counts tags and tapping one toggles its filter [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++2525 -85: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: editor saves a named solution and lists it [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++2525 -85: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: a revealed hint and ticked test are kept after reopening the lab
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      List.single (dart:core-patch/growable_array.dart:362:22)
+#1      main.<anonymous closure> (file:///home/user/GitCoursers/test/lab_workspace_widget_test.dart:143:18)
+<asynchronous suspension>
+#2      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  a revealed hint and ticked test are kept after reopening the lab
+════════════════════════════════════════════════════════════════════════════════════════════════════
++2525 -86: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: a revealed hint and ticked test are kept after reopening the lab [E]
+  Test failed. See exception logs above.
+  The test description was: a revealed hint and ticked test are kept after reopening the lab
+  
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++2525 -87: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: archived solutions can be viewed and restored from the editor [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++2525 -88: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: an archived solution is deleted forever only after confirmation [E]
+  TimeoutException after 0:10:00.000000: Test timed out after 10 minutes.
+  dart:isolate  _RawReceivePort._handleMessage
+  
++2525 -88: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: a backup is listed and restored as an active solution
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "لا توجد نسخ احتياطية.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/user/GitCoursers/test/lab_workspace_widget_test.dart:235:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/user/GitCoursers/test/lab_workspace_widget_test.dart line 235
+The test description was:
+  a backup is listed and restored as an active solution
+════════════════════════════════════════════════════════════════════════════════════════════════════
++2525 -89: /home/user/GitCoursers/test/lab_workspace_widget_test.dart: a backup is listed and restored as an active solution [E]
+  Test failed. See exception logs above.
+  The test description was: a backup is listed and restored as an active solution
+  
++2525 -90: loading /home/user/GitCoursers/test/knowledge_tags_panel_test.dart [E]
+  Bad state: Cannot close sink while adding stream.
+  package:stream_channel/src/guarantee_channel.dart 180:7      _GuaranteeSink.close
+  package:flutter_tools/src/test/flutter_platform.dart 765:43  FlutterPlatform._startTest
+  
++2525 -91: loading /home/user/GitCoursers/test/lab_workspace_widget_test.dart [E]
+  Bad state: Cannot close sink while adding stream.
+  package:stream_channel/src/guarantee_channel.dart 180:7      _GuaranteeSink.close
+  package:flutter_tools/src/test/flutter_platform.dart 765:43  FlutterPlatform._startTest
+  
+One or more uncaught errors occurred shutting down:
+  Bad state: Cannot add event while adding stream.
+  Bad state: Cannot add event while adding stream.
+[baseline run stopped manually after hangs; see flutter_test_baseline.txt]

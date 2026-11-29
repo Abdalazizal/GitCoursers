@@ -40,6 +40,6 @@ void main() {
     final gradient = HomeCardPalette.advancedGradient(
       start: Colors.red, end: Colors.blue, intensity: 1, degrees: 90);
     expect(gradient, isNotNull);
-    expect(gradient!.colors.last, Colors.blue);
+    expect(gradient!.colors.last.toARGB32(), Colors.blue.toARGB32());
   });
 }

@@ -24,7 +24,10 @@ void main() {
   });
 
   test('overlapping occurrences are merged into one marker', () {
-    expect(KnowledgeShare.redactText('كتاب الكتاب', ['كتاب', 'تاب']), '[مُنقَّح] [مُنقَّح]');
+    // Matching is by substring (like search): 'كتاب' and the overlapping 'تاب'
+    // merge into one marker; the article 'ال' is outside the term.
+    expect(KnowledgeShare.redactText('كتاب الكتاب', ['كتاب', 'تاب']), '[مُنقَّح] ال[مُنقَّح]');
+    expect(KnowledgeShare.redactText('كتاب', ['كتاب', 'تاب']), '[مُنقَّح]');
     expect(KnowledgeShare.redactText('نص', []), 'نص');
   });
 

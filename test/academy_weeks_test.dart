@@ -9,7 +9,10 @@ Map<String, dynamic> node(String id, String type, String title,
 
 void main() {
   final tree = [
-    node('P', 'program', 'برنامج'),
+    node('F', 'field', 'مجال'),
+    node('D', 'discipline', 'تخصص', parentId: 'F'),
+    node('T', 'track', 'مسار', parentId: 'D'),
+    node('P', 'program', 'برنامج', parentId: 'T'),
     node('C', 'course', 'دورة', parentId: 'P'),
     node('U', 'unit', 'وحدة', parentId: 'C'),
     node('W1', 'week', 'أسبوع 1', parentId: 'U'),
@@ -18,6 +21,7 @@ void main() {
     node('L2', 'lesson', 'درس ب', parentId: 'W1', minutes: 90),
     node('L3', 'lesson', 'درس مؤرشف', parentId: 'W1', minutes: 60, archived: true),
   ];
+  Map<String, dynamic> at(String id) => tree.firstWhere((n) => n['id'] == id);
 
   test('learning minutes come from active lessons only', () {
     expect(AcademyWeeks.minutes('W1', tree), 120);
@@ -49,17 +53,17 @@ void main() {
   });
 
   test('a week needs a lesson before publishing', () {
-    expect(AcademyWeeks.publishIssues(tree[4], tree), ['أضف درساً واحداً على الأقل قبل نشر الأسبوع']);
-    expect(AcademyWeeks.publishIssues(tree[3], tree), isEmpty);
+    expect(AcademyWeeks.publishIssues(at('W2'), tree), ['أضف درساً واحداً على الأقل قبل نشر الأسبوع']);
+    expect(AcademyWeeks.publishIssues(at('W1'), tree), isEmpty);
   });
 
   test('weeks are optional: a unit with lessons directly under it stays valid', () {
-    final direct = [tree[0], tree[1], tree[2], node('L9', 'lesson', 'درس مباشر', parentId: 'U')];
+    final direct = [for (final id in ['F', 'D', 'T', 'P', 'C', 'U']) at(id), node('L9', 'lesson', 'درس مباشر', parentId: 'U')];
     expect(AcademyCurriculum.validateAll(direct, []), isEmpty);
   });
 
   test('target hours and points outside their limits are reported', () {
-    final bad = {...tree[3], 'targetHours': 101, 'achievementPoints': -1};
+    final bad = {...at('W1'), 'targetHours': 101, 'achievementPoints': -1};
     expect(AcademyCurriculum.validateNodes([bad]), containsAll(['الهدف الزمني للأسبوع غير صالح: W1',
         'نقاط الأسبوع غير صالحة: W1']));
   });

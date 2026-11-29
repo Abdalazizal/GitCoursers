@@ -10,12 +10,13 @@ import 'package:smart_horizons_academy/core/storage/local_store.dart';
 Map<String, dynamic> task({bool done = false, int minutes = 30}) => {
   'id': 'urgent-hive-1', 'nodeId': 'manual:urgent-hive-1',
   'title': 'مراجعة اختبار', 'date': '2026-11-19',
-  'minutes': minutes, 'done': done,
+  // Canonical stored form: LocalStore adds durationSeconds on write.
+  'minutes': minutes, 'durationSeconds': minutes * 60, 'done': done,
 };
 Map<String, dynamic> session() => {
   'id': 'plan:urgent-hive-1', 'sourcePlanId': 'urgent-hive-1',
   'title': 'مراجعة اختبار', 'startsAt': '2026-11-19T17:15:00',
-  'durationMinutes': 30, 'priority': 'normal', 'done': false,
+  'durationMinutes': 30, 'priority': 'normal', 'done': false, 'durationSeconds': 1800,
 };
 
 void main() {

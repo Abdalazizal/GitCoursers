@@ -21,7 +21,7 @@ void main() {
 
   test('summary counts active units, lessons and skills and sums lesson minutes only', () {
     expect(AcademyTrack.summary('T', tree),
-        {'units': 1, 'lessons': 2, 'skills': 1, 'minutes': 75});
+        {'units': 1, 'lessons': 2, 'skills': 1, 'minutes': 75, 'seconds': 4500});
   });
 
   test('a track needs entry requirements and at least one lesson before publishing', () {

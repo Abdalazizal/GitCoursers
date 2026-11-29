@@ -5,7 +5,9 @@ import 'package:smart_horizons_academy/core/home/home_layout.dart';
 void main() {
   test('presets and card visibility do not lose stable IDs', () {
     final initial = HomeLayout.normalize(null);
-    expect(initial.length, HomeLayout.ids.length);
+    // Custom card slots are opt-in and hidden from the default layout.
+    final defaults = [...HomeLayout.ids.where((id) => !HomeLayout.customIds.contains(id))];
+    expect(initial, defaults);
     final without = HomeLayout.setVisible(initial, 'focus', false);
     expect(without.contains('focus'), false);
     expect(HomeLayout.setVisible(without, 'focus', true).contains('focus'), true);
@@ -28,6 +30,7 @@ void main() {
     expect(prefs['layoutCards'], ['focus','today','smart_day','goals','resume','quick_actions']);
     expect(prefs['cardColors'], {'focus':'ABCDEF'});
     expect(prefs['shortcuts'], ['focus','coach','alerts','layout']);
-    expect(HomeHub.normalizeSettings(null)['layoutCards'], HomeLayout.ids);
+    expect(HomeHub.normalizeSettings(null)['layoutCards'],
+        [...HomeLayout.ids.where((id) => !HomeLayout.customIds.contains(id))]);
   });
 }

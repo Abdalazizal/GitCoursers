@@ -181,7 +181,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
       builder: (ctx) => StatefulBuilder(builder: (ctx, update) => EducationalToolsDialog(
         title: const Text('ربط الرحلة بمصدر تعليمي'),
         content: SizedBox(width: 440, child: AcademySelectField<String>(
-          label: 'المسار أو الدورة أو الوحدة', icon: Icons.account_tree_outlined,
+          label: 'المسار أو الدورة أو الوحدة أو الدرس', icon: Icons.account_tree_outlined,
           value: choice, options: options,
           onChanged: (v) { if (v != null) update(() => choice = v); })),
         actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),

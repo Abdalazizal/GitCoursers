@@ -42,7 +42,10 @@ class AcademyLearningCompletionCloud {
            (response['allApproved']==true &&
              (status!='approved'||response['lessonCount'] is! int||
               response['lessonCount']<=100||response['lessonCount']>300))||
-           (response['allApproved']==false&&response['lessonCount']!=null))return null;
+           (response['allApproved']==false&&response['lessonCount']!=null)||
+           // The server pairs status 'approved' with allApproved == true only;
+           // anything else must not be shown as an approved course (fail closed).
+           (status=='approved'&&response['allApproved']!=true))return null;
         return response;
       }
       if(response['allApproved'] is! bool||

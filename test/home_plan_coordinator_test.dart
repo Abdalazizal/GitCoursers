@@ -127,7 +127,7 @@ void main() {
       HomePlanCoordinator.commit(
         store: store,
         before: before,
-        after: [_task(minutes: 2)],
+        after: [_task(minutes: 0)], // below the 1-minute floor
         sessions: [_session()],
         now: now,
       ),

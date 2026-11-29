@@ -43,13 +43,20 @@ void main() {
     expect(defaults.focusMinutes, 25);
     expect(defaults.breakMinutes, 5);
 
+    // V4.45 exact-duration bounds: budget 1..720 min, focus 1..60, break 1..30.
     final clamped = DashboardSettings.fromRecords([
-      {'dayBudgetMinutes': 5, 'maxTasksPerDay': 0, 'focusMinutes': 100, 'breakMinutes': 1},
+      {'dayBudgetMinutes': 0, 'maxTasksPerDay': 0, 'focusMinutes': 100, 'breakMinutes': 99},
     ]);
-    expect(clamped.dayBudgetMinutes, 30);
+    expect(clamped.dayBudgetMinutes, 1);
     expect(clamped.maxTasksPerDay, 1);
     expect(clamped.focusMinutes, 60);
-    expect(clamped.breakMinutes, 3);
+    expect(clamped.breakMinutes, 30);
+    final low = DashboardSettings.fromRecords([
+      {'dayBudgetMinutes': 5, 'focusMinutes': 1, 'breakMinutes': 1},
+    ]);
+    expect(low.dayBudgetMinutes, 5);
+    expect(low.focusMinutes, 1);
+    expect(low.breakMinutes, 1);
 
     final high = DashboardSettings.fromRecords([{'dayBudgetMinutes': 9999, 'maxTasksPerDay': 999}]);
     expect(high.dayBudgetMinutes, 720);

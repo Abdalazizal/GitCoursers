@@ -97,9 +97,13 @@ void main() {
     expect(StudioMediaLibrary.mime(Uint8List.fromList([
       0x25,0x50,0x44,0x46,0x2d,0x31,0x2e,0x37,0x0a,0x25,0x25,0x45,0x4f,0x46
     ])), 'application/pdf');
-    expect(StudioMediaLibrary.mime(Uint8List.fromList([
-      0,0,0,16,102,116,121,112,105,115,111,109,0,0,0,0,
-    ])), 'video/mp4');
+    // A real 24-byte 'ftyp' box: size, 'ftyp', major 'isom', minor, compat.
+    final ftyp = [0,0,0,24, ...ascii.encode('ftypisom'), 0,0,2,0, ...ascii.encode('isomiso2')];
+    expect(StudioMediaLibrary.mime(Uint8List.fromList(ftyp)), 'video/mp4');
+    // Too short, or an unknown brand, is not accepted as MP4.
+    expect(StudioMediaLibrary.mime(Uint8List.fromList(ftyp.sublist(0, 16))), isNull);
+    expect(StudioMediaLibrary.mime(Uint8List.fromList(
+      [0,0,0,24, ...ascii.encode('ftypevil'), 0,0,0,0, ...ascii.encode('evilevil')])), isNull);
   });
 
   test('offline media catalog add / verified read / duplicate / deletion', () async {

@@ -1,4 +1,7 @@
 # V6.204: the redundant historical source tree is no longer shipped.
 # No analyzer rules are suppressed for the active application.
 analyzer:
-  exclude: []
+  exclude:
+    - build/**
+    - android/**
+    - web/**

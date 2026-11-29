@@ -9,7 +9,10 @@ Map<String, dynamic> node(String id, String type, String title,
 
 void main() {
   final nodes = [
-    node('P', 'program', 'برنامج'),
+    node('F', 'field', 'مجال'),
+    node('D', 'discipline', 'تخصص', parentId: 'F'),
+    node('T', 'track', 'مسار', parentId: 'D'),
+    node('P', 'program', 'برنامج', parentId: 'T'),
     node('C', 'course', 'دورة', parentId: 'P'),
     node('U', 'unit', 'وحدة', parentId: 'C'),
     node('L1', 'lesson', 'درس أ', parentId: 'U'),

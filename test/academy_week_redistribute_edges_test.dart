@@ -17,8 +17,9 @@ void main() {
         parentId: unit, now: now)..['sortOrder'] = 0;
     final w2 = AcademyCurriculum.create(id: 'w2', type: 'week', title: 'الأسبوع الثاني',
         parentId: unit, now: now)..['sortOrder'] = 1;
+    // Each base node appears once (remapped below); spreading `base` here as
+    // well duplicated every id and was rejected by the validator.
     return [
-      ...base,
       w1,
       w2,
       for (final n in base)

@@ -61,8 +61,12 @@ void main() {
 
   test('an unsupported statement such as import is refused with its line', () {
     final r = PyTrace.run('x = 1\nimport os');
-    expect(r.error, contains('جملة غير مدعومة'));
+    // Imports get a dedicated explanation; other statements a generic one.
+    expect(r.error, 'الاستيراد غير مدعوم في هذا التتبّع');
     expect(r.errorLine, 2);
+    final other = PyTrace.run('x = 1\nwith x: pass');
+    expect(other.error, contains('جملة غير مدعومة'));
+    expect(other.errorLine, 2);
   });
 
   test('division by zero is reported', () {

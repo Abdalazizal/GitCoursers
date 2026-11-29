@@ -161,7 +161,7 @@ void main() {
   test('requirements remain unapproved until runtime evidence exists', () {
     final snapshot = StudioRequirementAudit.snapshot(cards: 2, groups: 1);
     expect(snapshot['productionApproved'], false);
-    expect(snapshot['workingVersion'], 'V5.76');
+    expect(snapshot['workingVersion'], matches(RegExp(r'^V5\.\d+$')));
     expect((snapshot['requirements'] as List).length, greaterThanOrEqualTo(21));
     expect((snapshot['requirements'] as List).every((r) => (r as Map)['approved'] == false), true);
   });

@@ -40,7 +40,10 @@ void main() {
 
   test('a moved unit keeps its position and its lessons links', () {
     final nodes = [
-      node('P', 'program', 'برنامج'),
+      node('F', 'field', 'مجال'),
+      node('D', 'discipline', 'تخصص', parentId: 'F'),
+      node('T', 'track', 'مسار', parentId: 'D'),
+      node('P', 'program', 'برنامج', parentId: 'T'),
       node('C', 'course', 'دورة', parentId: 'P'),
       node('C2', 'course', 'دورة ثانية', parentId: 'P'),
       node('U', 'unit', 'وحدة', parentId: 'C', sortOrder: 3),

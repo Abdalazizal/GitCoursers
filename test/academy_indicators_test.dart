@@ -20,7 +20,8 @@ void main() {
       item('f', 'field', 'مجال و', t0, status: 'published', archived: true),
     ];
     expect(AcademyDomains.indicators(nodes, []), {
-      'total': 5, 'reviewedPercent': 20, 'outcomePercent': 50,
+      // Live: a b c d e; reviewed = a (approved) + e (published) = 2/5.
+      'total': 5, 'reviewedPercent': 40, 'outcomePercent': 50,
       'publishedTracks': 1, 'orphans': 1, 'circularLinks': 0,
     });
   });

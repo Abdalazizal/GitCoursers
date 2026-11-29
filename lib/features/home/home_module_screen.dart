@@ -909,7 +909,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
             SizedBox(width: 164, child: AcademySelectField<int>(label: 'دقائق اليوم', icon: Icons.timer_outlined,
               value: goal, options: {for (final n in ({10, 15, 30, 45, 60, 90, 120, 180, 240, 480, goal}.toList()..sort())) n: '$n دقيقة'},
               enabled: !saving, onChanged: (value) {
-                if (value != null) _writeSettings({...preferences, 'dailyGoalMinutes': value});
+                if (value != null) _writeSettings({...preferences, 'dailyGoalMinutes': value, 'dailyGoalSeconds': value * 60});
               })),
           ]),
         ]));

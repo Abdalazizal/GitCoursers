@@ -13,8 +13,8 @@ void main() {
         'students':7,'assessments':7,'passedAssessments':6,
         'achievements':5,'averageScore':84.5}},
     ],
-    'specializations':[
-      {'id':'spec_1','title':'الفيزياء','fieldId':'field_1',
+    'specializations':<Map<String,dynamic>>[
+      <String,dynamic>{'id':'spec_1','title':'الفيزياء','fieldId':'field_1',
         'status':'suppressed','metrics':null},
     ],
   };

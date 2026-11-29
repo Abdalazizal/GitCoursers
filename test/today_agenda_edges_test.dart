@@ -20,14 +20,17 @@ void main() {
     expect(rows.map((r) => r['conflict']).toList(), [false, false]);
   });
 
-  test('duration bounds are 5 to 480 minutes inclusive', () {
+  // V4.45 removed the old 5-minute floor: legacy minute records are valid
+  // from 1 to 480 minutes (exact records from 1 to 28800 seconds).
+  test('duration bounds are 1 to 480 minutes inclusive', () {
     final rows = TodayAgenda.build([
-      session('أربع', '2026-11-16T09:00:00', minutes: 4),
-      session('خمس', '2026-11-16T10:00:00', minutes: 5),
+      session('صفر', '2026-11-16T08:30:00', minutes: 0),
+      session('دقيقة', '2026-11-16T09:00:00', minutes: 1),
+      session('أربع', '2026-11-16T09:30:00', minutes: 4),
       session('ثمانمئة', '2026-11-16T12:00:00', minutes: 480),
       session('مرفوضة', '2026-11-16T21:00:00', minutes: 481),
     ], now);
-    expect(rows.map((r) => r['title']).toList(), ['خمس', 'ثمانمئة']);
+    expect(rows.map((r) => r['title']).toList(), ['دقيقة', 'أربع', 'ثمانمئة']);
   });
 
   test('back-to-back sessions do not overlap when one ends exactly as the next starts', () {

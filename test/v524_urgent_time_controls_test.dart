@@ -6,7 +6,7 @@ import 'package:smart_horizons_academy/core/home/home_task_actions.dart';
 void main() {
   final tasks = <Map<String, dynamic>>[
     {'id': 'a', 'nodeId': 'manual:a', 'title': 'مهمة', 'date': '2026-11-18',
-     'startAt': '2026-11-18T14:25:00.000', 'minutes': 30,
+     'startAt': '2026-11-18T14:25:00', 'minutes': 30,
      'durationSeconds': 1800, 'done': false},
   ];
 
@@ -35,6 +35,7 @@ void main() {
     expect(moved.single['date'], '2026-11-22');
     expect(DateTime.parse(moved.single['startAt'] as String).hour, 17);
     expect(DateTime.parse(moved.single['startAt'] as String).minute, 43);
+    expect(moved.single['startAt'], '2026-11-22T17:43:00');
     expect(tasks.single['date'], '2026-11-18');
   });
 }

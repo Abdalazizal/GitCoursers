@@ -15,7 +15,8 @@ void main() {
     expect(DashboardSettings.fromRecords([{'mode': 'x'}]).mode, 'normal');
     expect(const DashboardSettings(name: 'أ', mode: 'morning').toRecords(),
         [{'name': 'أ', 'mode': 'morning', 'phonePreview': false, 'weakThreshold': 60, 'chartType': 'bars',
-          'dayBudgetMinutes': 180, 'maxTasksPerDay': 10, 'focusMinutes': 25, 'breakMinutes': 5, 'lockLayout': false, 'showGoals': false,
+          'dayBudgetMinutes': 180, 'maxTasksPerDay': 10, 'focusMinutes': 25, 'breakMinutes': 5,
+          'dayBudgetSeconds': 10800, 'focusSeconds': 1500, 'breakSeconds': 300, 'lockLayout': false, 'showGoals': false,
           'studyStartHour': 8, 'studyEndHour': 22}]);
     expect(DashboardSettings.fromRecords([{'phonePreview': true}]).phonePreview, isTrue);
   });

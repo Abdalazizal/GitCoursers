@@ -13,11 +13,12 @@ void main() {
   Map<String, dynamic> task({bool done = false, String title = 'مراجعة'}) => {
     'id': 'activity-hive', 'nodeId': 'manual:activity-hive',
     'title': title, 'date': '2026-11-19', 'minutes': 30, 'done': done,
+    'durationSeconds': 1800, // canonical stored form
   };
   Map<String, dynamic> session() => {
     'id': 'plan:activity-hive', 'sourcePlanId': 'activity-hive',
     'title': 'مراجعة', 'startsAt': '2026-11-19T17:15:00',
-    'durationMinutes': 30, 'priority': 'normal', 'done': false,
+    'durationMinutes': 30, 'priority': 'normal', 'done': false, 'durationSeconds': 1800,
   };
   late Directory dir;
   late Box<String> box;

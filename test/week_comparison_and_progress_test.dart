@@ -18,7 +18,9 @@ void main() {
     ];
     expect(DashboardActivity.completionsInWeek(plan, now: now), 1);
     expect(DashboardActivity.completionsInWeek(plan, now: now, weeksAgo: 1), 2);
-    expect(DashboardActivity.completionsInWeek(plan, now: now, weeksAgo: 2), 0);
+    // Two weeks ago is Mon 2 to Sun 8: the Sunday 8 Nov 23:00 completion is inside it.
+    expect(DashboardActivity.completionsInWeek(plan, now: now, weeksAgo: 2), 1);
+    expect(DashboardActivity.completionsInWeek(plan, now: now, weeksAgo: 3), 0);
   });
 
   test('inProgressLessons lists only status 1 with a timestamp, newest first', () {

@@ -79,7 +79,7 @@ void main() {
     expect(ics.contains('DTSTAMP:20261116T060504Z'), isTrue);
     expect(ics.contains('DTSTART;VALUE=DATE:20261120'), isTrue);
     expect(ics.contains('DTEND;VALUE=DATE:20261121'), isTrue);
-    expect(ics.contains('SUMMARY:مشروع: أ\\, ب\; ج'), isTrue);
+    expect(ics.contains(r'SUMMARY:مشروع: أ\, ب\; ج'), isTrue);
     expect(ics.endsWith('END:VCALENDAR'), isTrue);
   });
 

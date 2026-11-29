@@ -250,7 +250,7 @@ class HomeJourney {
     if (nodeId != null && !nodes.any((node) =>
         node['id'] == nodeId && node['level'] is int &&
         const [2, 3, 4, 5].contains(node['level']))) {
-      throw const FormatException('المسار أو الدورة أو الوحدة غير موجودة');
+      throw const FormatException('المسار أو الدورة أو الوحدة أو الدرس غير موجود');
     }
     final next = <Map<String, dynamic>>[
       for (final row in current)
