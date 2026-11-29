@@ -3,7 +3,7 @@
   "commit": "a56709e",
   "description": "SHCA V6.205 FULL كما استُلم (نقطة الاستعادة)"
  },
- "head": "9473b0e",
+ "head": "7e98162",
  "phases": [
   {
    "name": "الأمر التنفيذي الأول (V6.206)",
@@ -13161,9 +13161,23 @@
     {
      "commit": "9473b0e",
      "subject": "Fix orphaned transaction locks: wait for sibling reads before rolling back"
+    },
+    {
+     "commit": "7e98162",
+     "subject": "Second directive: execution matrices, verification evidence and reports"
     }
    ],
    "files": [
+    {
+     "path": "CHANGELOG_AR.md",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "README.md",
+     "status": "modified",
+     "area": "root"
+    },
     {
      "path": "backend/functions/academy_attendance.cjs",
      "status": "modified",
@@ -13340,6 +13354,231 @@
      "area": "backend"
     },
     {
+     "path": "delivery/v6206/phase2/BUILD_CHECKSUMS.txt",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/analyze.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/backend_benchmarks.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/backend_check.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/backend_test.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/build_apk_release.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/build_apk_split.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/build_web.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/emulator_exam_lifecycle_after_fix_x8.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/emulator_exam_lifecycle_before_fix_isolated.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/emulator_rules_before_fix.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/emulator_rules_before_fix_concurrent.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/emulator_rules_run1.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/emulator_rules_run2.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/flutter_test.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/flutter_test.time",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/format.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep/log.txt",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep/results.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep/sheet_01.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep/sheet_02.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep/sheet_03.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep/sheet_04.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep/sheet_05.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep/sheet_06.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep/sheet_07.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep_linked/badges_cloud_required.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep_linked/log.txt",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep_linked/results.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase2/functional_sweep_linked/retry_practice.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "docs/execution/CHANGE_MANIFEST.json",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DATABASE_RELATIONS_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DESIGN_COVERAGE_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/EXECUTION_STATE.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/FINAL_ENGINEERING_REPORT_AR.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/INTEGRATION_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/MASTER_FUNCTIONAL_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/PERFORMANCE_VERIFICATION.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/PERMISSIONS_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SCREEN_COMPLETION_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SECURITY_VERIFICATION.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SYSTEMS_COMPLETION_MATRIX.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/TEST_RESULTS.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/audit_data.json",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/axis_evidence.json",
+     "status": "added",
+     "area": "docs"
+    },
+    {
      "path": "lib/app/app_version.dart",
      "status": "added",
      "area": "lib/app/app_version.dart"
@@ -13468,11 +13707,51 @@
      "path": "test/v6206_section_record_ops_test.dart",
      "status": "added",
      "area": "test"
+    },
+    {
+     "path": "tool/audit/__pycache__/generate_matrices.cpython-313.pyc",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/generate_matrices.py",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/list_endpoints.cjs",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/functional_sweep/README_AR.md",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
+     "path": "tool/functional_sweep/__pycache__/classify.cpython-313.pyc",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/functional_sweep/classify.py",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/functional_sweep/lib_sweep.cjs",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
+     "path": "tool/functional_sweep/sweep.cjs",
+     "status": "modified",
+     "area": "tool"
     }
    ],
    "summary": {
-    "modified": 44,
-    "added": 17
+    "modified": 49,
+    "added": 67
    }
   }
  ]
