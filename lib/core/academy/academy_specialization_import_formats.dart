@@ -10,9 +10,16 @@ class AcademySpecializationImportFormats {
   static const maxRows = 1000;
   static const maxTextBytes = 4 * 1024 * 1024;
   static const supportedColumns = <String>{
-    'id', 'title', 'parentId', 'description', 'specializationCode',
-    'academicOwner', 'specializationColor', 'specializationReviewAt',
-    'specializationOutcomes', 'specializationKeywords',
+    'id',
+    'title',
+    'parentId',
+    'description',
+    'specializationCode',
+    'academicOwner',
+    'specializationColor',
+    'specializationReviewAt',
+    'specializationOutcomes',
+    'specializationKeywords',
   };
 
   static String normalize(String filename, Uint8List bytes) {
@@ -22,7 +29,8 @@ class AcademySpecializationImportFormats {
     }
     if (lower.endsWith('.json')) {
       final decoded = jsonDecode(utf8.decode(bytes));
-      if (decoded is! Map || decoded['format'] != 'shca-specializations-v1' ||
+      if (decoded is! Map ||
+          decoded['format'] != 'shca-specializations-v1' ||
           decoded['specializations'] is! List) {
         throw const FormatException('صيغة JSON غير متوافقة');
       }
@@ -34,7 +42,8 @@ class AcademySpecializationImportFormats {
             ? AcademyXlsxReader.readFirstSheet(bytes)
             : throw const FormatException('الصيغ المتاحة: JSON وCSV وXLSX');
     if (rows.isEmpty) throw const FormatException('لا توجد صفوف في الملف');
-    if (rows.length - 1 > maxRows) throw const FormatException('تجاوز 1000 تخصص');
+    if (rows.length - 1 > maxRows)
+      throw const FormatException('تجاوز 1000 تخصص');
     final header = rows.first.map((v) => v.trim()).toList();
     final known = <String>{};
     for (final column in header) {
@@ -49,7 +58,8 @@ class AcademySpecializationImportFormats {
     final result = <Map<String, dynamic>>[];
     for (var line = 1; line < rows.length; line++) {
       final data = rows[line];
-      if (data.length > header.length && data.skip(header.length).any((v) => v.trim().isNotEmpty)) {
+      if (data.length > header.length &&
+          data.skip(header.length).any((v) => v.trim().isNotEmpty)) {
         throw FormatException('السطر ${line + 1}: خلايا خارج الأعمدة المعرّفة');
       }
       final record = <String, dynamic>{};
@@ -57,12 +67,18 @@ class AcademySpecializationImportFormats {
         final value = c < data.length ? data[c].trim() : '';
         if (value.isEmpty) continue;
         final key = header[c];
-        record[key] = key == 'specializationOutcomes' || key == 'specializationKeywords'
-            ? value.split('|').map((e) => e.trim()).where((e) => e.isNotEmpty).toList()
-            : value;
+        record[key] =
+            key == 'specializationOutcomes' || key == 'specializationKeywords'
+                ? value
+                    .split('|')
+                    .map((e) => e.trim())
+                    .where((e) => e.isNotEmpty)
+                    .toList()
+                : value;
       }
       result.add(record);
     }
-    return jsonEncode({'format': 'shca-specializations-v1', 'specializations': result});
+    return jsonEncode(
+        {'format': 'shca-specializations-v1', 'specializations': result});
   }
 }

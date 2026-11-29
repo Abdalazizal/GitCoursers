@@ -52,8 +52,11 @@ class LabWorkflow {
     final stepId = _nonEmpty(attempt['stepId']);
     final outcome = attempt['outcome'];
     final at = DateTime.tryParse(attempt['at']?.toString() ?? '');
-    if (id == null || labId == null || stepId == null ||
-        !attemptOutcomes.contains(outcome) || at == null) {
+    if (id == null ||
+        labId == null ||
+        stepId == null ||
+        !attemptOutcomes.contains(outcome) ||
+        at == null) {
       throw const FormatException('محاولة مختبر غير صالحة');
     }
     if (existing.any((row) => row['id'] == id)) {
@@ -61,8 +64,13 @@ class LabWorkflow {
     }
     final List<Map<String, dynamic>> next = [
       ...existing.map((row) => Map<String, dynamic>.from(row)),
-      {'id': id, 'labId': labId, 'stepId': stepId, 'outcome': outcome,
-        'at': at.toUtc().toIso8601String()},
+      {
+        'id': id,
+        'labId': labId,
+        'stepId': stepId,
+        'outcome': outcome,
+        'at': at.toUtc().toIso8601String()
+      },
     ];
     return next.length > attemptLimit
         ? next.sublist(next.length - attemptLimit)
@@ -100,6 +108,9 @@ class LabWorkflow {
     if (existing.any((row) => row['id'] == submission['id'])) {
       throw const FormatException('حل مكرر');
     }
-    return [...existing.map((row) => Map<String, dynamic>.from(row)), submission];
+    return [
+      ...existing.map((row) => Map<String, dynamic>.from(row)),
+      submission
+    ];
   }
 }

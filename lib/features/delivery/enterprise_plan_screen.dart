@@ -140,8 +140,13 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                                   label: 'الحالة',
                                   icon: Icons.flag_outlined,
                                   value: status,
-                                  options: {for (final s in AcceptanceRecord.statuses) s: s},
-                                  onChanged: (v) { if (v != null) refresh(() => status = v); }),
+                                  options: {
+                                    for (final s in AcceptanceRecord.statuses)
+                                      s: s
+                                  },
+                                  onChanged: (v) {
+                                    if (v != null) refresh(() => status = v);
+                                  }),
                               ...fields.entries.map((e) => TextField(
                                   controller: controls[e.key],
                                   maxLines:
@@ -154,8 +159,18 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                                   label: 'حكم الاختبار',
                                   icon: Icons.fact_check_outlined,
                                   value: result,
-                                  options: {for (final s in ['لم يُنفذ', 'ناجح', 'فاشل', 'متعذر']) s: s},
-                                  onChanged: (v) { if (v != null) refresh(() => result = v); }),
+                                  options: {
+                                    for (final s in [
+                                      'لم يُنفذ',
+                                      'ناجح',
+                                      'فاشل',
+                                      'متعذر'
+                                    ])
+                                      s: s
+                                  },
+                                  onChanged: (v) {
+                                    if (v != null) refresh(() => result = v);
+                                  }),
                               const SizedBox(height: 12),
                               const Text(
                                   'الاعتماد لا يتم بمجرد وجود صفحة أو كتابة كود. لا تُرسل هذه البيانات إلى جهة خارجية.')
@@ -224,8 +239,11 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                         ? const Center(child: Text('لا توجد تغييرات محفوظة بعد'))
                         : HorizonListView.children(
                             children: history.reversed
-                                .map((h) => HorizonListRow(title: Text(h['requirementId'].toString()), subtitle: Text(
-                                        '${h['date']} · ${(h['next'] as Map)['status']}'), trailing: TextButton(
+                                .map((h) => HorizonListRow(
+                                    title: Text(h['requirementId'].toString()),
+                                    subtitle: Text(
+                                        '${h['date']} · ${(h['next'] as Map)['status']}'),
+                                    trailing: TextButton(
                                         onPressed: busy
                                             ? null
                                             : () async {
@@ -289,18 +307,41 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                                             prefixIcon: Icon(Icons.search)),
                                         onChanged: (v) =>
                                             setState(() => query = v))),
-                                SizedBox(width: 230, child: AcademySelectField<String>(
-                                    label: 'تصفية الحالة',
-                                    icon: Icons.filter_alt_outlined,
-                                    value: filter,
-                                    options: {for (final s in ['الكل', ...AcceptanceRecord.statuses]) s: s},
-                                    onChanged: (v) { if (v != null) setState(() => filter = v); })),
-                                SizedBox(width: 230, child: AcademySelectField<String>(
-                                    label: 'مصدر المتطلب',
-                                    icon: Icons.source_outlined,
-                                    value: origin,
-                                    options: {for (final s in ['الكل', 'متطلب أصلي', 'اقتراح هندسي']) s: s},
-                                    onChanged: (v) { if (v != null) setState(() => origin = v); }))
+                                SizedBox(
+                                    width: 230,
+                                    child: AcademySelectField<String>(
+                                        label: 'تصفية الحالة',
+                                        icon: Icons.filter_alt_outlined,
+                                        value: filter,
+                                        options: {
+                                          for (final s in [
+                                            'الكل',
+                                            ...AcceptanceRecord.statuses
+                                          ])
+                                            s: s
+                                        },
+                                        onChanged: (v) {
+                                          if (v != null)
+                                            setState(() => filter = v);
+                                        })),
+                                SizedBox(
+                                    width: 230,
+                                    child: AcademySelectField<String>(
+                                        label: 'مصدر المتطلب',
+                                        icon: Icons.source_outlined,
+                                        value: origin,
+                                        options: {
+                                          for (final s in [
+                                            'الكل',
+                                            'متطلب أصلي',
+                                            'اقتراح هندسي'
+                                          ])
+                                            s: s
+                                        },
+                                        onChanged: (v) {
+                                          if (v != null)
+                                            setState(() => origin = v);
+                                        }))
                               ])
                             ])),
                     Expanded(
@@ -308,10 +349,16 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                             itemCount: rows.length,
                             itemBuilder: (ctx, i) {
                               final r = rows[i];
-                              return HorizonPanel(padding: EdgeInsets.zero, 
+                              return HorizonPanel(
+                                  padding: EdgeInsets.zero,
                                   margin: const EdgeInsets.symmetric(
                                       horizontal: 16, vertical: 5),
-                                  child: HorizonListRow(title: Text(r['title']), subtitle: Text('${r['id']} · ${r['origin']}'), trailing: Text(record(r['id'])['status']), onTap: busy ? null : () => _edit(r)));
+                                  child: HorizonListRow(
+                                      title: Text(r['title']),
+                                      subtitle:
+                                          Text('${r['id']} · ${r['origin']}'),
+                                      trailing: Text(record(r['id'])['status']),
+                                      onTap: busy ? null : () => _edit(r)));
                             }))
                   ]));
   }

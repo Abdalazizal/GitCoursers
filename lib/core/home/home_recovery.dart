@@ -10,7 +10,10 @@ class HomeRecovery {
     required int dailyMinutes,
     int horizonDays = 14,
   }) {
-    if (dailyMinutes < 15 || dailyMinutes > 480 || horizonDays < 1 || horizonDays > 90) {
+    if (dailyMinutes < 15 ||
+        dailyMinutes > 480 ||
+        horizonDays < 1 ||
+        horizonDays > 90) {
       throw const FormatException('Invalid recovery capacity');
     }
     final today = DateTime(now.year, now.month, now.day);
@@ -26,29 +29,45 @@ class HomeRecovery {
       final offset = date.difference(today).inDays;
       if (offset >= horizonDays) continue;
       final duration = StudyDuration.seconds(row);
-      slots[offset] = (slots[offset] - duration).clamp(0, capacitySeconds).toInt();
+      slots[offset] =
+          (slots[offset] - duration).clamp(0, capacitySeconds).toInt();
     }
     var assigned = 0;
     var unassigned = 0;
     final movements = <Map<String, dynamic>>[];
     for (final item in overdue) {
       final seconds = StudyDuration.seconds(item);
-      if (seconds < 1 || seconds > capacitySeconds) { unassigned++; continue; }
+      if (seconds < 1 || seconds > capacitySeconds) {
+        unassigned++;
+        continue;
+      }
       final day = slots.indexWhere((available) => available >= seconds);
-      if (day < 0) { unassigned++; continue; }
+      if (day < 0) {
+        unassigned++;
+        continue;
+      }
       slots[day] -= seconds;
       final date = HomeHub.day(today.add(Duration(days: day)));
       final index = updated.indexWhere((e) => e['id'] == item['id']);
       if (index < 0) continue;
       updated[index]['date'] = date;
-      movements.add({'id': item['id'], 'title': item['title'],
-        'from': item['date'], 'to': date,
-        'durationSeconds': seconds, 'minutes': StudyDuration.roundedMinutes(seconds)});
+      movements.add({
+        'id': item['id'],
+        'title': item['title'],
+        'from': item['date'],
+        'to': date,
+        'durationSeconds': seconds,
+        'minutes': StudyDuration.roundedMinutes(seconds)
+      });
       assigned++;
     }
-    return {'plan': updated, 'movements': movements,
-      'assigned': assigned, 'unassigned': unassigned,
+    return {
+      'plan': updated,
+      'movements': movements,
+      'assigned': assigned,
+      'unassigned': unassigned,
       'remainingSlots': slots.map(StudyDuration.roundedMinutes).toList(),
-      'remainingSlotsSeconds': slots};
+      'remainingSlotsSeconds': slots
+    };
   }
 }

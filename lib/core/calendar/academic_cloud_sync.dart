@@ -14,8 +14,12 @@ class AcademicCloudSync {
   bool _writing = false;
   bool _applying = false;
   String? get userId => FirebaseAuth.instance.currentUser?.uid;
-  DocumentReference<Map<String, dynamic>> get _document => FirebaseFirestore.instance
-      .collection('users').doc(userId).collection('academic_sync').doc('calendar');
+  DocumentReference<Map<String, dynamic>> get _document =>
+      FirebaseFirestore.instance
+          .collection('users')
+          .doc(userId)
+          .collection('academic_sync')
+          .doc('calendar');
 
   Future<void> start() async {
     if (userId == null) throw StateError('سجّل الدخول أولاً لتفعيل المزامنة');
@@ -39,7 +43,9 @@ class AcademicCloudSync {
           await store.writeRecordsBatch({AcademicCalendar.key: incoming});
           onChanged();
         }
-      } finally { _applying = false; }
+      } finally {
+        _applying = false;
+      }
     });
     final existing = await _document.get();
     if (!existing.exists) await push();
@@ -56,12 +62,20 @@ class AcademicCloudSync {
     if (userId == null) throw StateError('المزامنة تتطلب تسجيل الدخول');
     if (_applying) return;
     final rows = store.readRecords(AcademicCalendar.key);
-    if (AcademicCalendar.validate(rows).isNotEmpty) throw const FormatException('بيانات المواعيد غير سليمة');
+    if (AcademicCalendar.validate(rows).isNotEmpty)
+      throw const FormatException('بيانات المواعيد غير سليمة');
     _writing = true;
     try {
-      await _document.set({'events': rows, 'updatedAt': FieldValue.serverTimestamp()}, SetOptions(merge: true));
-    } finally { _writing = false; }
+      await _document.set(
+          {'events': rows, 'updatedAt': FieldValue.serverTimestamp()},
+          SetOptions(merge: true));
+    } finally {
+      _writing = false;
+    }
   }
 
-  Future<void> stop() async { await _subscription?.cancel(); _subscription = null; }
+  Future<void> stop() async {
+    await _subscription?.cancel();
+    _subscription = null;
+  }
 }

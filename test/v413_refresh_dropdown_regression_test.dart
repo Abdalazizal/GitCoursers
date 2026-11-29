@@ -8,8 +8,12 @@ void main() {
       (tester) async {
     CalendarViewPreferences current = const CalendarViewPreferences();
     await tester.pumpWidget(MaterialApp(
-      home: Scaffold(body: SingleChildScrollView(child: CalendarViewControls(
-        value: current, busy: false, onRestore: () {},
+      home: Scaffold(
+          body: SingleChildScrollView(
+              child: CalendarViewControls(
+        value: current,
+        busy: false,
+        onRestore: () {},
         onChanged: (next) => current = next,
       ))),
     ));

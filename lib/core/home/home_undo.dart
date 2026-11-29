@@ -11,17 +11,26 @@ class HomeUndo {
     required String id,
   }) {
     Map<String, dynamic>? find(List<Map<String, dynamic>> rows) {
-      for (final r in rows) { if (r['id'] == id) return r; }
+      for (final r in rows) {
+        if (r['id'] == id) return r;
+      }
       return null;
     }
+
     final original = find(before);
     final expected = find(after);
     final actual = find(current);
-    if (id.isEmpty || original == null || expected == null || actual == null ||
+    if (id.isEmpty ||
+        original == null ||
+        expected == null ||
+        actual == null ||
         jsonEncode(expected) != jsonEncode(actual)) {
       throw StateError('تعذر التراجع: تغيّرت المهمة أو حُذفت');
     }
-    return current.map((r) => r['id'] == id
-      ? Map<String, dynamic>.from(original) : Map<String, dynamic>.from(r)).toList();
+    return current
+        .map((r) => r['id'] == id
+            ? Map<String, dynamic>.from(original)
+            : Map<String, dynamic>.from(r))
+        .toList();
   }
 }

@@ -2,13 +2,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/core/home/home_dynamic_cards.dart';
 
 void main() {
-  Map<String, dynamic> card(String id, {bool locked = false, String group = ''}) => {
-    'id': id, 'title': 'بطاقة', 'body': '', 'kind': 'note',
-    'locked': locked, 'group': group, 'visible': true,
-  };
+  Map<String, dynamic> card(String id,
+          {bool locked = false, String group = ''}) =>
+      {
+        'id': id,
+        'title': 'بطاقة',
+        'body': '',
+        'kind': 'note',
+        'locked': locked,
+        'group': group,
+        'visible': true,
+      };
   test('groups normalize and remain distinct', () {
     final cards = HomeDynamicCards.normalize([
-      card('dc_1', group: ' دراسة '), card('dc_2', group: 'عمل'),
+      card('dc_1', group: ' دراسة '),
+      card('dc_2', group: 'عمل'),
       card('dc_3', group: 'دراسة'),
     ]);
     expect(HomeDynamicCards.groups(cards), ['دراسة', 'عمل']);
@@ -29,7 +37,9 @@ void main() {
     expect(moved.first['group'], '');
     expect(moved.last['group'], 'فريق');
     moved.last['favorite'] = true;
-    expect(HomeDynamicCards.searchCards(moved, '', visibility: 'favorite').length, 1);
+    expect(
+        HomeDynamicCards.searchCards(moved, '', visibility: 'favorite').length,
+        1);
   });
   test('reject control characters and oversized group names', () {
     expect(HomeDynamicCards.normalizeGroup('a\nb'), '');

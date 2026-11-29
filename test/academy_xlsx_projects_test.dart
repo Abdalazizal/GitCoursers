@@ -27,7 +27,9 @@ const sheet = '<?xml version="1.0"?><worksheet><sheetData>'
     '</sheetData></worksheet>';
 
 void main() {
-  test('the first sheet is read with shared strings, inline text, gaps and entities', () {
+  test(
+      'the first sheet is read with shared strings, inline text, gaps and entities',
+      () {
     final rows = AcademyXlsxReader.readFirstSheet(buildXlsx({
       'xl/worksheets/sheet1.xml': sheet,
       'xl/sharedStrings.xml': sharedStrings,
@@ -40,12 +42,16 @@ void main() {
   });
 
   test('a workbook without a first sheet is refused', () {
-    expect(() => AcademyXlsxReader.readFirstSheet(buildXlsx({'xl/sharedStrings.xml': sharedStrings})),
+    expect(
+        () => AcademyXlsxReader.readFirstSheet(
+            buildXlsx({'xl/sharedStrings.xml': sharedStrings})),
         throwsA(isA<FormatException>()));
   });
 
   test('bytes that are not a zip are refused as not Excel', () {
-    expect(() => AcademyXlsxReader.readFirstSheet(Uint8List.fromList([1, 2, 3, 4])),
+    expect(
+        () =>
+            AcademyXlsxReader.readFirstSheet(Uint8List.fromList([1, 2, 3, 4])),
         throwsA(isA<FormatException>()));
   });
 
@@ -54,32 +60,41 @@ void main() {
       'xl/worksheets/sheet1.xml': sheet,
       'xl/sharedStrings.xml': sharedStrings,
     }));
-    final parsed = AcademyCsvImport.fromRows(rows, now: DateTime.utc(2026, 11, 1));
+    final parsed =
+        AcademyCsvImport.fromRows(rows, now: DateTime.utc(2026, 11, 1));
     expect(parsed.nodes.map((n) => n['id']).toList(), ['F1']);
     expect(parsed.nodes.single['title'], 'شبكات & أمن');
     expect(parsed.warnings, ['السطر 3: نوع غير معروف ""، تم تخطيه']);
   });
 
   test('project references keep unique valid entries and drop the rest', () {
-    expect(AcademySkills.cleanProjects([
-      {'id': 'P1', 'title': 'مشروع أ'},
-      {'id': 'P1', 'title': 'مكرر'},
-      {'id': '', 'title': 'بلا معرف'},
-      {'id': 'P2', 'title': ''},
-      {'id': 'P3', 'title': 'ج'},
-    ]), [
-      {'id': 'P1', 'title': 'مشروع أ'},
-      {'id': 'P3', 'title': 'ج'},
-    ]);
+    expect(
+        AcademySkills.cleanProjects([
+          {'id': 'P1', 'title': 'مشروع أ'},
+          {'id': 'P1', 'title': 'مكرر'},
+          {'id': '', 'title': 'بلا معرف'},
+          {'id': 'P2', 'title': ''},
+          {'id': 'P3', 'title': 'ج'},
+        ]),
+        [
+          {'id': 'P1', 'title': 'مشروع أ'},
+          {'id': 'P3', 'title': 'ج'},
+        ]);
   });
 
-  test('project lines parse id and title, and a bar inside the title is kept', () {
-    expect(AcademySkills.parseProjectLines('P1 | مشروع أ\nP2 | ب | جزء\n\nP3'), [
+  test('project lines parse id and title, and a bar inside the title is kept',
+      () {
+    expect(
+        AcademySkills.parseProjectLines('P1 | مشروع أ\nP2 | ب | جزء\n\nP3'), [
       {'id': 'P1', 'title': 'مشروع أ'},
       {'id': 'P2', 'title': 'ب | جزء'},
       {'id': 'P3', 'title': ''},
     ]);
-    expect(AcademySkills.projectLines([{'id': 'P1', 'title': 'أ'}]), 'P1 | أ');
+    expect(
+        AcademySkills.projectLines([
+          {'id': 'P1', 'title': 'أ'}
+        ]),
+        'P1 | أ');
   });
 
   test('a skill with a duplicate project id is reported by validation', () {

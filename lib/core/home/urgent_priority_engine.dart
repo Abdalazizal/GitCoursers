@@ -6,8 +6,9 @@ import 'home_urgency.dart';
 /// Deterministic, explainable urgency assessment. Never mutates task records.
 /// Scores are advisory; they do not reschedule or complete tasks.
 class UrgentPriorityEngine {
-  static List<Map<String, dynamic>> assess(List<Map<String, dynamic>> tasks,
-      DateTime now, {int horizonHours = 72}) {
+  static List<Map<String, dynamic>> assess(
+      List<Map<String, dynamic>> tasks, DateTime now,
+      {int horizonHours = 72}) {
     if (horizonHours < 1 || horizonHours > 720) {
       throw ArgumentError.value(horizonHours, 'horizonHours');
     }
@@ -27,12 +28,14 @@ class UrgentPriorityEngine {
       // Date-only tasks have no fabricated clock deadline. Their remaining
       // calendar days are used for broad priority, not minute-precise lateness.
       final days = DateTime(day.year, day.month, day.day)
-          .difference(DateTime(now.year, now.month, now.day)).inDays;
+          .difference(DateTime(now.year, now.month, now.day))
+          .inDays;
       final minutesToDeadline = at?.difference(now).inMinutes;
       final overdue = HomeUrgency.isOverdue(task, now);
-      if (!overdue && (at != null
-          ? at.isAfter(now.add(Duration(hours: horizonHours)))
-          : days > (horizonHours + 23) ~/ 24)) {
+      if (!overdue &&
+          (at != null
+              ? at.isAfter(now.add(Duration(hours: horizonHours)))
+              : days > (horizonHours + 23) ~/ 24)) {
         continue;
       }
       final reasons = <String>[];
@@ -48,10 +51,18 @@ class UrgentPriorityEngine {
         }
       } else if (at != null) {
         final minutes = minutesToDeadline!;
-        if (minutes <= 60) { score += 55; reasons.add('خلال ساعة'); }
-        else if (minutes <= 360) { score += 40; reasons.add('خلال 6 ساعات'); }
-        else if (minutes <= 1440) { score += 25; reasons.add('خلال يوم'); }
-        else { score += 10; }
+        if (minutes <= 60) {
+          score += 55;
+          reasons.add('خلال ساعة');
+        } else if (minutes <= 360) {
+          score += 40;
+          reasons.add('خلال 6 ساعات');
+        } else if (minutes <= 1440) {
+          score += 25;
+          reasons.add('خلال يوم');
+        } else {
+          score += 10;
+        }
       } else if (days == 0) {
         score += 25;
         reasons.add('مستحقة اليوم دون ساعة محددة');
@@ -72,27 +83,40 @@ class UrgentPriorityEngine {
         score += 10;
         reasons.add('تحتاج وقتًا طويلًا');
       }
-      final risk = score >= 90 ? 'critical' : score >= 55 ? 'high'
-          : score >= 25 ? 'medium' : 'low';
-      result.add({...task, 'priorityScore': score, 'priorityRisk': risk,
-        'priorityReasons': reasons, 'conflictCount': conflicts,
-        'minutesToDeadline': minutesToDeadline});
+      final risk = score >= 90
+          ? 'critical'
+          : score >= 55
+              ? 'high'
+              : score >= 25
+                  ? 'medium'
+                  : 'low';
+      result.add({
+        ...task,
+        'priorityScore': score,
+        'priorityRisk': risk,
+        'priorityReasons': reasons,
+        'conflictCount': conflicts,
+        'minutesToDeadline': minutesToDeadline
+      });
     }
     result.sort((a, b) {
-      final score = (b['priorityScore'] as int).compareTo(a['priorityScore'] as int);
+      final score =
+          (b['priorityScore'] as int).compareTo(a['priorityScore'] as int);
       if (score != 0) return score;
       final aDay = DayPlanSchedule.start(a) ?? HomeHub.validDate(a['date'])!;
       final bDay = DayPlanSchedule.start(b) ?? HomeHub.validDate(b['date'])!;
       final date = aDay.compareTo(bDay);
-      return date != 0 ? date : (a['id']?.toString() ?? '')
-          .compareTo(b['id']?.toString() ?? '');
+      return date != 0
+          ? date
+          : (a['id']?.toString() ?? '').compareTo(b['id']?.toString() ?? '');
     });
     return result;
   }
 
   static Map<String, int> summary(List<Map<String, dynamic>> assessed) => {
-    for (final risk in ['critical', 'high', 'medium', 'low'])
-      risk: assessed.where((row) => row['priorityRisk'] == risk).length,
-    'conflicted': assessed.where((row) => (row['conflictCount'] as int) > 0).length,
-  };
+        for (final risk in ['critical', 'high', 'medium', 'low'])
+          risk: assessed.where((row) => row['priorityRisk'] == risk).length,
+        'conflicted':
+            assessed.where((row) => (row['conflictCount'] as int) > 0).length,
+      };
 }

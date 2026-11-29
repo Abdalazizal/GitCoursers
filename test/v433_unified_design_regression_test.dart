@@ -9,19 +9,20 @@ void main() {
       (tester) async {
     var tapped = 0;
     final firstTheme = ThemeData(
-      useMaterial3: true,
-      cardTheme: const CardThemeData(color: Color(0xFFEAF4FF)));
+        useMaterial3: true,
+        cardTheme: const CardThemeData(color: Color(0xFFEAF4FF)));
     await tester.pumpWidget(MaterialApp(
       theme: firstTheme,
-      home: Scaffold(body: AcademyCard(
-        child: ListTile(title: const Text('مهمة دراسية'),
-          onTap: () => tapped++),
+      home: Scaffold(
+          body: AcademyCard(
+        child:
+            ListTile(title: const Text('مهمة دراسية'), onTap: () => tapped++),
       )),
     ));
     final card = tester.widget<Card>(find.byType(Card));
     expect(card.color, isNull);
     expect(Theme.of(tester.element(find.text('مهمة دراسية'))).cardTheme.color,
-      const Color(0xFFEAF4FF));
+        const Color(0xFFEAF4FF));
     await tester.tap(find.text('مهمة دراسية'));
     expect(tapped, 1);
     expect(tester.takeException(), isNull);
@@ -37,16 +38,20 @@ void main() {
     });
     var pressed = 0;
     await tester.pumpWidget(MaterialApp(
-      home: Scaffold(body: SafeArea(child: AcademySectionHeader(
+      home: Scaffold(
+          body: SafeArea(
+              child: AcademySectionHeader(
         title: 'خطة اليوم الدراسية والمواعيد الأكاديمية',
         subtitle: 'أنشطة الدراسة ومتابعة المهام',
         icon: Icons.event_note,
-        actions: [FilledButton(
-          onPressed: () => pressed++,
-          child: const Text('إضافة مهمة'))],
+        actions: [
+          FilledButton(
+              onPressed: () => pressed++, child: const Text('إضافة مهمة'))
+        ],
       ))),
     ));
-    final title = tester.getTopLeft(find.text('خطة اليوم الدراسية والمواعيد الأكاديمية'));
+    final title =
+        tester.getTopLeft(find.text('خطة اليوم الدراسية والمواعيد الأكاديمية'));
     final button = tester.getTopLeft(find.text('إضافة مهمة'));
     expect(button.dy, greaterThan(title.dy));
     await tester.tap(find.text('إضافة مهمة'));
@@ -58,14 +63,15 @@ void main() {
       (tester) async {
     String? value;
     await tester.pumpWidget(MaterialApp(
-      home: Scaffold(body: PopupMenuButton<String>(
+      home: Scaffold(
+          body: PopupMenuButton<String>(
         tooltip: 'إجراءات الدراسة',
         onSelected: (v) => value = v,
         itemBuilder: (_) => [
-          AcademyPremiumMenu.action<String>('today',
-            'خطة اليوم', Icons.today_outlined),
-          AcademyPremiumMenu.action<String>('calendar',
-            'التقويم الأكاديمي', Icons.calendar_month_outlined),
+          AcademyPremiumMenu.action<String>(
+              'today', 'خطة اليوم', Icons.today_outlined),
+          AcademyPremiumMenu.action<String>(
+              'calendar', 'التقويم الأكاديمي', Icons.calendar_month_outlined),
         ],
       )),
     ));
@@ -86,7 +92,8 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
     await tester.pumpWidget(const MaterialApp(
-      home: Scaffold(body: AcademyTableViewport(
+      home: Scaffold(
+          body: AcademyTableViewport(
         minWidth: 720,
         child: SizedBox(width: 720, height: 80, child: Text('جدول البيانات')),
       )),

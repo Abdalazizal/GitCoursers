@@ -17,22 +17,33 @@ void main() {
 
   test('reference comparison returns a signed difference, not percent', () {
     final reference = ScienceModels.buildExperiment(
-      id: 'runA', mode: 'motion', parameters: motion,
-      now: DateTime.utc(2026, 11, 15));
+        id: 'runA',
+        mode: 'motion',
+        parameters: motion,
+        now: DateTime.utc(2026, 11, 15));
     expect(ScienceModels.compareResults(reference, 'motion', motion), 0);
-    expect(ScienceModels.compareResults(reference, 'motion',
-      {...motion, 'acceleration': 4.0}), closeTo(100, 1e-10));
-    expect(() => ScienceModels.compareResults(reference, 'linear',
-      {'slope': 1.0, 'intercept': 2.0, 'minX': -10.0, 'maxX': 10.0}),
-      throwsArgumentError);
+    expect(
+        ScienceModels.compareResults(
+            reference, 'motion', {...motion, 'acceleration': 4.0}),
+        closeTo(100, 1e-10));
+    expect(
+        () => ScienceModels.compareResults(reference, 'linear',
+            {'slope': 1.0, 'intercept': 2.0, 'minX': -10.0, 'maxX': 10.0}),
+        throwsArgumentError);
   });
 
   test('malformed and unbounded simulation inputs fail closed', () {
-    expect(() => ScienceModels.sampledPoints('unknown', motion), throwsArgumentError);
-    expect(() => ScienceModels.measurementsCsv('motion',
-      {...motion, 'seconds': -1}), throwsArgumentError);
-    expect(() => ScienceModels.compareResults({'mode': 'motion',
-      'parameters': {'acceleration': 'injection'}}, 'motion', motion),
-      throwsFormatException);
+    expect(() => ScienceModels.sampledPoints('unknown', motion),
+        throwsArgumentError);
+    expect(
+        () =>
+            ScienceModels.measurementsCsv('motion', {...motion, 'seconds': -1}),
+        throwsArgumentError);
+    expect(
+        () => ScienceModels.compareResults({
+              'mode': 'motion',
+              'parameters': {'acceleration': 'injection'}
+            }, 'motion', motion),
+        throwsFormatException);
   });
 }

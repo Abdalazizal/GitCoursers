@@ -21,15 +21,32 @@ class DashboardLayout {
   };
 
   /// Sections short enough to sit beside another one on wide screens.
-  static const halfAllowed = {'next', 'progress', 'resume', 'urgent', 'upcoming', 'shortcuts', 'goals'};
+  static const halfAllowed = {
+    'next',
+    'progress',
+    'resume',
+    'urgent',
+    'upcoming',
+    'shortcuts',
+    'goals'
+  };
 
   /// Monday first, matching the order of the weekly counts.
-  static const weekdayNames = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
+  static const weekdayNames = [
+    'الإثنين',
+    'الثلاثاء',
+    'الأربعاء',
+    'الخميس',
+    'الجمعة',
+    'السبت',
+    'الأحد'
+  ];
 
   static String labelOf(String id) => sections[id] ?? id;
 
   static List<Map<String, dynamic>> defaults() => [
-        for (final id in sections.keys) {'id': id, 'visible': true, 'width': 'full'},
+        for (final id in sections.keys)
+          {'id': id, 'visible': true, 'width': 'full'},
       ];
 
   /// Keeps known sections only, once each, in the stored order. Missing
@@ -41,10 +58,12 @@ class DashboardLayout {
       for (final e in raw) {
         if (e is! Map) continue;
         final id = e['id'];
-        if (id is! String || !sections.containsKey(id) || !seen.add(id)) continue;
+        if (id is! String || !sections.containsKey(id) || !seen.add(id))
+          continue;
         final visible = e['visible'] is bool ? e['visible'] as bool : true;
         final half = e['width'] == 'half' && halfAllowed.contains(id);
-        out.add({'id': id, 'visible': visible, 'width': half ? 'half' : 'full'});
+        out.add(
+            {'id': id, 'visible': visible, 'width': half ? 'half' : 'full'});
       }
     }
     for (final d in defaults()) {
@@ -54,8 +73,11 @@ class DashboardLayout {
   }
 
   /// Moves one section by [delta] places; a move past either end changes nothing.
-  static List<Map<String, dynamic>> move(List<Map<String, dynamic>> layout, String id, int delta) {
-    final list = [for (final s in layout) {...s}];
+  static List<Map<String, dynamic>> move(
+      List<Map<String, dynamic>> layout, String id, int delta) {
+    final list = [
+      for (final s in layout) {...s}
+    ];
     final from = list.indexWhere((s) => s['id'] == id);
     if (from < 0) throw const FormatException('القسم غير موجود');
     final to = from + delta;
@@ -65,21 +87,35 @@ class DashboardLayout {
     return list;
   }
 
-  static List<Map<String, dynamic>> setVisible(List<Map<String, dynamic>> layout, String id, bool visible) =>
-      [for (final s in layout) if (s['id'] == id) {...s, 'visible': visible} else {...s}];
+  static List<Map<String, dynamic>> setVisible(
+          List<Map<String, dynamic>> layout, String id, bool visible) =>
+      [
+        for (final s in layout)
+          if (s['id'] == id) {...s, 'visible': visible} else {...s}
+      ];
 
-  static List<Map<String, dynamic>> setWidth(List<Map<String, dynamic>> layout, String id, String width) {
-    if (width != 'full' && width != 'half') throw const FormatException('العرض غير صالح');
+  static List<Map<String, dynamic>> setWidth(
+      List<Map<String, dynamic>> layout, String id, String width) {
+    if (width != 'full' && width != 'half')
+      throw const FormatException('العرض غير صالح');
     if (width == 'half' && !halfAllowed.contains(id)) {
       throw FormatException('لا يمكن عرض "${labelOf(id)}" بنصف الصفحة');
     }
-    return [for (final s in layout) if (s['id'] == id) {...s, 'width': width} else {...s}];
+    return [
+      for (final s in layout)
+        if (s['id'] == id) {...s, 'width': width} else {...s}
+    ];
   }
 
-  static List<Map<String, dynamic>> visibleOnly(List<Map<String, dynamic>> layout) =>
-      [for (final s in layout) if (s['visible'] == true) s];
+  static List<Map<String, dynamic>> visibleOnly(
+          List<Map<String, dynamic>> layout) =>
+      [
+        for (final s in layout)
+          if (s['visible'] == true) s
+      ];
 
-  static String encode(List<Map<String, dynamic>> layout) => jsonEncode(normalize(layout));
+  static String encode(List<Map<String, dynamic>> layout) =>
+      jsonEncode(normalize(layout));
 
   /// A stored value that cannot be read gives the default layout.
   static List<Map<String, dynamic>> decode(String? raw) {

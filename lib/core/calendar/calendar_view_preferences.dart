@@ -19,12 +19,18 @@ class CalendarViewPreferences {
   final bool showMiniMap;
   final bool showCompleted;
   final bool showReminderPanel;
+
   /// Reminder preview window; no effect on native delivery schedules.
   final int reminderHorizonDays;
 
-  CalendarViewPreferences copyWith({int? initialTab, bool? compactRows,
-    bool? newestFirst, bool? showMiniMap, bool? showCompleted,
-    bool? showReminderPanel, int? reminderHorizonDays}) =>
+  CalendarViewPreferences copyWith(
+          {int? initialTab,
+          bool? compactRows,
+          bool? newestFirst,
+          bool? showMiniMap,
+          bool? showCompleted,
+          bool? showReminderPanel,
+          int? reminderHorizonDays}) =>
       CalendarViewPreferences(
         initialTab: initialTab ?? this.initialTab,
         compactRows: compactRows ?? this.compactRows,
@@ -36,11 +42,14 @@ class CalendarViewPreferences {
       );
 
   Map<String, dynamic> toJson() => {
-    'initialTab': initialTab, 'compactRows': compactRows,
-    'newestFirst': newestFirst, 'showMiniMap': showMiniMap,
-    'showCompleted': showCompleted, 'showReminderPanel': showReminderPanel,
-    'reminderHorizonDays': reminderHorizonDays,
-  };
+        'initialTab': initialTab,
+        'compactRows': compactRows,
+        'newestFirst': newestFirst,
+        'showMiniMap': showMiniMap,
+        'showCompleted': showCompleted,
+        'showReminderPanel': showReminderPanel,
+        'reminderHorizonDays': reminderHorizonDays,
+      };
 
   String encode() => jsonEncode(toJson());
 
@@ -57,8 +66,10 @@ class CalendarViewPreferences {
         showMiniMap: object['showMiniMap'] != false,
         showCompleted: object['showCompleted'] != false,
         showReminderPanel: object['showReminderPanel'] != false,
-        reminderHorizonDays: const {7, 14, 30}.contains(object['reminderHorizonDays'])
-          ? object['reminderHorizonDays'] as int : 7,
+        reminderHorizonDays:
+            const {7, 14, 30}.contains(object['reminderHorizonDays'])
+                ? object['reminderHorizonDays'] as int
+                : 7,
       );
     } catch (_) {
       // A malformed preference must never block access to actual events.
@@ -68,10 +79,12 @@ class CalendarViewPreferences {
 
   /// Returns a new list; does not reorder the caller's original records.
   static List<Map<String, dynamic>> sortOccurrences(
-    Iterable<Map<String, dynamic>> rows, {bool newestFirst = false,
+      Iterable<Map<String, dynamic>> rows,
+      {bool newestFirst = false,
       bool showCompleted = true}) {
-    final ordered = rows.where((row) => showCompleted || row['status'] != 'done')
-      .toList(growable: false);
+    final ordered = rows
+        .where((row) => showCompleted || row['status'] != 'done')
+        .toList(growable: false);
     ordered.sort((a, b) {
       final first = (a['instanceStartUtc'] ?? a['startUtc'])?.toString() ?? '';
       final second = (b['instanceStartUtc'] ?? b['startUtc'])?.toString() ?? '';

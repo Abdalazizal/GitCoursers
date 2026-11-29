@@ -52,13 +52,16 @@ class _PythonTraceScreenState extends State<PythonTraceScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text('مفسّر Python فرعي داخل التطبيق. لا يُشغَّل أي كود خارجي، ولا يُحفظ الكود هنا.'),
+          const Text(
+              'مفسّر Python فرعي داخل التطبيق. لا يُشغَّل أي كود خارجي، ولا يُحفظ الكود هنا.'),
           const SizedBox(height: 4),
-          const Text('مدعوم: الإسناد، print، if و elif و else، while، for في range، '
+          const Text(
+              'مدعوم: الإسناد، print، if و elif و else، while، for في range، '
               'الأعداد والنصوص والقيم المنطقية، و + - * // % والمقارنات. '
               'غير مدعوم: الدوال والقوائم والقواميس والاستيراد.'),
           const SizedBox(height: 4),
-          Text('الحدود: ${PyTrace.maxCodeChars} حرف للكود، و${PyTrace.defaultMaxSteps} خطوة لكل تشغيل.'),
+          Text(
+              'الحدود: ${PyTrace.maxCodeChars} حرف للكود، و${PyTrace.defaultMaxSteps} خطوة لكل تشغيل.'),
           const SizedBox(height: 12),
           TextField(
             controller: _controller,
@@ -108,7 +111,8 @@ class _PythonTraceScreenState extends State<PythonTraceScreen> {
     final isLast = _index == r.steps.length - 1;
 
     widgets.addAll([
-      Text('الخطوة ${_index + 1} من ${r.steps.length}', key: const ValueKey('step_counter')),
+      Text('الخطوة ${_index + 1} من ${r.steps.length}',
+          key: const ValueKey('step_counter')),
       const SizedBox(height: 8),
       Row(children: [
         OutlinedButton(

@@ -9,7 +9,8 @@ import 'support/widget_hive.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('short wide lab windows collapse analytics instead of overflowing',
+  testWidgets(
+      'short wide lab windows collapse analytics instead of overflowing',
       (tester) async {
     tester.view.physicalSize = const Size(1180, 630);
     tester.view.devicePixelRatio = 1;
@@ -24,8 +25,8 @@ void main() {
         final box = await Hive.openBox<String>('lab_short_v397');
         return LocalStore.fromBox(box);
       }))!;
-      await tester.pumpWidget(MaterialApp(home: LabWorkspaceScreen(
-        store: store, initialTab: 0)));
+      await tester.pumpWidget(
+          MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 0)));
       await tester.pumpAndSettle();
       expect(find.text('مؤشرات المختبر والتحكم في العرض'), findsOneWidget);
       await tester.tap(find.text('مؤشرات المختبر والتحكم في العرض'));

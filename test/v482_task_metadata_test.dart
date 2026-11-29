@@ -3,16 +3,21 @@ import 'package:smart_horizons_academy/core/learning/study_plan.dart';
 
 void main() {
   Map<String, dynamic> task() => {
-    'id': 'task-1', 'nodeId': 'manual', 'title': 'مراجعة',
-    'date': '2026-11-19', 'minutes': 25, 'durationSeconds': 1500,
-    'done': false,
-  };
+        'id': 'task-1',
+        'nodeId': 'manual',
+        'title': 'مراجعة',
+        'date': '2026-11-19',
+        'minutes': 25,
+        'durationSeconds': 1500,
+        'done': false,
+      };
 
   test('legacy tasks without priority or notes remain valid', () {
     expect(StudyPlan.validate([task()]), isEmpty);
   });
   test('new task metadata is accepted', () {
-    final record = task()..addAll({'priority': 'urgent', 'notes': 'راجع الملخص'});
+    final record = task()
+      ..addAll({'priority': 'urgent', 'notes': 'راجع الملخص'});
     expect(StudyPlan.validate([record]), isEmpty);
   });
   test('unknown priority is rejected', () {

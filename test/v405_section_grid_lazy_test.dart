@@ -9,21 +9,25 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(390, 820));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final built = <int>{};
-    await tester.pumpWidget(MaterialApp(home: Scaffold(
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
       body: CustomScrollView(slivers: [
         const SliverToBoxAdapter(child: SizedBox(height: 180)),
-        SliverPadding(padding: const EdgeInsets.all(12),
-          sliver: SliverLayoutBuilder(builder: (context, constraints) =>
-            SliverGrid.builder(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 1, mainAxisExtent: 130),
-              itemCount: 240,
-              itemBuilder: (_, index) {
-                built.add(index);
-                return Card(key: ValueKey('section-$index'),
-                  child: Text('القسم الفرعي $index'));
-              },
-            ))),
+        SliverPadding(
+            padding: const EdgeInsets.all(12),
+            sliver: SliverLayoutBuilder(
+                builder: (context, constraints) => SliverGrid.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 1, mainAxisExtent: 130),
+                      itemCount: 240,
+                      itemBuilder: (_, index) {
+                        built.add(index);
+                        return Card(
+                            key: ValueKey('section-$index'),
+                            child: Text('القسم الفرعي $index'));
+                      },
+                    ))),
       ]),
     )));
     await tester.pumpAndSettle();

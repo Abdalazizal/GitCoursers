@@ -5,16 +5,25 @@ import 'package:smart_horizons_academy/core/knowledge/knowledge_share.dart';
 import 'package:smart_horizons_academy/core/knowledge/knowledge_studio.dart';
 
 Map<String, dynamic> doc() => {
-  ...KnowledgeStudio.create(id: 'd1', title: 'ملخص', markdown: 'نص', folder: 'عام/رياضيات',
-      tags: ['جبر'], sourceRef: 'كتاب', now: DateTime.utc(2026, 1, 1)),
-  'version': 2,
-};
+      ...KnowledgeStudio.create(
+          id: 'd1',
+          title: 'ملخص',
+          markdown: 'نص',
+          folder: 'عام/رياضيات',
+          tags: ['جبر'],
+          sourceRef: 'كتاب',
+          now: DateTime.utc(2026, 1, 1)),
+      'version': 2,
+    };
 
 void main() {
-  test('terms are split on commas, trimmed, and checked for length and count', () {
-    expect(KnowledgeShare.parseTerms('رياضيات، فيزياء , '), ['رياضيات', 'فيزياء']);
+  test('terms are split on commas, trimmed, and checked for length and count',
+      () {
+    expect(
+        KnowledgeShare.parseTerms('رياضيات، فيزياء , '), ['رياضيات', 'فيزياء']);
     expect(() => KnowledgeShare.parseTerms('أ'), throwsFormatException);
-    expect(() => KnowledgeShare.parseTerms(List.filled(11, 'ab').join(',')), throwsFormatException);
+    expect(() => KnowledgeShare.parseTerms(List.filled(11, 'ab').join(',')),
+        throwsFormatException);
     expect(KnowledgeShare.parseTerms(''), isEmpty);
   });
 
@@ -26,7 +35,8 @@ void main() {
   test('overlapping occurrences are merged into one marker', () {
     // Matching is by substring (like search): 'كتاب' and the overlapping 'تاب'
     // merge into one marker; the article 'ال' is outside the term.
-    expect(KnowledgeShare.redactText('كتاب الكتاب', ['كتاب', 'تاب']), '[مُنقَّح] ال[مُنقَّح]');
+    expect(KnowledgeShare.redactText('كتاب الكتاب', ['كتاب', 'تاب']),
+        '[مُنقَّح] ال[مُنقَّح]');
     expect(KnowledgeShare.redactText('كتاب', ['كتاب', 'تاب']), '[مُنقَّح]');
     expect(KnowledgeShare.redactText('نص', []), 'نص');
   });
@@ -55,7 +65,9 @@ void main() {
     expect(out, contains('# ملخص'));
   });
 
-  test('the JSON copy is read-only, omits the internal id, and applies the same redaction', () {
+  test(
+      'the JSON copy is read-only, omits the internal id, and applies the same redaction',
+      () {
     final map = jsonDecode(KnowledgeShare.viewJson(doc(),
         redact: {'source', 'folder'}, terms: ['نص'])) as Map<String, dynamic>;
     expect(map['format'], KnowledgeShare.format);
@@ -73,6 +85,7 @@ void main() {
   });
 
   test('a newline in the summary counts as a space for multi-word matches', () {
-    expect(KnowledgeShare.redactText('كتاب\nالمدرسة', ['كتاب المدرسة']), '[مُنقَّح]');
+    expect(KnowledgeShare.redactText('كتاب\nالمدرسة', ['كتاب المدرسة']),
+        '[مُنقَّح]');
   });
 }

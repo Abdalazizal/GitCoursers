@@ -13,16 +13,25 @@ void main() {
   final progress = <Map<String, dynamic>>[
     {'id': 'n1', 'status': 2, 'completedAt': '2026-11-12T08:00:00'},
   ];
-  final nodes = <Map<String, dynamic>>[{'id': 'n1', 'title': 'الدرس الأول'}];
+  final nodes = <Map<String, dynamic>>[
+    {'id': 'n1', 'title': 'الدرس الأول'}
+  ];
   final assessments = <Map<String, dynamic>>[
     {'completedAt': '2026-11-13T07:00:00', 'percent': 50},
     {'completedAt': '2026-11-05T07:00:00', 'percent': 80},
   ];
 
-  List<Map<String, String>> rows(String kind) => PerformanceIndicators.sources(kind: kind,
-      plan: plan, progress: progress, nodes: nodes, assessments: assessments, now: now, days: 7);
+  List<Map<String, String>> rows(String kind) => PerformanceIndicators.sources(
+      kind: kind,
+      plan: plan,
+      progress: progress,
+      nodes: nodes,
+      assessments: assessments,
+      now: now,
+      days: 7);
 
-  test('source rows match the counts shown by each indicator, newest first', () {
+  test('source rows match the counts shown by each indicator, newest first',
+      () {
     final tasks = rows('tasks');
     expect(tasks.map((r) => r['title']).toList(), ['أ', 'ب']);
     final lessons = rows('lessons');

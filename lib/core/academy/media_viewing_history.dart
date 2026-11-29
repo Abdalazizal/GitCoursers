@@ -10,15 +10,18 @@ class MediaViewingHistory {
   static const maxIncrementMs = 120000;
 
   static String identity(String projectId, String sourceName, int sourceBytes) {
-    if (projectId.trim().isEmpty || projectId.length > 100 ||
-        sourceName.trim().isEmpty || sourceName.length > 250 ||
+    if (projectId.trim().isEmpty ||
+        projectId.length > 100 ||
+        sourceName.trim().isEmpty ||
+        sourceName.length > 250 ||
         sourceBytes <= 0) {
       throw const FormatException('بيانات مصدر التشغيل غير صالحة');
     }
     // Stable FNV-1a over project and file metadata; the original fields are
     // also stored and checked on every update, making collisions fail closed.
     var hash = 0x811c9dc5;
-    for (final code in '$projectId\u0000$sourceName\u0000$sourceBytes'.codeUnits) {
+    for (final code
+        in '$projectId\u0000$sourceName\u0000$sourceBytes'.codeUnits) {
       hash = ((hash ^ code) * 0x01000193) & 0xffffffff;
     }
     return 'view_${projectId}_${hash.toRadixString(16)}';
@@ -26,7 +29,8 @@ class MediaViewingHistory {
 
   static List<String> validate(List<Map<String, dynamic>> records) {
     final errors = <String>[];
-    if (records.length > maxRecords) errors.add('عدد سجلات المشاهدة أكبر من الحد المحلي');
+    if (records.length > maxRecords)
+      errors.add('عدد سجلات المشاهدة أكبر من الحد المحلي');
     final ids = <String>{};
     for (final row in records) {
       final id = row['id'];
@@ -36,14 +40,22 @@ class MediaViewingHistory {
       final position = row['positionMs'];
       final duration = row['durationMs'];
       final watched = row['watchedMs'];
-      if (id is! String || !ids.add(id) ||
-          projectId is! String || name is! String || bytes is! int ||
+      if (id is! String ||
+          !ids.add(id) ||
+          projectId is! String ||
+          name is! String ||
+          bytes is! int ||
           row['title'] is! String ||
           (row['title'] as String).trim().isEmpty ||
           (row['title'] as String).length > 180 ||
-          position is! int || duration is! int || watched is! int ||
-          position < 0 || duration <= 0 || position > duration ||
-          watched < 0 || watched > 3600000000 || // up to 1000h of replays
+          position is! int ||
+          duration is! int ||
+          watched is! int ||
+          position < 0 ||
+          duration <= 0 ||
+          position > duration ||
+          watched < 0 ||
+          watched > 3600000000 || // up to 1000h of replays
           row['archived'] is! bool ||
           DateTime.tryParse(row['updatedAt']?.toString() ?? '') == null) {
         errors.add('سجل مشاهدة غير صالح');
@@ -68,7 +80,10 @@ class MediaViewingHistory {
     return [
       for (final row in rows)
         if ((row['archived'] == true) == archived &&
-            '${row['title']} ${row['sourceName']}'.toLowerCase().contains(needle)) row,
+            '${row['title']} ${row['sourceName']}'
+                .toLowerCase()
+                .contains(needle))
+          row,
     ];
   }
 
@@ -94,8 +109,12 @@ class MediaViewingHistory {
     required double speed,
     required bool continuouslyPlaying,
   }) {
-    if (!continuouslyPlaying || elapsedMs <= 0 || elapsedMs > 10000 ||
-        speed < 0.5 || speed > 2 || !speed.isFinite) {
+    if (!continuouslyPlaying ||
+        elapsedMs <= 0 ||
+        elapsedMs > 10000 ||
+        speed < 0.5 ||
+        speed > 2 ||
+        !speed.isFinite) {
       return 0;
     }
     final movement = afterPositionMs - beforePositionMs;
@@ -106,7 +125,8 @@ class MediaViewingHistory {
   /// Where a learner resumes a file. Starts at 0 when there is no usable record,
   /// the record is archived, the identity is invalid or duplicated, the saved
   /// position is under 5 seconds, or it is within the last 10 seconds (finished).
-  static int resumePositionMs(List<Map<String, dynamic>> records, {
+  static int resumePositionMs(
+    List<Map<String, dynamic>> records, {
     required String projectId,
     required String sourceName,
     required int sourceBytes,
@@ -142,17 +162,22 @@ class MediaViewingHistory {
     final problems = validate(existing);
     if (problems.isNotEmpty) throw FormatException(problems.first);
     final id = identity(projectId, sourceName, sourceBytes);
-    if (watchedDeltaMs < 0 || watchedDeltaMs > maxIncrementMs ||
-        durationMs <= 0 || positionMs < 0 || positionMs > durationMs ||
-        title.trim().isEmpty || title.length > 180) {
+    if (watchedDeltaMs < 0 ||
+        watchedDeltaMs > maxIncrementMs ||
+        durationMs <= 0 ||
+        positionMs < 0 ||
+        positionMs > durationMs ||
+        title.trim().isEmpty ||
+        title.length > 180) {
       throw const FormatException('قياسات المشاهدة غير صالحة');
     }
     final matches = existing.where((r) => r['id'] == id).toList();
     if (matches.length > 1) throw StateError('هوية مشاهدة مكررة');
     final before = matches.firstOrNull;
-    if (before != null && (before['projectId'] != projectId ||
-        before['sourceName'] != sourceName ||
-        before['sourceBytes'] != sourceBytes)) {
+    if (before != null &&
+        (before['projectId'] != projectId ||
+            before['sourceName'] != sourceName ||
+            before['sourceBytes'] != sourceBytes)) {
       throw StateError('تعارض هوية ملف الوسائط؛ لم نستبدل سجلاً قديماً');
     }
     final next = <String, dynamic>{
@@ -181,10 +206,15 @@ class MediaViewingHistory {
       List<Map<String, dynamic>> existing, String id, bool archived) {
     final problems = validate(existing);
     if (problems.isNotEmpty) throw FormatException(problems.first);
-    if (!existing.any((r) => r['id'] == id)) throw StateError('السجل لم يعد موجودًا');
-    final updated = [for (final row in existing)
-      if (row['id'] == id) {...row, 'archived': archived}
-      else Map<String, dynamic>.from(row)];
+    if (!existing.any((r) => r['id'] == id))
+      throw StateError('السجل لم يعد موجودًا');
+    final updated = [
+      for (final row in existing)
+        if (row['id'] == id)
+          {...row, 'archived': archived}
+        else
+          Map<String, dynamic>.from(row)
+    ];
     return updated;
   }
 
@@ -192,8 +222,11 @@ class MediaViewingHistory {
       List<Map<String, dynamic>> existing, String id) {
     final problems = validate(existing);
     if (problems.isNotEmpty) throw FormatException(problems.first);
-    if (!existing.any((row) => row['id'] == id)) throw StateError('السجل لم يعد موجودًا');
-    return existing.where((row) => row['id'] != id)
-      .map((row) => Map<String, dynamic>.from(row)).toList();
+    if (!existing.any((row) => row['id'] == id))
+      throw StateError('السجل لم يعد موجودًا');
+    return existing
+        .where((row) => row['id'] != id)
+        .map((row) => Map<String, dynamic>.from(row))
+        .toList();
   }
 }

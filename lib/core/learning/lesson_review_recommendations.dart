@@ -1,4 +1,3 @@
-
 /// Review hints based only on missed, self-graded questions with explicit links.
 /// No inferred mastery and no fuzzy matching of lesson titles.
 class LessonReviewRecommendations {
@@ -9,7 +8,8 @@ class LessonReviewRecommendations {
   }) {
     final nodeById = <String, Map<String, dynamic>>{
       for (final node in nodes)
-        if ((node['id']?.toString() ?? '').isNotEmpty) node['id'].toString(): node,
+        if ((node['id']?.toString() ?? '').isNotEmpty)
+          node['id'].toString(): node,
     };
     final questionToNodes = <String, Set<String>>{};
     for (final link in links) {
@@ -21,7 +21,8 @@ class LessonReviewRecommendations {
     }
     final counts = <String, int>{};
     for (final attempt in history) {
-      if (attempt['grading'] != 'self_reported' || attempt['missed'] is! List) continue;
+      if (attempt['grading'] != 'self_reported' || attempt['missed'] is! List)
+        continue;
       for (final item in attempt['missed'] as List) {
         if (item is! Map) continue;
         final id = item['questionId']?.toString() ?? '';
@@ -33,11 +34,18 @@ class LessonReviewRecommendations {
     }
     final result = <Map<String, dynamic>>[
       for (final entry in counts.entries)
-        {'nodeId': entry.key, 'title': nodeById[entry.key]!['title']?.toString() ?? '', 'missedCount': entry.value},
+        {
+          'nodeId': entry.key,
+          'title': nodeById[entry.key]!['title']?.toString() ?? '',
+          'missedCount': entry.value
+        },
     ];
     result.sort((a, b) {
-      final difference = (b['missedCount'] as int).compareTo(a['missedCount'] as int);
-      return difference != 0 ? difference : (a['title'] as String).compareTo(b['title'] as String);
+      final difference =
+          (b['missedCount'] as int).compareTo(a['missedCount'] as int);
+      return difference != 0
+          ? difference
+          : (a['title'] as String).compareTo(b['title'] as String);
     });
     return result;
   }

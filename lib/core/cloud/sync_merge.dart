@@ -15,10 +15,12 @@ class SyncMerge {
   }
 
   static Map<String, List<Map<String, dynamic>>> mergeAll(
-      Map<String, List<Map<String, dynamic>>> local,
-      Map<String, List<Map<String, dynamic>>> remote,
-      {bool cloudWins = false}) => {
-    for (final key in {...local.keys, ...remote.keys})
-      key: combine(local[key] ?? [], remote[key] ?? [], cloudWins: cloudWins),
-  };
+          Map<String, List<Map<String, dynamic>>> local,
+          Map<String, List<Map<String, dynamic>>> remote,
+          {bool cloudWins = false}) =>
+      {
+        for (final key in {...local.keys, ...remote.keys})
+          key: combine(local[key] ?? [], remote[key] ?? [],
+              cloudWins: cloudWins),
+      };
 }

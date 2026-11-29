@@ -19,43 +19,52 @@ class LocalReminders {
   Future<void> _calendarScheduleTail = Future<void>.value();
   Future<void> _studyScheduleTail = Future<void>.value();
   Future<void> _digestScheduleTail = Future<void>.value();
-  bool get supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  bool get supported =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
   Future<bool> _ensureInitialized() async {
     if (!supported) return false;
     if (!_initialized) {
       tzdata.initializeTimeZones();
       const android = AndroidInitializationSettings('@drawable/ic_launcher');
-      _initialized = await _plugin.initialize(
-        const InitializationSettings(android: android)) ?? false;
+      _initialized = await _plugin
+              .initialize(const InitializationSettings(android: android)) ??
+          false;
     }
     return _initialized;
   }
 
   Future<bool> initializeAndRequestPermission() async {
     if (!await _ensureInitialized()) return false;
-    final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
     return await android?.requestNotificationsPermission() ?? false;
   }
 
   /// Queue study notification changes. A newer disable cannot be undone by an
   /// older in-flight scheduling request. The queue is independent from calendar
   /// and overdue-digest notifications, which own different ID namespaces.
-  Future<void> sync(List<Map<String, dynamic>> sessions, {required bool enabled, required int minutesBefore, Map<String, dynamic>? preferences}) async {
+  Future<void> sync(List<Map<String, dynamic>> sessions,
+      {required bool enabled,
+      required int minutesBefore,
+      Map<String, dynamic>? preferences}) async {
     final previous = _studyScheduleTail;
     final completed = Completer<void>();
     _studyScheduleTail = completed.future;
     try {
       await previous;
-      await _replaceStudyReminders(sessions, enabled: enabled,
-          minutesBefore: minutesBefore, preferences: preferences);
+      await _replaceStudyReminders(sessions,
+          enabled: enabled,
+          minutesBefore: minutesBefore,
+          preferences: preferences);
     } finally {
       completed.complete();
     }
   }
 
   Future<void> _replaceStudyReminders(List<Map<String, dynamic>> sessions,
-      {required bool enabled, required int minutesBefore,
+      {required bool enabled,
+      required int minutesBefore,
       Map<String, dynamic>? preferences}) async {
     if (!supported) return;
     // Disabling reminders must still cancel previously scheduled alarms even
@@ -68,15 +77,23 @@ class LocalReminders {
     }
     // Only cancel IDs managed by the study planner, not unrelated notifications.
     final pending = await _plugin.pendingNotificationRequests();
-    final ids = {for (final s in sessions) for (var slot = 0; slot < 5; slot++) ReminderSchedule.notificationIdForSlot(s['id'], slot)};
+    final ids = {
+      for (final s in sessions)
+        for (var slot = 0; slot < 5; slot++)
+          ReminderSchedule.notificationIdForSlot(s['id'], slot)
+    };
     // Previously deleted sessions are tracked separately in persistent settings by the caller.
     // A pending request is a study reminder when its payload says so, or when it has
     // no payload and its ID matches a session. Project and review requests never match.
-    final legacyIds = sessions.map((s) => ReminderSchedule.legacyNotificationId(s['id'])).toSet();
+    final legacyIds = sessions
+        .map((s) => ReminderSchedule.legacyNotificationId(s['id']))
+        .toSet();
     for (final n in pending) {
       final payload = n.payload;
-      final studyByPayload = payload != null && payload.startsWith('academy:session:');
-      final studyByIdOnly = payload == null && !ReminderSchedule.isReservedId(n.id) &&
+      final studyByPayload =
+          payload != null && payload.startsWith('academy:session:');
+      final studyByIdOnly = payload == null &&
+          !ReminderSchedule.isReservedId(n.id) &&
           (ids.contains(n.id) || legacyIds.contains(n.id));
       if (studyByPayload || studyByIdOnly) await _plugin.cancel(n.id);
     }
@@ -90,16 +107,21 @@ class LocalReminders {
         final when = times[slot];
         await _plugin.zonedSchedule(
           ReminderSchedule.notificationIdForSlot(s['id'], slot),
-          category == 'exam' ? 'موعد الاختبار: ${s['title']}' : 'موعد المذاكرة: ${s['title']}',
+          category == 'exam'
+              ? 'موعد الاختبار: ${s['title']}'
+              : 'موعد المذاكرة: ${s['title']}',
           'المادة: ${s['subject'] ?? ''} • تبدأ الجلسة قريباً',
           tz.TZDateTime.from(when.toUtc(), tz.UTC),
-          const NotificationDetails(android: AndroidNotificationDetails(
-            'study_sessions_v320', 'تذكيرات الدراسة',
-            channelDescription: 'تنبيهات جلسات الدراسة المجدولة',
-            importance: Importance.high, priority: Priority.high)),
+          const NotificationDetails(
+              android: AndroidNotificationDetails(
+                  'study_sessions_v320', 'تذكيرات الدراسة',
+                  channelDescription: 'تنبيهات جلسات الدراسة المجدولة',
+                  importance: Importance.high,
+                  priority: Priority.high)),
           payload: 'academy:session:${s['id']}:$slot',
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-          uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+          uiLocalNotificationDateInterpretation:
+              UILocalNotificationDateInterpretation.absoluteTime,
         );
       }
     }
@@ -128,7 +150,8 @@ class LocalReminders {
       {required bool enabled}) async {
     if (!supported) return;
     if (AcademicCalendar.validate(events).isNotEmpty) {
-      throw const FormatException('بيانات التقويم غير سليمة؛ لم تُجدول التنبيهات');
+      throw const FormatException(
+          'بيانات التقويم غير سليمة؛ لم تُجدول التنبيهات');
     }
     if (!await _ensureInitialized()) return;
     if (enabled && !await initializeAndRequestPermission()) {
@@ -144,8 +167,8 @@ class LocalReminders {
     if (!enabled) return;
     final now = DateTime.now();
     final windowEnd = now.add(const Duration(days: 31));
-    final occurrences = AcademicCalendar.occurrences(events,
-        now.subtract(const Duration(days: 1)), windowEnd);
+    final occurrences = AcademicCalendar.occurrences(
+        events, now.subtract(const Duration(days: 1)), windowEnd);
     final alarms = CalendarReminderRules.upcoming(occurrences, now);
     final usedIds = <int>{};
     for (final alarm in alarms) {
@@ -158,18 +181,23 @@ class LocalReminders {
         id = id == 58999999 ? 55000000 : id + 1;
       }
       await _plugin.zonedSchedule(
-        id, 'موعدك الأكاديمي: ${alarm.title}',
-        alarm.minutesBefore == 0 ? 'حان وقت الموعد' :
-          'يبدأ الموعد بعد ${alarm.minutesBefore} دقيقة',
+        id,
+        'موعدك الأكاديمي: ${alarm.title}',
+        alarm.minutesBefore == 0
+            ? 'حان وقت الموعد'
+            : 'يبدأ الموعد بعد ${alarm.minutesBefore} دقيقة',
         tz.TZDateTime.from(alarm.notifyAtUtc, tz.UTC),
-        const NotificationDetails(android: AndroidNotificationDetails(
-          'academic_calendar_v404', 'التقويم الأكاديمي',
-          channelDescription: 'تذكيرات المواعيد الأكاديمية التي اختارها المستخدم',
-          importance: Importance.high, priority: Priority.high)),
+        const NotificationDetails(
+            android: AndroidNotificationDetails(
+                'academic_calendar_v404', 'التقويم الأكاديمي',
+                channelDescription:
+                    'تذكيرات المواعيد الأكاديمية التي اختارها المستخدم',
+                importance: Importance.high,
+                priority: Priority.high)),
         payload: 'academy:calendar:${alarm.identity}',
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
+            UILocalNotificationDateInterpretation.absoluteTime,
       );
     }
   }
@@ -179,7 +207,8 @@ class LocalReminders {
 
   /// Serializes every digest edit so an older async request cannot recreate
   /// an alarm after a newer cancellation. Cancellation works without permission.
-  Future<void> syncOverdueDigest({required DateTime? when, required int count}) async {
+  Future<void> syncOverdueDigest(
+      {required DateTime? when, required int count}) async {
     if (count < 0) throw ArgumentError.value(count, 'count');
     final previous = _digestScheduleTail;
     final completed = Completer<void>();
@@ -192,62 +221,79 @@ class LocalReminders {
     }
   }
 
-  Future<void> _replaceOverdueDigest({required DateTime? when, required int count}) async {
+  Future<void> _replaceOverdueDigest(
+      {required DateTime? when, required int count}) async {
     if (!supported) return;
     if (!await _ensureInitialized()) {
-      if (when != null && count > 0) throw StateError('تعذر تهيئة إشعارات Android');
+      if (when != null && count > 0)
+        throw StateError('تعذر تهيئة إشعارات Android');
       return;
     }
     // Cancel even when permission has been revoked or no overdue tasks remain.
     await _plugin.cancel(overdueDigestId);
     if (when == null || count == 0) return;
     if (!when.isAfter(DateTime.now())) {
-      throw const FormatException('موعد تذكير المهام المتأخرة يجب أن يكون مستقبليًا');
+      throw const FormatException(
+          'موعد تذكير المهام المتأخرة يجب أن يكون مستقبليًا');
     }
     if (!await initializeAndRequestPermission()) {
       throw StateError('لم يتم السماح بإشعارات الهاتف');
     }
     await _plugin.zonedSchedule(
       overdueDigestId,
-      'لديك $count مهام متأخرة', 'افتح المهام العاجلة لتأجيلها أو تجزئتها',
+      'لديك $count مهام متأخرة',
+      'افتح المهام العاجلة لتأجيلها أو تجزئتها',
       tz.TZDateTime.from(when.toUtc(), tz.UTC),
-      const NotificationDetails(android: AndroidNotificationDetails(
-        'overdue_tasks_v346', 'المهام المتأخرة',
-        channelDescription: 'تذكير يومي واحد بالمهام المتأخرة',
-        importance: Importance.defaultImportance, priority: Priority.defaultPriority)),
+      const NotificationDetails(
+          android: AndroidNotificationDetails(
+              'overdue_tasks_v346', 'المهام المتأخرة',
+              channelDescription: 'تذكير يومي واحد بالمهام المتأخرة',
+              importance: Importance.defaultImportance,
+              priority: Priority.defaultPriority)),
       payload: 'academy:overdue:digest',
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
     );
   }
 
   /// Schedules one upcoming review notification, without changing study reminders.
-  Future<void> syncReview({required List<Map<String, dynamic>> questions,
-    required List<Map<String, dynamic>> states,
-    required Map<String, dynamic> preferences}) async {
+  Future<void> syncReview(
+      {required List<Map<String, dynamic>> questions,
+      required List<Map<String, dynamic>> states,
+      required Map<String, dynamic> preferences}) async {
     if (!supported) return;
     final allowed = await initializeAndRequestPermission();
     if (!allowed) throw StateError('لم يتم السماح بإشعارات الهاتف');
     await _plugin.cancel(ReviewNotificationSchedule.notificationId);
     final when = ReviewNotificationSchedule.next(
-      questions: questions, states: states, now: DateTime.now(), preferences: preferences);
+        questions: questions,
+        states: states,
+        now: DateTime.now(),
+        preferences: preferences);
     if (when == null) return;
     await _plugin.zonedSchedule(
       ReviewNotificationSchedule.notificationId,
-      'حان وقت مراجعة معلوماتك', 'افتح الأكاديمية وراجع الأسئلة المستحقة',
+      'حان وقت مراجعة معلوماتك',
+      'افتح الأكاديمية وراجع الأسئلة المستحقة',
       tz.TZDateTime.from(when.toUtc(), tz.UTC),
-      const NotificationDetails(android: AndroidNotificationDetails(
-        'spaced_review_v322', 'تذكيرات المراجعة',
-        channelDescription: 'تذكير بمراجعة الأسئلة وفق جدول المراجعة المتباعدة',
-        importance: Importance.high, priority: Priority.high)),
+      const NotificationDetails(
+          android: AndroidNotificationDetails(
+              'spaced_review_v322', 'تذكيرات المراجعة',
+              channelDescription:
+                  'تذكير بمراجعة الأسئلة وفق جدول المراجعة المتباعدة',
+              importance: Importance.high,
+              priority: Priority.high)),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
     );
   }
 
   /// Replaces every project deadline reminder with [reminders] (from ProjectSchedule.reminders).
   /// Only IDs in the project range are cancelled, so study and review reminders stay intact.
-  Future<void> syncProjectReminders(List<Map<String, dynamic>> reminders) async {
+  Future<void> syncProjectReminders(
+      List<Map<String, dynamic>> reminders) async {
     if (!supported) return;
     final allowed = await initializeAndRequestPermission();
     if (!allowed) throw StateError('لم يتم السماح بإشعارات الهاتف');
@@ -260,13 +306,17 @@ class LocalReminders {
         r['title'] as String,
         r['body'] as String,
         tz.TZDateTime.from((r['at'] as DateTime).toUtc(), tz.UTC),
-        const NotificationDetails(android: AndroidNotificationDetails(
-          'project_deadlines_v380', 'مواعيد المشاريع',
-          channelDescription: 'تذكير بمواعيد المشاريع والمراحل والمهام المفتوحة',
-          importance: Importance.high, priority: Priority.high)),
+        const NotificationDetails(
+            android: AndroidNotificationDetails(
+                'project_deadlines_v380', 'مواعيد المشاريع',
+                channelDescription:
+                    'تذكير بمواعيد المشاريع والمراحل والمهام المفتوحة',
+                importance: Importance.high,
+                priority: Priority.high)),
         payload: 'projects:deadline',
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
       );
     }
   }
@@ -280,7 +330,8 @@ class LocalReminders {
     // new ID, so only IDs below that range are cancelled here. Those left above it
     // are removed by the payload check in sync.
     final legacy = ReminderSchedule.legacyNotificationId(id);
-    if (legacy < ReminderSchedule.minNotificationId && !ReminderSchedule.isReservedId(legacy)) {
+    if (legacy < ReminderSchedule.minNotificationId &&
+        !ReminderSchedule.isReservedId(legacy)) {
       await _plugin.cancel(legacy);
     }
   }

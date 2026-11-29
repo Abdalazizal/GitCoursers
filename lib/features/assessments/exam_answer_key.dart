@@ -12,15 +12,19 @@ bool isObjectiveExamQuestion(Map question) =>
 
 List<String> examKeyChoices(Map question) {
   if (question['kind'] == 'true_false') return const ['true', 'false'];
-  if (question['kind'] == 'multiple_choice') return List<String>.from(question['options'] as List);
+  if (question['kind'] == 'multiple_choice')
+    return List<String>.from(question['options'] as List);
   return const [];
 }
 
 String examKeyAnswerLabel(Map question, String value) =>
-    question['kind'] == 'true_false' ? (value == 'true' ? 'صواب' : 'خطأ') : value;
+    question['kind'] == 'true_false'
+        ? (value == 'true' ? 'صواب' : 'خطأ')
+        : value;
 
 bool completeExamKey(Iterable<Map> questions, Map<String, String> answers) {
   final objective = questions.where(isObjectiveExamQuestion).toList();
-  return objective.isNotEmpty && objective.length == answers.length &&
+  return objective.isNotEmpty &&
+      objective.length == answers.length &&
       objective.every((q) => examKeyChoices(q).contains(answers[q['id']]));
 }

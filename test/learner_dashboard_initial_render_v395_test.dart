@@ -9,7 +9,8 @@ import 'support/widget_hive.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('empty student data shows a real dashboard rather than a blank route',
+  testWidgets(
+      'empty student data shows a real dashboard rather than a blank route',
       (tester) async {
     final dir = Directory.systemTemp.createTempSync('v395_dashboard_');
     try {
@@ -17,7 +18,8 @@ void main() {
         Hive.init(dir.path);
         return LocalStore.fromBox(await Hive.openBox<String>('test_dash_v395'));
       }))!;
-      await tester.pumpWidget(MaterialApp(home: LearnerDashboardScreen(store: store)));
+      await tester
+          .pumpWidget(MaterialApp(home: LearnerDashboardScreen(store: store)));
       // The first frame is explicit; no white empty body before local decoding.
       expect(find.text('لوحة متابعة الطالب'), findsOneWidget);
       await tester.pumpAndSettle();

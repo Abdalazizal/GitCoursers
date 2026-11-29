@@ -1,4 +1,5 @@
 import '../export/safe_csv.dart';
+
 /// Read-only verification of question-to-skill links against the current bank.
 /// Historic evidence is not silently rewritten when a question changes.
 class PerformanceQuestionIntegrity {
@@ -32,38 +33,77 @@ class PerformanceQuestionIntegrity {
     var changedQuestion = 0, malformed = 0, duplicateAttempts = 0;
     for (final attempt in attempts) {
       if (attempt['grading'] != 'objective_auto') continue;
-      final at = DateTime.tryParse(attempt['completedAt']?.toString() ?? '')?.toLocal();
+      final at = DateTime.tryParse(attempt['completedAt']?.toString() ?? '')
+          ?.toLocal();
       if (at == null || at.isBefore(start) || at.isAfter(end)) continue;
       if (track != 'all' && attempt['trackId']?.toString() != track) continue;
       final attemptId = attempt['id']?.toString() ?? '';
-      if (attemptId.isNotEmpty && !seen.add(attemptId)) { duplicateAttempts++; continue; }
+      if (attemptId.isNotEmpty && !seen.add(attemptId)) {
+        duplicateAttempts++;
+        continue;
+      }
       final evidence = attempt['questionEvidence'];
-      if (evidence is! List) { malformed++; continue; }
+      if (evidence is! List) {
+        malformed++;
+        continue;
+      }
       for (final item in evidence) {
-        if (item is! Map || item['correct'] is! bool) { malformed++; continue; }
+        if (item is! Map || item['correct'] is! bool) {
+          malformed++;
+          continue;
+        }
         final questionId = item['questionId']?.toString().trim() ?? '';
         final skillId = item['skillId']?.toString().trim() ?? '';
         final q = bank[questionId];
         String status;
-        if (questionId.isEmpty) { malformed++; status = 'invalid_evidence'; }
-        else if (duplicateQuestions.contains(questionId)) { duplicateQuestion++; status = 'duplicate_question'; }
-        else if (q == null) { missingQuestion++; status = 'missing_question'; }
-        else if (skillId.isEmpty || skills[skillId] == null) { missingSkill++; status = 'missing_skill'; }
-        else if (skills[skillId]! > 1) { ambiguousSkill++; status = 'ambiguous_skill'; }
-        else if (q['skillId']?.toString().trim() != skillId) { skillMismatch++; status = 'skill_mismatch'; }
-        else if ((item['questionVersion']?.toString() ?? '').isNotEmpty &&
-            (q['updatedAt']?.toString() ?? '') != item['questionVersion']?.toString()) {
-          changedQuestion++; status = 'question_version_changed';
-        } else { valid++; status = 'linked'; }
-        rows.add({'attemptId': attemptId, 'questionId': questionId,
-          'skillId': skillId, 'status': status});
+        if (questionId.isEmpty) {
+          malformed++;
+          status = 'invalid_evidence';
+        } else if (duplicateQuestions.contains(questionId)) {
+          duplicateQuestion++;
+          status = 'duplicate_question';
+        } else if (q == null) {
+          missingQuestion++;
+          status = 'missing_question';
+        } else if (skillId.isEmpty || skills[skillId] == null) {
+          missingSkill++;
+          status = 'missing_skill';
+        } else if (skills[skillId]! > 1) {
+          ambiguousSkill++;
+          status = 'ambiguous_skill';
+        } else if (q['skillId']?.toString().trim() != skillId) {
+          skillMismatch++;
+          status = 'skill_mismatch';
+        } else if ((item['questionVersion']?.toString() ?? '').isNotEmpty &&
+            (q['updatedAt']?.toString() ?? '') !=
+                item['questionVersion']?.toString()) {
+          changedQuestion++;
+          status = 'question_version_changed';
+        } else {
+          valid++;
+          status = 'linked';
+        }
+        rows.add({
+          'attemptId': attemptId,
+          'questionId': questionId,
+          'skillId': skillId,
+          'status': status
+        });
       }
     }
-    return {'checked': rows.length, 'linked': valid, 'missingQuestion': missingQuestion,
-      'duplicateQuestion': duplicateQuestion, 'missingSkill': missingSkill,
-      'ambiguousSkill': ambiguousSkill, 'skillMismatch': skillMismatch,
-      'questionVersionChanged': changedQuestion, 'invalidEvidence': malformed,
-      'duplicateAttempts': duplicateAttempts, 'rows': rows};
+    return {
+      'checked': rows.length,
+      'linked': valid,
+      'missingQuestion': missingQuestion,
+      'duplicateQuestion': duplicateQuestion,
+      'missingSkill': missingSkill,
+      'ambiguousSkill': ambiguousSkill,
+      'skillMismatch': skillMismatch,
+      'questionVersionChanged': changedQuestion,
+      'invalidEvidence': malformed,
+      'duplicateAttempts': duplicateAttempts,
+      'rows': rows
+    };
   }
 
   static String csv(Map<String, dynamic> report, DateTime start, DateTime end) {
@@ -72,9 +112,19 @@ class PerformanceQuestionIntegrity {
       ['section', 'id', 'field', 'value'],
       ['window', 'start', 'iso8601', start.toIso8601String()],
       ['window', 'end', 'iso8601', end.toIso8601String()],
-      for (final key in ['checked','linked','missingQuestion','duplicateQuestion',
-        'missingSkill','ambiguousSkill','skillMismatch','questionVersionChanged',
-        'invalidEvidence','duplicateAttempts']) ['summary','all',key,report[key]],
+      for (final key in [
+        'checked',
+        'linked',
+        'missingQuestion',
+        'duplicateQuestion',
+        'missingSkill',
+        'ambiguousSkill',
+        'skillMismatch',
+        'questionVersionChanged',
+        'invalidEvidence',
+        'duplicateAttempts'
+      ])
+        ['summary', 'all', key, report[key]],
       for (final row in (report['rows'] as List))
         ['question', row['questionId'], row['attemptId'], row['status']],
     ];

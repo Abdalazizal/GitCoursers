@@ -8,8 +8,10 @@ void main() {
     expect(DateTime.parse(saved.single['until'] as String), chosen);
   });
   test('rescheduling the same alert replaces the previous deadline', () {
-    final first = HomeAlerts.snooze([], 'task:one', DateTime(2026, 11, 20, 9, 13));
-    final second = HomeAlerts.snooze(first, 'task:one', DateTime(2026, 11, 21, 21, 51));
+    final first =
+        HomeAlerts.snooze([], 'task:one', DateTime(2026, 11, 20, 9, 13));
+    final second =
+        HomeAlerts.snooze(first, 'task:one', DateTime(2026, 11, 21, 21, 51));
     expect(second.length, 1);
     expect(DateTime.parse(second.single['until'] as String).minute, 51);
   });

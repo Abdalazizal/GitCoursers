@@ -3,11 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/features/academy/academy_program_week_screen.dart';
 
 void main() {
-  testWidgets('approved weekly timetable displays only returned sessions and supports paging',
+  testWidgets(
+      'approved weekly timetable displays only returned sessions and supports paging',
       (tester) async {
     final requests = <String>[];
-    await tester.pumpWidget(MaterialApp(home: AcademyProgramWeekScreen(
-      programId: 'program_1', cohortId: 'cohort_1',
+    await tester.pumpWidget(MaterialApp(
+        home: AcademyProgramWeekScreen(
+      programId: 'program_1',
+      cohortId: 'cohort_1',
       onRequest: (action, values) async {
         expect(action, 'cohortWeek');
         expect(values['programId'], 'program_1');
@@ -21,12 +24,17 @@ void main() {
           'timeZone': 'Asia/Aden',
           'readOnly': true,
           'scope': 'approved_internal_cohort_timetable_and_own_attendance_only',
-          'items': <Map<String, dynamic>>[{
-            'date': values['fromDate'], 'sessionId': 'session_1',
-            'title': 'أساسيات البرمجة', 'startMinute': 600, 'endMinute': 660,
-            'rescheduled': false,
-            'attendance': {'state': 'approved', 'studentStatus': 'present'},
-          }],
+          'items': <Map<String, dynamic>>[
+            {
+              'date': values['fromDate'],
+              'sessionId': 'session_1',
+              'title': 'أساسيات البرمجة',
+              'startMinute': 600,
+              'endMinute': 660,
+              'rescheduled': false,
+              'attendance': {'state': 'approved', 'studentStatus': 'present'},
+            }
+          ],
         };
       },
     )));

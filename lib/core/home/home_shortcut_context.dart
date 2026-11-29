@@ -8,10 +8,14 @@ import 'home_urgency.dart';
 class HomeShortcutContext {
   /// Count line for a shortcut, or null when it has no live count.
   static String? countLabel(String id,
-      {required List<Map<String, dynamic>> plan, required List<Map<String, dynamic>> focus, required DateTime now}) {
+      {required List<Map<String, dynamic>> plan,
+      required List<Map<String, dynamic>> focus,
+      required DateTime now}) {
     switch (id) {
       case 'planner':
-        final open = HomeHub.tasksForDay(plan, now).where((t) => t['done'] != true).length;
+        final open = HomeHub.tasksForDay(plan, now)
+            .where((t) => t['done'] != true)
+            .length;
         return 'مهام اليوم غير المنجزة: $open';
       case 'alerts':
         return 'مهام متأخرة: ${HomeUrgency.overdueCount(plan, now)}';
@@ -23,16 +27,21 @@ class HomeShortcutContext {
   }
 
   /// Whether the shortcut can run here. Search needs the global search; opening a lesson needs saved lessons.
-  static bool available(String id, {required bool hasSearch, required bool hasLessons}) => switch (id) {
+  static bool available(String id,
+          {required bool hasSearch, required bool hasLessons}) =>
+      switch (id) {
         'search' => hasSearch,
         'open_lesson' => hasLessons,
         _ => true,
       };
 
   /// Plain reason shown on a disabled shortcut; null when it is available.
-  static String? unavailableReason(String id, {required bool hasSearch, required bool hasLessons}) =>
-      available(id, hasSearch: hasSearch, hasLessons: hasLessons) ? null : switch (id) {
-        'search' => 'البحث غير متاح من هذه الشاشة',
-        _ => 'لا توجد دروس محفوظة بعد',
-      };
+  static String? unavailableReason(String id,
+          {required bool hasSearch, required bool hasLessons}) =>
+      available(id, hasSearch: hasSearch, hasLessons: hasLessons)
+          ? null
+          : switch (id) {
+              'search' => 'البحث غير متاح من هذه الشاشة',
+              _ => 'لا توجد دروس محفوظة بعد',
+            };
 }

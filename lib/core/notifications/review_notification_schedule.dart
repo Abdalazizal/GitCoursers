@@ -22,12 +22,13 @@ class ReviewNotificationSchedule {
       if (earliest == null || due.isBefore(earliest)) earliest = due;
     }
     if (earliest == null) return null;
-    var day = DateTime(now.year, now.month, now.day,
-        prefs['reviewHour'] as int, prefs['reviewMinute'] as int);
+    var day = DateTime(now.year, now.month, now.day, prefs['reviewHour'] as int,
+        prefs['reviewMinute'] as int);
     if (!day.isAfter(now)) day = day.add(const Duration(days: 1));
     for (var i = 0; i < 90; i++) {
       final adjusted = NotificationPreferences.applyQuietHours(day, prefs);
-      if (adjusted.isAfter(now) && !adjusted.isBefore(earliest)) return adjusted;
+      if (adjusted.isAfter(now) && !adjusted.isBefore(earliest))
+        return adjusted;
       day = day.add(const Duration(days: 1));
     }
     return null;

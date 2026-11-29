@@ -5,22 +5,46 @@ import 'dart:math' as math;
 /// This is a source-level contrast helper, not a full WCAG audit.
 class StudioAppearanceEngine {
   static const palettes = <String, Map<String, String>>{
-    'midnight': {'backgroundColor': '#17253F', 'foregroundColor': '#FFFFFF',
-      'gradientEndColor': '#293862'},
-    'royal': {'backgroundColor': '#211A44', 'foregroundColor': '#FFFFFF',
-      'gradientEndColor': '#573D87'},
-    'emerald': {'backgroundColor': '#0D4036', 'foregroundColor': '#FFFFFF',
-      'gradientEndColor': '#216859'},
-    'paper': {'backgroundColor': '#F5F6FA', 'foregroundColor': '#171A28',
-      'gradientEndColor': '#EBEEF6'},
-    'gold': {'backgroundColor': '#282015', 'foregroundColor': '#FFF1C9',
-      'gradientEndColor': '#534128'},
-    'highContrastDark': {'backgroundColor': '#000000', 'foregroundColor': '#FFFFFF',
-      'gradientEndColor': '#090909'},
-    'highContrastLight': {'backgroundColor': '#FFFFFF', 'foregroundColor': '#000000',
-      'gradientEndColor': '#F3F3F3'},
-    'calmStudy': {'backgroundColor': '#0F2433', 'foregroundColor': '#FFFFFF',
-      'gradientEndColor': '#142F40'},
+    'midnight': {
+      'backgroundColor': '#17253F',
+      'foregroundColor': '#FFFFFF',
+      'gradientEndColor': '#293862'
+    },
+    'royal': {
+      'backgroundColor': '#211A44',
+      'foregroundColor': '#FFFFFF',
+      'gradientEndColor': '#573D87'
+    },
+    'emerald': {
+      'backgroundColor': '#0D4036',
+      'foregroundColor': '#FFFFFF',
+      'gradientEndColor': '#216859'
+    },
+    'paper': {
+      'backgroundColor': '#F5F6FA',
+      'foregroundColor': '#171A28',
+      'gradientEndColor': '#EBEEF6'
+    },
+    'gold': {
+      'backgroundColor': '#282015',
+      'foregroundColor': '#FFF1C9',
+      'gradientEndColor': '#534128'
+    },
+    'highContrastDark': {
+      'backgroundColor': '#000000',
+      'foregroundColor': '#FFFFFF',
+      'gradientEndColor': '#090909'
+    },
+    'highContrastLight': {
+      'backgroundColor': '#FFFFFF',
+      'foregroundColor': '#000000',
+      'gradientEndColor': '#F3F3F3'
+    },
+    'calmStudy': {
+      'backgroundColor': '#0F2433',
+      'foregroundColor': '#FFFFFF',
+      'gradientEndColor': '#142F40'
+    },
   };
 
   static double _luminance(String hex) {
@@ -51,9 +75,11 @@ class StudioAppearanceEngine {
     final bg = HomeDynamicCards.color(background, '#202C46');
     final end = HomeDynamicCards.color(gradientEnd, bg);
     final black = contrast('#000000', bg) < contrast('#000000', end)
-        ? contrast('#000000', bg) : contrast('#000000', end);
+        ? contrast('#000000', bg)
+        : contrast('#000000', end);
     final white = contrast('#FFFFFF', bg) < contrast('#FFFFFF', end)
-        ? contrast('#FFFFFF', bg) : contrast('#FFFFFF', end);
+        ? contrast('#FFFFFF', bg)
+        : contrast('#FFFFFF', end);
     return white >= black ? '#FFFFFF' : '#000000';
   }
 
@@ -76,9 +102,12 @@ class StudioAppearanceEngine {
   }
 
   static List<Map<String, dynamic>> applyGroup(
-      Object? raw, String group, String preset) => [
-    for (final card in HomeDynamicCards.normalize(raw))
-      if (card['group'] != group || card['locked'] == true) card
-      else apply(card, preset),
-  ];
+          Object? raw, String group, String preset) =>
+      [
+        for (final card in HomeDynamicCards.normalize(raw))
+          if (card['group'] != group || card['locked'] == true)
+            card
+          else
+            apply(card, preset),
+      ];
 }

@@ -9,7 +9,8 @@ void main() {
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(1560, 1050));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(MaterialApp(home: Directionality(
+    await tester.pumpWidget(MaterialApp(
+        home: Directionality(
       textDirection: TextDirection.rtl,
       child: StudentCustomizationStudio(
         initialLayout: DashboardLayout.defaults(),

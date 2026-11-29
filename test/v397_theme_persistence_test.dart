@@ -14,14 +14,15 @@ void main() {
     try {
       final store = (await tester.runAsync(() async {
         Hive.init(dir.path);
-        return LocalStore.fromBox(await Hive.openBox<String>('appearance_v397'));
+        return LocalStore.fromBox(
+            await Hive.openBox<String>('appearance_v397'));
       }))!;
       final appearance = Appearance(store);
       await tester.runAsync(() => appearance.applyDesign('شفق تفاعلي'));
       expect(appearance.mode, ThemeMode.dark);
       expect(appearance.seed, 0xFF8875F7);
       expect(appearance.theme(Brightness.dark).colorScheme.primary,
-        isNot(const Color(0xFF00A991)));
+          isNot(const Color(0xFF00A991)));
       final reopened = Appearance(store);
       expect(reopened.seed, appearance.seed);
       expect(reopened.accent, appearance.accent);

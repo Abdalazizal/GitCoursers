@@ -5,9 +5,30 @@ import 'package:smart_horizons_academy/core/home/studio_media_library.dart';
 void main() {
   test('MP4 requires compatible brand and bounded ftyp box', () {
     final mp4 = Uint8List.fromList([
-      0, 0, 0, 16, 0x66, 0x74, 0x79, 0x70,
-      0x69, 0x73, 0x6f, 0x6d, 0, 0, 0, 0,
-      0, 0, 0, 8, 0x6d, 0x64, 0x61, 0x74,
+      0,
+      0,
+      0,
+      16,
+      0x66,
+      0x74,
+      0x79,
+      0x70,
+      0x69,
+      0x73,
+      0x6f,
+      0x6d,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0x6d,
+      0x64,
+      0x61,
+      0x74,
     ]);
     expect(StudioMediaLibrary.mime(mp4), 'video/mp4');
     final forged = Uint8List.fromList(mp4);
@@ -29,8 +50,26 @@ void main() {
   });
   test('arbitrary binary with ftyp token is rejected', () {
     final bytes = Uint8List.fromList([
-      0, 0, 0, 20, 102, 116, 121, 112,
-      88, 88, 88, 88, 0, 0, 0, 0, 0, 0, 0, 0,
+      0,
+      0,
+      0,
+      20,
+      102,
+      116,
+      121,
+      112,
+      88,
+      88,
+      88,
+      88,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
     ]);
     expect(StudioMediaLibrary.mime(bytes), isNull);
   });

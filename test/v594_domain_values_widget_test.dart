@@ -3,20 +3,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/features/academy/domain_values_editor.dart';
 
 void main() {
-  testWidgets('typed visual values validate before returning a local edit', (tester) async {
+  testWidgets('typed visual values validate before returning a local edit',
+      (tester) async {
     Map<String, dynamic>? saved;
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body:
-      Builder(builder: (context) => TextButton(
-        onPressed: () async {
-          saved = await showDialog<Map<String, dynamic>>(context: context,
-            builder: (_) => const DomainValuesEditor(
-              schema: [
-                {'key': 'credits', 'label': 'ساعات', 'type': 'number', 'required': true, 'min': 1},
-              ], initial: {},
-            ));
-        },
-        child: const Text('فتح المحرر'),
-      )),
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+      body: Builder(
+          builder: (context) => TextButton(
+                onPressed: () async {
+                  saved = await showDialog<Map<String, dynamic>>(
+                      context: context,
+                      builder: (_) => const DomainValuesEditor(
+                            schema: [
+                              {
+                                'key': 'credits',
+                                'label': 'ساعات',
+                                'type': 'number',
+                                'required': true,
+                                'min': 1
+                              },
+                            ],
+                            initial: {},
+                          ));
+                },
+                child: const Text('فتح المحرر'),
+              )),
     )));
     await tester.tap(find.text('فتح المحرر'));
     await tester.pumpAndSettle();

@@ -11,12 +11,20 @@ class LessonAttachments {
   static const maxTotalBytes = 20 * 1024 * 1024;
   static const maxRecords = 100;
   static const supportedExtensions = <String>{
-    'pdf', 'txt', 'md', 'png', 'jpg', 'jpeg',
+    'pdf',
+    'txt',
+    'md',
+    'png',
+    'jpg',
+    'jpeg',
   };
 
   static String safeName(String value) {
     final name = value.replaceAll('\\', '/').split('/').last.trim();
-    if (name.isEmpty || name == '.' || name == '..' || name.length > 120 ||
+    if (name.isEmpty ||
+        name == '.' ||
+        name == '..' ||
+        name.length > 120 ||
         name.contains(RegExp(r'[\x00-\x1f]'))) {
       throw const FormatException('اسم المرفق غير صالح');
     }
@@ -44,13 +52,17 @@ class LessonAttachments {
               .every((value) => value);
     }
     if (ext == 'jpg' || ext == 'jpeg') {
-      return bytes.length >= 3 && bytes[0] == 0xff &&
-          bytes[1] == 0xd8 && bytes[2] == 0xff;
+      return bytes.length >= 3 &&
+          bytes[0] == 0xff &&
+          bytes[1] == 0xd8 &&
+          bytes[2] == 0xff;
     }
     try {
       final text = utf8.decode(bytes, allowMalformed: false);
       return !text.contains('\u0000');
-    } catch (_) { return false; }
+    } catch (_) {
+      return false;
+    }
   }
 
   static Map<String, dynamic> create({
@@ -60,15 +72,18 @@ class LessonAttachments {
     required Uint8List data,
     DateTime? now,
   }) {
-    if (lesson['type'] != 'lesson' || lesson['status'] != 'published' ||
+    if (lesson['type'] != 'lesson' ||
+        lesson['status'] != 'published' ||
         lesson['archived'] == true) {
       throw StateError('لا يمكن إضافة مرفق إلا لدرس منشور ومتواجد');
     }
     final name = safeName(fileName);
     final ext = extension(name);
-    if (data.isEmpty || data.length > maxSingleBytes ||
+    if (data.isEmpty ||
+        data.length > maxSingleBytes ||
         !matchingContent(ext, data)) {
-      throw const FormatException('المرفق تالف أو أكبر من 2 ميجابايت أو امتداده لا يطابق محتواه');
+      throw const FormatException(
+          'المرفق تالف أو أكبر من 2 ميجابايت أو امتداده لا يطابق محتواه');
     }
     final at = (now ?? DateTime.now()).toUtc().toIso8601String();
     final record = <String, dynamic>{
@@ -97,9 +112,12 @@ class LessonAttachments {
     final errors = <String>[];
     for (final row in records) {
       final id = row['id'];
-      if (id is! String || id.trim().isEmpty || id.length > 120 ||
+      if (id is! String ||
+          id.trim().isEmpty ||
+          id.length > 120 ||
           !ids.add(id)) {
-        errors.add('معرف مرفق ناقص أو مكرر'); continue;
+        errors.add('معرف مرفق ناقص أو مكرر');
+        continue;
       }
       if (row['lessonId'] is! String ||
           (row['lessonId'] as String).trim().isEmpty ||
@@ -107,33 +125,47 @@ class LessonAttachments {
           DateTime.tryParse(row['createdAt']?.toString() ?? '') == null ||
           DateTime.tryParse(row['updatedAt']?.toString() ?? '') == null ||
           DateTime.tryParse(row['sourceVersion']?.toString() ?? '') == null) {
-        errors.add('بيانات مرجع أو تاريخ المرفق غير صالحة: $id'); continue;
+        errors.add('بيانات مرجع أو تاريخ المرفق غير صالحة: $id');
+        continue;
       }
       try {
         final name = safeName(row['fileName'] as String);
         final ext = extension(name);
-        if (row['extension'] != ext) throw const FormatException('امتداد غير متطابق');
+        if (row['extension'] != ext)
+          throw const FormatException('امتداد غير متطابق');
         final b64 = row['encoded'];
         final length = row['bytes'];
-        if (b64 is! String || b64.length > ((maxSingleBytes + 2) ~/ 3) * 4 ||
-            length is! int || length < 1 || length > maxSingleBytes) {
+        if (b64 is! String ||
+            b64.length > ((maxSingleBytes + 2) ~/ 3) * 4 ||
+            length is! int ||
+            length < 1 ||
+            length > maxSingleBytes) {
           throw const FormatException('حجم المرفق غير صالح');
         }
         final data = base64Decode(b64);
-        if (data.length != length || !matchingContent(ext, Uint8List.fromList(data))) {
+        if (data.length != length ||
+            !matchingContent(ext, Uint8List.fromList(data))) {
           throw const FormatException('محتوى المرفق غير متطابق');
         }
         total += length;
-      } catch (_) { errors.add('محتوى مرفق غير صالح: $id'); }
+      } catch (_) {
+        errors.add('محتوى مرفق غير صالح: $id');
+      }
     }
-    if (total > maxTotalBytes) errors.add('سعة المرفقات المحلية تجاوزت 20 ميجابايت');
+    if (total > maxTotalBytes)
+      errors.add('سعة المرفقات المحلية تجاوزت 20 ميجابايت');
     return errors;
   }
 
   /// One lesson's attachments in the requested archive state. Live attachments by default.
-  static List<Map<String, dynamic>> forLesson(List<Map<String, dynamic>> records, String lessonId,
-      {bool archived = false}) =>
-      [for (final r in records) if (r['lessonId'] == lessonId && (r['archived'] == true) == archived) r];
+  static List<Map<String, dynamic>> forLesson(
+          List<Map<String, dynamic>> records, String lessonId,
+          {bool archived = false}) =>
+      [
+        for (final r in records)
+          if (r['lessonId'] == lessonId && (r['archived'] == true) == archived)
+            r
+      ];
 
   static Uint8List contents(Map<String, dynamic> row) {
     final errors = validate([row]);

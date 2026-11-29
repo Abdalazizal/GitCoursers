@@ -14,19 +14,22 @@ class StudentDashboardOperations {
     var invalidRecords = 0;
     for (final goal in goals) {
       if (goal['id'] is! String || goal['title'] is! String) {
-        invalidRecords++; continue;
+        invalidRecords++;
+        continue;
       }
       if (goal['archived'] != true) activeGoals++;
     }
     for (final journey in journeys) {
       final steps = journey['steps'];
       if (journey['id'] is! String || steps is! List) {
-        invalidRecords++; continue;
+        invalidRecords++;
+        continue;
       }
       var remaining = 0;
       for (final step in steps) {
         if (step is! Map || step['done'] is! bool) {
-          invalidRecords++; continue;
+          invalidRecords++;
+          continue;
         }
         if (step['done'] == false) remaining++;
       }
@@ -35,7 +38,8 @@ class StudentDashboardOperations {
     }
     for (final session in sessions) {
       if (!StudyPlanner.validSession(session)) {
-        invalidRecords++; continue;
+        invalidRecords++;
+        continue;
       }
       if (session['done'] == true || session['status'] == 'cancelled') continue;
       final start = StudyPlanner.parseTime(session['startsAt'])!;
@@ -48,7 +52,8 @@ class StudentDashboardOperations {
     for (final record in focus) {
       final seconds = record['seconds'];
       if (seconds is! int || seconds < 1 || seconds > 86400) {
-        invalidRecords++; continue;
+        invalidRecords++;
+        continue;
       }
       focusSeconds += seconds;
     }

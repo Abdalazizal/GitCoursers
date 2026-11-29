@@ -14,8 +14,10 @@ class AcademyExamDeskCloud {
     final claims = (await user.getIdTokenResult()).claims;
     final institution = claims?['institutionId'];
     final role = claims?['role'];
-    if (institution is! String || institution.isEmpty ||
-        role is! String || !const {'student', 'teacher', 'admin'}.contains(role)) {
+    if (institution is! String ||
+        institution.isEmpty ||
+        role is! String ||
+        !const {'student', 'teacher', 'admin'}.contains(role)) {
       return null;
     }
     return (uid: user.uid, role: role, institutionId: institution);
@@ -24,16 +26,19 @@ class AcademyExamDeskCloud {
   Stream<ExamDeskIdentity?> identityChanges() =>
       FirebaseAuth.instance.idTokenChanges().asyncMap(_identity);
 
-  Future<Map<String, dynamic>> invoke(ExamDeskIdentity identity, String examId,
-      String action, [Map<String, dynamic> fields = const {}]) =>
-      _call(identity, 'academyExamDesk', {'examId': examId, 'action': action, ...fields});
+  Future<Map<String, dynamic>> invoke(
+          ExamDeskIdentity identity, String examId, String action,
+          [Map<String, dynamic> fields = const {}]) =>
+      _call(identity, 'academyExamDesk',
+          {'examId': examId, 'action': action, ...fields});
 
-  Future<Map<String, dynamic>> directory(ExamDeskIdentity identity, String action,
-      [Map<String, dynamic> fields = const {}]) =>
+  Future<Map<String, dynamic>> directory(
+          ExamDeskIdentity identity, String action,
+          [Map<String, dynamic> fields = const {}]) =>
       _call(identity, 'academyExamDirectory', {'action': action, ...fields});
 
-  Future<Map<String, dynamic>> staffCall(ExamDeskIdentity identity, String name,
-      Map<String, dynamic> fields) {
+  Future<Map<String, dynamic>> staffCall(
+      ExamDeskIdentity identity, String name, Map<String, dynamic> fields) {
     if (identity.role != 'teacher' && identity.role != 'admin') {
       throw StateError('يتطلب استوديو الاختبارات حساب موظف مؤسسي.');
     }
@@ -49,9 +54,12 @@ class AcademyExamDeskCloud {
     }
     final callable = FirebaseFunctions.instanceFor(region: 'us-central1')
         .sessionCallable(name,
-            options: HttpsCallableOptions(timeout: const Duration(seconds: 100)));
+            options:
+                HttpsCallableOptions(timeout: const Duration(seconds: 100)));
     final result = await callable.call({
-      ...fields, 'institutionId': identity.institutionId, 'expectedActorUid': identity.uid,
+      ...fields,
+      'institutionId': identity.institutionId,
+      'expectedActorUid': identity.uid,
     });
     if (auth.currentUser?.uid != identity.uid) {
       throw StateError('تغيّر الحساب أثناء الطلب.');

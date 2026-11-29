@@ -42,35 +42,48 @@ class ExtendedBackupValidation {
       if (errors.isNotEmpty) throw FormatException(errors.first);
     } else if (key.startsWith('enterprise_drafts_v1_section_')) {
       for (final row in records) {
-        if (row['title'] is! String || (row['title'] as String).trim().isEmpty ||
-            row['revision'] is! int || (row['revision'] as int) < 1 ||
-            row['status'] is! String || !EnterpriseDraftContract.states.contains(row['status']) ||
-            row['values'] is! Map || row['history'] is! List ||
+        if (row['title'] is! String ||
+            (row['title'] as String).trim().isEmpty ||
+            row['revision'] is! int ||
+            (row['revision'] as int) < 1 ||
+            row['status'] is! String ||
+            !EnterpriseDraftContract.states.contains(row['status']) ||
+            row['values'] is! Map ||
+            row['history'] is! List ||
             DateTime.tryParse(row['updatedAt']?.toString() ?? '') == null) {
-          throw const FormatException('مسودة مؤسسية غير صالحة في النسخة الاحتياطية');
+          throw const FormatException(
+              'مسودة مؤسسية غير صالحة في النسخة الاحتياطية');
         }
       }
     } else if (key.startsWith('enterprise_field_settings_v1_section_')) {
       final ids = <String>{};
       for (final row in records) {
         final id = row['id'];
-        if (id is! String || id.isEmpty || !ids.add(id) ||
-            row['label'] is! String || (row['label'] as String).trim().isEmpty ||
+        if (id is! String ||
+            id.isEmpty ||
+            !ids.add(id) ||
+            row['label'] is! String ||
+            (row['label'] as String).trim().isEmpty ||
             (row['label'] as String).length > 90 ||
-            row['visible'] is! bool || row['required'] is! bool ||
-            row['order'] is! int || (row['order'] as int) < 0 ||
+            row['visible'] is! bool ||
+            row['required'] is! bool ||
+            row['order'] is! int ||
+            (row['order'] as int) < 0 ||
             row['required'] == true && row['visible'] == false ||
-            !const [8,12,16,20,24,32].contains(row['cornerRadius']) ||
+            !const [8, 12, 16, 20, 24, 32].contains(row['cornerRadius']) ||
             row['fillColor'] is! String ||
             ((row['fillColor'] as String).isNotEmpty &&
-                !RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(row['fillColor'] as String))) {
+                !RegExp(r'^[0-9a-fA-F]{6}$')
+                    .hasMatch(row['fillColor'] as String))) {
           throw const FormatException('تخصيص حقول مؤسسي غير صالح');
         }
       }
     } else if (key == RequirementTracker.key) {
       for (final row in records) {
-        if (!RegExp(r'^section_\d\d_item_\d\d$').hasMatch(row['id']?.toString() ?? '') ||
-            RequirementTracker.validate(row, {row['id'].toString()}).isNotEmpty) {
+        if (!RegExp(r'^section_\d\d_item_\d\d$')
+                .hasMatch(row['id']?.toString() ?? '') ||
+            RequirementTracker.validate(row, {row['id'].toString()})
+                .isNotEmpty) {
           throw const FormatException('دليل تتبع متطلب غير صالح');
         }
       }
@@ -113,8 +126,10 @@ class ExtendedBackupValidation {
       if (issues.isNotEmpty) throw FormatException(issues.first);
     } else if (key == AcademyCurriculum.linksKey) {
       for (final row in records) {
-        if (row['id'] is! String || (row['id'] as String).isEmpty ||
-            row['beforeId'] is! String || row['afterId'] is! String) {
+        if (row['id'] is! String ||
+            (row['id'] as String).isEmpty ||
+            row['beforeId'] is! String ||
+            row['afterId'] is! String) {
           throw const FormatException('رابط متطلب ناقص البيانات');
         }
       }
@@ -138,17 +153,20 @@ class ExtendedBackupValidation {
         // contain a complete, nonduplicated snapshot before restore.
         final evidence = attempt['questionEvidence'];
         if (evidence != null) {
-          if (evidence is! List || evidence.length != total ||
+          if (evidence is! List ||
+              evidence.length != total ||
               evidence.length > 2000) {
             throw const FormatException('دليل أسئلة الاختبار ناقص أو كبير');
           }
           final evidenceIds = <String>{};
           var evidenceCorrect = 0;
           for (final row in evidence) {
-            if (row is! Map || row['questionId'] is! String ||
+            if (row is! Map ||
+                row['questionId'] is! String ||
                 (row['questionId'] as String).isEmpty ||
                 !evidenceIds.add(row['questionId'] as String) ||
-                row['correct'] is! bool || row['skillId'] is! String ||
+                row['correct'] is! bool ||
+                row['skillId'] is! String ||
                 row['skillVersion'] is! String ||
                 row['questionVersion'] is! String) {
               throw const FormatException('دليل اختبار موضوعي غير صالح');
@@ -156,7 +174,8 @@ class ExtendedBackupValidation {
             if (row['correct'] == true) evidenceCorrect++;
             if ((row['skillId'] as String).isNotEmpty &&
                 (DateTime.tryParse(row['skillVersion'] as String) == null ||
-                 DateTime.tryParse(row['questionVersion'] as String) == null)) {
+                    DateTime.tryParse(row['questionVersion'] as String) ==
+                        null)) {
               throw const FormatException('نسخة مهارة أو سؤال غير صالحة');
             }
           }
@@ -165,10 +184,15 @@ class ExtendedBackupValidation {
           }
         }
         if (attempt['grading'] != 'objective_auto' ||
-            total is! int || total <= 0 || correct is! int ||
-            correct < 0 || correct > total || percent is! int ||
+            total is! int ||
+            total <= 0 ||
+            correct is! int ||
+            correct < 0 ||
+            correct > total ||
+            percent is! int ||
             percent != (100 * correct / total).round() ||
-            DateTime.tryParse(attempt['completedAt']?.toString() ?? '') == null ||
+            DateTime.tryParse(attempt['completedAt']?.toString() ?? '') ==
+                null ||
             attempt['missed'] is! List ||
             (attempt['missed'] as List).length != total - correct ||
             attempt['bySubject'] is! Map) {
@@ -181,14 +205,20 @@ class ExtendedBackupValidation {
         final distance = item['distanceKm'];
         final processing = item['processingMs'];
         final packet = item['packetBytes'];
-        if (bandwidth is! num || distance is! num || processing is! num || packet is! int) {
+        if (bandwidth is! num ||
+            distance is! num ||
+            processing is! num ||
+            packet is! int) {
           throw const FormatException('قيم تجربة الشبكات غير صالحة');
         }
         final expected = NetworkLinkModel.calculate(
-          bandwidthMbps: bandwidth.toDouble(), distanceKm: distance.toDouble(),
-          packetBytes: packet, processingMs: processing.toDouble());
+            bandwidthMbps: bandwidth.toDouble(),
+            distanceKm: distance.toDouble(),
+            packetBytes: packet,
+            processingMs: processing.toDouble());
         final stored = item['totalMs'];
-        if (stored is! num || !stored.isFinite ||
+        if (stored is! num ||
+            !stored.isFinite ||
             (stored - expected.totalMs).abs() > 0.000001) {
           throw const FormatException('نتيجة تجربة الشبكات غير متسقة');
         }

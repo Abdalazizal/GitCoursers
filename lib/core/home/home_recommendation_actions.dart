@@ -23,18 +23,21 @@ class HomeRecommendationActions {
     final visible = <Map<String, dynamic>>[];
     final blocked = <Map<String, dynamic>>[];
     for (final row in rows) {
-      final unmet = row['type'] == 'lesson' ? unmetById[row['id']?.toString()] : null;
+      final unmet =
+          row['type'] == 'lesson' ? unmetById[row['id']?.toString()] : null;
       if (unmet == null || unmet.isEmpty) {
         visible.add(row);
       } else {
-        blocked.add({...row, 'reason': 'محجوب: يلزم إكمال ${unmet.join('، ')} أولاً'});
+        blocked.add(
+            {...row, 'reason': 'محجوب: يلزم إكمال ${unmet.join('، ')} أولاً'});
       }
     }
     return {'visible': visible, 'blocked': blocked};
   }
 
   /// Minutes still free in the daily goal for [now]'s day; never negative.
-  static int remainingMinutes(List<Map<String, dynamic>> plan, DateTime now, int dailyGoal) {
+  static int remainingMinutes(
+      List<Map<String, dynamic>> plan, DateTime now, int dailyGoal) {
     final planned = HomeHub.dailyStats(plan, now)['plannedMinutes'] ?? 0;
     final left = dailyGoal - planned;
     return left < 0 ? 0 : left;
@@ -42,13 +45,19 @@ class HomeRecommendationActions {
 
   /// Adds a suggested lesson to today's plan. Refuses a lesson that already has
   /// an unfinished task, so accepting twice never duplicates it.
-  static List<Map<String, dynamic>> acceptLesson(List<Map<String, dynamic>> plan,
-      {required Map<String, dynamic> row, required DateTime now, DateTime? scheduledAt}) {
-    if (row['type'] != 'lesson') throw const FormatException('لا يُقبل هذا النوع من الاقتراح هنا');
+  static List<Map<String, dynamic>> acceptLesson(
+      List<Map<String, dynamic>> plan,
+      {required Map<String, dynamic> row,
+      required DateTime now,
+      DateTime? scheduledAt}) {
+    if (row['type'] != 'lesson')
+      throw const FormatException('لا يُقبل هذا النوع من الاقتراح هنا');
     final lessonId = row['id']?.toString() ?? '';
     if (lessonId.isEmpty) throw const FormatException('اقتراح بلا مرجع درس');
-    final exists = plan.any((t) => t['nodeId'] == lessonId && t['done'] != true);
-    if (exists) throw const FormatException('هذا الدرس موجود في خطتك غير المكتملة');
+    final exists =
+        plan.any((t) => t['nodeId'] == lessonId && t['done'] != true);
+    if (exists)
+      throw const FormatException('هذا الدرس موجود في خطتك غير المكتملة');
     final rawMinutes = row['minutes'];
     final rawSeconds = row['durationSeconds'];
     final seconds = rawSeconds is int && rawSeconds > 0
@@ -59,13 +68,20 @@ class HomeRecommendationActions {
       throw const FormatException('موعد التوصية يجب أن يكون في المستقبل');
     }
     final id = 'rec-$lessonId-${now.microsecondsSinceEpoch}';
-    final record = <String, dynamic>{'id': id, 'nodeId': lessonId,
-      'title': row['title']?.toString() ?? 'درس مقترح', 'date': HomeHub.day(scheduledAt ?? now),
+    final record = <String, dynamic>{
+      'id': id,
+      'nodeId': lessonId,
+      'title': row['title']?.toString() ?? 'درس مقترح',
+      'date': HomeHub.day(scheduledAt ?? now),
       if (scheduledAt != null) 'startAt': DayPlanSchedule.encode(scheduledAt),
-      'minutes': minutes, 'durationSeconds': seconds,
-      'done': false, 'source': 'home_recommendation'};
+      'minutes': minutes,
+      'durationSeconds': seconds,
+      'done': false,
+      'source': 'home_recommendation'
+    };
     final next = [...plan.map((t) => Map<String, dynamic>.from(t)), record];
-    if (scheduledAt != null && DayPlanSchedule.conflicts(next).any((c) => c.contains(id))) {
+    if (scheduledAt != null &&
+        DayPlanSchedule.conflicts(next).any((c) => c.contains(id))) {
       throw const FormatException('الموعد المختار يتعارض مع مهمة أخرى');
     }
     final issues = StudyPlan.validate(next);
@@ -73,11 +89,17 @@ class HomeRecommendationActions {
     return next;
   }
 
-  static const priorities = <String, String>{'all': 'كل الأولويات', 'high': 'عالية', 'medium': 'متوسطة', 'low': 'منخفضة'};
+  static const priorities = <String, String>{
+    'all': 'كل الأولويات',
+    'high': 'عالية',
+    'medium': 'متوسطة',
+    'low': 'منخفضة'
+  };
 
   /// Subject of a suggestion: a lesson's own subject, a task's lesson subject, or the subject named by an assessment suggestion.
   static String? subjectOf(Map<String, dynamic> row,
-      {required List<Map<String, dynamic>> plan, required List<Map<String, dynamic>> nodes}) {
+      {required List<Map<String, dynamic>> plan,
+      required List<Map<String, dynamic>> nodes}) {
     final id = row['id']?.toString() ?? '';
     switch (row['type']) {
       case 'assessment':
@@ -87,7 +109,8 @@ class HomeRecommendationActions {
       case 'task':
         for (final task in plan) {
           if (task['id']?.toString() == id) {
-            return RecentActivity.subjectFor(task['nodeId']?.toString() ?? '', nodes);
+            return RecentActivity.subjectFor(
+                task['nodeId']?.toString() ?? '', nodes);
           }
         }
         return null;
@@ -98,12 +121,17 @@ class HomeRecommendationActions {
 
   /// Filters suggestions by type, subject and priority. Priority bands: 90 and above is high, 60 to 89 is medium, below 60 is low.
   static List<Map<String, dynamic>> filter(List<Map<String, dynamic>> rows,
-      {String type = 'all', String? subject, String priority = 'all',
-      required List<Map<String, dynamic>> plan, required List<Map<String, dynamic>> nodes}) {
-    if (!priorities.containsKey(priority)) throw ArgumentError('Unknown priority');
+      {String type = 'all',
+      String? subject,
+      String priority = 'all',
+      required List<Map<String, dynamic>> plan,
+      required List<Map<String, dynamic>> nodes}) {
+    if (!priorities.containsKey(priority))
+      throw ArgumentError('Unknown priority');
     return rows.where((row) {
       if (type != 'all' && row['type'] != type) return false;
-      if (subject != null && subjectOf(row, plan: plan, nodes: nodes) != subject) return false;
+      if (subject != null &&
+          subjectOf(row, plan: plan, nodes: nodes) != subject) return false;
       if (priority == 'all') return true;
       final score = row['score'] is int ? row['score'] as int : 0;
       return switch (priority) {
@@ -117,30 +145,49 @@ class HomeRecommendationActions {
   /// Quality of accepted suggestions, from records only: how many accepted
   /// tasks exist and how many of them were completed. Dismissals are counted as
   /// recorded; they are not a judgement of the suggestion.
-  static Map<String, int> qualityStats(List<Map<String, dynamic>> plan, Object? dismissals) {
-    final accepted = plan.where((t) => t['source'] == 'home_recommendation').toList();
+  static Map<String, int> qualityStats(
+      List<Map<String, dynamic>> plan, Object? dismissals) {
+    final accepted =
+        plan.where((t) => t['source'] == 'home_recommendation').toList();
     final completed = accepted.where((t) => t['done'] == true).length;
     final dismissed = dismissals is List ? dismissals.length : 0;
-    return {'accepted': accepted.length, 'completed': completed, 'dismissed': dismissed};
+    return {
+      'accepted': accepted.length,
+      'completed': completed,
+      'dismissed': dismissed
+    };
   }
 
   /// Records behind the quality counts: accepted suggestions, optionally only completed ones.
-  static List<Map<String, dynamic>> acceptedRecords(List<Map<String, dynamic>> plan,
+  static List<Map<String, dynamic>> acceptedRecords(
+      List<Map<String, dynamic>> plan,
       {bool completedOnly = false}) {
-    return plan.where((t) => t['source'] == 'home_recommendation' &&
-        (!completedOnly || t['done'] == true)).map((t) => Map<String, dynamic>.from(t)).toList();
+    return plan
+        .where((t) =>
+            t['source'] == 'home_recommendation' &&
+            (!completedOnly || t['done'] == true))
+        .map((t) => Map<String, dynamic>.from(t))
+        .toList();
   }
 
-  static const acceptedStatuses = <String, String>{'all': 'الكل', 'completed': 'مكتملة', 'open': 'غير مكتملة'};
+  static const acceptedStatuses = <String, String>{
+    'all': 'الكل',
+    'completed': 'مكتملة',
+    'open': 'غير مكتملة'
+  };
 
   /// Accepted suggestions whose planned day falls in [period] (all, today, week, month), counted back from [now].
   /// [status] narrows them to completed or open records.
-  static List<Map<String, dynamic>> acceptedInPeriod(List<Map<String, dynamic>> plan,
-      String period, DateTime now, {String status = 'all'}) {
-    if (!HomeActivityView.periods.containsKey(period)) throw ArgumentError('Unknown period');
-    if (!acceptedStatuses.containsKey(status)) throw ArgumentError('Unknown status');
+  static List<Map<String, dynamic>> acceptedInPeriod(
+      List<Map<String, dynamic>> plan, String period, DateTime now,
+      {String status = 'all'}) {
+    if (!HomeActivityView.periods.containsKey(period))
+      throw ArgumentError('Unknown period');
+    if (!acceptedStatuses.containsKey(status))
+      throw ArgumentError('Unknown status');
     final records = acceptedRecords(plan, completedOnly: status == 'completed')
-        .where((r) => status != 'open' || r['done'] != true).toList();
+        .where((r) => status != 'open' || r['done'] != true)
+        .toList();
     final back = HomeActivityView.periods[period];
     if (back == null) return records;
     final today = DateTime(now.year, now.month, now.day);

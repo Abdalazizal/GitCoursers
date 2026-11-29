@@ -16,7 +16,9 @@ class CurriculumQuality {
     final result = <String>[];
     if (node['archived'] == true) return ['العنصر مؤرشف، ولا يظهر للمتعلم'];
     final published = node['status'] == 'published';
-    if (!published) result.add('غير منشور: ${AcademyCurriculum.stateLabels[node['status']] ?? 'حالة مجهولة'}');
+    if (!published)
+      result.add(
+          'غير منشور: ${AcademyCurriculum.stateLabels[node['status']] ?? 'حالة مجهولة'}');
     if (node['sourceRef']?.toString().trim().isEmpty ?? true) {
       result.add('مرجع المصدر أو الترخيص غير محدد');
     }
@@ -28,11 +30,16 @@ class CurriculumQuality {
         result.add('الدرس بلا محتوى قابل للقراءة');
       }
     }
-    if (type == 'course' || type == 'program' || type == 'track' ||
-        type == 'unit' || type == 'week') {
-      final children = all.where((e) => e['parentId'] == id && e['archived'] != true);
+    if (type == 'course' ||
+        type == 'program' ||
+        type == 'track' ||
+        type == 'unit' ||
+        type == 'week') {
+      final children =
+          all.where((e) => e['parentId'] == id && e['archived'] != true);
       if (children.isEmpty) result.add('لا يحتوي على عناصر تعليمية فرعية');
-      if (published && children.isNotEmpty &&
+      if (published &&
+          children.isNotEmpty &&
           !children.any((e) => e['status'] == 'published')) {
         result.add('لا يوجد عنصر فرعي منشور');
       }
@@ -40,8 +47,11 @@ class CurriculumQuality {
     if (type == 'lesson' || type == 'skill') {
       final prereqs = links.where((e) => e['afterId'] == id);
       for (final link in prereqs) {
-        final before = all.where((n) => n['id'] == link['beforeId']).firstOrNull;
-        if (before == null || before['archived'] == true || before['status'] != 'published') {
+        final before =
+            all.where((n) => n['id'] == link['beforeId']).firstOrNull;
+        if (before == null ||
+            before['archived'] == true ||
+            before['status'] != 'published') {
           result.add('متطلب سابق غير منشور أو مؤرشف: ${link['beforeId']}');
         }
       }
@@ -63,13 +73,18 @@ class CurriculumQuality {
   static Map<String, StudyCoverage> coverageIndex(
       List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> progress) {
     final byId = {for (final n in nodes) n['id'].toString(): n};
-    final complete = <String>{for (final p in progress)
-      if (p['status'] == 2) p['id'].toString()};
-    final active = <String>{for (final p in progress)
-      if (p['status'] == 1) p['id'].toString()};
+    final complete = <String>{
+      for (final p in progress)
+        if (p['status'] == 2) p['id'].toString()
+    };
+    final active = <String>{
+      for (final p in progress)
+        if (p['status'] == 1) p['id'].toString()
+    };
     final totals = <String, List<int>>{};
     for (final lesson in nodes) {
-      if (lesson['type'] != 'lesson' || lesson['status'] != 'published' ||
+      if (lesson['type'] != 'lesson' ||
+          lesson['status'] != 'published' ||
           lesson['archived'] == true) {
         continue;
       }
@@ -79,8 +94,12 @@ class CurriculumQuality {
       var valid = true;
       while (visited.add(currentId)) {
         final node = byId[currentId];
-        if (node == null || node['status'] != 'published' ||
-            node['archived'] == true) { valid = false; break; }
+        if (node == null ||
+            node['status'] != 'published' ||
+            node['archived'] == true) {
+          valid = false;
+          break;
+        }
         path.add(currentId);
         final parent = node['parentId'];
         if (parent == null) break;
@@ -98,16 +117,20 @@ class CurriculumQuality {
         values[3] += AcademyDuration.seconds(lesson);
       }
     }
-    return Map.unmodifiable({for (final entry in totals.entries)
-      entry.key: StudyCoverage(total: entry.value[0],
-        completed: entry.value[1], active: entry.value[2],
-        plannedMinutes: AcademyDuration.legacyMinutes(entry.value[3]),
-        plannedSeconds: entry.value[3])});
+    return Map.unmodifiable({
+      for (final entry in totals.entries)
+        entry.key: StudyCoverage(
+            total: entry.value[0],
+            completed: entry.value[1],
+            active: entry.value[2],
+            plannedMinutes: AcademyDuration.legacyMinutes(entry.value[3]),
+            plannedSeconds: entry.value[3])
+    });
   }
 
   /// Evidence of self-reported study only, never mastery or certification.
-  static StudyCoverage coverage(String rootId,
-      List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> progress) {
+  static StudyCoverage coverage(String rootId, List<Map<String, dynamic>> nodes,
+      List<Map<String, dynamic>> progress) {
     if (!nodes.any((n) => n['id'] == rootId)) {
       throw StateError('معرّف مسار غير موجود');
     }
@@ -116,8 +139,12 @@ class CurriculumQuality {
 
   static Map<String, int> lessonCoverage(
       List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> progress) {
-    final ids = nodes.where((n) => n['type'] == 'lesson' &&
-      AcademyCurriculum.isVisible(n['id'].toString(), nodes)).map((n) => n['id']).toSet();
+    final ids = nodes
+        .where((n) =>
+            n['type'] == 'lesson' &&
+            AcademyCurriculum.isVisible(n['id'].toString(), nodes))
+        .map((n) => n['id'])
+        .toSet();
     final validProgress = progress.where((p) => ids.contains(p['id'])).toList();
     return {
       'publishedLessons': ids.length,
@@ -128,10 +155,14 @@ class CurriculumQuality {
 }
 
 class StudyCoverage {
-  const StudyCoverage({required this.total, required this.completed,
-    required this.active, required this.plannedMinutes, this.plannedSeconds = 0});
-  static const empty = StudyCoverage(total: 0, completed: 0,
-    active: 0, plannedMinutes: 0);
+  const StudyCoverage(
+      {required this.total,
+      required this.completed,
+      required this.active,
+      required this.plannedMinutes,
+      this.plannedSeconds = 0});
+  static const empty =
+      StudyCoverage(total: 0, completed: 0, active: 0, plannedMinutes: 0);
   final int total, completed, active, plannedMinutes, plannedSeconds;
   double get fraction => total == 0 ? 0 : completed / total;
 }

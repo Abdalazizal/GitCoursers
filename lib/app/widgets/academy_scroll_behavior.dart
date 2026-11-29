@@ -7,6 +7,7 @@ class AcademyScrollBehavior extends MaterialScrollBehavior {
   const AcademyScrollBehavior();
 
   @override
-  Widget buildOverscrollIndicator(BuildContext context, Widget child,
-      ScrollableDetails details) => child;
+  Widget buildOverscrollIndicator(
+          BuildContext context, Widget child, ScrollableDetails details) =>
+      child;
 }

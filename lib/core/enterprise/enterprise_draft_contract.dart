@@ -1,7 +1,12 @@
 /// Validation for local enterprise draft registers. These checks are not
 /// server authorization, external API validation or scientific review.
 class EnterpriseDraftContract {
-  static const states = <String>{'draft', 'in_review', 'accepted_local', 'rejected_local'};
+  static const states = <String>{
+    'draft',
+    'in_review',
+    'accepted_local',
+    'rejected_local'
+  };
 
   static String? fieldIssue(String type, String value) {
     if (value.trim().isEmpty) return null;
@@ -11,7 +16,8 @@ class EnterpriseDraftContract {
     }
     if (type == 'url') {
       final uri = Uri.tryParse(value.trim());
-      if (uri == null || !const {'http', 'https'}.contains(uri.scheme) ||
+      if (uri == null ||
+          !const {'http', 'https'}.contains(uri.scheme) ||
           uri.host.isEmpty) {
         return 'أدخل رابط http/https صالحاً';
       }
@@ -26,8 +32,9 @@ class EnterpriseDraftContract {
       if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(input) ||
           parsed == null ||
           '${parsed.year.toString().padLeft(4, '0')}-'
-          '${parsed.month.toString().padLeft(2, '0')}-'
-          '${parsed.day.toString().padLeft(2, '0')}' != input) {
+                  '${parsed.month.toString().padLeft(2, '0')}-'
+                  '${parsed.day.toString().padLeft(2, '0')}' !=
+              input) {
         return 'استخدم تاريخاً صحيحاً بصيغة YYYY-MM-DD';
       }
     }
@@ -57,8 +64,8 @@ class EnterpriseDraftContract {
       if (field['required'] == true && (values[name] ?? '').trim().isEmpty) {
         errors.add('الحقل ${field['label'] ?? name} مطلوب');
       }
-      final issue = fieldIssue(field['type']?.toString() ?? 'text',
-        values[name] ?? '');
+      final issue =
+          fieldIssue(field['type']?.toString() ?? 'text', values[name] ?? '');
       if (issue != null) errors.add('$name: $issue');
     }
     // The first business key is normally the module's natural identifier.
@@ -67,11 +74,14 @@ class EnterpriseDraftContract {
       final businessKey = fields.first['key'].toString();
       if (businessKey.endsWith('_id')) {
         final candidate = values[businessKey]?.trim();
-        if (candidate != null && candidate.isNotEmpty && existing.any((e) =>
-            e['id'] != editingId &&
-            e['values'] is Map &&
-            (e['values'] as Map)[businessKey]?.toString().trim() == candidate &&
-            e['archivedAt'] == null)) {
+        if (candidate != null &&
+            candidate.isNotEmpty &&
+            existing.any((e) =>
+                e['id'] != editingId &&
+                e['values'] is Map &&
+                (e['values'] as Map)[businessKey]?.toString().trim() ==
+                    candidate &&
+                e['archivedAt'] == null)) {
           errors.add('المعرّف $businessKey مستخدم بالفعل في هذه الوحدة');
         }
       }

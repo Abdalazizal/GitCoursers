@@ -4,8 +4,14 @@ import 'package:smart_horizons_academy/core/learning/home_overview.dart';
 void main() {
   test('summary counts completed lessons and overdue tasks', () {
     final result = HomeOverview.summary(
-      nodes: [{'id': 'a'}, {'id': 'b'}],
-      progress: [{'id': 'a', 'status': 2}, {'id': 'missing', 'status': 2}],
+      nodes: [
+        {'id': 'a'},
+        {'id': 'b'}
+      ],
+      progress: [
+        {'id': 'a', 'status': 2},
+        {'id': 'missing', 'status': 2}
+      ],
       plan: [
         {'date': '2026-01-01', 'done': false},
         {'date': '2026-01-01', 'done': true},
@@ -13,11 +19,13 @@ void main() {
         {'date': '2026-02-31', 'done': false},
         {'date': '2026-00-10', 'done': false},
       ],
-      assessments: [{}], now: DateTime(2026, 11, 13),
+      assessments: [{}],
+      now: DateTime(2026, 11, 13),
     );
     expect(result['lessonsDone'], 1);
     expect(result['tasksDone'], 1);
-    expect(result['overdue'], 1, reason: 'invalid calendar dates must not be counted');
+    expect(result['overdue'], 1,
+        reason: 'invalid calendar dates must not be counted');
     expect(result['assessments'], 1);
   });
 

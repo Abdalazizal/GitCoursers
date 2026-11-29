@@ -27,29 +27,40 @@ class StudioSectionPrefs {
   final bool expandItems;
   final String density;
 
-  StudioSectionPrefs copyWith({String? sort, String? state, bool? showArchived,
-      bool? expandItems, String? density}) =>
-    StudioSectionPrefs(
-      sort: sort ?? this.sort,
-      state: state ?? this.state,
-      showArchived: showArchived ?? this.showArchived,
-      expandItems: expandItems ?? this.expandItems,
-      density: density ?? this.density,
-    );
+  StudioSectionPrefs copyWith(
+          {String? sort,
+          String? state,
+          bool? showArchived,
+          bool? expandItems,
+          String? density}) =>
+      StudioSectionPrefs(
+        sort: sort ?? this.sort,
+        state: state ?? this.state,
+        showArchived: showArchived ?? this.showArchived,
+        expandItems: expandItems ?? this.expandItems,
+        density: density ?? this.density,
+      );
 
   /// Returns the same settings with every unknown value replaced by its default.
   StudioSectionPrefs get normalized => StudioSectionPrefs(
-    sort: AcademyCurriculum.sortModes.containsKey(sort) ? sort : defaults.sort,
-    state: state == 'all' || AcademyCurriculum.states.contains(state) ? state : defaults.state,
-    showArchived: showArchived,
-    expandItems: expandItems,
-    density: densities.containsKey(density) ? density : defaults.density,
-  );
+        sort: AcademyCurriculum.sortModes.containsKey(sort)
+            ? sort
+            : defaults.sort,
+        state: state == 'all' || AcademyCurriculum.states.contains(state)
+            ? state
+            : defaults.state,
+        showArchived: showArchived,
+        expandItems: expandItems,
+        density: densities.containsKey(density) ? density : defaults.density,
+      );
 
   Map<String, dynamic> toJson() => {
-    'sort': sort, 'state': state, 'showArchived': showArchived,
-    'expandItems': expandItems, 'density': density,
-  };
+        'sort': sort,
+        'state': state,
+        'showArchived': showArchived,
+        'expandItems': expandItems,
+        'density': density,
+      };
 
   static StudioSectionPrefs fromJson(Object? raw) {
     if (raw is! Map) return defaults;
@@ -58,18 +69,24 @@ class StudioSectionPrefs {
       state: raw['state'] is String ? raw['state'] as String : defaults.state,
       showArchived: raw['showArchived'] == true,
       expandItems: raw['expandItems'] == true,
-      density: raw['density'] is String ? raw['density'] as String : defaults.density,
+      density: raw['density'] is String
+          ? raw['density'] as String
+          : defaults.density,
     ).normalized;
   }
 
   @override
-  bool operator ==(Object other) => other is StudioSectionPrefs &&
-      other.sort == sort && other.state == state &&
-      other.showArchived == showArchived && other.expandItems == expandItems &&
+  bool operator ==(Object other) =>
+      other is StudioSectionPrefs &&
+      other.sort == sort &&
+      other.state == state &&
+      other.showArchived == showArchived &&
+      other.expandItems == expandItems &&
       other.density == density;
 
   @override
-  int get hashCode => Object.hash(sort, state, showArchived, expandItems, density);
+  int get hashCode =>
+      Object.hash(sort, state, showArchived, expandItems, density);
 }
 
 /// Reads and writes the per-section map. Only known curriculum types are kept.
@@ -88,7 +105,8 @@ class StudioSectionPrefsStore {
     if (data is! Map) return {};
     return {
       for (final type in AcademyCurriculum.types)
-        if (data.containsKey(type)) type: StudioSectionPrefs.fromJson(data[type]),
+        if (data.containsKey(type))
+          type: StudioSectionPrefs.fromJson(data[type]),
     };
   }
 
@@ -102,6 +120,7 @@ class StudioSectionPrefsStore {
   }
 
   /// Settings for [type]; defaults when nothing is stored for it.
-  static StudioSectionPrefs forType(Map<String, StudioSectionPrefs> prefs, String type) =>
+  static StudioSectionPrefs forType(
+          Map<String, StudioSectionPrefs> prefs, String type) =>
       prefs[type] ?? StudioSectionPrefs.defaults;
 }

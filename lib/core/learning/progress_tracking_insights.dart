@@ -30,7 +30,8 @@ class ProgressTrackingInsights {
     }
     var done = 0, active = 0, notStarted = 0, verifiedCompletions = 0;
     final events = List<int>.filled(buckets, 0);
-    final span = math.max(1, end.microsecondsSinceEpoch - start.microsecondsSinceEpoch);
+    final span =
+        math.max(1, end.microsecondsSinceEpoch - start.microsecondsSinceEpoch);
     final recent = <Map<String, dynamic>>[];
     for (final entry in lessons.entries) {
       final record = records[entry.key];
@@ -45,12 +46,16 @@ class ProgressTrackingInsights {
           if (timestamp == null) {
             invalidTimestamps++;
           } else if (!timestamp.isBefore(start) && !timestamp.isAfter(end)) {
-            final offset = timestamp.microsecondsSinceEpoch - start.microsecondsSinceEpoch;
+            final offset =
+                timestamp.microsecondsSinceEpoch - start.microsecondsSinceEpoch;
             final index = math.min(buckets - 1, (offset * buckets ~/ span));
             events[index]++;
             verifiedCompletions++;
-            recent.add({'title': entry.value['title']?.toString() ?? 'درس',
-              'at': timestamp.toIso8601String(), 'id': entry.key});
+            recent.add({
+              'title': entry.value['title']?.toString() ?? 'درس',
+              'at': timestamp.toIso8601String(),
+              'id': entry.key
+            });
           }
         }
       } else if (state == 1) {
@@ -61,11 +66,17 @@ class ProgressTrackingInsights {
     }
     recent.sort((a, b) => (b['at'] as String).compareTo(a['at'] as String));
     return {
-      'total': lessons.length, 'done': done, 'active': active, 'notStarted': notStarted,
+      'total': lessons.length,
+      'done': done,
+      'active': active,
+      'notStarted': notStarted,
       'percent': lessons.isEmpty ? null : (done * 100 / lessons.length).round(),
-      'verifiedCompletions': verifiedCompletions, 'events': events,
-      'duplicateRecords': duplicateRecords, 'orphanRecords': orphanRecords,
-      'invalidTimestamps': invalidTimestamps, 'missingTimestamps': missingTimestamps,
+      'verifiedCompletions': verifiedCompletions,
+      'events': events,
+      'duplicateRecords': duplicateRecords,
+      'orphanRecords': orphanRecords,
+      'invalidTimestamps': invalidTimestamps,
+      'missingTimestamps': missingTimestamps,
       'recent': recent.take(20).toList(),
     };
   }

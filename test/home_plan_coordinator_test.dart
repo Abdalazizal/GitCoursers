@@ -63,8 +63,8 @@ Map<String, dynamic> _session() => {
       'done': false,
     };
 
-MemoryPlanStorage _seeded(List<Map<String, dynamic>> plan,
-    List<Map<String, dynamic>> sessions) {
+MemoryPlanStorage _seeded(
+    List<Map<String, dynamic>> plan, List<Map<String, dynamic>> sessions) {
   final store = MemoryPlanStorage();
   store.data[StudyPlan.key] = jsonEncode(plan);
   store.data[StudyPlanner.sessionsKey] = jsonEncode(sessions);

@@ -6,7 +6,8 @@ void main() {
   // 2026-11-16 is a Monday. This week: Mon 16 to Sun 22. Previous week: Mon 9 to Sun 15.
   final now = DateTime(2026, 11, 16, 12);
 
-  test('completionsInWeek counts only completions inside the requested week', () {
+  test('completionsInWeek counts only completions inside the requested week',
+      () {
     final plan = [
       {'done': true, 'completedAt': '2026-11-16T09:00:00'},
       {'done': true, 'completedAt': '2026-11-15T10:00:00'},
@@ -23,7 +24,8 @@ void main() {
     expect(DashboardActivity.completionsInWeek(plan, now: now, weeksAgo: 3), 0);
   });
 
-  test('inProgressLessons lists only status 1 with a timestamp, newest first', () {
+  test('inProgressLessons lists only status 1 with a timestamp, newest first',
+      () {
     final rows = RecentActivity.inProgressLessons(
       progress: [
         {'id': 'a', 'status': 1, 'updatedAt': '2026-11-14T08:00:00'},

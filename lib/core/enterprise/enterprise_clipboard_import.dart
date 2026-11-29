@@ -1,8 +1,8 @@
 /// Clipboard imports must not forge a local review history.
 /// A portable backup uses a separate, explicitly confirmed restore workflow.
 class EnterpriseClipboardImport {
-  static Map<String, dynamic> untrustedDraft(Map<String, dynamic> original,
-      DateTime now) {
+  static Map<String, dynamic> untrustedDraft(
+      Map<String, dynamic> original, DateTime now) {
     final revision = (original['revision'] as int? ?? 0) + 1;
     final oldStatus = original['status']?.toString() ?? '';
     final history = <Map<String, dynamic>>[];
@@ -12,7 +12,8 @@ class EnterpriseClipboardImport {
     }
     history.add({
       'action': 'clipboard_import_unverified',
-      'from': oldStatus, 'to': 'draft',
+      'from': oldStatus,
+      'to': 'draft',
       'at': now.toUtc().toIso8601String(),
       'revision': revision,
       'reason': 'مصدر خارجي غير موثوق؛ يلزم إعادة المراجعة محلياً',

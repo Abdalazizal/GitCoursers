@@ -29,8 +29,11 @@ class HorizonThemeExtension extends ThemeExtension<HorizonThemeExtension> {
       Theme.of(context).extension<HorizonThemeExtension>() ?? fallback;
 
   @override
-  HorizonThemeExtension copyWith({Color? heroStart, Color? heroEnd,
-      Color? accent, Color? cardBorder}) =>
+  HorizonThemeExtension copyWith(
+          {Color? heroStart,
+          Color? heroEnd,
+          Color? accent,
+          Color? cardBorder}) =>
       HorizonThemeExtension(
         heroStart: heroStart ?? this.heroStart,
         heroEnd: heroEnd ?? this.heroEnd,
@@ -39,7 +42,8 @@ class HorizonThemeExtension extends ThemeExtension<HorizonThemeExtension> {
       );
 
   @override
-  HorizonThemeExtension lerp(ThemeExtension<HorizonThemeExtension>? other, double t) {
+  HorizonThemeExtension lerp(
+      ThemeExtension<HorizonThemeExtension>? other, double t) {
     if (other is! HorizonThemeExtension) return this;
     return HorizonThemeExtension(
       heroStart: Color.lerp(heroStart, other.heroStart, t)!,

@@ -4,7 +4,8 @@ import '../../core/academy/academy_graph_layout.dart';
 
 /// Draws the prerequisite graph as layers of boxes with arrows. Read-only.
 class DependencyGraphView extends StatelessWidget {
-  const DependencyGraphView({super.key, required this.nodes, required this.links});
+  const DependencyGraphView(
+      {super.key, required this.nodes, required this.links});
 
   final List<Map<String, dynamic>> nodes;
   final List<Map<String, dynamic>> links;
@@ -21,9 +22,13 @@ class DependencyGraphView extends StatelessWidget {
     if (placed.isEmpty) {
       return const Center(child: Text('لا توجد تبعيات بين العناصر بعد.'));
     }
-    final titles = {for (final n in nodes) n['id'].toString(): n['title']?.toString() ?? ''};
-    final layers = placed.values.map((p) => p.layer).reduce((a, b) => a > b ? a : b) + 1;
-    final rows = placed.values.map((p) => p.row).reduce((a, b) => a > b ? a : b) + 1;
+    final titles = {
+      for (final n in nodes) n['id'].toString(): n['title']?.toString() ?? ''
+    };
+    final layers =
+        placed.values.map((p) => p.layer).reduce((a, b) => a > b ? a : b) + 1;
+    final rows =
+        placed.values.map((p) => p.row).reduce((a, b) => a > b ? a : b) + 1;
     final size = Size(
       margin * 2 + layers * boxWidth + (layers - 1) * columnGap,
       margin * 2 + rows * boxHeight + (rows - 1) * rowGap,
@@ -42,7 +47,8 @@ class DependencyGraphView extends StatelessWidget {
             titles: titles,
             links: links,
             colors: Theme.of(context).colorScheme,
-            textStyle: Theme.of(context).textTheme.bodySmall ?? const TextStyle(fontSize: 12),
+            textStyle: Theme.of(context).textTheme.bodySmall ??
+                const TextStyle(fontSize: 12),
           ),
         ),
       ),
@@ -86,8 +92,11 @@ class _GraphPainter extends CustomPainter {
       final from = placed[l['beforeId'].toString()];
       final to = placed[l['afterId'].toString()];
       if (from == null || to == null) continue;
-      final a = DependencyGraphView.topLeft(from) + Offset(DependencyGraphView.boxWidth, DependencyGraphView.boxHeight / 2);
-      final b = DependencyGraphView.topLeft(to) + Offset(0, DependencyGraphView.boxHeight / 2);
+      final a = DependencyGraphView.topLeft(from) +
+          Offset(
+              DependencyGraphView.boxWidth, DependencyGraphView.boxHeight / 2);
+      final b = DependencyGraphView.topLeft(to) +
+          Offset(0, DependencyGraphView.boxHeight / 2);
       final path = Path()
         ..moveTo(a.dx, a.dy)
         ..cubicTo(a.dx + 24, a.dy, b.dx - 24, b.dy, b.dx, b.dy);
@@ -98,18 +107,25 @@ class _GraphPainter extends CustomPainter {
     for (final entry in placed.entries) {
       final origin = DependencyGraphView.topLeft(entry.value);
       final rect = RRect.fromRectAndRadius(
-        origin & const Size(DependencyGraphView.boxWidth, DependencyGraphView.boxHeight),
+        origin &
+            const Size(
+                DependencyGraphView.boxWidth, DependencyGraphView.boxHeight),
         const Radius.circular(10),
       );
       canvas.drawRRect(rect, box);
       canvas.drawRRect(rect, border);
       final text = TextPainter(
-        text: TextSpan(text: titles[entry.key] ?? entry.key, style: textStyle.copyWith(color: colors.onSurface)),
+        text: TextSpan(
+            text: titles[entry.key] ?? entry.key,
+            style: textStyle.copyWith(color: colors.onSurface)),
         textDirection: TextDirection.rtl,
         maxLines: 2,
         ellipsis: '…',
       )..layout(maxWidth: DependencyGraphView.boxWidth - 16);
-      text.paint(canvas, origin + Offset(8, (DependencyGraphView.boxHeight - text.height) / 2));
+      text.paint(
+          canvas,
+          origin +
+              Offset(8, (DependencyGraphView.boxHeight - text.height) / 2));
     }
   }
 

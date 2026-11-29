@@ -6,13 +6,19 @@ void main() {
   testWidgets('A ring uses the supplied counts and allows status drill-down',
       (tester) async {
     int? clicked;
-    await tester.pumpWidget(MaterialApp(home: Directionality(
+    await tester.pumpWidget(MaterialApp(
+        home: Directionality(
       textDirection: TextDirection.rtl,
-      child: Scaffold(body: SingleChildScrollView(child: ReferenceDonutChart(
-        title: 'حالات السجلات', subtitle: 'اختبار القيم الحقيقية',
+      child: Scaffold(
+          body: SingleChildScrollView(
+              child: ReferenceDonutChart(
+        title: 'حالات السجلات',
+        subtitle: 'اختبار القيم الحقيقية',
         metrics: const [
-          ReferenceMetric('جديد', 3), ReferenceMetric('مكتمل', 2),
-        ], onSelect: (index) => clicked = index,
+          ReferenceMetric('جديد', 3),
+          ReferenceMetric('مكتمل', 2),
+        ],
+        onSelect: (index) => clicked = index,
       ))),
     )));
     expect(find.text('5'), findsOneWidget);
@@ -25,10 +31,15 @@ void main() {
 
   testWidgets('Empty charts disclose absence instead of invented results',
       (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: Column(
+    await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(
+            body: SingleChildScrollView(
+                child: Column(
       children: [
-        ReferenceDonutChart(title: 'لا شيء', subtitle: '—',
-          metrics: [ReferenceMetric('مكتمل', 0)]),
+        ReferenceDonutChart(
+            title: 'لا شيء',
+            subtitle: '—',
+            metrics: [ReferenceMetric('مكتمل', 0)]),
         ReferenceBarsChart(title: 'لا يوجد', subtitle: '—', metrics: []),
         ReferenceTrendChart(title: 'اتجاه', subtitle: '—', points: []),
       ],
@@ -40,8 +51,11 @@ void main() {
   testWidgets('Trend point reveals its actual recorded description',
       (tester) async {
     int? selected;
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: ReferenceTrendChart(
-      title: 'معدل', subtitle: 'تقييم ذاتي',
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: ReferenceTrendChart(
+      title: 'معدل',
+      subtitle: 'تقييم ذاتي',
       points: const [
         ReferenceTrendPoint('شهر 1', 35, description: 'قيمة مسجلة 35'),
         ReferenceTrendPoint('شهر 2', 62, description: 'قيمة مسجلة 62'),
@@ -58,11 +72,15 @@ void main() {
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(380, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body:
-      SingleChildScrollView(child: ReferenceAnalyticsGrid(children: [
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+      body: SingleChildScrollView(
+          child: ReferenceAnalyticsGrid(children: [
         for (var index = 0; index < 3; index++)
-          ReferenceBarsChart(title: 'رسم $index', subtitle: 'معلومات',
-            metrics: const [ReferenceMetric('مسجل', 4)]),
+          ReferenceBarsChart(
+              title: 'رسم $index',
+              subtitle: 'معلومات',
+              metrics: const [ReferenceMetric('مسجل', 4)]),
       ])),
     )));
     for (var index = 0; index < 3; index++) {

@@ -37,11 +37,13 @@ void main() {
     }))!;
   }
 
-  testWidgets('moving a project from idea to planning is persisted', (tester) async {
+  testWidgets('moving a project from idea to planning is persisted',
+      (tester) async {
     final store = await seededStore(tester);
     await tester.pumpWidget(MaterialApp(
-      home: Directionality(textDirection: TextDirection.rtl,
-        child: ProjectTrackerScreen(store: store))));
+        home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: ProjectTrackerScreen(store: store))));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('مشروع اختبار'), findsWidgets);
@@ -50,7 +52,8 @@ void main() {
     await tester.tap(find.byTooltip('الانتقال التالي').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('مخطط').last);
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('سير العمل: مخطط'), findsOneWidget);
@@ -61,8 +64,9 @@ void main() {
   testWidgets('an idea cannot be jumped straight to completed', (tester) async {
     final store = await seededStore(tester);
     await tester.pumpWidget(MaterialApp(
-      home: Directionality(textDirection: TextDirection.rtl,
-        child: ProjectTrackerScreen(store: store))));
+        home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: ProjectTrackerScreen(store: store))));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('الانتقال التالي').first);

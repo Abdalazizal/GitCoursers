@@ -5,18 +5,22 @@ class ObjectiveQuiz {
   static const attemptsKey = 'objective_quiz_attempts_v1';
 
   static String? validate(Map<String, dynamic> question) {
-    if (question['id'] is! String || (question['id'] as String).trim().isEmpty) {
+    if (question['id'] is! String ||
+        (question['id'] as String).trim().isEmpty) {
       return 'معرّف السؤال مطلوب';
     }
-    if (question['prompt'] is! String || (question['prompt'] as String).trim().isEmpty) {
+    if (question['prompt'] is! String ||
+        (question['prompt'] as String).trim().isEmpty) {
       return 'نص السؤال مطلوب';
     }
     final options = question['options'];
-    if (options is! List || options.length != 4 ||
+    if (options is! List ||
+        options.length != 4 ||
         options.any((v) => v is! String || v.trim().isEmpty)) {
       return 'أدخل أربع إجابات غير فارغة';
     }
-    final normalized = options.cast<String>().map((e) => e.trim().toLowerCase());
+    final normalized =
+        options.cast<String>().map((e) => e.trim().toLowerCase());
     if (normalized.toSet().length != 4) return 'لا يمكن تكرار خيارات الإجابة';
     if (question['correctIndex'] is! int ||
         (question['correctIndex'] as int) < 0 ||
@@ -24,8 +28,10 @@ class ObjectiveQuiz {
       return 'اختر رقم الإجابة الصحيحة';
     }
     final skillId = question['skillId'];
-    if (skillId != null && (skillId is! String || skillId.length > 120 ||
-        (skillId.isNotEmpty && skillId.trim() != skillId))) {
+    if (skillId != null &&
+        (skillId is! String ||
+            skillId.length > 120 ||
+            (skillId.isNotEmpty && skillId.trim() != skillId))) {
       return 'معرّف المهارة المرتبطة غير صالح';
     }
     return null;
@@ -52,8 +58,10 @@ class ObjectiveQuiz {
         throw RangeError.range(answers[i], 0, 3, 'answers[$i]');
       }
       final subject = (question['subject']?.toString().trim() ?? '').isEmpty
-          ? 'غير مصنف' : question['subject'].toString().trim();
-      final counts = bySubject.putIfAbsent(subject, () => {'total': 0, 'correct': 0});
+          ? 'غير مصنف'
+          : question['subject'].toString().trim();
+      final counts =
+          bySubject.putIfAbsent(subject, () => {'total': 0, 'correct': 0});
       counts['total'] = counts['total']! + 1;
       final hit = answers[i] == question['correctIndex'];
       questionEvidence.add({
@@ -73,7 +81,8 @@ class ObjectiveQuiz {
           'subject': subject,
           'selectedIndex': answers[i],
           'correctIndex': question['correctIndex'],
-          'correctAnswer': (question['options'] as List)[question['correctIndex'] as int],
+          'correctAnswer':
+              (question['options'] as List)[question['correctIndex'] as int],
           'explanation': question['explanation']?.toString() ?? '',
         });
       }

@@ -2,10 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/core/learning/recent_activity.dart';
 
 void main() {
-  test('builds events only from records with a real timestamp, newest first', () {
+  test('builds events only from records with a real timestamp, newest first',
+      () {
     final rows = RecentActivity.build(
       plan: [
-        {'title': 'مراجعة', 'done': true, 'completedAt': '2026-11-15T09:00:00.000'},
+        {
+          'title': 'مراجعة',
+          'done': true,
+          'completedAt': '2026-11-15T09:00:00.000'
+        },
         {'title': 'بلا توقيت', 'done': true},
       ],
       progress: [
@@ -17,10 +22,16 @@ void main() {
         {'id': 'n2', 'title': 'الفصل الثاني'},
       ],
       assessments: [
-        {'completedAt': '2026-11-14T07:00:00.000', 'total': 4, 'correct': 3, 'percent': 75},
+        {
+          'completedAt': '2026-11-14T07:00:00.000',
+          'total': 4,
+          'correct': 3,
+          'percent': 75
+        },
       ],
     );
-    expect(rows.map((r) => r['kind']).toList(), ['lesson', 'task', 'assessment']);
+    expect(
+        rows.map((r) => r['kind']).toList(), ['lesson', 'task', 'assessment']);
     expect(rows.first['title'], 'الفصل الأول');
     expect(rows.first['source'], 'سجل التقدم');
     expect(rows.last['detail'], '75% (3 من 4)');

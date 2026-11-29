@@ -4,7 +4,9 @@ import 'package:smart_horizons_academy/core/academy/academy_program_seed.dart';
 
 /// Section 02 item 08 (الدروس): what a learner sees, the sector lookup, and level labels, checked by hand.
 void main() {
-  test('the learner view hides teacher notes and replaces invalid values with safe defaults', () {
+  test(
+      'the learner view hides teacher notes and replaces invalid values with safe defaults',
+      () {
     final view = AcademyLessons.learnerView({
       'masteryPercent': 0,
       'linkedAssessmentId': '   ',
@@ -30,19 +32,23 @@ void main() {
     expect(view['contentVersion'], 3);
   });
 
-  test('a missing or unknown level has a label, and so does each known level', () {
+  test('a missing or unknown level has a label, and so does each known level',
+      () {
     expect(AcademyLessons.levelLabel(null), 'غير محدد');
     expect(AcademyLessons.levelLabel(''), 'غير محدد');
     expect(AcademyLessons.levelLabel('advanced'), 'متقدم');
     expect(AcademyLessons.levelLabel('expert'), 'غير محدد');
   });
 
-  test('the sector of a sample lesson is its field; a cycle without a field has none', () {
+  test(
+      'the sector of a sample lesson is its field; a cycle without a field has none',
+      () {
     final byId = {
       for (final n in AcademyProgramSeed.nodes(now: DateTime.utc(2026, 11, 16)))
         n['id'].toString(): n,
     };
-    expect(AcademyLessons.fieldOf('seed_program_basics_lesson_1', byId), 'seed_field');
+    expect(AcademyLessons.fieldOf('seed_program_basics_lesson_1', byId),
+        'seed_field');
 
     final loop = {
       'a': {'id': 'a', 'type': 'lesson', 'parentId': 'b'},

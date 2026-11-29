@@ -8,18 +8,24 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(360, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     String selected = 'الكل';
-    await tester.pumpWidget(MaterialApp(home: Scaffold(
-      body: SafeArea(child: Padding(
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+      body: SafeArea(
+          child: Padding(
         padding: const EdgeInsets.all(12),
-        child: StatefulBuilder(builder: (_, update) => AcademySelectField<String>(
-          label: 'حالة العمل',
-          value: selected,
-          options: const {'الكل': 'الكل', 'مكتمل': 'مكتمل',
-            'قيد التنفيذ': 'قيد التنفيذ'},
-          onChanged: (value) {
-            if (value != null) update(() => selected = value);
-          },
-        )),
+        child: StatefulBuilder(
+            builder: (_, update) => AcademySelectField<String>(
+                  label: 'حالة العمل',
+                  value: selected,
+                  options: const {
+                    'الكل': 'الكل',
+                    'مكتمل': 'مكتمل',
+                    'قيد التنفيذ': 'قيد التنفيذ'
+                  },
+                  onChanged: (value) {
+                    if (value != null) update(() => selected = value);
+                  },
+                )),
       )),
     )));
     await tester.tap(find.byType(DropdownButtonFormField<String>));
@@ -31,7 +37,8 @@ void main() {
   });
 
   testWidgets('الخيار المحذوف لا يعطل شاشة المعاينة', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: Scaffold(
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
       body: AcademySelectField<String>(
         label: 'المصدر',
         value: 'قديم',

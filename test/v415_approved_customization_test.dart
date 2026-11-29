@@ -11,7 +11,9 @@ void main() {
       expect(StudentVisualSettings.decode(original.encode()).tooltipSeconds,
           seconds);
     }
-    expect(StudentVisualSettings.decode('{"tooltipSeconds":999}').tooltipSeconds, 3);
+    expect(
+        StudentVisualSettings.decode('{"tooltipSeconds":999}').tooltipSeconds,
+        3);
   });
 
   testWidgets('studio exposes active refresh and live preview controls',
@@ -19,10 +21,13 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1650, 1050));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     var reads = 0;
-    await tester.pumpWidget(MaterialApp(home: StudentCustomizationStudio(
+    await tester.pumpWidget(MaterialApp(
+        home: StudentCustomizationStudio(
       initialLayout: DashboardLayout.defaults(),
       initialVisual: const StudentVisualSettings(),
-      onRefresh: () async { reads += 1; },
+      onRefresh: () async {
+        reads += 1;
+      },
     )));
     expect(find.text('استوديو تخصيص لوحة الطالب'), findsOneWidget);
     await tester.tap(find.text('تحديث بيانات لوحة الطالب'));

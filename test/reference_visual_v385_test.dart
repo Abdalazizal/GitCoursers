@@ -7,10 +7,15 @@ import 'package:smart_horizons_academy/app/widgets/horizon_surfaces.dart';
 void main() {
   test('all nine user-reference identities exist and use dark surfaces', () {
     const names = [
-      'مرجع الاختبارات الملكي', 'مرجع المختبرات التقني',
-      'مرجع الملخصات المعرفي', 'مرجع الإدارة المؤسسية',
-      'مرجع الرئيسية الذهبي', 'مرجع المساعد الذكي',
-      'مرجع متابعة التقدم', 'مرجع قاعة التعلم', 'مرجع المكتبة الرقمية',
+      'مرجع الاختبارات الملكي',
+      'مرجع المختبرات التقني',
+      'مرجع الملخصات المعرفي',
+      'مرجع الإدارة المؤسسية',
+      'مرجع الرئيسية الذهبي',
+      'مرجع المساعد الذكي',
+      'مرجع متابعة التقدم',
+      'مرجع قاعة التعلم',
+      'مرجع المكتبة الرقمية',
     ];
     for (final name in names) {
       expect(Appearance.designs.containsKey(name), isTrue);
@@ -30,9 +35,14 @@ void main() {
           cardBorder: Color(0xFF2C625C),
         ),
       ]),
-      home: const Scaffold(body: Center(child: SizedBox(width: 360,
-        child: HorizonHero(title: 'الاختبارات',
-          subtitle: 'قياس التقدم من محاولات محفوظة', icon: Icons.quiz_outlined)))),
+      home: const Scaffold(
+          body: Center(
+              child: SizedBox(
+                  width: 360,
+                  child: HorizonHero(
+                      title: 'الاختبارات',
+                      subtitle: 'قياس التقدم من محاولات محفوظة',
+                      icon: Icons.quiz_outlined)))),
     ));
     expect(find.text('الاختبارات'), findsOneWidget);
     expect(find.text('قياس التقدم من محاولات محفوظة'), findsOneWidget);

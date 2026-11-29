@@ -23,8 +23,8 @@ class CurriculumAuditExport {
         'items': <Map<String, dynamic>>[],
       };
     }
-    final sorted = [...nodes]..sort((a, b) =>
-        a['id'].toString().compareTo(b['id'].toString()));
+    final sorted = [...nodes]
+      ..sort((a, b) => a['id'].toString().compareTo(b['id'].toString()));
     final items = <Map<String, dynamic>>[];
     var issuesCount = 0;
     var ready = 0;
@@ -56,12 +56,15 @@ class CurriculumAuditExport {
         'status': CurriculumQuality.statusCounts(nodes),
       },
       'items': items,
-      'notice': 'فحص محلي فقط؛ لا يثبت الاعتماد المؤسسي أو صحة الترخيص أو الإتقان.',
+      'notice':
+          'فحص محلي فقط؛ لا يثبت الاعتماد المؤسسي أو صحة الترخيص أو الإتقان.',
     };
   }
 
   static String encode({
     required List<Map<String, dynamic>> nodes,
     required List<Map<String, dynamic>> links,
-  }) => const JsonEncoder.withIndent('  ').convert(build(nodes: nodes, links: links));
+  }) =>
+      const JsonEncoder.withIndent('  ')
+          .convert(build(nodes: nodes, links: links));
 }

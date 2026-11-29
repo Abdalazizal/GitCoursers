@@ -17,7 +17,11 @@ class MarkdownEdit {
   /// A selection that is out of range or reversed is treated as the end of the text,
   /// so an action never fails because the cursor has no valid position.
   static (int, int) _range(String text, int start, int end) {
-    if (start < 0 || end < 0 || start > text.length || end > text.length || start > end) {
+    if (start < 0 ||
+        end < 0 ||
+        start > text.length ||
+        end > text.length ||
+        start > end) {
       return (text.length, text.length);
     }
     return (start, end);
@@ -32,19 +36,23 @@ class MarkdownEdit {
 
   /// Wraps the selection in [before] and [after]. With no selection, [placeholder]
   /// is inserted and selected so the user can type over it.
-  static MarkdownEditResult wrap(String text, int start, int end, {
-    required String before, required String after, String placeholder = ''}) {
+  static MarkdownEditResult wrap(String text, int start, int end,
+      {required String before,
+      required String after,
+      String placeholder = ''}) {
     final (s, e) = _range(text, start, end);
     final selected = text.substring(s, e);
     final middle = selected.isEmpty ? placeholder : selected;
-    final next = text.substring(0, s) + before + middle + after + text.substring(e);
+    final next =
+        text.substring(0, s) + before + middle + after + text.substring(e);
     final cursorStart = s + before.length;
     return _checked(next, cursorStart, cursorStart + middle.length);
   }
 
   /// Inserts [block] on its own lines, replacing the selection. A line break is added
   /// before the block when the text before it is not already at a line start.
-  static MarkdownEditResult block(String text, int start, int end, String block) {
+  static MarkdownEditResult block(
+      String text, int start, int end, String block) {
     final (s, e) = _range(text, start, end);
     final needsBreakBefore = s > 0 && text[s - 1] != '\n';
     final prefix = needsBreakBefore ? '\n' : '';
@@ -57,22 +65,27 @@ class MarkdownEdit {
   /// Toolbar actions. Block actions go on their own lines; inline actions wrap the selection.
   static const actions = <String, MarkdownAction>{
     'heading': MarkdownAction('عنوان', block: '## عنوان'),
-    'bold': MarkdownAction('عريض', before: '**', after: '**', placeholder: 'نص عريض'),
-    'italic': MarkdownAction('مائل', before: '_', after: '_', placeholder: 'نص مائل'),
+    'bold': MarkdownAction('عريض',
+        before: '**', after: '**', placeholder: 'نص عريض'),
+    'italic':
+        MarkdownAction('مائل', before: '_', after: '_', placeholder: 'نص مائل'),
     'bullet': MarkdownAction('قائمة', block: '- نقطة مهمة'),
     'numbered': MarkdownAction('قائمة مرقمة', block: '1. خطوة'),
     'quote': MarkdownAction('اقتباس', block: '> اقتباس'),
     'code': MarkdownAction('كود', block: '```\nكود\n```'),
-    'table': MarkdownAction('جدول', block:
-        '| العمود الأول | العمود الثاني |\n| --- | --- |\n| خانة | خانة |'),
+    'table': MarkdownAction('جدول',
+        block:
+            '| العمود الأول | العمود الثاني |\n| --- | --- |\n| خانة | خانة |'),
     'formula': MarkdownAction('صيغة', block: '\$\$\nصيغة\n\$\$'),
-    'image': MarkdownAction('صورة', before: '![', after: '](https://)', placeholder: 'وصف الصورة'),
+    'image': MarkdownAction('صورة',
+        before: '![', after: '](https://)', placeholder: 'وصف الصورة'),
   };
 }
 
 /// One toolbar action: either a block to insert or an inline wrap.
 class MarkdownAction {
-  const MarkdownAction(this.label, {this.block, this.before, this.after, this.placeholder = ''});
+  const MarkdownAction(this.label,
+      {this.block, this.before, this.after, this.placeholder = ''});
   final String label;
   final String? block;
   final String? before;

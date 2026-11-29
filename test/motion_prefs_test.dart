@@ -25,18 +25,23 @@ void main() {
     expect(off.staggerDelay(5), Duration.zero);
   });
 
-  test('stagger: subtle is 20 ms per row, rich is 40 ms, capped at 12 steps', () {
+  test('stagger: subtle is 20 ms per row, rich is 40 ms, capped at 12 steps',
+      () {
     expect(const MotionPrefs().staggerDelay(0), Duration.zero);
-    expect(const MotionPrefs(stagger: true).staggerDelay(3), const Duration(milliseconds: 60));
-    expect(const MotionPrefs(rich: true, stagger: true).staggerDelay(3), const Duration(milliseconds: 120));
+    expect(const MotionPrefs(stagger: true).staggerDelay(3),
+        const Duration(milliseconds: 60));
+    expect(const MotionPrefs(rich: true, stagger: true).staggerDelay(3),
+        const Duration(milliseconds: 120));
     // index 15 is capped to 12 steps: 12 * 40 = 480 ms
-    expect(const MotionPrefs(rich: true, stagger: true).staggerDelay(15), const Duration(milliseconds: 480));
+    expect(const MotionPrefs(rich: true, stagger: true).staggerDelay(15),
+        const Duration(milliseconds: 480));
     expect(const MotionPrefs(stagger: false).staggerDelay(3), Duration.zero);
   });
 
   test('fromJson falls back for missing or invalid values', () {
     expect(MotionPrefs.fromJson(null), MotionPrefs.defaults);
-    final p = MotionPrefs.fromJson({'enabled': 'false', 'style': 'spin', 'rich': true});
+    final p = MotionPrefs.fromJson(
+        {'enabled': 'false', 'style': 'spin', 'rich': true});
     // "false" is not a real boolean, so enabled stays true; unknown style falls back to slide
     expect(p.enabled, isTrue);
     expect(p.style, MotionStyle.slide);
@@ -45,9 +50,13 @@ void main() {
   });
 
   test('toJson and fromJson round-trip valid settings', () {
-    const value = MotionPrefs(enabled: true, rich: true, style: MotionStyle.scale, stagger: false);
+    const value = MotionPrefs(
+        enabled: true, rich: true, style: MotionStyle.scale, stagger: false);
     expect(MotionPrefs.fromJson(value.toJson()), value);
-    expect(MotionPrefs.fromJson(const MotionPrefs(style: MotionStyle.fade).toJson()).style,
-      MotionStyle.fade);
+    expect(
+        MotionPrefs.fromJson(
+                const MotionPrefs(style: MotionStyle.fade).toJson())
+            .style,
+        MotionStyle.fade);
   });
 }

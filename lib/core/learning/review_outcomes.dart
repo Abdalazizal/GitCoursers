@@ -14,8 +14,10 @@ class ReviewOutcomes {
     for (final task in reviews) {
       if (task['done'] != true) continue;
       // Prefer the recorded completion time; older plans use scheduled dates.
-      final completed = DateTime.tryParse(task['completedAt']?.toString() ?? '');
-      final date = completed ?? DateTime.tryParse(task['date']?.toString() ?? '');
+      final completed =
+          DateTime.tryParse(task['completedAt']?.toString() ?? '');
+      final date =
+          completed ?? DateTime.tryParse(task['date']?.toString() ?? '');
       if (date == null) continue;
       final cutoff = DateTime(date.year, date.month, date.day);
       final before = <Map<String, dynamic>>[];

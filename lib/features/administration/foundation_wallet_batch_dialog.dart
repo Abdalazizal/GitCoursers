@@ -18,7 +18,8 @@ Future<List<String>?> selectWalletAuditBatch(
         content: SizedBox(
           width: 480,
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text('اختر حتى 8 محافظ من الدليل المحمل. يبدأ فحص مستقل لكل طالب بعد التحقق من أهليته، ولا تُعدّل الأرصدة تلقائيًا.'),
+            const Text(
+                'اختر حتى 8 محافظ من الدليل المحمل. يبدأ فحص مستقل لكل طالب بعد التحقق من أهليته، ولا تُعدّل الأرصدة تلقائيًا.'),
             Text('المختار: ${selected.length} / 8'),
             if (candidates.isEmpty) const Text('حمّل دليل المحافظ أولًا.'),
             Flexible(
@@ -28,24 +29,28 @@ Future<List<String>?> selectWalletAuditBatch(
                     title: Text(entry.key),
                     subtitle: Text('${entry.value['revision'] ?? '—'} إيصال'),
                     value: selected.contains(entry.key),
-                    onChanged: selected.length >= 8 && !selected.contains(entry.key)
-                        ? null
-                        : (value) => refresh(() {
-                              if (value == true) {
-                                selected.add(entry.key);
-                              } else {
-                                selected.remove(entry.key);
-                              }
-                            }),
+                    onChanged:
+                        selected.length >= 8 && !selected.contains(entry.key)
+                            ? null
+                            : (value) => refresh(() {
+                                  if (value == true) {
+                                    selected.add(entry.key);
+                                  } else {
+                                    selected.remove(entry.key);
+                                  }
+                                }),
                   ),
               ]),
             ),
           ]),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('رجوع')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: const Text('رجوع')),
           FilledButton(
-            onPressed: selected.isEmpty ? null : () => Navigator.pop(ctx, selected.toList()),
+            onPressed: selected.isEmpty
+                ? null
+                : () => Navigator.pop(ctx, selected.toList()),
             child: const Text('تأكيد وجدولة المختار'),
           ),
         ],

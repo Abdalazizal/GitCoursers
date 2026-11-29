@@ -3,11 +3,15 @@ import 'package:smart_horizons_academy/core/home/student_dashboard_brief.dart';
 
 void main() {
   final now = DateTime(2026, 11, 19, 12);
-  Map<String, dynamic> task(String id, String date, {bool done = false,
-      String priority = 'normal', int minutes = 30}) => {
-    'id': id, 'date': date, 'done': done,
-    'priority': priority, 'minutes': minutes,
-  };
+  Map<String, dynamic> task(String id, String date,
+          {bool done = false, String priority = 'normal', int minutes = 30}) =>
+      {
+        'id': id,
+        'date': date,
+        'done': done,
+        'priority': priority,
+        'minutes': minutes,
+      };
 
   test('counts overdue, today and next seven days without modifying input', () {
     final rows = [
@@ -29,11 +33,13 @@ void main() {
 
   test('invalid dates are reported, not treated as overdue', () {
     final result = StudentDashboardBrief.calculate([
-      task('bad', '2026-02-30'), task('empty', ''),
+      task('bad', '2026-02-30'),
+      task('empty', ''),
     ], now: now);
     expect(result['invalidDates'], 2);
     expect(result['overdue'], 0);
-    expect(StudentDashboardBrief.recommendation(result), contains('تاريخًا صالحًا'));
+    expect(StudentDashboardBrief.recommendation(result),
+        contains('تاريخًا صالحًا'));
   });
 
   test('duration seconds take precedence over rounded minutes', () {
@@ -46,7 +52,8 @@ void main() {
 
   test('recommendation prioritizes overdue tasks', () {
     final result = StudentDashboardBrief.calculate([
-      task('a', '2026-11-18'), task('b', '2026-11-19'),
+      task('a', '2026-11-18'),
+      task('b', '2026-11-19'),
     ], now: now);
     expect(StudentDashboardBrief.recommendation(result), contains('المتأخرة'));
   });

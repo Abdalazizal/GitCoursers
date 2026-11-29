@@ -9,29 +9,46 @@ void main() {
   test('All section design controls persist, restore and validate', () {
     const initial = SectionViewOptions();
     expect(initial.animateCards, false);
-    final settings = initial.copyWith(layout: 'list', density: 'airy',
-      cardShape: 'soft', columns: 2, showDetails: false,
-      showSearch: false, showMap: false, animateCards: true,
-      sortOrder: 'title');
+    final settings = initial.copyWith(
+        layout: 'list',
+        density: 'airy',
+        cardShape: 'soft',
+        columns: 2,
+        showDetails: false,
+        showSearch: false,
+        showMap: false,
+        animateCards: true,
+        sortOrder: 'title');
     final encoded = SectionViewPreferences.upsert([], 'section_08', settings);
     expect(SectionViewPreferences.validate(encoded), isEmpty);
-    expect(SectionViewPreferences.read(encoded, 'section_08').sameAs(settings), true);
-    expect(SectionViewPreferences.read(
-      SectionViewPreferences.without(encoded, 'section_08'), 'section_08')
-        .sameAs(initial), true);
+    expect(SectionViewPreferences.read(encoded, 'section_08').sameAs(settings),
+        true);
+    expect(
+        SectionViewPreferences.read(
+                SectionViewPreferences.without(encoded, 'section_08'),
+                'section_08')
+            .sameAs(initial),
+        true);
   });
 
-  testWidgets('Section customization cancel cannot silently save', (tester) async {
+  testWidgets('Section customization cancel cannot silently save',
+      (tester) async {
     await tester.binding.setSurfaceSize(const Size(870, 850));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     var saved = false;
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: Builder(
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: Builder(
       builder: (context) => FilledButton(
         child: const Text('افتح المصمم'),
-        onPressed: () => showDialog<void>(context: context,
-          builder: (_) => SectionViewDesigner(
-            sectionTitle: 'التقويم', initial: const SectionViewOptions(),
-            onSave: (value) async {saved = true;})),
+        onPressed: () => showDialog<void>(
+            context: context,
+            builder: (_) => SectionViewDesigner(
+                sectionTitle: 'التقويم',
+                initial: const SectionViewOptions(),
+                onSave: (value) async {
+                  saved = true;
+                })),
       ),
     ))));
     await tester.tap(find.text('افتح المصمم'));
@@ -46,19 +63,26 @@ void main() {
     DateTime? chosen;
     await tester.binding.setSurfaceSize(const Size(760, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(
-      child: CalendarProMonth(month: DateTime(2026, 11),
-        selected: DateTime(2026, 11, 17), events: const [],
-        onSelect: (day) => chosen = day),
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: SingleChildScrollView(
+      child: CalendarProMonth(
+          month: DateTime(2026, 11),
+          selected: DateTime(2026, 11, 17),
+          events: const [],
+          onSelect: (day) => chosen = day),
     ))));
     await tester.tap(find.text('11').first);
     expect(chosen?.day, 11);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Today plan uses stored entries and callback, not mock results', (tester) async {
+  testWidgets('Today plan uses stored entries and callback, not mock results',
+      (tester) async {
     var opened = 0;
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: SingleChildScrollView(
       child: HomeTodayTimeline(tasks: const [
         {'title': 'مراجعة مادة الرياضيات', 'minutes': 45, 'done': false},
       ], onManage: () => opened++),

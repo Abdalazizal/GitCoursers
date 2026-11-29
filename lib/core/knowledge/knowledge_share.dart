@@ -10,9 +10,14 @@ class KnowledgeShare {
   const KnowledgeShare._();
 
   static const format = 'smart_horizons_view_v1';
-  static const notice = 'نسخة عرض للقراءة فقط: نص منسوخ أو محفوظ محليًا، لا يتضمن رابطًا ولا صلاحيات، ولا يُرسل إلى أي جهة.';
+  static const notice =
+      'نسخة عرض للقراءة فقط: نص منسوخ أو محفوظ محليًا، لا يتضمن رابطًا ولا صلاحيات، ولا يُرسل إلى أي جهة.';
   static const redactions = {
-    'source': 'المصدر', 'tags': 'الوسوم', 'folder': 'المجلد', 'dates': 'التواريخ', 'history': 'رقم الإصدار',
+    'source': 'المصدر',
+    'tags': 'الوسوم',
+    'folder': 'المجلد',
+    'dates': 'التواريخ',
+    'history': 'رقم الإصدار',
   };
   static const maxTerms = 10;
   static const minTermLength = 2;
@@ -21,16 +26,22 @@ class KnowledgeShare {
   /// Words the user asked to hide, split on commas. Each must be at least two letters, and no
   /// more than [maxTerms] are allowed.
   static List<String> parseTerms(String raw) {
-    final terms = [for (final p in raw.split(RegExp(r'[,،]'))) p.trim()].where((t) => t.isNotEmpty).toList();
-    if (terms.length > maxTerms) throw FormatException('العدد الأقصى للعبارات المنقَّحة هو $maxTerms');
+    final terms = [for (final p in raw.split(RegExp(r'[,،]'))) p.trim()]
+        .where((t) => t.isNotEmpty)
+        .toList();
+    if (terms.length > maxTerms)
+      throw FormatException('العدد الأقصى للعبارات المنقَّحة هو $maxTerms');
     for (final t in terms) {
-      if (t.length < minTermLength) throw FormatException('العبارة «$t» أقصر من $minTermLength حروف');
+      if (t.length < minTermLength)
+        throw FormatException('العبارة «$t» أقصر من $minTermLength حروف');
     }
     return terms;
   }
 
-  static List<String> validateRedact(Set<String> keys) =>
-      [for (final k in keys) if (!redactions.containsKey(k)) 'تنقيح غير معروف: $k'];
+  static List<String> validateRedact(Set<String> keys) => [
+        for (final k in keys)
+          if (!redactions.containsKey(k)) 'تنقيح غير معروف: $k'
+      ];
 
   /// Replaces every exact occurrence of any term with [marker]. Overlapping occurrences are
   /// merged into one marker. Matching ignores diacritics, like search.
@@ -41,7 +52,8 @@ class KnowledgeShare {
     final merged = <({int start, int end})>[];
     for (final s in spans) {
       if (merged.isNotEmpty && s.start < merged.last.end) {
-        if (s.end > merged.last.end) merged[merged.length - 1] = (start: merged.last.start, end: s.end);
+        if (s.end > merged.last.end)
+          merged[merged.length - 1] = (start: merged.last.start, end: s.end);
       } else {
         merged.add(s);
       }
@@ -68,7 +80,8 @@ class KnowledgeShare {
     b.writeln('# ${r('${doc['title']}')}');
     final meta = <String>[
       if (!redact.contains('folder')) 'المجلد: ${r('${doc['folder']}')}',
-      if (!redact.contains('tags')) 'الوسوم: ${r((doc['tags'] as List).join('، '))}',
+      if (!redact.contains('tags'))
+        'الوسوم: ${r((doc['tags'] as List).join('، '))}',
       if (!redact.contains('dates')) 'آخر تعديل: ${doc['updatedAt']}',
       if (!redact.contains('history')) 'الإصدار: ${doc['version']}',
     ];
@@ -96,7 +109,8 @@ class KnowledgeShare {
       'title': r('${doc['title']}'),
       'markdown': r('${doc['markdown']}'),
       if (!redact.contains('folder')) 'folder': r('${doc['folder']}'),
-      if (!redact.contains('tags')) 'tags': [for (final t in doc['tags'] as List) r('$t')],
+      if (!redact.contains('tags'))
+        'tags': [for (final t in doc['tags'] as List) r('$t')],
       if (!redact.contains('dates')) 'updatedAt': doc['updatedAt'],
       if (!redact.contains('history')) 'version': doc['version'],
       if (!redact.contains('source') && '${doc['sourceRef']}'.trim().isNotEmpty)

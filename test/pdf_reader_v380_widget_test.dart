@@ -8,13 +8,14 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('smart_horizons/native_pdf_v1');
   final png = Uint8List.fromList(base64Decode(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jfB0AAAAASUVORK5CYII='));
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jfB0AAAAASUVORK5CYII='));
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
   });
 
-  testWidgets('restores page and reports only successfully rendered pages', (tester) async {
+  testWidgets('restores page and reports only successfully rendered pages',
+      (tester) async {
     final rendered = <int>[];
     final changes = <String>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -29,10 +30,12 @@ void main() {
       if (call.method == 'close') return true;
       throw PlatformException(code: 'unexpected');
     });
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: NativeAndroidPdfView(
-      bytes: Uint8List.fromList([37, 80, 68, 70, 45]),
-      initialPage: 1,
-      onPageChanged: (page, count) => changes.add('$page/$count')))));
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: NativeAndroidPdfView(
+                bytes: Uint8List.fromList([37, 80, 68, 70, 45]),
+                initialPage: 1,
+                onPageChanged: (page, count) => changes.add('$page/$count')))));
     await tester.pumpAndSettle();
     expect(rendered.first, 1);
     expect(find.text('صفحة 2 من 3'), findsOneWidget);
@@ -45,7 +48,8 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('out-of-range saved page is clamped to last existing page', (tester) async {
+  testWidgets('out-of-range saved page is clamped to last existing page',
+      (tester) async {
     int? initialRender;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
@@ -57,8 +61,11 @@ void main() {
       if (call.method == 'close') return true;
       throw PlatformException(code: 'unexpected');
     });
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: NativeAndroidPdfView(
-      bytes: Uint8List.fromList([37, 80, 68, 70, 45]), initialPage: 99))));
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: NativeAndroidPdfView(
+                bytes: Uint8List.fromList([37, 80, 68, 70, 45]),
+                initialPage: 99))));
     await tester.pumpAndSettle();
     expect(initialRender, 1);
     expect(find.text('صفحة 2 من 2'), findsOneWidget);

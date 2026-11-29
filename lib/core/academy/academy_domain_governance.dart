@@ -12,19 +12,22 @@ class AcademyDomainGovernance {
       if (id is String && id.isNotEmpty) byId.putIfAbsent(id, () => node);
     }
     final fields = nodes.where((n) => n['type'] == 'field').toList()
-      ..sort((a, b) => (a['id']?.toString() ?? '').compareTo(b['id']?.toString() ?? ''));
+      ..sort((a, b) =>
+          (a['id']?.toString() ?? '').compareTo(b['id']?.toString() ?? ''));
     final result = <Map<String, dynamic>>[];
     for (final field in fields) {
       final id = field['id']?.toString() ?? '';
       final issues = <String>[];
       final active = field['archived'] != true;
-      if (active && AcademyDomains.cleanOwner(field['scientificOwner']).isEmpty) {
+      if (active &&
+          AcademyDomains.cleanOwner(field['scientificOwner']).isEmpty) {
         issues.add('missing_scientific_owner');
       }
       if (active && (field['title']?.toString().trim() ?? '').isEmpty) {
         issues.add('missing_title');
       }
-      if (active && field['status'] == 'published' &&
+      if (active &&
+          field['status'] == 'published' &&
           AcademyDomains.publishIssues(field).isNotEmpty) {
         issues.add('published_without_owner');
       }
@@ -42,12 +45,17 @@ class AcademyDomainGovernance {
         }
       }
       final live = descendants.where((n) => n['archived'] != true).toList();
-      if (!active && live.isNotEmpty) issues.add('archived_field_has_active_children');
-      final unready = live.where((n) =>
-        (n['type'] == 'lesson' || n['type'] == 'skill') &&
-        (n['outcome']?.toString().trim() ?? '').isEmpty).length;
+      if (!active && live.isNotEmpty)
+        issues.add('archived_field_has_active_children');
+      final unready = live
+          .where((n) =>
+              (n['type'] == 'lesson' || n['type'] == 'skill') &&
+              (n['outcome']?.toString().trim() ?? '').isEmpty)
+          .length;
       if (unready > 0) issues.add('missing_learning_outcomes');
-      final drafts = live.where((n) => n['status'] == 'draft' || n['status'] == 'in_review').length;
+      final drafts = live
+          .where((n) => n['status'] == 'draft' || n['status'] == 'in_review')
+          .length;
       if (active && field['status'] == 'published' && drafts > 0) {
         issues.add('published_field_contains_unreviewed_content');
       }
@@ -81,7 +89,8 @@ class AcademyDomainGovernance {
       'schema': 'academy-field-governance-v1',
       'readOnly': true,
       'total': report.length,
-      'requiringAttention': report.where((r) => (r['issues'] as List).isNotEmpty).length,
+      'requiringAttention':
+          report.where((r) => (r['issues'] as List).isNotEmpty).length,
       'fields': report,
     };
   }

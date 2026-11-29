@@ -7,7 +7,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 /// Opt-in, end-to-end encrypted *design-only* snapshot. The password and AES
 /// key never reach Firestore. Not an automatic conflict-resolving sync engine.
 class StudioEncryptedDesignBackup {
-  StudioEncryptedDesignBackup({FirebaseAuth? auth, FirebaseFirestore? firestore})
+  StudioEncryptedDesignBackup(
+      {FirebaseAuth? auth, FirebaseFirestore? firestore})
       : _auth = auth ?? FirebaseAuth.instance,
         _firestore = firestore ?? FirebaseFirestore.instance;
   final FirebaseAuth _auth;
@@ -36,18 +37,25 @@ class StudioEncryptedDesignBackup {
   static Future<String> encrypt(String designJson, String passphrase) async {
     _password(passphrase);
     if (utf8.encode(designJson).length > maxCipherBytes - 1500) {
-      throw const FormatException('حجم التصميم أكبر من سعة النسخ السحابي المشفر.');
+      throw const FormatException(
+          'حجم التصميم أكبر من سعة النسخ السحابي المشفر.');
     }
     final salt = _randomBytes(16);
     final nonce = _randomBytes(12);
     final key = await _key(passphrase, salt);
-    final box = await AesGcm.with256bits().encrypt(utf8.encode(designJson),
-        secretKey: key, nonce: nonce);
-    final data = jsonEncode({'format': format, 'version': schemaVersion,
-      'kdf': 'PBKDF2-HMAC-SHA256', 'iterations': iterations,
-      'cipher': 'AES-256-GCM', 'salt': base64Encode(salt),
-      'nonce': base64Encode(nonce), 'body': base64Encode(box.cipherText),
-      'tag': base64Encode(box.mac.bytes)});
+    final box = await AesGcm.with256bits()
+        .encrypt(utf8.encode(designJson), secretKey: key, nonce: nonce);
+    final data = jsonEncode({
+      'format': format,
+      'version': schemaVersion,
+      'kdf': 'PBKDF2-HMAC-SHA256',
+      'iterations': iterations,
+      'cipher': 'AES-256-GCM',
+      'salt': base64Encode(salt),
+      'nonce': base64Encode(nonce),
+      'body': base64Encode(box.cipherText),
+      'tag': base64Encode(box.mac.bytes)
+    });
     if (utf8.encode(data).length >= maxCipherBytes) {
       throw const FormatException('نسخة مشفرة أكبر من حد المستند السحابي.');
     }
@@ -60,9 +68,12 @@ class StudioEncryptedDesignBackup {
       throw const FormatException('النسخة المشفرة تالفة أو كبيرة جدًا.');
     }
     final data = jsonDecode(envelope);
-    if (data is! Map || data['format'] != format ||
-        data['version'] != schemaVersion || data['iterations'] != iterations ||
-        data['kdf'] != 'PBKDF2-HMAC-SHA256' || data['cipher'] != 'AES-256-GCM') {
+    if (data is! Map ||
+        data['format'] != format ||
+        data['version'] != schemaVersion ||
+        data['iterations'] != iterations ||
+        data['kdf'] != 'PBKDF2-HMAC-SHA256' ||
+        data['cipher'] != 'AES-256-GCM') {
       throw const FormatException('نسخة مشفرة بإصدار أو إعداد غير معتمد.');
     }
     try {
@@ -70,16 +81,20 @@ class StudioEncryptedDesignBackup {
       final nonce = base64Decode(data['nonce'] as String);
       final body = base64Decode(data['body'] as String);
       final tag = base64Decode(data['tag'] as String);
-      if (salt.length != 16 || nonce.length != 12 || tag.length != 16 ||
+      if (salt.length != 16 ||
+          nonce.length != 12 ||
+          tag.length != 16 ||
           body.length > maxCipherBytes) {
         throw const FormatException('بيانات التشفير غير صالحة.');
       }
       final key = await _key(passphrase, salt);
       final bytes = await AesGcm.with256bits().decrypt(
-        SecretBox(body, nonce: nonce, mac: Mac(tag)), secretKey: key);
+          SecretBox(body, nonce: nonce, mac: Mac(tag)),
+          secretKey: key);
       return utf8.decode(bytes);
     } catch (_) {
-      throw const FormatException('تعذر فك تشفير النسخة. تحقق من كلمة السر وسلامة النسخة.');
+      throw const FormatException(
+          'تعذر فك تشفير النسخة. تحقق من كلمة السر وسلامة النسخة.');
     }
   }
 
@@ -101,8 +116,10 @@ class StudioEncryptedDesignBackup {
   }
 
   DocumentReference<Map<String, dynamic>> get _doc => _firestore
-      .collection('users').doc(accountUid)
-      .collection('backups').doc('studio_design_v1');
+      .collection('users')
+      .doc(accountUid)
+      .collection('backups')
+      .doc('studio_design_v1');
 
   /// Monotonic revision for opt-in cross-device backup. Legacy V5.74 files
   /// without a revision are revision zero. Caller must show the saved version
@@ -143,17 +160,24 @@ class StudioEncryptedDesignBackup {
       final current = await transaction.get(document);
       if (accountUid != uid) throw StateError('academy_session_changed');
       final original = current.data();
-      if (current.exists && (original?['ownerUid'] != uid ||
-          original?['schemaVersion'] != schemaVersion)) {
+      if (current.exists &&
+          (original?['ownerUid'] != uid ||
+              original?['schemaVersion'] != schemaVersion)) {
         throw const FormatException('نسخة سحابية غير موثوقة.');
       }
-      final actualRevision = current.exists ? validateRevision(original?['revision']) : 0;
+      final actualRevision =
+          current.exists ? validateRevision(original?['revision']) : 0;
       if (actualRevision != expectedRevision) {
-        throw StateError('تعارض إصدار: تغيّرت النسخة من جهاز آخر. أعد المراجعة قبل الحفظ.');
+        throw StateError(
+            'تعارض إصدار: تغيّرت النسخة من جهاز آخر. أعد المراجعة قبل الحفظ.');
       }
-      transaction.set(document, {'payload': encrypted, 'schemaVersion': schemaVersion,
-        'ownerUid': uid, 'revision': actualRevision + 1,
-        'updatedAt': FieldValue.serverTimestamp()});
+      transaction.set(document, {
+        'payload': encrypted,
+        'schemaVersion': schemaVersion,
+        'ownerUid': uid,
+        'revision': actualRevision + 1,
+        'updatedAt': FieldValue.serverTimestamp()
+      });
     });
     if (accountUid != uid) throw StateError('academy_session_changed');
   }
@@ -168,7 +192,8 @@ class StudioEncryptedDesignBackup {
     if (!snapshot.exists) return null;
     final data = snapshot.data();
     if (data?['ownerUid'] != uid ||
-        data?['schemaVersion'] != schemaVersion || data?['payload'] is! String) {
+        data?['schemaVersion'] != schemaVersion ||
+        data?['payload'] is! String) {
       throw const FormatException('نسخة سحابية غير معتمدة.');
     }
     final revision = validateRevision(data?['revision']);
@@ -183,7 +208,8 @@ class StudioEncryptedDesignBackup {
 
 /// Immutable cloud snapshot. No plaintext or password is sent to Firestore.
 class StudioCloudDesignSnapshot {
-  const StudioCloudDesignSnapshot({required this.revision, required this.designJson});
+  const StudioCloudDesignSnapshot(
+      {required this.revision, required this.designJson});
   final int revision;
   final String designJson;
 }

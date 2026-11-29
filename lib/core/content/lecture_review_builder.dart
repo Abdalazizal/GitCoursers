@@ -2,8 +2,11 @@ import 'media_transcript.dart';
 
 /// Source-grounded review drafts. Answers are direct quotations, not AI facts.
 class LectureReviewItem {
-  const LectureReviewItem({required this.question, required this.answer,
-    required this.startMs, required this.endMs});
+  const LectureReviewItem(
+      {required this.question,
+      required this.answer,
+      required this.startMs,
+      required this.endMs});
   final String question;
   final String answer;
   final int startMs;
@@ -11,7 +14,8 @@ class LectureReviewItem {
 }
 
 class LectureReviewBuilder {
-  static List<LectureReviewItem> drafts(List<TranscriptCue> cues, {int limit = 30}) {
+  static List<LectureReviewItem> drafts(List<TranscriptCue> cues,
+      {int limit = 30}) {
     final errors = MediaTranscript.validate(cues);
     if (errors.isNotEmpty) throw FormatException(errors.join('؛ '));
     if (cues.isEmpty) throw const FormatException('لا يوجد تفريغ نصي');
@@ -19,8 +23,10 @@ class LectureReviewBuilder {
     return cues.take(limit).map((cue) {
       final time = MediaTranscript.timestamp(cue.startMs);
       return LectureReviewItem(
-        question: 'ما المعلومة المذكورة في المحاضرة عند $time؟',
-        answer: cue.text.trim(), startMs: cue.startMs, endMs: cue.endMs);
+          question: 'ما المعلومة المذكورة في المحاضرة عند $time؟',
+          answer: cue.text.trim(),
+          startMs: cue.startMs,
+          endMs: cue.endMs);
     }).toList(growable: false);
   }
 }

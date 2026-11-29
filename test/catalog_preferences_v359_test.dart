@@ -11,6 +11,10 @@ void main() {
     final records = CatalogPreferences.encode({'section_01'});
     records.first['favorites'] = ['section_01', 'section_01'];
     expect(CatalogPreferences.validate(records), isNotEmpty);
-    expect(CatalogPreferences.validate([{'id':'oops', 'title':'x'}]), isNotEmpty);
+    expect(
+        CatalogPreferences.validate([
+          {'id': 'oops', 'title': 'x'}
+        ]),
+        isNotEmpty);
   });
 }

@@ -111,7 +111,8 @@ class LabChallenges {
     final text = unmet.isEmpty
         ? 'تحققت كل اختبارات القبول ($total) بالفحص الذاتي. الحل بانتظار مراجعة المعلم، ولا يُعد مقبولاً قبل المراجعة.'
         : 'تحقق $met من $total. لم يُثبت بعد: ${unmet.join('، ')}. الحل سيُرسل بحالته الحالية.';
-    return ChallengeExplanation(met: met, total: total, unmet: unmet, text: text);
+    return ChallengeExplanation(
+        met: met, total: total, unmet: unmet, text: text);
   }
 
   static const progressKey = 'labs_challenge_progress_v1';
@@ -153,7 +154,8 @@ class LabChallenges {
   static List<Map<String, dynamic>> saveProgress(
       List<Map<String, dynamic>> rows, Map<String, dynamic> row) {
     final copies = [for (final r in rows) Map<String, dynamic>.from(r)];
-    final index = copies.indexWhere((r) => r['challengeId'] == row['challengeId']);
+    final index =
+        copies.indexWhere((r) => r['challengeId'] == row['challengeId']);
     if (index < 0) {
       copies.add(row);
     } else {
@@ -161,5 +163,4 @@ class LabChallenges {
     }
     return copies;
   }
-
 }

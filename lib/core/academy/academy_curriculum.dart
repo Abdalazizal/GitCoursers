@@ -23,24 +23,43 @@ class AcademyCurriculum {
   static const maxNodes = 5000;
   static const maxLinks = 12000;
   static const types = <String>[
-    'field', 'discipline', 'track', 'program', 'course', 'unit',
-    'week', 'lesson', 'skill',
+    'field',
+    'discipline',
+    'track',
+    'program',
+    'course',
+    'unit',
+    'week',
+    'lesson',
+    'skill',
   ];
   // Kept separate from the nine legacy tab indices and parent chain.
   // Departments are edited in their own workspace and linked optionally
   // from legacy field-parented specializations.
   static const nodeTypes = <String>[...types, AcademyDepartments.type];
   static const titles = <String, String>{
-    'field': 'المجال', 'department': 'القسم التعليمي',
-    'discipline': 'التخصص', 'track': 'المسار',
-    'program': 'البرنامج', 'course': 'الدورة', 'unit': 'الوحدة',
-    'week': 'الأسبوع', 'lesson': 'الدرس', 'skill': 'المهارة',
+    'field': 'المجال',
+    'department': 'القسم التعليمي',
+    'discipline': 'التخصص',
+    'track': 'المسار',
+    'program': 'البرنامج',
+    'course': 'الدورة',
+    'unit': 'الوحدة',
+    'week': 'الأسبوع',
+    'lesson': 'الدرس',
+    'skill': 'المهارة',
   };
   static const parentType = <String, String?>{
-    'field': null, 'department': 'field',
-    'discipline': 'field', 'track': 'discipline',
-    'program': 'track', 'course': 'program', 'unit': 'course',
-    'week': 'unit', 'lesson': 'week', 'skill': 'lesson',
+    'field': null,
+    'department': 'field',
+    'discipline': 'field',
+    'track': 'discipline',
+    'program': 'track',
+    'course': 'program',
+    'unit': 'course',
+    'week': 'unit',
+    'lesson': 'week',
+    'skill': 'lesson',
   };
   // Weeks are optional: a lesson may belong directly to a unit, or be
   // scheduled within a week. Existing week-parented lessons remain unchanged.
@@ -49,8 +68,10 @@ class AcademyCurriculum {
   };
   static const states = <String>['draft', 'in_review', 'approved', 'published'];
   static const stateLabels = <String, String>{
-    'draft': 'مسودة', 'in_review': 'بانتظار المراجعة',
-    'approved': 'معتمد محلياً', 'published': 'منشور محلياً',
+    'draft': 'مسودة',
+    'in_review': 'بانتظار المراجعة',
+    'approved': 'معتمد محلياً',
+    'published': 'منشور محلياً',
   };
 
   static Map<String, dynamic> create({
@@ -68,14 +89,22 @@ class AcademyCurriculum {
   }) {
     final time = (now ?? DateTime.now()).toUtc().toIso8601String();
     return <String, dynamic>{
-      'id': id, 'schemaVersion': schemaVersion, 'type': type,
-      'title': title.trim(), 'description': description.trim(),
-      'body': body.trim(), 'outcome': outcome.trim(),
+      'id': id,
+      'schemaVersion': schemaVersion,
+      'type': type,
+      'title': title.trim(),
+      'description': description.trim(),
+      'body': body.trim(),
+      'outcome': outcome.trim(),
       'sourceRef': sourceRef.trim(),
-      'durationMinutes': AcademyDuration.legacyMinutes(durationSeconds ?? durationMinutes * 60),
+      'durationMinutes': AcademyDuration.legacyMinutes(
+          durationSeconds ?? durationMinutes * 60),
       'durationSeconds': durationSeconds ?? durationMinutes * 60,
-      'parentId': parentId, 'status': 'draft', 'archived': false,
-      'createdAt': time, 'updatedAt': time,
+      'parentId': parentId,
+      'status': 'draft',
+      'archived': false,
+      'createdAt': time,
+      'updatedAt': time,
     };
   }
 
@@ -86,7 +115,9 @@ class AcademyCurriculum {
     final byId = <String, Map<String, dynamic>>{};
     for (final item in nodes) {
       final id = item['id'];
-      if (id is! String || id.trim().isEmpty || id.length > 120 ||
+      if (id is! String ||
+          id.trim().isEmpty ||
+          id.length > 120 ||
           !ids.add(id)) {
         errors.add('معرّف مفقود أو مكرر');
         continue;
@@ -104,7 +135,8 @@ class AcademyCurriculum {
           errors.add('نص غير صالح ($key): $id');
         }
       }
-      if (!states.contains(item['status'])) errors.add('حالة نشر غير صالحة: $id');
+      if (!states.contains(item['status']))
+        errors.add('حالة نشر غير صالحة: $id');
       errors.addAll(AcademyProgram.fieldIssues(item));
       errors.addAll(AcademyUnits.fieldIssues(item));
       errors.addAll(AcademyWeeks.fieldIssues(item));
@@ -120,11 +152,14 @@ class AcademyCurriculum {
         errors.add('متطلبات الدخول غير صالحة: $id');
       }
       final rawTags = item['tags'];
-      if (rawTags != null && (rawTags is! List || AcademyTree.cleanTags(rawTags).length != rawTags.length)) {
+      if (rawTags != null &&
+          (rawTags is! List ||
+              AcademyTree.cleanTags(rawTags).length != rawTags.length)) {
         errors.add('وسم تصنيف غير صالح: $id');
       }
-      if (item['translations'] != null && AcademyTranslations.clean(item['translations']).length !=
-          (item['translations'] as Map?)?.length) {
+      if (item['translations'] != null &&
+          AcademyTranslations.clean(item['translations']).length !=
+              (item['translations'] as Map?)?.length) {
         errors.add('ترجمة غير صالحة: $id');
       }
       if (item['archived'] is! bool) errors.add('حالة أرشفة غير صالحة: $id');
@@ -134,11 +169,15 @@ class AcademyCurriculum {
         errors.add('مدة تعليمية خارج الحدود: $id');
       }
       final exactSeconds = item['durationSeconds'];
-      if (exactSeconds != null && (exactSeconds is! int || exactSeconds < 1 || exactSeconds > 86400)) {
+      if (exactSeconds != null &&
+          (exactSeconds is! int || exactSeconds < 1 || exactSeconds > 86400)) {
         errors.add('مدة بالثواني غير صالحة: $id');
       }
-      if (exactSeconds is int && exactSeconds > 0 && exactSeconds <= 86400 &&
-          minutes is int && minutes != (exactSeconds + 59) ~/ 60) {
+      if (exactSeconds is int &&
+          exactSeconds > 0 &&
+          exactSeconds <= 86400 &&
+          minutes is int &&
+          minutes != (exactSeconds + 59) ~/ 60) {
         errors.add('عدم تطابق الدقائق التوافقية مع الثواني: $id');
       }
       if (DateTime.tryParse(item['createdAt']?.toString() ?? '') == null ||
@@ -154,23 +193,26 @@ class AcademyCurriculum {
       final parentId = item['parentId'];
       if (expectedParent == null) {
         if (parentId != null) errors.add('المجال ليس له أب: $id');
-      } else if (parentId is! String || parentId == id ||
+      } else if (parentId is! String ||
+          parentId == id ||
           !(parentOptions[type] ?? {expectedParent})
-            .contains(byId[parentId]?['type'])) {
-        errors.add('ارتباط أب غير صالح: $id (يلزم $expectedParent أو بديل مصرح)');
+              .contains(byId[parentId]?['type'])) {
+        errors
+            .add('ارتباط أب غير صالح: $id (يلزم $expectedParent أو بديل مصرح)');
       }
       if (item['status'] == 'published' && item['archived'] != true) {
         if (expectedParent != null &&
             (byId[parentId]?['status'] != 'published' ||
-             byId[parentId]?['archived'] == true)) {
+                byId[parentId]?['archived'] == true)) {
           errors.add('لا ينشر العنصر قبل نشر المستوى الأعلى: $id');
         }
         if (type == 'lesson' &&
             ((item['body']?.toString().trim().isEmpty ?? true) ||
-             (item['outcome']?.toString().trim().isEmpty ?? true))) {
+                (item['outcome']?.toString().trim().isEmpty ?? true))) {
           errors.add('نشر الدرس يتطلب محتوى ومخرجات تعلم: $id');
         }
-        if (type == 'skill' && (item['outcome']?.toString().trim().isEmpty ?? true)) {
+        if (type == 'skill' &&
+            (item['outcome']?.toString().trim().isEmpty ?? true)) {
           errors.add('نشر المهارة يتطلب معيار إتقان: $id');
         }
       }
@@ -180,8 +222,8 @@ class AcademyCurriculum {
   }
 
   /// Links describe prerequisite -> dependent, and must be acyclic.
-  static List<String> validateLinks(List<Map<String, dynamic>> links,
-      List<Map<String, dynamic>> nodes) {
+  static List<String> validateLinks(
+      List<Map<String, dynamic>> links, List<Map<String, dynamic>> nodes) {
     if (links.length > maxLinks) return ['عدد روابط المتطلبات يتجاوز الحد'];
     final errors = <String>[];
     final nodeById = {for (final row in nodes) row['id'].toString(): row};
@@ -193,13 +235,18 @@ class AcademyCurriculum {
       final before = link['beforeId'];
       final after = link['afterId'];
       if (id is! String || id.isEmpty || !ids.add(id)) {
-        errors.add('معرّف رابط مكرر أو غير صالح'); continue;
+        errors.add('معرّف رابط مكرر أو غير صالح');
+        continue;
       }
-      if (before is! String || after is! String || before == after ||
-          !nodeById.containsKey(before) || !nodeById.containsKey(after) ||
+      if (before is! String ||
+          after is! String ||
+          before == after ||
+          !nodeById.containsKey(before) ||
+          !nodeById.containsKey(after) ||
           !{'lesson', 'skill'}.contains(nodeById[before]?['type']) ||
           !{'lesson', 'skill'}.contains(nodeById[after]?['type'])) {
-        errors.add('رابط متطلبات غير صالح: $id'); continue;
+        errors.add('رابط متطلبات غير صالح: $id');
+        continue;
       }
       if (!pairs.add('$before::$after')) errors.add('متطلب مكرر: $id');
       edges.putIfAbsent(before, () => <String>{}).add(after);
@@ -217,14 +264,18 @@ class AcademyCurriculum {
       visited.add(id);
       return false;
     }
-    if (edges.keys.any(cycle)) errors.add('دورة اعتماد دائرية بين الدروس أو المهارات');
+
+    if (edges.keys.any(cycle))
+      errors.add('دورة اعتماد دائرية بين الدروس أو المهارات');
     return errors;
   }
 
-  static List<String> validateAll(List<Map<String, dynamic>> nodes,
-      List<Map<String, dynamic>> links) => [
-    ...validateNodes(nodes), ...validateLinks(links, nodes),
-  ];
+  static List<String> validateAll(
+          List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> links) =>
+      [
+        ...validateNodes(nodes),
+        ...validateLinks(links, nodes),
+      ];
 
   static const allowedTransitions = <String, Set<String>>{
     'draft': {'in_review'},
@@ -233,8 +284,8 @@ class AcademyCurriculum {
     'published': {'approved'},
   };
 
-  static Map<String, dynamic> changeState(Map<String, dynamic> node,
-      String to, {DateTime? now, int? revision}) {
+  static Map<String, dynamic> changeState(Map<String, dynamic> node, String to,
+      {DateTime? now, int? revision}) {
     final current = node['status'];
     if (node['archived'] == true ||
         allowedTransitions[current]?.contains(to) != true) {
@@ -271,11 +322,19 @@ class AcademyCurriculum {
 
   /// Build one index and memoized ancestor visibility; O(nodes + ancestors)
   /// instead of scanning all nodes once for every visible card.
-  static List<Map<String, dynamic>> filter(List<Map<String, dynamic>> nodes, {
-    String type = 'all', String query = '', String status = 'all',
-    bool includeArchived = false, bool editor = false, String language = 'all',
-    String fieldId = 'all', String duration = 'all',
-    String author = '', String level = 'all', String skillId = 'all',
+  static List<Map<String, dynamic>> filter(
+    List<Map<String, dynamic>> nodes, {
+    String type = 'all',
+    String query = '',
+    String status = 'all',
+    bool includeArchived = false,
+    bool editor = false,
+    String language = 'all',
+    String fieldId = 'all',
+    String duration = 'all',
+    String author = '',
+    String level = 'all',
+    String skillId = 'all',
   }) {
     final needle = _normalize(query);
     final byId = {for (final node in nodes) node['id'].toString(): node};
@@ -296,30 +355,45 @@ class AcademyCurriculum {
       route.remove(id);
       return memo[id] = ok;
     }
+
     return nodes.where((node) {
       if (type != 'all' && node['type'] != type) return false;
       if (!allowArchived && node['archived'] == true) return false;
       if (status != 'all' && node['status'] != status) return false;
-      final hasEnglish = AcademyTranslations.clean(node['translations']).containsKey('en');
+      final hasEnglish =
+          AcademyTranslations.clean(node['translations']).containsKey('en');
       if (language == 'translated' && !hasEnglish) return false;
       if (language == 'untranslated' && hasEnglish) return false;
-      if (fieldId != 'all' && AcademyLessons.fieldOf(node['id'].toString(), byId) != fieldId) return false;
-      if (duration != 'all' && !AcademyLessons.inDurationSecondsBand(AcademyDuration.seconds(node), duration)) return false;
+      if (fieldId != 'all' &&
+          AcademyLessons.fieldOf(node['id'].toString(), byId) != fieldId)
+        return false;
+      if (duration != 'all' &&
+          !AcademyLessons.inDurationSecondsBand(
+              AcademyDuration.seconds(node), duration)) return false;
       if (author.trim().isNotEmpty &&
-          !_normalize(node['author']?.toString() ?? '').contains(_normalize(author.trim()))) {
+          !_normalize(node['author']?.toString() ?? '')
+              .contains(_normalize(author.trim()))) {
         return false;
       }
       if (level != 'all' && node['level'] != level) return false;
       if (skillId != 'all' && node['linkedSkillId'] != skillId) return false;
       if (!visible(node['id'].toString(), <String>{})) return false;
-      return needle.isEmpty || _normalize([
-        node['title'], node['description'], node['author'], node['outcome'], node['body'],
-        ...AcademyTranslations.clean(node['translations']).values,
-        ...AcademyTree.pathTitles(node['id'].toString(), byId),
-        ...AcademyTree.cleanTags(node['tags']),
-      ].join(' ')).contains(needle);
-    }).toList()..sort(AcademyUnits.compareGrouped);
+      return needle.isEmpty ||
+          _normalize([
+            node['title'],
+            node['description'],
+            node['author'],
+            node['outcome'],
+            node['body'],
+            ...AcademyTranslations.clean(node['translations']).values,
+            ...AcademyTree.pathTitles(node['id'].toString(), byId),
+            ...AcademyTree.cleanTags(node['tags']),
+          ].join(' '))
+              .contains(needle);
+    }).toList()
+      ..sort(AcademyUnits.compareGrouped);
   }
+
   /// Sort modes offered by the studio list. 'order' keeps the curriculum order.
   static const sortModes = <String, String>{
     'order': 'ترتيب المنهج',
@@ -330,7 +404,8 @@ class AcademyCurriculum {
 
   /// Returns a new list sorted by [mode]; unknown modes keep curriculum order.
   /// Ties always fall back to curriculum order so the result is stable.
-  static List<Map<String, dynamic>> sortItems(List<Map<String, dynamic>> items, String mode) {
+  static List<Map<String, dynamic>> sortItems(
+      List<Map<String, dynamic>> items, String mode) {
     final base = [...items]..sort(AcademyUnits.compareGrouped);
     if (mode == 'title') {
       base.sort((a, b) {
@@ -348,7 +423,8 @@ class AcademyCurriculum {
       });
     } else if (mode == 'status') {
       final rank = {for (var i = 0; i < states.length; i++) states[i]: i};
-      int of(Map<String, dynamic> n) => rank[n['status']?.toString()] ?? states.length;
+      int of(Map<String, dynamic> n) =>
+          rank[n['status']?.toString()] ?? states.length;
       base.sort((a, b) {
         final byState = of(a).compareTo(of(b));
         return byState != 0 ? byState : AcademyUnits.compareOrder(a, b);
@@ -357,21 +433,27 @@ class AcademyCurriculum {
     return base;
   }
 
-  static String _normalize(String value) => value.toLowerCase()
+  static String _normalize(String value) => value
+      .toLowerCase()
       .replaceAll(RegExp(r'[\u064B-\u065F\u0670\u0640]'), '')
       .replaceAll(RegExp(r'[أإآٱ]'), 'ا')
-      .replaceAll('ى', 'ي').replaceAll('ة', 'ه').trim();
+      .replaceAll('ى', 'ي')
+      .replaceAll('ة', 'ه')
+      .trim();
 
   /// Same normalisation used by search: no diacritics, unified alef/ya/ta marbuta.
-  static String normalizeText(String value) => _normalize(value).replaceAll(RegExp(r'\s+'), ' ');
+  static String normalizeText(String value) =>
+      _normalize(value).replaceAll(RegExp(r'\s+'), ' ');
 
   static Map<String, int> countByType(List<Map<String, dynamic>> nodes) => {
-    for (final type in nodeTypes)
-      type: nodes.where((e) => e['type'] == type && e['archived'] != true).length,
-  };
+        for (final type in nodeTypes)
+          type: nodes
+              .where((e) => e['type'] == type && e['archived'] != true)
+              .length,
+      };
 
-  static String exportBundle(List<Map<String, dynamic>> nodes,
-      List<Map<String, dynamic>> links) {
+  static String exportBundle(
+      List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> links) {
     final errors = validateAll(nodes, links);
     if (errors.isNotEmpty) throw FormatException(errors.first);
     return const JsonEncoder.withIndent('  ').convert({
@@ -392,24 +474,31 @@ class AcademyCurriculum {
     });
   }
 
-  static AcademyImport readBundle(String source, {int maxChars=4 * 1024 * 1024}) {
-    if (source.length > maxChars) throw const FormatException('حجم ملف الاستيراد كبير جداً');
+  static AcademyImport readBundle(String source,
+      {int maxChars = 4 * 1024 * 1024}) {
+    if (source.length > maxChars)
+      throw const FormatException('حجم ملف الاستيراد كبير جداً');
     final raw = jsonDecode(source);
-    if (raw is! Map || raw['kind'] != 'smart_horizons_academy_curriculum' ||
-        raw['schemaVersion'] != schemaVersion || raw['nodes'] is! List ||
+    if (raw is! Map ||
+        raw['kind'] != 'smart_horizons_academy_curriculum' ||
+        raw['schemaVersion'] != schemaVersion ||
+        raw['nodes'] is! List ||
         raw['links'] is! List) {
-      throw const FormatException('صيغة منهج غير مدعومة؛ استخدم تصدير الاستوديو');
+      throw const FormatException(
+          'صيغة منهج غير مدعومة؛ استخدم تصدير الاستوديو');
     }
     final nodes = <Map<String, dynamic>>[];
     final links = <Map<String, dynamic>>[];
     for (final row in raw['nodes'] as List) {
       if (row is! Map) throw const FormatException('سجل منهج غير صالح');
       final node = Map<String, dynamic>.from(row);
-      if (node['durationSeconds'] == null && node['durationMinutes'] is int &&
+      if (node['durationSeconds'] == null &&
+          node['durationMinutes'] is int &&
           (node['durationMinutes'] as int) > 0) {
         node['durationSeconds'] = (node['durationMinutes'] as int) * 60;
       }
-      if (node['durationSeconds'] is int && (node['durationSeconds'] as int) > 0) {
+      if (node['durationSeconds'] is int &&
+          (node['durationSeconds'] as int) > 0) {
         node['durationMinutes'] = ((node['durationSeconds'] as int) + 59) ~/ 60;
       }
       nodes.add(node);
@@ -435,30 +524,39 @@ class AcademyCurriculum {
     var identicalNodes = 0, identicalLinks = 0, newNodes = 0, newLinks = 0;
     for (final n in incoming.nodes) {
       final old = localNodeById[n['id']];
-      if (old == null) { newNodes++; continue; }
+      if (old == null) {
+        newNodes++;
+        continue;
+      }
       // Compare every persisted field (including department links, objectives,
       // capacities and dynamic metadata), not just the original nine-level
       // summary. No nested change may be mislabeled as an identical import.
       final keys = {...old.keys, ...n.keys}..remove('updatedAt');
       if (keys.any((key) => jsonEncode(old[key]) != jsonEncode(n[key]))) {
         changedNodes.add(n['id'].toString());
-      }
-      else {
+      } else {
         identicalNodes++;
       }
     }
     for (final l in incoming.links) {
       final old = localLinkById[l['id']];
-      if (old == null) { newLinks++; continue; }
+      if (old == null) {
+        newLinks++;
+        continue;
+      }
       if (old['beforeId'] != l['beforeId'] || old['afterId'] != l['afterId']) {
         changedLinks.add(l['id'].toString());
-      } else { identicalLinks++; }
+      } else {
+        identicalLinks++;
+      }
     }
     return CurriculumImportPreview(
-      newNodes: newNodes, newLinks: newLinks,
-      identicalNodes: identicalNodes, identicalLinks: identicalLinks,
-      conflictingNodes: List.unmodifiable(changedNodes),
-      conflictingLinks: List.unmodifiable(changedLinks));
+        newNodes: newNodes,
+        newLinks: newLinks,
+        identicalNodes: identicalNodes,
+        identicalLinks: identicalLinks,
+        conflictingNodes: List.unmodifiable(changedNodes),
+        conflictingLinks: List.unmodifiable(changedLinks));
   }
 
   /// Add only records with new IDs; never silently replace existing work.
@@ -484,11 +582,14 @@ class AcademyImport {
   final List<Map<String, dynamic>> links;
 }
 
-
 class CurriculumImportPreview {
-  const CurriculumImportPreview({required this.newNodes, required this.newLinks,
-    required this.identicalNodes, required this.identicalLinks,
-    required this.conflictingNodes, required this.conflictingLinks});
+  const CurriculumImportPreview(
+      {required this.newNodes,
+      required this.newLinks,
+      required this.identicalNodes,
+      required this.identicalLinks,
+      required this.conflictingNodes,
+      required this.conflictingLinks});
   final int newNodes, newLinks, identicalNodes, identicalLinks;
   final List<String> conflictingNodes, conflictingLinks;
 }

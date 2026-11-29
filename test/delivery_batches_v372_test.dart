@@ -35,7 +35,8 @@ void main() {
     final complete = ModuleBatches.compareCatalog(ModuleBatches.orderedIds);
     expect(complete['missing'], isEmpty);
     expect(complete['extra'], isEmpty);
-    final damaged = ModuleBatches.compareCatalog(['section_01_item_01', 'new_item']);
+    final damaged =
+        ModuleBatches.compareCatalog(['section_01_item_01', 'new_item']);
     expect(damaged['missing']!.length, 269);
     expect(damaged['extra'], ['new_item']);
   });

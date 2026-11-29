@@ -13,26 +13,47 @@ import '../learning/study_duration.dart';
 import 'home_recommendation_controls.dart';
 import 'home_shortcut_styles.dart';
 import 'home_recommendation_weights.dart';
+
 /// The first major section: a deterministic, offline-first home workspace.
 /// This engine deliberately makes no claims of machine-learning inference.
 class HomeHub {
   static const settingsKey = 'home_hub_settings_v1';
   static const sectionId = 'section_01';
   static const shortcutIds = <String>[
-    'dashboard', 'learning', 'assessments', 'planner',
-    'workspace', 'books', 'lectures', 'appearance',
-    'focus', 'coach', 'alerts', 'layout', 'goals', 'resume', 'day', 'doctor',
-    'add_task', 'summary', 'search', 'open_lesson',
+    'dashboard',
+    'learning',
+    'assessments',
+    'planner',
+    'workspace',
+    'books',
+    'lectures',
+    'appearance',
+    'focus',
+    'coach',
+    'alerts',
+    'layout',
+    'goals',
+    'resume',
+    'day',
+    'doctor',
+    'add_task',
+    'summary',
+    'search',
+    'open_lesson',
   ];
   static const defaultShortcuts = <String>[
-    'learning', 'planner', 'assessments', 'books',
+    'learning',
+    'planner',
+    'assessments',
+    'books',
   ];
 
   static Map<String, dynamic> normalizeSettings(Map<String, dynamic>? raw) {
     final input = raw ?? const <String, dynamic>{};
     final exactGoal = input['dailyGoalSeconds'];
     final goal = input['dailyGoalMinutes'];
-    final validExact = exactGoal is int && exactGoal >= 600 && exactGoal <= 28800;
+    final validExact =
+        exactGoal is int && exactGoal >= 600 && exactGoal <= 28800;
     final validMinutes = goal is int && goal >= 10 && goal <= 480;
     // Seconds are canonical, but a minute-precision editor that changes only
     // dailyGoalMinutes leaves the pair inconsistent: that minutes value is the
@@ -50,7 +71,12 @@ class HomeHub {
     // One-time, non-destructive migration: keep hidden legacy cards hidden,
     // but surface the new study/goal/resume/quick-action tools for upgrades.
     if (input['layoutSchemaVersion'] != 2 && input['layoutCards'] is List) {
-      for (final id in const ['smart_day', 'goals', 'resume', 'quick_actions']) {
+      for (final id in const [
+        'smart_day',
+        'goals',
+        'resume',
+        'quick_actions'
+      ]) {
         if (!normalizedCards.contains(id)) normalizedCards.add(id);
       }
     }
@@ -63,124 +89,300 @@ class HomeHub {
       'dailyGoalMinutes': StudyDuration.roundedMinutes(goalSeconds),
       'dailyGoalSeconds': goalSeconds,
       'shortcuts': shortcuts,
-      'shortcutStyles': HomeShortcutStyles.normalize(input['shortcutStyles'], shortcutIds.toSet()),
-      'shortcutProfiles': HomeShortcutProfiles.normalize(input['shortcutProfiles'], shortcutIds.toSet()),
-      'shortcutContext': HomeShortcutAutomation.context(input['shortcutContext']),
-      'shortcutDensity': HomeShortcutAutomation.density(input['shortcutDensity']),
+      'shortcutStyles': HomeShortcutStyles.normalize(
+          input['shortcutStyles'], shortcutIds.toSet()),
+      'shortcutProfiles': HomeShortcutProfiles.normalize(
+          input['shortcutProfiles'], shortcutIds.toSet()),
+      'shortcutContext':
+          HomeShortcutAutomation.context(input['shortcutContext']),
+      'shortcutDensity':
+          HomeShortcutAutomation.density(input['shortcutDensity']),
       'shortcutTracking': input['shortcutTracking'] == true,
-      'shortcutUsage': HomeShortcutAdvanced.usage(input['shortcutUsage'], shortcutIds.toSet()),
-      'shortcutRules': HomeShortcutAdvanced.rules(input['shortcutRules'], shortcutIds.toSet()),
-      'shortcutWorkflows': HomeShortcutAdvanced.workflows(input['shortcutWorkflows'], shortcutIds.toSet()),
+      'shortcutUsage': HomeShortcutAdvanced.usage(
+          input['shortcutUsage'], shortcutIds.toSet()),
+      'shortcutRules': HomeShortcutAdvanced.rules(
+          input['shortcutRules'], shortcutIds.toSet()),
+      'shortcutWorkflows': HomeShortcutAdvanced.workflows(
+          input['shortcutWorkflows'], shortcutIds.toSet()),
       'shortcutLayout': HomeShortcutAdvanced.layout(input['shortcutLayout']),
       'shortcutSize': HomeShortcutAdvanced.size(input['shortcutSize']),
-      'recommendationOpeningHour': input['recommendationOpeningHour'] is int && (input['recommendationOpeningHour'] as int) >= 0 && (input['recommendationOpeningHour'] as int) <= 20 ? input['recommendationOpeningHour'] : 8,
-      'recommendationClosingHour': input['recommendationClosingHour'] is int && (input['recommendationClosingHour'] as int) >= 21 && (input['recommendationClosingHour'] as int) <= 24 ? input['recommendationClosingHour'] : 21,
+      'recommendationOpeningHour': input['recommendationOpeningHour'] is int &&
+              (input['recommendationOpeningHour'] as int) >= 0 &&
+              (input['recommendationOpeningHour'] as int) <= 20
+          ? input['recommendationOpeningHour']
+          : 8,
+      'recommendationClosingHour': input['recommendationClosingHour'] is int &&
+              (input['recommendationClosingHour'] as int) >= 21 &&
+              (input['recommendationClosingHour'] as int) <= 24
+          ? input['recommendationClosingHour']
+          : 21,
       'recommendationRestDays': input['recommendationRestDays'] is List
-        ? (input['recommendationRestDays'] as List).whereType<int>().where((d) => d >= 1 && d <= 7).toSet().toList() : <int>[],
-      'recommendationWeekdayWindows': RecommendationStudyWindows.normalize(input['recommendationWeekdayWindows']),
-      'recommendationDateExceptions': RecommendationStudyWindows.normalizeExceptions(input['recommendationDateExceptions']),
-      'recommendationWeights': HomeRecommendationWeights.normalize(input['recommendationWeights']),
-      'recommendationDecisionLog': RecommendationDecisionLog.normalize(input['recommendationDecisionLog']),
+          ? (input['recommendationRestDays'] as List)
+              .whereType<int>()
+              .where((d) => d >= 1 && d <= 7)
+              .toSet()
+              .toList()
+          : <int>[],
+      'recommendationWeekdayWindows': RecommendationStudyWindows.normalize(
+          input['recommendationWeekdayWindows']),
+      'recommendationDateExceptions':
+          RecommendationStudyWindows.normalizeExceptions(
+              input['recommendationDateExceptions']),
+      'recommendationWeights':
+          HomeRecommendationWeights.normalize(input['recommendationWeights']),
+      'recommendationDecisionLog': RecommendationDecisionLog.normalize(
+          input['recommendationDecisionLog']),
       'recommendationDismissals': HomeRecommendationControls.normalize(
-        input['recommendationDismissals']),
+          input['recommendationDismissals']),
       'overdueDigest': input['overdueDigest'] != false,
-      'overdueDigestHour': input['overdueDigestHour'] is int && (input['overdueDigestHour'] as int) >= 0 && (input['overdueDigestHour'] as int) <= 23 ? input['overdueDigestHour'] : 18,
-      'overdueDigestMinute': input['overdueDigestMinute'] is int && (input['overdueDigestMinute'] as int) >= 0 && (input['overdueDigestMinute'] as int) <= 59 ? input['overdueDigestMinute'] : 0,
+      'overdueDigestHour': input['overdueDigestHour'] is int &&
+              (input['overdueDigestHour'] as int) >= 0 &&
+              (input['overdueDigestHour'] as int) <= 23
+          ? input['overdueDigestHour']
+          : 18,
+      'overdueDigestMinute': input['overdueDigestMinute'] is int &&
+              (input['overdueDigestMinute'] as int) >= 0 &&
+              (input['overdueDigestMinute'] as int) <= 59
+          ? input['overdueDigestMinute']
+          : 0,
       'showActivity': input['showActivity'] != false,
       'compactCards': input['compactCards'] == true,
       'layoutSchemaVersion': 2,
       'dynamicCards': HomeDynamicCards.normalize(input['dynamicCards']),
-      'studioCanvasLayouts': StudioFreeCanvas.normalize(input['studioCanvasLayouts']),
+      'studioCanvasLayouts':
+          StudioFreeCanvas.normalize(input['studioCanvasLayouts']),
       'studioRevisions': StudioRevisionLog.normalize(input['studioRevisions']),
       'studioVersions': StudioDesignVersions.normalize(input['studioVersions']),
       // An untrusted local sync anchor is re-validated before any cloud merge.
       // Never export this metadata with the design or share it across accounts.
       'studioSyncAnchor': input['studioSyncAnchor'] is Map &&
-          (input['studioSyncAnchor'] as Map)['design'] is String &&
-          ((input['studioSyncAnchor'] as Map)['design'] as String).length <= 680000 &&
-          (input['studioSyncAnchor'] as Map)['revision'] is int &&
-          (input['studioSyncAnchor'] as Map)['ownerUid'] is String
-        ? Map<String, dynamic>.from(input['studioSyncAnchor'] as Map)
-        : <String, dynamic>{},
+              (input['studioSyncAnchor'] as Map)['design'] is String &&
+              ((input['studioSyncAnchor'] as Map)['design'] as String).length <=
+                  680000 &&
+              (input['studioSyncAnchor'] as Map)['revision'] is int &&
+              (input['studioSyncAnchor'] as Map)['ownerUid'] is String
+          ? Map<String, dynamic>.from(input['studioSyncAnchor'] as Map)
+          : <String, dynamic>{},
       'layoutCards': normalizedCards,
       'layoutProfiles': HomeLayout.normalizeProfiles(input['layoutProfiles']),
       'layoutDensity': HomeLayout.densityModes.contains(input['layoutDensity'])
-        ? input['layoutDensity'] : 'comfortable',
+          ? input['layoutDensity']
+          : 'comfortable',
       'layoutColumns': input['layoutColumns'] is int &&
-        (input['layoutColumns'] as int) >= 0 && (input['layoutColumns'] as int) <= 4
-        ? input['layoutColumns'] : 0,
+              (input['layoutColumns'] as int) >= 0 &&
+              (input['layoutColumns'] as int) <= 4
+          ? input['layoutColumns']
+          : 0,
       'layoutGap': input['layoutGap'] is num &&
-        (input['layoutGap'] as num) >= 4 && (input['layoutGap'] as num) <= 30
-        ? (input['layoutGap'] as num).toDouble() : 12.0,
+              (input['layoutGap'] as num) >= 4 &&
+              (input['layoutGap'] as num) <= 30
+          ? (input['layoutGap'] as num).toDouble()
+          : 12.0,
       // Only text-based, inert custom cards: no code, URLs or remote content.
       // Typed, offline-only custom card templates; invalid data is discarded.
-      'customCardKinds': {for (final e in (input['customCardKinds'] is Map
-          ? (input['customCardKinds'] as Map).entries
-          : const <MapEntry<dynamic, dynamic>>[]))
-        if (e.key is String && HomeLayout.customIds.contains(e.key) &&
-            const ['note', 'checklist', 'metric', 'quote'].contains(e.value))
-          e.key: e.value},
-      'customCardContent': {for (final e in (input['customCardContent'] is Map ? (input['customCardContent'] as Map).entries : const <MapEntry<dynamic, dynamic>>[]))
-        if (e.key is String && HomeLayout.customIds.contains(e.key) && e.value is String && (e.value as String).length <= 1200)
-          e.key: (e.value as String).trim()},
-      'cardIcons': {for (final e in ((input['cardIcons'] is Map)
-          ? (input['cardIcons'] as Map).entries : const <MapEntry<dynamic,dynamic>>[]))
-        if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is String &&
-            RegExp(r'^[a-z_]{2,32}$').hasMatch(e.value as String))
-          (e.key as String): e.value as String},
-      'cardTitles': {for (final e in ((input['cardTitles'] is Map)
-          ? (input['cardTitles'] as Map).entries : const <MapEntry<dynamic,dynamic>>[]))
-        if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is String &&
-            (e.value as String).trim().isNotEmpty && (e.value as String).length <= 55)
-          (e.key as String): (e.value as String).trim()},
-      'cardStyles': {for (final e in ((input['cardStyles'] is Map)
-          ? (input['cardStyles'] as Map).entries : const <MapEntry<dynamic,dynamic>>[]))
-        if (e.key is String && HomeLayout.ids.contains(e.key) &&
-            HomeLayout.cardStyles.contains(e.value))
-          (e.key as String): e.value as String},
+      'customCardKinds': {
+        for (final e in (input['customCardKinds'] is Map
+            ? (input['customCardKinds'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.customIds.contains(e.key) &&
+              const ['note', 'checklist', 'metric', 'quote'].contains(e.value))
+            e.key: e.value
+      },
+      'customCardContent': {
+        for (final e in (input['customCardContent'] is Map
+            ? (input['customCardContent'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.customIds.contains(e.key) &&
+              e.value is String &&
+              (e.value as String).length <= 1200)
+            e.key: (e.value as String).trim()
+      },
+      'cardIcons': {
+        for (final e in ((input['cardIcons'] is Map)
+            ? (input['cardIcons'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is String &&
+              RegExp(r'^[a-z_]{2,32}$').hasMatch(e.value as String))
+            (e.key as String): e.value as String
+      },
+      'cardTitles': {
+        for (final e in ((input['cardTitles'] is Map)
+            ? (input['cardTitles'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is String &&
+              (e.value as String).trim().isNotEmpty &&
+              (e.value as String).length <= 55)
+            (e.key as String): (e.value as String).trim()
+      },
+      'cardStyles': {
+        for (final e in ((input['cardStyles'] is Map)
+            ? (input['cardStyles'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              HomeLayout.cardStyles.contains(e.value))
+            (e.key as String): e.value as String
+      },
       'savedLayouts': HomeLayout.normalizeSavedLayouts(input['savedLayouts']),
-      'cardCorners': {for (final e in ((input['cardCorners'] is Map)
-          ? (input['cardCorners'] as Map).entries : const <MapEntry<dynamic,dynamic>>[]))
-        if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is num &&
-            (e.value as num) >= 6 && (e.value as num) <= 40)
-          (e.key as String): (e.value as num).toDouble()},
-      'cardVisibilityRules': HomeCardVisibility.normalize(input['cardVisibilityRules'], HomeLayout.ids),
-      'cardContextRules': {for (final e in (input['cardContextRules'] is Map ? (input['cardContextRules'] as Map).entries : const <MapEntry<dynamic, dynamic>>[])) if (e.key is String && HomeLayout.ids.contains(e.key) && const ['always', 'tasks', 'no_tasks', 'assessments'].contains(e.value)) e.key: e.value},
-      'cardMinHeights': {for (final e in ((input['cardMinHeights'] is Map) ? (input['cardMinHeights'] as Map).entries : const <MapEntry<dynamic, dynamic>>[])) if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is num && (e.value as num) >= 0 && (e.value as num) <= 500) (e.key as String): (e.value as num).toDouble()},
-      'cardWidth': {for (final e in ((input['cardWidth'] is Map)
-          ? (input['cardWidth'] as Map).entries : const <MapEntry<dynamic, dynamic>>[]))
-        if (e.key is String && HomeLayout.ids.contains(e.key) &&
-            ['full', 'half'].contains(e.value)) (e.key as String): e.value as String},
-      'cardScale': {for (final e in ((input['cardScale'] is Map)
-          ? (input['cardScale'] as Map).entries : const <MapEntry<dynamic, dynamic>>[]))
-        if (e.key is String && HomeLayout.ids.contains(e.key) &&
-            e.value is num && (e.value as num) >= .85 && (e.value as num) <= 1.3)
-          (e.key as String): (e.value as num).toDouble()},
-      'cardGradients': {for (final e in ((input['cardGradients'] is Map)
-          ? (input['cardGradients'] as Map).entries : const <MapEntry<dynamic, dynamic>>[]))
-        if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is num &&
-            (e.value as num) >= 0 && (e.value as num) <= 1)
-          (e.key as String): (e.value as num).toDouble()},
-      'cardShadows': {for (final e in ((input['cardShadows'] is Map)
-          ? (input['cardShadows'] as Map).entries : const <MapEntry<dynamic, dynamic>>[]))
-        if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is num &&
-            (e.value as num) >= 0 && (e.value as num) <= 1)
-          (e.key as String): (e.value as num).toDouble()},
-      'cardTextColors': {for (final e in ((input['cardTextColors'] is Map) ? (input['cardTextColors'] as Map).entries : const <MapEntry<dynamic, dynamic>>[])) if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is String && RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(e.value as String)) (e.key as String): (e.value as String).toUpperCase()},
-      'cardIconColors': {for (final e in ((input['cardIconColors'] is Map) ? (input['cardIconColors'] as Map).entries : const <MapEntry<dynamic, dynamic>>[])) if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is String && RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(e.value as String)) (e.key as String): (e.value as String).toUpperCase()},
-      'cardBorderColors': {for (final e in ((input['cardBorderColors'] is Map) ? (input['cardBorderColors'] as Map).entries : const <MapEntry<dynamic, dynamic>>[])) if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is String && RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(e.value as String)) (e.key as String): (e.value as String).toUpperCase()},
-      'cardGradientEnds': {for (final e in ((input['cardGradientEnds'] is Map) ? (input['cardGradientEnds'] as Map).entries : const <MapEntry<dynamic, dynamic>>[])) if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is String && RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(e.value as String)) (e.key as String): (e.value as String).toUpperCase()},
-      'cardOpacity': {for (final e in ((input['cardOpacity'] is Map) ? (input['cardOpacity'] as Map).entries : const <MapEntry<dynamic, dynamic>>[])) if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is num && (e.value as num) >= 0.2 && (e.value as num) <= 1) (e.key as String): (e.value as num).toDouble()},
-      'cardGradientAngles': {for (final e in ((input['cardGradientAngles'] is Map) ? (input['cardGradientAngles'] as Map).entries : const <MapEntry<dynamic, dynamic>>[])) if (e.key is String && HomeLayout.ids.contains(e.key) && e.value is num && (e.value as num) >= 0 && (e.value as num) <= 360) (e.key as String): (e.value as num).toDouble()},
-      'cardColors': {for (final e in ((input['cardColors'] is Map)
-          ? (input['cardColors'] as Map).entries : const <MapEntry<dynamic, dynamic>>[]))
-        if (e.key is String && HomeLayout.ids.contains(e.key) &&
-            e.value is String && RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(e.value as String))
-          (e.key as String): (e.value as String).toUpperCase()},
+      'cardCorners': {
+        for (final e in ((input['cardCorners'] is Map)
+            ? (input['cardCorners'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is num &&
+              (e.value as num) >= 6 &&
+              (e.value as num) <= 40)
+            (e.key as String): (e.value as num).toDouble()
+      },
+      'cardVisibilityRules': HomeCardVisibility.normalize(
+          input['cardVisibilityRules'], HomeLayout.ids),
+      'cardContextRules': {
+        for (final e in (input['cardContextRules'] is Map
+            ? (input['cardContextRules'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              const ['always', 'tasks', 'no_tasks', 'assessments']
+                  .contains(e.value))
+            e.key: e.value
+      },
+      'cardMinHeights': {
+        for (final e in ((input['cardMinHeights'] is Map)
+            ? (input['cardMinHeights'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is num &&
+              (e.value as num) >= 0 &&
+              (e.value as num) <= 500)
+            (e.key as String): (e.value as num).toDouble()
+      },
+      'cardWidth': {
+        for (final e in ((input['cardWidth'] is Map)
+            ? (input['cardWidth'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              ['full', 'half'].contains(e.value))
+            (e.key as String): e.value as String
+      },
+      'cardScale': {
+        for (final e in ((input['cardScale'] is Map)
+            ? (input['cardScale'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is num &&
+              (e.value as num) >= .85 &&
+              (e.value as num) <= 1.3)
+            (e.key as String): (e.value as num).toDouble()
+      },
+      'cardGradients': {
+        for (final e in ((input['cardGradients'] is Map)
+            ? (input['cardGradients'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is num &&
+              (e.value as num) >= 0 &&
+              (e.value as num) <= 1)
+            (e.key as String): (e.value as num).toDouble()
+      },
+      'cardShadows': {
+        for (final e in ((input['cardShadows'] is Map)
+            ? (input['cardShadows'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is num &&
+              (e.value as num) >= 0 &&
+              (e.value as num) <= 1)
+            (e.key as String): (e.value as num).toDouble()
+      },
+      'cardTextColors': {
+        for (final e in ((input['cardTextColors'] is Map)
+            ? (input['cardTextColors'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is String &&
+              RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(e.value as String))
+            (e.key as String): (e.value as String).toUpperCase()
+      },
+      'cardIconColors': {
+        for (final e in ((input['cardIconColors'] is Map)
+            ? (input['cardIconColors'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is String &&
+              RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(e.value as String))
+            (e.key as String): (e.value as String).toUpperCase()
+      },
+      'cardBorderColors': {
+        for (final e in ((input['cardBorderColors'] is Map)
+            ? (input['cardBorderColors'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is String &&
+              RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(e.value as String))
+            (e.key as String): (e.value as String).toUpperCase()
+      },
+      'cardGradientEnds': {
+        for (final e in ((input['cardGradientEnds'] is Map)
+            ? (input['cardGradientEnds'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is String &&
+              RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(e.value as String))
+            (e.key as String): (e.value as String).toUpperCase()
+      },
+      'cardOpacity': {
+        for (final e in ((input['cardOpacity'] is Map)
+            ? (input['cardOpacity'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is num &&
+              (e.value as num) >= 0.2 &&
+              (e.value as num) <= 1)
+            (e.key as String): (e.value as num).toDouble()
+      },
+      'cardGradientAngles': {
+        for (final e in ((input['cardGradientAngles'] is Map)
+            ? (input['cardGradientAngles'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is num &&
+              (e.value as num) >= 0 &&
+              (e.value as num) <= 360)
+            (e.key as String): (e.value as num).toDouble()
+      },
+      'cardColors': {
+        for (final e in ((input['cardColors'] is Map)
+            ? (input['cardColors'] as Map).entries
+            : const <MapEntry<dynamic, dynamic>>[]))
+          if (e.key is String &&
+              HomeLayout.ids.contains(e.key) &&
+              e.value is String &&
+              RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(e.value as String))
+            (e.key as String): (e.value as String).toUpperCase()
+      },
     };
   }
 
-  static String day(DateTime value) => '${value.year.toString().padLeft(4, '0')}-'
+  static String day(DateTime value) =>
+      '${value.year.toString().padLeft(4, '0')}-'
       '${value.month.toString().padLeft(2, '0')}-${value.day.toString().padLeft(2, '0')}';
 
   /// Human-readable local timestamp. Stored UTC values remain unchanged.
@@ -192,7 +394,8 @@ class HomeHub {
   }
 
   static DateTime? validDate(Object? raw) {
-    if (raw is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(raw)) return null;
+    if (raw is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(raw))
+      return null;
     final date = DateTime.tryParse(raw);
     if (date == null || day(date) != raw) return null;
     return date;
@@ -201,12 +404,18 @@ class HomeHub {
   static List<Map<String, dynamic>> tasksForDay(
       List<Map<String, dynamic>> tasks, DateTime date) {
     final key = day(date);
-    final result = tasks.where((e) => validDate(e['date']) != null && e['date'] == key)
-        .map((e) => Map<String, dynamic>.from(e)).toList();
+    final result = tasks
+        .where((e) => validDate(e['date']) != null && e['date'] == key)
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
     result.sort((a, b) {
-      final complete = (a['done'] == true ? 1 : 0).compareTo(b['done'] == true ? 1 : 0);
-      return complete != 0 ? complete : (a['title'] ?? '').toString()
-          .compareTo((b['title'] ?? '').toString());
+      final complete =
+          (a['done'] == true ? 1 : 0).compareTo(b['done'] == true ? 1 : 0);
+      return complete != 0
+          ? complete
+          : (a['title'] ?? '')
+              .toString()
+              .compareTo((b['title'] ?? '').toString());
     });
     return result;
   }
@@ -214,10 +423,15 @@ class HomeHub {
   static List<Map<String, dynamic>> urgent(
       List<Map<String, dynamic>> tasks, DateTime now) {
     final today = day(now);
-    final result = tasks.where((e) {
-      final date = validDate(e['date']);
-      return date != null && e['done'] != true && day(date).compareTo(today) < 0;
-    }).map((e) => Map<String, dynamic>.from(e)).toList();
+    final result = tasks
+        .where((e) {
+          final date = validDate(e['date']);
+          return date != null &&
+              e['done'] != true &&
+              day(date).compareTo(today) < 0;
+        })
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
     result.sort((a, b) => a['date'].toString().compareTo(b['date'].toString()));
     return result;
   }
@@ -279,17 +493,29 @@ class HomeHub {
     int limit = 30,
   }) {
     final entries = <Map<String, dynamic>>[];
-    final titleById = {for (final node in nodes) node['id']?.toString(): node['title']?.toString() ?? 'عنصر تعليمي'};
-    void add(String type, String title, Object? when, String detail, {String? entityId}) {
+    final titleById = {
+      for (final node in nodes)
+        node['id']?.toString(): node['title']?.toString() ?? 'عنصر تعليمي'
+    };
+    void add(String type, String title, Object? when, String detail,
+        {String? entityId}) {
       final timestamp = DateTime.tryParse(when?.toString() ?? '');
       if (timestamp == null) return;
-      entries.add({'type': type, 'title': title, 'timestamp': timestamp.toIso8601String(),
-        'detail': detail, 'sortTime': timestamp.microsecondsSinceEpoch,
-        if (entityId != null && entityId.isNotEmpty) 'entityId': entityId});
+      entries.add({
+        'type': type,
+        'title': title,
+        'timestamp': timestamp.toIso8601String(),
+        'detail': detail,
+        'sortTime': timestamp.microsecondsSinceEpoch,
+        if (entityId != null && entityId.isNotEmpty) 'entityId': entityId
+      });
     }
+
     for (final task in tasks) {
       if (task['done'] == true) {
-        add('task', task['title']?.toString() ?? 'مهمة دراسية', task['completedAt'], 'تسجيل إكمال مهمة', entityId: task['id']?.toString());
+        add('task', task['title']?.toString() ?? 'مهمة دراسية',
+            task['completedAt'], 'تسجيل إكمال مهمة',
+            entityId: task['id']?.toString());
       }
     }
     for (final row in progress) {
@@ -297,22 +523,33 @@ class HomeHub {
       final name = titleById[id] ?? id ?? 'عنصر تعليمي';
       final status = row['status'];
       if (status == 1 || status == 2) {
-        add('lesson', name, row['updatedAt'], status == 2 ? 'تسجيل إكمال عنصر تعليمي' : 'بدء دراسة عنصر تعليمي', entityId: id);
+        add('lesson', name, row['updatedAt'],
+            status == 2 ? 'تسجيل إكمال عنصر تعليمي' : 'بدء دراسة عنصر تعليمي',
+            entityId: id);
       }
     }
     for (final test in assessments) {
       final percent = test['percent'];
-      add('assessment', 'تقييم ذاتي', test['completedAt'],
-          percent is num && percent >= 0 && percent <= 100 ? 'نتيجة تذكر ذاتي: ${percent.round()}%' : 'تقييم مسجل',
+      add(
+          'assessment',
+          'تقييم ذاتي',
+          test['completedAt'],
+          percent is num && percent >= 0 && percent <= 100
+              ? 'نتيجة تذكر ذاتي: ${percent.round()}%'
+              : 'تقييم مسجل',
           entityId: test['id']?.toString());
     }
     for (final session in focus) {
       final seconds = session['seconds'];
-      add('focus', session['title']?.toString() ?? 'جلسة تركيز',
-          session['endedAt'], 'وقت مسجل: ${seconds is int ? (seconds / 60).toStringAsFixed(1) : '?'} دقيقة',
+      add(
+          'focus',
+          session['title']?.toString() ?? 'جلسة تركيز',
+          session['endedAt'],
+          'وقت مسجل: ${seconds is int ? (seconds / 60).toStringAsFixed(1) : '?'} دقيقة',
           entityId: session['id']?.toString());
     }
-    entries.sort((a, b) => (b['sortTime'] as int).compareTo(a['sortTime'] as int));
+    entries
+        .sort((a, b) => (b['sortTime'] as int).compareTo(a['sortTime'] as int));
     return entries.take(limit < 0 ? 0 : limit).toList();
   }
 
@@ -332,38 +569,49 @@ class HomeHub {
       if (id.isEmpty || !unique.add('$type::$id')) return;
       rows.add({'id': id, 'type': type, 'title': title, 'reason': reason});
     }
+
     for (final item in urgent(tasks, now)) {
-      add(item['id']?.toString() ?? '', 'task', item['title']?.toString() ?? 'مهمة', 'موعد المهمة فات ولم تُنجز');
+      add(item['id']?.toString() ?? '', 'task',
+          item['title']?.toString() ?? 'مهمة', 'موعد المهمة فات ولم تُنجز');
     }
-    for (final item in tasksForDay(tasks, now).where((e) => e['done'] != true)) {
-      add(item['id']?.toString() ?? '', 'task', item['title']?.toString() ?? 'مهمة', 'هذه المهمة مستحقة اليوم');
+    for (final item
+        in tasksForDay(tasks, now).where((e) => e['done'] != true)) {
+      add(item['id']?.toString() ?? '', 'task',
+          item['title']?.toString() ?? 'مهمة', 'هذه المهمة مستحقة اليوم');
     }
-    final progressById = {for (final row in progress) row['id']?.toString(): row['status']};
+    final progressById = {
+      for (final row in progress) row['id']?.toString(): row['status']
+    };
     for (final node in nodes) {
       final id = node['id']?.toString() ?? '';
       if (progressById[id] == 1) {
-        add(id, 'lesson', node['title']?.toString() ?? 'درس', 'بدأت هذا العنصر ولم تكمله');
+        add(id, 'lesson', node['title']?.toString() ?? 'درس',
+            'بدأت هذا العنصر ولم تكمله');
       }
     }
     for (final subject in weakSubjects) {
       final percent = subject['percent'];
       if (percent is int && percent < weakBelow) {
-        add(subject['subject']?.toString() ?? '', 'assessment', subject['subject']?.toString() ?? 'مادة',
+        add(
+            subject['subject']?.toString() ?? '',
+            'assessment',
+            subject['subject']?.toString() ?? 'مادة',
             'التذكر الذاتي للمادة $percent%؛ يُنصح بالمراجعة');
       }
     }
     return rows.take(limit < 0 ? 0 : limit).toList();
   }
 
-  static List<Map<String, dynamic>> completeTask(List<Map<String, dynamic>> plan,
-      String id, bool done, DateTime now) {
+  static List<Map<String, dynamic>> completeTask(
+      List<Map<String, dynamic>> plan, String id, bool done, DateTime now) {
     final index = plan.indexWhere((e) => e['id']?.toString() == id);
     if (index < 0 || id.isEmpty) throw const FormatException('Task not found');
     final next = plan.map((e) => Map<String, dynamic>.from(e)).toList();
     final previous = next[index];
     next[index] = {...previous, 'done': done};
     if (done) {
-      final prior = DateTime.tryParse(previous['completedAt']?.toString() ?? '');
+      final prior =
+          DateTime.tryParse(previous['completedAt']?.toString() ?? '');
       next[index]['completedAt'] = (prior ?? now).toIso8601String();
     } else {
       next[index].remove('completedAt');
@@ -383,15 +631,25 @@ class HomeHub {
   static List<Map<String, dynamic>> createQuickTask(
       List<Map<String, dynamic>> plan, String title, DateTime date, int minutes,
       {required String id}) {
-    if (title.trim().isEmpty || minutes < 1 || minutes > 480 || id.isEmpty ||
+    if (title.trim().isEmpty ||
+        minutes < 1 ||
+        minutes > 480 ||
+        id.isEmpty ||
         plan.any((e) => e['id']?.toString() == id)) {
       throw const FormatException('Invalid quick task');
     }
     return [
       ...plan.map((e) => Map<String, dynamic>.from(e)),
-      {'id': id, 'nodeId': 'manual:$id', 'title': title.trim(),
-        'date': day(date), 'minutes': minutes, 'durationSeconds': minutes * 60,
-        'done': false, 'source': 'home_quick_task'},
+      {
+        'id': id,
+        'nodeId': 'manual:$id',
+        'title': title.trim(),
+        'date': day(date),
+        'minutes': minutes,
+        'durationSeconds': minutes * 60,
+        'done': false,
+        'source': 'home_quick_task'
+      },
     ];
   }
 }

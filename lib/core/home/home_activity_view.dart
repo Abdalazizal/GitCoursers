@@ -5,12 +5,17 @@ import 'home_hub.dart';
 /// Pure presentation rules for the activity log. They never change stored records.
 class HomeActivityView {
   /// Period choices in days back from today, inclusive. Null means no limit.
-  static const periods = <String, int?>{'all': null, 'today': 0, 'week': 6, 'month': 29};
+  static const periods = <String, int?>{
+    'all': null,
+    'today': 0,
+    'week': 6,
+    'month': 29
+  };
   static const hiddenDetail = 'مخفي بإعداد الخصوصية';
 
   /// Keeps events whose local day lies within the chosen period.
-  static List<Map<String, dynamic>> inPeriod(List<Map<String, dynamic>> events,
-      String period, DateTime now) {
+  static List<Map<String, dynamic>> inPeriod(
+      List<Map<String, dynamic>> events, String period, DateTime now) {
     if (!periods.containsKey(period)) throw ArgumentError('Unknown period');
     final back = periods[period];
     if (back == null) return events;
@@ -40,7 +45,8 @@ class HomeActivityView {
   }
 
   /// Plain-language label for the kind of source an event points to.
-  static String sourceLabel(Map<String, dynamic> event) => switch (event['type']) {
+  static String sourceLabel(Map<String, dynamic> event) =>
+      switch (event['type']) {
         'task' || 'action' => 'خطة الدراسة',
         'lesson' => 'عنصر تعليمي',
         'assessment' => 'تقييم',
@@ -51,24 +57,29 @@ class HomeActivityView {
   /// Subject title of an entry: a lesson's own subject, or the subject of the
   /// lesson behind a task. Returns null when the link is no longer stored.
   static String? subjectOf(Map<String, dynamic> event,
-      {required List<Map<String, dynamic>> plan, required List<Map<String, dynamic>> nodes}) {
+      {required List<Map<String, dynamic>> plan,
+      required List<Map<String, dynamic>> nodes}) {
     final id = event['entityId']?.toString() ?? '';
     if (id.isEmpty) return null;
     if (event['type'] == 'lesson') return RecentActivity.subjectFor(id, nodes);
     if (event['type'] == 'task' || event['type'] == 'action') {
       for (final task in plan) {
         if (task['id']?.toString() == id) {
-          return RecentActivity.subjectFor(task['nodeId']?.toString() ?? '', nodes);
+          return RecentActivity.subjectFor(
+              task['nodeId']?.toString() ?? '', nodes);
         }
       }
     }
     return null;
   }
 
-  static List<Map<String, dynamic>> inSubject(List<Map<String, dynamic>> events,
-      String subject, {required List<Map<String, dynamic>> plan,
-      required List<Map<String, dynamic>> nodes}) =>
-      events.where((e) => subjectOf(e, plan: plan, nodes: nodes) == subject).toList();
+  static List<Map<String, dynamic>> inSubject(
+          List<Map<String, dynamic>> events, String subject,
+          {required List<Map<String, dynamic>> plan,
+          required List<Map<String, dynamic>> nodes}) =>
+      events
+          .where((e) => subjectOf(e, plan: plan, nodes: nodes) == subject)
+          .toList();
 
   /// Reverses one action-journal entry on the plan, but only when nothing
   /// changed that task afterwards and the task still shows the state the entry
@@ -89,27 +100,39 @@ class HomeActivityView {
     // siblings share the exact recorded timestamp and resulting snapshot.
     // They are not independent subsequent user actions.
     final later = journal.skip(index + 1).any((e) =>
-        e['entityId'] == taskId && !(e['at'] == event['at'] &&
-        event['afterTask'] is Map && e['afterTask'] is Map &&
-        jsonEncode(e['afterTask']) == jsonEncode(event['afterTask'])));
-    if (later) throw const FormatException('توجد تغييرات لاحقة على هذه المهمة؛ لا يمكن التراجع عنها هنا');
+        e['entityId'] == taskId &&
+        !(e['at'] == event['at'] &&
+            event['afterTask'] is Map &&
+            e['afterTask'] is Map &&
+            jsonEncode(e['afterTask']) == jsonEncode(event['afterTask'])));
+    if (later)
+      throw const FormatException(
+          'توجد تغييرات لاحقة على هذه المهمة؛ لا يمكن التراجع عنها هنا');
     final matches = plan.where((t) => t['id']?.toString() == taskId).toList();
-    if (matches.length != 1) throw const FormatException('المهمة لم تعد موجودة في الخطة');
+    if (matches.length != 1)
+      throw const FormatException('المهمة لم تعد موجودة في الخطة');
     final task = matches.single;
     // New journal entries retain the exact before/after row for safe undo of
     // edits and reschedules, including time, duration and notes. Legacy
     // reschedules without snapshots retain the date-only compatibility path.
-    if (event['kind'] == 'edited' || event['kind'] == 'rescheduled' ||
-        event['kind'] == 'completed' || event['kind'] == 'reopened') {
+    if (event['kind'] == 'edited' ||
+        event['kind'] == 'rescheduled' ||
+        event['kind'] == 'completed' ||
+        event['kind'] == 'reopened') {
       final before = event['beforeTask'];
       final after = event['afterTask'];
       if (before is Map && after is Map) {
-        if (before['id'] != taskId || after['id'] != taskId ||
+        if (before['id'] != taskId ||
+            after['id'] != taskId ||
             jsonEncode(after) != jsonEncode(task)) {
-          throw const FormatException('تغيّرت بيانات المهمة بعد الحدث؛ التراجع غير آمن');
+          throw const FormatException(
+              'تغيّرت بيانات المهمة بعد الحدث؛ التراجع غير آمن');
         }
-        return plan.map((row) => row['id'] == taskId
-          ? Map<String, dynamic>.from(before) : Map<String, dynamic>.from(row)).toList();
+        return plan
+            .map((row) => row['id'] == taskId
+                ? Map<String, dynamic>.from(before)
+                : Map<String, dynamic>.from(row))
+            .toList();
       }
       if (event['kind'] == 'edited' || event['kind'] == 'reopened') {
         throw const FormatException('النسخة السابقة غير محفوظة لهذا التعديل');
@@ -117,7 +140,8 @@ class HomeActivityView {
     }
     switch (event['kind']) {
       case 'completed':
-        if (task['done'] != true) throw const FormatException('المهمة لم تعد مكتملة');
+        if (task['done'] != true)
+          throw const FormatException('المهمة لم تعد مكتملة');
         return HomeHub.completeTask(plan, taskId, false, now);
       case 'reopened':
         throw const FormatException('النسخة السابقة غير محفوظة لإعادة الفتح');
@@ -126,7 +150,8 @@ class HomeActivityView {
           throw const FormatException('تغيّر موعد المهمة بعد هذا الحدث');
         }
         final previous = HomeHub.validDate(event['previousDate']);
-        if (previous == null) throw const FormatException('الموعد السابق غير محفوظ');
+        if (previous == null)
+          throw const FormatException('الموعد السابق غير محفوظ');
         return HomeHub.rescheduleTask(plan, taskId, previous);
       default:
         throw const FormatException('لا يمكن التراجع عن هذا النوع من الأحداث');
@@ -139,8 +164,10 @@ class HomeActivityView {
   /// sessions have no task state, so they are hidden while a status is chosen.
   /// Completion entries count as completed; creation, reopening, rescheduling
   /// and edits count as open work.
-  static List<Map<String, dynamic>> byTaskStatus(List<Map<String, dynamic>> events, String status) {
-    if (!taskStatuses.contains(status)) throw ArgumentError('Unknown task status');
+  static List<Map<String, dynamic>> byTaskStatus(
+      List<Map<String, dynamic>> events, String status) {
+    if (!taskStatuses.contains(status))
+      throw ArgumentError('Unknown task status');
     if (status == 'all') return events;
     return events.where((e) {
       if (e['type'] == 'task') return status == 'completed';
@@ -173,7 +200,8 @@ class HomeActivityView {
       final value = session['seconds'];
       if (ended == null || value is! int || value < 0) continue;
       final local = ended.toLocal();
-      if (DateTime(local.year, local.month, local.day) == today) seconds += value;
+      if (DateTime(local.year, local.month, local.day) == today)
+        seconds += value;
     }
     return seconds;
   }

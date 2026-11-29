@@ -18,7 +18,8 @@ void main() {
         return LocalStore.fromBox(await Hive.openBox<String>('v418_theme'));
       }))!;
       final appearance = Appearance(store);
-      await tester.runAsync(() => appearance.applyDesign('المرجع الأزرق الملكي الداكن'));
+      await tester.runAsync(
+          () => appearance.applyDesign('المرجع الأزرق الملكي الداكن'));
       expect(appearance.mode, ThemeMode.dark);
       expect(appearance.navigationColor, isNotNull);
       expect(appearance.headerColor, isNotNull);
@@ -27,14 +28,15 @@ void main() {
       expect(appearance.mode, ThemeMode.light);
       expect(appearance.navigationColor, isNot(initialNavColor));
       expect(appearance.theme(Brightness.light).scaffoldBackgroundColor,
-        const Color(0xFFF1F6FF));
+          const Color(0xFFF1F6FF));
       await tester.runAsync(() => appearance.updateNavigationStyle('minimal'));
       expect(appearance.navigationStyle, 'minimal');
       final reopened = Appearance(store);
       expect(reopened.navigationStyle, 'minimal');
       expect(reopened.seed, appearance.seed);
       await tester.runAsync(() => appearance.saveNamedTheme('تصميمي'));
-      await tester.runAsync(() => appearance.applyDesign('مرجع الإدارة المؤسسية'));
+      await tester
+          .runAsync(() => appearance.applyDesign('مرجع الإدارة المؤسسية'));
       await tester.runAsync(() => appearance.applyNamedTheme('تصميمي'));
       expect(appearance.navigationStyle, 'minimal');
       expect(appearance.seed, reopened.seed);

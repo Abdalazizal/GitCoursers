@@ -9,10 +9,14 @@ import '../../core/content/book_file_importer.dart';
 import 'platform/pdf_view.dart';
 
 class LocalFilesScreen extends StatefulWidget {
-  const LocalFilesScreen({super.key, required this.store, this.pdfOnly = false,
-    this.initialFileId});
+  const LocalFilesScreen(
+      {super.key,
+      required this.store,
+      this.pdfOnly = false,
+      this.initialFileId});
   final LocalStore store;
   final bool pdfOnly;
+
   /// Opens one previously saved PDF after the list is loaded.
   final String? initialFileId;
   @override
@@ -35,10 +39,15 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
     if (widget.initialFileId != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || error != null) return;
-        final matching = files.where((f) =>
-          f['id'] == widget.initialFileId && f['extension'] == 'pdf').toList();
-        if (matching.length == 1) { _open(matching.single); }
-        else { notify('لم يعد ملف PDF المحفوظ موجودًا على هذا الجهاز.'); }
+        final matching = files
+            .where((f) =>
+                f['id'] == widget.initialFileId && f['extension'] == 'pdf')
+            .toList();
+        if (matching.length == 1) {
+          _open(matching.single);
+        } else {
+          notify('لم يعد ملف PDF المحفوظ موجودًا على هذا الجهاز.');
+        }
       });
     }
   }
@@ -60,8 +69,10 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
         final bookmarks = widget.store.readRecords(HomeResume.key);
         final problems = HomeResume.validate(bookmarks);
         if (problems.isNotEmpty) throw FormatException(problems.first);
-        pdfBookmarks = {for (final b in bookmarks)
-          if (b['kind'] == 'pdf') b['contentId'].toString(): b};
+        pdfBookmarks = {
+          for (final b in bookmarks)
+            if (b['kind'] == 'pdf') b['contentId'].toString(): b
+        };
         pdfBookmarksUnreadable = false;
       } catch (_) {
         pdfBookmarks = {};
@@ -171,23 +182,27 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
       final issues = HomeResume.validate(previous);
       if (issues.isNotEmpty) throw FormatException(issues.first);
       final id = file['id'] as String;
-      final old = previous.where((p) =>
-        p['id'] == 'pdf::$id').toList();
-      if (old.length == 1 && old.single['position'] == pageIndex + 1 &&
+      final old = previous.where((p) => p['id'] == 'pdf::$id').toList();
+      if (old.length == 1 &&
+          old.single['position'] == pageIndex + 1 &&
           old.single['total'] == count) {
         return;
       }
       final name = file['name'].toString().trim();
       final title = name.length > 160 ? name.substring(0, 160) : name;
-      final updated = HomeResume.upsert(previous, kind: 'pdf',
-        contentId: id, title: title, position: pageIndex + 1,
-        total: count, now: DateTime.now());
+      final updated = HomeResume.upsert(previous,
+          kind: 'pdf',
+          contentId: id,
+          title: title,
+          position: pageIndex + 1,
+          total: count,
+          now: DateTime.now());
       await widget.store.writeRecordsBatch({HomeResume.key: updated},
-        expectedRaw: {HomeResume.key: previousRaw});
+          expectedRaw: {HomeResume.key: previousRaw});
       if (mounted) {
         setState(() {
-        pdfBookmarks[id] = updated.singleWhere((p) => p['id'] == 'pdf::$id');
-      });
+          pdfBookmarks[id] = updated.singleWhere((p) => p['id'] == 'pdf::$id');
+        });
       }
     }).catchError((Object e) {
       notify('تعذر حفظ صفحة PDF؛ بقي ملفك دون تغيير: $e');
@@ -204,13 +219,15 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
           final bookmarks = widget.store.readRecords(HomeResume.key);
           final issues = HomeResume.validate(bookmarks);
           if (issues.isNotEmpty) throw FormatException(issues.first);
-          final matching = bookmarks.where((b) => b['id'] == 'pdf::${f['id']}').toList();
+          final matching =
+              bookmarks.where((b) => b['id'] == 'pdf::${f['id']}').toList();
           if (matching.length == 1) {
             savedIndex = (matching.single['position'] as int) - 1;
           }
         } catch (e) {
           canBookmark = false;
-          notify('نقاط المتابعة غير قابلة للقراءة؛ سنفتح الملف دون تعديلها: $e');
+          notify(
+              'نقاط المتابعة غير قابلة للقراءة؛ سنفتح الملف دون تعديلها: $e');
         }
       }
       await Navigator.of(context).push(MaterialPageRoute(
@@ -231,10 +248,12 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
                         const Tab(text: 'النص')
                       ])),
                   body: TabBarView(children: [
-                    if (f['extension'] == 'pdf') pdfView(bytes,
-                      initialPage: savedIndex < 0 ? 0 : savedIndex,
-                      onPageChanged: canBookmark ? (page, total) =>
-                        _recordPdfPage(f, page, total) : null),
+                    if (f['extension'] == 'pdf')
+                      pdfView(bytes,
+                          initialPage: savedIndex < 0 ? 0 : savedIndex,
+                          onPageChanged: canBookmark
+                              ? (page, total) => _recordPdfPage(f, page, total)
+                              : null),
                     SingleChildScrollView(
                         padding: const EdgeInsets.all(24),
                         child: Column(
@@ -267,11 +286,15 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final found = files.where((f) =>
-        (!widget.pdfOnly || f['extension'] == 'pdf') &&
-        (f['name'] as String).toLowerCase().contains(query.toLowerCase())).toList();
+    final found = files
+        .where((f) =>
+            (!widget.pdfOnly || f['extension'] == 'pdf') &&
+            (f['name'] as String).toLowerCase().contains(query.toLowerCase()))
+        .toList();
     return Scaffold(
-        appBar: AppBar(title: Text(widget.pdfOnly ? 'قارئ PDF' : 'الكتب والملفات المحفوظة')),
+        appBar: AppBar(
+            title:
+                Text(widget.pdfOnly ? 'قارئ PDF' : 'الكتب والملفات المحفوظة')),
         floatingActionButton: error != null
             ? null
             : FloatingActionButton.extended(
@@ -288,10 +311,11 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
                     child: Text(widget.pdfOnly
                         ? 'قارئ PDF محلي. اضغط على ملف لعرض صفحاته والتكبير والتنقل. الملف لا يُرفع إلى الإنترنت.'
                         : 'PDF وTXT وMD · الأصل محفوظ محليًا على جهازك، وليس في حساب سحابي. صدّر ملفاتك قبل مسح بيانات المتصفح. حمّل فقط محتوى يحق لك استخدامه.')),
-                if (pdfBookmarksUnreadable) const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text('تعذر قراءة نقاط متابعة PDF؛ الملفات متاحة '
-                    'لكن لن يُستبدل سجل المتابعة قبل إصلاحه.')),
+                if (pdfBookmarksUnreadable)
+                  const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      child: Text('تعذر قراءة نقاط متابعة PDF؛ الملفات متاحة '
+                          'لكن لن يُستبدل سجل المتابعة قبل إصلاحه.')),
                 Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: TextField(
@@ -308,12 +332,18 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
                             itemCount: found.length,
                             itemBuilder: (ctx, i) {
                               final f = found[i];
-                              return HorizonPanel(padding: EdgeInsets.zero, 
+                              return HorizonPanel(
+                                  padding: EdgeInsets.zero,
                                   margin: const EdgeInsets.symmetric(
                                       horizontal: 16, vertical: 8),
-                                  child: HorizonListRow(leading: const Icon(Icons.picture_as_pdf), title: Text(f['name']), subtitle: Text(
-                                        '${((f['size'] as int) / 1024).toStringAsFixed(1)} KB · ${f['createdAt']}'
-                                        '${_progressLabel(f)}'), onTap: () => _open(f), trailing: IconButton(
+                                  child: HorizonListRow(
+                                      leading: const Icon(Icons.picture_as_pdf),
+                                      title: Text(f['name']),
+                                      subtitle: Text(
+                                          '${((f['size'] as int) / 1024).toStringAsFixed(1)} KB · ${f['createdAt']}'
+                                          '${_progressLabel(f)}'),
+                                      onTap: () => _open(f),
+                                      trailing: IconButton(
                                           tooltip: 'تنزيل الملف',
                                           icon: const Icon(Icons.download),
                                           onPressed: () => _download(f))));

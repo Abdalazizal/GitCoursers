@@ -16,15 +16,17 @@ void main() {
   });
 
   test('legacy minutes are upgraded without altering other fields', () {
-    final result = DurationMigration.migrateRecord('stage3_study_plan',
-        {'id': 'legacy', 'minutes': 3, 'title': 'اختبار'});
+    final result = DurationMigration.migrateRecord(
+        'stage3_study_plan', {'id': 'legacy', 'minutes': 3, 'title': 'اختبار'});
     expect(result['durationSeconds'], 180);
     expect(result['title'], 'اختبار');
   });
 
-  test('invalid canonical seconds never fall back to rounded legacy minutes', () {
+  test('invalid canonical seconds never fall back to rounded legacy minutes',
+      () {
     expect(StudyDuration.seconds({'durationSeconds': -1, 'minutes': 5}), 0);
-    expect(() => StudyDuration.normalized({'durationSeconds': -1, 'minutes': 5}),
+    expect(
+        () => StudyDuration.normalized({'durationSeconds': -1, 'minutes': 5}),
         throwsFormatException);
   });
 
@@ -41,30 +43,44 @@ void main() {
 
   test('calendar reminder seconds preserve sub-minute offset', () {
     final start = DateTime.utc(2026, 11, 19, 10);
-    final event = AcademicCalendar.create(id: 'a1', title: 'موعد',
-      startsAt: start, endsAt: start.add(const Duration(minutes: 5)),
-      reminderSeconds: [75]);
+    final event = AcademicCalendar.create(
+        id: 'a1',
+        title: 'موعد',
+        startsAt: start,
+        endsAt: start.add(const Duration(minutes: 5)),
+        reminderSeconds: [75]);
     expect(AcademicCalendar.validate([event]), isEmpty);
-    final occurrences = [{...event, 'instanceStartUtc': start.toIso8601String()}];
-    final reminders = CalendarReminderRules.upcoming(occurrences,
-        start.subtract(const Duration(minutes: 3)));
+    final occurrences = [
+      {...event, 'instanceStartUtc': start.toIso8601String()}
+    ];
+    final reminders = CalendarReminderRules.upcoming(
+        occurrences, start.subtract(const Duration(minutes: 3)));
     expect(reminders.single.secondsBefore, 75);
     expect(reminders.single.notifyAtUtc,
         start.subtract(const Duration(seconds: 75)));
   });
 
   test('old calendar reminder offsets remain compatible', () {
-    expect(CalendarReminderRules.offsetsSeconds({'reminderMinutes': [5, 15]}),
+    expect(
+        CalendarReminderRules.offsetsSeconds({
+          'reminderMinutes': [5, 15]
+        }),
         [300, 900]);
     expect(CalendarReminderRules.validSeconds([75, 75]), isFalse);
   });
 
   test('study reminder accepts seconds-based lead time', () {
     final start = DateTime.utc(2026, 11, 19, 10);
-    final session = {'title': 'جلسة', 'startsAt': start.toIso8601String(),
-      'durationSeconds': 75, 'durationMinutes': 2, 'priority': 'normal'};
-    final result = ReminderSchedule.scheduledAt(session, 0,
-        start.subtract(const Duration(minutes: 3)), secondsBefore: 75);
+    final session = {
+      'title': 'جلسة',
+      'startsAt': start.toIso8601String(),
+      'durationSeconds': 75,
+      'durationMinutes': 2,
+      'priority': 'normal'
+    };
+    final result = ReminderSchedule.scheduledAt(
+        session, 0, start.subtract(const Duration(minutes: 3)),
+        secondsBefore: 75);
     expect(result, start.subtract(const Duration(seconds: 75)));
   });
 }

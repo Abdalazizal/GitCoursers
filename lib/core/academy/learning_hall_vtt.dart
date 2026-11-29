@@ -21,36 +21,53 @@ class LearningHallVtt {
   }
 
   static List<LearningHallCue> parse(String source) {
-    if (source.length > 1024 * 1024) throw const FormatException('Caption file too large');
-    final lines = source.replaceFirst('\uFEFF', '').replaceAll('\r\n', '\n')
-        .replaceAll('\r', '\n').split('\n');
+    if (source.length > 1024 * 1024)
+      throw const FormatException('Caption file too large');
+    final lines = source
+        .replaceFirst('\uFEFF', '')
+        .replaceAll('\r\n', '\n')
+        .replaceAll('\r', '\n')
+        .split('\n');
     if (lines.isEmpty || lines.first.trim() != 'WEBVTT') {
       throw const FormatException('Not a WebVTT caption file');
     }
     final result = <LearningHallCue>[];
     for (var i = 1; i < lines.length;) {
-      if (lines[i].trim().isEmpty) { i++; continue; }
+      if (lines[i].trim().isEmpty) {
+        i++;
+        continue;
+      }
       final block = <String>[];
       while (i < lines.length && lines[i].trim().isNotEmpty) {
         block.add(lines[i++]);
-        if (block.length > 16) throw const FormatException('Caption block too large');
+        if (block.length > 16)
+          throw const FormatException('Caption block too large');
       }
-      if (block.isEmpty || block.first.startsWith('NOTE') ||
-          block.first.startsWith('STYLE') || block.first.startsWith('REGION')) {
+      if (block.isEmpty ||
+          block.first.startsWith('NOTE') ||
+          block.first.startsWith('STYLE') ||
+          block.first.startsWith('REGION')) {
         continue;
       }
       final timingIndex = block.indexWhere((line) => line.contains(' --> '));
-      if (timingIndex < 0 || timingIndex > 1 || timingIndex + 1 >= block.length) continue;
+      if (timingIndex < 0 || timingIndex > 1 || timingIndex + 1 >= block.length)
+        continue;
       final parts = block[timingIndex].split(' --> ');
       if (parts.length != 2) continue;
       final start = _milliseconds(parts[0]);
       final end = _milliseconds(parts[1].split(' ').first);
-      if (start == null || end == null || end <= start || end > 86400000) continue;
-      final text = block.skip(timingIndex + 1).join(' ').replaceAll(RegExp(r'<[^>]*>'), '')
-          .replaceAll(RegExp(r'\s+'), ' ').trim();
+      if (start == null || end == null || end <= start || end > 86400000)
+        continue;
+      final text = block
+          .skip(timingIndex + 1)
+          .join(' ')
+          .replaceAll(RegExp(r'<[^>]*>'), '')
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
       if (text.isEmpty || text.length > 2000) continue;
       result.add(LearningHallCue(start, end, text));
-      if (result.length > 10000) throw const FormatException('Too many caption cues');
+      if (result.length > 10000)
+        throw const FormatException('Too many caption cues');
     }
     result.sort((a, b) => a.startMs.compareTo(b.startMs));
     return List.unmodifiable(result);

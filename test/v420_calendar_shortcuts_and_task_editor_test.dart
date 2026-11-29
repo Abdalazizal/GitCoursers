@@ -4,12 +4,16 @@ import 'package:smart_horizons_academy/features/calendar/widgets/calendar_date_s
 import 'package:smart_horizons_academy/features/home/widgets/premium_task_dialog.dart';
 
 void main() {
-  testWidgets('Calendar shortcuts navigate a week backward and forward', (tester) async {
+  testWidgets('Calendar shortcuts navigate a week backward and forward',
+      (tester) async {
     await tester.binding.setSurfaceSize(const Size(980, 720));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     DateTime? result;
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: CalendarDateShortcuts(
-      selected: DateTime(2026, 12, 23), onChoose: (value) => result = value,
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: CalendarDateShortcuts(
+      selected: DateTime(2026, 12, 23),
+      onChoose: (value) => result = value,
     ))));
     await tester.tap(find.text('قبل أسبوع من المعروض'));
     final past = DateTime(2026, 12, 16);
@@ -23,11 +27,17 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1000, 950));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     PremiumTaskDraft? result;
-    await tester.pumpWidget(MaterialApp(home: Builder(builder: (context) =>
-      Scaffold(body: FilledButton(onPressed: () async {
-        result = await showDialog<PremiumTaskDraft>(context: context,
-          builder: (_) => PremiumTaskDialog(initialDate: DateTime(2026, 11, 18)));
-      }, child: const Text('فتح المحرر'))))));
+    await tester.pumpWidget(MaterialApp(
+        home: Builder(
+            builder: (context) => Scaffold(
+                body: FilledButton(
+                    onPressed: () async {
+                      result = await showDialog<PremiumTaskDraft>(
+                          context: context,
+                          builder: (_) => PremiumTaskDialog(
+                              initialDate: DateTime(2026, 11, 18)));
+                    },
+                    child: const Text('فتح المحرر'))))));
     await tester.tap(find.text('فتح المحرر'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).first, 'مذاكرة البرمجة');

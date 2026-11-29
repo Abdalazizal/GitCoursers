@@ -15,15 +15,20 @@ class AcademyDomainImportService {
     final additions = <Map<String, dynamic>>[];
     for (final row in accepted) {
       if (AcademyDomains.createConflict([...existing, ...additions],
-          title: row['title'].toString(), parentId: null) != null) {
+              title: row['title'].toString(), parentId: null) !=
+          null) {
         rejected.add({'id': row['id'], 'reason': 'duplicate_title'});
         continue;
       }
       // Deliberately whitelist fields. Imported approval/publish flags are ignored.
       final node = AcademyCurriculum.create(
-          id: row['id'] as String, type: 'field', title: row['title'] as String,
-          description: row['description'] is String ? row['description'] as String : '');
-      if (row['scientificOwner'] is String) node['scientificOwner'] = row['scientificOwner'];
+          id: row['id'] as String,
+          type: 'field',
+          title: row['title'] as String,
+          description:
+              row['description'] is String ? row['description'] as String : '');
+      if (row['scientificOwner'] is String)
+        node['scientificOwner'] = row['scientificOwner'];
       additions.add(node);
     }
     final combined = [...existing, ...additions];
@@ -42,14 +47,19 @@ class AcademyDomainImportService {
       {required bool canEdit, required String? expectedNodesRaw}) async {
     if (!canEdit) throw StateError('ليس لديك صلاحية التحرير المحلي');
     final current = store.read(AcademyCurriculum.nodesKey);
-    if (current != expectedNodesRaw) throw StateError('تغير المنهج؛ أعد المعاينة');
+    if (current != expectedNodesRaw)
+      throw StateError('تغير المنهج؛ أعد المعاينة');
     final nodes = store.readRecords(AcademyCurriculum.nodesKey);
     final links = store.readRecords(AcademyCurriculum.linksKey);
     final plan = prepare(payload, nodes, links);
-    if (plan['ready'] != true) throw StateError('فشل التحقق؛ لن يتم استيراد أي سجل');
+    if (plan['ready'] != true)
+      throw StateError('فشل التحقق؛ لن يتم استيراد أي سجل');
     await store.writeRecordsBatch({
-      AcademyCurriculum.nodesKey: (plan['combined'] as List).cast<Map<String, dynamic>>(),
-    }, expectedRaw: {AcademyCurriculum.nodesKey: expectedNodesRaw});
+      AcademyCurriculum.nodesKey:
+          (plan['combined'] as List).cast<Map<String, dynamic>>(),
+    }, expectedRaw: {
+      AcademyCurriculum.nodesKey: expectedNodesRaw
+    });
     return (plan['accepted'] as List).length;
   }
 
@@ -60,7 +70,9 @@ class AcademyDomainImportService {
           for (final node in nodes)
             if (node['type'] == 'field')
               {
-                'id': node['id'], 'title': node['title'], 'type': 'field',
+                'id': node['id'],
+                'title': node['title'],
+                'type': 'field',
                 'description': node['description'] ?? '',
                 'scientificOwner': node['scientificOwner'] ?? '',
               }
@@ -76,7 +88,9 @@ class AcademyDomainImportService {
       'draft': fields.where((e) => e['status'] == 'draft').length,
       'inReview': fields.where((e) => e['status'] == 'in_review').length,
       'published': fields.where((e) => e['status'] == 'published').length,
-      'withoutOwner': fields.where((e) => (e['scientificOwner']?.toString().trim() ?? '').isEmpty).length,
+      'withoutOwner': fields
+          .where((e) => (e['scientificOwner']?.toString().trim() ?? '').isEmpty)
+          .length,
     };
   }
 }

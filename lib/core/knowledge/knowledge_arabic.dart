@@ -53,8 +53,45 @@ class ArabicShaper {
     0x0627: [0xFEFB, 0xFEFC],
   };
 
-  static const _dual = <int>{0x0626, 0x0628, 0x062A, 0x062B, 0x062C, 0x062D, 0x062E, 0x0633, 0x0634, 0x0635, 0x0636, 0x0637, 0x0638, 0x0639, 0x063A, 0x0641, 0x0642, 0x0643, 0x0644, 0x0645, 0x0646, 0x0647, 0x064A};
-  static const _right = <int>{0x0622, 0x0623, 0x0624, 0x0625, 0x0627, 0x0629, 0x062F, 0x0630, 0x0631, 0x0632, 0x0648, 0x0649};
+  static const _dual = <int>{
+    0x0626,
+    0x0628,
+    0x062A,
+    0x062B,
+    0x062C,
+    0x062D,
+    0x062E,
+    0x0633,
+    0x0634,
+    0x0635,
+    0x0636,
+    0x0637,
+    0x0638,
+    0x0639,
+    0x063A,
+    0x0641,
+    0x0642,
+    0x0643,
+    0x0644,
+    0x0645,
+    0x0646,
+    0x0647,
+    0x064A
+  };
+  static const _right = <int>{
+    0x0622,
+    0x0623,
+    0x0624,
+    0x0625,
+    0x0627,
+    0x0629,
+    0x062F,
+    0x0630,
+    0x0631,
+    0x0632,
+    0x0648,
+    0x0649
+  };
 
   static bool isMark(int c) => (c >= 0x064B && c <= 0x065F) || c == 0x0670;
 
@@ -102,7 +139,8 @@ class ArabicShaper {
         i += 2;
         continue;
       }
-      final form = joinsPrev && joinsNext ? 3 : (joinsPrev ? 1 : (joinsNext ? 2 : 0));
+      final form =
+          joinsPrev && joinsNext ? 3 : (joinsPrev ? 1 : (joinsNext ? 2 : 0));
       final forms = _forms[c]!;
       out.add(forms[form] != 0 ? forms[form] : forms[0]);
       i++;
@@ -125,7 +163,11 @@ class ArabicShaper {
     final out = <({String text, bool arabic})>[];
     for (final r in runs.reversed) {
       if (r.arabic) {
-        out.add((text: String.fromCharCodes(shape(String.fromCharCodes(r.cps)).reversed), arabic: true));
+        out.add((
+          text:
+              String.fromCharCodes(shape(String.fromCharCodes(r.cps)).reversed),
+          arabic: true
+        ));
       } else {
         out.add((text: String.fromCharCodes(r.cps), arabic: false));
       }

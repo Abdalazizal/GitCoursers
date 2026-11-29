@@ -15,9 +15,12 @@ class HomeRecommendationControls {
       final id = item['key'];
       final expires = item['until'];
       final instant = expires is String ? DateTime.tryParse(expires) : null;
-      if (id is! String || id.length > 160 ||
+      if (id is! String ||
+          id.length > 160 ||
           !RegExp(r'^(task|lesson|assessment):.+$').hasMatch(id) ||
-          instant == null || !instant.isUtc || !seen.add(id)) {
+          instant == null ||
+          !instant.isUtc ||
+          !seen.add(id)) {
         continue;
       }
       result.add({'key': id, 'until': instant.toIso8601String()});
@@ -28,24 +31,33 @@ class HomeRecommendationControls {
 
   static List<Map<String, dynamic>> visible(
       List<Map<String, dynamic>> suggestions,
-      Object? dismissals, DateTime now) {
-    final active = {for (final row in normalize(dismissals))
-      if (DateTime.parse(row['until'] as String).isAfter(now.toUtc()))
-        row['key'] as String};
+      Object? dismissals,
+      DateTime now) {
+    final active = {
+      for (final row in normalize(dismissals))
+        if (DateTime.parse(row['until'] as String).isAfter(now.toUtc()))
+          row['key'] as String
+    };
     return suggestions.where((row) => !active.contains(key(row))).toList();
   }
 
   /// 1-30 days to avoid a permanent hidden homework priority.
-  static List<Map<String, dynamic>> dismiss(Object? current,
-      Map<String, dynamic> suggestion, DateTime now, {int days = 1}) {
-    if (days < 1 || days > 30 ||
+  static List<Map<String, dynamic>> dismiss(
+      Object? current, Map<String, dynamic> suggestion, DateTime now,
+      {int days = 1}) {
+    if (days < 1 ||
+        days > 30 ||
         !RegExp(r'^(task|lesson|assessment):.+$').hasMatch(key(suggestion))) {
       throw const FormatException('Invalid suggestion dismissal');
     }
     final k = key(suggestion);
     final old = normalize(current).where((item) => item['key'] != k).toList();
-    return normalize([...old, {
-      'key': k, 'until': now.toUtc().add(Duration(days: days)).toIso8601String(),
-    }]);
+    return normalize([
+      ...old,
+      {
+        'key': k,
+        'until': now.toUtc().add(Duration(days: days)).toIso8601String(),
+      }
+    ]);
   }
 }

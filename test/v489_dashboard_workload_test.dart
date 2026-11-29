@@ -20,7 +20,8 @@ void main() {
 
   test('invalid duration cannot distort workload', () {
     final result = StudentDashboardQueue.workload([
-      {'durationSeconds': -1}, {'minutes': 'bad'},
+      {'durationSeconds': -1},
+      {'minutes': 'bad'},
       {'durationSeconds': 100, 'done': true},
     ], now);
     expect(result['invalidDuration'], 2);
@@ -28,9 +29,14 @@ void main() {
   });
 
   test('matching count is independent of page limit', () {
-    final rows = List.generate(31, (i) => <String, dynamic>{
-      'id': '$i', 'title': 'درس $i', 'date': '2026-11-19', 'done': false,
-    });
+    final rows = List.generate(
+        31,
+        (i) => <String, dynamic>{
+              'id': '$i',
+              'title': 'درس $i',
+              'date': '2026-11-19',
+              'done': false,
+            });
     expect(StudentDashboardQueue.matchingCount(rows, now: now), 31);
     expect(StudentDashboardQueue.select(rows, now: now).length, 12);
   });

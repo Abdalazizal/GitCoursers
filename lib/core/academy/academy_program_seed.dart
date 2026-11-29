@@ -13,8 +13,12 @@ class AcademyProgramSeed {
     ('seed_program_data', 'برنامج قواعد البيانات'),
   ];
   static const _lessonTitles = [
-    'المفهوم الأول', 'التطبيق العملي', 'التقييم الذاتي',
-    'المفهوم الثاني', 'مشروع قصير', 'مراجعة الوحدة',
+    'المفهوم الأول',
+    'التطبيق العملي',
+    'التقييم الذاتي',
+    'المفهوم الثاني',
+    'مشروع قصير',
+    'مراجعة الوحدة',
   ];
   static const _unitTitles = ['الوحدة الأولى', 'الوحدة الثانية'];
   static const lessonsPerProgram = 6;
@@ -23,13 +27,18 @@ class AcademyProgramSeed {
   static List<Map<String, dynamic>> nodes({required DateTime now}) {
     Map<String, dynamic> node(String id, String type, String title,
             {String? parentId, Map<String, dynamic> extra = const {}}) =>
-        {...AcademyCurriculum.create(id: id, type: type, title: title,
-            parentId: parentId, now: now), ...extra};
+        {
+          ...AcademyCurriculum.create(
+              id: id, type: type, title: title, parentId: parentId, now: now),
+          ...extra
+        };
 
     final out = <Map<String, dynamic>>[
       node('seed_field', 'field', 'الحاسب والبرمجة'),
-      node('seed_discipline', 'discipline', 'تطوير التطبيقات', parentId: 'seed_field'),
-      node('seed_track', 'track', 'مسار المطوّر المبتدئ', parentId: 'seed_discipline'),
+      node('seed_discipline', 'discipline', 'تطوير التطبيقات',
+          parentId: 'seed_field'),
+      node('seed_track', 'track', 'مسار المطوّر المبتدئ',
+          parentId: 'seed_discipline'),
     ];
     for (final (id, title) in _programs) {
       out.add(node(id, 'program', title, parentId: 'seed_track', extra: {
@@ -45,7 +54,8 @@ class AcademyProgramSeed {
         out.add(node(unitId, 'unit', _unitTitles[u], parentId: '${id}_course'));
         for (var l = 0; l < 3; l++) {
           final index = u * 3 + l;
-          out.add(node('${id}_lesson_${index + 1}', 'lesson', _lessonTitles[index],
+          out.add(node(
+              '${id}_lesson_${index + 1}', 'lesson', _lessonTitles[index],
               parentId: unitId, extra: {'outcome': 'هدف تعلم ${index + 1}'}));
         }
       }
@@ -57,7 +67,11 @@ class AcademyProgramSeed {
   static List<Map<String, dynamic>> links() => [
         for (final (id, _) in _programs)
           for (var i = 1; i < lessonsPerProgram; i++)
-            {'id': '${id}_link_$i', 'beforeId': '${id}_lesson_$i', 'afterId': '${id}_lesson_${i + 1}'},
+            {
+              'id': '${id}_link_$i',
+              'beforeId': '${id}_lesson_$i',
+              'afterId': '${id}_lesson_${i + 1}'
+            },
       ];
 
   /// Writes the sample nodes and links only if the curriculum has never been written.

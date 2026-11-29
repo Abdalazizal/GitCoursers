@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 class AcademyDesignMetrics {
   AcademyDesignMetrics._();
 
-  static BorderRadius borderRadius(BuildContext context, {double fallback = 18}) {
+  static BorderRadius borderRadius(BuildContext context,
+      {double fallback = 18}) {
     final shape = Theme.of(context).cardTheme.shape;
     if (shape is RoundedRectangleBorder) {
       return shape.borderRadius.resolve(Directionality.of(context));

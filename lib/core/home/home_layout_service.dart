@@ -15,20 +15,30 @@ class LocalHomeSettingsPersistence implements HomeSettingsPersistence {
   LocalHomeSettingsPersistence(this.store, {this.expectedAccount});
   final String? expectedAccount;
   final LocalStore store;
-  @override String? readRaw() => store.read(HomeHub.settingsKey);
-  @override List<Map<String, dynamic>> readRecords() =>
+  @override
+  String? readRaw() => store.read(HomeHub.settingsKey);
+  @override
+  List<Map<String, dynamic>> readRecords() =>
       store.readRecords(HomeHub.settingsKey);
-  @override Future<void> compareAndSet(List<Map<String, dynamic>> records,
-      {required String? expectedRaw}) => store.writeRecordsBatch({
-    HomeHub.settingsKey: records,
-  }, expectedRaw: {HomeHub.settingsKey: expectedRaw}, guardAccount: expectedAccount != null, expectedAccount: expectedAccount);
+  @override
+  Future<void> compareAndSet(List<Map<String, dynamic>> records,
+          {required String? expectedRaw}) =>
+      store.writeRecordsBatch({
+        HomeHub.settingsKey: records,
+      },
+          expectedRaw: {
+            HomeHub.settingsKey: expectedRaw
+          },
+          guardAccount: expectedAccount != null,
+          expectedAccount: expectedAccount);
 }
 
 /// Singleton settings, validated at the boundary, preserving the old Hive key.
 /// This does not grant server permissions and never edits any learning data.
 class HomeLayoutService {
   HomeLayoutService(LocalStore store, {String? expectedAccount})
-      : persistence = LocalHomeSettingsPersistence(store, expectedAccount: expectedAccount);
+      : persistence = LocalHomeSettingsPersistence(store,
+            expectedAccount: expectedAccount);
   HomeLayoutService.withStorage(this.persistence);
   final HomeSettingsPersistence persistence;
 
@@ -56,8 +66,9 @@ class HomeLayoutService {
     return clean;
   }
 
-  Future<Map<String, dynamic>> saveViewport(String viewport,
-      Map<String, dynamic> profile, {required String? expectedRaw}) async {
+  Future<Map<String, dynamic>> saveViewport(
+      String viewport, Map<String, dynamic> profile,
+      {required String? expectedRaw}) async {
     if (!HomeLayout.viewportIds.contains(viewport)) {
       throw const FormatException('Unknown viewport');
     }

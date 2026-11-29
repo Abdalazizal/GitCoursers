@@ -10,43 +10,67 @@ class AcademyDualGovernance {
       {String query = '', String severity = 'all'}) {
     final domainAudit = AcademyDomainGovernance.summary(nodes);
     final domainRows = (domainAudit['fields'] is List)
-        ? domainAudit['fields'] as List : const [];
+        ? domainAudit['fields'] as List
+        : const [];
     final result = <Map<String, dynamic>>[];
     for (final raw in domainRows) {
       if (raw is! Map) continue;
       final row = Map<String, dynamic>.from(raw);
       final issues = row['issues'] is List ? (row['issues'] as List) : const [];
-      result.add({'kind': 'field', 'id': '${row['id'] ?? ''}',
-        'title': '${row['title'] ?? ''}', 'issues': issues.map((e) => '$e').toList(),
-        'severity': issues.isEmpty ? 'ok' : 'attention'});
+      result.add({
+        'kind': 'field',
+        'id': '${row['id'] ?? ''}',
+        'title': '${row['title'] ?? ''}',
+        'issues': issues.map((e) => '$e').toList(),
+        'severity': issues.isEmpty ? 'ok' : 'attention'
+      });
     }
     for (final row in AcademySpecializations.audit(nodes)) {
       final issues = (row['issues'] as List).map((e) => '$e').toList();
-      result.add({'kind': 'discipline', 'id': row['id'],
-        'title': row['title'] ?? '', 'fieldId': row['fieldId'],
-        'trackCount': row['trackCount'], 'issues': issues,
-        'severity': issues.any((e) => e == 'missing_parent_field' ||
-          e == 'duplicate_specialization_code' || e == 'active_under_archived_field')
-          ? 'high' : issues.isEmpty ? 'ok' : 'attention'});
+      result.add({
+        'kind': 'discipline',
+        'id': row['id'],
+        'title': row['title'] ?? '',
+        'fieldId': row['fieldId'],
+        'trackCount': row['trackCount'],
+        'issues': issues,
+        'severity': issues.any((e) =>
+                e == 'missing_parent_field' ||
+                e == 'duplicate_specialization_code' ||
+                e == 'active_under_archived_field')
+            ? 'high'
+            : issues.isEmpty
+                ? 'ok'
+                : 'attention'
+      });
     }
     final q = query.trim().toLowerCase();
-    return result.where((r) =>
-      (severity == 'all' || r['severity'] == severity) &&
-      (q.isEmpty || '${r['title']} ${r['id']} ${r['kind']}'.toLowerCase().contains(q)))
-      .toList()..sort((a, b) {
+    return result
+        .where((r) =>
+            (severity == 'all' || r['severity'] == severity) &&
+            (q.isEmpty ||
+                '${r['title']} ${r['id']} ${r['kind']}'
+                    .toLowerCase()
+                    .contains(q)))
+        .toList()
+      ..sort((a, b) {
         const rank = {'high': 0, 'attention': 1, 'ok': 2};
-        final order = (rank[a['severity']] ?? 3).compareTo(rank[b['severity']] ?? 3);
+        final order =
+            (rank[a['severity']] ?? 3).compareTo(rank[b['severity']] ?? 3);
         return order != 0 ? order : '${a['id']}'.compareTo('${b['id']}');
       });
   }
 
   static Map<String, dynamic> export(List<Map<String, dynamic>> nodes) {
     final report = rows(nodes);
-    return {'schema': 'academy-dual-governance-v1', 'readOnly': true,
+    return {
+      'schema': 'academy-dual-governance-v1',
+      'readOnly': true,
       'total': report.length,
       'high': report.where((r) => r['severity'] == 'high').length,
       'requiringAttention': report.where((r) => r['issues'].isNotEmpty).length,
-      'records': report};
+      'records': report
+    };
   }
 
   static String jsonExport(List<Map<String, dynamic>> nodes) =>
@@ -59,7 +83,11 @@ class AcademyDualGovernance {
     final byId = {for (final n in nodes) '${n['id']}': n};
     final target = byId[id];
     if (target == null || !{'field', 'discipline'}.contains(target['type'])) {
-      return {'allowed': false, 'reason': 'unknown_target', 'descendants': <String>[]};
+      return {
+        'allowed': false,
+        'reason': 'unknown_target',
+        'descendants': <String>[]
+      };
     }
     final descendants = <String>[];
     final queue = <String>[id];
@@ -74,8 +102,12 @@ class AcademyDualGovernance {
         }
       }
     }
-    return {'allowed': descendants.isEmpty, 'reason': descendants.isEmpty
-      ? 'no_active_descendants' : 'active_descendants', 'descendants': descendants};
+    return {
+      'allowed': descendants.isEmpty,
+      'reason':
+          descendants.isEmpty ? 'no_active_descendants' : 'active_descendants',
+      'descendants': descendants
+    };
   }
 
   static List<String> validateWholeTree(List<Map<String, dynamic>> nodes) =>

@@ -16,7 +16,6 @@ void main() {
     dir = WidgetHive.tempDir('labs_widget_');
   });
 
-
   Future<LocalStore> openStore(WidgetTester tester) async {
     // The workspace is a long form; the default 800x600 surface puts the
     // action buttons off-screen, so taps silently miss.
@@ -32,13 +31,14 @@ void main() {
 
   testWidgets('completing a training step is persisted', (tester) async {
     final store = await openStore(tester);
-    await tester.pumpWidget(MaterialApp(
-      home: LabWorkspaceScreen(store: store, initialTab: 2)));
+    await tester.pumpWidget(
+        MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 2)));
     await tester.pumpAndSettle();
 
     expect(find.text('راجع هدف المختبر'), findsOneWidget);
     await tester.tap(find.text('راجع هدف المختبر'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
 
     final saved = store.readRecords('labs_step_done_v1');
@@ -48,8 +48,8 @@ void main() {
   testWidgets('review tab shows the empty state with no submissions',
       (tester) async {
     final store = await openStore(tester);
-    await tester.pumpWidget(MaterialApp(
-      home: LabWorkspaceScreen(store: store, initialTab: 4)));
+    await tester.pumpWidget(
+        MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 4)));
     await tester.pumpAndSettle();
 
     expect(find.text('لا توجد حلول بانتظار المراجعة.'), findsOneWidget);
@@ -58,13 +58,14 @@ void main() {
   testWidgets('saving the editor draft writes a write-only draft record',
       (tester) async {
     final store = await openStore(tester);
-    await tester.pumpWidget(MaterialApp(
-      home: LabWorkspaceScreen(store: store, initialTab: 0)));
+    await tester.pumpWidget(
+        MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 0)));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField).first, 'void main() {}');
     await tester.tap(find.text('حفظ المسودة'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
 
     final drafts = store.readRecords('labs_drafts_v1');
@@ -77,8 +78,8 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(900, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final store = await openStore(tester);
-    await tester.pumpWidget(MaterialApp(
-      home: LabWorkspaceScreen(store: store, initialTab: 3)));
+    await tester.pumpWidget(
+        MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 3)));
     await tester.pumpAndSettle();
 
     expect(find.text('عدد النتائج: 3'), findsOneWidget);
@@ -98,16 +99,18 @@ void main() {
 
     await tester.tap(find.text('يعيد true للعدد 4'));
     await tester.pumpAndSettle();
-    expect(find.text('تحقق 1 من 2. لم يُثبت بعد: يعيد false للعدد 7. '
-        'الحل سيُرسل بحالته الحالية.'), findsOneWidget);
+    expect(
+        find.text('تحقق 1 من 2. لم يُثبت بعد: يعيد false للعدد 7. '
+            'الحل سيُرسل بحالته الحالية.'),
+        findsOneWidget);
   });
 
   testWidgets('editor saves a named solution and lists it', (tester) async {
     await tester.binding.setSurfaceSize(const Size(900, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final store = await openStore(tester);
-    await tester.pumpWidget(MaterialApp(
-      home: LabWorkspaceScreen(store: store, initialTab: 0)));
+    await tester.pumpWidget(
+        MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 0)));
     await tester.pumpAndSettle();
 
     await tester.enterText(
@@ -118,7 +121,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('حفظ كحل'));
     await tester.tap(find.text('حفظ كحل'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
 
     final saved = store.readRecords('labs_solutions_v1');
@@ -127,13 +131,14 @@ void main() {
     expect(find.text('الحلول المحفوظة (1):'), findsOneWidget);
   });
 
-  testWidgets('a revealed hint and ticked test are kept after reopening the lab',
+  testWidgets(
+      'a revealed hint and ticked test are kept after reopening the lab',
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(900, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final store = await openStore(tester);
-    await tester.pumpWidget(MaterialApp(
-      home: LabWorkspaceScreen(store: store, initialTab: 3)));
+    await tester.pumpWidget(
+        MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 3)));
     await tester.pumpAndSettle();
     await tester.tap(find.text('اكتب شرطاً يتحقق من عدد زوجي'));
     await tester.pumpAndSettle();
@@ -141,7 +146,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('يعيد true للعدد 4'));
     // Let the Hive write finish in real time before reading it back.
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
 
     final saved = store.readRecords('labs_challenge_progress_v1');
@@ -155,14 +161,26 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(900, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final store = await openStore(tester);
-    final active = CodeSolutions.create(id: 's1', title: 'حل نشط',
-        language: 'dart', text: 'void main() {}', at: DateTime.utc(2026));
-    final old = {...CodeSolutions.create(id: 's2', title: 'حل مؤرشف',
-        language: 'dart', text: 'void f() {}', at: DateTime.utc(2026)), 'archived': true};
-    await tester.runAsync(() => store.writeRecords(CodeSolutions.key, [active, old]));
+    final active = CodeSolutions.create(
+        id: 's1',
+        title: 'حل نشط',
+        language: 'dart',
+        text: 'void main() {}',
+        at: DateTime.utc(2026));
+    final old = {
+      ...CodeSolutions.create(
+          id: 's2',
+          title: 'حل مؤرشف',
+          language: 'dart',
+          text: 'void f() {}',
+          at: DateTime.utc(2026)),
+      'archived': true
+    };
+    await tester
+        .runAsync(() => store.writeRecords(CodeSolutions.key, [active, old]));
 
-    await tester.pumpWidget(MaterialApp(
-      home: LabWorkspaceScreen(store: store, initialTab: 0)));
+    await tester.pumpWidget(
+        MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 0)));
     await tester.pumpAndSettle();
     expect(find.text('حل نشط'), findsOneWidget);
     expect(find.text('حل مؤرشف'), findsNothing);
@@ -173,7 +191,8 @@ void main() {
     expect(find.text('حل نشط'), findsNothing);
 
     await tester.tap(find.byTooltip('استرجاع'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
     final rows = store.readRecords(CodeSolutions.key);
     expect(rows.firstWhere((r) => r['id'] == 's2')['archived'], false);
@@ -185,12 +204,19 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(900, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final store = await openStore(tester);
-    final old = {...CodeSolutions.create(id: 's2', title: 'حل مؤرشف',
-        language: 'dart', text: 'void f() {}', at: DateTime.utc(2026)), 'archived': true};
+    final old = {
+      ...CodeSolutions.create(
+          id: 's2',
+          title: 'حل مؤرشف',
+          language: 'dart',
+          text: 'void f() {}',
+          at: DateTime.utc(2026)),
+      'archived': true
+    };
     await tester.runAsync(() => store.writeRecords(CodeSolutions.key, [old]));
 
-    await tester.pumpWidget(MaterialApp(
-      home: LabWorkspaceScreen(store: store, initialTab: 0)));
+    await tester.pumpWidget(
+        MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 0)));
     await tester.pumpAndSettle();
     await tester.tap(find.text('عرض المؤرشفة'));
     await tester.pumpAndSettle();
@@ -206,7 +232,8 @@ void main() {
     await tester.tap(find.byTooltip('حذف نهائي'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'حذف نهائي'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
     expect(store.readRecords(CodeSolutions.key), isEmpty);
     final backed = store.readRecords(CodeSolutions.backupKey);
@@ -214,17 +241,26 @@ void main() {
     expect(backed.single['text'], 'void f() {}');
   });
 
-  testWidgets('a backup is listed and restored as an active solution', (tester) async {
+  testWidgets('a backup is listed and restored as an active solution',
+      (tester) async {
     await tester.binding.setSurfaceSize(const Size(900, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final store = await openStore(tester);
-    final backup = {...CodeSolutions.create(id: 's2', title: 'حل من النسخة',
-        language: 'dart', text: 'void f() {}', at: DateTime.utc(2026)),
-      'archived': true, 'backedUpAt': '2026-11-16T09:00:00.000Z'};
-    await tester.runAsync(() => store.writeRecords(CodeSolutions.backupKey, [backup]));
+    final backup = {
+      ...CodeSolutions.create(
+          id: 's2',
+          title: 'حل من النسخة',
+          language: 'dart',
+          text: 'void f() {}',
+          at: DateTime.utc(2026)),
+      'archived': true,
+      'backedUpAt': '2026-11-16T09:00:00.000Z'
+    };
+    await tester
+        .runAsync(() => store.writeRecords(CodeSolutions.backupKey, [backup]));
 
-    await tester.pumpWidget(MaterialApp(
-      home: LabWorkspaceScreen(store: store, initialTab: 0)));
+    await tester.pumpWidget(
+        MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 0)));
     await tester.pumpAndSettle();
     await tester.tap(find.text('النسخ الاحتياطية'));
     await tester.pumpAndSettle();
@@ -233,10 +269,9 @@ void main() {
     await tester.tap(find.byTooltip('استعادة'));
     await settleStorage(tester); // two sequential writes, then setState
     expect(store.readRecords(CodeSolutions.backupKey), isEmpty);
-    final restored = store.readRecords(CodeSolutions.key)
-        .firstWhere((r) => r['id'] == 's2');
+    final restored =
+        store.readRecords(CodeSolutions.key).firstWhere((r) => r['id'] == 's2');
     expect(restored['archived'], false);
     expect(find.text('لا توجد نسخ احتياطية.'), findsOneWidget);
   });
 }
-

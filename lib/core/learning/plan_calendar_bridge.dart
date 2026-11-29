@@ -25,11 +25,15 @@ class PlanCalendarBridge {
       final id = task['id']?.toString() ?? '';
       final date = StudyPlan.parseDateOnly(task['date']);
       final exactSeconds = StudyDuration.seconds(task);
-      if (id.isEmpty || date == null || exactSeconds < 1 || exactSeconds > 28800) {
+      if (id.isEmpty ||
+          date == null ||
+          exactSeconds < 1 ||
+          exactSeconds > 28800) {
         throw const FormatException('مهمة دراسية غير صالحة');
       }
       if (!imported.add(id)) continue;
-      final start = DayPlanSchedule.start(task) ?? DateTime(date.year, date.month, date.day, hour, minute);
+      final start = DayPlanSchedule.start(task) ??
+          DateTime(date.year, date.month, date.day, hour, minute);
       final row = <String, dynamic>{
         'id': 'plan:$id',
         'sourcePlanId': id,
@@ -44,7 +48,8 @@ class PlanCalendarBridge {
         'repeat': 'none',
         'done': false,
       };
-      if (!StudyPlanner.validSession(row)) throw const FormatException('جلسة غير صالحة');
+      if (!StudyPlanner.validSession(row))
+        throw const FormatException('جلسة غير صالحة');
       result.add(row);
     }
     return result;

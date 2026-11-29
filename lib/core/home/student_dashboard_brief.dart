@@ -42,9 +42,12 @@ class StudentDashboardBrief {
       }
     }
     return {
-      'overdue': overdue, 'dueToday': dueToday,
-      'nextSevenDays': nextSevenDays, 'completed': completed,
-      'urgent': urgent, 'invalidDates': invalidDates,
+      'overdue': overdue,
+      'dueToday': dueToday,
+      'nextSevenDays': nextSevenDays,
+      'completed': completed,
+      'urgent': urgent,
+      'invalidDates': invalidDates,
       'remainingSeconds': remainingSeconds,
     };
   }

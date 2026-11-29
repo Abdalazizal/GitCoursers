@@ -2,24 +2,34 @@
 /// record, so it can travel through the existing backup and optional sync.
 /// This is an activity journal, not an unalterable forensic log.
 library;
+
 import '../learning/study_duration.dart';
 
 class HomeEventLog {
   static const key = 'home_action_events_v1';
   static const limit = 800;
-  static const kinds = <String>{'created', 'completed', 'reopened', 'rescheduled', 'edited'};
+  static const kinds = <String>{
+    'created',
+    'completed',
+    'reopened',
+    'rescheduled',
+    'edited'
+  };
 
   static List<String> validate(List<Map<String, dynamic>> rows) {
     final issues = <String>[];
     final ids = <String>{};
     if (rows.length > limit) issues.add('عدد أحداث يزيد على الحد المسموح');
     for (final event in rows) {
-      if (event['id'] is! String || (event['id'] as String).isEmpty ||
+      if (event['id'] is! String ||
+          (event['id'] as String).isEmpty ||
           !ids.add(event['id'] as String)) {
         issues.add('حدث بلا معرف فريد');
       }
-      if (!kinds.contains(event['kind']) || event['entityId'] is! String ||
-          (event['entityId'] as String).isEmpty || event['title'] is! String ||
+      if (!kinds.contains(event['kind']) ||
+          event['entityId'] is! String ||
+          (event['entityId'] as String).isEmpty ||
+          event['title'] is! String ||
           (event['title'] as String).trim().isEmpty ||
           (event['title'] as String).length > 200) {
         issues.add('بيانات حدث غير صحيحة');
@@ -71,16 +81,29 @@ class HomeEventLog {
           id = 'action_${now.microsecondsSinceEpoch}_${sequence++}_$entityId';
         }
         usedIds.add(id);
-        next.add({'id': id, 'kind': kind, 'entityId': entityId,
+        next.add({
+          'id': id,
+          'kind': kind,
+          'entityId': entityId,
           'title': current['title']?.toString() ?? 'مهمة',
           'at': now.toUtc().toIso8601String(),
           'date': current['date']?.toString() ?? '',
-          if (before != null && (kind == 'edited' || kind == 'rescheduled' || kind == 'completed' || kind == 'reopened'))
+          if (before != null &&
+              (kind == 'edited' ||
+                  kind == 'rescheduled' ||
+                  kind == 'completed' ||
+                  kind == 'reopened'))
             'beforeTask': Map<String, dynamic>.from(before),
-          if (before != null && (kind == 'edited' || kind == 'rescheduled' || kind == 'completed' || kind == 'reopened'))
+          if (before != null &&
+              (kind == 'edited' ||
+                  kind == 'rescheduled' ||
+                  kind == 'completed' ||
+                  kind == 'reopened'))
             'afterTask': Map<String, dynamic>.from(current),
-          if (kind == 'rescheduled') 'previousDate': before?['date']?.toString() ?? '',
-          if (device != null) ...device});
+          if (kind == 'rescheduled')
+            'previousDate': before?['date']?.toString() ?? '',
+          if (device != null) ...device
+        });
       }
     }
     if (next.length > limit) next.removeRange(0, next.length - limit);

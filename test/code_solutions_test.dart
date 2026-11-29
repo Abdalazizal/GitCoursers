@@ -3,12 +3,18 @@ import 'package:smart_horizons_academy/core/labs/code_solutions.dart';
 
 void main() {
   final at = DateTime.utc(2026, 11, 16, 8);
-  Map<String, dynamic> make(String id, {String title = 'حل 1', String text = 'print(1)'}) =>
-      CodeSolutions.create(id: id, title: title, language: 'python', text: text, at: at);
+  Map<String, dynamic> make(String id,
+          {String title = 'حل 1', String text = 'print(1)'}) =>
+      CodeSolutions.create(
+          id: id, title: title, language: 'python', text: text, at: at);
 
   test('a valid solution keeps its trimmed title and a UTC timestamp', () {
-    final row = CodeSolutions.create(id: 'a', title: '  حل 1  ', language: 'dart',
-        text: 'void main() {}', at: at);
+    final row = CodeSolutions.create(
+        id: 'a',
+        title: '  حل 1  ',
+        language: 'dart',
+        text: 'void main() {}',
+        at: at);
     expect(row['title'], 'حل 1');
     expect(row['language'], 'dart');
     expect(row['at'], '2026-11-16T08:00:00.000Z');
@@ -16,15 +22,20 @@ void main() {
 
   test('empty or overlong titles are refused', () {
     expect(() => make('a', title: '   '), throwsFormatException);
-    expect(() => make('a', title: List.filled(81, 'a').join()), throwsFormatException);
-    expect(make('a', title: List.filled(80, 'a').join())['title'], hasLength(80));
+    expect(() => make('a', title: List.filled(81, 'a').join()),
+        throwsFormatException);
+    expect(
+        make('a', title: List.filled(80, 'a').join())['title'], hasLength(80));
   });
 
   test('unknown language, blank text and oversize text are refused', () {
-    expect(() => CodeSolutions.create(id: 'a', title: 't', language: 'cobol',
-        text: 'x', at: at), throwsFormatException);
+    expect(
+        () => CodeSolutions.create(
+            id: 'a', title: 't', language: 'cobol', text: 'x', at: at),
+        throwsFormatException);
     expect(() => make('a', text: '  \n '), throwsFormatException);
-    expect(() => make('a', text: List.filled(50001, 'a').join()), throwsFormatException);
+    expect(() => make('a', text: List.filled(50001, 'a').join()),
+        throwsFormatException);
   });
 
   test('duplicate ids are refused and the input list is not mutated', () {
@@ -53,10 +64,12 @@ void main() {
     expect(rows.last['title'], 'حل 1');
   });
 
-  test('update keeps the title and id, changes the text, and bumps the revision', () {
+  test(
+      'update keeps the title and id, changes the text, and bumps the revision',
+      () {
     final rows = [make('a'), make('b')];
-    final next = CodeSolutions.update(rows, id: 'a', language: 'dart',
-        text: 'void main() {}', at: at);
+    final next = CodeSolutions.update(rows,
+        id: 'a', language: 'dart', text: 'void main() {}', at: at);
     expect(next.first['text'], 'void main() {}');
     expect(next.first['language'], 'dart');
     expect(next.first['title'], 'حل 1');
@@ -65,11 +78,17 @@ void main() {
     expect(rows.first['text'], 'print(1)');
   });
 
-  test('update refuses an unknown id and blank text, leaving the rows unchanged', () {
+  test(
+      'update refuses an unknown id and blank text, leaving the rows unchanged',
+      () {
     final rows = [make('a')];
-    expect(() => CodeSolutions.update(rows, id: 'zz', language: 'dart', text: 'x', at: at),
+    expect(
+        () => CodeSolutions.update(rows,
+            id: 'zz', language: 'dart', text: 'x', at: at),
         throwsFormatException);
-    expect(() => CodeSolutions.update(rows, id: 'a', language: 'dart', text: '  ', at: at),
+    expect(
+        () => CodeSolutions.update(rows,
+            id: 'a', language: 'dart', text: '  ', at: at),
         throwsFormatException);
     expect(rows.first['revision'], 1);
   });
@@ -89,7 +108,8 @@ void main() {
     expect(restored.first['archived'], false);
     expect(restored.first['text'], 'print(1)');
     expect(archived.first['archived'], true);
-    expect(() => CodeSolutions.unarchive(archived, 'zz'), throwsFormatException);
+    expect(
+        () => CodeSolutions.unarchive(archived, 'zz'), throwsFormatException);
   });
 
   test('permanent delete is allowed only for archived solutions', () {
@@ -102,7 +122,9 @@ void main() {
     expect(() => CodeSolutions.remove(archived, 'zz'), throwsFormatException);
   });
 
-  test('removeWithBackup keeps a copy with a timestamp and never mutates its inputs', () {
+  test(
+      'removeWithBackup keeps a copy with a timestamp and never mutates its inputs',
+      () {
     final archived = CodeSolutions.archive([make('a'), make('b')], 'a');
     final out = CodeSolutions.removeWithBackup(archived, const [], 'a',
         at: DateTime.utc(2026, 11, 16, 9));
@@ -114,12 +136,16 @@ void main() {
     expect(archived, hasLength(2));
   });
 
-  test('removeWithBackup refuses an active solution, so nothing is backed up', () {
-    expect(() => CodeSolutions.removeWithBackup([make('a')], const [], 'a',
-        at: DateTime.utc(2026)), throwsFormatException);
+  test('removeWithBackup refuses an active solution, so nothing is backed up',
+      () {
+    expect(
+        () => CodeSolutions.removeWithBackup([make('a')], const [], 'a',
+            at: DateTime.utc(2026)),
+        throwsFormatException);
   });
 
-  test('a backup restores as an active solution and leaves the backup list', () {
+  test('a backup restores as an active solution and leaves the backup list',
+      () {
     final out = CodeSolutions.removeWithBackup(
         CodeSolutions.archive([make('a'), make('b')], 'a'), const [], 'a',
         at: DateTime.utc(2026, 11, 16, 9));
@@ -133,13 +159,20 @@ void main() {
 
   test('a restore is refused when a solution with the same id exists', () {
     final rows = [make('a')];
-    final backups = [{...make('a'), 'archived': true, 'backedUpAt': '2026-11-16T09:00:00.000Z'}];
-    expect(() => CodeSolutions.restoreBackup(rows, backups, 'a'), throwsFormatException);
-    expect(() => CodeSolutions.restoreBackup(rows, const [], 'zz'), throwsFormatException);
+    final backups = [
+      {...make('a'), 'archived': true, 'backedUpAt': '2026-11-16T09:00:00.000Z'}
+    ];
+    expect(() => CodeSolutions.restoreBackup(rows, backups, 'a'),
+        throwsFormatException);
+    expect(() => CodeSolutions.restoreBackup(rows, const [], 'zz'),
+        throwsFormatException);
   });
 
   test('backups are listed newest first', () {
-    final list = CodeSolutions.backupsNewestFirst([{'id': 'x'}, {'id': 'y'}]);
+    final list = CodeSolutions.backupsNewestFirst([
+      {'id': 'x'},
+      {'id': 'y'}
+    ]);
     expect(list.map((r) => r['id']), ['y', 'x']);
   });
 
@@ -148,13 +181,16 @@ void main() {
     for (var i = 0; i < 50; i++) {
       final row = CodeSolutions.archive([make('r$i')], 'r$i');
       backups = CodeSolutions.removeWithBackup(row, backups, 'r$i',
-          at: DateTime.utc(2026)).backups;
+              at: DateTime.utc(2026))
+          .backups;
     }
     expect(backups, hasLength(50));
     expect(backups.first['id'], 'r0');
     final extra = CodeSolutions.archive([make('x')], 'x');
-    expect(() => CodeSolutions.removeWithBackup(extra, backups, 'x',
-        at: DateTime.utc(2026)), throwsFormatException);
+    expect(
+        () => CodeSolutions.removeWithBackup(extra, backups, 'x',
+            at: DateTime.utc(2026)),
+        throwsFormatException);
     expect(backups, hasLength(50));
   });
 }

@@ -13,21 +13,31 @@ class CurriculumPrerequisiteGovernance {
   }) {
     final errors = AcademyCurriculum.validateAll(nodes, links);
     if (errors.isNotEmpty) throw FormatException(errors.first);
-    final ids = nodes.where((n) => n['type'] == 'lesson' || n['type'] == 'skill')
-        .map((n) => n['id'] as String).toList()..sort();
+    final ids = nodes
+        .where((n) => n['type'] == 'lesson' || n['type'] == 'skill')
+        .map((n) => n['id'] as String)
+        .toList()
+      ..sort();
     final dependencies = <String, List<String>>{for (final id in ids) id: []};
     for (final link in links) {
       dependencies[link['afterId']]!.add(link['beforeId'] as String);
     }
-    for (final values in dependencies.values) { values.sort(); }
+    for (final values in dependencies.values) {
+      values.sort();
+    }
     final seen = <String>{};
     final ordered = <String>[];
     void visit(String id) {
       if (!seen.add(id)) return;
-      for (final before in dependencies[id]!) { visit(before); }
+      for (final before in dependencies[id]!) {
+        visit(before);
+      }
       ordered.add(id);
     }
-    for (final id in ids) { visit(id); }
+
+    for (final id in ids) {
+      visit(id);
+    }
     return List.unmodifiable(ordered);
   }
 
@@ -42,10 +52,13 @@ class CurriculumPrerequisiteGovernance {
     final errors = AcademyCurriculum.validateAll(nodes, links);
     if (errors.isNotEmpty) throw FormatException(errors.first);
     final byId = {for (final node in nodes) node['id'] as String: node};
-    if (!byId.containsKey(id)) throw ArgumentError.value(id, 'id', 'Unknown node');
+    if (!byId.containsKey(id))
+      throw ArgumentError.value(id, 'id', 'Unknown node');
     final next = <String, List<String>>{};
     for (final link in links) {
-      next.putIfAbsent(link['beforeId'] as String, () => []).add(link['afterId'] as String);
+      next
+          .putIfAbsent(link['beforeId'] as String, () => [])
+          .add(link['afterId'] as String);
     }
     final visited = <String>{id};
     final pending = <String>[id];
@@ -56,7 +69,8 @@ class CurriculumPrerequisiteGovernance {
         if (!visited.add(dependent)) continue;
         pending.add(dependent);
         final node = byId[dependent]!;
-        if (!publishedOnly || (node['status'] == 'published' && node['archived'] != true)) {
+        if (!publishedOnly ||
+            (node['status'] == 'published' && node['archived'] != true)) {
           affected.add(dependent);
         }
       }
@@ -75,10 +89,13 @@ class CurriculumPrerequisiteGovernance {
     final errors = AcademyCurriculum.validateAll(nodes, links);
     if (errors.isNotEmpty) throw FormatException(errors.first);
     final byId = {for (final node in nodes) node['id'] as String: node};
-    if (!byId.containsKey(id)) throw ArgumentError.value(id, 'id', 'Unknown node');
+    if (!byId.containsKey(id))
+      throw ArgumentError.value(id, 'id', 'Unknown node');
     final incoming = <String, List<String>>{};
     for (final link in links) {
-      incoming.putIfAbsent(link['afterId'] as String, () => []).add(link['beforeId'] as String);
+      incoming
+          .putIfAbsent(link['afterId'] as String, () => [])
+          .add(link['beforeId'] as String);
     }
     final seen = <String>{id};
     final pending = <String>[id];
@@ -88,7 +105,8 @@ class CurriculumPrerequisiteGovernance {
         if (!seen.add(before)) continue;
         pending.add(before);
         final row = byId[before]!;
-        if (row['archived'] == true || row['status'] != 'published') missing.add(before);
+        if (row['archived'] == true || row['status'] != 'published')
+          missing.add(before);
       }
     }
     missing.sort();

@@ -4,16 +4,31 @@ import 'package:smart_horizons_academy/core/knowledge/knowledge_versions.dart';
 
 /// v1: title 'أ', 'A\nB\nC'. v2: same title, 'A\nX\nC'. v3 (current): title 'ب', same text as v2.
 Map<String, dynamic> threeVersions() {
-  final t0 = DateTime.utc(2026, 1, 1), t1 = DateTime.utc(2026, 1, 2), t2 = DateTime.utc(2026, 1, 3);
-  final v1 = KnowledgeStudio.create(id: 'd', title: 'أ', markdown: 'A\nB\nC', now: t0);
-  final v2 = KnowledgeStudio.revise(v1, title: 'أ', markdown: 'A\nX\nC', folder: 'عام',
-      tags: const [], sourceRef: '', now: t1);
-  return KnowledgeStudio.revise(v2, title: 'ب', markdown: 'A\nX\nC', folder: 'عام',
-      tags: const [], sourceRef: '', now: t2);
+  final t0 = DateTime.utc(2026, 1, 1),
+      t1 = DateTime.utc(2026, 1, 2),
+      t2 = DateTime.utc(2026, 1, 3);
+  final v1 =
+      KnowledgeStudio.create(id: 'd', title: 'أ', markdown: 'A\nB\nC', now: t0);
+  final v2 = KnowledgeStudio.revise(v1,
+      title: 'أ',
+      markdown: 'A\nX\nC',
+      folder: 'عام',
+      tags: const [],
+      sourceRef: '',
+      now: t1);
+  return KnowledgeStudio.revise(v2,
+      title: 'ب',
+      markdown: 'A\nX\nC',
+      folder: 'عام',
+      tags: const [],
+      sourceRef: '',
+      now: t2);
 }
 
 void main() {
-  test('timeline lists every version newest first, with the current one flagged', () {
+  test(
+      'timeline lists every version newest first, with the current one flagged',
+      () {
     final t = KnowledgeVersions.timeline(threeVersions());
     expect(t.map((v) => v['version']).toList(), [3, 2, 1]);
     expect(t.map((v) => v['current']).toList(), [true, false, false]);
@@ -21,12 +36,18 @@ void main() {
 
   test('a missing version has no snapshot', () {
     expect(KnowledgeVersions.snapshot(threeVersions(), 9), isNull);
-    expect(KnowledgeVersions.snapshot(threeVersions(), 2)!['markdown'], 'A\nX\nC');
+    expect(
+        KnowledgeVersions.snapshot(threeVersions(), 2)!['markdown'], 'A\nX\nC');
   });
 
-  test('the line diff keeps common lines and orders removals before additions', () {
-    expect(KnowledgeVersions.diffLines(['A', 'B', 'C'], ['A', 'X', 'C']),
-        [(op: ' ', text: 'A'), (op: '-', text: 'B'), (op: '+', text: 'X'), (op: ' ', text: 'C')]);
+  test('the line diff keeps common lines and orders removals before additions',
+      () {
+    expect(KnowledgeVersions.diffLines(['A', 'B', 'C'], ['A', 'X', 'C']), [
+      (op: ' ', text: 'A'),
+      (op: '-', text: 'B'),
+      (op: '+', text: 'X'),
+      (op: ' ', text: 'C')
+    ]);
   });
 
   test('a diff against an empty side is all removals or all additions', () {
@@ -34,10 +55,17 @@ void main() {
     expect(KnowledgeVersions.diffLines([], ['A']), [(op: '+', text: 'A')]);
   });
 
-  test('comparing v1 with the current version reports the title and the text change', () {
+  test(
+      'comparing v1 with the current version reports the title and the text change',
+      () {
     final diff = KnowledgeVersions.compare(threeVersions(), 1, 3);
     expect(diff.changedFields, ['title']);
-    expect(diff.lines, [(op: ' ', text: 'A'), (op: '-', text: 'B'), (op: '+', text: 'X'), (op: ' ', text: 'C')]);
+    expect(diff.lines, [
+      (op: ' ', text: 'A'),
+      (op: '-', text: 'B'),
+      (op: '+', text: 'X'),
+      (op: ' ', text: 'C')
+    ]);
   });
 
   test('comparing a version with itself reports nothing changed', () {
@@ -47,12 +75,16 @@ void main() {
   });
 
   test('a missing version throws StateError', () {
-    expect(() => KnowledgeVersions.compare(threeVersions(), 9, 3), throwsStateError);
+    expect(() => KnowledgeVersions.compare(threeVersions(), 9, 3),
+        throwsStateError);
   });
 
   test('text longer than the comparison limit throws FormatException', () {
-    final big = KnowledgeStudio.create(id: 'b', title: 'ب',
-        markdown: List.generate(5001, (i) => 'س$i').join('\n'), now: DateTime.utc(2026, 1, 1));
+    final big = KnowledgeStudio.create(
+        id: 'b',
+        title: 'ب',
+        markdown: List.generate(5001, (i) => 'س$i').join('\n'),
+        now: DateTime.utc(2026, 1, 1));
     expect(() => KnowledgeVersions.compare(big, 1, 1), throwsFormatException);
   });
 
@@ -86,22 +118,36 @@ void main() {
         [(op: '-', text: 'A'), (op: '-', text: 'B')]);
   });
 
-  test('a merge takes each field from the chosen version, the rest from the second one', () {
+  test(
+      'a merge takes each field from the chosen version, the rest from the second one',
+      () {
     final doc = threeVersions();
     expect(KnowledgeVersions.mergedFields(doc, 1, 3, {})['title'], 'ب');
     expect(KnowledgeVersions.mergedFields(doc, 1, 3, {'title'})['title'], 'أ');
-    expect(() => KnowledgeVersions.mergedFields(doc, 9, 3, {}), throwsStateError);
+    expect(
+        () => KnowledgeVersions.mergedFields(doc, 9, 3, {}), throwsStateError);
   });
 
   test('tag comparison ignores order and Arabic letter variants', () {
-    final doc = KnowledgeStudio.create(id: 'g', title: 'ت', markdown: 'x',
-        tags: ['رياضيات', 'علوم'], now: DateTime.utc(2026, 1, 1));
-    final changed = KnowledgeStudio.revise(doc, title: 'ت', markdown: 'x', folder: 'عام',
-        tags: ['علوم', 'رياضيّات'], sourceRef: '', now: DateTime.utc(2026, 1, 2));
+    final doc = KnowledgeStudio.create(
+        id: 'g',
+        title: 'ت',
+        markdown: 'x',
+        tags: ['رياضيات', 'علوم'],
+        now: DateTime.utc(2026, 1, 1));
+    final changed = KnowledgeStudio.revise(doc,
+        title: 'ت',
+        markdown: 'x',
+        folder: 'عام',
+        tags: ['علوم', 'رياضيّات'],
+        sourceRef: '',
+        now: DateTime.utc(2026, 1, 2));
     expect(KnowledgeVersions.compare(changed, 1, 2).changedFields, isEmpty);
   });
 
-  test('merge: the default keeps the newer text, and each choice takes one side', () {
+  test(
+      'merge: the default keeps the newer text, and each choice takes one side',
+      () {
     final lines = KnowledgeVersions.diffLines(['A', 'B', 'C'], ['A', 'X', 'C']);
     expect(KnowledgeVersions.mergeText(lines, {}), 'A\nX\nC');
     expect(KnowledgeVersions.mergeText(lines, {1}), 'A\nB\nX\nC');
@@ -111,21 +157,38 @@ void main() {
   test('two old versions can be compared with each other', () {
     final diff = KnowledgeVersions.compare(threeVersions(), 1, 2);
     expect(diff.changedFields, isEmpty);
-    expect(diff.lines, [(op: ' ', text: 'A'), (op: '-', text: 'B'), (op: '+', text: 'X'), (op: ' ', text: 'C')]);
+    expect(diff.lines, [
+      (op: ' ', text: 'A'),
+      (op: '-', text: 'B'),
+      (op: '+', text: 'X'),
+      (op: ' ', text: 'C')
+    ]);
   });
 
   test('the editor label is trimmed, optional, and limited in length', () {
     expect(KnowledgeEditor.clean(null), '');
     expect(KnowledgeEditor.clean('  أحمد  '), 'أحمد');
-    expect(KnowledgeEditor.validate('أ' * KnowledgeStudio.maxEditorLength), isNull);
-    expect(KnowledgeEditor.validate('أ' * (KnowledgeStudio.maxEditorLength + 1)), isNotNull);
+    expect(KnowledgeEditor.validate('أ' * KnowledgeStudio.maxEditorLength),
+        isNull);
+    expect(
+        KnowledgeEditor.validate('أ' * (KnowledgeStudio.maxEditorLength + 1)),
+        isNotNull);
   });
 
-  test('a revision records its editor, and an older revision without one reads as empty', () {
+  test(
+      'a revision records its editor, and an older revision without one reads as empty',
+      () {
     final t = DateTime.utc(2026, 2, 1);
-    final v1 = KnowledgeStudio.create(id: 'e', title: 'ت', markdown: 'x', now: DateTime.utc(2026, 1, 1));
-    final v2 = KnowledgeStudio.revise(v1, title: 'ت', markdown: 'y', folder: 'عام',
-        tags: const [], sourceRef: '', now: t, editor: 'سارة');
+    final v1 = KnowledgeStudio.create(
+        id: 'e', title: 'ت', markdown: 'x', now: DateTime.utc(2026, 1, 1));
+    final v2 = KnowledgeStudio.revise(v1,
+        title: 'ت',
+        markdown: 'y',
+        folder: 'عام',
+        tags: const [],
+        sourceRef: '',
+        now: t,
+        editor: 'سارة');
     expect(v2['editor'], 'سارة');
     expect((v2['revisions'] as List).single['editor'], '');
     final back = KnowledgeStudio.restore(v2, 1, now: t, editor: 'خالد');
@@ -134,18 +197,35 @@ void main() {
   });
 
   test('an editor label over the limit is rejected by the studio', () {
-    final v1 = KnowledgeStudio.create(id: 'e', title: 'ت', markdown: 'x', now: DateTime.utc(2026, 1, 1));
-    expect(() => KnowledgeStudio.revise(v1, title: 'ت', markdown: 'y', folder: 'عام',
-        tags: const [], sourceRef: '', now: DateTime.utc(2026, 2, 1),
-        editor: 'أ' * (KnowledgeStudio.maxEditorLength + 1)), throwsFormatException);
+    final v1 = KnowledgeStudio.create(
+        id: 'e', title: 'ت', markdown: 'x', now: DateTime.utc(2026, 1, 1));
+    expect(
+        () => KnowledgeStudio.revise(v1,
+            title: 'ت',
+            markdown: 'y',
+            folder: 'عام',
+            tags: const [],
+            sourceRef: '',
+            now: DateTime.utc(2026, 2, 1),
+            editor: 'أ' * (KnowledgeStudio.maxEditorLength + 1)),
+        throwsFormatException);
   });
 
-  test('beyond the changed-line limit the diff is coarse and the merge still takes a whole text', () {
-    final v1 = KnowledgeStudio.create(id: 'c', title: 'ت',
-        markdown: List.generate(2000, (i) => 'a$i').join('\n'), now: DateTime.utc(2026, 1, 1));
-    final v2 = KnowledgeStudio.revise(v1, title: 'ت',
-        markdown: List.generate(2000, (i) => 'b$i').join('\n'), folder: 'عام',
-        tags: const [], sourceRef: '', now: DateTime.utc(2026, 1, 2));
+  test(
+      'beyond the changed-line limit the diff is coarse and the merge still takes a whole text',
+      () {
+    final v1 = KnowledgeStudio.create(
+        id: 'c',
+        title: 'ت',
+        markdown: List.generate(2000, (i) => 'a$i').join('\n'),
+        now: DateTime.utc(2026, 1, 1));
+    final v2 = KnowledgeStudio.revise(v1,
+        title: 'ت',
+        markdown: List.generate(2000, (i) => 'b$i').join('\n'),
+        folder: 'عام',
+        tags: const [],
+        sourceRef: '',
+        now: DateTime.utc(2026, 1, 2));
     final diff = KnowledgeVersions.compare(v2, 1, 2);
     expect(diff.coarse, isTrue);
     expect(diff.lines.length, 4000);

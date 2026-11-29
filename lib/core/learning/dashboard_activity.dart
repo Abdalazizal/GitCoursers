@@ -1,6 +1,7 @@
 /// Read-only dashboard activity computed from local study plan records.
 class DashboardActivity {
-  static DateTime _day(DateTime value) => DateTime(value.year, value.month, value.day);
+  static DateTime _day(DateTime value) =>
+      DateTime(value.year, value.month, value.day);
 
   static DateTime? _dateOnly(Object? value) {
     if (value is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)) {
@@ -14,7 +15,8 @@ class DashboardActivity {
   }
 
   /// Completion counts use recorded completion timestamps, not scheduled dates.
-  static List<int> completionsThisWeek(List<Map<String, dynamic>> plan, {DateTime? now}) {
+  static List<int> completionsThisWeek(List<Map<String, dynamic>> plan,
+      {DateTime? now}) {
     final today = _day(now ?? DateTime.now());
     final monday = today.subtract(Duration(days: today.weekday - 1));
     final counts = List<int>.filled(7, 0);
@@ -23,7 +25,8 @@ class DashboardActivity {
       final completed = DateTime.tryParse(row['completedAt']?.toString() ?? '');
       if (completed == null) continue;
       final index = _day(completed).difference(monday).inDays;
-      if (index >= 0 && index < 7 && !_day(completed).isAfter(today)) counts[index]++;
+      if (index >= 0 && index < 7 && !_day(completed).isAfter(today))
+        counts[index]++;
     }
     return counts;
   }
@@ -33,7 +36,8 @@ class DashboardActivity {
   static int completionsInWeek(List<Map<String, dynamic>> plan,
       {DateTime? now, int weeksAgo = 0}) {
     final today = _day(now ?? DateTime.now());
-    final monday = today.subtract(Duration(days: today.weekday - 1 + 7 * weeksAgo));
+    final monday =
+        today.subtract(Duration(days: today.weekday - 1 + 7 * weeksAgo));
     var total = 0;
     for (final row in plan) {
       if (row['done'] != true) continue;
@@ -50,11 +54,14 @@ class DashboardActivity {
   static List<Map<String, dynamic>> upcoming(List<Map<String, dynamic>> plan,
       {DateTime? now, int limit = 5}) {
     final today = _day(now ?? DateTime.now());
-    final tasks = plan.where((row) {
-      if (row['done'] == true) return false;
-      final date = _dateOnly(row['date']);
-      return date != null && !date.isBefore(today);
-    }).map((row) => Map<String, dynamic>.from(row)).toList();
+    final tasks = plan
+        .where((row) {
+          if (row['done'] == true) return false;
+          final date = _dateOnly(row['date']);
+          return date != null && !date.isBefore(today);
+        })
+        .map((row) => Map<String, dynamic>.from(row))
+        .toList();
     tasks.sort((a, b) => a['date'].toString().compareTo(b['date'].toString()));
     return tasks.take(limit < 0 ? 0 : limit).toList();
   }
@@ -69,7 +76,8 @@ class DashboardActivity {
       if (completed != null) days.add(_day(completed));
     }
     var cursor = _day(now ?? DateTime.now());
-    if (!days.contains(cursor)) cursor = cursor.subtract(const Duration(days: 1));
+    if (!days.contains(cursor))
+      cursor = cursor.subtract(const Duration(days: 1));
     var count = 0;
     while (days.contains(cursor)) {
       count++;

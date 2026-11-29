@@ -33,14 +33,16 @@ class CurriculumSkillEvidence {
     for (final attempt in attempts) {
       if (attempt['grading'] != 'objective_auto') continue;
       final raw = attempt['questionEvidence'];
-      if (raw is! List || raw.length != attempt['total'] ||
-          raw.length > 2000) {
+      if (raw is! List || raw.length != attempt['total'] || raw.length > 2000) {
         continue;
       }
       final total = attempt['total'];
       final correct = attempt['correct'];
-      if (total is! int || total <= 0 || correct is! int ||
-          correct < 0 || correct > total) {
+      if (total is! int ||
+          total <= 0 ||
+          correct is! int ||
+          correct < 0 ||
+          correct > total) {
         continue;
       }
       final grouped = <String, List<bool>>{};
@@ -48,28 +50,36 @@ class CurriculumSkillEvidence {
       var countedCorrect = 0;
       var valid = true;
       for (final rawRow in raw) {
-        if (rawRow is! Map || rawRow['questionId'] is! String ||
+        if (rawRow is! Map ||
+            rawRow['questionId'] is! String ||
             rawRow['correct'] is! bool ||
             !ids.add(rawRow['questionId'] as String)) {
-          valid = false; break;
+          valid = false;
+          break;
         }
         if (rawRow['correct'] == true) countedCorrect++;
         final skillId = rawRow['skillId'];
-        if (skillId is! String) { valid = false; break; }
+        if (skillId is! String) {
+          valid = false;
+          break;
+        }
         if (skillId.isEmpty) continue;
         final skill = skillById[skillId];
         final question = questionById[rawRow['questionId']];
-        if (skill == null || question == null ||
+        if (skill == null ||
+            question == null ||
             !AcademyCurriculum.isVisible(skillId, nodes) ||
             skill['updatedAt'] != rawRow['skillVersion'] ||
             question['skillId'] != skillId ||
             question['updatedAt'] != rawRow['questionVersion']) {
           continue;
         }
-        grouped.putIfAbsent(skillId, () => <bool>[])
+        grouped
+            .putIfAbsent(skillId, () => <bool>[])
             .add(rawRow['correct'] as bool);
       }
-      if (!valid || countedCorrect != correct ||
+      if (!valid ||
+          countedCorrect != correct ||
           attempt['percent'] != (100 * correct / total).round()) {
         continue;
       }

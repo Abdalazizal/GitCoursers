@@ -10,8 +10,8 @@ import 'package:smart_horizons_academy/app/appearance.dart';
 import 'package:flutter/material.dart';
 
 List<Map<String, dynamic>> rows(String title) => [
-  {'id': 'custom_1', 'title': title, 'children': []}
-];
+      {'id': 'custom_1', 'title': title, 'children': []}
+    ];
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory dir;
@@ -21,8 +21,14 @@ void main() {
     Hive.init(dir.path);
     store = LocalStore.fromBox(await Hive.openBox<String>('catalog205'));
   });
-  tearDown(() async { await store.close(); await Hive.close(); dir.deleteSync(recursive: true); });
-  test('undo and redo survive a new repository instance; exact imported JSON retained', () async {
+  tearDown(() async {
+    await store.close();
+    await Hive.close();
+    dir.deleteSync(recursive: true);
+  });
+  test(
+      'undo and redo survive a new repository instance; exact imported JSON retained',
+      () async {
     final initial = const JsonEncoder.withIndent('  ').convert(rows('الأصل'));
     await store.write(SectionRepository.key, initial);
     final history = CatalogEditHistory(store);

@@ -21,28 +21,51 @@ void main() {
     expect(RecentActivity.subjectFor('n1', nodes), 'الرياضيات');
   });
 
-  test('tracks lists level-2 titles, and a chosen track keeps only its lessons', () {
+  test('tracks lists level-2 titles, and a chosen track keeps only its lessons',
+      () {
     expect(PerformanceIndicators.tracks(nodes), ['المسار أ']);
-    final scope = PerformanceIndicators.scoped(plan: const [], progress: progress,
-        assessments: const [], nodes: nodes, subject: 'all', track: 'المسار أ');
+    final scope = PerformanceIndicators.scoped(
+        plan: const [],
+        progress: progress,
+        assessments: const [],
+        nodes: nodes,
+        subject: 'all',
+        track: 'المسار أ');
     expect(scope['progress']!.single['id'], 'n1');
   });
 
   test('objective assessments are excluded from the self-reported average', () {
     final assessments = <Map<String, dynamic>>[
-      {'grading': 'objective_auto', 'completedAt': '2026-11-13T07:00:00', 'percent': 90},
+      {
+        'grading': 'objective_auto',
+        'completedAt': '2026-11-13T07:00:00',
+        'percent': 90
+      },
       {'completedAt': '2026-11-13T07:00:00', 'percent': 50},
     ];
-    expect(PerformanceIndicators.averagePercent(assessments: assessments, now: now, days: 7), 50);
+    expect(
+        PerformanceIndicators.averagePercent(
+            assessments: assessments, now: now, days: 7),
+        50);
   });
 
   test('objective source rows list only objective attempts', () {
     final assessments = <Map<String, dynamic>>[
-      {'grading': 'objective_auto', 'completedAt': '2026-11-13T07:00:00', 'percent': 90},
+      {
+        'grading': 'objective_auto',
+        'completedAt': '2026-11-13T07:00:00',
+        'percent': 90
+      },
       {'completedAt': '2026-11-13T07:00:00', 'percent': 50},
     ];
-    final rows = PerformanceIndicators.sources(kind: 'objective', plan: const [], progress: const [],
-        nodes: const [], assessments: assessments, now: now, days: 7);
+    final rows = PerformanceIndicators.sources(
+        kind: 'objective',
+        plan: const [],
+        progress: const [],
+        nodes: const [],
+        assessments: assessments,
+        now: now,
+        days: 7);
     expect(rows.length, 1);
     expect(rows.single['title'], 'تقييم موضوعي');
   });

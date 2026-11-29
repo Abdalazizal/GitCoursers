@@ -10,10 +10,22 @@ void main() {
     {'id': 'track', 'type': 'track', 'archived': false},
     {'id': 'course', 'parentId': 'track', 'type': 'course', 'archived': false},
     {'id': 'week', 'parentId': 'course', 'type': 'week', 'archived': false},
-    {'id': 'l1', 'parentId': 'week', 'type': 'lesson', 'archived': false,
-      'durationMinutes': 2, 'durationSeconds': 75},
-    {'id': 'l2', 'parentId': 'week', 'type': 'lesson', 'archived': false,
-      'durationMinutes': 1, 'durationSeconds': 25},
+    {
+      'id': 'l1',
+      'parentId': 'week',
+      'type': 'lesson',
+      'archived': false,
+      'durationMinutes': 2,
+      'durationSeconds': 75
+    },
+    {
+      'id': 'l2',
+      'parentId': 'week',
+      'type': 'lesson',
+      'archived': false,
+      'durationMinutes': 1,
+      'durationSeconds': 25
+    },
   ];
   test('track/course/week aggregate exact seconds before rounding', () {
     expect(AcademyTrack.summary('track', nodes)['seconds'], 100);

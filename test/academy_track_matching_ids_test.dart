@@ -3,10 +3,21 @@ import 'package:smart_horizons_academy/core/academy/academy_curriculum.dart';
 import 'package:smart_horizons_academy/core/academy/academy_track.dart';
 
 Map<String, dynamic> node(String id, String type, String title,
-    {String? parentId, int minutes = 30, bool archived = false, String? level}) =>
-    {...AcademyCurriculum.create(id: id, type: type, title: title, parentId: parentId,
-        durationMinutes: minutes, now: DateTime.utc(2026, 11, 1)),
-      'archived': archived, if (level != null) 'level': level};
+        {String? parentId,
+        int minutes = 30,
+        bool archived = false,
+        String? level}) =>
+    {
+      ...AcademyCurriculum.create(
+          id: id,
+          type: type,
+          title: title,
+          parentId: parentId,
+          durationMinutes: minutes,
+          now: DateTime.utc(2026, 11, 1)),
+      'archived': archived,
+      if (level != null) 'level': level
+    };
 
 void main() {
   // Same fixture as academy_track_filter_test.dart, expected values worked out by hand:
@@ -15,9 +26,12 @@ void main() {
   final nodes = [
     node('T', 'track', 'مسار الشبكات'),
     node('U1', 'unit', 'وحدة', parentId: 'T'),
-    node('L1', 'lesson', 'درس أ', parentId: 'U1', minutes: 30, level: 'beginner'),
-    node('L2', 'lesson', 'درس ب', parentId: 'U1', minutes: 45, level: 'advanced'),
-    node('L3', 'lesson', 'درس مؤرشف', parentId: 'U1', minutes: 60, archived: true, level: 'intermediate'),
+    node('L1', 'lesson', 'درس أ',
+        parentId: 'U1', minutes: 30, level: 'beginner'),
+    node('L2', 'lesson', 'درس ب',
+        parentId: 'U1', minutes: 45, level: 'advanced'),
+    node('L3', 'lesson', 'درس مؤرشف',
+        parentId: 'U1', minutes: 60, archived: true, level: 'intermediate'),
     node('T2', 'track', 'مسار فارغ'),
     node('T3', 'track', 'مسار مؤرشف', archived: true),
   ];
@@ -26,7 +40,8 @@ void main() {
     expect(AcademyTrack.matchingIds(nodes), {'T', 'T2'});
   });
 
-  test('level filter gives only tracks with an active lesson of that level', () {
+  test('level filter gives only tracks with an active lesson of that level',
+      () {
     expect(AcademyTrack.matchingIds(nodes, level: 'beginner'), {'T'});
     expect(AcademyTrack.matchingIds(nodes, level: 'intermediate'), isEmpty);
   });
@@ -38,8 +53,10 @@ void main() {
   });
 
   test('level and band together must both match', () {
-    expect(AcademyTrack.matchingIds(nodes, level: 'beginner', band: 'medium'), {'T'});
-    expect(AcademyTrack.matchingIds(nodes, level: 'beginner', band: 'long'), isEmpty);
+    expect(AcademyTrack.matchingIds(nodes, level: 'beginner', band: 'medium'),
+        {'T'});
+    expect(AcademyTrack.matchingIds(nodes, level: 'beginner', band: 'long'),
+        isEmpty);
   });
 
   test('an unknown level or band gives no ids', () {

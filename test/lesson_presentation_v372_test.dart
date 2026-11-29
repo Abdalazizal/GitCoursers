@@ -8,19 +8,24 @@ void main() {
     String? parent;
     for (final type in AcademyCurriculum.types) {
       final row = AcademyCurriculum.create(
-        id: type, type: type, title: type, parentId: parent,
-        body: type == 'lesson' ? 'صفحة أولى\n\nصفحة ثانية\n\nصفحة ثالثة' : '',
-        outcome: 'هدف', now: DateTime.utc(2026, 11, 15));
+          id: type,
+          type: type,
+          title: type,
+          parentId: parent,
+          body: type == 'lesson' ? 'صفحة أولى\n\nصفحة ثانية\n\nصفحة ثالثة' : '',
+          outcome: 'هدف',
+          now: DateTime.utc(2026, 11, 15));
       row['status'] = 'published';
       rows.add(row);
       parent = type;
     }
     return rows;
   }
+
   test('الشرائح تعتمد محتوى الدرس المنشور دون نص وهمي', () {
     final nodes = chain();
     expect(LessonPresentation.slides('lesson', nodes),
-      ['صفحة أولى', 'صفحة ثانية', 'صفحة ثالثة']);
+        ['صفحة أولى', 'صفحة ثانية', 'صفحة ثالثة']);
     expect(LessonPresentation.lessons(nodes).length, 1);
     nodes.first['status'] = 'draft';
     expect(LessonPresentation.lessons(nodes), isEmpty);

@@ -283,7 +283,8 @@ class ModuleBatches {
   }
 
   static List<String> idsIn(int batch) {
-    if (batch < 1 || batch > batchCount) throw RangeError.range(batch, 1, batchCount);
+    if (batch < 1 || batch > batchCount)
+      throw RangeError.range(batch, 1, batchCount);
     final start = (batch - 1) * batchSize;
     return orderedIds.sublist(start, start + batchSize);
   }
@@ -295,7 +296,11 @@ class ModuleBatches {
   static Map<String, int> counts(int batch, List<Map<String, dynamic>> rows) {
     final ids = batch == 0 ? orderedIds : idsIn(batch);
     final allowed = ids.toSet();
-    const trackedStates = <String>{'in_progress', 'ready_for_review', 'user_verified'};
+    const trackedStates = <String>{
+      'in_progress',
+      'ready_for_review',
+      'user_verified'
+    };
     final statuses = <String, String>{};
     for (final row in rows) {
       final id = row['id'];
@@ -305,10 +310,13 @@ class ModuleBatches {
     }
     return <String, int>{
       'total': ids.length,
-      'not_started': ids.where((id) => !trackedStates.contains(statuses[id])).length,
+      'not_started':
+          ids.where((id) => !trackedStates.contains(statuses[id])).length,
       'in_progress': ids.where((id) => statuses[id] == 'in_progress').length,
-      'ready_for_review': ids.where((id) => statuses[id] == 'ready_for_review').length,
-      'user_verified': ids.where((id) => statuses[id] == 'user_verified').length,
+      'ready_for_review':
+          ids.where((id) => statuses[id] == 'ready_for_review').length,
+      'user_verified':
+          ids.where((id) => statuses[id] == 'user_verified').length,
     };
   }
 
@@ -316,7 +324,9 @@ class ModuleBatches {
   static Map<String, List<String>> compareCatalog(Iterable<String> moduleIds) {
     final current = moduleIds.toSet();
     final expected = orderedIds.toSet();
-    return {'missing': expected.difference(current).toList()..sort(),
-      'extra': current.difference(expected).toList()..sort()};
+    return {
+      'missing': expected.difference(current).toList()..sort(),
+      'extra': current.difference(expected).toList()..sort()
+    };
   }
 }

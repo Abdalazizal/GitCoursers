@@ -1,4 +1,5 @@
 import '../export/safe_csv.dart';
+
 /// Privacy-aware export and audit summaries for the student's activity timeline.
 /// Callers must pass the already privacy-masked and filtered events.
 class HomeActivityExport {
@@ -8,8 +9,12 @@ class HomeActivityExport {
     final lines = <String>['timestamp,type,title,detail,source,practice_at'];
     for (final event in visible) {
       lines.add([
-        event['timestamp'], event['type'], event['title'], event['detail'],
-        event['entityId'], event['practiceAt'],
+        event['timestamp'],
+        event['type'],
+        event['title'],
+        event['detail'],
+        event['entityId'],
+        event['practiceAt'],
       ].map(_cell).join(','));
     }
     // BOM enables Arabic to display correctly in common spreadsheet viewers.

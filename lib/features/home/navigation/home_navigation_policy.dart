@@ -6,7 +6,10 @@ class HomeNavigationPolicy {
   /// Let the native drawer/bottom sheet start closing before pushing a route.
   static const drawerCloseDelay = Duration(milliseconds: 180);
 
-  static bool shouldFocus({required bool enabled, required String selectedId, required String homeId}) =>
+  static bool shouldFocus(
+          {required bool enabled,
+          required String selectedId,
+          required String homeId}) =>
       enabled && selectedId != homeId;
 
   /// Re-read catalogue only when it actually changes. A page visit is not an

@@ -25,9 +25,11 @@ class CurriculumReviewPacket {
   }) {
     final issues = AcademyCurriculum.validateAll(nodes, links);
     if (issues.isNotEmpty) throw FormatException(issues.first);
-    List<Map<String, dynamic>> sorted(List<Map<String, dynamic>> items) =>
-        [...items]..sort((a, b) => (a['id'] as String).compareTo(b['id'] as String));
-    return jsonEncode(_canonical({'nodes': sorted(nodes), 'links': sorted(links)}));
+    List<Map<String, dynamic>> sorted(List<Map<String, dynamic>> items) => [
+          ...items
+        ]..sort((a, b) => (a['id'] as String).compareTo(b['id'] as String));
+    return jsonEncode(
+        _canonical({'nodes': sorted(nodes), 'links': sorted(links)}));
   }
 
   /// A proposed review is stale when either nodes or prerequisite links change.
@@ -35,7 +37,8 @@ class CurriculumReviewPacket {
     required String reviewedSnapshot,
     required List<Map<String, dynamic>> nodes,
     required List<Map<String, dynamic>> links,
-  }) => reviewedSnapshot != snapshot(nodes: nodes, links: links);
+  }) =>
+      reviewedSnapshot != snapshot(nodes: nodes, links: links);
 
   /// Creates read-only evidence with the complete transitive impact of edits.
   /// Does not change publication status or grant permissions.
@@ -45,10 +48,11 @@ class CurriculumReviewPacket {
     required List<Map<String, dynamic>> links,
   }) {
     final ordered = CurriculumPrerequisiteGovernance.dependencyOrder(
-      nodes: nodes, links: links);
+        nodes: nodes, links: links);
     final byId = {for (final node in nodes) node['id'] as String: node};
     if (!byId.containsKey(targetId)) {
-      throw ArgumentError.value(targetId, 'targetId', 'Unknown curriculum node');
+      throw ArgumentError.value(
+          targetId, 'targetId', 'Unknown curriculum node');
     }
     return Map.unmodifiable({
       'schemaVersion': 1,
@@ -56,9 +60,10 @@ class CurriculumReviewPacket {
       'snapshot': snapshot(nodes: nodes, links: links),
       'dependencyOrder': ordered,
       'affectedDependents': CurriculumPrerequisiteGovernance.affectedDependents(
-        id: targetId, nodes: nodes, links: links),
-      'unpublishedRequirements': CurriculumPrerequisiteGovernance.unpublishedRequirements(
-        id: targetId, nodes: nodes, links: links),
+          id: targetId, nodes: nodes, links: links),
+      'unpublishedRequirements':
+          CurriculumPrerequisiteGovernance.unpublishedRequirements(
+              id: targetId, nodes: nodes, links: links),
       'requiresServerApproval': true,
     });
   }

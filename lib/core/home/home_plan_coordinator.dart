@@ -22,9 +22,11 @@ class HomePlanCoordinator {
     DateTime? now,
     Map<String, String>? device,
   }) async {
-    if (StudyPlan.validate(before).isNotEmpty || StudyPlan.validate(after).isNotEmpty ||
+    if (StudyPlan.validate(before).isNotEmpty ||
+        StudyPlan.validate(after).isNotEmpty ||
         sessions.any((row) => !StudyPlanner.validSession(row))) {
-      throw const FormatException('الخطة أو التقويم تحتوي على بيانات غير صالحة');
+      throw const FormatException(
+          'الخطة أو التقويم تحتوي على بيانات غير صالحة');
     }
     final originalPlanRaw = store.read(StudyPlan.key);
     final originalCalendarRaw = store.read(StudyPlanner.sessionsKey);
@@ -33,7 +35,8 @@ class HomePlanCoordinator {
     final currentSessions = store.readRecords(StudyPlanner.sessionsKey);
     if (jsonEncode(current) != jsonEncode(before) ||
         jsonEncode(currentSessions) != jsonEncode(sessions)) {
-      throw StateError('تغيرت الخطة أو التقويم في شاشة أخرى. حدّث الصفحة أولاً.');
+      throw StateError(
+          'تغيرت الخطة أو التقويم في شاشة أخرى. حدّث الصفحة أولاً.');
     }
     final linked = PlanSessionSync.reflectPlanChanges(before, after, sessions);
     if (linked.any((s) => !StudyPlanner.validSession(s))) {
@@ -41,12 +44,16 @@ class HomePlanCoordinator {
     }
     final previousJournal = store.readRecords(HomeEventLog.key);
     final journal = HomeEventLog.forPlanChange(
-      previous: before, updated: after, existing: previousJournal, now: now ?? DateTime.now(),
-      device: device);
+        previous: before,
+        updated: after,
+        existing: previousJournal,
+        now: now ?? DateTime.now(),
+        device: device);
     await store.writeRecordsBatch({
       StudyPlan.key: after,
       StudyPlanner.sessionsKey: linked,
-      if (jsonEncode(journal) != jsonEncode(previousJournal)) HomeEventLog.key: journal,
+      if (jsonEncode(journal) != jsonEncode(previousJournal))
+        HomeEventLog.key: journal,
     }, expectedRaw: {
       StudyPlan.key: originalPlanRaw,
       StudyPlanner.sessionsKey: originalCalendarRaw,

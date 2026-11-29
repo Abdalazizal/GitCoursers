@@ -12,10 +12,18 @@ void main() {
   test('soft card with a custom color changes its real background', () {
     const surface = Color(0xFF101827);
     const accent = Color(0xFF7357D8);
-    final customized = HomeCardPalette.background(tint: accent,
-      customized: true, style: 'soft', brightness: Brightness.dark, surface: surface);
-    final normal = HomeCardPalette.background(tint: accent,
-      customized: false, style: 'soft', brightness: Brightness.dark, surface: surface);
+    final customized = HomeCardPalette.background(
+        tint: accent,
+        customized: true,
+        style: 'soft',
+        brightness: Brightness.dark,
+        surface: surface);
+    final normal = HomeCardPalette.background(
+        tint: accent,
+        customized: false,
+        style: 'soft',
+        brightness: Brightness.dark,
+        surface: surface);
     expect(customized, isNot(normal));
     expect(normal, surface);
   });

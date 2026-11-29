@@ -11,7 +11,13 @@ class HomeJourney {
   static const key = 'home_daily_journeys_v1';
 
   static Map<String, dynamic> draft(List<Map<String, dynamic>> ranked,
-      {required int minutes, int? availableSeconds, String? goalId, String? planTaskId, String? learningNodeId, String? curriculumNodeId, required DateTime now}) {
+      {required int minutes,
+      int? availableSeconds,
+      String? goalId,
+      String? planTaskId,
+      String? learningNodeId,
+      String? curriculumNodeId,
+      required DateTime now}) {
     // Reject malformed links at the domain boundary, not only in the UI.
     for (final link in [goalId, planTaskId, learningNodeId, curriculumNodeId]) {
       if (link != null && (link.trim().isEmpty || link != link.trim())) {
@@ -19,9 +25,12 @@ class HomeJourney {
       }
     }
     final budget = availableSeconds ?? minutes * 60;
-    if (budget < 300 || budget > 28800) throw const FormatException('ميزانية الرحلة يجب أن تكون بين خمس دقائق وثماني ساعات');
+    if (budget < 300 || budget > 28800)
+      throw const FormatException(
+          'ميزانية الرحلة يجب أن تكون بين خمس دقائق وثماني ساعات');
     final blocks = HomeIntelligence.sessionPlan(ranked,
-      availableMinutes: StudyDuration.roundedMinutes(budget), availableSeconds: budget);
+        availableMinutes: StudyDuration.roundedMinutes(budget),
+        availableSeconds: budget);
     return <String, dynamic>{
       'id': 'journey_${now.microsecondsSinceEpoch}',
       'title': 'يومي الدراسي — ${HomeHub.day(now)}',
@@ -31,14 +40,22 @@ class HomeJourney {
       if (planTaskId != null) 'planTaskId': planTaskId,
       if (learningNodeId != null) 'learningNodeId': learningNodeId,
       if (curriculumNodeId != null) 'curriculumNodeId': curriculumNodeId,
-      'minutes': StudyDuration.roundedMinutes(budget), 'durationSeconds': budget,
-      'steps': [for (var i = 0; i < blocks.length; i++) <String, dynamic>{
-        'id': 'step_${i + 1}', 'title': blocks[i]['title'].toString(),
-        'type': blocks[i]['type'].toString(), 'sourceId': blocks[i]['id'].toString(),
-        'reason': blocks[i]['reason']?.toString() ?? 'مقترح بناءً على الأولويات',
-        'minutes': blocks[i]['blockMinutes'],
-        'durationSeconds': blocks[i]['blockSeconds'], 'done': false,
-      }],
+      'minutes': StudyDuration.roundedMinutes(budget),
+      'durationSeconds': budget,
+      'steps': [
+        for (var i = 0; i < blocks.length; i++)
+          <String, dynamic>{
+            'id': 'step_${i + 1}',
+            'title': blocks[i]['title'].toString(),
+            'type': blocks[i]['type'].toString(),
+            'sourceId': blocks[i]['id'].toString(),
+            'reason':
+                blocks[i]['reason']?.toString() ?? 'مقترح بناءً على الأولويات',
+            'minutes': blocks[i]['blockMinutes'],
+            'durationSeconds': blocks[i]['blockSeconds'],
+            'done': false,
+          }
+      ],
     };
   }
 
@@ -46,32 +63,42 @@ class HomeJourney {
     final errors = <String>[];
     final seen = <String>{};
     for (final row in rows) {
-      if (row['id'] is! String || (row['id'] as String).isEmpty ||
+      if (row['id'] is! String ||
+          (row['id'] as String).isEmpty ||
           !seen.add(row['id'] as String)) {
         errors.add('معرف رحلة مفقود أو مكرر');
       }
-      if (row['title'] is! String || (row['title'] as String).trim().isEmpty) errors.add('عنوان رحلة غير صالح');
-      if (row['planTaskId'] != null && (row['planTaskId'] is! String ||
-          (row['planTaskId'] as String).trim().isEmpty)) {
+      if (row['title'] is! String || (row['title'] as String).trim().isEmpty)
+        errors.add('عنوان رحلة غير صالح');
+      if (row['planTaskId'] != null &&
+          (row['planTaskId'] is! String ||
+              (row['planTaskId'] as String).trim().isEmpty)) {
         errors.add('ربط الخطة غير صالح');
       }
-      if (row['learningNodeId'] != null && (row['learningNodeId'] is! String ||
-          (row['learningNodeId'] as String).trim().isEmpty)) {
+      if (row['learningNodeId'] != null &&
+          (row['learningNodeId'] is! String ||
+              (row['learningNodeId'] as String).trim().isEmpty)) {
         errors.add('ربط المسار التعليمي غير صالح');
       }
-      if (row['curriculumNodeId'] != null && (row['curriculumNodeId'] is! String ||
-          (row['curriculumNodeId'] as String).trim().isEmpty)) {
+      if (row['curriculumNodeId'] != null &&
+          (row['curriculumNodeId'] is! String ||
+              (row['curriculumNodeId'] as String).trim().isEmpty)) {
         errors.add('ربط البرنامج الأكاديمي غير صالح');
       }
-      if (row['goalId'] != null && (row['goalId'] is! String ||
-          (row['goalId'] as String).trim().isEmpty)) {
+      if (row['goalId'] != null &&
+          (row['goalId'] is! String ||
+              (row['goalId'] as String).trim().isEmpty)) {
         errors.add('ربط الهدف غير صالح');
       }
-      if (HomeHub.validDate(row['date']) == null) errors.add('تاريخ رحلة غير صالح');
-      if (DateTime.tryParse(row['createdAt']?.toString() ?? '') == null) errors.add('وقت إنشاء غير صالح');
+      if (HomeHub.validDate(row['date']) == null)
+        errors.add('تاريخ رحلة غير صالح');
+      if (DateTime.tryParse(row['createdAt']?.toString() ?? '') == null)
+        errors.add('وقت إنشاء غير صالح');
       final minutes = row['minutes'];
       final journeySeconds = StudyDuration.seconds(row);
-      if (minutes is! int || journeySeconds < 300 || journeySeconds > 28800 ||
+      if (minutes is! int ||
+          journeySeconds < 300 ||
+          journeySeconds > 28800 ||
           minutes != StudyDuration.roundedMinutes(journeySeconds)) {
         errors.add('وقت الرحلة غير صالح');
       }
@@ -93,11 +120,18 @@ class HomeJourney {
         final id = step['id'];
         final duration = step['minutes'];
         final seconds = StudyDuration.seconds(step);
-        if (id is! String || id.isEmpty || !stepIds.add(id) ||
-            raw['title'] is! String || (raw['title'] as String).trim().isEmpty ||
-            raw['sourceId'] is! String || (raw['sourceId'] as String).isEmpty ||
-            !['task','lesson','assessment'].contains(raw['type']) ||
-            raw['done'] is! bool || duration is! int || seconds < 1 || seconds > 28800 ||
+        if (id is! String ||
+            id.isEmpty ||
+            !stepIds.add(id) ||
+            raw['title'] is! String ||
+            (raw['title'] as String).trim().isEmpty ||
+            raw['sourceId'] is! String ||
+            (raw['sourceId'] as String).isEmpty ||
+            !['task', 'lesson', 'assessment'].contains(raw['type']) ||
+            raw['done'] is! bool ||
+            duration is! int ||
+            seconds < 1 ||
+            seconds > 28800 ||
             duration != StudyDuration.roundedMinutes(seconds)) {
           errors.add('بيانات خطوة غير صالحة');
         } else {
@@ -111,7 +145,8 @@ class HomeJourney {
           errors.add('خطوة غير مكتملة تحمل وقت إنجاز');
         }
       }
-      if (totalSeconds > journeySeconds) errors.add('الخطوات تتجاوز الوقت المحدد');
+      if (totalSeconds > journeySeconds)
+        errors.add('الخطوات تتجاوز الوقت المحدد');
     }
     return errors;
   }
@@ -122,16 +157,29 @@ class HomeJourney {
     // produce a runtime cast exception or be silently overwritten.
     final existingIssues = validate(current);
     if (existingIssues.isNotEmpty) throw FormatException(existingIssues.first);
-    if (!current.any((row) => row['id'] == journeyId)) throw const FormatException('Journey missing');
+    if (!current.any((row) => row['id'] == journeyId))
+      throw const FormatException('Journey missing');
     final updated = current.map((row) {
       if (row['id'] != journeyId) return Map<String, dynamic>.from(row);
       final raw = row['steps'] as List;
-      if (!raw.any((s) => s is Map && s['id'] == stepId)) throw const FormatException('Step missing');
-      return <String, dynamic>{...row, 'steps': [for (final item in raw)
-        if (item is Map && item['id'] == stepId) <String, dynamic>{...Map<String, dynamic>.from(item),
-          'done': done, 'completedAt': done ?
-            (item['completedAt'] ?? now.toUtc().toIso8601String()) : null}
-        else Map<String, dynamic>.from(item as Map)]};
+      if (!raw.any((s) => s is Map && s['id'] == stepId))
+        throw const FormatException('Step missing');
+      return <String, dynamic>{
+        ...row,
+        'steps': [
+          for (final item in raw)
+            if (item is Map && item['id'] == stepId)
+              <String, dynamic>{
+                ...Map<String, dynamic>.from(item),
+                'done': done,
+                'completedAt': done
+                    ? (item['completedAt'] ?? now.toUtc().toIso8601String())
+                    : null
+              }
+            else
+              Map<String, dynamic>.from(item as Map)
+        ]
+      };
     }).toList();
     final errors = validate(updated);
     if (errors.isNotEmpty) throw FormatException(errors.first);
@@ -155,13 +203,19 @@ class HomeJourney {
     if (!current.any((row) => row['id'] == id)) {
       throw const FormatException('الرحلة غير موجودة');
     }
-    final next = [for (final row in current)
-      if (row['id'] == id) <String, dynamic>{
-        ...row, 'title': cleanTitle,
-        if (goalId != null) 'goalId': goalId,
-        'minutes': StudyDuration.roundedMinutes(budgetSeconds),
-        'durationSeconds': budgetSeconds,
-      } else Map<String, dynamic>.from(row)];
+    final next = [
+      for (final row in current)
+        if (row['id'] == id)
+          <String, dynamic>{
+            ...row,
+            'title': cleanTitle,
+            if (goalId != null) 'goalId': goalId,
+            'minutes': StudyDuration.roundedMinutes(budgetSeconds),
+            'durationSeconds': budgetSeconds,
+          }
+        else
+          Map<String, dynamic>.from(row)
+    ];
     final issues = validate(next);
     if (issues.isNotEmpty) throw FormatException(issues.first);
     return next;
@@ -185,7 +239,8 @@ class HomeJourney {
               if (entry.key != 'goalId') entry.key: entry.value,
             if (goalId != null) 'goalId': goalId,
           }
-        else Map<String, dynamic>.from(row),
+        else
+          Map<String, dynamic>.from(row),
     ];
     final issues = validate(next);
     if (issues.isNotEmpty) throw FormatException(issues.first);
@@ -195,8 +250,10 @@ class HomeJourney {
   /// Explicit link to an existing study-plan task. The source task is never
   /// mutated, and a missing or invalid task is rejected before saving.
   static List<Map<String, dynamic>> linkPlanTask(
-      List<Map<String, dynamic>> current, String journeyId,
-      String? taskId, List<Map<String, dynamic>> tasks) {
+      List<Map<String, dynamic>> current,
+      String journeyId,
+      String? taskId,
+      List<Map<String, dynamic>> tasks) {
     if (StudyPlan.validate(tasks).isNotEmpty) {
       throw const FormatException('بيانات الخطة الدراسية غير صالحة');
     }
@@ -208,11 +265,14 @@ class HomeJourney {
     }
     final next = <Map<String, dynamic>>[
       for (final row in current)
-        if (row['id'] == journeyId) <String, dynamic>{
-          for (final entry in row.entries)
-            if (entry.key != 'planTaskId') entry.key: entry.value,
-          if (taskId != null) 'planTaskId': taskId,
-        } else Map<String, dynamic>.from(row),
+        if (row['id'] == journeyId)
+          <String, dynamic>{
+            for (final entry in row.entries)
+              if (entry.key != 'planTaskId') entry.key: entry.value,
+            if (taskId != null) 'planTaskId': taskId,
+          }
+        else
+          Map<String, dynamic>.from(row),
     ];
     final issues = validate(next);
     if (issues.isNotEmpty) throw FormatException(issues.first);
@@ -222,26 +282,34 @@ class HomeJourney {
   /// Explicit optional link to an independently authored academy curriculum
   /// program, track, course or unit. Does not modify the curriculum or steps.
   static List<Map<String, dynamic>> linkCurriculumNode(
-      List<Map<String, dynamic>> current, String journeyId,
-      String? nodeId, List<Map<String, dynamic>> nodes) {
+      List<Map<String, dynamic>> current,
+      String journeyId,
+      String? nodeId,
+      List<Map<String, dynamic>> nodes) {
     if (AcademyCurriculum.validateNodes(nodes).isNotEmpty) {
       throw const FormatException('بيانات البرامج الأكاديمية غير صالحة');
     }
     if (!current.any((row) => row['id'] == journeyId)) {
       throw const FormatException('الرحلة غير موجودة');
     }
-    if (nodeId != null && !nodes.any((node) =>
-        node['id'] == nodeId && node['archived'] != true &&
-        const ['track', 'program', 'course', 'unit'].contains(node['type']))) {
+    if (nodeId != null &&
+        !nodes.any((node) =>
+            node['id'] == nodeId &&
+            node['archived'] != true &&
+            const ['track', 'program', 'course', 'unit']
+                .contains(node['type']))) {
       throw const FormatException('البرنامج الأكاديمي غير موجود');
     }
     final next = <Map<String, dynamic>>[
       for (final row in current)
-        if (row['id'] == journeyId) <String, dynamic>{
-          for (final entry in row.entries)
-            if (entry.key != 'curriculumNodeId') entry.key: entry.value,
-          if (nodeId != null) 'curriculumNodeId': nodeId,
-        } else Map<String, dynamic>.from(row),
+        if (row['id'] == journeyId)
+          <String, dynamic>{
+            for (final entry in row.entries)
+              if (entry.key != 'curriculumNodeId') entry.key: entry.value,
+            if (nodeId != null) 'curriculumNodeId': nodeId,
+          }
+        else
+          Map<String, dynamic>.from(row),
     ];
     final issues = validate(next);
     if (issues.isNotEmpty) throw FormatException(issues.first);
@@ -251,26 +319,34 @@ class HomeJourney {
   /// Link a journey to an existing learning graph path/course/module.
   /// The graph is read-only and historical journey steps are preserved.
   static List<Map<String, dynamic>> linkLearningNode(
-      List<Map<String, dynamic>> current, String journeyId,
-      String? nodeId, List<Map<String, dynamic>> nodes) {
+      List<Map<String, dynamic>> current,
+      String journeyId,
+      String? nodeId,
+      List<Map<String, dynamic>> nodes) {
     if (LearningGraph.validate(nodes).isNotEmpty) {
       throw const FormatException('بيانات المسارات التعليمية غير صالحة');
     }
     if (!current.any((row) => row['id'] == journeyId)) {
       throw const FormatException('الرحلة غير موجودة');
     }
-    if (nodeId != null && !nodes.any((node) =>
-        node['id'] == nodeId && node['level'] is int &&
-        const [2, 3, 4, 5].contains(node['level']))) {
-      throw const FormatException('المسار أو الدورة أو الوحدة أو الدرس غير موجود');
+    if (nodeId != null &&
+        !nodes.any((node) =>
+            node['id'] == nodeId &&
+            node['level'] is int &&
+            const [2, 3, 4, 5].contains(node['level']))) {
+      throw const FormatException(
+          'المسار أو الدورة أو الوحدة أو الدرس غير موجود');
     }
     final next = <Map<String, dynamic>>[
       for (final row in current)
-        if (row['id'] == journeyId) <String, dynamic>{
-          for (final entry in row.entries)
-            if (entry.key != 'learningNodeId') entry.key: entry.value,
-          if (nodeId != null) 'learningNodeId': nodeId,
-        } else Map<String, dynamic>.from(row),
+        if (row['id'] == journeyId)
+          <String, dynamic>{
+            for (final entry in row.entries)
+              if (entry.key != 'learningNodeId') entry.key: entry.value,
+            if (nodeId != null) 'learningNodeId': nodeId,
+          }
+        else
+          Map<String, dynamic>.from(row),
     ];
     final issues = validate(next);
     if (issues.isNotEmpty) throw FormatException(issues.first);
@@ -278,14 +354,21 @@ class HomeJourney {
   }
 
   /// Remove only the selected generated journey, preserving original study records.
-  static List<Map<String, dynamic>> delete(List<Map<String, dynamic>> current, String id) {
-    if (!current.any((row) => row['id'] == id)) throw const FormatException('Journey missing');
-    final next = [for (final row in current) if (row['id'] != id) Map<String, dynamic>.from(row)];
+  static List<Map<String, dynamic>> delete(
+      List<Map<String, dynamic>> current, String id) {
+    if (!current.any((row) => row['id'] == id))
+      throw const FormatException('Journey missing');
+    final next = [
+      for (final row in current)
+        if (row['id'] != id) Map<String, dynamic>.from(row)
+    ];
     final issues = validate(next);
     if (issues.isNotEmpty) throw FormatException(issues.first);
     return next;
   }
 
   static int doneCount(Map<String, dynamic> journey) =>
-    (journey['steps'] as List).where((row) => row is Map && row['done'] == true).length;
+      (journey['steps'] as List)
+          .where((row) => row is Map && row['done'] == true)
+          .length;
 }

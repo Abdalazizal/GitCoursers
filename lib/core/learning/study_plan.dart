@@ -20,8 +20,12 @@ class StudyPlan {
   }) {
     final budget = dailySeconds ?? dailyMinutes * 60;
     final perItem = secondsPerItem ?? minutesPerItem * 60;
-    if (days < 1 || days > 90 || budget < 1 || budget > 28800 ||
-        perItem < 1 || perItem > budget) {
+    if (days < 1 ||
+        days > 90 ||
+        budget < 1 ||
+        budget > 28800 ||
+        perItem < 1 ||
+        perItem > budget) {
       throw const FormatException('Invalid study plan settings');
     }
     final capacity = budget ~/ perItem;
@@ -67,13 +71,19 @@ class StudyPlan {
       final id = row['id'];
       final date = row['date'];
       final minutes = row['minutes'];
-      if (id is! String || id.isEmpty || !ids.add(id)) errors.add('معرّف خطة مكرر أو مفقود');
-      if (row['nodeId'] is! String || (row['nodeId'] as String).isEmpty) errors.add('عنصر تعليمي غير صالح');
+      if (id is! String || id.isEmpty || !ids.add(id))
+        errors.add('معرّف خطة مكرر أو مفقود');
+      if (row['nodeId'] is! String || (row['nodeId'] as String).isEmpty)
+        errors.add('عنصر تعليمي غير صالح');
       if (parseDateOnly(date) == null) errors.add('تاريخ غير صالح');
-      if (minutes is! int || minutes < 1 || minutes > 480) errors.add('مدة غير صالحة');
+      if (minutes is! int || minutes < 1 || minutes > 480)
+        errors.add('مدة غير صالحة');
       final seconds = row['durationSeconds'];
-      if (seconds != null && (seconds is! int || seconds < 1 || seconds > 28800 ||
-          minutes != StudyDuration.roundedMinutes(seconds))) {
+      if (seconds != null &&
+          (seconds is! int ||
+              seconds < 1 ||
+              seconds > 28800 ||
+              minutes != StudyDuration.roundedMinutes(seconds))) {
         errors.add('مدة الثواني غير صالحة');
       }
       if (row['done'] is! bool) errors.add('حالة إنجاز غير صالحة');
@@ -82,7 +92,8 @@ class StudyPlan {
       }
       // Optional metadata is backwards compatible with existing saved plans.
       if (row.containsKey('priority') &&
-          !const ['low', 'normal', 'high', 'urgent'].contains(row['priority'])) {
+          !const ['low', 'normal', 'high', 'urgent']
+              .contains(row['priority'])) {
         errors.add('أولوية مهمة غير صالحة');
       }
       if (row.containsKey('notes') &&
@@ -95,9 +106,14 @@ class StudyPlan {
 
   static Map<String, int> summary(List<Map<String, dynamic>> plan) {
     final done = plan.where((e) => e['done'] == true).length;
-    return {'total': plan.length, 'done': done, 'remaining': plan.length - done,
+    return {
+      'total': plan.length,
+      'done': done,
+      'remaining': plan.length - done,
       'minutes': StudyDuration.roundedMinutes(
           plan.fold<int>(0, (sum, e) => sum + StudyDuration.seconds(e))),
-      'durationSeconds': plan.fold<int>(0, (sum, e) => sum + StudyDuration.seconds(e))};
+      'durationSeconds':
+          plan.fold<int>(0, (sum, e) => sum + StudyDuration.seconds(e))
+    };
   }
 }

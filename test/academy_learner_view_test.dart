@@ -19,7 +19,11 @@ void main() {
   });
 
   test('invalid or missing learner fields fall back to safe values', () {
-    final view = AcademyLessons.learnerView({'masteryPercent': 150, 'linkedAssessmentId': '  ', 'activities': 'نص'});
+    final view = AcademyLessons.learnerView({
+      'masteryPercent': 150,
+      'linkedAssessmentId': '  ',
+      'activities': 'نص'
+    });
     expect(view['masteryPercent'], isNull);
     expect(view['linkedAssessmentId'], isNull);
     expect(view['activities'], isEmpty);

@@ -7,25 +7,32 @@ import 'package:smart_horizons_academy/features/home/widgets/student_customizati
 void main() {
   test('new visual settings survive local encode/decode', () {
     const prefs = StudentVisualSettings(
-      tooltipSeconds: 5, motionLevel: 'off', performanceMode: true);
+        tooltipSeconds: 5, motionLevel: 'off', performanceMode: true);
     final next = StudentVisualSettings.decode(prefs.encode());
     expect(next.tooltipSeconds, 5);
     expect(next.motionLevel, 'off');
     expect(next.performanceMode, isTrue);
-    expect(StudentVisualSettings.decode(
-      '{"tooltipSeconds":99,"motionLevel":"invalid"}').tooltipSeconds, 3);
-    expect(StudentVisualSettings.decode(
-      '{"tooltipSeconds":99,"motionLevel":"invalid"}').motionLevel,
-      'subtle');
+    expect(
+        StudentVisualSettings.decode(
+                '{"tooltipSeconds":99,"motionLevel":"invalid"}')
+            .tooltipSeconds,
+        3);
+    expect(
+        StudentVisualSettings.decode(
+                '{"tooltipSeconds":99,"motionLevel":"invalid"}')
+            .motionLevel,
+        'subtle');
     expect(StudentVisualSettings.decode(null).performanceMode, isFalse);
   });
 
-  testWidgets('studio exposes performance and tooltip controls', (tester) async {
+  testWidgets('studio exposes performance and tooltip controls',
+      (tester) async {
     await tester.binding.setSurfaceSize(const Size(1560, 1050));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(MaterialApp(home: StudentCustomizationStudio(
-      initialLayout: DashboardLayout.defaults(),
-      initialVisual: const StudentVisualSettings())));
+    await tester.pumpWidget(MaterialApp(
+        home: StudentCustomizationStudio(
+            initialLayout: DashboardLayout.defaults(),
+            initialVisual: const StudentVisualSettings())));
     expect(find.text('الحركة وسرعة الاستجابة'), findsOneWidget);
     expect(find.text('وضع الأداء الخفيف'), findsOneWidget);
     expect(find.text('مدة ظهور التلميحات'), findsOneWidget);

@@ -9,14 +9,20 @@ void main() {
     final urgent = HomeHub.urgent([
       {'id': 'n1', 'date': '2026-11-12', 'done': false},
       {'id': 'n2', 'date': '2026-11-09', 'done': false},
-      {'id': 'n3', 'date': '2026-11-13', 'done': false}, // due today: not urgent
+      {
+        'id': 'n3',
+        'date': '2026-11-13',
+        'done': false
+      }, // due today: not urgent
       {'id': 'n4', 'date': '2026-11-11'}, // no done field: still unfinished
       {'id': 'n5', 'date': null, 'done': false}, // no date: excluded
     ], now);
     expect(urgent.map((e) => e['id']).toList(), ['n2', 'n4', 'n1']);
   });
 
-  test('a non-boolean done value stays visible as unfinished, so an overdue task is never hidden', () {
+  test(
+      'a non-boolean done value stays visible as unfinished, so an overdue task is never hidden',
+      () {
     final urgent = HomeHub.urgent([
       {'id': 'n6', 'date': '2026-11-10', 'done': 'true'},
     ], now);

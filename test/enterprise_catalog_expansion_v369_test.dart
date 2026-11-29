@@ -11,12 +11,15 @@ void main() {
   Future<List<Map<String, dynamic>>> seed(String name) async {
     final data = jsonDecode(await rootBundle.loadString(name)) as Map;
     return (data['sections'] as List)
-      .map((row) => Map<String, dynamic>.from(row as Map)).toList();
+        .map((row) => Map<String, dynamic>.from(row as Map))
+        .toList();
   }
 
-  test('legacy 15/134 and proposed 17/136 make 32/270 without ID loss', () async {
+  test('legacy 15/134 and proposed 17/136 make 32/270 without ID loss',
+      () async {
     final original = await seed('assets/data/sections_seed.json');
-    final extension = await seed('assets/data/enterprise_extension_catalog.json');
+    final extension =
+        await seed('assets/data/enterprise_extension_catalog.json');
     expect(original, hasLength(15));
     expect(extension, hasLength(17));
     expect(SectionRepository.check(extension), isEmpty);
@@ -36,13 +39,23 @@ void main() {
     expect(SectionRepository.check(merged), isEmpty);
   });
 
-  test('expansion preserves user color, disabled system, custom section and order', () async {
+  test(
+      'expansion preserves user color, disabled system, custom section and order',
+      () async {
     final original = await seed('assets/data/sections_seed.json');
-    final extension = await seed('assets/data/enterprise_extension_catalog.json');
+    final extension =
+        await seed('assets/data/enterprise_extension_catalog.json');
     original.first['color'] = 'FF0000';
     (original.first['children'] as List).first['enabled'] = false;
-    original.add({'id':'custom_user','title':'مجلدي','order':99,
-      'enabled':true,'children':[{'id':'custom_user_item','title':'ملفي'}]});
+    original.add({
+      'id': 'custom_user',
+      'title': 'مجلدي',
+      'order': 99,
+      'enabled': true,
+      'children': [
+        {'id': 'custom_user_item', 'title': 'ملفي'}
+      ]
+    });
     final merged = EnterpriseCatalogExpansion.merge(original, extension);
     expect(merged.first['color'], 'FF0000');
     expect((merged.first['children'] as List).first['enabled'], false);
@@ -54,15 +67,20 @@ void main() {
     expect(SectionRepository.check(twice), isEmpty);
   });
 
-  test('partial imported group retains custom child and adds missing proposals', () async {
-    final extension = await seed('assets/data/enterprise_extension_catalog.json');
+  test('partial imported group retains custom child and adds missing proposals',
+      () async {
+    final extension =
+        await seed('assets/data/enterprise_extension_catalog.json');
     final adopted = {
       ...extension.first,
       'title': 'عنوان معدل',
       'color': 'AABBCC',
       'children': [
-        {'id': 'custom_extra','title': 'فرع مخصص'},
-        {...((extension.first['children'] as List).first as Map), 'enabled': false},
+        {'id': 'custom_extra', 'title': 'فرع مخصص'},
+        {
+          ...((extension.first['children'] as List).first as Map),
+          'enabled': false
+        },
       ],
     };
     final expanded = EnterpriseCatalogExpansion.merge([adopted], extension);

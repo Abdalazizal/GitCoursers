@@ -2,11 +2,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/core/learning/day_plan_schedule.dart';
 import 'package:smart_horizons_academy/core/learning/study_plan.dart';
 
-Map<String, dynamic> task(String id, String date, {String? time, int seconds = 1800}) => {
-  'id': id, 'nodeId': 'manual:$id', 'title': id, 'date': date,
-  'minutes': (seconds + 59) ~/ 60, 'durationSeconds': seconds,
-  'done': false, if (time != null) 'startAt': time,
-};
+Map<String, dynamic> task(String id, String date,
+        {String? time, int seconds = 1800}) =>
+    {
+      'id': id,
+      'nodeId': 'manual:$id',
+      'title': id,
+      'date': date,
+      'minutes': (seconds + 59) ~/ 60,
+      'durationSeconds': seconds,
+      'done': false,
+      if (time != null) 'startAt': time,
+    };
 
 void main() {
   test('minute precision and local timestamp round trip', () {
@@ -19,8 +26,14 @@ void main() {
     expect(StudyPlan.validate([task('a', '2026-11-19')]), isEmpty);
   });
   test('invalid or mismatched date and time is rejected', () {
-    expect(StudyPlan.validate([task('a', '2026-11-19', time: '2026-11-20T12:30:00')]), isNotEmpty);
-    expect(StudyPlan.validate([task('a', '2026-11-19', time: '2026-11-19T25:30:00')]), isNotEmpty);
+    expect(
+        StudyPlan.validate(
+            [task('a', '2026-11-19', time: '2026-11-20T12:30:00')]),
+        isNotEmpty);
+    expect(
+        StudyPlan.validate(
+            [task('a', '2026-11-19', time: '2026-11-19T25:30:00')]),
+        isNotEmpty);
   });
   test('overlapping unfinished tasks are detected, adjacent tasks are not', () {
     final a = task('a', '2026-11-19', time: '2026-11-19T10:00:00');

@@ -11,7 +11,8 @@ import 'support/widget_hive.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('library preset changes the global palette, panel radius and saved identity',
+  testWidgets(
+      'library preset changes the global palette, panel radius and saved identity',
       (tester) async {
     final dir = Directory.systemTemp.createTempSync('horizons_v437_');
     try {
@@ -28,8 +29,10 @@ void main() {
 
       await tester.pumpWidget(MaterialApp(
         theme: appearance.theme(Brightness.dark),
-        home: const Scaffold(body: SizedBox(width: 420,
-          child: HorizonPanel(onTap: null, child: Text('وحدة تعليمية')))),
+        home: const Scaffold(
+            body: SizedBox(
+                width: 420,
+                child: HorizonPanel(onTap: null, child: Text('وحدة تعليمية')))),
       ));
       expect(find.text('وحدة تعليمية'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -38,7 +41,8 @@ void main() {
       expect(restored.activeDesignName, 'Graphite Pro');
       await tester.runAsync(() => restored.update(color: 0xFF2266AA));
       expect(restored.activeDesignName, isNull,
-          reason: 'manual palette edits should not leave a wrong selected preset');
+          reason:
+              'manual palette edits should not leave a wrong selected preset');
       appearance.dispose();
       restored.dispose();
       await tester.runAsync(store.close);
@@ -48,16 +52,22 @@ void main() {
     }
   });
 
-  testWidgets('user-selected radius reaches shared panel across academic features',
+  testWidgets(
+      'user-selected radius reaches shared panel across academic features',
       (tester) async {
     await tester.pumpWidget(MaterialApp(
-      theme: ThemeData(useMaterial3: true, cardTheme: CardThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(27)))),
-      home: const Scaffold(body: HorizonPanel(onTap: _noop,
-        child: Text('مهمة دراسية'))),
+      theme: ThemeData(
+          useMaterial3: true,
+          cardTheme: CardThemeData(
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(27)))),
+      home: const Scaffold(
+          body: HorizonPanel(onTap: _noop, child: Text('مهمة دراسية'))),
     ));
-    final ink = tester.widget<InkWell>(find.descendant(
-      of: find.byType(HorizonPanel), matching: find.byType(InkWell)).first);
+    final ink = tester.widget<InkWell>(find
+        .descendant(
+            of: find.byType(HorizonPanel), matching: find.byType(InkWell))
+        .first);
     expect(ink.borderRadius, BorderRadius.circular(27));
   });
 }

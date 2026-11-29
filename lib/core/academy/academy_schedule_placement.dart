@@ -11,13 +11,15 @@ class AcademySchedulePlacement {
   static List<dynamic> _daySlots(Map<String, dynamic> plan, int day) {
     if (day < 0 || day > 6) throw StateError('اليوم غير صالح');
     final days = plan['days'] as List?;
-    if (days == null || days.length != 7) throw StateError('خطة الأيام غير صالحة');
+    if (days == null || days.length != 7)
+      throw StateError('خطة الأيام غير صالحة');
     final row = days[day] as Map;
     if (row['enabled'] != true) throw StateError('اليوم المستهدف غير مفعّل');
     return row['slots'] as List;
   }
 
-  static Map<String, dynamic> move(Map<String, dynamic> original, {
+  static Map<String, dynamic> move(
+    Map<String, dynamic> original, {
     required String id,
     required int sourceDay,
     required int targetDay,
@@ -42,12 +44,15 @@ class AcademySchedulePlacement {
     final changing = sourceDay != targetDay ||
         (source['startSecond'] as num).toInt() != startSecond ||
         '${source['track']}' != track;
-    if ('${source['sessionId'] ?? ''}'.isNotEmpty && changing &&
+    if ('${source['sessionId'] ?? ''}'.isNotEmpty &&
+        changing &&
         !detachOfficialSession) {
-      throw StateError('يجب تأكيد فصل الحصة الرسمية قبل تغيير موعدها أو مسارها');
+      throw StateError(
+          'يجب تأكيد فصل الحصة الرسمية قبل تغيير موعدها أو مسارها');
     }
     for (final entry in target) {
-      if (entry is! Map || entry['id'] == id || entry['track'] != track) continue;
+      if (entry is! Map || entry['id'] == id || entry['track'] != track)
+        continue;
       final a = (entry['startSecond'] as num).toInt();
       final b = (entry['endSecond'] as num).toInt();
       if (startSecond < b && a < startSecond + duration) {
@@ -63,12 +68,13 @@ class AcademySchedulePlacement {
     source['track'] = track;
     if (changing && detachOfficialSession) source['sessionId'] = '';
     target.add(source);
-    target.sort((a, b) =>
-        (a['startSecond'] as num).compareTo(b['startSecond'] as num));
+    target.sort(
+        (a, b) => (a['startSecond'] as num).compareTo(b['startSecond'] as num));
     return plan;
   }
 
-  static Map<String, dynamic> copyDay(Map<String, dynamic> original, {
+  static Map<String, dynamic> copyDay(
+    Map<String, dynamic> original, {
     required int sourceDay,
     required Set<int> targetDays,
     required bool replaceExisting,
@@ -84,7 +90,8 @@ class AcademySchedulePlacement {
       if (destination.length + source.length > 24 && !replaceExisting) {
         throw StateError('يتجاوز النسخ سعة اليوم المحددة');
       }
-      final originalSlots = replaceExisting ? <dynamic>[] : List<dynamic>.from(destination);
+      final originalSlots =
+          replaceExisting ? <dynamic>[] : List<dynamic>.from(destination);
       for (var i = 0; i < source.length; i++) {
         final item = Map<String, dynamic>.from(source[i] as Map);
         item['id'] = newId(day, i);
@@ -92,7 +99,9 @@ class AcademySchedulePlacement {
         item['sessionId'] = '';
         final start = (item['startSecond'] as num).toInt();
         final end = (item['endSecond'] as num).toInt();
-        if (originalSlots.any((v) => v is Map && v['track'] == item['track'] &&
+        if (originalSlots.any((v) =>
+            v is Map &&
+            v['track'] == item['track'] &&
             start < (v['endSecond'] as num).toInt() &&
             (v['startSecond'] as num).toInt() < end)) {
           throw StateError('يتداخل أحد الأنشطة المنسوخة مع جدول يوم مستهدف');
@@ -107,7 +116,8 @@ class AcademySchedulePlacement {
     return plan;
   }
 
-  static Map<String, dynamic> resize(Map<String, dynamic> original, {
+  static Map<String, dynamic> resize(
+    Map<String, dynamic> original, {
     required String id,
     required int day,
     required int deltaSeconds,
@@ -123,12 +133,14 @@ class AcademySchedulePlacement {
     if (end > 86400 || end <= start) {
       throw StateError('مدة النشاط تتجاوز حدود اليوم');
     }
-    if (deltaSeconds != 0 && '${item['sessionId'] ?? ''}'.isNotEmpty &&
+    if (deltaSeconds != 0 &&
+        '${item['sessionId'] ?? ''}'.isNotEmpty &&
         !detachOfficialSession) {
       throw StateError('تغيير مدة حصة رسمية يتطلب فصل ارتباطها أولًا');
     }
     for (final other in rows) {
-      if (other is! Map || other['id'] == id || other['track'] != item['track']) continue;
+      if (other is! Map || other['id'] == id || other['track'] != item['track'])
+        continue;
       if (start < (other['endSecond'] as num).toInt() &&
           (other['startSecond'] as num).toInt() < end) {
         throw StateError('التمديد يتداخل مع نشاط آخر في المسار');

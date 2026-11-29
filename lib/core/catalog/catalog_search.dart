@@ -12,17 +12,20 @@ class CatalogMatch {
 
 class CatalogSearch {
   static String normalize(String input) => input
-    .replaceAll(RegExp(r'[\u064B-\u065F\u0670]'), '')
-    .replaceAll(RegExp(r'[أإآ]'), 'ا')
-    .replaceAll('ى', 'ي')
-    .replaceAll('ـ', '')
-    .trim().toLowerCase();
+      .replaceAll(RegExp(r'[\u064B-\u065F\u0670]'), '')
+      .replaceAll(RegExp(r'[أإآ]'), 'ا')
+      .replaceAll('ى', 'ي')
+      .replaceAll('ـ', '')
+      .trim()
+      .toLowerCase();
 
-  static List<CatalogMatch> find(List<Map<String, dynamic>> sections,
-      String query, {int limit = 45}) {
+  static List<CatalogMatch> find(
+      List<Map<String, dynamic>> sections, String query,
+      {int limit = 45}) {
     final search = normalize(query);
     if (search.isEmpty || limit <= 0) return const [];
-    final tokens = search.split(RegExp(r'\s+')).where((s) => s.isNotEmpty).toList();
+    final tokens =
+        search.split(RegExp(r'\s+')).where((s) => s.isNotEmpty).toList();
     final matches = <CatalogMatch>[];
     void consider(Map<String, dynamic> section, Map<String, dynamic>? child) {
       final record = child ?? section;
@@ -30,10 +33,16 @@ class CatalogSearch {
       final description = normalize(record['description']?.toString() ?? '');
       final haystack = '$title $description';
       if (!tokens.every(haystack.contains)) return;
-      final score = title == search ? 100 : title.startsWith(search) ? 80
-          : title.contains(search) ? 60 : 25;
+      final score = title == search
+          ? 100
+          : title.startsWith(search)
+              ? 80
+              : title.contains(search)
+                  ? 60
+                  : 25;
       matches.add(CatalogMatch(section: section, child: child, score: score));
     }
+
     for (final section in sections) {
       if (section['enabled'] == false) continue;
       consider(section, null);

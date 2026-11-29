@@ -23,7 +23,8 @@ class DurationStorageUpgrade {
       final oldJournal = '__duration_upgrade_${version}_journal';
       final pending = box.get(oldJournal);
       if (pending == null) continue;
-      final committed = box.get('__duration_upgrade_${version}_complete') == 'true';
+      final committed =
+          box.get('__duration_upgrade_${version}_complete') == 'true';
       if (!committed) await _restore(box, _decodeJournal(pending));
       await box.delete(oldJournal);
     }
@@ -49,7 +50,8 @@ class DurationStorageUpgrade {
         throw FormatException('Invalid duration collection: $key');
       }
       final records = decoded.map((item) {
-        if (item is! Map) throw FormatException('Invalid duration record: $key');
+        if (item is! Map)
+          throw FormatException('Invalid duration record: $key');
         return Map<String, dynamic>.from(item);
       }).toList();
       final normalized = DurationMigration.normalizeForStorage(key, records);
@@ -83,7 +85,8 @@ class DurationStorageUpgrade {
 
   static Map<String, String?> _decodeJournal(String raw) {
     final decoded = jsonDecode(raw);
-    if (decoded is! Map) throw const FormatException('Invalid duration upgrade journal');
+    if (decoded is! Map)
+      throw const FormatException('Invalid duration upgrade journal');
     return decoded.map((key, value) {
       if (key is! String || (value != null && value is! String)) {
         throw const FormatException('Invalid duration upgrade journal entry');
@@ -92,7 +95,8 @@ class DurationStorageUpgrade {
     });
   }
 
-  static Future<void> _restore(Box<String> box, Map<String, String?> originals) async {
+  static Future<void> _restore(
+      Box<String> box, Map<String, String?> originals) async {
     for (final entry in originals.entries) {
       if (entry.value == null) {
         await box.delete(entry.key);

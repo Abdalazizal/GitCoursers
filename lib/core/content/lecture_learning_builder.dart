@@ -6,7 +6,10 @@ class LectureLearningBuilder {
     final errors = MediaTranscript.validate(cues);
     if (errors.isNotEmpty) throw FormatException(errors.join('؛ '));
     if (cues.isEmpty) throw const FormatException('لا توجد مقاطع للتصدير');
-    return cues.map((c) => '[${MediaTranscript.timestamp(c.startMs)}] ${c.text.trim()}').join('\n\n');
+    return cues
+        .map(
+            (c) => '[${MediaTranscript.timestamp(c.startMs)}] ${c.text.trim()}')
+        .join('\n\n');
   }
 
   static String lesson(String title, List<TranscriptCue> cues) =>

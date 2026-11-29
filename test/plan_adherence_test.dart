@@ -3,8 +3,12 @@ import 'package:smart_horizons_academy/core/learning/plan_adherence.dart';
 
 void main() {
   Map<String, dynamic> task(String id, String date, bool done, int minutes) => {
-    'id': id, 'nodeId': 'node$id', 'date': date, 'minutes': minutes, 'done': done,
-  };
+        'id': id,
+        'nodeId': 'node$id',
+        'date': date,
+        'minutes': minutes,
+        'done': done,
+      };
 
   test('empty plan has safe zero percentages', () {
     final result = PlanAdherence.calculate([], today: DateTime(2026, 11, 13));
@@ -38,6 +42,10 @@ void main() {
   });
 
   test('invalid records are rejected', () {
-    expect(() => PlanAdherence.calculate([{'id': 'broken'}]), throwsFormatException);
+    expect(
+        () => PlanAdherence.calculate([
+              {'id': 'broken'}
+            ]),
+        throwsFormatException);
   });
 }

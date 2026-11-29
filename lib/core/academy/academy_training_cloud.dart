@@ -6,8 +6,10 @@ class AcademyTrainingCloud {
   static final _id = RegExp(r'^hw_[A-Za-z0-9_-]{22}$');
   static final _date = RegExp(r'^\d{4}-\d{2}-\d{2}$');
   static const statuses = <String, String>{
-    'draft': 'مسودة', 'submitted': 'قيد المراجعة',
-    'published': 'منشور', 'rejected': 'معاد للتصحيح',
+    'draft': 'مسودة',
+    'submitted': 'قيد المراجعة',
+    'published': 'منشور',
+    'rejected': 'معاد للتصحيح',
     'revoked': 'مسحوب',
   };
   static const submissionStates = <String, String>{
@@ -35,12 +37,18 @@ class AcademyTrainingCloud {
     return parsed.year == year && parsed.month == month && parsed.day == day;
   }
 
-  static bool validAssignment({required String title,
-      required String instructions, required String dueOn,
-      required int maxAttempts}) =>
-    title.trim().length >= 3 && title.length <= 160 &&
-    instructions.trim().length >= 15 && instructions.length <= 6000 &&
-    validDate(dueOn) && maxAttempts >= 1 && maxAttempts <= 3;
+  static bool validAssignment(
+          {required String title,
+          required String instructions,
+          required String dueOn,
+          required int maxAttempts}) =>
+      title.trim().length >= 3 &&
+      title.length <= 160 &&
+      instructions.trim().length >= 15 &&
+      instructions.length <= 6000 &&
+      validDate(dueOn) &&
+      maxAttempts >= 1 &&
+      maxAttempts <= 3;
 
   static List<Map<String, dynamic>> assignments(dynamic value,
       {required String lessonId, required bool staff}) {
@@ -52,12 +60,17 @@ class AcademyTrainingCloud {
       final row = Map<String, dynamic>.from(raw);
       final id = row['assignmentId'];
       final status = row['status'];
-      if (id is! String || !validId(id) || !known.add(id) ||
-          row['lessonId'] != lessonId || status is! String ||
+      if (id is! String ||
+          !validId(id) ||
+          !known.add(id) ||
+          row['lessonId'] != lessonId ||
+          status is! String ||
           !statuses.containsKey(status) ||
           (!staff && status != 'published') ||
-          row['title'] is! String || row['instructions'] is! String ||
-          row['revision'] is! int || (row['revision'] as int) < 1 ||
+          row['title'] is! String ||
+          row['instructions'] is! String ||
+          row['revision'] is! int ||
+          (row['revision'] as int) < 1 ||
           row['maxAttempts'] is! int) {
         continue;
       }

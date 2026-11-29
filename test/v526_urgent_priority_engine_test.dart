@@ -3,11 +3,16 @@ import 'package:smart_horizons_academy/core/home/urgent_priority_engine.dart';
 
 void main() {
   final now = DateTime(2026, 11, 19, 14, 30);
-  Map<String, dynamic> task(String id, String day, {String? start,
-      int seconds = 1800, bool done = false}) => {
-    'id': id, 'title': id, 'date': day, 'done': done,
-    'durationSeconds': seconds, if (start != null) 'startAt': start,
-  };
+  Map<String, dynamic> task(String id, String day,
+          {String? start, int seconds = 1800, bool done = false}) =>
+      {
+        'id': id,
+        'title': id,
+        'date': day,
+        'done': done,
+        'durationSeconds': seconds,
+        if (start != null) 'startAt': start,
+      };
 
   test('overdue ranks before upcoming; completed is excluded', () {
     final rows = UrgentPriorityEngine.assess([
@@ -25,8 +30,10 @@ void main() {
       task('b', '2026-11-19', start: '2026-11-19T16:30:00'),
     ], now);
     expect(UrgentPriorityEngine.summary(rows)['conflicted'], 2);
-    expect(rows.every((r) => (r['priorityReasons'] as List)
-        .any((reason) => reason.toString().contains('تعارض'))), true);
+    expect(
+        rows.every((r) => (r['priorityReasons'] as List)
+            .any((reason) => reason.toString().contains('تعارض'))),
+        true);
   });
 
   test('date-only tasks have no invented minute deadline', () {

@@ -19,6 +19,7 @@ class LessonReading {
           .map((s) => s.trim())
           .where((s) => s.isNotEmpty)
           .toList();
+
   /// Supports older records without archived/updatedAt/readability settings.
   /// The lesson/source identity and original quote remain immutable.
   static List<String> validate(List<Map<String, dynamic>> records) {
@@ -26,7 +27,9 @@ class LessonReading {
     final ids = <String>{};
     for (final r in records) {
       final id = r['id'];
-      if (id is! String || id.trim().isEmpty || id.length > 120 ||
+      if (id is! String ||
+          id.trim().isEmpty ||
+          id.length > 120 ||
           !ids.add(id)) {
         issues.add('معرف قراءة مكرر أو غير صالح');
       }
@@ -43,12 +46,14 @@ class LessonReading {
       }
       if (r.containsKey('textScale') &&
           (r['textScale'] is! num ||
-           (r['textScale'] as num) < 0.8 || (r['textScale'] as num) > 1.8)) {
+              (r['textScale'] as num) < 0.8 ||
+              (r['textScale'] as num) > 1.8)) {
         issues.add('حجم نص القراءة خارج الحدود');
       }
       if (r.containsKey('lineHeight') &&
           (r['lineHeight'] is! num ||
-           (r['lineHeight'] as num) < 1.4 || (r['lineHeight'] as num) > 2.2)) {
+              (r['lineHeight'] as num) < 1.4 ||
+              (r['lineHeight'] as num) > 2.2)) {
         issues.add('تباعد أسطر القراءة خارج الحدود');
       }
       final notes = r['notes'];
@@ -65,19 +70,24 @@ class LessonReading {
         final noteId = n['id'];
         final created = DateTime.tryParse(n['createdAt']?.toString() ?? '');
         final updated = n.containsKey('updatedAt')
-            ? DateTime.tryParse(n['updatedAt']?.toString() ?? '') : null;
-        if (noteId is! String || noteId.trim().isEmpty ||
-            noteId.length > 120 || !noteIds.add(noteId) ||
+            ? DateTime.tryParse(n['updatedAt']?.toString() ?? '')
+            : null;
+        if (noteId is! String ||
+            noteId.trim().isEmpty ||
+            noteId.length > 120 ||
+            !noteIds.add(noteId) ||
             n['text'] is! String ||
             (n['text'] as String).trim().isEmpty ||
             (n['text'] as String).length > 20000 ||
-            n['quote'] is! String || (n['quote'] as String).length > 20000 ||
+            n['quote'] is! String ||
+            (n['quote'] as String).length > 20000 ||
             n['sourceVersion'] is! String ||
             DateTime.tryParse(n['sourceVersion'] as String) == null ||
-            n['paragraph'] is! int || (n['paragraph'] as int) < 0 ||
+            n['paragraph'] is! int ||
+            (n['paragraph'] as int) < 0 ||
             created == null ||
             (n.containsKey('updatedAt') &&
-              (updated == null || updated.isBefore(created))) ||
+                (updated == null || updated.isBefore(created))) ||
             (n.containsKey('archived') && n['archived'] is! bool)) {
           issues.add('بيانات ملاحظة غير صالحة');
         }
@@ -112,16 +122,23 @@ class LessonReading {
 
   /// Adds a sourced, editable personal annotation without changing the quote.
   static Map<String, dynamic> addNote(Map<String, dynamic> row,
-      {required String noteId, required String text, required String quote,
-       required int paragraph, required String sourceVersion, DateTime? now}) {
+      {required String noteId,
+      required String text,
+      required String quote,
+      required int paragraph,
+      required String sourceVersion,
+      DateTime? now}) {
     final stamp = (now ?? DateTime.now()).toUtc().toIso8601String();
     final next = <String, dynamic>{
       ...row,
       'notes': [
         ...row['notes'] as List,
         <String, dynamic>{
-          'id': noteId, 'text': text.trim(), 'quote': quote,
-          'paragraph': paragraph, 'sourceVersion': sourceVersion,
+          'id': noteId,
+          'text': text.trim(),
+          'quote': quote,
+          'paragraph': paragraph,
+          'sourceVersion': sourceVersion,
           'createdAt': stamp,
         },
       ],
@@ -134,18 +151,25 @@ class LessonReading {
 
   /// Notes in the requested archive state, newest first (the order the reader shows).
   /// Returns copies, so the caller cannot change the saved record by accident.
-  static List<Map<String, dynamic>> notesFor(Map<String, dynamic>? row, {required bool archived}) => [
-        for (final n in ((row?['notes'] as List?) ?? const []).whereType<Map>().toList().reversed)
+  static List<Map<String, dynamic>> notesFor(Map<String, dynamic>? row,
+          {required bool archived}) =>
+      [
+        for (final n in ((row?['notes'] as List?) ?? const [])
+            .whereType<Map>()
+            .toList()
+            .reversed)
           if ((n['archived'] == true) == archived) Map<String, dynamic>.from(n),
       ];
 
   /// True when a note was written against an earlier version of the lesson.
-  static bool fromOlderVersion(Map<dynamic, dynamic> note, Object? lessonUpdatedAt) =>
+  static bool fromOlderVersion(
+          Map<dynamic, dynamic> note, Object? lessonUpdatedAt) =>
       note['sourceVersion'] != lessonUpdatedAt;
 
   /// Edit only the learner's annotation; never rewrite its original citation.
   /// Archive/restore is non-destructive so backup restores preserve the trail.
-  static Map<String, dynamic> changeNote(Map<String, dynamic> row, String noteId,
+  static Map<String, dynamic> changeNote(
+      Map<String, dynamic> row, String noteId,
       {String? text, bool? archived, DateTime? now}) {
     final existing = row['notes'] as List;
     if (!existing.any((note) => note is Map && note['id'] == noteId)) {
@@ -166,7 +190,8 @@ class LessonReading {
               if (archived != null) 'archived': archived,
               'updatedAt': stamp,
             }
-          else note,
+          else
+            note,
       ],
       'updatedAt': stamp,
     };

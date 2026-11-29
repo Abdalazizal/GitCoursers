@@ -9,11 +9,19 @@ import 'home_hub.dart';
 class HomeTaskActions {
   static List<Map<String, dynamic>> edit(
       List<Map<String, dynamic>> tasks, String id,
-      {required String title, required int minutes, required DateTime date, int? durationSeconds}) {
+      {required String title,
+      required int minutes,
+      required DateTime date,
+      int? durationSeconds}) {
     final name = title.trim();
     final exact = durationSeconds ?? minutes * 60;
-    if (id.isEmpty || name.isEmpty || name.length > 120 ||
-        minutes < 1 || minutes > 480 || exact < 1 || exact > 28800 ||
+    if (id.isEmpty ||
+        name.isEmpty ||
+        name.length > 120 ||
+        minutes < 1 ||
+        minutes > 480 ||
+        exact < 1 ||
+        exact > 28800 ||
         minutes != StudyDuration.roundedMinutes(exact) ||
         HomeHub.validDate(HomeHub.day(date)) == null) {
       throw const FormatException('Invalid task edit');
@@ -21,8 +29,13 @@ class HomeTaskActions {
     final index = tasks.indexWhere((e) => e['id'] == id);
     if (index < 0) throw const FormatException('Unknown task');
     final edited = tasks.map((e) => Map<String, dynamic>.from(e)).toList();
-    edited[index] = {...edited[index], 'title': name,
-      'minutes': minutes, 'durationSeconds': exact, 'date': HomeHub.day(date)};
+    edited[index] = {
+      ...edited[index],
+      'title': name,
+      'minutes': minutes,
+      'durationSeconds': exact,
+      'date': HomeHub.day(date)
+    };
     final issues = StudyPlan.validate(edited);
     if (issues.isNotEmpty) throw FormatException(issues.first);
     return edited;
@@ -38,20 +51,24 @@ class HomeTaskActions {
       throw const FormatException('A postponement needs a reason');
     }
     final targetDay = HomeHub.day(to);
-    if (HomeHub.validDate(targetDay) == null || targetDay.compareTo(HomeHub.day(now)) <= 0) {
+    if (HomeHub.validDate(targetDay) == null ||
+        targetDay.compareTo(HomeHub.day(now)) <= 0) {
       throw const FormatException('Postpone to a later day');
     }
     final index = tasks.indexWhere((e) => e['id'] == id);
     if (index < 0) throw const FormatException('Unknown task');
     final original = tasks[index];
-    if (original['done'] == true) throw const FormatException('Only an unfinished task can be postponed');
+    if (original['done'] == true)
+      throw const FormatException('Only an unfinished task can be postponed');
     final edited = tasks.map((e) => Map<String, dynamic>.from(e)).toList();
-    edited[index] = {...original, 'date': targetDay,
+    edited[index] = {
+      ...original, 'date': targetDay,
       // Canonical local 'YYYY-MM-DDTHH:MM:00' form required by StudyPlan.
       // toIso8601String() appends milliseconds and was always rejected.
       if (original['startAt'] != null) 'startAt': DayPlanSchedule.encode(to),
       'postponedFrom': original['postponedFrom'] ?? original['date'],
-      'postponeReason': cause};
+      'postponeReason': cause
+    };
     final issues = StudyPlan.validate(edited);
     if (issues.isNotEmpty) throw FormatException(issues.first);
     return edited;
@@ -74,20 +91,26 @@ class HomeTaskActions {
     final original = tasks[index];
     final totalSeconds = StudyDuration.seconds(original);
     final first = firstSeconds ?? firstMinutes * 60;
-    if (first < 1 || first >= totalSeconds ||
-        (firstSeconds == null && (firstMinutes < 5 || totalSeconds - first < 300))) {
+    if (first < 1 ||
+        first >= totalSeconds ||
+        (firstSeconds == null &&
+            (firstMinutes < 5 || totalSeconds - first < 300))) {
       throw const FormatException('Invalid study split duration');
     }
     final edited = tasks.map((e) => Map<String, dynamic>.from(e)).toList();
     edited[index]['minutes'] = StudyDuration.roundedMinutes(first);
     edited[index]['durationSeconds'] = first;
     edited.insert(index + 1, <String, dynamic>{
-      'id': newId, 'nodeId': 'manual:$newId',
-      'title': '${(original['title']?.toString() ?? 'مهمة').substring(0,
-        (original['title']?.toString() ?? 'مهمة').length.clamp(0, 100).toInt())} — الجزء الثاني',
-      'date': original['date'], 'minutes': StudyDuration.roundedMinutes(totalSeconds - first),
+      'id': newId,
+      'nodeId': 'manual:$newId',
+      'title':
+          '${(original['title']?.toString() ?? 'مهمة').substring(0, (original['title']?.toString() ?? 'مهمة').length.clamp(0, 100).toInt())} — الجزء الثاني',
+      'date': original['date'],
+      'minutes': StudyDuration.roundedMinutes(totalSeconds - first),
       'durationSeconds': totalSeconds - first,
-      'done': false, 'source': 'home_split_task', 'splitFromId': id,
+      'done': false,
+      'source': 'home_split_task',
+      'splitFromId': id,
     });
     final issues = StudyPlan.validate(edited);
     if (issues.isNotEmpty) throw FormatException(issues.first);

@@ -4,19 +4,21 @@ import 'package:smart_horizons_academy/app/widgets/academy_premium_menu.dart';
 import 'package:smart_horizons_academy/app/widgets/academy_ui_kit.dart';
 
 void main() {
-  testWidgets('consistent popup keeps the selected action identity and callback',
+  testWidgets(
+      'consistent popup keeps the selected action identity and callback',
       (tester) async {
     String? selected;
     await tester.pumpWidget(MaterialApp(
       locale: const Locale('ar'),
-      home: Scaffold(body: PopupMenuButton<String>(
+      home: Scaffold(
+          body: PopupMenuButton<String>(
         tooltip: 'إجراءات الموعد',
         onSelected: (value) => selected = value,
         itemBuilder: (_) => [
           AcademyPremiumMenu.action<String>(
-            'edit', 'تحرير', Icons.edit_note_outlined),
+              'edit', 'تحرير', Icons.edit_note_outlined),
           AcademyPremiumMenu.action<String>(
-            'reschedule', 'إعادة الجدولة', Icons.event_repeat_rounded),
+              'reschedule', 'إعادة الجدولة', Icons.event_repeat_rounded),
         ],
       )),
     ));
@@ -29,7 +31,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('shared section header and status badge support narrow RTL screens',
+  testWidgets(
+      'shared section header and status badge support narrow RTL screens',
       (tester) async {
     tester.view.physicalSize = const Size(390, 840);
     tester.view.devicePixelRatio = 1;
@@ -39,12 +42,14 @@ void main() {
     });
     await tester.pumpWidget(const MaterialApp(
       locale: Locale('ar'),
-      home: Scaffold(body: SafeArea(child: SingleChildScrollView(
+      home: Scaffold(
+          body: SafeArea(
+              child: SingleChildScrollView(
         child: Column(children: [
           AcademySectionHeader(
-            title: 'التقويم الأكاديمي والمواعيد المحفوظة',
-            subtitle: 'إدارة المواعيد والإشعارات على الهاتف',
-            icon: Icons.calendar_month_outlined),
+              title: 'التقويم الأكاديمي والمواعيد المحفوظة',
+              subtitle: 'إدارة المواعيد والإشعارات على الهاتف',
+              icon: Icons.calendar_month_outlined),
           AcademyStatusBadge(label: 'قيد التنفيذ'),
         ]),
       ))),
@@ -53,7 +58,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('wide table remains scrollable on a narrow phone', (tester) async {
+  testWidgets('wide table remains scrollable on a narrow phone',
+      (tester) async {
     tester.view.physicalSize = const Size(350, 700);
     tester.view.devicePixelRatio = 1;
     addTearDown(() {
@@ -61,10 +67,13 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
     await tester.pumpWidget(const MaterialApp(
-      home: Scaffold(body: AcademyTableViewport(
+      home: Scaffold(
+          body: AcademyTableViewport(
         minWidth: 720,
-        child: SizedBox(width: 720, height: 100,
-          child: Text('الحقول المؤسسية')), // Represent a wide table.
+        child: SizedBox(
+            width: 720,
+            height: 100,
+            child: Text('الحقول المؤسسية')), // Represent a wide table.
       )),
     ));
     expect(find.byType(SingleChildScrollView), findsOneWidget);

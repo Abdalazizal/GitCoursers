@@ -1,11 +1,18 @@
 /// One rendered block of a summary preview.
 class MarkdownBlock {
-  const MarkdownBlock(this.kind, {this.text = '', this.level = 0, this.rows = const [], this.alignment = const []});
+  const MarkdownBlock(this.kind,
+      {this.text = '',
+      this.level = 0,
+      this.rows = const [],
+      this.alignment = const []});
+
   /// heading, paragraph, bullet, numbered, quote, code, formula, table, rule.
   final String kind;
   final String text;
+
   /// Heading level 1 to 6; zero for other kinds.
   final int level;
+
   /// Table cells, one list per row; the separator row is dropped.
   final List<List<String>> rows;
   final List<String> alignment;
@@ -31,16 +38,19 @@ class MarkdownPreview {
     while (i < lines.length) {
       final line = lines[i];
       final trimmed = line.trim();
-      final opening=fence.firstMatch(line);
-      if (opening!=null) {
+      final opening = fence.firstMatch(line);
+      if (opening != null) {
         flushParagraph();
         final body = <String>[];
         i++;
-        final delimiter=opening.group(1)!;
-        while(i<lines.length){
-          final closing=fence.firstMatch(lines[i]);
-          if(closing!=null&&closing.group(1)!.startsWith(delimiter)&&closing.group(2)!.trim().isEmpty)break;
-          body.add(lines[i]);i++;
+        final delimiter = opening.group(1)!;
+        while (i < lines.length) {
+          final closing = fence.firstMatch(lines[i]);
+          if (closing != null &&
+              closing.group(1)!.startsWith(delimiter) &&
+              closing.group(2)!.trim().isEmpty) break;
+          body.add(lines[i]);
+          i++;
         }
         i++; // skip the closing fence; an unclosed fence runs to the end
         blocks.add(MarkdownBlock('code', text: body.join('\n')));
@@ -63,13 +73,30 @@ class MarkdownPreview {
         final rows = <List<String>>[];
         List<String> alignment = const [];
         while (i < lines.length && lines[i].trim().startsWith('|')) {
-          final cells = lines[i].trim().replaceAll(RegExp(r'^\||\|$'), '')
-              .split('|').map((c) => c.trim()).toList();
-          final isSeparator = cells.every((c) => RegExp(r'^:?-{1,}:?$').hasMatch(c));
-          if (!isSeparator) {rows.add(cells);} else if(rows.length==1&&alignment.isEmpty&&cells.length==rows.first.length){alignment=cells.map((v)=>v.startsWith(':')?(v.endsWith(':')?'center':'left'):v.endsWith(':')?'right':'default').toList();}
+          final cells = lines[i]
+              .trim()
+              .replaceAll(RegExp(r'^\||\|$'), '')
+              .split('|')
+              .map((c) => c.trim())
+              .toList();
+          final isSeparator =
+              cells.every((c) => RegExp(r'^:?-{1,}:?$').hasMatch(c));
+          if (!isSeparator) {
+            rows.add(cells);
+          } else if (rows.length == 1 &&
+              alignment.isEmpty &&
+              cells.length == rows.first.length) {
+            alignment = cells
+                .map((v) => v.startsWith(':')
+                    ? (v.endsWith(':') ? 'center' : 'left')
+                    : v.endsWith(':')
+                        ? 'right'
+                        : 'default')
+                .toList();
+          }
           i++;
         }
-        blocks.add(MarkdownBlock('table', rows: rows,alignment:alignment));
+        blocks.add(MarkdownBlock('table', rows: rows, alignment: alignment));
         continue;
       }
       if (trimmed.isEmpty) {
@@ -77,8 +104,8 @@ class MarkdownPreview {
       } else if (RegExp(r'^#{1,6} ').hasMatch(trimmed)) {
         flushParagraph();
         final level = RegExp(r'^#+').firstMatch(trimmed)!.group(0)!.length;
-        blocks.add(MarkdownBlock('heading', level: level,
-            text: trimmed.substring(level).trim()));
+        blocks.add(MarkdownBlock('heading',
+            level: level, text: trimmed.substring(level).trim()));
       } else if (trimmed == '---' || trimmed == '***') {
         flushParagraph();
         blocks.add(const MarkdownBlock('rule'));
@@ -113,7 +140,8 @@ class MarkdownPreview {
       plain.clear();
     }
 
-    bool isWordChar(String ch) => RegExp(r'[A-Za-z0-9\u0600-\u06FF]').hasMatch(ch);
+    bool isWordChar(String ch) =>
+        RegExp(r'[A-Za-z0-9\u0600-\u06FF]').hasMatch(ch);
 
     var i = 0;
     while (i < text.length) {
@@ -138,7 +166,10 @@ class MarkdownPreview {
       if (text[i] == '_' && (i == 0 || !isWordChar(text[i - 1]))) {
         final close = text.indexOf('_', i + 1);
         final endsWord = close + 1 < text.length && isWordChar(text[close + 1]);
-        if (close > i + 1 && !endsWord && text[i + 1] != ' ' && text[close - 1] != ' ') {
+        if (close > i + 1 &&
+            !endsWord &&
+            text[i + 1] != ' ' &&
+            text[close - 1] != ' ') {
           flush();
           out.add(MarkdownSpan(text.substring(i + 1, close), italic: true));
           i = close + 1;
@@ -155,7 +186,8 @@ class MarkdownPreview {
 
 /// A piece of inline text with its emphasis.
 class MarkdownSpan {
-  const MarkdownSpan(this.text, {this.bold = false, this.italic = false, this.code = false});
+  const MarkdownSpan(this.text,
+      {this.bold = false, this.italic = false, this.code = false});
   final String text;
   final bool bold;
   final bool italic;

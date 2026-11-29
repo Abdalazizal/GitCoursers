@@ -26,7 +26,8 @@ class AcademyLessons {
     final id = node['id'];
     final issues = <String>[];
     final teacher = node['teacherInstructions'];
-    if (teacher != null && (teacher is! String || teacher.length > maxTeacherInstructions)) {
+    if (teacher != null &&
+        (teacher is! String || teacher.length > maxTeacherInstructions)) {
       issues.add('تعليمات المعلم تتجاوز الحد أو ليست نصاً: $id');
     }
     final mastery = node['masteryPercent'];
@@ -35,11 +36,15 @@ class AcademyLessons {
     }
     final activities = node['activities'];
     if (activities != null &&
-        (activities is! List || cleanActivities(activities).length != activities.length)) {
-      issues.add('الأنشطة غير صالحة (حتى $maxActivities نشاطاً، وكل نشاط حتى $maxActivityLength حرفاً): $id');
+        (activities is! List ||
+            cleanActivities(activities).length != activities.length)) {
+      issues.add(
+          'الأنشطة غير صالحة (حتى $maxActivities نشاطاً، وكل نشاط حتى $maxActivityLength حرفاً): $id');
     }
     final assessment = node['linkedAssessmentId'];
-    if (assessment != null && (assessment is! String || assessment.trim().length > maxAssessmentRef)) {
+    if (assessment != null &&
+        (assessment is! String ||
+            assessment.trim().length > maxAssessmentRef)) {
       issues.add('معرّف التقييم المرتبط غير صالح: $id');
     }
     final version = node['contentVersion'];
@@ -47,7 +52,8 @@ class AcademyLessons {
       issues.add('نسخة المحتوى غير صالحة: $id');
     }
     if (!validVideoUrl(node['videoUrl'])) {
-      issues.add('رابط الفيديو يجب أن يكون https ولا يتجاوز $maxVideoUrl حرفاً بلا مسافات: $id');
+      issues.add(
+          'رابط الفيديو يجب أن يكون https ولا يتجاوز $maxVideoUrl حرفاً بلا مسافات: $id');
     }
     return issues;
   }
@@ -60,7 +66,9 @@ class AcademyLessons {
   static String? cleanVideoUrl(Object? raw) {
     if (raw is! String) return null;
     final value = raw.trim();
-    if (value.isEmpty || value.length > maxVideoUrl || value.contains(RegExp(r'\s'))) return null;
+    if (value.isEmpty ||
+        value.length > maxVideoUrl ||
+        value.contains(RegExp(r'\s'))) return null;
     final uri = Uri.tryParse(value);
     if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) return null;
     return value;
@@ -68,7 +76,8 @@ class AcademyLessons {
 
   /// True when the value is absent, blank, or an allowed link.
   static bool validVideoUrl(Object? raw) =>
-      raw == null || (raw is String && (raw.trim().isEmpty || cleanVideoUrl(raw) != null));
+      raw == null ||
+      (raw is String && (raw.trim().isEmpty || cleanVideoUrl(raw) != null));
 
   /// A lesson cannot be published without a mastery mark.
   static List<String> publishIssues(Map<String, dynamic> node) {
@@ -80,15 +89,24 @@ class AcademyLessons {
   }
 
   static const _versionFields = [
-    'title', 'body', 'outcome', 'durationMinutes', 'durationSeconds', 'activities', 'teacherInstructions', 'videoUrl',
+    'title',
+    'body',
+    'outcome',
+    'durationMinutes',
+    'durationSeconds',
+    'activities',
+    'teacherInstructions',
+    'videoUrl',
   ];
 
   /// The content version rises by one when learner-facing content changes.
   /// A new lesson starts at 1. Other types pass through unchanged.
-  static Map<String, dynamic> stampVersion(Map<String, dynamic>? old, Map<String, dynamic> next) {
+  static Map<String, dynamic> stampVersion(
+      Map<String, dynamic>? old, Map<String, dynamic> next) {
     if (next['type'] != 'lesson') return next;
     if (old == null) return {...next, 'contentVersion': 1};
-    final base = old['contentVersion'] is int ? old['contentVersion'] as int : 1;
+    final base =
+        old['contentVersion'] is int ? old['contentVersion'] as int : 1;
     final changed = _versionFields.any((f) => '${old[f]}' != '${next[f]}');
     return {...next, 'contentVersion': changed ? base + 1 : base};
   }
@@ -137,8 +155,11 @@ class AcademyLessons {
     final assessment = node['linkedAssessmentId'];
     return {
       'activities': cleanActivities(node['activities']),
-      'masteryPercent': mastery is int && mastery >= 1 && mastery <= 100 ? mastery : null,
-      'linkedAssessmentId': assessment is String && assessment.trim().isNotEmpty ? assessment.trim() : null,
+      'masteryPercent':
+          mastery is int && mastery >= 1 && mastery <= 100 ? mastery : null,
+      'linkedAssessmentId': assessment is String && assessment.trim().isNotEmpty
+          ? assessment.trim()
+          : null,
       'contentVersion': version is int && version >= 1 ? version : 1,
       'videoUrl': cleanVideoUrl(node['videoUrl']),
     };
@@ -149,34 +170,45 @@ class AcademyLessons {
   static const maxAuthor = 80;
   static const levels = {'beginner', 'intermediate', 'advanced'};
   static const levelLabels = {
-    '': 'غير محدد', 'beginner': 'مبتدئ', 'intermediate': 'متوسط', 'advanced': 'متقدم',
+    '': 'غير محدد',
+    'beginner': 'مبتدئ',
+    'intermediate': 'متوسط',
+    'advanced': 'متقدم',
   };
 
-  static String levelLabel(Object? level) => levelLabels[level?.toString() ?? ''] ?? 'غير محدد';
+  static String levelLabel(Object? level) =>
+      levelLabels[level?.toString() ?? ''] ?? 'غير محدد';
 
   static List<String> metaIssues(Map<String, dynamic> node) {
     if (!metaTypes.contains(node['type'])) return const [];
     final id = node['id'];
     final issues = <String>[];
     final author = node['author'];
-    if (author != null && (author is! String || author.trim().length > maxAuthor)) {
+    if (author != null &&
+        (author is! String || author.trim().length > maxAuthor)) {
       issues.add('المؤلف غير صالح: $id');
     }
     final level = node['level'];
-    if (level != null && level != '' && (level is! String || !levels.contains(level))) {
+    if (level != null &&
+        level != '' &&
+        (level is! String || !levels.contains(level))) {
       issues.add('المستوى غير صالح: $id');
     }
     final skill = node['linkedSkillId'];
-    if (skill != null && skill is! String) issues.add('المهارة المرتبطة غير صالحة: $id');
+    if (skill != null && skill is! String)
+      issues.add('المهارة المرتبطة غير صالحة: $id');
     return issues;
   }
 
   /// A lesson may point only at a live skill of the same curriculum.
-  static List<String> linkIssues(Map<String, dynamic> item, List<Map<String, dynamic>> nodes) {
+  static List<String> linkIssues(
+      Map<String, dynamic> item, List<Map<String, dynamic>> nodes) {
     final skill = item['linkedSkillId'];
     if (item['type'] != 'lesson' || skill == null) return const [];
     final target = nodes.where((n) => n['id'] == skill).firstOrNull;
-    if (target == null || target['type'] != 'skill' || target['archived'] == true) {
+    if (target == null ||
+        target['type'] != 'skill' ||
+        target['archived'] == true) {
       return ['المهارة المرتبطة غير موجودة أو ليست مهارة حية: ${item['id']}'];
     }
     return const [];

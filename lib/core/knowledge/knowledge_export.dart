@@ -11,13 +11,20 @@ import 'knowledge_studio.dart';
 class KnowledgeExport {
   const KnowledgeExport._();
 
-  static const formats = {'md': 'Markdown', 'json': 'JSON', 'txt': 'نص عادي', 'docx': 'Word (DOCX)', 'pdf': 'PDF'};
+  static const formats = {
+    'md': 'Markdown',
+    'json': 'JSON',
+    'txt': 'نص عادي',
+    'docx': 'Word (DOCX)',
+    'pdf': 'PDF'
+  };
   static const separator = '\n\n---\n\n';
   static const maxSelected = 50;
 
   static String? validateSelection(List<Map<String, dynamic>> docs) {
     if (docs.isEmpty) return 'لم يُحدَّد ملخص للتصدير';
-    if (docs.length > maxSelected) return 'العدد الأقصى للتصدير دفعة واحدة هو $maxSelected ملخصًا';
+    if (docs.length > maxSelected)
+      return 'العدد الأقصى للتصدير دفعة واحدة هو $maxSelected ملخصًا';
     return null;
   }
 
@@ -28,10 +35,12 @@ class KnowledgeExport {
       paragraphs(docs).map((p) => p.text).join('\n');
 
   /// Same format as the studio's full export, limited to the selected documents.
-  static String bundleJson(List<Map<String, dynamic>> docs) => KnowledgeStudio.exportJson(docs);
+  static String bundleJson(List<Map<String, dynamic>> docs) =>
+      KnowledgeStudio.exportJson(docs);
 
   /// Paragraphs for the DOCX body. A title and every line that starts with `#` are headings.
-  static List<({String text, bool heading})> paragraphs(List<Map<String, dynamic>> docs) {
+  static List<({String text, bool heading})> paragraphs(
+      List<Map<String, dynamic>> docs) {
     final out = <({String text, bool heading})>[];
     for (var i = 0; i < docs.length; i++) {
       if (i > 0) out.add((text: '', heading: false));
@@ -39,13 +48,23 @@ class KnowledgeExport {
       out.add((text: '${doc['title']}', heading: true));
       for (final line in '${doc['markdown']}'.split('\n')) {
         final heading = line.startsWith('#');
-        out.add((text: heading ? line.replaceFirst(RegExp(r'^#+\s*'), '') : line, heading: heading));
+        out.add((
+          text: heading ? line.replaceFirst(RegExp(r'^#+\s*'), '') : line,
+          heading: heading
+        ));
       }
       final source = '${doc['sourceRef']}'.trim();
       if (source.isNotEmpty) {
-        out.add((text: 'المصدر (أضافه المستخدم؛ غير محقق آليًا): $source', heading: false));
+        out.add((
+          text: 'المصدر (أضافه المستخدم؛ غير محقق آليًا): $source',
+          heading: false
+        ));
       }
-      out.add((text: 'المجلد: ${doc['folder']} | الوسوم: ${(doc['tags'] as List).join('، ')}', heading: false));
+      out.add((
+        text:
+            'المجلد: ${doc['folder']} | الوسوم: ${(doc['tags'] as List).join('، ')}',
+        heading: false
+      ));
     }
     return out;
   }
@@ -72,7 +91,8 @@ class KnowledgeExport {
         '<w:body>$body<w:sectPr/></w:body></w:document>';
   }
 
-  static const _contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  static const _contentTypes =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
       '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
       '<Default Extension="xml" ContentType="application/xml"/>'

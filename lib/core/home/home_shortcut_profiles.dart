@@ -15,19 +15,23 @@ class HomeShortcutProfiles {
     if (raw is! List) return <String>[];
     final result = <String>[];
     for (final id in raw) {
-      if (id is String && known.contains(id) && !result.contains(id)) result.add(id);
+      if (id is String && known.contains(id) && !result.contains(id))
+        result.add(id);
     }
     return result;
   }
 
-  static Map<String, Map<String, dynamic>> normalize(Object? raw, Set<String> known) {
+  static Map<String, Map<String, dynamic>> normalize(
+      Object? raw, Set<String> known) {
     if (raw is! Map) return {};
     final result = <String, Map<String, dynamic>>{};
     for (final entry in raw.entries) {
       if (result.length >= maxProfiles) break;
       final name = entry.key;
       final value = entry.value;
-      if (name is! String || value is! Map || name.trim().isEmpty ||
+      if (name is! String ||
+          value is! Map ||
+          name.trim().isEmpty ||
           name.trim().length > maxNameLength) {
         continue;
       }

@@ -31,18 +31,22 @@ void main() {
       tester.view.resetPhysicalSize();
       tester.view.resetDevicePixelRatio();
     });
-    await tester.pumpWidget(const MaterialApp(home: MediaQuery(
+    await tester.pumpWidget(const MaterialApp(
+        home: MediaQuery(
       data: MediaQueryData(textScaler: TextScaler.linear(2)),
-      child: Scaffold(body: SingleChildScrollView(child: PremiumStatGrid(
+      child: Scaffold(
+          body: SingleChildScrollView(
+              child: PremiumStatGrid(
         items: [
           PremiumStat(label: 'مواد المكتبة', count: 27, icon: Icons.menu_book),
           PremiumStat(label: 'نتائج الاختبارات', count: 8, icon: Icons.quiz),
-          PremiumStat(label: 'المهام المكتملة', count: 10, icon: Icons.check_circle),
+          PremiumStat(
+              label: 'المهام المكتملة', count: 10, icon: Icons.check_circle),
         ],
       ))),
     )));
     expect(tester.getTopLeft(find.text('نتائج الاختبارات')).dy,
-      greaterThan(tester.getTopLeft(find.text('مواد المكتبة')).dy));
+        greaterThan(tester.getTopLeft(find.text('مواد المكتبة')).dy));
     expect(tester.takeException(), isNull);
   });
 
@@ -55,15 +59,17 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
     var tapped = 0;
-    await tester.pumpWidget(MaterialApp(home: MediaQuery(
+    await tester.pumpWidget(MaterialApp(
+        home: MediaQuery(
       data: const MediaQueryData(textScaler: TextScaler.linear(1.8)),
-      child: Scaffold(body: SingleChildScrollView(child:
-        ReferenceActionTiles(actions: [
-          ReferenceQuickAction(label: 'مراجعة الأخطاء',
-            icon: Icons.rule, onTap: () => tapped++),
-          const ReferenceQuickAction(label: 'عرض التقرير',
-            icon: Icons.analytics, onTap: null),
-        ]))),
+      child: Scaffold(
+          body: SingleChildScrollView(
+              child: ReferenceActionTiles(actions: [
+        ReferenceQuickAction(
+            label: 'مراجعة الأخطاء', icon: Icons.rule, onTap: () => tapped++),
+        const ReferenceQuickAction(
+            label: 'عرض التقرير', icon: Icons.analytics, onTap: null),
+      ]))),
     )));
     await tester.tap(find.text('مراجعة الأخطاء'));
     expect(tapped, 1);

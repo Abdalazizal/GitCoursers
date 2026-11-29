@@ -5,21 +5,29 @@ import 'package:flutter/material.dart';
 /// the element. They reset on the next hover; no overlay can linger across a
 /// route change. Keyboard long-press tooltip is still available via Tooltip.
 class TimedTooltip extends StatefulWidget {
-  const TimedTooltip({super.key, required this.message, required this.child,
-    this.waitDuration = const Duration(milliseconds: 420),
-    this.visibleFor = const Duration(milliseconds: 1750)});
+  const TimedTooltip(
+      {super.key,
+      required this.message,
+      required this.child,
+      this.waitDuration = const Duration(milliseconds: 420),
+      this.visibleFor = const Duration(milliseconds: 1750)});
   final String message;
   final Widget child;
   final Duration waitDuration, visibleFor;
 
-  @override State<TimedTooltip> createState() => _TimedTooltipState();
+  @override
+  State<TimedTooltip> createState() => _TimedTooltipState();
 }
 
 class _TimedTooltipState extends State<TimedTooltip> {
   Timer? _expiry;
   bool _visible = true;
 
-  @override void dispose() { _expiry?.cancel(); super.dispose(); }
+  @override
+  void dispose() {
+    _expiry?.cancel();
+    super.dispose();
+  }
 
   void _enter(PointerEvent event) {
     _expiry?.cancel();
@@ -34,10 +42,15 @@ class _TimedTooltipState extends State<TimedTooltip> {
     if (mounted && !_visible) setState(() => _visible = true);
   }
 
-  @override Widget build(BuildContext context) => MouseRegion(
-    onEnter: _enter, onExit: _exit,
-    child: TooltipVisibility(visible: _visible,
-      child: Tooltip(message: widget.message,
-        waitDuration: widget.waitDuration, showDuration: widget.visibleFor,
-        child: widget.child)));
+  @override
+  Widget build(BuildContext context) => MouseRegion(
+      onEnter: _enter,
+      onExit: _exit,
+      child: TooltipVisibility(
+          visible: _visible,
+          child: Tooltip(
+              message: widget.message,
+              waitDuration: widget.waitDuration,
+              showDuration: widget.visibleFor,
+              child: widget.child)));
 }

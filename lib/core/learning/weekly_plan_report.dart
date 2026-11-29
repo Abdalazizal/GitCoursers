@@ -25,11 +25,14 @@ class WeeklyPlanReport {
       final date = start.add(Duration(days: i));
       final entries = plan.where((row) {
         final scheduled = DateTime.parse(row['date'] as String);
-        return !scheduled.isBefore(date) && scheduled.isBefore(date.add(const Duration(days: 1)));
+        return !scheduled.isBefore(date) &&
+            scheduled.isBefore(date.add(const Duration(days: 1)));
       }).toList();
       final dayCompleted = entries.where((row) => row['done'] == true).length;
-      final daySeconds = entries.fold<int>(0, (sum, row) => sum + StudyDuration.seconds(row));
-      final dayDoneSeconds = entries.where((row) => row['done'] == true)
+      final daySeconds =
+          entries.fold<int>(0, (sum, row) => sum + StudyDuration.seconds(row));
+      final dayDoneSeconds = entries
+          .where((row) => row['done'] == true)
           .fold<int>(0, (sum, row) => sum + StudyDuration.seconds(row));
       final dayMinutes = StudyDuration.roundedMinutes(daySeconds);
       final dayDoneMinutes = StudyDuration.roundedMinutes(dayDoneSeconds);
@@ -38,20 +41,33 @@ class WeeklyPlanReport {
       final isDue = !date.isAfter(currentDay);
       total += entries.length;
       completed += dayCompleted;
-      if (isDue) { due += entries.length; dueCompleted += dayCompleted; }
+      if (isDue) {
+        due += entries.length;
+        dueCompleted += dayCompleted;
+      }
       if (date.isBefore(currentDay)) overdue += entries.length - dayCompleted;
-      days.add({'weekday': i + 1, 'total': entries.length,
-        'completed': dayCompleted, 'minutes': dayMinutes, 'completedMinutes': dayDoneMinutes,
-        'durationSeconds': daySeconds, 'completedSeconds': dayDoneSeconds});
+      days.add({
+        'weekday': i + 1,
+        'total': entries.length,
+        'completed': dayCompleted,
+        'minutes': dayMinutes,
+        'completedMinutes': dayDoneMinutes,
+        'durationSeconds': daySeconds,
+        'completedSeconds': dayDoneSeconds
+      });
     }
     return {
       'start': start.toIso8601String().substring(0, 10),
       'endExclusive': end.toIso8601String().substring(0, 10),
-      'total': total, 'completed': completed, 'due': due,
-      'dueCompleted': dueCompleted, 'overdue': overdue,
+      'total': total,
+      'completed': completed,
+      'due': due,
+      'dueCompleted': dueCompleted,
+      'overdue': overdue,
       'plannedMinutes': StudyDuration.roundedMinutes(plannedSeconds),
       'completedMinutes': StudyDuration.roundedMinutes(completedSeconds),
-      'plannedSeconds': plannedSeconds, 'completedSeconds': completedSeconds,
+      'plannedSeconds': plannedSeconds,
+      'completedSeconds': completedSeconds,
       'completionPercent': total == 0 ? 0 : 100 * completed ~/ total,
       'adherencePercent': due == 0 ? 0 : 100 * dueCompleted ~/ due,
       'days': days,

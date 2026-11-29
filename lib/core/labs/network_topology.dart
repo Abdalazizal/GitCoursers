@@ -19,7 +19,8 @@ class Ipv4 {
     return octets;
   }
 
-  static int toInt(List<int> o) => (o[0] << 24) | (o[1] << 16) | (o[2] << 8) | o[3];
+  static int toInt(List<int> o) =>
+      (o[0] << 24) | (o[1] << 16) | (o[2] << 8) | o[3];
 }
 
 class Subnet {
@@ -29,14 +30,16 @@ class Subnet {
   factory Subnet.of(String ip, int prefix) {
     final octets = Ipv4.parse(ip);
     if (octets == null) throw ArgumentError('عنوان IPv4 غير صالح: $ip');
-    if (prefix < 0 || prefix > 32) throw ArgumentError('طول البادئة يجب أن يكون بين 0 و32');
+    if (prefix < 0 || prefix > 32)
+      throw ArgumentError('طول البادئة يجب أن يكون بين 0 و32');
     return Subnet._(Ipv4.toInt(octets) & _mask(prefix), prefix);
   }
 
   final int network;
   final int prefix;
 
-  static int _mask(int prefix) => prefix == 0 ? 0 : (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF;
+  static int _mask(int prefix) =>
+      prefix == 0 ? 0 : (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF;
 
   bool contains(String ip) {
     final octets = Ipv4.parse(ip);
@@ -46,7 +49,12 @@ class Subnet {
 }
 
 class TopologyNode {
-  const TopologyNode({required this.id, required this.name, required this.kind, this.ip, this.prefix});
+  const TopologyNode(
+      {required this.id,
+      required this.name,
+      required this.kind,
+      this.ip,
+      this.prefix});
 
   final String id;
   final String name;
@@ -58,8 +66,11 @@ class TopologyNode {
 }
 
 class TopologyLink {
-  const TopologyLink({required this.a, required this.b,
-    required this.bandwidthMbps, required this.distanceKm});
+  const TopologyLink(
+      {required this.a,
+      required this.b,
+      required this.bandwidthMbps,
+      required this.distanceKm});
 
   final String a;
   final String b;
@@ -68,8 +79,11 @@ class TopologyLink {
 }
 
 class PacketVerdict {
-  const PacketVerdict({required this.delivered, required this.reason,
-    this.path = const [], this.totalMs = 0});
+  const PacketVerdict(
+      {required this.delivered,
+      required this.reason,
+      this.path = const [],
+      this.totalMs = 0});
 
   final bool delivered;
   final String reason;
@@ -82,8 +96,10 @@ class NetworkTopology {
   static const int maxLinks = 60;
 
   NetworkTopology({required this.nodes, required this.links}) {
-    if (nodes.length > maxNodes) throw ArgumentError('عدد العقد يتجاوز $maxNodes');
-    if (links.length > maxLinks) throw ArgumentError('عدد الوصلات يتجاوز $maxLinks');
+    if (nodes.length > maxNodes)
+      throw ArgumentError('عدد العقد يتجاوز $maxNodes');
+    if (links.length > maxLinks)
+      throw ArgumentError('عدد الوصلات يتجاوز $maxLinks');
     final ids = <String>{};
     for (final n in nodes) {
       if (n.id.trim().isEmpty) throw ArgumentError('معرّف العقدة مطلوب');
@@ -92,7 +108,8 @@ class NetworkTopology {
         throw ArgumentError('نوع العقدة غير معروف: ${n.kind}');
       }
       if (n.ip != null) {
-        if (n.prefix == null) throw ArgumentError('البادئة مطلوبة مع العنوان: ${n.id}');
+        if (n.prefix == null)
+          throw ArgumentError('البادئة مطلوبة مع العنوان: ${n.id}');
         Subnet.of(n.ip!, n.prefix!);
       }
     }
@@ -114,10 +131,21 @@ class NetworkTopology {
   /// Fixed teaching topology: two hosts on one network, a router, and a host on another network.
   static NetworkTopology sample() => NetworkTopology(
         nodes: const [
-          TopologyNode(id: 'A', name: 'جهاز أ', kind: 'host', ip: '192.168.1.10', prefix: 24),
-          TopologyNode(id: 'B', name: 'جهاز ب', kind: 'host', ip: '192.168.1.20', prefix: 24),
+          TopologyNode(
+              id: 'A',
+              name: 'جهاز أ',
+              kind: 'host',
+              ip: '192.168.1.10',
+              prefix: 24),
+          TopologyNode(
+              id: 'B',
+              name: 'جهاز ب',
+              kind: 'host',
+              ip: '192.168.1.20',
+              prefix: 24),
           TopologyNode(id: 'R', name: 'موجّه', kind: 'router'),
-          TopologyNode(id: 'C', name: 'جهاز ج', kind: 'host', ip: '10.0.0.5', prefix: 8),
+          TopologyNode(
+              id: 'C', name: 'جهاز ج', kind: 'host', ip: '10.0.0.5', prefix: 8),
         ],
         links: const [
           TopologyLink(a: 'A', b: 'B', bandwidthMbps: 10, distanceKm: 1),
@@ -144,8 +172,12 @@ class NetworkTopology {
   }
 
   double _costMs(TopologyLink l, int packetBytes, double processingMs) =>
-      NetworkLinkModel.calculate(bandwidthMbps: l.bandwidthMbps, distanceKm: l.distanceKm,
-          packetBytes: packetBytes, processingMs: processingMs).totalMs;
+      NetworkLinkModel.calculate(
+              bandwidthMbps: l.bandwidthMbps,
+              distanceKm: l.distanceKm,
+              packetBytes: packetBytes,
+              processingMs: processingMs)
+          .totalMs;
 
   /// Shortest route by hops. Only routers forward; the sending host is the only host allowed.
   List<String>? _route(String from, String to) {
@@ -175,18 +207,23 @@ class NetworkTopology {
     return null;
   }
 
-  PacketVerdict evaluate({required String from, required String to,
-      required int packetBytes, required double processingMs}) {
+  PacketVerdict evaluate(
+      {required String from,
+      required String to,
+      required int packetBytes,
+      required double processingMs}) {
     final src = _node(from);
     final dst = _node(to);
     if (src == null || dst == null) {
       return const PacketVerdict(delivered: false, reason: 'عقدة غير موجودة');
     }
     if (src.kind != 'host' || dst.kind != 'host') {
-      return const PacketVerdict(delivered: false, reason: 'الإرسال يكون بين مضيفين');
+      return const PacketVerdict(
+          delivered: false, reason: 'الإرسال يكون بين مضيفين');
     }
     if (src.id == dst.id) {
-      return const PacketVerdict(delivered: false, reason: 'المرسل والمستقبل نفس المضيف');
+      return const PacketVerdict(
+          delivered: false, reason: 'المرسل والمستقبل نفس المضيف');
     }
     if (src.ip == null || dst.ip == null) {
       return const PacketVerdict(delivered: false, reason: 'العنوان غير مضبوط');
@@ -196,21 +233,30 @@ class NetworkTopology {
     if (sameNetwork) {
       final link = _linkBetween(from, to);
       if (link == null) {
-        return const PacketVerdict(delivered: false,
+        return const PacketVerdict(
+            delivered: false,
             reason: 'لا توجد وصلة مباشرة بين المضيفين داخل الشبكة نفسها');
       }
-      return PacketVerdict(delivered: true, reason: 'وصلت الحزمة مباشرة',
-          path: [from, to], totalMs: _costMs(link, packetBytes, processingMs));
+      return PacketVerdict(
+          delivered: true,
+          reason: 'وصلت الحزمة مباشرة',
+          path: [from, to],
+          totalMs: _costMs(link, packetBytes, processingMs));
     }
     final path = _route(from, to);
     if (path == null) {
-      return const PacketVerdict(delivered: false, reason: 'لا يوجد مسار عبر موجّه');
+      return const PacketVerdict(
+          delivered: false, reason: 'لا يوجد مسار عبر موجّه');
     }
     var total = 0.0;
     for (var i = 0; i < path.length - 1; i++) {
-      total += _costMs(_linkBetween(path[i], path[i + 1])!, packetBytes, processingMs);
+      total += _costMs(
+          _linkBetween(path[i], path[i + 1])!, packetBytes, processingMs);
     }
-    return PacketVerdict(delivered: true, reason: 'وصلت الحزمة عبر موجّه',
-        path: path, totalMs: total);
+    return PacketVerdict(
+        delivered: true,
+        reason: 'وصلت الحزمة عبر موجّه',
+        path: path,
+        totalMs: total);
   }
 }

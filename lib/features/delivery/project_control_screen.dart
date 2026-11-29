@@ -178,8 +178,10 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                                       'result': 'حكم الاختبار',
                                     }[entry.key]!,
                                     value: row[entry.key],
-                                    options: {for (final value in entry.value)
-                                      value: value.toString()},
+                                    options: {
+                                      for (final value in entry.value)
+                                        value: value.toString()
+                                    },
                                     onChanged: (value) {
                                       if (value != null) {
                                         refresh(() => row[entry.key] = value);
@@ -331,7 +333,10 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                         ? const Center(child: Text('لم تحفظ تغييرات بعد'))
                         : HorizonListView.children(
                             children: history.reversed
-                                .map((h) => HorizonListRow(title: Text(h['reason'].toString()), subtitle: Text(h['at'].toString()), trailing: TextButton(
+                                .map((h) => HorizonListRow(
+                                    title: Text(h['reason'].toString()),
+                                    subtitle: Text(h['at'].toString()),
+                                    trailing: TextButton(
                                         child: const Text('استعادة السابقة'),
                                         onPressed: () =>
                                             Navigator.pop(ctx, h))))
@@ -380,9 +385,16 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                   itemCount: filtered.length,
                   itemBuilder: (ctx, i) {
                     final r = filtered[i];
-                    return HorizonPanel(padding: EdgeInsets.zero, 
-                        child: HorizonListRow(isThreeLine: true, title: Text(r['title']), subtitle: Text(
-                                'المرحلة ${r['phase']} · ${r['priority']} · ${r['status']}\n${r['due'] ?? 'دون موعد'} · ${r['requirementId'] ?? r['id']}'), trailing: const Icon(Icons.edit_outlined), onTap: busy ? null : () => _edit(kind, existing: r)));
+                    return HorizonPanel(
+                        padding: EdgeInsets.zero,
+                        child: HorizonListRow(
+                            isThreeLine: true,
+                            title: Text(r['title']),
+                            subtitle: Text(
+                                'المرحلة ${r['phase']} · ${r['priority']} · ${r['status']}\n${r['due'] ?? 'دون موعد'} · ${r['requirementId'] ?? r['id']}'),
+                            trailing: const Icon(Icons.edit_outlined),
+                            onTap:
+                                busy ? null : () => _edit(kind, existing: r)));
                   }))
     ]);
   }
@@ -394,39 +406,40 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
           child: Text(
               'المراحل من التوصيف المعتمد. إنجاز مهمة لا يُعد اعتماداً نهائياً للمرحلة. المرحلتان 05 و10 تشملان خدمات ومعايير عابرة لكل الوحدات.')),
       for (final p in scope!['phases'] as List)
-        HorizonPanel(padding: EdgeInsets.zero, 
+        HorizonPanel(
+            padding: EdgeInsets.zero,
             child: ExpansionTile(
                 title: Text(
                     '${p['id'].toString().padLeft(2, '0')} · ${p['title']}'),
                 subtitle: Text(
                     '${rows.where((r) => r['kind'] == 'مهمة' && r['phase'] == p['id'] && r['status'] == 'مكتمل').length} / ${rows.where((r) => r['kind'] == 'مهمة' && r['phase'] == p['id']).length} مهمة مكتملة · المرحلة غير معتمدة'),
                 children: [
-              Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: SelectableText(p['description'])),
-              for (final r in (scope!['requirements'] as List)
-                  .where((r) => r['phase'] == p['id']))
-                ExpansionTile(
-                    title: Text(r['title']),
-                    subtitle:
-                        Text('${r['id']} · سطر المصدر ${r['sourceLine']}'),
-                    children: [
-                      Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: SelectableText(r['description'])),
-                      TextButton(
-                          onPressed: busy
-                              ? null
-                              : () {
-                                  final existing = rows
-                                      .where(
-                                          (x) => x['id'] == 'task:${r['id']}')
-                                      .firstOrNull;
-                                  _edit('مهمة', existing: existing);
-                                },
-                          child: const Text('فتح مهمة التنفيذ'))
-                    ])
-            ]))
+                  Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: SelectableText(p['description'])),
+                  for (final r in (scope!['requirements'] as List)
+                      .where((r) => r['phase'] == p['id']))
+                    ExpansionTile(
+                        title: Text(r['title']),
+                        subtitle:
+                            Text('${r['id']} · سطر المصدر ${r['sourceLine']}'),
+                        children: [
+                          Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: SelectableText(r['description'])),
+                          TextButton(
+                              onPressed: busy
+                                  ? null
+                                  : () {
+                                      final existing = rows
+                                          .where((x) =>
+                                              x['id'] == 'task:${r['id']}')
+                                          .firstOrNull;
+                                      _edit('مهمة', existing: existing);
+                                    },
+                              child: const Text('فتح مهمة التنفيذ'))
+                        ])
+                ]))
     ]);
   }
 
@@ -445,12 +458,17 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
     final today = DateTime.now().toIso8601String().substring(0, 10);
     return HorizonListView.children(
         children: dated
-            .map((r) => HorizonPanel(padding: EdgeInsets.zero, 
-                    child: HorizonListRow(leading: Icon(r['status'] != 'مكتمل' &&
-                          (r['due'] as String).compareTo(today) < 0
-                      ? Icons.warning_amber
-                      : Icons.event), title: Text(r['title']), subtitle: Text(
-                      '${r['start'] ?? 'بداية غير محددة'} ← ${r['due']} · ${r['status']}'), onTap: busy ? null : () => _edit(r['kind'], existing: r))))
+            .map((r) => HorizonPanel(
+                padding: EdgeInsets.zero,
+                child: HorizonListRow(
+                    leading: Icon(r['status'] != 'مكتمل' &&
+                            (r['due'] as String).compareTo(today) < 0
+                        ? Icons.warning_amber
+                        : Icons.event),
+                    title: Text(r['title']),
+                    subtitle: Text(
+                        '${r['start'] ?? 'بداية غير محددة'} ← ${r['due']} · ${r['status']}'),
+                    onTap: busy ? null : () => _edit(r['kind'], existing: r))))
             .toList());
   }
 
@@ -464,18 +482,24 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                 actions: [
                   IconButton(
                       tooltip: 'تحديث البيانات',
-                      onPressed: busy ? null : () async {
-                        await _load();
-                        if (!mounted) return;
-                        if (error == null) {
-                          message('تم تحديث سجلات القيادة من التخزين المحلي');
-                        } else {
-                          message('تعذر تحديث البيانات؛ السجلات الأصلية لم تُحذف');
-                        }
-                      },
+                      onPressed: busy
+                          ? null
+                          : () async {
+                              await _load();
+                              if (!mounted) return;
+                              if (error == null) {
+                                message(
+                                    'تم تحديث سجلات القيادة من التخزين المحلي');
+                              } else {
+                                message(
+                                    'تعذر تحديث البيانات؛ السجلات الأصلية لم تُحذف');
+                              }
+                            },
                       icon: const Icon(Icons.refresh)),
                   PopupMenuButton<String>(
-        constraints: const BoxConstraints(minWidth: 210, maxWidth: 350, maxHeight: 430), position: PopupMenuPosition.under, 
+                      constraints: const BoxConstraints(
+                          minWidth: 210, maxWidth: 350, maxHeight: 430),
+                      position: PopupMenuPosition.under,
                       enabled: state != null && !busy,
                       onSelected: (v) async {
                         switch (v) {
@@ -489,8 +513,10 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                             await _showVersions();
                             break;
                           case 'systemOrder':
-                            await Navigator.of(context).push(MaterialPageRoute<void>(
-                              builder: (_) => const OfficialSystemOrderScreen()));
+                            await Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                    builder: (_) =>
+                                        const OfficialSystemOrderScreen()));
                             break;
                           case 'legacy':
                             if (mounted) {
@@ -505,18 +531,28 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                       },
                       tooltip: 'إجراءات النسخ والنسخ الاحتياطي',
                       itemBuilder: (_) => [
-                        AcademyPremiumMenu.action<String>('export',
-                          'تصدير نسخة احتياطية', Icons.ios_share_outlined),
-                        AcademyPremiumMenu.action<String>('import',
-                          'معاينة واستعادة نسخة', Icons.settings_backup_restore_rounded),
-                        const PopupMenuDivider(),
-                        AcademyPremiumMenu.action<String>('systemOrder',
-                          'ترتيب أنظمة الأكاديمية', Icons.account_tree_outlined),
-                        AcademyPremiumMenu.action<String>('versions',
-                          'سجل التغييرات والاستعادة', Icons.history_rounded),
-                        AcademyPremiumMenu.action<String>('legacy',
-                          'سجل الأدلة والمقترحات السابق', Icons.fact_check_outlined),
-                      ])
+                            AcademyPremiumMenu.action<String>(
+                                'export',
+                                'تصدير نسخة احتياطية',
+                                Icons.ios_share_outlined),
+                            AcademyPremiumMenu.action<String>(
+                                'import',
+                                'معاينة واستعادة نسخة',
+                                Icons.settings_backup_restore_rounded),
+                            const PopupMenuDivider(),
+                            AcademyPremiumMenu.action<String>(
+                                'systemOrder',
+                                'ترتيب أنظمة الأكاديمية',
+                                Icons.account_tree_outlined),
+                            AcademyPremiumMenu.action<String>(
+                                'versions',
+                                'سجل التغييرات والاستعادة',
+                                Icons.history_rounded),
+                            AcademyPremiumMenu.action<String>(
+                                'legacy',
+                                'سجل الأدلة والمقترحات السابق',
+                                Icons.fact_check_outlined),
+                          ])
                 ],
                 bottom: const TabBar(isScrollable: true, tabs: [
                   Tab(text: 'المراحل والتوصيف'),
@@ -528,13 +564,15 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                   Tab(text: 'الخط الزمني')
                 ])),
             body: error != null
-                ? Center(child: Padding(
+                ? Center(
+                    child: Padding(
                     padding: const EdgeInsets.all(20),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 520),
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        Icon(Icons.error_outline_rounded, size: 44,
-                          color: Theme.of(context).colorScheme.error),
+                        Icon(Icons.error_outline_rounded,
+                            size: 44,
+                            color: Theme.of(context).colorScheme.error),
                         const SizedBox(height: 12),
                         SelectableText(error!, textAlign: TextAlign.center),
                         const SizedBox(height: 14),
@@ -576,11 +614,14 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                                         label: 'المرحلة',
                                         icon: Icons.layers_outlined,
                                         value: phase,
-                                        options: {0: 'كل المراحل',
+                                        options: {
+                                          0: 'كل المراحل',
                                           for (var i = 1; i <= 10; i++)
-                                            i: 'المرحلة $i'},
+                                            i: 'المرحلة $i'
+                                        },
                                         onChanged: (value) {
-                                          if (value != null) setState(() => phase = value);
+                                          if (value != null)
+                                            setState(() => phase = value);
                                         },
                                       ),
                                     ),
@@ -590,11 +631,16 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                                         label: 'الحالة',
                                         icon: Icons.fact_check_outlined,
                                         value: status,
-                                        options: {for (final value in
-                                          ['الكل', ...AcceptanceRecord.statuses])
-                                          value: value},
+                                        options: {
+                                          for (final value in [
+                                            'الكل',
+                                            ...AcceptanceRecord.statuses
+                                          ])
+                                            value: value
+                                        },
                                         onChanged: (value) {
-                                          if (value != null) setState(() => status = value);
+                                          if (value != null)
+                                            setState(() => status = value);
                                         },
                                       ),
                                     ),
@@ -604,11 +650,17 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                                         label: 'المصدر',
                                         icon: Icons.source_outlined,
                                         value: origin,
-                                        options: {for (final value in
-                                          ['الكل', 'متطلب أصلي', 'اقتراح هندسي'])
-                                          value: value},
+                                        options: {
+                                          for (final value in [
+                                            'الكل',
+                                            'متطلب أصلي',
+                                            'اقتراح هندسي'
+                                          ])
+                                            value: value
+                                        },
                                         onChanged: (value) {
-                                          if (value != null) setState(() => origin = value);
+                                          if (value != null)
+                                            setState(() => origin = value);
                                         },
                                       ),
                                     ),

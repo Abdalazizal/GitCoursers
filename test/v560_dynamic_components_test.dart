@@ -21,10 +21,18 @@ void main() {
   });
   test('scheduled cards respect time including overnight', () {
     final card = HomeDynamicCards.normalize([
-      {'id': 'dc_2', 'title': 'ليل', 'body': 'نص', 'kind': 'note',
-        'startHour': 22, 'endHour': 5},
+      {
+        'id': 'dc_2',
+        'title': 'ليل',
+        'body': 'نص',
+        'kind': 'note',
+        'startHour': 22,
+        'endHour': 5
+      },
     ]).single;
-    expect(HomeDynamicCards.visibleNow(card, DateTime(2026, 11, 19, 23)), isTrue);
-    expect(HomeDynamicCards.visibleNow(card, DateTime(2026, 11, 19, 12)), isFalse);
+    expect(
+        HomeDynamicCards.visibleNow(card, DateTime(2026, 11, 19, 23)), isTrue);
+    expect(
+        HomeDynamicCards.visibleNow(card, DateTime(2026, 11, 19, 12)), isFalse);
   });
 }

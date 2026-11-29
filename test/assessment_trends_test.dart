@@ -15,17 +15,29 @@ void main() {
   });
   test('supports per-subject trends and rejects invalid scores', () {
     final points = AssessmentTrends.timeline([
-      {'completedAt': '2026-11-12', 'bySubject': {'رياضيات': {'total': 2, 'correct': 1}}},
-      {'completedAt': '2026-11-13', 'bySubject': {'رياضيات': {'total': 0, 'correct': 0}}},
+      {
+        'completedAt': '2026-11-12',
+        'bySubject': {
+          'رياضيات': {'total': 2, 'correct': 1}
+        }
+      },
+      {
+        'completedAt': '2026-11-13',
+        'bySubject': {
+          'رياضيات': {'total': 0, 'correct': 0}
+        }
+      },
     ], subject: 'رياضيات');
     expect(points.length, 1);
     expect(AssessmentTrends.latestChange(points), isNull);
   });
   test('review priorities only include low self-reported scores', () {
-    expect(AssessmentTrends.reviewPriorities([
-      {'subject': 'رياضيات', 'percent': 40},
-      {'subject': 'علوم', 'percent': 70},
-      {'subject': 'لغة', 'percent': 60},
-    ]), ['رياضيات', 'لغة']);
+    expect(
+        AssessmentTrends.reviewPriorities([
+          {'subject': 'رياضيات', 'percent': 40},
+          {'subject': 'علوم', 'percent': 70},
+          {'subject': 'لغة', 'percent': 60},
+        ]),
+        ['رياضيات', 'لغة']);
   });
 }

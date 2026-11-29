@@ -12,7 +12,8 @@ void main() {
     expect(next[0]['date'], '2026-11-17');
     expect(next[1]['date'], '2026-11-11');
     expect(plan[0]['date'], '2026-11-10');
-    expect(() => HomeHub.rescheduleTask(plan, 'missing', DateTime(2026, 11, 17)),
+    expect(
+        () => HomeHub.rescheduleTask(plan, 'missing', DateTime(2026, 11, 17)),
         throwsA(isA<FormatException>()));
   });
 

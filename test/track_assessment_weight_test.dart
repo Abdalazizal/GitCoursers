@@ -13,7 +13,12 @@ void main() {
     {'id': 'l3', 'title': 'درس 3', 'level': 5, 'parentId': 't2'},
   ];
   final progress = [
-    {'id': 'l1', 'status': 2, 'updatedAt': '2026-11-10T08:00:00.000Z', 'completedAt': '2026-11-10T08:00:00.000Z'},
+    {
+      'id': 'l1',
+      'status': 2,
+      'updatedAt': '2026-11-10T08:00:00.000Z',
+      'completedAt': '2026-11-10T08:00:00.000Z'
+    },
   ];
   final assessments = <Map<String, dynamic>>[
     {'percent': 100, 'grading': 'objective_auto', 'trackId': 't1'},
@@ -31,25 +36,34 @@ void main() {
   test('track percentage weights 80% lessons and 20% linked assessments', () {
     // Lessons: 1 of 2 completed = 50%. Assessments linked to t1: (100 + 60) / 2 = 80%.
     // Weighted: 0.8 * 50 + 0.2 * 80 = 56.
-    final t1 = byTrack(ProgressTracking.summaries(nodes, progress, assessments: assessments), 'مسار أ');
+    final t1 = byTrack(
+        ProgressTracking.summaries(nodes, progress, assessments: assessments),
+        'مسار أ');
     expect(t1['lessonPercent'], 50);
     expect(t1['assessmentPercent'], 80);
     expect(t1['percent'], 56);
   });
 
-  test('a track with no linked assessments keeps the lesson percentage alone', () {
-    final rows = ProgressTracking.summaries(nodes, progress, assessments: assessments);
+  test('a track with no linked assessments keeps the lesson percentage alone',
+      () {
+    final rows =
+        ProgressTracking.summaries(nodes, progress, assessments: assessments);
     final t2 = byTrack(rows, 'مسار ب');
     expect(t2['assessmentPercent'], 0);
     expect(t2['percent'], 0);
 
-    final alone = byTrack(ProgressTracking.summaries(nodes, progress), 'مسار أ');
+    final alone =
+        byTrack(ProgressTracking.summaries(nodes, progress), 'مسار أ');
     expect(alone['assessmentPercent'], isNull);
     expect(alone['percent'], 50);
   });
 
-  test('a track with assessments but no lessons does not get a weighted percentage', () {
-    final t3 = byTrack(ProgressTracking.summaries(nodes, progress, assessments: assessments), 'مسار ج');
+  test(
+      'a track with assessments but no lessons does not get a weighted percentage',
+      () {
+    final t3 = byTrack(
+        ProgressTracking.summaries(nodes, progress, assessments: assessments),
+        'مسار ج');
     expect(t3['total'], 0);
     expect(t3['assessmentPercent'], 90);
     expect(t3['percent'], 0);
@@ -71,19 +85,32 @@ void main() {
   });
 
   test('self-reported and objective records store the chosen track id', () {
-    final question = {'id': 'q', 'prompt': 'سؤال', 'options': ['أ', 'ب', 'ج', 'د'], 'correctIndex': 0, 'subject': 'م'};
+    final question = {
+      'id': 'q',
+      'prompt': 'سؤال',
+      'options': ['أ', 'ب', 'ج', 'د'],
+      'correctIndex': 0,
+      'subject': 'م'
+    };
     final objective = ObjectiveQuiz.grade(
-      questions: [question], answers: [0], completedAt: DateTime(2026, 11, 16), trackId: 't1');
+        questions: [question],
+        answers: [0],
+        completedAt: DateTime(2026, 11, 16),
+        trackId: 't1');
     expect(objective['trackId'], 't1');
 
-    final recall = AssessmentEngine.result(
-      questions: [{'field0': 'س', 'field1': 'ج', 'field2': 'م'}],
-      recalled: [true], completedAt: DateTime(2026, 11, 16), trackId: 't2');
+    final recall = AssessmentEngine.result(questions: [
+      {'field0': 'س', 'field1': 'ج', 'field2': 'م'}
+    ], recalled: [
+      true
+    ], completedAt: DateTime(2026, 11, 16), trackId: 't2');
     expect(recall['trackId'], 't2');
 
-    final unlinked = AssessmentEngine.result(
-      questions: [{'field0': 'س', 'field1': 'ج', 'field2': 'م'}],
-      recalled: [true], completedAt: DateTime(2026, 11, 16));
+    final unlinked = AssessmentEngine.result(questions: [
+      {'field0': 'س', 'field1': 'ج', 'field2': 'م'}
+    ], recalled: [
+      true
+    ], completedAt: DateTime(2026, 11, 16));
     expect(unlinked['trackId'], '');
   });
 }

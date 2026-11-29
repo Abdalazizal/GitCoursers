@@ -29,12 +29,17 @@ class TextMatch {
     final n = a.length;
     final m = b.length;
     final d = List.generate(n + 1, (_) => List<int>.filled(m + 1, 0));
-    for (var i = 0; i <= n; i++) { d[i][0] = i; }
-    for (var j = 0; j <= m; j++) { d[0][j] = j; }
+    for (var i = 0; i <= n; i++) {
+      d[i][0] = i;
+    }
+    for (var j = 0; j <= m; j++) {
+      d[0][j] = j;
+    }
     for (var i = 1; i <= n; i++) {
       for (var j = 1; j <= m; j++) {
         final cost = a[i - 1] == b[j - 1] ? 0 : 1;
-        var v = min(min(d[i - 1][j] + 1, d[i][j - 1] + 1), d[i - 1][j - 1] + cost);
+        var v =
+            min(min(d[i - 1][j] + 1, d[i][j - 1] + 1), d[i - 1][j - 1] + cost);
         if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
           v = min(v, d[i - 2][j - 2] + 1);
         }
@@ -58,7 +63,9 @@ class TextMatch {
     final q = SectionRecords.normalized(query);
     if (q.isEmpty || t.contains(q)) return true;
     final words = t.split(' ');
-    return q.split(' ').every((token) => words.any((w) => tokenMatches(w, token)));
+    return q
+        .split(' ')
+        .every((token) => words.any((w) => tokenMatches(w, token)));
   }
 
   /// Spans of every exact, non-overlapping occurrence of [query] in [text], in order. Positions
@@ -104,11 +111,17 @@ class TextMatch {
       final tokens = q.split(' ');
       var i = 0;
       while (i < text.length) {
-        if (text[i].trim().isEmpty) { i++; continue; }
+        if (text[i].trim().isEmpty) {
+          i++;
+          continue;
+        }
         var end = i;
-        while (end < text.length && text[end].trim().isNotEmpty) { end++; }
+        while (end < text.length && text[end].trim().isNotEmpty) {
+          end++;
+        }
         final word = SectionRecords.normalized(text.substring(i, end));
-        if (tokens.any((t) => tokenMatches(word, t))) ranges.add((start: i, end: end));
+        if (tokens.any((t) => tokenMatches(word, t)))
+          ranges.add((start: i, end: end));
         i = end;
       }
     }
@@ -116,7 +129,8 @@ class TextMatch {
     final out = <({String text, bool hit})>[];
     var pos = 0;
     for (final r in ranges) {
-      if (r.start > pos) out.add((text: text.substring(pos, r.start), hit: false));
+      if (r.start > pos)
+        out.add((text: text.substring(pos, r.start), hit: false));
       out.add((text: text.substring(r.start, r.end), hit: true));
       pos = r.end;
     }

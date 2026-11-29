@@ -38,7 +38,8 @@ class DayPlanFocusReconciliation {
         continue;
       }
       final seconds = row['seconds'];
-      final ended = DateTime.tryParse(row['endedAt']?.toString() ?? '')?.toLocal();
+      final ended =
+          DateTime.tryParse(row['endedAt']?.toString() ?? '')?.toLocal();
       if (seconds is! int || seconds < 1 || seconds > 86400 || ended == null) {
         invalidSessions++;
         continue;
@@ -54,9 +55,10 @@ class DayPlanFocusReconciliation {
       }
       final segments = HomeFocus.intervals(row);
       final possibleStart = ended.subtract(Duration(seconds: seconds));
-      if (!hasIntervals && (possibleStart.year != ended.year ||
-          possibleStart.month != ended.month ||
-          possibleStart.day != ended.day)) {
+      if (!hasIntervals &&
+          (possibleStart.year != ended.year ||
+              possibleStart.month != ended.month ||
+              possibleStart.day != ended.day)) {
         // Focus history records an end and a total, not an uninterrupted
         // start/end interval. Pauses make proportional allocation unsafe.
         uncertainMidnightSessions++;
@@ -82,10 +84,16 @@ class DayPlanFocusReconciliation {
             allocated += overlapEnd.difference(overlapStart).inSeconds;
           }
         }
-        if (allocated == 0) { outOfDaySessions++; continue; }
+        if (allocated == 0) {
+          outOfDaySessions++;
+          continue;
+        }
         actual[taskId] = (actual[taskId] ?? 0) + allocated;
       } else {
-        if (endedDate != date) { outOfDaySessions++; continue; }
+        if (endedDate != date) {
+          outOfDaySessions++;
+          continue;
+        }
         actual[taskId] = (actual[taskId] ?? 0) + seconds;
       }
     }
@@ -103,8 +111,10 @@ class DayPlanFocusReconciliation {
       if (task['done'] == true) completed++;
       if (recorded == 0) withoutEvidence++;
       rows.add({
-        'id': id, 'title': task['title']?.toString() ?? '',
-        'plannedSeconds': planned, 'actualSeconds': recorded,
+        'id': id,
+        'title': task['title']?.toString() ?? '',
+        'plannedSeconds': planned,
+        'actualSeconds': recorded,
         'differenceSeconds': recorded - planned,
         'done': task['done'] == true,
         'hasFocusEvidence': recorded > 0,
@@ -112,8 +122,11 @@ class DayPlanFocusReconciliation {
       });
     }
     return {
-      'date': date, 'total': dayTasks.length, 'completed': completed,
-      'plannedSeconds': plannedSeconds, 'actualSeconds': actualSeconds,
+      'date': date,
+      'total': dayTasks.length,
+      'completed': completed,
+      'plannedSeconds': plannedSeconds,
+      'actualSeconds': actualSeconds,
       'differenceSeconds': actualSeconds - plannedSeconds,
       'withoutEvidence': withoutEvidence,
       'duplicateTaskIds': duplicates.length,

@@ -21,5 +21,6 @@ abstract final class DesignTokens {
 
   /// A transparent semantic pair for section-specific primary colors.
   static Color inkOn(Color background) => background.computeLuminance() > .40
-      ? const Color(0xFF111827) : Colors.white;
+      ? const Color(0xFF111827)
+      : Colors.white;
 }

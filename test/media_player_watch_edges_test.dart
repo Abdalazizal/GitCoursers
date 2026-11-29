@@ -22,7 +22,8 @@ void main() {
     expect(credit(after: 10001, elapsed: 10001), 0);
   });
 
-  test('speeds 0.5 and 2 are accepted; anything outside them earns nothing', () {
+  test('speeds 0.5 and 2 are accepted; anything outside them earns nothing',
+      () {
     expect(credit(after: 500, speed: 0.5), 1000);
     expect(credit(after: 2000, speed: 2), 1000);
     expect(credit(after: 500, speed: 0.49), 0);
@@ -50,7 +51,9 @@ void main() {
     expect(credit(after: 500, speed: 0.5), 1000);
   });
 
-  test('no movement, backward movement, a pause or zero elapsed time earns nothing', () {
+  test(
+      'no movement, backward movement, a pause or zero elapsed time earns nothing',
+      () {
     expect(credit(before: 500, after: 500), 0);
     expect(credit(before: 500, after: 100), 0);
     expect(credit(after: 1000, playing: false), 0);

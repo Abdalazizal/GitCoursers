@@ -8,7 +8,9 @@ void main() {
           ['id', 'type', 'title'],
           for (var i = 0; i < count; i++) ['n$i', 'lesson', 'درس $i'],
         ];
-    expect(AcademyCsvImport.fromRows(rows(AcademyCsvImport.maxRows)).nodes.length, 2000);
+    expect(
+        AcademyCsvImport.fromRows(rows(AcademyCsvImport.maxRows)).nodes.length,
+        2000);
     expect(() => AcademyCsvImport.fromRows(rows(AcademyCsvImport.maxRows + 1)),
         throwsFormatException);
   });
@@ -19,44 +21,61 @@ void main() {
   });
 
   test('an unclosed quote is refused as a CSV error', () {
-    expect(() => AcademyCsvImport.parseCsv('id,title\n"abc'), throwsFormatException);
+    expect(() => AcademyCsvImport.parseCsv('id,title\n"abc'),
+        throwsFormatException);
   });
 
-  test('a column mapped to an unknown field is reported as unused, not imported', () {
+  test(
+      'a column mapped to an unknown field is reported as unused, not imported',
+      () {
     final result = AcademyCsvImport.fromRows([
       ['code', 'kind', 'name', 'extra'],
       ['a', 'lesson', 'أ', 'x'],
-    ], mapping: {'code': 'id', 'kind': 'type', 'name': 'title', 'extra': 'color'});
+    ], mapping: {
+      'code': 'id',
+      'kind': 'type',
+      'name': 'title',
+      'extra': 'color'
+    });
     expect(result.nodes.length, 1);
     expect(result.nodes.first.containsKey('color'), isFalse);
     expect(result.warnings, ['عمود غير مستخدم: extra']);
   });
 
   test('headers and values are trimmed before matching', () {
-    final result = AcademyCsvImport.toNodes(' id , type , title \n a , lesson , A ');
+    final result =
+        AcademyCsvImport.toNodes(' id , type , title \n a , lesson , A ');
     expect(result.nodes.length, 1);
     expect(result.nodes.first['id'], 'a');
     expect(result.nodes.first['title'], 'A');
     expect(result.warnings, isEmpty);
   });
 
-  test('a short row without a title is skipped and the warning names its line', () {
+  test('a short row without a title is skipped and the warning names its line',
+      () {
     final result = AcademyCsvImport.toNodes('id,type,title\na,lesson');
     expect(result.nodes, isEmpty);
     expect(result.warnings, ['السطر 2: عنوان فارغ، تم تخطيه']);
   });
 
-  test('a blank parent cell means no parent; a missing parent is caught by validation', () {
-    final blank = AcademyCsvImport.toNodes('id,type,title,parentId\na,lesson,A,').nodes;
+  test(
+      'a blank parent cell means no parent; a missing parent is caught by validation',
+      () {
+    final blank =
+        AcademyCsvImport.toNodes('id,type,title,parentId\na,lesson,A,').nodes;
     expect(blank.first['parentId'], isNull);
 
-    final orphan = AcademyCsvImport.toNodes('id,type,title,parentId\nl1,lesson,A,ghost').nodes;
+    final orphan =
+        AcademyCsvImport.toNodes('id,type,title,parentId\nl1,lesson,A,ghost')
+            .nodes;
     expect(orphan.first['parentId'], 'ghost');
     final errors = AcademyCurriculum.validateNodes(orphan);
     expect(errors.any((e) => e.startsWith('ارتباط أب غير صالح: l1')), isTrue);
   });
 
-  test('durations: 1440 is kept, 1441 and 0 are skipped with their line numbers', () {
+  test(
+      'durations: 1440 is kept, 1441 and 0 are skipped with their line numbers',
+      () {
     final result = AcademyCsvImport.toNodes(
         'id,type,title,durationMinutes\na,lesson,A,1440\nb,lesson,B,1441\nc,lesson,C,0');
     expect(result.nodes.map((n) => n['id']).toList(), ['a']);

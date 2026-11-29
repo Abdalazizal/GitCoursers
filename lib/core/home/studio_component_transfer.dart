@@ -12,12 +12,13 @@ class StudioComponentTransfer {
       throw const FormatException('مكونات المصدر غير صالحة للنسخ.');
     }
     return (jsonDecode(jsonEncode(normalized)) as List)
-        .map((e) => Map<String, dynamic>.from(e as Map)).toList();
+        .map((e) => Map<String, dynamic>.from(e as Map))
+        .toList();
   }
 
   /// All or nothing. Never paste into locked cards or exceed image budgets.
-  static List<Map<String, dynamic>> append(Object? rawCards, String targetId,
-      Object? rawParts) {
+  static List<Map<String, dynamic>> append(
+      Object? rawCards, String targetId, Object? rawParts) {
     final cards = HomeDynamicCards.normalize(rawCards);
     final index = cards.indexWhere((e) => e['id'] == targetId);
     if (index < 0) throw const FormatException('البطاقة المستهدفة غير موجودة.');
@@ -29,18 +30,22 @@ class StudioComponentTransfer {
     }
     final parts = HomeDynamicCards.components(rawParts);
     if (parts.length != rawParts.length) {
-      throw const FormatException('بعض المكونات غير مدعومة؛ لم يتم لصق أي مكوّن.');
+      throw const FormatException(
+          'بعض المكونات غير مدعومة؛ لم يتم لصق أي مكوّن.');
     }
     final existing = HomeDynamicCards.components(cards[index]['components']);
     if (existing.length + parts.length > 24) {
       throw const FormatException('عدد مكونات البطاقة سيتجاوز الحد المسموح.');
     }
-    final imageCount = [...existing, ...parts]
-        .where((p) => p['type'] == 'image').length;
+    final imageCount =
+        [...existing, ...parts].where((p) => p['type'] == 'image').length;
     if (imageCount > StudioCardMedia.maxCardImages) {
       throw const FormatException('صورة واحدة كحد أقصى داخل البطاقة.');
     }
-    cards[index] = {...cards[index], 'components': [...existing, ...parts]};
+    cards[index] = {
+      ...cards[index],
+      'components': [...existing, ...parts]
+    };
     if (!StudioCardMedia.withinBudget(cards)) {
       throw const FormatException('إجمالي الصور سيجاوز السعة المحلية الآمنة.');
     }

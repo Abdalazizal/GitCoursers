@@ -34,7 +34,8 @@ class AcademyProgramDirectory {
     String enrollmentState = 'all',
     String sort = 'default',
   }) {
-    final terms = _normalized(query).split(' ').where((term) => term.isNotEmpty);
+    final terms =
+        _normalized(query).split(' ').where((term) => term.isNotEmpty);
     final rows = programs.where((row) {
       if (deliveryMode != 'all' && row['deliveryMode'] != deliveryMode) {
         return false;
@@ -44,18 +45,18 @@ class AcademyProgramDirectory {
         return false;
       }
       final haystack = _normalized([
-        row['title'], row['description'],
+        row['title'],
+        row['description'],
         AcademyProgram.deliveryModes[row['deliveryMode']],
       ].join(' '));
       return terms.every(haystack.contains);
     }).toList();
     if (sort == 'start') {
-      rows.sort((a, b) =>
-          (a['startDate']?.toString() ?? '').compareTo(
-              b['startDate']?.toString() ?? ''));
+      rows.sort((a, b) => (a['startDate']?.toString() ?? '')
+          .compareTo(b['startDate']?.toString() ?? ''));
     } else if (sort == 'title') {
-      rows.sort((a, b) => _normalized(a['title'])
-          .compareTo(_normalized(b['title'])));
+      rows.sort(
+          (a, b) => _normalized(a['title']).compareTo(_normalized(b['title'])));
     } else if (sort == 'seats') {
       int seats(Map<String, dynamic> row) =>
           row['remainingSeats'] is int ? row['remainingSeats'] as int : -1;
@@ -68,13 +69,17 @@ class AcademyProgramDirectory {
   /// Never makes privileged rows available to a student or teacher.
   static List<Map<String, dynamic>> visibleApplications(
     Iterable<Map<String, dynamic>> rows, {
-    String query = '', String status = 'all',
+    String query = '',
+    String status = 'all',
   }) {
-    final terms = _normalized(query).split(' ').where((term) => term.isNotEmpty);
+    final terms =
+        _normalized(query).split(' ').where((term) => term.isNotEmpty);
     return rows.where((row) {
       if (status != 'all' && row['status'] != status) return false;
       final text = _normalized([
-        row['studentUid'], row['requestedOn'], row['lastReason'],
+        row['studentUid'],
+        row['requestedOn'],
+        row['lastReason'],
         AcademyProgramAdmissions.statusLabel(row['status']?.toString()),
       ].join(' '));
       return terms.every(text.contains);
@@ -83,9 +88,10 @@ class AcademyProgramDirectory {
 
   /// Counts are deliberately scoped to the fetched pages, never a global KPI.
   static Map<String, int> loadedMetrics(List<Map<String, dynamic>> items) => {
-    'total': items.length,
-    'open': items.where((e) => e['enrollmentState'] == 'open').length,
-    'waitlist': items.where((e) => e['enrollmentState'] == 'waitlist').length,
-    'closed': items.where((e) => e['enrollmentState'] == 'closed').length,
-  };
+        'total': items.length,
+        'open': items.where((e) => e['enrollmentState'] == 'open').length,
+        'waitlist':
+            items.where((e) => e['enrollmentState'] == 'waitlist').length,
+        'closed': items.where((e) => e['enrollmentState'] == 'closed').length,
+      };
 }

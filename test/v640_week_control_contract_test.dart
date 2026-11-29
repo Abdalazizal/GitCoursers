@@ -4,7 +4,7 @@ import 'package:smart_horizons_academy/features/academy/academy_week_control_scr
 void main() {
   test('institutional weekly planner retains its course identity', () {
     const screen = AcademyWeekControlScreen(
-      courseId: 'course_1', courseTitle: 'المهارات الرقمية');
+        courseId: 'course_1', courseTitle: 'المهارات الرقمية');
     expect(screen.courseId, 'course_1');
     expect(screen.courseTitle, 'المهارات الرقمية');
   });

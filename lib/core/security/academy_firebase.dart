@@ -20,8 +20,12 @@ Future<void> initializeAcademyFirebase() async {
       throw StateError('يتطلب الاتصال المؤسسي إعداد تطبيق Firebase للويب.');
     }
     if (appId.isNotEmpty) {
-      await Firebase.initializeApp(options: FirebaseOptions(
-        apiKey: apiKey, appId: appId, messagingSenderId: senderId, projectId: projectId,
+      await Firebase.initializeApp(
+          options: FirebaseOptions(
+        apiKey: apiKey,
+        appId: appId,
+        messagingSenderId: senderId,
+        projectId: projectId,
         authDomain: authDomain.isEmpty ? null : authDomain,
         storageBucket: storageBucket.isEmpty ? null : storageBucket,
       ));
@@ -39,22 +43,25 @@ Future<void> initializeAcademyFirebase() async {
 Future<void>? _activation;
 
 Future<void> ensureAcademyAppCheck() => _activation ??= _activate().onError(
-  (Object error, StackTrace stack) {
-    _activation = null;
-    Error.throwWithStackTrace(error, stack);
-  },
-);
+      (Object error, StackTrace stack) {
+        _activation = null;
+        Error.throwWithStackTrace(error, stack);
+      },
+    );
 
 Future<void> _activate() async {
   const webKey = String.fromEnvironment('FIREBASE_APPCHECK_WEB_SITE_KEY');
   if (kIsWeb && webKey.isEmpty) {
-    throw StateError('يتطلب تشغيل الاختبارات على الويب إعداد مفتاح App Check الخاص بالمؤسسة.');
+    throw StateError(
+        'يتطلب تشغيل الاختبارات على الويب إعداد مفتاح App Check الخاص بالمؤسسة.');
   }
   if (!kIsWeb && defaultTargetPlatform != TargetPlatform.android) {
     throw UnsupportedError('تتوفر الاختبارات المؤسسية على Android والويب.');
   }
-  await FirebaseAppCheck.instance.activate(
-    androidProvider: AndroidProvider.playIntegrity,
-    webProvider: kIsWeb ? ReCaptchaV3Provider(webKey) : null,
-  ).timeout(const Duration(seconds: 15));
+  await FirebaseAppCheck.instance
+      .activate(
+        androidProvider: AndroidProvider.playIntegrity,
+        webProvider: kIsWeb ? ReCaptchaV3Provider(webKey) : null,
+      )
+      .timeout(const Duration(seconds: 15));
 }

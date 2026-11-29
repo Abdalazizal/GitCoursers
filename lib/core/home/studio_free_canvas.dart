@@ -14,7 +14,10 @@ class StudioFreeCanvas {
 
   static Map<String, dynamic> normalize(Object? raw) {
     final input = raw is Map ? raw : const {};
-    return {for (final device in devices.keys) device: _normalizeDevice(input[device], device)};
+    return {
+      for (final device in devices.keys)
+        device: _normalizeDevice(input[device], device)
+    };
   }
 
   static Map<String, dynamic> _normalizeDevice(Object? raw, String device) {
@@ -24,31 +27,52 @@ class StudioFreeCanvas {
     final tiles = <String, dynamic>{};
     for (final entry in original.entries) {
       if (tiles.length >= 128) break;
-      if (entry.key is! String || !RegExp(r'^dc_[0-9]{1,12}$').hasMatch(entry.key) || entry.value is! Map) continue;
+      if (entry.key is! String ||
+          !RegExp(r'^dc_[0-9]{1,12}$').hasMatch(entry.key) ||
+          entry.value is! Map) continue;
       final value = entry.value as Map;
       final x = _int(value['x'], -1, 0, columns - 1);
       final y = _int(value['y'], -1, 0, maxRows - 1);
       final w = _int(value['w'], -1, 1, columns);
       final h = _int(value['h'], -1, 2, 12);
-      if (x < 0 || y < 0 || w < 0 || h < 0 || x + w > columns || y + h > maxRows) continue;
+      if (x < 0 ||
+          y < 0 ||
+          w < 0 ||
+          h < 0 ||
+          x + w > columns ||
+          y + h > maxRows) continue;
       tiles[entry.key as String] = {'x': x, 'y': y, 'w': w, 'h': h};
     }
-    return <String, dynamic>{'enabled': input['enabled'] == true, 'tiles': tiles};
+    return <String, dynamic>{
+      'enabled': input['enabled'] == true,
+      'tiles': tiles
+    };
   }
 
   static bool enabled(Object? raw, String device) =>
       (normalize(raw)[device] as Map)['enabled'] == true;
 
   static bool _overlaps(Map<String, int> a, Map<String, int> b) =>
-      a['x']! < b['x']! + b['w']! && b['x']! < a['x']! + a['w']! &&
-      a['y']! < b['y']! + b['h']! && b['y']! < a['y']! + a['h']!;
+      a['x']! < b['x']! + b['w']! &&
+      b['x']! < a['x']! + a['w']! &&
+      a['y']! < b['y']! + b['h']! &&
+      b['y']! < a['y']! + a['h']!;
 
   static Map<String, int>? _rect(Object? raw, int cols) {
     if (raw is! Map) return null;
     final x = raw['x'], y = raw['y'], w = raw['w'], h = raw['h'];
-    if (x is! int || y is! int || w is! int || h is! int ||
-        x < 0 || y < 0 || w < 1 || h < 2 || w > cols || h > 12 ||
-        x + w > cols || y + h > maxRows) {
+    if (x is! int ||
+        y is! int ||
+        w is! int ||
+        h is! int ||
+        x < 0 ||
+        y < 0 ||
+        w < 1 ||
+        h < 2 ||
+        w > cols ||
+        h > 12 ||
+        x + w > cols ||
+        y + h > maxRows) {
       return null;
     }
     return {'x': x, 'y': y, 'w': w, 'h': h};
@@ -81,7 +105,8 @@ class StudioFreeCanvas {
       final id = card['id'];
       if (id is! String || occupied.containsKey(id)) continue;
       final rect = _rect(stored[id], cols);
-      if (rect != null && !occupied.values.any((other) => _overlaps(rect, other))) {
+      if (rect != null &&
+          !occupied.values.any((other) => _overlaps(rect, other))) {
         occupied[id] = rect;
       } else {
         pending.add(card);
@@ -93,7 +118,8 @@ class StudioFreeCanvas {
       final w = _defaultWidth(Map<String, dynamic>.from(card), device, cols);
       final desiredHeight = card['${device}MinHeight'] ?? card['minHeight'];
       final h = desiredHeight is num
-          ? (desiredHeight / rowPixels).ceil().clamp(2, 12).toInt() : 2;
+          ? (desiredHeight / rowPixels).ceil().clamp(2, 12).toInt()
+          : 2;
       bool placed = false;
       for (var y = 0; y <= maxRows - h && !placed; y++) {
         for (var x = 0; x <= cols - w; x++) {
@@ -120,8 +146,9 @@ class StudioFreeCanvas {
 
   /// Atomic move/resize. A rejected action returns a map equal to the input.
   /// Locked cards cannot be moved OR resized; no other card may be displaced.
-  static Map<String, dynamic> change(Object? raw, Object? cards, String device,
-      String id, {int dx = 0, int dy = 0, int dw = 0, int dh = 0}) {
+  static Map<String, dynamic> change(
+      Object? raw, Object? cards, String device, String id,
+      {int dx = 0, int dy = 0, int dw = 0, int dh = 0}) {
     final next = normalize(raw);
     if (!devices.containsKey(device)) return next;
     final entries = cards is List ? cards.whereType<Map>().toList() : <Map>[];
@@ -131,16 +158,23 @@ class StudioFreeCanvas {
     final before = positions[id];
     if (before == null) return next;
     final cols = columns(device);
-    final candidate = {'x': before['x']! + dx, 'y': before['y']! + dy,
-      'w': before['w']! + dw, 'h': before['h']! + dh};
-    if (_rect(candidate, cols) == null || positions.entries.any((entry) =>
-        entry.key != id && _overlaps(candidate, entry.value))) {
+    final candidate = {
+      'x': before['x']! + dx,
+      'y': before['y']! + dy,
+      'w': before['w']! + dw,
+      'h': before['h']! + dh
+    };
+    if (_rect(candidate, cols) == null ||
+        positions.entries.any(
+            (entry) => entry.key != id && _overlaps(candidate, entry.value))) {
       return next;
     }
     positions[id] = candidate;
     final view = Map<String, dynamic>.from(next[device] as Map);
-    view['tiles'] = <String, dynamic>{for (final item in positions.entries)
-      item.key: Map<String, int>.from(item.value)};
+    view['tiles'] = <String, dynamic>{
+      for (final item in positions.entries)
+        item.key: Map<String, int>.from(item.value)
+    };
     next[device] = view;
     return next;
   }
@@ -151,8 +185,8 @@ class StudioFreeCanvas {
       {int dx = 0, int dy = 0, int dw = 0, int dh = 0}) {
     if (dx == 0 && dy == 0 && dw == 0 && dh == 0) return false;
     final before = normalize(raw);
-    final after = change(raw, cards, device, id,
-      dx: dx, dy: dy, dw: dw, dh: dh);
+    final after =
+        change(raw, cards, device, id, dx: dx, dy: dy, dw: dw, dh: dh);
     final left = (before[device] as Map?)?['tiles'];
     final right = (after[device] as Map?)?['tiles'];
     if (left is! Map || right is! Map) return false;
@@ -170,8 +204,10 @@ class StudioFreeCanvas {
   static Map<String, dynamic> reset(Object? raw, String device) {
     final next = normalize(raw);
     if (!devices.containsKey(device)) return next;
-    next[device] = {'enabled': (next[device] as Map)['enabled'] == true,
-      'tiles': <String, dynamic>{}};
+    next[device] = {
+      'enabled': (next[device] as Map)['enabled'] == true,
+      'tiles': <String, dynamic>{}
+    };
     return next;
   }
 }

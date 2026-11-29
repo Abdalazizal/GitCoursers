@@ -13,7 +13,8 @@ class AcademySnowScope extends StatelessWidget {
     if (parent.extension<InstitutionVisualTheme>()?.mode != 'snow') {
       return Builder(builder: builder);
     }
-    return Theme(data: AcademyProgramVisualIdentity.theme(parent),
-      child: Builder(builder: builder));
+    return Theme(
+        data: AcademyProgramVisualIdentity.theme(parent),
+        child: Builder(builder: builder));
   }
 }

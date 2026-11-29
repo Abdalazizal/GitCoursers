@@ -27,7 +27,8 @@ class AcademyProgramAdmissions {
 
   /// A course record may be verified only for an admitted programme applicant.
   /// The server independently checks the cohort, access grant and audit.
-  static bool canCheckAcademicRegistration(String? status) => status == 'admitted';
+  static bool canCheckAcademicRegistration(String? status) =>
+      status == 'admitted';
 
   static const cohortRequestLabels = <String, String>{
     'pending': 'بانتظار مراجعة القسم',
@@ -43,11 +44,11 @@ class AcademyProgramAdmissions {
     'retired': 'أُلغي التسجيل بالقسم',
   };
 
-  static bool canRequestCohort(String? admissionStatus,
-          String? requestStatus) =>
+  static bool canRequestCohort(
+          String? admissionStatus, String? requestStatus) =>
       admissionStatus == 'admitted' &&
       (requestStatus == null ||
-        const {'cancelled', 'declined'}.contains(requestStatus));
+          const {'cancelled', 'declined'}.contains(requestStatus));
 
   static List<Map<String, dynamic>> requestableCohorts(dynamic raw) {
     if (raw is! List) {
@@ -61,9 +62,12 @@ class AcademyProgramAdmissions {
       final row = Map<String, dynamic>.from(value);
       if (row['id'] is! String ||
           !RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(row['id'] as String) ||
-          row['title'] is! String || (row['title'] as String).trim().isEmpty ||
-          row['cohortRevision'] is! int || (row['cohortRevision'] as int) < 1 ||
-          row['remainingSeats'] is! int || (row['remainingSeats'] as int) < 0 ||
+          row['title'] is! String ||
+          (row['title'] as String).trim().isEmpty ||
+          row['cohortRevision'] is! int ||
+          (row['cohortRevision'] as int) < 1 ||
+          row['remainingSeats'] is! int ||
+          (row['remainingSeats'] as int) < 0 ||
           row['provenance'] != 'approved_internal_department_cohort' ||
           !seen.add(row['id'] as String)) {
         throw const FormatException('Unverified cohort request option');
@@ -90,8 +94,10 @@ class AcademyProgramAdmissions {
       final revision = row['cohortRevision'];
       if (id is! String ||
           !RegExp(r'^[A-Za-z0-9_-]{1,120}$').hasMatch(id) ||
-          title is! String || title.trim().isEmpty ||
-          revision is! int || revision < 1 ||
+          title is! String ||
+          title.trim().isEmpty ||
+          revision is! int ||
+          revision < 1 ||
           row['provenance'] != 'approved_internal_department_enrollment' ||
           !seen.add(id)) {
         throw const FormatException('Unverified cohort option');
@@ -103,8 +109,8 @@ class AcademyProgramAdmissions {
 
   /// UI convenience only; the server re-checks identity and capacity.
   static bool canPromote(Map<String, dynamic>? candidate, int seats) =>
-      candidate != null && seats > 0 &&
+      candidate != null &&
+      seats > 0 &&
       candidate['studentUid'] is String &&
       candidate['expectedRevision'] is int;
-
 }

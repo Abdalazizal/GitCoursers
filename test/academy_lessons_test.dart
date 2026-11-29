@@ -2,37 +2,81 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/core/academy/academy_curriculum.dart';
 import 'package:smart_horizons_academy/core/academy/academy_lessons.dart';
 
-Map<String, dynamic> mk(String id, String type, String title, {
-  String? parentId, int minutes = 30, String status = 'draft',
-  String body = '', String outcome = '', Map<String, dynamic> extra = const {}}) {
-  final base = AcademyCurriculum.create(id: id, type: type, title: title, parentId: parentId,
-      body: body, outcome: outcome, durationMinutes: minutes, now: DateTime.utc(2026, 11, 1));
+Map<String, dynamic> mk(String id, String type, String title,
+    {String? parentId,
+    int minutes = 30,
+    String status = 'draft',
+    String body = '',
+    String outcome = '',
+    Map<String, dynamic> extra = const {}}) {
+  final base = AcademyCurriculum.create(
+      id: id,
+      type: type,
+      title: title,
+      parentId: parentId,
+      body: body,
+      outcome: outcome,
+      durationMinutes: minutes,
+      now: DateTime.utc(2026, 11, 1));
   return {...base, 'status': status, ...extra};
 }
 
 void main() {
-  test('activities keep trimmed non-empty lines, drop long ones, and stop at ten', () {
-    expect(AcademyLessons.cleanActivities(['  شرح  ', '', 'x' * 121, 5, 'تمرين']), ['شرح', 'تمرين']);
+  test(
+      'activities keep trimmed non-empty lines, drop long ones, and stop at ten',
+      () {
+    expect(
+        AcademyLessons.cleanActivities(['  شرح  ', '', 'x' * 121, 5, 'تمرين']),
+        ['شرح', 'تمرين']);
     final many = [for (var i = 0; i < 12; i++) 'نشاط $i'];
     expect(AcademyLessons.cleanActivities(many).length, 10);
     expect(AcademyLessons.cleanActivities('not a list'), isEmpty);
   });
 
-  test('each invalid lesson field is reported once, and other types are ignored', () {
-    expect(AcademyLessons.fieldIssues(mk('L', 'lesson', 'درس', extra: {'activities': List.filled(11, 'ن')})).length, 1);
-    expect(AcademyLessons.fieldIssues(mk('L', 'lesson', 'درس', extra: {'teacherInstructions': 'x' * 2001})).length, 1);
-    expect(AcademyLessons.fieldIssues(mk('L', 'lesson', 'درس', extra: {'masteryPercent': 0})).length, 1);
-    expect(AcademyLessons.fieldIssues(mk('L', 'lesson', 'درس', extra: {'masteryPercent': 101})).length, 1);
-    expect(AcademyLessons.fieldIssues(mk('L', 'lesson', 'درس', extra: {'masteryPercent': '50'})).length, 1);
-    expect(AcademyLessons.fieldIssues(mk('L', 'lesson', 'درس', extra: {'contentVersion': 0})).length, 1);
-    expect(AcademyLessons.fieldIssues(mk('L', 'lesson', 'درس', extra: {'masteryPercent': 50})), isEmpty);
-    expect(AcademyLessons.fieldIssues(mk('F', 'field', 'مجال', extra: {'masteryPercent': 999})), isEmpty);
+  test(
+      'each invalid lesson field is reported once, and other types are ignored',
+      () {
+    expect(
+        AcademyLessons.fieldIssues(mk('L', 'lesson', 'درس',
+            extra: {'activities': List.filled(11, 'ن')})).length,
+        1);
+    expect(
+        AcademyLessons.fieldIssues(mk('L', 'lesson', 'درس',
+            extra: {'teacherInstructions': 'x' * 2001})).length,
+        1);
+    expect(
+        AcademyLessons.fieldIssues(
+            mk('L', 'lesson', 'درس', extra: {'masteryPercent': 0})).length,
+        1);
+    expect(
+        AcademyLessons.fieldIssues(
+            mk('L', 'lesson', 'درس', extra: {'masteryPercent': 101})).length,
+        1);
+    expect(
+        AcademyLessons.fieldIssues(
+            mk('L', 'lesson', 'درس', extra: {'masteryPercent': '50'})).length,
+        1);
+    expect(
+        AcademyLessons.fieldIssues(
+            mk('L', 'lesson', 'درس', extra: {'contentVersion': 0})).length,
+        1);
+    expect(
+        AcademyLessons.fieldIssues(
+            mk('L', 'lesson', 'درس', extra: {'masteryPercent': 50})),
+        isEmpty);
+    expect(
+        AcademyLessons.fieldIssues(
+            mk('F', 'field', 'مجال', extra: {'masteryPercent': 999})),
+        isEmpty);
   });
 
   test('a lesson needs a mastery mark before publishing', () {
     expect(AcademyLessons.publishIssues(mk('L', 'lesson', 'درس')),
         ['حدد علامة الإتقان للدرس (1–100) قبل النشر']);
-    expect(AcademyLessons.publishIssues(mk('L', 'lesson', 'درس', extra: {'masteryPercent': 80})), isEmpty);
+    expect(
+        AcademyLessons.publishIssues(
+            mk('L', 'lesson', 'درس', extra: {'masteryPercent': 80})),
+        isEmpty);
     expect(AcademyLessons.publishIssues(mk('F', 'field', 'مجال')), isEmpty);
   });
 
@@ -41,8 +85,10 @@ void main() {
     expect(AcademyLessons.stampVersion(null, next)['contentVersion'], 1);
   });
 
-  test('the content version rises only when learner-facing content changes', () {
-    final old = mk('L', 'lesson', 'درس', body: 'أ', extra: {'contentVersion': 3});
+  test('the content version rises only when learner-facing content changes',
+      () {
+    final old =
+        mk('L', 'lesson', 'درس', body: 'أ', extra: {'contentVersion': 3});
     final edited = {...old, 'body': 'ب'};
     expect(AcademyLessons.stampVersion(old, edited)['contentVersion'], 4);
     final unchanged = {...old};
@@ -53,7 +99,9 @@ void main() {
 
   test('a non-lesson node passes through the version stamp untouched', () {
     final field = mk('F', 'field', 'مجال');
-    expect(AcademyLessons.stampVersion(null, field).containsKey('contentVersion'), isFalse);
+    expect(
+        AcademyLessons.stampVersion(null, field).containsKey('contentVersion'),
+        isFalse);
   });
 
   test('the sector of a node is its top-most field ancestor', () {
@@ -63,7 +111,8 @@ void main() {
         mk('T', 'track', 'مسار', parentId: 'F'),
         mk('L', 'lesson', 'درس', parentId: 'T'),
         mk('X', 'lesson', 'درس منفرد'),
-      ]) n['id'] as String: n,
+      ])
+        n['id'] as String: n,
     };
     expect(AcademyLessons.fieldOf('L', byId), 'F');
     expect(AcademyLessons.fieldOf('T', byId), 'F');
@@ -86,15 +135,28 @@ void main() {
     final nodes = [
       mk('F1', 'field', 'شبكات', status: 'published'),
       mk('F2', 'field', 'أمن', status: 'published'),
-      mk('L1', 'lesson', 'درس قصير', parentId: 'F1', minutes: 10, status: 'published'),
-      mk('L2', 'lesson', 'درس طويل', parentId: 'F2', minutes: 50, status: 'published'),
-      mk('L3', 'lesson', 'درس في شبكات طويل', parentId: 'F1', minutes: 50, status: 'published'),
+      mk('L1', 'lesson', 'درس قصير',
+          parentId: 'F1', minutes: 10, status: 'published'),
+      mk('L2', 'lesson', 'درس طويل',
+          parentId: 'F2', minutes: 50, status: 'published'),
+      mk('L3', 'lesson', 'درس في شبكات طويل',
+          parentId: 'F1', minutes: 50, status: 'published'),
     ];
-    Set<String> ids(List<Map<String, dynamic>> rows) => rows.map((n) => n['id'] as String).toSet();
-    expect(ids(AcademyCurriculum.filter(nodes, editor: true, fieldId: 'F1')), {'F1', 'L1', 'L3'});
-    expect(ids(AcademyCurriculum.filter(nodes, editor: true, duration: 'short')), {'L1'});
-    expect(ids(AcademyCurriculum.filter(nodes, editor: true, fieldId: 'F1', duration: 'long')), {'L3'});
+    Set<String> ids(List<Map<String, dynamic>> rows) =>
+        rows.map((n) => n['id'] as String).toSet();
+    expect(ids(AcademyCurriculum.filter(nodes, editor: true, fieldId: 'F1')),
+        {'F1', 'L1', 'L3'});
+    expect(
+        ids(AcademyCurriculum.filter(nodes, editor: true, duration: 'short')),
+        {'L1'});
+    expect(
+        ids(AcademyCurriculum.filter(nodes,
+            editor: true, fieldId: 'F1', duration: 'long')),
+        {'L3'});
     // F2 is its own sector and lasts 30 minutes (medium); L2 lasts 50, so it is excluded.
-    expect(ids(AcademyCurriculum.filter(nodes, editor: true, fieldId: 'F2', duration: 'medium')), {'F2'});
+    expect(
+        ids(AcademyCurriculum.filter(nodes,
+            editor: true, fieldId: 'F2', duration: 'medium')),
+        {'F2'});
   });
 }

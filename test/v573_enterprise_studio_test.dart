@@ -9,25 +9,37 @@ import 'package:smart_horizons_academy/core/home/studio_bulk_policy.dart';
 import 'package:smart_horizons_academy/core/home/studio_requirement_audit.dart';
 import 'package:smart_horizons_academy/features/home/widgets/studio_component_layout_view.dart';
 
-Map<String, dynamic> card(int n, {bool locked = false, String group = 'study'}) => {
-  'id': 'dc_$n', 'title': 'بطاقة $n', 'body': 'بيانات محلية',
-  'kind': 'note', 'locked': locked, 'group': group,
-  'components': [
-    {'type': 'heading', 'content': 'التقدم', 'gridSpan': 2},
-    {'type': 'metric', 'content': '73', 'gridSpan': 1},
-    {'type': 'text', 'content': 'شرح', 'gridSpan': 3, 'visible': false},
-  ], 'componentLayout': 'threeColumns',
-};
+Map<String, dynamic> card(int n,
+        {bool locked = false, String group = 'study'}) =>
+    {
+      'id': 'dc_$n',
+      'title': 'بطاقة $n',
+      'body': 'بيانات محلية',
+      'kind': 'note',
+      'locked': locked,
+      'group': group,
+      'components': [
+        {'type': 'heading', 'content': 'التقدم', 'gridSpan': 2},
+        {'type': 'metric', 'content': '73', 'gridSpan': 1},
+        {'type': 'text', 'content': 'شرح', 'gridSpan': 3, 'visible': false},
+      ],
+      'componentLayout': 'threeColumns',
+    };
 
 void main() {
-  test('component layout normalizes invalid fields without losing legacy cards', () {
-    final result = HomeDynamicCards.normalize([card(1), {
-      ...card(2), 'componentLayout': 'unknown',
-      'components': [
-        {'type': 'text', 'content': 'قديم'},
-        {'type': 'metric', 'content': '12', 'gridSpan': 99},
-      ],
-    }]);
+  test('component layout normalizes invalid fields without losing legacy cards',
+      () {
+    final result = HomeDynamicCards.normalize([
+      card(1),
+      {
+        ...card(2),
+        'componentLayout': 'unknown',
+        'components': [
+          {'type': 'text', 'content': 'قديم'},
+          {'type': 'metric', 'content': '12', 'gridSpan': 99},
+        ],
+      }
+    ]);
     expect(result.length, 2);
     expect(result[0]['componentLayout'], 'threeColumns');
     expect(result[1]['componentLayout'], 'vertical');
@@ -47,7 +59,11 @@ void main() {
     expect(StudioComponentLayout.rows(parts, 1).length, 2);
     expect(StudioComponentLayout.rows(parts, 8).length, 1);
     expect(StudioComponentLayout.rows([], 3), isEmpty);
-    expect(StudioComponentLayout.rows([{'visible': false}], 2), isEmpty);
+    expect(
+        StudioComponentLayout.rows([
+          {'visible': false}
+        ], 2),
+        isEmpty);
   });
 
   test('responsive boundaries never build narrow columns', () {
@@ -59,12 +75,17 @@ void main() {
     expect(StudioComponentLayout.columns('threeColumns', double.infinity), 1);
   });
 
-  testWidgets('component view renders visible items and collapses on phone', (tester) async {
+  testWidgets('component view renders visible items and collapses on phone',
+      (tester) async {
     final parts = HomeDynamicCards.components(card(1)['components']);
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body:
-      SizedBox(width: 320, child: StudioComponentLayoutView(
-        components: parts, mode: 'threeColumns',
-        builder: (part) => Text(part['content'] as String))))));
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: SizedBox(
+                width: 320,
+                child: StudioComponentLayoutView(
+                    components: parts,
+                    mode: 'threeColumns',
+                    builder: (part) => Text(part['content'] as String))))));
     expect(find.text('التقدم'), findsOneWidget);
     expect(find.text('73'), findsOneWidget);
     expect(find.text('شرح'), findsNothing);
@@ -80,38 +101,63 @@ void main() {
     expect(jsonDecode(exported)['version'], 2);
     final decoded = StudioDesignTransfer.decode(exported);
     final next = StudioDesignTransfer.apply(
-      HomeHub.normalizeSettings({'dailyGoalSeconds': 3600}), decoded,
-      mode: 'replace');
+        HomeHub.normalizeSettings({'dailyGoalSeconds': 3600}), decoded,
+        mode: 'replace');
     final restored = (next['dynamicCards'] as List).single as Map;
     expect(restored['componentLayout'], 'threeColumns');
     expect((restored['components'] as List).last['visible'], false);
-    expect((next['dailyGoalSeconds'] as int), 3600); // study data never overwritten
-    expect(StudioDesignTransfer.decode(StudioDesignTransfer.encode(next))['dynamicCards'], isA<List>());
+    expect((next['dailyGoalSeconds'] as int),
+        3600); // study data never overwritten
+    expect(
+        StudioDesignTransfer.decode(
+            StudioDesignTransfer.encode(next))['dynamicCards'],
+        isA<List>());
   });
 
   test('V2 checksum detects corruption without pretending authenticity', () {
-    final baseline = HomeHub.normalizeSettings({'dynamicCards': [card(1)]});
+    final baseline = HomeHub.normalizeSettings({
+      'dynamicCards': [card(1)]
+    });
     final envelope = jsonDecode(StudioDesignTransfer.encode(baseline)) as Map;
     (envelope['settings'] as Map)['dynamicCards'] = [card(2)];
-    expect(() => StudioDesignTransfer.decode(jsonEncode(envelope)), throwsFormatException);
+    expect(() => StudioDesignTransfer.decode(jsonEncode(envelope)),
+        throwsFormatException);
   });
 
   test('V1 legacy format supported but restricted to design allowlist', () {
-    final old = jsonEncode({'format': StudioDesignTransfer.format,
-      'version': 1, 'settings': {'dynamicCards': [card(1)]}});
+    final old = jsonEncode({
+      'format': StudioDesignTransfer.format,
+      'version': 1,
+      'settings': {
+        'dynamicCards': [card(1)]
+      }
+    });
     final decoded = StudioDesignTransfer.decode(old);
     expect((decoded['dynamicCards'] as List).length, 1);
-    final poisoned = jsonEncode({'format': StudioDesignTransfer.format,
-      'version': 1, 'settings': {'academic_results': [{'grade': 0}]}});
+    final poisoned = jsonEncode({
+      'format': StudioDesignTransfer.format,
+      'version': 1,
+      'settings': {
+        'academic_results': [
+          {'grade': 0}
+        ]
+      }
+    });
     expect(() => StudioDesignTransfer.decode(poisoned), throwsFormatException);
   });
 
-  test('append is atomic: independent IDs, protected legacy design, no study changes', () {
+  test(
+      'append is atomic: independent IDs, protected legacy design, no study changes',
+      () {
     final current = HomeHub.normalizeSettings({
-      'dailyGoalSeconds': 4200, 'dynamicCards': [card(1, locked: true)],
+      'dailyGoalSeconds': 4200,
+      'dynamicCards': [card(1, locked: true)],
     });
-    final source = HomeHub.normalizeSettings({'dynamicCards': [card(1), card(2)]});
-    final copy = StudioDesignTransfer.decode(StudioDesignTransfer.encode(source));
+    final source = HomeHub.normalizeSettings({
+      'dynamicCards': [card(1), card(2)]
+    });
+    final copy =
+        StudioDesignTransfer.decode(StudioDesignTransfer.encode(source));
     final appended = StudioDesignTransfer.apply(current, copy, mode: 'append');
     final cards = appended['dynamicCards'] as List;
     expect(cards.length, 3);
@@ -125,46 +171,77 @@ void main() {
   test('append does not reuse deleted card ID retained by canvas', () {
     final current = HomeHub.normalizeSettings({
       'dynamicCards': [card(1)],
-      'studioCanvasLayouts': {'phone': {'enabled': true, 'tiles': {
-        'dc_2': {'x': 0, 'y': 10, 'w': 4, 'h': 2},
-      }}},
+      'studioCanvasLayouts': {
+        'phone': {
+          'enabled': true,
+          'tiles': {
+            'dc_2': {'x': 0, 'y': 10, 'w': 4, 'h': 2},
+          }
+        }
+      },
     });
-    final updated = StudioDesignTransfer.apply(current,
-      {'dynamicCards': [card(1)]}, mode: 'append');
+    final updated = StudioDesignTransfer.apply(
+        current,
+        {
+          'dynamicCards': [card(1)]
+        },
+        mode: 'append');
     final cards = updated['dynamicCards'] as List;
     expect(cards.last['id'], 'dc_3');
-    expect((((updated['studioCanvasLayouts'] as Map)['phone'] as Map)['tiles'] as Map)
-      .containsKey('dc_2'), true);
+    expect(
+        (((updated['studioCanvasLayouts'] as Map)['phone'] as Map)['tiles']
+                as Map)
+            .containsKey('dc_2'),
+        true);
   });
 
   test('append rejects overflow without editing caller state', () {
     final current = HomeHub.normalizeSettings({
       'dynamicCards': [for (var i = 1; i <= 128; i++) card(i)],
     });
-    final extra = {'dynamicCards': [card(1)]};
+    final extra = {
+      'dynamicCards': [card(1)]
+    };
     expect(() => StudioDesignTransfer.apply(current, extra, mode: 'append'),
-      throwsFormatException);
+        throwsFormatException);
     expect((current['dynamicCards'] as List).length, 128);
   });
 
-  test('corrupted imports fail closed: duplicate IDs, unknown components, invalid dates', () {
-    String legacy(Object cards) => jsonEncode({'format': StudioDesignTransfer.format,
-      'version': 1, 'settings': {'dynamicCards': cards}});
+  test(
+      'corrupted imports fail closed: duplicate IDs, unknown components, invalid dates',
+      () {
+    String legacy(Object cards) => jsonEncode({
+          'format': StudioDesignTransfer.format,
+          'version': 1,
+          'settings': {'dynamicCards': cards}
+        });
     expect(() => StudioDesignTransfer.decode(legacy([card(1), card(1)])),
-      throwsFormatException);
-    expect(() => StudioDesignTransfer.decode(legacy([{
-      ...card(1), 'components': [{'type': 'unsafe_script', 'content': 'x'}]
-    }])), throwsFormatException);
-    expect(() => StudioDesignTransfer.decode(legacy([{
-      ...card(1), 'firstDate': 'not-a-date'
-    }])), throwsFormatException);
+        throwsFormatException);
+    expect(
+        () => StudioDesignTransfer.decode(legacy([
+              {
+                ...card(1),
+                'components': [
+                  {'type': 'unsafe_script', 'content': 'x'}
+                ]
+              }
+            ])),
+        throwsFormatException);
+    expect(
+        () => StudioDesignTransfer.decode(legacy([
+              {...card(1), 'firstDate': 'not-a-date'}
+            ])),
+        throwsFormatException);
   });
 
   test('bulk policy preview protects locks, sections and user content', () {
     final original = HomeDynamicCards.normalize([
-      card(1, locked: true), card(2), card(3, group: 'other'),
+      card(1, locked: true),
+      card(2),
+      card(3, group: 'other'),
     ]);
-    final plan = StudioBulkPolicy.prepare(original, 'studyFocus', group: 'study');
+    final plan =
+        StudioBulkPolicy.prepare(original, 'studyFocus', group: 'study');
     expect(plan.eligible, 1);
     expect(plan.lockedSkipped, 1);
     expect(plan.changed, 1);
@@ -183,16 +260,19 @@ void main() {
       expect(second.changed, 0, reason: operation);
     }
     expect(() => StudioBulkPolicy.prepare([], 'deleteEverything'),
-      throwsFormatException);
+        throwsFormatException);
   });
 
   test('requirements index remains unapproved with auditable scope', () {
     final snapshot = StudioRequirementAudit.snapshot(cards: 1, groups: 1);
     expect(snapshot['workingVersion'], matches(RegExp(r'^V5\.\d+$')));
-    expect((snapshot['requirements'] as List).length, StudioRequirementAudit.requirements.length);
+    expect((snapshot['requirements'] as List).length,
+        StudioRequirementAudit.requirements.length);
     expect(snapshot['flutterAnalyzePassed'], false);
     expect(snapshot['productionApproved'], false);
-    expect((snapshot['requirements'] as List)
-      .every((row) => row['approved'] == false), true);
+    expect(
+        (snapshot['requirements'] as List)
+            .every((row) => row['approved'] == false),
+        true);
   });
 }

@@ -13,9 +13,13 @@ class NotificationPolicy {
 
   /// Postpone a quiet-hours alert to the end of quiet hours; never notify after
   /// the study session starts. Returns null if the alert cannot be delivered.
-  static DateTime? studyAlert(Map<String, dynamic> session, DateTime now, {
-    required bool enabled, required int minutesBefore,
-    required int quietStart, required int quietEnd,
+  static DateTime? studyAlert(
+    Map<String, dynamic> session,
+    DateTime now, {
+    required bool enabled,
+    required int minutesBefore,
+    required int quietStart,
+    required int quietEnd,
   }) {
     if (!enabled) return null;
     final original = ReminderSchedule.scheduledAt(session, minutesBefore, now);
@@ -28,14 +32,20 @@ class NotificationPolicy {
   }
 
   static List<MapEntry<Map<String, dynamic>, DateTime>> upcoming(
-    List<Map<String, dynamic>> sessions, DateTime now, {
-    required bool enabled, required int minutesBefore,
-    required int quietStart, required int quietEnd,
+    List<Map<String, dynamic>> sessions,
+    DateTime now, {
+    required bool enabled,
+    required int minutesBefore,
+    required int quietStart,
+    required int quietEnd,
   }) {
     final result = <MapEntry<Map<String, dynamic>, DateTime>>[];
     for (final session in sessions) {
-      final at = studyAlert(session, now, enabled: enabled,
-          minutesBefore: minutesBefore, quietStart: quietStart, quietEnd: quietEnd);
+      final at = studyAlert(session, now,
+          enabled: enabled,
+          minutesBefore: minutesBefore,
+          quietStart: quietStart,
+          quietEnd: quietEnd);
       if (at != null) result.add(MapEntry(session, at));
     }
     result.sort((a, b) => a.value.compareTo(b.value));

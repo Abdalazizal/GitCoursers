@@ -6,8 +6,16 @@
 /// A default the learner hid keeps its record, so it is not appended again.
 class DashboardShortcuts {
   static const key = 'stage3_dashboard_shortcuts';
+
   /// Screens that existed before. Their order is the upgrade baseline.
-  static const defaults = ['graph', 'insights', 'workspace', 'performance', 'progress'];
+  static const defaults = [
+    'graph',
+    'insights',
+    'workspace',
+    'performance',
+    'progress'
+  ];
+
   /// Actions a learner can add. They do not open a screen of their own.
   static const actions = ['search', 'focus', 'add_task'];
   static const allIds = [...defaults, ...actions];
@@ -21,9 +29,13 @@ class DashboardShortcuts {
     final result = <String>[];
     for (final record in records) {
       final id = record['id']?.toString();
-      if (_known(id) && record['hidden'] != true && !result.contains(id)) result.add(id!);
+      if (_known(id) && record['hidden'] != true && !result.contains(id))
+        result.add(id!);
     }
-    final recorded = {for (final r in records) if (_known(r['id']?.toString())) r['id'].toString()};
+    final recorded = {
+      for (final r in records)
+        if (_known(r['id']?.toString())) r['id'].toString()
+    };
     for (final id in defaults) {
       if (!recorded.contains(id) && !result.contains(id)) result.add(id);
     }
@@ -33,22 +45,30 @@ class DashboardShortcuts {
   /// Ids the learner hid. Kept as records so a hidden default is not appended again.
   static Set<String> hiddenIds(List<Map<String, dynamic>> records) => {
         for (final r in records)
-          if (_known(r['id']?.toString()) && r['hidden'] == true) r['id'].toString(),
+          if (_known(r['id']?.toString()) && r['hidden'] == true)
+            r['id'].toString(),
       };
 
   /// Custom label and colour per id. Missing or invalid values fall back to the defaults.
-  static Map<String, Map<String, String>> styles(List<Map<String, dynamic>> records) => {
+  static Map<String, Map<String, String>> styles(
+          List<Map<String, dynamic>> records) =>
+      {
         for (final r in records)
-          if (_known(r['id']?.toString())) r['id'].toString(): {
-            'label': cleanLabel(r['label']),
-            'color': colors.contains(r['color']) ? r['color'].toString() : 'default',
-          },
+          if (_known(r['id']?.toString()))
+            r['id'].toString(): {
+              'label': cleanLabel(r['label']),
+              'color': colors.contains(r['color'])
+                  ? r['color'].toString()
+                  : 'default',
+            },
       };
 
   /// Trims and caps a label. Returns an empty string when nothing usable is left.
   static String cleanLabel(Object? raw) {
     final text = raw?.toString().trim() ?? '';
-    return text.length > maxLabelLength ? text.substring(0, maxLabelLength).trim() : text;
+    return text.length > maxLabelLength
+        ? text.substring(0, maxLabelLength).trim()
+        : text;
   }
 
   /// Moves one shortcut by [delta] places; edges are left unchanged.
@@ -62,8 +82,10 @@ class DashboardShortcuts {
     return next;
   }
 
-  static List<Map<String, dynamic>> encode(List<String> current) =>
-      [for (var i = 0; i < current.length; i++) {'id': current[i], 'position': i}];
+  static List<Map<String, dynamic>> encode(List<String> current) => [
+        for (var i = 0; i < current.length; i++)
+          {'id': current[i], 'position': i}
+      ];
 
   /// Full record list for saving: visible rows with their label and colour, then hidden ids.
   /// Empty labels and the default colour are not stored.
@@ -73,7 +95,9 @@ class DashboardShortcuts {
     for (var i = 0; i < visible.length; i++) {
       final id = visible[i]['id'] as String;
       final label = cleanLabel(visible[i]['label']);
-      final color = colors.contains(visible[i]['color']) ? visible[i]['color'] as String : 'default';
+      final color = colors.contains(visible[i]['color'])
+          ? visible[i]['color'] as String
+          : 'default';
       records.add({
         'id': id,
         'position': i,

@@ -13,10 +13,12 @@ class BookLayout {
     final body = StringBuffer();
     void flush() {
       if (body.toString().trim().isNotEmpty) {
-        chapters.add(BookChapter(heading: heading, body: body.toString().trim()));
+        chapters
+            .add(BookChapter(heading: heading, body: body.toString().trim()));
       }
       body.clear();
     }
+
     for (final line in lines) {
       if (RegExp(r'^#{1,3}\s+').hasMatch(line)) {
         flush();
@@ -29,10 +31,13 @@ class BookLayout {
     return chapters;
   }
 
-  static String compose(List<BookChapter> chapters, {required String title,
-    String author = '', String template = 'أكاديمي'}) {
+  static String compose(List<BookChapter> chapters,
+      {required String title,
+      String author = '',
+      String template = 'أكاديمي'}) {
     final output = StringBuffer('# ${title.trim()}\n\n');
-    if (author.trim().isNotEmpty) output.writeln('**المؤلف:** ${author.trim()}\n');
+    if (author.trim().isNotEmpty)
+      output.writeln('**المؤلف:** ${author.trim()}\n');
     output.writeln('> قالب: $template — راجع المحتوى قبل النشر.\n');
     output.writeln('## الفهرس\n');
     for (var i = 0; i < chapters.length; i++) {

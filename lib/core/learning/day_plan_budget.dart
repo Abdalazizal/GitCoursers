@@ -14,7 +14,8 @@ class DayPlanBudget {
     int? focusSeconds,
     int? breakSeconds,
   }) {
-    final exactFocus = focusSeconds ?? (focusMinutes < 1 ? 1 : focusMinutes) * 60;
+    final exactFocus =
+        focusSeconds ?? (focusMinutes < 1 ? 1 : focusMinutes) * 60;
     final exactBreak = breakSeconds ?? breakMinutes * 60;
     final exactBudget = budgetSeconds ?? budgetMinutes * 60;
     if (exactFocus < 1 || exactBreak < 0 || exactBudget < 1) {
@@ -24,7 +25,8 @@ class DayPlanBudget {
     var blocks = 0;
     var breaks = 0;
     for (final session in agenda) {
-      final seconds = StudyDuration.seconds(session, minutesKey: 'durationMinutes');
+      final seconds =
+          StudyDuration.seconds(session, minutesKey: 'durationMinutes');
       if (seconds <= 0) continue;
       final count = (seconds + exactFocus - 1) ~/ exactFocus;
       plannedSeconds += seconds;
@@ -34,11 +36,12 @@ class DayPlanBudget {
     return {
       'plannedMinutes': StudyDuration.roundedMinutes(plannedSeconds),
       'plannedSeconds': plannedSeconds,
-      'overBudgetSeconds': plannedSeconds > exactBudget
-          ? plannedSeconds - exactBudget : 0,
+      'overBudgetSeconds':
+          plannedSeconds > exactBudget ? plannedSeconds - exactBudget : 0,
       'budgetMinutes': StudyDuration.roundedMinutes(exactBudget),
       'budgetSeconds': exactBudget,
-      'overBudgetMinutes': StudyDuration.roundedMinutes(plannedSeconds > exactBudget ? plannedSeconds - exactBudget : 0),
+      'overBudgetMinutes': StudyDuration.roundedMinutes(
+          plannedSeconds > exactBudget ? plannedSeconds - exactBudget : 0),
       'taskCount': taskCount,
       'maxTasks': maxTasks,
       'overCap': taskCount > maxTasks,

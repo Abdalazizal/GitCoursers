@@ -26,10 +26,16 @@ void main() {
   ];
 
   List<Map<String, String>> run({int limit = 8}) => HomeHub.recommendations(
-        tasks: tasks, nodes: nodes, progress: progress, weakSubjects: weak,
-        now: now, limit: limit);
+      tasks: tasks,
+      nodes: nodes,
+      progress: progress,
+      weakSubjects: weak,
+      now: now,
+      limit: limit);
 
-  test('finished tasks are skipped, empty ids are skipped, and the same id may appear once per type', () {
+  test(
+      'finished tasks are skipped, empty ids are skipped, and the same id may appear once per type',
+      () {
     final rows = run();
     expect(rows.map((r) => r['title']).toList(),
         ['مهمة x', 'متأخرة', 'اليوم', 'درس x', 'عربي']);
@@ -37,7 +43,9 @@ void main() {
         ['task', 'task', 'task', 'lesson', 'assessment']);
   });
 
-  test('a limit keeps the highest-priority rows and a negative limit keeps none', () {
+  test(
+      'a limit keeps the highest-priority rows and a negative limit keeps none',
+      () {
     expect(run(limit: 1).map((r) => r['title']).toList(), ['مهمة x']);
     expect(run(limit: -1), isEmpty);
   });

@@ -7,7 +7,8 @@ class TaskCompletion {
     if (done) {
       // Keep the first recorded completion when already completed.
       final previous = DateTime.tryParse(task['completedAt']?.toString() ?? '');
-      result['completedAt'] = (previous ?? at ?? DateTime.now()).toIso8601String();
+      result['completedAt'] =
+          (previous ?? at ?? DateTime.now()).toIso8601String();
     } else {
       result.remove('completedAt');
     }

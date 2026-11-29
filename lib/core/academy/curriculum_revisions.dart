@@ -8,7 +8,8 @@ class CurriculumRevisions {
       {DateTime? now}) {
     final time = now ?? DateTime.now();
     final bundle = AcademyCurriculum.exportBundle(nodes, links);
-    AcademyCurriculum.readBundle(bundle); // Keep every saved revision restorable.
+    AcademyCurriculum.readBundle(
+        bundle); // Keep every saved revision restorable.
     return {
       'id': 'revision:${time.microsecondsSinceEpoch}',
       'at': time.toUtc().toIso8601String(),

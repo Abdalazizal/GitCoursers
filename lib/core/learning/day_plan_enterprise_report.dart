@@ -15,21 +15,33 @@ class DayPlanEnterpriseReport {
     buffer.writeln();
     buffer.writeln('"مؤشر التركيز","القيمة"');
     for (final key in [
-      'plannedSeconds', 'actualSeconds', 'differenceSeconds',
-      'withoutEvidence', 'duplicateTaskIds', 'duplicateSessions',
-      'invalidSessions', 'unlinkedSessions', 'outOfDaySessions',
-      'uncertainMidnightSessions', 'futureSessions',
+      'plannedSeconds',
+      'actualSeconds',
+      'differenceSeconds',
+      'withoutEvidence',
+      'duplicateTaskIds',
+      'duplicateSessions',
+      'invalidSessions',
+      'unlinkedSessions',
+      'outOfDaySessions',
+      'uncertainMidnightSessions',
+      'futureSessions',
       'invalidPlanRows',
     ]) {
       buffer.writeln('${_safe(key)},${_safe(summary[key])}');
     }
     buffer.writeln();
-    buffer.writeln('"معرف المهمة","العنوان","المخطط بالثواني","المسجل بالثواني","الفرق","دليل جلسة","معرف ملتبس"');
+    buffer.writeln(
+        '"معرف المهمة","العنوان","المخطط بالثواني","المسجل بالثواني","الفرق","دليل جلسة","معرف ملتبس"');
     for (final task in (summary['tasks'] as List<Map<String, dynamic>>)) {
       buffer.writeln([
-        task['id'], task['title'], task['plannedSeconds'],
-        task['actualSeconds'], task['differenceSeconds'],
-        task['hasFocusEvidence'], task['ambiguousId'],
+        task['id'],
+        task['title'],
+        task['plannedSeconds'],
+        task['actualSeconds'],
+        task['differenceSeconds'],
+        task['hasFocusEvidence'],
+        task['ambiguousId'],
       ].map(_safe).join(','));
     }
     return buffer.toString();
@@ -49,19 +61,29 @@ class DayPlanEnterpriseReport {
       buffer.writeln('${_safe(entry.key)},${_safe(entry.value)}');
     }
     buffer.writeln();
-    buffer.writeln('"المعرف","المهمة","التاريخ","وقت البداية","المدة بالثواني","منجزة"');
+    buffer.writeln(
+        '"المعرف","المهمة","التاريخ","وقت البداية","المدة بالثواني","منجزة"');
     for (final row in dayRows) {
       final start = DayPlanSchedule.start(row);
       buffer.writeln([
-        row['id'], row['title'], row['date'], start?.toIso8601String() ?? '',
-        StudyDuration.seconds(row), row['done'] == true ? 'نعم' : 'لا',
+        row['id'],
+        row['title'],
+        row['date'],
+        start?.toIso8601String() ?? '',
+        StudyDuration.seconds(row),
+        row['done'] == true ? 'نعم' : 'لا',
       ].map(_safe).join(','));
     }
     buffer.writeln();
     buffer.writeln('"تعارض أول","تعارض ثان","التداخل بالثواني"');
     final ids = agenda.map((r) => r['id']?.toString()).toSet();
-    for (final issue in issues.where((r) => ids.contains(r['firstId']) || ids.contains(r['secondId']))) {
-      buffer.writeln([issue['firstId'], issue['secondId'], issue['overlapSeconds']].map(_safe).join(','));
+    for (final issue in issues.where(
+        (r) => ids.contains(r['firstId']) || ids.contains(r['secondId']))) {
+      buffer.writeln([
+        issue['firstId'],
+        issue['secondId'],
+        issue['overlapSeconds']
+      ].map(_safe).join(','));
     }
     return buffer.toString();
   }

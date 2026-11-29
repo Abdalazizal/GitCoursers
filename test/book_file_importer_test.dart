@@ -5,10 +5,12 @@ import 'package:smart_horizons_academy/core/content/book_file_importer.dart';
 
 void main() {
   test('imports UTF-8 Arabic text', () {
-    final result = BookFileImporter.extract('lesson.txt', Uint8List.fromList(utf8.encode('الفصل الأول\nمقدمة')));
+    final result = BookFileImporter.extract(
+        'lesson.txt', Uint8List.fromList(utf8.encode('الفصل الأول\nمقدمة')));
     expect(result.text, contains('الفصل الأول'));
   });
   test('rejects unsupported files', () {
-    expect(() => BookFileImporter.extract('a.exe', Uint8List.fromList([1])), throwsFormatException);
+    expect(() => BookFileImporter.extract('a.exe', Uint8List.fromList([1])),
+        throwsFormatException);
   });
 }

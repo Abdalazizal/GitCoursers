@@ -2,7 +2,14 @@
 /// executed). Each save increments a revision so stale edits can be detected.
 class CodeDraft {
   static const maxChars = 50000;
-  static const languages = <String>{'dart', 'python', 'javascript', 'html', 'sql', 'text'};
+  static const languages = <String>{
+    'dart',
+    'python',
+    'javascript',
+    'html',
+    'sql',
+    'text'
+  };
 
   static Map<String, dynamic> create({
     required String id,

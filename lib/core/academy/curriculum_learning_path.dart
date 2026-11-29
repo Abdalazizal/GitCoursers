@@ -28,7 +28,7 @@ class CurriculumLearningPath {
     ];
     if (issues.isNotEmpty) throw FormatException(issues.first);
     final masteredSkills = CurriculumSkillEvidence.passedSkillIds(
-      nodes: nodes, questions: questions, attempts: attempts);
+        nodes: nodes, questions: questions, attempts: attempts);
     final byId = {for (final row in nodes) row['id'].toString(): row};
     // Memoize published ancestor reachability once for the whole screen.
     // Rebuilding an ID index for every lesson would be quadratic on large
@@ -41,23 +41,35 @@ class CurriculumLearningPath {
       var answer = false;
       while (true) {
         final known = visibleMemo[cursor];
-        if (known != null) { answer = known; break; }
+        if (known != null) {
+          answer = known;
+          break;
+        }
         final row = byId[cursor];
-        if (row == null || row['status'] != 'published' ||
-            row['archived'] == true || !seen.add(cursor)) {
+        if (row == null ||
+            row['status'] != 'published' ||
+            row['archived'] == true ||
+            !seen.add(cursor)) {
           break;
         }
         path.add(cursor);
         final parent = row['parentId'];
-        if (parent == null) { answer = true; break; }
+        if (parent == null) {
+          answer = true;
+          break;
+        }
         cursor = parent.toString();
       }
-      for (final checked in path) { visibleMemo[checked] = answer; }
+      for (final checked in path) {
+        visibleMemo[checked] = answer;
+      }
       return answer;
     }
+
     final byAfter = <String, List<String>>{};
     for (final link in links) {
-      byAfter.putIfAbsent(link['afterId'].toString(), () => <String>[])
+      byAfter
+          .putIfAbsent(link['afterId'].toString(), () => <String>[])
           .add(link['beforeId'].toString());
     }
     final statuses = <String, int>{
@@ -66,8 +78,7 @@ class CurriculumLearningPath {
     };
     final results = <LessonAvailability>[];
     for (final lesson in nodes) {
-      if (lesson['type'] != 'lesson' ||
-          !visible(lesson['id'].toString())) {
+      if (lesson['type'] != 'lesson' || !visible(lesson['id'].toString())) {
         continue;
       }
       final id = lesson['id'].toString();
@@ -81,24 +92,35 @@ class CurriculumLearningPath {
           final prerequisite = byId[prerequisiteId];
           // A skill has no verified competence store at this stage.
           final completedLesson = prerequisite?['type'] == 'lesson' &&
-              visible(prerequisiteId) && statuses[prerequisiteId] == 2;
+              visible(prerequisiteId) &&
+              statuses[prerequisiteId] == 2;
           final skillPracticePassed = prerequisite?['type'] == 'skill' &&
-              visible(prerequisiteId) && masteredSkills.contains(prerequisiteId);
-          if (!completedLesson && !skillPracticePassed) needed.add(prerequisiteId);
+              visible(prerequisiteId) &&
+              masteredSkills.contains(prerequisiteId);
+          if (!completedLesson && !skillPracticePassed)
+            needed.add(prerequisiteId);
           pending.add(prerequisiteId);
         }
       }
       final status = statuses[id] ?? 0;
       // A previously studied lesson can become blocked when new requirements
       // are published or the linked skill/question revisions change.
-      final state = needed.isNotEmpty ? blocked :
-          status == 2 ? studied : status == 1 ? active : ready;
-      final requiredNames = [for (final missing in needed)
-        byId[missing]?['title']?.toString() ?? missing];
+      final state = needed.isNotEmpty
+          ? blocked
+          : status == 2
+              ? studied
+              : status == 1
+                  ? active
+                  : ready;
+      final requiredNames = [
+        for (final missing in needed)
+          byId[missing]?['title']?.toString() ?? missing
+      ];
       results.add(LessonAvailability(
         id: id,
         title: lesson['title'].toString(),
-        durationMinutes: AcademyDuration.legacyMinutes(AcademyDuration.seconds(lesson)),
+        durationMinutes:
+            AcademyDuration.legacyMinutes(AcademyDuration.seconds(lesson)),
         durationSeconds: AcademyDuration.seconds(lesson),
         status: state,
         missingNames: List.unmodifiable(requiredNames),
@@ -116,9 +138,14 @@ class CurriculumLearningPath {
 }
 
 class LessonAvailability {
-  const LessonAvailability({required this.id, required this.title,
-    required this.durationMinutes, required this.durationSeconds, required this.status,
-    required this.missingNames, required this.missingIds});
+  const LessonAvailability(
+      {required this.id,
+      required this.title,
+      required this.durationMinutes,
+      required this.durationSeconds,
+      required this.status,
+      required this.missingNames,
+      required this.missingIds});
   final String id;
   final String title;
   final int durationMinutes;

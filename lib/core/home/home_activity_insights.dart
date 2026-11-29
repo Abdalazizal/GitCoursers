@@ -1,4 +1,5 @@
 import '../export/safe_csv.dart';
+
 /// Deterministic, privacy-safe analytics for already filtered activity events.
 /// The caller must apply assessment masking before passing records here.
 class HomeActivityInsights {
@@ -20,18 +21,28 @@ class HomeActivityInsights {
     final now = DateTime.now();
     for (final e in events) {
       final time = instant(e);
-      if (time == null) { invalid++; } else if (time.isAfter(now)) { future++; }
+      if (time == null) {
+        invalid++;
+      } else if (time.isAfter(now)) {
+        future++;
+      }
       if ((e['entityId']?.toString() ?? '').isEmpty) missingSource++;
       if ((e['practiceAt']?.toString() ?? '').isEmpty) missingPractice++;
     }
-    return {'invalidTimestamp': invalid, 'missingSourceId': missingSource,
-      'missingPracticeAt': missingPractice, 'futureTimestamp': future};
+    return {
+      'invalidTimestamp': invalid,
+      'missingSourceId': missingSource,
+      'missingPracticeAt': missingPractice,
+      'futureTimestamp': future
+    };
   }
 
   /// Counts events in half-open instant intervals, avoiding double counting
   /// at the comparison boundary. These are activity counts, not study hours.
-  static Map<String, int> compare(List<Map<String, dynamic>> events, {
-    required DateTime start, required DateTime end,
+  static Map<String, int> compare(
+    List<Map<String, dynamic>> events, {
+    required DateTime start,
+    required DateTime end,
   }) {
     if (!end.isAfter(start)) throw ArgumentError('End must be after start');
     final span = end.difference(start);
@@ -44,14 +55,22 @@ class HomeActivityInsights {
       if (!time.isBefore(start) && time.isBefore(end)) current++;
       if (!time.isBefore(previousStart) && time.isBefore(start)) previous++;
     }
-    return {'current': current, 'previous': previous, 'difference': current - previous};
+    return {
+      'current': current,
+      'previous': previous,
+      'difference': current - previous
+    };
   }
 
   /// Calendar-day activity continuity, not proof of attendance or mastery.
   static int streak(List<Map<String, dynamic>> events, DateTime now) {
-    final days = {for (final e in events) if (instant(e) case final DateTime t) day(t)};
+    final days = {
+      for (final e in events)
+        if (instant(e) case final DateTime t) day(t)
+    };
     var cursor = DateTime(now.year, now.month, now.day);
-    if (!days.contains(day(cursor))) cursor = DateTime(cursor.year, cursor.month, cursor.day - 1);
+    if (!days.contains(day(cursor)))
+      cursor = DateTime(cursor.year, cursor.month, cursor.day - 1);
     var count = 0;
     while (days.contains(day(cursor))) {
       count++;
@@ -78,15 +97,18 @@ class HomeActivityInsights {
     for (final event in events) {
       final t = instant(event)?.toLocal();
       if (t == null) continue;
-      final key = '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}';
+      final key =
+          '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}';
       result[key] = (result[key] ?? 0) + 1;
     }
     return result;
   }
 
   /// Explicit local-day interval, inclusive of both selected dates.
-  static List<Map<String, dynamic>> inDateRange(List<Map<String, dynamic>> events, {
-    required DateTime from, required DateTime through,
+  static List<Map<String, dynamic>> inDateRange(
+    List<Map<String, dynamic>> events, {
+    required DateTime from,
+    required DateTime through,
   }) {
     final start = DateTime(from.year, from.month, from.day);
     final end = DateTime(through.year, through.month, through.day + 1);
@@ -98,7 +120,8 @@ class HomeActivityInsights {
   }
 
   /// Missing days strictly between observed activity dates. No inference about attendance.
-  static List<Map<String, dynamic>> gaps(List<Map<String, dynamic>> events, {int limit = 24}) {
+  static List<Map<String, dynamic>> gaps(List<Map<String, dynamic>> events,
+      {int limit = 24}) {
     if (limit < 1) throw ArgumentError.value(limit, 'limit');
     final days = <DateTime>{};
     for (final event in events) {
@@ -112,8 +135,11 @@ class HomeActivityInsights {
       final end = ordered[i].subtract(const Duration(days: 1));
       // Calendar arithmetic avoids DST 23/25-hour days.
       final count = DateTime.utc(end.year, end.month, end.day)
-          .difference(DateTime.utc(start.year, start.month, start.day)).inDays + 1;
-      if (count > 0) result.add({'from': day(start), 'through': day(end), 'days': count});
+              .difference(DateTime.utc(start.year, start.month, start.day))
+              .inDays +
+          1;
+      if (count > 0)
+        result.add({'from': day(start), 'through': day(end), 'days': count});
     }
     result.sort((a, b) => (b['days'] as int).compareTo(a['days'] as int));
     return result.take(limit).toList();
@@ -131,7 +157,10 @@ class HomeActivityInsights {
     final types = <String, int>{};
     for (final e in events) {
       final date = instant(e);
-      if (date != null) { final key = day(date); days[key] = (days[key] ?? 0) + 1; }
+      if (date != null) {
+        final key = day(date);
+        days[key] = (days[key] ?? 0) + 1;
+      }
       final type = e['type']?.toString() ?? 'other';
       types[type] = (types[type] ?? 0) + 1;
     }

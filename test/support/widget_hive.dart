@@ -23,7 +23,8 @@ class WidgetHive {
     tearDownAll(() async {
       // A write left pending in a fake-async zone can never complete; the
       // test has already asserted on it, so bound the close in real time.
-      await Future.any<void>([Hive.close(), Future<void>.delayed(const Duration(seconds: 5))]);
+      await Future.any<void>(
+          [Hive.close(), Future<void>.delayed(const Duration(seconds: 5))]);
       for (final dir in _dirs) {
         try {
           if (dir.existsSync()) dir.deleteSync(recursive: true);
@@ -48,7 +49,8 @@ class WidgetHive {
 /// fake-async zone (which may start the next write).
 Future<void> settleStorage(WidgetTester tester, {int rounds = 4}) async {
   for (var i = 0; i < rounds; i++) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+    await tester
+        .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
     await tester.pump();
   }
   await tester.pumpAndSettle();

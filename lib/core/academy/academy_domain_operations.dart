@@ -5,7 +5,12 @@ import 'academy_domain_governance.dart';
 
 /// Pure, read-only domain operations. No local preview grants publishing rights.
 class AcademyDomainOperations {
-  static const allowedStatuses = {'draft', 'in_review', 'approved', 'published'};
+  static const allowedStatuses = {
+    'draft',
+    'in_review',
+    'approved',
+    'published'
+  };
   static const allowedRoles = {'student', 'teacher', 'admin'};
   static const permittedTransitions = <String, Set<String>>{
     'draft': {'in_review'},
@@ -22,38 +27,50 @@ class AcademyDomainOperations {
       issues.add('invalid_title');
     }
     final description = domain['description'];
-    if (description != null && (description is! String || description.length > 4000)) {
+    if (description != null &&
+        (description is! String || description.length > 4000)) {
       issues.add('invalid_description');
     }
     final tags = domain['tags'];
-    if (tags != null && (tags is! List || tags.length > 30 ||
-        tags.any((tag) => tag is! String || tag.trim().isEmpty || tag.length > 60))) {
+    if (tags != null &&
+        (tags is! List ||
+            tags.length > 30 ||
+            tags.any((tag) =>
+                tag is! String || tag.trim().isEmpty || tag.length > 60))) {
       issues.add('invalid_tags');
     }
     final color = domain['color'];
-    if (color != null && (color is! String || !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(color))) {
+    if (color != null &&
+        (color is! String || !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(color))) {
       issues.add('invalid_color');
     }
     final priority = domain['priority'];
-    if (priority != null && (priority is! int || priority < 0 || priority > 100)) {
+    if (priority != null &&
+        (priority is! int || priority < 0 || priority > 100)) {
       issues.add('invalid_priority');
     }
     final custom = domain['customFields'];
-    if (custom != null && (custom is! Map || custom.length > 50 ||
-        custom.keys.any((k) => k is! String || k.isEmpty || k.length > 64))) {
+    if (custom != null &&
+        (custom is! Map ||
+            custom.length > 50 ||
+            custom.keys
+                .any((k) => k is! String || k.isEmpty || k.length > 64))) {
       issues.add('invalid_custom_fields');
     }
     final status = domain['status'];
-    if (status != null && !allowedStatuses.contains(status)) issues.add('invalid_status');
+    if (status != null && !allowedStatuses.contains(status))
+      issues.add('invalid_status');
     return issues;
   }
 
   /// Local transition preview only; backend must authenticate and authorize the actor.
-  static List<String> transitionIssues(Map<String, dynamic> domain, String target,
+  static List<String> transitionIssues(
+      Map<String, dynamic> domain, String target,
       {required String role, required bool approvedByDifferentReviewer}) {
     final issues = metadataIssues(domain);
     final current = domain['status']?.toString() ?? 'draft';
-    if (!allowedRoles.contains(role) || role == 'student') issues.add('role_not_permitted');
+    if (!allowedRoles.contains(role) || role == 'student')
+      issues.add('role_not_permitted');
     if (!(permittedTransitions[current]?.contains(target) ?? false)) {
       issues.add('invalid_transition');
     }
@@ -107,27 +124,42 @@ class AcademyDomainOperations {
   }
 
   /// Structured risk-based inspection queue for editors and reviewers.
-  static List<Map<String, dynamic>> reviewQueue(List<Map<String, dynamic>> nodes,
-      {String query = '', String severity = 'all'}) {
+  static List<Map<String, dynamic>> reviewQueue(
+      List<Map<String, dynamic>> nodes,
+      {String query = '',
+      String severity = 'all'}) {
     final governance = AcademyDomainGovernance.audit(nodes);
     final q = AcademyCurriculum.normalizeText(query);
     final queue = <Map<String, dynamic>>[];
     for (final row in governance) {
       final issues = (row['issues'] as List).cast<String>();
-      final score = issues.fold<int>(0, (sum, issue) => sum +
-          (issue == 'archived_field_has_active_children' ||
-           issue == 'published_field_contains_unreviewed_content' ? 5 : 2));
-      final level = score >= 5 ? 'high' : score > 0 ? 'medium' : 'clear';
+      final score = issues.fold<int>(
+          0,
+          (sum, issue) =>
+              sum +
+              (issue == 'archived_field_has_active_children' ||
+                      issue == 'published_field_contains_unreviewed_content'
+                  ? 5
+                  : 2));
+      final level = score >= 5
+          ? 'high'
+          : score > 0
+              ? 'medium'
+              : 'clear';
       if (severity != 'all' && severity != level) continue;
-      if (q.isNotEmpty && !AcademyCurriculum.normalizeText(
-          '${row['title']} ${row['id']} ${issues.join(' ')}').contains(q)) {
+      if (q.isNotEmpty &&
+          !AcademyCurriculum.normalizeText(
+                  '${row['title']} ${row['id']} ${issues.join(' ')}')
+              .contains(q)) {
         continue;
       }
       queue.add({...row, 'riskScore': score, 'severity': level});
     }
     queue.sort((a, b) {
       final risk = (b['riskScore'] as int).compareTo(a['riskScore'] as int);
-      return risk != 0 ? risk : a['id'].toString().compareTo(b['id'].toString());
+      return risk != 0
+          ? risk
+          : a['id'].toString().compareTo(b['id'].toString());
     });
     return queue;
   }

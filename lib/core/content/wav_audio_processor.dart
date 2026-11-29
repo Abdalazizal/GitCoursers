@@ -6,7 +6,8 @@ import 'dart:typed_data';
 class WavAudioProcessor {
   static const maxInputBytes = 30 * 1024 * 1024;
 
-  static WavAudioResult process(Uint8List input, {
+  static WavAudioResult process(
+    Uint8List input, {
     double targetPeak = 0.88,
     double gateThreshold = 0.012,
     int fadeMilliseconds = 12,
@@ -14,11 +15,15 @@ class WavAudioProcessor {
     if (input.length < 44 || input.length > maxInputBytes) {
       throw const FormatException('حجم WAV غير صالح أو يتجاوز 30 ميجابايت');
     }
-    if (targetPeak <= 0 || targetPeak > 1 || gateThreshold < 0 || gateThreshold > 0.2) {
+    if (targetPeak <= 0 ||
+        targetPeak > 1 ||
+        gateThreshold < 0 ||
+        gateThreshold > 0.2) {
       throw const FormatException('إعدادات معالجة غير صالحة');
     }
     final bytes = ByteData.sublistView(input);
-    String fourcc(int offset) => String.fromCharCodes(input.sublist(offset, offset + 4));
+    String fourcc(int offset) =>
+        String.fromCharCodes(input.sublist(offset, offset + 4));
     if (fourcc(0) != 'RIFF' || fourcc(8) != 'WAVE') {
       throw const FormatException('الملف ليس WAV بصيغة RIFF');
     }
@@ -41,27 +46,37 @@ class WavAudioProcessor {
       }
       cursor = end + (size.isOdd ? 1 : 0);
     }
-    if (format != 1 || bits != 16 || (channels != 1 && channels != 2) ||
-        sampleRate == null || sampleRate < 8000 || sampleRate > 192000 ||
-        dataOffset == null || dataSize == null || dataSize == 0 ||
+    if (format != 1 ||
+        bits != 16 ||
+        (channels != 1 && channels != 2) ||
+        sampleRate == null ||
+        sampleRate < 8000 ||
+        sampleRate > 192000 ||
+        dataOffset == null ||
+        dataSize == null ||
+        dataSize == 0 ||
         dataSize % (channels! * 2) != 0) {
-      throw const FormatException('المدعوم فقط WAV PCM 16-bit أحادي أو ثنائي القناة');
+      throw const FormatException(
+          'المدعوم فقط WAV PCM 16-bit أحادي أو ثنائي القناة');
     }
     final count = dataSize ~/ 2;
     var peak = 0.0;
     for (var i = 0; i < count; i++) {
-      peak = math.max(peak, bytes.getInt16(dataOffset + i * 2, Endian.little).abs() / 32768);
+      peak = math.max(peak,
+          bytes.getInt16(dataOffset + i * 2, Endian.little).abs() / 32768);
     }
     final gain = peak > 0.000001 ? math.min(8.0, targetPeak / peak) : 1.0;
     final output = Uint8List.fromList(input);
     final out = ByteData.sublistView(output);
     final frames = count ~/ channels;
-    final fadeFrames = math.min(frames ~/ 2, (sampleRate * fadeMilliseconds / 1000).round());
+    final fadeFrames =
+        math.min(frames ~/ 2, (sampleRate * fadeMilliseconds / 1000).round());
     var gated = 0;
     for (var frame = 0; frame < frames; frame++) {
       var envelope = 1.0;
       if (fadeFrames > 0) {
-        envelope = math.min(1.0, math.min(frame / fadeFrames, (frames - 1 - frame) / fadeFrames));
+        envelope = math.min(1.0,
+            math.min(frame / fadeFrames, (frames - 1 - frame) / fadeFrames));
       }
       for (var channel = 0; channel < channels; channel++) {
         final i = frame * channels + channel;
@@ -69,9 +84,12 @@ class WavAudioProcessor {
         final original = bytes.getInt16(position, Endian.little);
         final amplitude = original.abs() / 32768;
         // Soft gate: attenuates low-amplitude samples, not intelligent denoising.
-        final gateGain = gateThreshold == 0 || amplitude >= gateThreshold ? 1.0 : 0.22;
+        final gateGain =
+            gateThreshold == 0 || amplitude >= gateThreshold ? 1.0 : 0.22;
         if (gateGain < 1) gated++;
-        final processed = (original * gain * gateGain * envelope).round().clamp(-32768, 32767);
+        final processed = (original * gain * gateGain * envelope)
+            .round()
+            .clamp(-32768, 32767);
         out.setInt16(position, processed, Endian.little);
       }
     }

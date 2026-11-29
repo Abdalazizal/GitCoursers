@@ -55,14 +55,17 @@ class _NotificationCenterState extends State<NotificationCenter> {
       feed = HomeAlerts.upcoming(
           plan: plan, sessions: sessions, snoozes: snoozes, now: now);
       final calendarOccurrences = AcademicCalendar.occurrences(
-          events, now.subtract(const Duration(days: 1)),
+          events,
+          now.subtract(const Duration(days: 1)),
           now.add(const Duration(days: 7)));
-      final alarms = CalendarReminderRules.upcoming(calendarOccurrences,
-          now.subtract(const Duration(hours: 24)), maxCount: 80);
+      final alarms = CalendarReminderRules.upcoming(
+          calendarOccurrences, now.subtract(const Duration(hours: 24)),
+          maxCount: 80);
       for (final alarm in alarms) {
         feed.add({
           'id': 'calendar-reminder:${alarm.identity}',
-          'title': '${alarm.title} · ${CalendarReminderRules.choices[alarm.minutesBefore]}',
+          'title':
+              '${alarm.title} · ${CalendarReminderRules.choices[alarm.minutesBefore]}',
           'due': alarm.notifyAtUtc.toIso8601String(),
           'type': 'calendar_reminder',
         });
@@ -84,8 +87,10 @@ class _NotificationCenterState extends State<NotificationCenter> {
       // Merge calendar alarms, study sessions and tasks in due-time order.
       // The sort is presentation-only and never changes persisted records.
       feed.sort((a, b) {
-        final left = DateTime.tryParse((a['sortAt'] ?? a['due'])?.toString() ?? '');
-        final right = DateTime.tryParse((b['sortAt'] ?? b['due'])?.toString() ?? '');
+        final left =
+            DateTime.tryParse((a['sortAt'] ?? a['due'])?.toString() ?? '');
+        final right =
+            DateTime.tryParse((b['sortAt'] ?? b['due'])?.toString() ?? '');
         if (left == null) return right == null ? 0 : 1;
         if (right == null) return -1;
         return left.compareTo(right);
@@ -231,14 +236,19 @@ class _NotificationCenterState extends State<NotificationCenter> {
                                 Text('لا توجد تنبيهات مستحقة من خطتك ومواعيدك'))
                         : HorizonListView.children(
                             children: visible
-                                .map((n) => HorizonPanel(padding: EdgeInsets.zero, 
+                                .map((n) => HorizonPanel(
+                                    padding: EdgeInsets.zero,
                                     margin: const EdgeInsets.symmetric(
                                         horizontal: 16, vertical: 5),
-                                    child: HorizonListRow(leading: Icon(read
+                                    child: HorizonListRow(
+                                        leading: Icon(read
                                                 .any((r) => r['id'] == n['id'])
                                             ? Icons.mark_email_read
                                             : Icons
-                                                .notifications_active_outlined), title: Text(n['title'].toString()), subtitle: Text(n['due'].toString()), trailing: TextButton(
+                                                .notifications_active_outlined),
+                                        title: Text(n['title'].toString()),
+                                        subtitle: Text(n['due'].toString()),
+                                        trailing: TextButton(
                                             onPressed:
                                                 busy ? null : () => _mark(n),
                                             child: const Text('تمت القراءة')))))
@@ -269,11 +279,20 @@ class _NotificationCenterState extends State<NotificationCenter> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        HorizonListRow(leading: Icon(Icons.check_circle_outline), title: Text('التنبيهات الداخلية'), subtitle: Text(
+                        HorizonListRow(
+                            leading: Icon(Icons.check_circle_outline),
+                            title: Text('التنبيهات الداخلية'),
+                            subtitle: Text(
                                 'تعرض مهام الخطة وجلسات الدراسة ومواعيد التقويم عند فتح التطبيق.')),
-                        HorizonListRow(leading: Icon(Icons.link_off), title: Text('البريد وWhatsApp'), subtitle: Text(
+                        HorizonListRow(
+                            leading: Icon(Icons.link_off),
+                            title: Text('البريد وWhatsApp'),
+                            subtitle: Text(
                                 'غير متصلين. لا يحدث إرسال أو تسجيل تسليم وهمي.')),
-                        HorizonListRow(leading: Icon(Icons.phone_android), title: Text('تنبيهات النظام'), subtitle: Text(
+                        HorizonListRow(
+                            leading: Icon(Icons.phone_android),
+                            title: Text('تنبيهات النظام'),
+                            subtitle: Text(
                                 'جدولة Android متاحة من مخطط الدراسة ومن التقويم عند تفعيلها والسماح بالإشعارات. ليست تنبيهات دفع للمتصفح.'))
                       ]))
             ])));

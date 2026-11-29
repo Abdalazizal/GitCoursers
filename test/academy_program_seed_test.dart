@@ -11,35 +11,56 @@ import 'package:smart_horizons_academy/core/storage/local_store.dart';
 void main() {
   final now = DateTime.utc(2026, 11, 16);
 
-  test('the sample curriculum passes validation and holds three programs with courses', () {
+  test(
+      'the sample curriculum passes validation and holds three programs with courses',
+      () {
     final nodes = AcademyProgramSeed.nodes(now: now);
     final links = AcademyProgramSeed.links();
     expect(AcademyCurriculum.validateAll(nodes, links), isEmpty);
     final programs = nodes.where((n) => n['type'] == 'program').toList();
     expect(programs.length, 3);
     for (final program in programs) {
-      final courses = nodes.where((n) => n['type'] == 'course' && n['parentId'] == program['id']);
+      final courses = nodes.where(
+          (n) => n['type'] == 'course' && n['parentId'] == program['id']);
       expect(courses.length, 1);
       expect(AcademyProgram.publishIssues(program, nodes), isEmpty);
     }
   });
 
-  test('each program has a six-lesson prerequisite chain across two units and no cycle', () {
+  test(
+      'each program has a six-lesson prerequisite chain across two units and no cycle',
+      () {
     final nodes = AcademyProgramSeed.nodes(now: now);
     final links = AcademyProgramSeed.links();
     expect(links.length, 15);
-    expect(links.where((l) => l['beforeId'] == 'seed_program_basics_lesson_1').length, 1);
-    expect(links.where((l) => l['afterId'] == 'seed_program_basics_lesson_6').length, 1);
-    expect(links.where((l) => l['beforeId'] == 'seed_program_basics_lesson_3' &&
-        l['afterId'] == 'seed_program_basics_lesson_4').length, 1);
+    expect(
+        links
+            .where((l) => l['beforeId'] == 'seed_program_basics_lesson_1')
+            .length,
+        1);
+    expect(
+        links
+            .where((l) => l['afterId'] == 'seed_program_basics_lesson_6')
+            .length,
+        1);
+    expect(
+        links
+            .where((l) =>
+                l['beforeId'] == 'seed_program_basics_lesson_3' &&
+                l['afterId'] == 'seed_program_basics_lesson_4')
+            .length,
+        1);
     expect(AcademyCurriculum.validateLinks(links, nodes), isEmpty);
   });
 
-  test('samples are written once into an empty curriculum and never over existing data', () async {
+  test(
+      'samples are written once into an empty curriculum and never over existing data',
+      () async {
     final dir = Directory.systemTemp.createTempSync('program_seed_');
     try {
       Hive.init(dir.path);
-      final box = await Hive.openBox<String>('seed_${DateTime.now().microsecondsSinceEpoch}');
+      final box = await Hive.openBox<String>(
+          'seed_${DateTime.now().microsecondsSinceEpoch}');
       final store = LocalStore.fromBox(box);
 
       expect(await AcademyProgramSeed.seedIfEmpty(store, now: now), isTrue);

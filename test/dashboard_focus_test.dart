@@ -11,10 +11,12 @@ void main() {
     {'id': 'invalid', 'date': '2026-02-31', 'done': false},
   ];
   test('today shows only unfinished tasks due today', () {
-    expect(DashboardFocus.dueToday(tasks, now: today).map((e) => e['id']), ['today']);
+    expect(DashboardFocus.dueToday(tasks, now: today).map((e) => e['id']),
+        ['today']);
   });
   test('overdue ignores completed and invalid dates', () {
-    expect(DashboardFocus.overdue(tasks, now: today).map((e) => e['id']), ['old']);
+    expect(
+        DashboardFocus.overdue(tasks, now: today).map((e) => e['id']), ['old']);
   });
   test('limit and weekly total', () {
     expect(DashboardFocus.overdue(tasks, now: today, limit: 0), isEmpty);

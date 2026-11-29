@@ -11,7 +11,8 @@ class KnowledgeTags {
 
   /// Distinct tags with the number of summaries that carry them. The display name is the
   /// first spelling seen. Sorted by count (highest first), then by name.
-  static List<({String name, int count})> counts(List<Map<String, dynamic>> docs) {
+  static List<({String name, int count})> counts(
+      List<Map<String, dynamic>> docs) {
     final names = <String, String>{};
     final counts = <String, int>{};
     for (final doc in docs) {
@@ -24,7 +25,9 @@ class KnowledgeTags {
         if (seen.add(key)) counts[key] = (counts[key] ?? 0) + 1;
       }
     }
-    final result = [for (final e in counts.entries) (name: names[e.key]!, count: e.value)];
+    final result = [
+      for (final e in counts.entries) (name: names[e.key]!, count: e.value)
+    ];
     result.sort((a, b) {
       final byCount = b.count.compareTo(a.count);
       return byCount != 0 ? byCount : a.name.compareTo(b.name);
@@ -58,8 +61,10 @@ class KnowledgeTags {
   static String? validateTarget(String from, String into) {
     final name = into.trim();
     if (name.isEmpty) return 'اكتب اسم الوسم الهدف';
-    if (name.length > maxTagLength) return 'الوسم الهدف أطول من $maxTagLength حرفًا';
-    if (SectionRecords.normalized(name) == SectionRecords.normalized(from.trim())) {
+    if (name.length > maxTagLength)
+      return 'الوسم الهدف أطول من $maxTagLength حرفًا';
+    if (SectionRecords.normalized(name) ==
+        SectionRecords.normalized(from.trim())) {
       return 'الوسم الهدف هو الوسم نفسه';
     }
     return null;
@@ -69,7 +74,8 @@ class KnowledgeTags {
   /// without a new version: tags are metadata. Duplicates created by the merge are removed.
   /// Returns the full list with the changed summaries, and how many changed.
   static ({List<Map<String, dynamic>> docs, int changed}) merge(
-      List<Map<String, dynamic>> docs, String from, String into, {DateTime? now}) {
+      List<Map<String, dynamic>> docs, String from, String into,
+      {DateTime? now}) {
     final issue = validateTarget(from, into);
     if (issue != null) throw FormatException(issue);
     final source = SectionRecords.normalized(from.trim());
@@ -77,11 +83,23 @@ class KnowledgeTags {
     var changed = 0;
     final result = <Map<String, dynamic>>[];
     for (final doc in docs) {
-      final tags = ((doc['tags'] as List?) ?? const []).map((e) => e.toString()).toList();
+      final tags = ((doc['tags'] as List?) ?? const [])
+          .map((e) => e.toString())
+          .toList();
       final hit = tags.any((t) => SectionRecords.normalized(t) == source);
-      if (!hit) { result.add(doc); continue; }
-      final replaced = [for (final t in tags) SectionRecords.normalized(t) == source ? into.trim() : t];
-      final next = {...doc, 'tags': KnowledgeStudio.cleanTags(replaced), 'updatedAt': time};
+      if (!hit) {
+        result.add(doc);
+        continue;
+      }
+      final replaced = [
+        for (final t in tags)
+          SectionRecords.normalized(t) == source ? into.trim() : t
+      ];
+      final next = {
+        ...doc,
+        'tags': KnowledgeStudio.cleanTags(replaced),
+        'updatedAt': time
+      };
       if (KnowledgeStudio.validate([next]).isNotEmpty) {
         throw FormatException('تعذّر دمج الوسوم: ${doc['title']}');
       }

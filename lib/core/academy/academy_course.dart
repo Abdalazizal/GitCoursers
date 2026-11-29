@@ -7,7 +7,8 @@ import 'academy_duration.dart';
 class AcademyCourse {
   /// Copies a course and its live subtree as drafts. New IDs keep progress separate;
   /// only prerequisite links that stay inside the copied subtree are carried over.
-  static ({List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> links}) copyCourse({
+  static ({List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> links})
+      copyCourse({
     required List<Map<String, dynamic>> nodes,
     required List<Map<String, dynamic>> links,
     required String courseId,
@@ -16,7 +17,8 @@ class AcademyCourse {
   }) {
     final byId = {for (final n in nodes) n['id'].toString(): n};
     final course = byId[courseId];
-    if (course == null || course['type'] != 'course') throw const FormatException('هذا العنصر ليس دورة');
+    if (course == null || course['type'] != 'course')
+      throw const FormatException('هذا العنصر ليس دورة');
     final children = <String, List<Map<String, dynamic>>>{};
     for (final n in nodes) {
       if (n['archived'] == true || n['parentId'] == null) continue;
@@ -35,7 +37,9 @@ class AcademyCourse {
       }
     }
     final time = (now ?? DateTime.now()).toUtc().toIso8601String();
-    final map = {for (final n in subtree) n['id'].toString(): '$idPrefix-${n['id']}'};
+    final map = {
+      for (final n in subtree) n['id'].toString(): '$idPrefix-${n['id']}'
+    };
     final copies = <Map<String, dynamic>>[];
     for (final old in subtree) {
       final oldId = old['id'].toString();
@@ -57,7 +61,12 @@ class AcademyCourse {
       final before = map[link['beforeId']?.toString()];
       final after = map[link['afterId']?.toString()];
       if (before == null || after == null) continue;
-      copiedLinks.add({...link, 'id': '$idPrefix-${link['id']}', 'beforeId': before, 'afterId': after});
+      copiedLinks.add({
+        ...link,
+        'id': '$idPrefix-${link['id']}',
+        'beforeId': before,
+        'afterId': after
+      });
     }
     final nextNodes = [...nodes, ...copies];
     final nextLinks = [...links, ...copiedLinks];
@@ -70,13 +79,16 @@ class AcademyCourse {
   static List<String> orphanProgress(List<Map<String, dynamic>> nodes,
       List<Map<String, dynamic>> progressRows) {
     final ids = {for (final n in nodes) n['id'].toString()};
-    return [for (final row in progressRows)
-      if (!ids.contains(row['id'].toString())) row['id'].toString()];
+    return [
+      for (final row in progressRows)
+        if (!ids.contains(row['id'].toString())) row['id'].toString()
+    ];
   }
 
   /// Live counts under one course: units, lessons, total lesson minutes, and lessons that state an outcome.
   /// Archived items are skipped together with their subtree.
-  static Map<String, int> summary(String courseId, List<Map<String, dynamic>> nodes) {
+  static Map<String, int> summary(
+      String courseId, List<Map<String, dynamic>> nodes) {
     final children = <String, List<Map<String, dynamic>>>{};
     for (final n in nodes) {
       if (n['archived'] == true || n['parentId'] == null) continue;
@@ -94,11 +106,18 @@ class AcademyCourse {
         if (child['type'] == 'lesson') {
           lessons++;
           seconds += AcademyDuration.seconds(child);
-          if ((child['outcome']?.toString().trim() ?? '').isNotEmpty) withOutcome++;
+          if ((child['outcome']?.toString().trim() ?? '').isNotEmpty)
+            withOutcome++;
         }
       }
     }
-    return {'units': units, 'lessons': lessons, 'minutes': AcademyDuration.legacyMinutes(seconds), 'seconds': seconds, 'withOutcome': withOutcome};
+    return {
+      'units': units,
+      'lessons': lessons,
+      'minutes': AcademyDuration.legacyMinutes(seconds),
+      'seconds': seconds,
+      'withOutcome': withOutcome
+    };
   }
 
   /// Share of lessons that state a learning outcome, rounded down. Zero when the course has no lessons.
@@ -108,7 +127,8 @@ class AcademyCourse {
   }
 
   /// Readiness messages a reviewer sees before publishing; empty when the course is ready.
-  static List<String> readinessIssues(String courseId, List<Map<String, dynamic>> nodes) {
+  static List<String> readinessIssues(
+      String courseId, List<Map<String, dynamic>> nodes) {
     final s = summary(courseId, nodes);
     final lessons = s['lessons'] ?? 0;
     if (lessons == 0) return const ['أضف درساً واحداً على الأقل قبل المراجعة'];
@@ -117,9 +137,13 @@ class AcademyCourse {
   }
 
   /// A course must contain at least one lesson before it can be published.
-  static List<String> publishIssues(Map<String, dynamic> course, List<Map<String, dynamic>> nodes) {
+  static List<String> publishIssues(
+      Map<String, dynamic> course, List<Map<String, dynamic>> nodes) {
     if (course['type'] != 'course') return const [];
-    final lessons = AcademyTrack.summary(course['id'].toString(), nodes)['lessons'] ?? 0;
-    return lessons == 0 ? const ['أضف درساً واحداً على الأقل قبل نشر الدورة'] : const [];
+    final lessons =
+        AcademyTrack.summary(course['id'].toString(), nodes)['lessons'] ?? 0;
+    return lessons == 0
+        ? const ['أضف درساً واحداً على الأقل قبل نشر الدورة']
+        : const [];
   }
 }

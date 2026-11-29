@@ -8,26 +8,48 @@ import 'package:smart_horizons_academy/core/academy/academy_curriculum.dart';
 //   d: 'ألف' published, sortOrder 4, updated value is not a date
 void main() {
   final rows = <Map<String, dynamic>>[
-    {'id': 'a', 'title': 'باء', 'status': 'published', 'sortOrder': 2,
-      'updatedAt': '2026-01-03T00:00:00Z'},
-    {'id': 'b', 'title': 'ألف', 'status': 'draft', 'sortOrder': 1,
-      'updatedAt': '2026-01-05T00:00:00Z'},
-    {'id': 'c', 'title': 'جيم', 'status': 'approved', 'sortOrder': 3,
-      'updatedAt': '2026-01-01T00:00:00Z'},
-    {'id': 'd', 'title': 'ألف', 'status': 'published', 'sortOrder': 4,
-      'updatedAt': 'not a date'},
+    {
+      'id': 'a',
+      'title': 'باء',
+      'status': 'published',
+      'sortOrder': 2,
+      'updatedAt': '2026-01-03T00:00:00Z'
+    },
+    {
+      'id': 'b',
+      'title': 'ألف',
+      'status': 'draft',
+      'sortOrder': 1,
+      'updatedAt': '2026-01-05T00:00:00Z'
+    },
+    {
+      'id': 'c',
+      'title': 'جيم',
+      'status': 'approved',
+      'sortOrder': 3,
+      'updatedAt': '2026-01-01T00:00:00Z'
+    },
+    {
+      'id': 'd',
+      'title': 'ألف',
+      'status': 'published',
+      'sortOrder': 4,
+      'updatedAt': 'not a date'
+    },
   ];
 
   List<String> ids(String mode) => [
-    for (final row in AcademyCurriculum.sortItems(rows, mode)) row['id'] as String,
-  ];
+        for (final row in AcademyCurriculum.sortItems(rows, mode))
+          row['id'] as String,
+      ];
 
   test('order mode follows sortOrder', () {
     expect(ids('order'), ['b', 'a', 'c', 'd']);
     expect(ids('unknown'), ['b', 'a', 'c', 'd']);
   });
 
-  test('title mode uses normalised Arabic and breaks ties by curriculum order', () {
+  test('title mode uses normalised Arabic and breaks ties by curriculum order',
+      () {
     // 'الف' (b, d tie -> b first) < 'باء' < 'جيم'
     expect(ids('title'), ['b', 'd', 'a', 'c']);
   });
@@ -37,7 +59,8 @@ void main() {
     expect(ids('updated'), ['b', 'a', 'c', 'd']);
   });
 
-  test('status mode follows the workflow order and ties by curriculum order', () {
+  test('status mode follows the workflow order and ties by curriculum order',
+      () {
     // draft (b), approved (c), then published: a before d by sortOrder
     expect(ids('status'), ['b', 'c', 'a', 'd']);
   });
@@ -50,6 +73,6 @@ void main() {
 
   test('every offered sort mode is handled', () {
     expect(AcademyCurriculum.sortModes.keys.toList(),
-      ['order', 'title', 'updated', 'status']);
+        ['order', 'title', 'updated', 'status']);
   });
 }

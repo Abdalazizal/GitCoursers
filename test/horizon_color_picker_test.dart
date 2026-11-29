@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/app/widgets/horizon_color_picker.dart';
 
 void main() {
-  test('parseHex accepts six digits with or without #, and three-digit shorthand', () {
+  test(
+      'parseHex accepts six digits with or without #, and three-digit shorthand',
+      () {
     expect(HorizonColorPicker.parseHex('7952E8'), const Color(0xFF7952E8));
     expect(HorizonColorPicker.parseHex('#7952e8'), const Color(0xFF7952E8));
     // Shorthand expands each digit: abc -> aabbcc.
@@ -24,8 +26,12 @@ void main() {
 
   testWidgets('typing a valid hex reports the color live', (tester) async {
     final reported = <Color>[];
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: HorizonColorPicker(
-      title: 'اختبار', initial: const Color(0xFF7952E8), onChanged: reported.add))));
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: HorizonColorPicker(
+                title: 'اختبار',
+                initial: const Color(0xFF7952E8),
+                onChanged: reported.add))));
 
     await tester.enterText(find.byType(TextField), '000000');
     await tester.pump();
@@ -33,10 +39,15 @@ void main() {
     expect(reported.last, const Color(0xFF000000));
   });
 
-  testWidgets('an invalid hex shows an error and reports nothing', (tester) async {
+  testWidgets('an invalid hex shows an error and reports nothing',
+      (tester) async {
     final reported = <Color>[];
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: HorizonColorPicker(
-      title: 'اختبار', initial: const Color(0xFF7952E8), onChanged: reported.add))));
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: HorizonColorPicker(
+                title: 'اختبار',
+                initial: const Color(0xFF7952E8),
+                onChanged: reported.add))));
 
     await tester.enterText(find.byType(TextField), 'xyz');
     await tester.pump();

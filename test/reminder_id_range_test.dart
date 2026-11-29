@@ -15,19 +15,27 @@ void main() {
     const reviewId = 20260317;
     for (var i = 0; i < 2000; i++) {
       final id = ReminderSchedule.notificationId('session_$i');
-      expect(id >= ReminderSchedule.minNotificationId, isTrue, reason: 'session_$i');
+      expect(id >= ReminderSchedule.minNotificationId, isTrue,
+          reason: 'session_$i');
       expect(id <= 0x7fffffff, isTrue, reason: 'session_$i');
-      expect(id >= projectLow && id <= projectHigh, isFalse, reason: 'session_$i');
+      expect(id >= projectLow && id <= projectHigh, isFalse,
+          reason: 'session_$i');
       expect(id == reviewId, isFalse, reason: 'session_$i');
     }
   });
 
   test('the same session ID always gives the same notification ID', () {
-    expect(ReminderSchedule.notificationId('abc'), ReminderSchedule.notificationId('abc'));
-    expect(ReminderSchedule.notificationId('abc') == ReminderSchedule.notificationId('abd'), isFalse);
+    expect(ReminderSchedule.notificationId('abc'),
+        ReminderSchedule.notificationId('abc'));
+    expect(
+        ReminderSchedule.notificationId('abc') ==
+            ReminderSchedule.notificationId('abd'),
+        isFalse);
   });
 
-  test('the lowest study ID is the constant, and the constant sits above the reserved ranges', () {
+  test(
+      'the lowest study ID is the constant, and the constant sits above the reserved ranges',
+      () {
     expect(ReminderSchedule.minNotificationId, 100000000);
     expect(ReminderSchedule.minNotificationId > 40000059, isTrue);
     expect(ReminderSchedule.minNotificationId > 20260317, isTrue);

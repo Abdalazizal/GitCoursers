@@ -19,7 +19,9 @@ void main() {
     {'id': 'loose', 'status': 1, 'updatedAt': '2026-11-14T09:00:00'},
   ];
 
-  test('track summary counts lessons under the track and shows the last lesson in progress', () {
+  test(
+      'track summary counts lessons under the track and shows the last lesson in progress',
+      () {
     final rows = ProgressTracking.summaries(nodes, progress);
     final a = rows.firstWhere((r) => r['track'] == 'المسار أ');
     expect(a['total'], 3);
@@ -31,22 +33,45 @@ void main() {
     expect(b['lastInProgress'], isNull);
   });
 
-  test('evidence lists completed lessons newest first, and unassigned counts lessons without a track', () {
+  test(
+      'evidence lists completed lessons newest first, and unassigned counts lessons without a track',
+      () {
     final evidence = ProgressTracking.evidence(nodes, progress);
     expect(evidence.map((e) => e['title']).toList(), ['درس 4', 'درس 1']);
     expect(evidence.first['track'], 'المسار ب');
     expect(ProgressTracking.unassigned(nodes, progress), 1);
   });
 
-  test('a lesson with an unmet prerequisite is locked, and a completed prerequisite unlocks it', () {
+  test(
+      'a lesson with an unmet prerequisite is locked, and a completed prerequisite unlocks it',
+      () {
     final gated = <Map<String, dynamic>>[
       {'id': 'p1', 'title': 'أساس', 'level': 5, 'parentId': ''},
-      {'id': 'p2', 'title': 'تالٍ', 'level': 5, 'parentId': '', 'prerequisites': ['p1']},
-      {'id': 'p3', 'title': 'متقدم', 'level': 5, 'parentId': '', 'prerequisites': ['p1', 'p2']},
-      {'id': 'p4', 'title': 'بمتطلب مفقود', 'level': 5, 'parentId': '', 'prerequisites': ['ghost']},
+      {
+        'id': 'p2',
+        'title': 'تالٍ',
+        'level': 5,
+        'parentId': '',
+        'prerequisites': ['p1']
+      },
+      {
+        'id': 'p3',
+        'title': 'متقدم',
+        'level': 5,
+        'parentId': '',
+        'prerequisites': ['p1', 'p2']
+      },
+      {
+        'id': 'p4',
+        'title': 'بمتطلب مفقود',
+        'level': 5,
+        'parentId': '',
+        'prerequisites': ['ghost']
+      },
     ];
     final before = ProgressTracking.locked(gated, const []);
-    expect(before.map((r) => r['title']).toList(), ['تالٍ', 'متقدم', 'بمتطلب مفقود']);
+    expect(before.map((r) => r['title']).toList(),
+        ['تالٍ', 'متقدم', 'بمتطلب مفقود']);
     expect(before[0]['requires'], 'أساس');
     expect(before[1]['requires'], 'أساس، تالٍ');
     expect(before.last['requires'], 'متطلب غير موجود (ghost)');

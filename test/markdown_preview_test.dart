@@ -1,12 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/core/knowledge/markdown_preview.dart';
 
-List<String> kinds(List<MarkdownBlock> blocks) => [for (final b in blocks) b.kind];
+List<String> kinds(List<MarkdownBlock> blocks) =>
+    [for (final b in blocks) b.kind];
 
 void main() {
   test('headings, paragraphs, lists and quotes are read in order', () {
-    final blocks = MarkdownPreview.parse('# عنوان\nنص أول\nنص ثان\n\n- نقطة\n1. خطوة\n> اقتباس');
-    expect(kinds(blocks), ['heading', 'paragraph', 'bullet', 'numbered', 'quote']);
+    final blocks = MarkdownPreview.parse(
+        '# عنوان\nنص أول\nنص ثان\n\n- نقطة\n1. خطوة\n> اقتباس');
+    expect(
+        kinds(blocks), ['heading', 'paragraph', 'bullet', 'numbered', 'quote']);
     expect(blocks[0].level, 1);
     expect(blocks[0].text, 'عنوان');
     expect(blocks[1].text, 'نص أول نص ثان');
@@ -27,16 +30,21 @@ void main() {
     expect(blocks.single.text, 'unclosed');
   });
 
-  test('a formula block and a table are read; the separator row is dropped', () {
+  test('a formula block and a table are read; the separator row is dropped',
+      () {
     final formula = MarkdownPreview.parse('\$\$\nE=mc^2\n\$\$');
     expect(kinds(formula), ['formula']);
     expect(formula.single.text, 'E=mc^2');
     final table = MarkdownPreview.parse('| a | b |\n| --- | --- |\n| 1 | 2 |');
     expect(kinds(table), ['table']);
-    expect(table.single.rows, [['a', 'b'], ['1', '2']]);
+    expect(table.single.rows, [
+      ['a', 'b'],
+      ['1', '2']
+    ]);
   });
 
-  test('a rule, a seven-hash line and empty text are read as the spec requires', () {
+  test('a rule, a seven-hash line and empty text are read as the spec requires',
+      () {
     expect(kinds(MarkdownPreview.parse('---')), ['rule']);
     final seven = MarkdownPreview.parse('####### سبعة');
     expect(kinds(seven), ['paragraph']);

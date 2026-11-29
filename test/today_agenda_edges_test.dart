@@ -4,12 +4,20 @@ import 'package:smart_horizons_academy/core/learning/today_agenda.dart';
 /// Section 01 item 04 (خطة اليوم): boundary values checked by hand.
 Map<String, dynamic> session(String title, String startsAt,
         {int minutes = 30, bool done = false, String priority = 'normal'}) =>
-    {'title': title, 'startsAt': startsAt, 'durationMinutes': minutes, 'priority': priority, 'done': done};
+    {
+      'title': title,
+      'startsAt': startsAt,
+      'durationMinutes': minutes,
+      'priority': priority,
+      'done': done
+    };
 
 void main() {
   final now = DateTime(2026, 11, 16, 8);
 
-  test('a session starting exactly at midnight belongs to today; one at the next midnight does not', () {
+  test(
+      'a session starting exactly at midnight belongs to today; one at the next midnight does not',
+      () {
     final rows = TodayAgenda.build([
       session('قبل', '2026-11-15T23:59:00'),
       session('منتصف', '2026-11-16T00:00:00'),
@@ -33,7 +41,9 @@ void main() {
     expect(rows.map((r) => r['title']).toList(), ['دقيقة', 'أربع', 'ثمانمئة']);
   });
 
-  test('back-to-back sessions do not overlap when one ends exactly as the next starts', () {
+  test(
+      'back-to-back sessions do not overlap when one ends exactly as the next starts',
+      () {
     final rows = TodayAgenda.build([
       session('أ', '2026-11-16T10:00:00', minutes: 60),
       session('ب', '2026-11-16T11:00:00', minutes: 30),

@@ -9,7 +9,8 @@ class DayPlanDesign {
   static const violet = Color(0xFF7542F5);
   static const ink = Color(0xFF102C66);
 
-  static Future<DateTime?> pickDate(BuildContext context, DateTime initialDate) {
+  static Future<DateTime?> pickDate(
+      BuildContext context, DateTime initialDate) {
     return showDatePicker(
       context: context,
       initialDate: initialDate,
@@ -21,17 +22,21 @@ class DayPlanDesign {
       builder: (context, child) => Theme(
         data: Theme.of(context).copyWith(
           colorScheme: const ColorScheme.light(
-            primary: blue, onPrimary: Colors.white,
-            secondary: violet, onSecondary: Colors.white,
-            surface: Color(0xFFF4F9FF), onSurface: ink,
+            primary: blue,
+            onPrimary: Colors.white,
+            secondary: violet,
+            onSecondary: Colors.white,
+            surface: Color(0xFFF4F9FF),
+            onSurface: ink,
           ),
           datePickerTheme: DatePickerThemeData(
             backgroundColor: const Color(0xFFF4F9FF),
             headerBackgroundColor: navy,
             headerForegroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
             dayShape: WidgetStatePropertyAll(RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12))),
+                borderRadius: BorderRadius.circular(12))),
             todayBorder: const BorderSide(color: cyan, width: 2),
             cancelButtonStyle: TextButton.styleFrom(foregroundColor: ink),
             confirmButtonStyle: TextButton.styleFrom(foregroundColor: blue),
@@ -48,8 +53,12 @@ class DayPlanDesign {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
         gradient: const LinearGradient(colors: [cyan, blue, violet]),
-        boxShadow: [BoxShadow(color: blue.withValues(alpha: .24),
-          blurRadius: 20, offset: const Offset(0, 7))],
+        boxShadow: [
+          BoxShadow(
+              color: blue.withValues(alpha: .24),
+              blurRadius: 20,
+              offset: const Offset(0, 7))
+        ],
       ),
       padding: const EdgeInsets.all(2),
       child: Material(
@@ -61,10 +70,15 @@ class DayPlanDesign {
           child: const Padding(
             padding: EdgeInsets.symmetric(vertical: 18, horizontal: 22),
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(Icons.playlist_add_check_circle_rounded, color: blue, size: 29),
+              Icon(Icons.playlist_add_check_circle_rounded,
+                  color: blue, size: 29),
               SizedBox(width: 16),
-              Flexible(child: Text('مهمة جديدة', style: TextStyle(
-                fontSize: 22, fontWeight: FontWeight.w900, color: ink))),
+              Flexible(
+                  child: Text('مهمة جديدة',
+                      style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: ink))),
               SizedBox(width: 12),
               Icon(Icons.add_circle_rounded, color: violet, size: 32),
             ]),

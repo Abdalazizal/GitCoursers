@@ -3,8 +3,11 @@ import 'package:smart_horizons_academy/core/academy/lesson_presentation.dart';
 import 'package:smart_horizons_academy/core/academy/lesson_reading.dart';
 
 void main() {
-  test('paragraphs are split by blank lines, including CRLF and lines with spaces', () {
-    expect(LessonReading.paragraphs({'body': 'أ\r\n\r\nب\n   \nج'}), ['أ', 'ب', 'ج']);
+  test(
+      'paragraphs are split by blank lines, including CRLF and lines with spaces',
+      () {
+    expect(LessonReading.paragraphs({'body': 'أ\r\n\r\nب\n   \nج'}),
+        ['أ', 'ب', 'ج']);
   });
 
   test('a body with no text, or only spaces, has no slides', () {

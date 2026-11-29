@@ -4,16 +4,27 @@ import 'package:smart_horizons_academy/features/home/widgets/premium_task_dialog
 import 'package:smart_horizons_academy/features/home/widgets/premium_today_summary.dart';
 
 void main() {
-  testWidgets('Daily summary shows actual counts and actionable shortcuts', (tester) async {
+  testWidgets('Daily summary shows actual counts and actionable shortcuts',
+      (tester) async {
     await tester.binding.setSurfaceSize(const Size(1024, 1000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     var added = false;
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(
-      child: PremiumTodaySummary(date: DateTime(2026, 11, 18),
-        completed: 2, total: 5, plannedMinutes: 120, completedMinutes: 45,
-        onPrevious: () {}, onNext: () {}, onPickDate: () {},
-        onSelectDate: (_) {},
-        onAdd: () => added = true, onFocus: () {}, onCoach: () {})))));
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: SingleChildScrollView(
+                child: PremiumTodaySummary(
+                    date: DateTime(2026, 11, 18),
+                    completed: 2,
+                    total: 5,
+                    plannedMinutes: 120,
+                    completedMinutes: 45,
+                    onPrevious: () {},
+                    onNext: () {},
+                    onPickDate: () {},
+                    onSelectDate: (_) {},
+                    onAdd: () => added = true,
+                    onFocus: () {},
+                    onCoach: () {})))));
     expect(find.text('2 / 5'), findsOneWidget);
     expect(find.text('40%'), findsOneWidget);
     await tester.tap(find.text('مهمة جديدة'));
@@ -24,11 +35,17 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(1024, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     PremiumTaskDraft? result;
-    await tester.pumpWidget(MaterialApp(home: Builder(builder: (context) =>
-      Scaffold(body: FilledButton(onPressed: () async {
-        result = await showDialog<PremiumTaskDraft>(context: context,
-          builder: (_) => PremiumTaskDialog(initialDate: DateTime(2026, 11, 18)));
-      }, child: const Text('افتح'))))));
+    await tester.pumpWidget(MaterialApp(
+        home: Builder(
+            builder: (context) => Scaffold(
+                body: FilledButton(
+                    onPressed: () async {
+                      result = await showDialog<PremiumTaskDraft>(
+                          context: context,
+                          builder: (_) => PremiumTaskDialog(
+                              initialDate: DateTime(2026, 11, 18)));
+                    },
+                    child: const Text('افتح'))))));
     await tester.tap(find.text('افتح'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('إضافة المهمة'));

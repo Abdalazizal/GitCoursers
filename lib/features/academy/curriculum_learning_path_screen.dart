@@ -49,12 +49,15 @@ class _CurriculumLearningPathScreenState
   }
 
   @override
-  Widget build(BuildContext context) => AcademySnowScope(builder: _buildContent);
+  Widget build(BuildContext context) =>
+      AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('مساري التعليمي'), bottom: const HorizonAppBarAccent()),
+      appBar: AppBar(
+          title: const Text('مساري التعليمي'),
+          bottom: const HorizonAppBarAccent()),
       body: ValueListenableBuilder<int>(
         valueListenable: widget.store.revision,
         builder: (context, _, __) {
@@ -62,21 +65,35 @@ class _CurriculumLearningPathScreenState
             final nodes = widget.store.readRecords(AcademyCurriculum.nodesKey);
             final links = widget.store.readRecords(AcademyCurriculum.linksKey);
             final progress = widget.store.readRecords(LessonProgress.key);
-            final questions = widget.store.readRecords(ObjectiveQuiz.questionsKey);
-            final attempts = widget.store.readRecords(ObjectiveQuiz.attemptsKey);
+            final questions =
+                widget.store.readRecords(ObjectiveQuiz.questionsKey);
+            final attempts =
+                widget.store.readRecords(ObjectiveQuiz.attemptsKey);
             final byId = {for (final n in nodes) n['id'].toString(): n};
             final all = CurriculumLearningPath.build(
-              nodes: nodes, links: links, progress: progress,
-              questions: questions, attempts: attempts);
+                nodes: nodes,
+                links: links,
+                progress: progress,
+                questions: questions,
+                attempts: attempts);
             final query = search.trim().toLowerCase();
-            final items = all.where((lesson) =>
-              (statusFilter == 'all' || lesson.status == statusFilter) &&
-              (query.isEmpty || lesson.title.toLowerCase().contains(query))
-            ).toList();
-            final readyCount = all.where((n) => n.status == CurriculumLearningPath.ready).length;
-            final studiedCount = all.where((n) => n.status == CurriculumLearningPath.studied).length;
-            final blockedCount = all.where((n) => n.status == CurriculumLearningPath.blocked).length;
-            return HorizonListView.children(padding: const EdgeInsets.all(16), children: [
+            final items = all
+                .where((lesson) =>
+                    (statusFilter == 'all' || lesson.status == statusFilter) &&
+                    (query.isEmpty ||
+                        lesson.title.toLowerCase().contains(query)))
+                .toList();
+            final readyCount = all
+                .where((n) => n.status == CurriculumLearningPath.ready)
+                .length;
+            final studiedCount = all
+                .where((n) => n.status == CurriculumLearningPath.studied)
+                .length;
+            final blockedCount = all
+                .where((n) => n.status == CurriculumLearningPath.blocked)
+                .length;
+            return HorizonListView
+                .children(padding: const EdgeInsets.all(16), children: [
               Container(
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
@@ -86,95 +103,143 @@ class _CurriculumLearningPathScreenState
                     theme.colorScheme.tertiary,
                   ]),
                 ),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.route_outlined, color: Colors.white, size: 34),
-                    const SizedBox(height: 8),
-                    const Text('خطوتك القادمة مبنية على متطلباتك',
-                      style: TextStyle(color: Colors.white, fontSize: 21,
-                        fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 8),
-                    const Text('تظهر الدروس المنشورة فقط. يعتمد الترتيب على سجلات دراستك الحقيقية، '
-                      'ولا يحوّل مشاهدة الدرس إلى شهادة إتقان.',
-                      style: TextStyle(color: Colors.white)),
-                  ]),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.route_outlined,
+                          color: Colors.white, size: 34),
+                      const SizedBox(height: 8),
+                      const Text('خطوتك القادمة مبنية على متطلباتك',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 21,
+                              fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      const Text(
+                          'تظهر الدروس المنشورة فقط. يعتمد الترتيب على سجلات دراستك الحقيقية، '
+                          'ولا يحوّل مشاهدة الدرس إلى شهادة إتقان.',
+                          style: TextStyle(color: Colors.white)),
+                    ]),
               ),
               const SizedBox(height: 12),
               Wrap(spacing: 8, runSpacing: 8, children: [
-                Chip(avatar: const Icon(Icons.menu_book_outlined, size: 18),
-                  label: Text('المتاح: ${all.length}')),
-                Chip(avatar: const Icon(Icons.play_circle_outline, size: 18),
-                  label: Text('جاهز: $readyCount')),
-                Chip(avatar: const Icon(Icons.check_circle_outline, size: 18),
-                  label: Text('درست: $studiedCount')),
-                Chip(avatar: const Icon(Icons.lock_outline, size: 18),
-                  label: Text('يحتاج متطلبات: $blockedCount')),
+                Chip(
+                    avatar: const Icon(Icons.menu_book_outlined, size: 18),
+                    label: Text('المتاح: ${all.length}')),
+                Chip(
+                    avatar: const Icon(Icons.play_circle_outline, size: 18),
+                    label: Text('جاهز: $readyCount')),
+                Chip(
+                    avatar: const Icon(Icons.check_circle_outline, size: 18),
+                    label: Text('درست: $studiedCount')),
+                Chip(
+                    avatar: const Icon(Icons.lock_outline, size: 18),
+                    label: Text('يحتاج متطلبات: $blockedCount')),
               ]),
               const SizedBox(height: 14),
               TextField(
                 decoration: const InputDecoration(
-                  labelText: 'ابحث عن درس منشور',
-                  prefixIcon: Icon(Icons.search_outlined),
-                  border: OutlineInputBorder()),
+                    labelText: 'ابحث عن درس منشور',
+                    prefixIcon: Icon(Icons.search_outlined),
+                    border: OutlineInputBorder()),
                 onChanged: (v) => setState(() => search = v),
               ),
               const SizedBox(height: 12),
               Wrap(spacing: 6, runSpacing: 6, children: [
                 for (final choice in labels.entries)
-                  ChoiceChip(label: Text(choice.value),
-                    selected: statusFilter == choice.key,
-                    onSelected: (_) => setState(() => statusFilter = choice.key)),
+                  ChoiceChip(
+                      label: Text(choice.value),
+                      selected: statusFilter == choice.key,
+                      onSelected: (_) =>
+                          setState(() => statusFilter = choice.key)),
               ]),
               const SizedBox(height: 10),
               OutlinedButton.icon(
-                onPressed: () => Navigator.push(context, MaterialPageRoute<void>(
-                  builder: (_) => ObjectiveQuizScreen(store: widget.store))),
+                onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                        builder: (_) =>
+                            ObjectiveQuizScreen(store: widget.store))),
                 icon: const Icon(Icons.quiz_outlined),
                 label: const Text('اختبار المهارات والمتطلبات محلياً'),
               ),
               const SizedBox(height: 8),
               if (items.isEmpty)
-                const HorizonListRow(leading: Icon(Icons.info_outline), title: Text('لا توجد دروس مطابقة'), subtitle: Text('جرّب تغيير المرشح أو اطلب نشر دروس جديدة من إدارة الأكاديمية.')),
+                const HorizonListRow(
+                    leading: Icon(Icons.info_outline),
+                    title: Text('لا توجد دروس مطابقة'),
+                    subtitle: Text(
+                        'جرّب تغيير المرشح أو اطلب نشر دروس جديدة من إدارة الأكاديمية.')),
               for (final item in items)
-                HorizonPanel(padding: EdgeInsets.zero, child: Padding(padding: const EdgeInsets.all(10),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      HorizonListRow(leading: CircleAvatar(child: Icon(symbol(item.status))), title: Text(item.title, style: theme.textTheme.titleMedium), subtitle: Text('${labels[item.status]} • ${AcademyDuration.format(item.durationSeconds)} مخططة'), trailing: const Icon(Icons.chevron_left), onTap: item.status == CurriculumLearningPath.blocked
-                          ? null : () => _openLesson(item.id)),
-                      if (item.missingNames.isNotEmpty)
-                        Padding(padding: const EdgeInsetsDirectional.only(start: 14, end: 14, bottom: 8),
-                          child: Text('المتطلبات غير المستوفاة: ${item.missingNames.join('، ')}',
-                            style: theme.textTheme.bodySmall)),
-                      for (final requiredId in item.missingIds)
-                        if (byId[requiredId]?['type'] == 'skill')
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            child: OutlinedButton.icon(
-                              onPressed: () => Navigator.push(context,
-                                MaterialPageRoute<void>(builder: (_) =>
-                                  ObjectiveQuizScreen(
-                                    store: widget.store,
-                                    initialSkillId: requiredId))),
-                              icon: const Icon(Icons.quiz_outlined),
-                              label: Text('تقييم مهارة: ${byId[requiredId]?['title'] ?? requiredId}'),
-                            )),
-                      Align(alignment: AlignmentDirectional.centerEnd,
-                        child: TextButton.icon(
-                          onPressed: item.status == CurriculumLearningPath.blocked
-                            ? null : () => _openLesson(item.id),
-                          icon: const Icon(Icons.open_in_new_outlined),
-                          label: const Text('فتح الدرس وملاحظاتي'),
-                        )),
-                    ]))),
+                HorizonPanel(
+                    padding: EdgeInsets.zero,
+                    child: Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              HorizonListRow(
+                                  leading: CircleAvatar(
+                                      child: Icon(symbol(item.status))),
+                                  title: Text(item.title,
+                                      style: theme.textTheme.titleMedium),
+                                  subtitle: Text(
+                                      '${labels[item.status]} • ${AcademyDuration.format(item.durationSeconds)} مخططة'),
+                                  trailing: const Icon(Icons.chevron_left),
+                                  onTap: item.status ==
+                                          CurriculumLearningPath.blocked
+                                      ? null
+                                      : () => _openLesson(item.id)),
+                              if (item.missingNames.isNotEmpty)
+                                Padding(
+                                    padding: const EdgeInsetsDirectional.only(
+                                        start: 14, end: 14, bottom: 8),
+                                    child: Text(
+                                        'المتطلبات غير المستوفاة: ${item.missingNames.join('، ')}',
+                                        style: theme.textTheme.bodySmall)),
+                              for (final requiredId in item.missingIds)
+                                if (byId[requiredId]?['type'] == 'skill')
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12),
+                                      child: OutlinedButton.icon(
+                                        onPressed: () => Navigator.push(
+                                            context,
+                                            MaterialPageRoute<void>(
+                                                builder: (_) =>
+                                                    ObjectiveQuizScreen(
+                                                        store: widget.store,
+                                                        initialSkillId:
+                                                            requiredId))),
+                                        icon: const Icon(Icons.quiz_outlined),
+                                        label: Text(
+                                            'تقييم مهارة: ${byId[requiredId]?['title'] ?? requiredId}'),
+                                      )),
+                              Align(
+                                  alignment: AlignmentDirectional.centerEnd,
+                                  child: TextButton.icon(
+                                    onPressed: item.status ==
+                                            CurriculumLearningPath.blocked
+                                        ? null
+                                        : () => _openLesson(item.id),
+                                    icon:
+                                        const Icon(Icons.open_in_new_outlined),
+                                    label: const Text('فتح الدرس وملاحظاتي'),
+                                  )),
+                            ]))),
               const SizedBox(height: 30),
-              Text('ملاحظة: متطلبات المهارات يمكن استيفاؤها بتقييم موضوعي محلي مرتبط '
-                'بإصدار المهارة والأسئلة. هذا إثبات تدريب على الجهاز، وليس اعتماداً أكاديمياً مؤسسياً.',
-                style: theme.textTheme.bodySmall),
+              Text(
+                  'ملاحظة: متطلبات المهارات يمكن استيفاؤها بتقييم موضوعي محلي مرتبط '
+                  'بإصدار المهارة والأسئلة. هذا إثبات تدريب على الجهاز، وليس اعتماداً أكاديمياً مؤسسياً.',
+                  style: theme.textTheme.bodySmall),
               const SizedBox(height: 60),
             ]);
           } catch (e) {
-            return Center(child: Padding(padding: const EdgeInsets.all(24),
-              child: SelectableText('تعذر عرض مسار التعلم دون تغيير سجلاتك: $e')));
+            return Center(
+                child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: SelectableText(
+                        'تعذر عرض مسار التعلم دون تغيير سجلاتك: $e')));
           }
         },
       ),
@@ -182,8 +247,11 @@ class _CurriculumLearningPathScreenState
   }
 
   Future<void> _openLesson(String lessonId) async {
-    await Navigator.push<void>(context, MaterialPageRoute(
-      builder: (_) => LessonReadingScreen(store: widget.store, lessonId: lessonId)));
+    await Navigator.push<void>(
+        context,
+        MaterialPageRoute(
+            builder: (_) =>
+                LessonReadingScreen(store: widget.store, lessonId: lessonId)));
     // ValueListenableBuilder refreshes after a successful committed write.
   }
 }

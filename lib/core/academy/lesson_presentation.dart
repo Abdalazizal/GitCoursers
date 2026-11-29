@@ -4,10 +4,12 @@ import 'lesson_reading.dart';
 /// Interactive slide representation of a published text lesson.
 /// This does not import PowerPoint or generate multimedia presentations.
 class LessonPresentation {
-  static List<String> slides(String lessonId, List<Map<String, dynamic>> nodes) {
+  static List<String> slides(
+      String lessonId, List<Map<String, dynamic>> nodes) {
     final lesson = LessonReading.lesson(lessonId, nodes);
     final paragraphs = LessonReading.paragraphs(lesson);
-    if (paragraphs.isEmpty) throw const FormatException('لا يوجد محتوى دراسي للعرض');
+    if (paragraphs.isEmpty)
+      throw const FormatException('لا يوجد محتوى دراسي للعرض');
     return List.unmodifiable(paragraphs);
   }
 
@@ -19,6 +21,7 @@ class LessonPresentation {
   }
 
   static List<Map<String, dynamic>> lessons(List<Map<String, dynamic>> nodes) =>
-    AcademyCurriculum.filter(nodes, type: 'lesson')
-      .where((n) => LessonReading.paragraphs(n).isNotEmpty).toList();
+      AcademyCurriculum.filter(nodes, type: 'lesson')
+          .where((n) => LessonReading.paragraphs(n).isNotEmpty)
+          .toList();
 }

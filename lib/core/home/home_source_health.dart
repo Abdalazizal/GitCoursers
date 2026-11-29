@@ -34,9 +34,14 @@ class HomeSourceHealth {
       final id = row['id'];
       final stamp = row['completedAt'];
       final percent = row['percent'];
-      if (id is! String || id.trim().isEmpty || !ids.add(id) ||
+      if (id is! String ||
+          id.trim().isEmpty ||
+          !ids.add(id) ||
           DateTime.tryParse(stamp?.toString() ?? '') == null ||
-          percent is! num || !percent.isFinite || percent < 0 || percent > 100 ||
+          percent is! num ||
+          !percent.isFinite ||
+          percent < 0 ||
+          percent > 100 ||
           row['bySubject'] is! Map) {
         return false;
       }
@@ -44,15 +49,19 @@ class HomeSourceHealth {
       var totalQuestions = 0;
       var totalRecalled = 0;
       for (final entry in breakdown.entries) {
-        if (entry.key is! String || (entry.key as String).trim().isEmpty ||
+        if (entry.key is! String ||
+            (entry.key as String).trim().isEmpty ||
             entry.value is! Map) {
           return false;
         }
         final counts = entry.value as Map;
         final total = counts['total'];
         final correct = counts['correct'];
-        if (total is! int || total <= 0 || correct is! int ||
-            correct < 0 || correct > total) {
+        if (total is! int ||
+            total <= 0 ||
+            correct is! int ||
+            correct < 0 ||
+            correct > total) {
           return false;
         }
         totalQuestions += total;
@@ -63,15 +72,19 @@ class HomeSourceHealth {
       if (row.containsKey('total') || row.containsKey('correct')) {
         final total = row['total'];
         final correct = row['correct'];
-        if (total is! int || total < 0 || correct is! int ||
-            correct < 0 || correct > total) {
+        if (total is! int ||
+            total < 0 ||
+            correct is! int ||
+            correct < 0 ||
+            correct > total) {
           return false;
         }
         if (breakdown.isNotEmpty &&
             (totalQuestions != total || totalRecalled != correct)) {
           return false;
         }
-        if (total > 0 && (100 * correct / total).round() != percent) return false;
+        if (total > 0 && (100 * correct / total).round() != percent)
+          return false;
       }
     }
     return true;

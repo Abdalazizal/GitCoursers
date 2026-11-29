@@ -16,8 +16,11 @@ void main() {
     {'id': 'x', 'status': 2},
   ];
 
-  test('subject completion counts only lessons under a subject, by current status', () {
-    final rows = PerformanceIndicators.subjectCompletion(nodes: nodes, progress: progress);
+  test(
+      'subject completion counts only lessons under a subject, by current status',
+      () {
+    final rows = PerformanceIndicators.subjectCompletion(
+        nodes: nodes, progress: progress);
     expect(rows.length, 1);
     expect(rows.single['subject'], 'الرياضيات');
     expect(rows.single['done'], 1);
@@ -25,13 +28,19 @@ void main() {
     expect(rows.single['percent'], 33);
   });
 
-  test('report text lists the counts, average, subject completion and the self-reported note', () {
+  test(
+      'report text lists the counts, average, subject completion and the self-reported note',
+      () {
     final text = PerformanceIndicators.reportText(
       days: 7,
       subjectLabel: 'كل المواد',
       counts: const {
-        'tasks': 2, 'previousTasks': 1, 'lessons': 1, 'previousLessons': 0,
-        'assessments': 1, 'previousAssessments': 1,
+        'tasks': 2,
+        'previousTasks': 1,
+        'lessons': 1,
+        'previousLessons': 0,
+        'assessments': 1,
+        'previousAssessments': 1,
       },
       average: 50,
       completion: const [

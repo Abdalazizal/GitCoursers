@@ -3,9 +3,21 @@ import 'package:smart_horizons_academy/core/catalog/catalog_insights.dart';
 
 void main() {
   final sections = <Map<String, dynamic>>[
-    {'id': 's1', 'title': 'الكتب', 'children': [
-      {'id': 'a', 'title': 'مراجع'}, {'id': 'b', 'title': 'ملخصات'}]},
-    {'id': 's2', 'title': 'التجارب', 'children': [{'id': 'x', 'title': 'مختبر'}]},
+    {
+      'id': 's1',
+      'title': 'الكتب',
+      'children': [
+        {'id': 'a', 'title': 'مراجع'},
+        {'id': 'b', 'title': 'ملخصات'}
+      ]
+    },
+    {
+      'id': 's2',
+      'title': 'التجارب',
+      'children': [
+        {'id': 'x', 'title': 'مختبر'}
+      ]
+    },
   ];
   final records = <String, List<Map<String, dynamic>>>{
     'section_content_s1_a': [
@@ -27,14 +39,15 @@ void main() {
 
   test('search filters within a parent and matching status', () {
     final found = CatalogInsights.search(sections, records,
-      query: 'كتاب', status: 'active', sectionId: 's1');
+        query: 'كتاب', status: 'active', sectionId: 's1');
     expect(found, hasLength(1));
     expect(found.first['id'], '2');
     expect(found.first['_childId'], 'a');
   });
 
   test('CSV report includes BOM and correctly escaped sections', () {
-    final csv = CatalogInsights.toCsv(CatalogInsights.summarize(sections, records));
+    final csv =
+        CatalogInsights.toCsv(CatalogInsights.summarize(sections, records));
     expect(csv.startsWith('\uFEFF'), true);
     expect(csv, contains('"الكتب","2","1","1"'));
   });

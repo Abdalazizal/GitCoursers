@@ -5,9 +5,13 @@ import 'package:smart_horizons_academy/core/storage/backup_codec.dart';
 void main() {
   final at = DateTime.utc(2026, 11, 14, 10);
   Map<String, dynamic> doc() => KnowledgeStudio.create(
-    id: 'note_1', title: ' ملخص الفيزياء ', markdown: 'قانون أوم: V=IR',
-    sourceRef: 'كتاب الفيزياء، صفحة 8', folder: 'علوم',
-    tags: ['فيزياء', ' الفيزياء ', 'علوم'], now: at);
+      id: 'note_1',
+      title: ' ملخص الفيزياء ',
+      markdown: 'قانون أوم: V=IR',
+      sourceRef: 'كتاب الفيزياء، صفحة 8',
+      folder: 'علوم',
+      tags: ['فيزياء', ' الفيزياء ', 'علوم'],
+      now: at);
 
   test('ينشئ ملخصاً مع مصدر ووسوم سليمة', () {
     final d = doc();
@@ -20,13 +24,18 @@ void main() {
 
   test('تحرير واستعادة الإصدار القديم دون إتلاف الحالي', () {
     final old = doc();
-    final updated = KnowledgeStudio.revise(old, title: 'نسخة ثانية',
-      markdown: 'شرح جديد', folder: 'علوم', tags: ['فيزياء'],
-      sourceRef: 'كتاب الفيزياء، ص 10', now: at.add(const Duration(hours: 1)));
+    final updated = KnowledgeStudio.revise(old,
+        title: 'نسخة ثانية',
+        markdown: 'شرح جديد',
+        folder: 'علوم',
+        tags: ['فيزياء'],
+        sourceRef: 'كتاب الفيزياء، ص 10',
+        now: at.add(const Duration(hours: 1)));
     expect(updated['version'], 2);
-    expect((updated['revisions'] as List).single['markdown'], 'قانون أوم: V=IR');
+    expect(
+        (updated['revisions'] as List).single['markdown'], 'قانون أوم: V=IR');
     final restored = KnowledgeStudio.restore(updated, 1,
-      now: at.add(const Duration(hours: 2)));
+        now: at.add(const Duration(hours: 2)));
     expect(restored['version'], 3);
     expect(restored['markdown'], 'قانون أوم: V=IR');
     expect((restored['revisions'] as List).length, 2);
@@ -45,23 +54,49 @@ void main() {
 
   test('يرفض المكرر والمحتوى الطويل والإصدارات المتضاربة', () {
     final d = doc();
-    expect(KnowledgeStudio.validate([d, {...d}]), isNotEmpty);
-    expect(KnowledgeStudio.validate([{...d, 'markdown': List.filled(100001, 'a').join()}]), isNotEmpty);
-    expect(KnowledgeStudio.validate([{...d,
-      'revisions': [{'version': 1, 'title': 'س', 'markdown': 'ن',
-        'folder': 'علوم', 'tags': <String>[], 'sourceRef': '',
-        'updatedAt': at.toIso8601String()}]}]), isNotEmpty);
+    expect(
+        KnowledgeStudio.validate([
+          d,
+          {...d}
+        ]),
+        isNotEmpty);
+    expect(
+        KnowledgeStudio.validate([
+          {...d, 'markdown': List.filled(100001, 'a').join()}
+        ]),
+        isNotEmpty);
+    expect(
+        KnowledgeStudio.validate([
+          {
+            ...d,
+            'revisions': [
+              {
+                'version': 1,
+                'title': 'س',
+                'markdown': 'ن',
+                'folder': 'علوم',
+                'tags': <String>[],
+                'sourceRef': '',
+                'updatedAt': at.toIso8601String()
+              }
+            ]
+          }
+        ]),
+        isNotEmpty);
   });
 
   test('النسخة الاحتياطية تتحقق من محتوى الملخصات الجديدة', () {
-    final encoded = WorkspaceBackupCodec.encode({KnowledgeStudio.key: [doc()]},
-      exportedAt: at);
+    final encoded = WorkspaceBackupCodec.encode({
+      KnowledgeStudio.key: [doc()]
+    }, exportedAt: at);
     final decoded = WorkspaceBackupCodec.decode(encoded, [KnowledgeStudio.key]);
     expect(decoded[KnowledgeStudio.key]!.single['version'], 1);
-    final invalid = WorkspaceBackupCodec.encode({KnowledgeStudio.key: [
-      {...doc(), 'title': ''},
-    ]}, exportedAt: at);
+    final invalid = WorkspaceBackupCodec.encode({
+      KnowledgeStudio.key: [
+        {...doc(), 'title': ''},
+      ]
+    }, exportedAt: at);
     expect(() => WorkspaceBackupCodec.decode(invalid, [KnowledgeStudio.key]),
-      throwsFormatException);
+        throwsFormatException);
   });
 }

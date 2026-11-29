@@ -20,9 +20,15 @@ void main() {
     {'completedAt': '2026-11-05T07:00:00', 'percent': 80},
   ];
 
-  test('counts compare the current window with the previous window of the same length', () {
-    final c = PerformanceIndicators.counts(plan: plan, progress: progress,
-        assessments: assessments, now: now, days: 7);
+  test(
+      'counts compare the current window with the previous window of the same length',
+      () {
+    final c = PerformanceIndicators.counts(
+        plan: plan,
+        progress: progress,
+        assessments: assessments,
+        now: now,
+        days: 7);
     expect(c['tasks'], 2);
     expect(c['previousTasks'], 1);
     expect(c['lessons'], 1);
@@ -31,18 +37,31 @@ void main() {
     expect(c['previousAssessments'], 1);
   });
 
-  test('average uses only assessments in the current window and is null when there are none', () {
-    expect(PerformanceIndicators.averagePercent(assessments: assessments, now: now, days: 7), 50);
-    expect(PerformanceIndicators.averagePercent(assessments: const [], now: now, days: 7), isNull);
+  test(
+      'average uses only assessments in the current window and is null when there are none',
+      () {
+    expect(
+        PerformanceIndicators.averagePercent(
+            assessments: assessments, now: now, days: 7),
+        50);
+    expect(
+        PerformanceIndicators.averagePercent(
+            assessments: const [], now: now, days: 7),
+        isNull);
   });
 
-  test('daily tasks run oldest first and skip unfinished and out-of-window rows', () {
-    expect(PerformanceIndicators.dailyTasks(plan, now: now, days: 7), [1, 0, 0, 0, 0, 0, 1]);
+  test(
+      'daily tasks run oldest first and skip unfinished and out-of-window rows',
+      () {
+    expect(PerformanceIndicators.dailyTasks(plan, now: now, days: 7),
+        [1, 0, 0, 0, 0, 0, 1]);
   });
 
   test('compare states the direction and the previous value', () {
-    expect(PerformanceIndicators.compare(2, 1), 'أعلى من الفترة السابقة بـ 1 (السابقة: 1)');
-    expect(PerformanceIndicators.compare(1, 3), 'أقل من الفترة السابقة بـ 2 (السابقة: 3)');
+    expect(PerformanceIndicators.compare(2, 1),
+        'أعلى من الفترة السابقة بـ 1 (السابقة: 1)');
+    expect(PerformanceIndicators.compare(1, 3),
+        'أقل من الفترة السابقة بـ 2 (السابقة: 3)');
     expect(PerformanceIndicators.compare(2, 2), 'مساوٍ للفترة السابقة (2)');
   });
 }

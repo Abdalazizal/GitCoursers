@@ -48,8 +48,11 @@ class LearningHallOverview {
     if (errors.isNotEmpty) throw FormatException(errors.first);
 
     final availability = CurriculumLearningPath.build(
-      nodes: nodes, links: links, progress: progress,
-      questions: questions, attempts: attempts);
+        nodes: nodes,
+        links: links,
+        progress: progress,
+        questions: questions,
+        attempts: attempts);
     final byId = <String, Map<String, dynamic>>{
       for (final row in nodes) row['id'].toString(): row,
     };
@@ -61,14 +64,21 @@ class LearningHallOverview {
     };
     final pdfByLesson = <String, List<Map<String, dynamic>>>{};
     for (final row in pdfNotes) {
-      pdfByLesson.putIfAbsent(row['lessonId'].toString(), () => <Map<String, dynamic>>[]).add(row);
+      pdfByLesson
+          .putIfAbsent(
+              row['lessonId'].toString(), () => <Map<String, dynamic>>[])
+          .add(row);
     }
     final videoByLesson = <String, List<Map<String, dynamic>>>{};
     for (final row in videoObservations) {
-      videoByLesson.putIfAbsent(
-        row['lessonId'].toString(), () => <Map<String, dynamic>>[]).add(row);
+      videoByLesson
+          .putIfAbsent(
+              row['lessonId'].toString(), () => <Map<String, dynamic>>[])
+          .add(row);
     }
-    final audioLessons = <String>{for (final row in audio) row['lessonId'].toString()};
+    final audioLessons = <String>{
+      for (final row in audio) row['lessonId'].toString()
+    };
     final attachmentsByLesson = <String, int>{};
     for (final row in attachments.where((r) => r['archived'] != true)) {
       final id = row['lessonId'].toString();
@@ -80,30 +90,45 @@ class LearningHallOverview {
       final node = byId[item.id]!;
       final reading = readingById[item.id];
       final notesList = (reading?['notes'] as List?) ?? const [];
-      final currentNotes = notesList.where((n) =>
-        n is Map && n['archived'] != true).toList();
+      final currentNotes =
+          notesList.where((n) => n is Map && n['archived'] != true).toList();
       notes += currentNotes.length;
-      staleNotes += currentNotes.where((n) =>
-        (n as Map)['sourceVersion'] != node['updatedAt']).length;
+      staleNotes += currentNotes
+          .where((n) => (n as Map)['sourceVersion'] != node['updatedAt'])
+          .length;
 
       final pdfRecords = pdfByLesson[item.id] ?? const <Map<String, dynamic>>[];
-      final pdfNoteCount = pdfRecords.fold<int>(0,(sum,row) => sum +
-        (row['notes'] as List).where((n) => n is Map && n['archived'] == false).length);
+      final pdfNoteCount = pdfRecords.fold<int>(
+          0,
+          (sum, row) =>
+              sum +
+              (row['notes'] as List)
+                  .where((n) => n is Map && n['archived'] == false)
+                  .length);
       notes += pdfNoteCount;
-      staleNotes += pdfRecords.where((row) => row['sourceVersion'] != node['updatedAt'])
-        .fold<int>(0, (sum,row) => sum + (row['notes'] as List)
-          .where((n) => n is Map && n['archived'] == false).length);
-      final videoRecords = videoByLesson[item.id] ?? const <Map<String, dynamic>>[];
-      final watchedMs = videoRecords.fold<int>(
-        0, (sum, r) => sum + (r['watchedMs'] as int));
+      staleNotes += pdfRecords
+          .where((row) => row['sourceVersion'] != node['updatedAt'])
+          .fold<int>(
+              0,
+              (sum, row) =>
+                  sum +
+                  (row['notes'] as List)
+                      .where((n) => n is Map && n['archived'] == false)
+                      .length);
+      final videoRecords =
+          videoByLesson[item.id] ?? const <Map<String, dynamic>>[];
+      final watchedMs =
+          videoRecords.fold<int>(0, (sum, r) => sum + (r['watchedMs'] as int));
       final readingValid = reading?['sourceVersion'] == node['updatedAt'];
       final totalParagraphs = LessonReading.paragraphs(node).length;
       final readingParagraph = readingValid &&
-          reading?['paragraph'] is int && totalParagraphs > 0
+              reading?['paragraph'] is int &&
+              totalParagraphs > 0
           ? ((reading!['paragraph'] as int).clamp(0, totalParagraphs - 1) + 1)
           : 0;
       lessons.add(LearningHallLesson(
-        id: item.id, title: item.title,
+        id: item.id,
+        title: item.title,
         outcome: node['outcome']?.toString() ?? '',
         status: item.status,
         blockedBy: List.unmodifiable(item.missingNames),
@@ -112,40 +137,56 @@ class LearningHallOverview {
         readingParagraphs: totalParagraphs,
         noteCount: currentNotes.length,
         videoWatchedMs: watchedMs,
-        pdfFileCount:pdfRecords.length,pdfNoteCount:pdfNoteCount,
+        pdfFileCount: pdfRecords.length,
+        pdfNoteCount: pdfNoteCount,
         hasAudioHistory: audioLessons.contains(item.id),
         localAttachmentCount: attachmentsByLesson[item.id] ?? 0,
         lastVisitAt: reading?['updatedAt']?.toString() ??
-            progressById[item.id]?['updatedAt']?.toString() ?? '',
+            progressById[item.id]?['updatedAt']?.toString() ??
+            '',
       ));
     }
-    final ready = lessons.where((x) => x.status == CurriculumLearningPath.ready).length;
-    final active = lessons.where((x) => x.status == CurriculumLearningPath.active).length;
-    final studied = lessons.where((x) => x.status == CurriculumLearningPath.studied).length;
-    final blocked = lessons.where((x) => x.status == CurriculumLearningPath.blocked).length;
+    final ready =
+        lessons.where((x) => x.status == CurriculumLearningPath.ready).length;
+    final active =
+        lessons.where((x) => x.status == CurriculumLearningPath.active).length;
+    final studied =
+        lessons.where((x) => x.status == CurriculumLearningPath.studied).length;
+    final blocked =
+        lessons.where((x) => x.status == CurriculumLearningPath.blocked).length;
     if (ready + active + studied + blocked != lessons.length) {
       throw StateError('حالة تعلم غير معروفة');
     }
     return LearningHallSnapshot(
       lessons: List.unmodifiable(lessons),
-      ready: ready, active: active, studied: studied, blocked: blocked,
-      notes: notes, outdatedNotes: staleNotes,
+      ready: ready,
+      active: active,
+      studied: studied,
+      blocked: blocked,
+      notes: notes,
+      outdatedNotes: staleNotes,
       offlinePacks: offlinePacks.where((p) => p['archived'] != true).length,
     );
   }
 
-  static List<LearningHallLesson> filter(
-      LearningHallSnapshot snapshot, {String query = '', String status = 'all'}) {
-    if (!const ['all', 'ready', 'active', 'studied', 'blocked'].contains(status)) {
+  static List<LearningHallLesson> filter(LearningHallSnapshot snapshot,
+      {String query = '', String status = 'all'}) {
+    if (!const ['all', 'ready', 'active', 'studied', 'blocked']
+        .contains(status)) {
       throw const FormatException('مرشح حالة غير صالح');
     }
     final needle = query.trim().toLowerCase();
-    final filtered = snapshot.lessons.where((lesson) =>
-      (status == 'all' || lesson.status == status) &&
-      ('${lesson.title} ${lesson.outcome}').toLowerCase().contains(needle)).toList();
+    final filtered = snapshot.lessons
+        .where((lesson) =>
+            (status == 'all' || lesson.status == status) &&
+            ('${lesson.title} ${lesson.outcome}')
+                .toLowerCase()
+                .contains(needle))
+        .toList();
     const priority = {'active': 0, 'ready': 1, 'studied': 2, 'blocked': 3};
     filtered.sort((a, b) {
-      final statusCompare = (priority[a.status] ?? 4).compareTo(priority[b.status] ?? 4);
+      final statusCompare =
+          (priority[a.status] ?? 4).compareTo(priority[b.status] ?? 4);
       if (statusCompare != 0) return statusCompare;
       final recent = b.lastVisitAt.compareTo(a.lastVisitAt);
       return recent != 0 ? recent : a.title.compareTo(b.title);
@@ -155,25 +196,45 @@ class LearningHallOverview {
 }
 
 class LearningHallSnapshot {
-  const LearningHallSnapshot({required this.lessons,
-    required this.ready, required this.active, required this.studied,
-    required this.blocked, required this.notes,
-    required this.outdatedNotes, required this.offlinePacks});
+  const LearningHallSnapshot(
+      {required this.lessons,
+      required this.ready,
+      required this.active,
+      required this.studied,
+      required this.blocked,
+      required this.notes,
+      required this.outdatedNotes,
+      required this.offlinePacks});
   final List<LearningHallLesson> lessons;
   final int ready, active, studied, blocked, notes, outdatedNotes, offlinePacks;
 }
 
 class LearningHallLesson {
-  const LearningHallLesson({required this.id, required this.title,
-    required this.outcome, required this.status, required this.blockedBy,
-    required this.durationSeconds, required this.readingParagraph,
-    required this.readingParagraphs, required this.noteCount,
-    required this.videoWatchedMs,required this.pdfFileCount,
-    required this.pdfNoteCount, required this.hasAudioHistory,
-    required this.localAttachmentCount, required this.lastVisitAt});
+  const LearningHallLesson(
+      {required this.id,
+      required this.title,
+      required this.outcome,
+      required this.status,
+      required this.blockedBy,
+      required this.durationSeconds,
+      required this.readingParagraph,
+      required this.readingParagraphs,
+      required this.noteCount,
+      required this.videoWatchedMs,
+      required this.pdfFileCount,
+      required this.pdfNoteCount,
+      required this.hasAudioHistory,
+      required this.localAttachmentCount,
+      required this.lastVisitAt});
   final String id, title, outcome, status, lastVisitAt;
   final List<String> blockedBy;
-  final int durationSeconds, readingParagraph, readingParagraphs,
-    noteCount, videoWatchedMs, localAttachmentCount,pdfFileCount,pdfNoteCount;
+  final int durationSeconds,
+      readingParagraph,
+      readingParagraphs,
+      noteCount,
+      videoWatchedMs,
+      localAttachmentCount,
+      pdfFileCount,
+      pdfNoteCount;
   final bool hasAudioHistory;
 }

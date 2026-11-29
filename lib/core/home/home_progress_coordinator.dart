@@ -16,7 +16,9 @@ class HomeProgressCoordinator {
     required int status,
     DateTime? now,
   }) async {
-    if (nodeId.isEmpty || status < 0 || status > 2 ||
+    if (nodeId.isEmpty ||
+        status < 0 ||
+        status > 2 ||
         LearningGraph.validate(nodes).isNotEmpty ||
         LessonProgress.validate(before).isNotEmpty) {
       throw const FormatException('Invalid progress source');
@@ -24,7 +26,8 @@ class HomeProgressCoordinator {
     final matches = nodes.where((node) => node['id'] == nodeId).toList();
     if (matches.length != 1 ||
         (matches.single['level'] != 5 && matches.single['level'] != 6)) {
-      throw const FormatException('Only a current lesson or activity can be marked');
+      throw const FormatException(
+          'Only a current lesson or activity can be marked');
     }
     final expectedGraph = store.read(LearningGraph.key);
     final expectedProgress = store.read(LessonProgress.key);
@@ -38,7 +41,9 @@ class HomeProgressCoordinator {
     if (LessonProgress.validate(next).isNotEmpty) {
       throw const FormatException('Invalid updated progress');
     }
-    await store.writeRecordsBatch({LessonProgress.key: next}, expectedRaw: {
+    await store.writeRecordsBatch({
+      LessonProgress.key: next
+    }, expectedRaw: {
       LearningGraph.key: expectedGraph,
       LessonProgress.key: expectedProgress,
     });
@@ -59,13 +64,16 @@ class HomeProgressCoordinator {
     Map<String, String?> evidenceRaw = const {},
     DateTime? now,
   }) async {
-    if (status < 0 || status > 2 || lessonId.trim().isEmpty ||
+    if (status < 0 ||
+        status > 2 ||
+        lessonId.trim().isEmpty ||
         AcademyCurriculum.validateAll(nodes, links).isNotEmpty ||
         LessonProgress.validate(before).isNotEmpty) {
       throw const FormatException('Invalid academy progress source');
     }
     final matching = nodes.where((n) => n['id'] == lessonId).toList();
-    if (matching.length != 1 || matching.single['type'] != 'lesson' ||
+    if (matching.length != 1 ||
+        matching.single['type'] != 'lesson' ||
         !AcademyCurriculum.isVisible(lessonId, nodes)) {
       throw const FormatException('Lesson not found or not visible');
     }
@@ -91,7 +99,9 @@ class HomeProgressCoordinator {
     }
     // Identical statuses do not fabricate a new write or event.
     if (jsonEncode(before) == jsonEncode(next)) return next;
-    await store.writeRecordsBatch({LessonProgress.key: next}, expectedRaw: {
+    await store.writeRecordsBatch({
+      LessonProgress.key: next
+    }, expectedRaw: {
       AcademyCurriculum.nodesKey: rawNodes,
       AcademyCurriculum.linksKey: rawLinks,
       LessonProgress.key: rawProgress,
@@ -99,7 +109,6 @@ class HomeProgressCoordinator {
     });
     return next;
   }
-
 
   /// Position writes are also guarded by the graph and progress snapshot.
   static Future<List<Map<String, dynamic>>> commitPosition({
@@ -113,15 +122,21 @@ class HomeProgressCoordinator {
     final before = store.readRecords(LessonProgress.key);
     if (LearningGraph.validate(nodes).isNotEmpty ||
         LessonProgress.validate(before).isNotEmpty ||
-        nodes.where((n) => n['id'] == lessonId && (n['level'] == 5 || n['level'] == 6)).length != 1) {
+        nodes
+                .where((n) =>
+                    n['id'] == lessonId && (n['level'] == 5 || n['level'] == 6))
+                .length !=
+            1) {
       throw const FormatException('Invalid lesson position source');
     }
     final next = LessonProgress.setPosition(before, lessonId, percent);
     if (jsonEncode(next) == jsonEncode(before)) return next;
-    await store.writeRecordsBatch({LessonProgress.key: next}, expectedRaw: {
-      LearningGraph.key: graphRaw, LessonProgress.key: progressRaw,
+    await store.writeRecordsBatch({
+      LessonProgress.key: next
+    }, expectedRaw: {
+      LearningGraph.key: graphRaw,
+      LessonProgress.key: progressRaw,
     });
     return next;
   }
-
 }

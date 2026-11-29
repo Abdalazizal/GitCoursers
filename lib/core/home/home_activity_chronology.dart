@@ -4,7 +4,8 @@
 class HomeActivityChronology {
   static List<Map<String, dynamic>> newestFirst(
       Iterable<Map<String, dynamic>> rows) {
-    final stamped = <({int position, DateTime instant, Map<String, dynamic> row})>[];
+    final stamped =
+        <({int position, DateTime instant, Map<String, dynamic> row})>[];
     var position = 0;
     for (final row in rows) {
       final value = row['timestamp'];

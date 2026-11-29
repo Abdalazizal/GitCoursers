@@ -5,10 +5,12 @@ import 'package:smart_horizons_academy/app/widgets/horizon_motion_list.dart';
 
 void main() {
   Widget host(MotionPrefs prefs, {int index = 0}) => MaterialApp(
-    home: Scaffold(body: HorizonStaggerIn(index: index, prefs: prefs,
-      child: const Text('صف'))));
+      home: Scaffold(
+          body: HorizonStaggerIn(
+              index: index, prefs: prefs, child: const Text('صف'))));
 
-  testWidgets('master switch off shows the row with no animation wrapper', (tester) async {
+  testWidgets('master switch off shows the row with no animation wrapper',
+      (tester) async {
     await tester.pumpWidget(host(const MotionPrefs(enabled: false)));
     expect(find.text('صف'), findsOneWidget);
     expect(find.byType(FadeTransition), findsNothing);
@@ -19,78 +21,101 @@ void main() {
     await tester.pumpWidget(host(const MotionPrefs(stagger: true), index: 3));
     await tester.pump(const Duration(milliseconds: 60));
     await tester.pumpAndSettle();
-    final fade = tester.widget<FadeTransition>(find.byType(FadeTransition).first);
+    final fade =
+        tester.widget<FadeTransition>(find.byType(FadeTransition).first);
     expect(fade.opacity.value, 1.0);
     expect(find.text('صف'), findsOneWidget);
   });
 
   testWidgets('system reduced motion shows the row at once', (tester) async {
     // MediaQuery must sit inside MaterialApp, which installs its own copy.
-    await tester.pumpWidget(MaterialApp(home: MediaQuery(
-      data: const MediaQueryData(disableAnimations: true),
-      child: Scaffold(body: HorizonStaggerIn(index: 3,
-        prefs: const MotionPrefs(), child: const Text('صف'))))));
+    await tester.pumpWidget(MaterialApp(
+        home: MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: Scaffold(
+                body: HorizonStaggerIn(
+                    index: 3,
+                    prefs: const MotionPrefs(),
+                    child: const Text('صف'))))));
     expect(find.byType(FadeTransition), findsNothing);
     expect(find.text('صف'), findsOneWidget);
   });
 
-  testWidgets('app-wide scope drives every wrapped list, and off removes the reveal', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: MotionScope(
-      prefs: const MotionPrefs(enabled: false),
-      child: Scaffold(body: HorizonListView.builder(itemCount: 3,
-        itemBuilder: (context, i) => Text('صف $i'))))));
+  testWidgets(
+      'app-wide scope drives every wrapped list, and off removes the reveal',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(
+        home: MotionScope(
+            prefs: const MotionPrefs(enabled: false),
+            child: Scaffold(
+                body: HorizonListView.builder(
+                    itemCount: 3,
+                    itemBuilder: (context, i) => Text('صف $i'))))));
     expect(find.text('صف 0'), findsOneWidget);
     expect(find.text('صف 2'), findsOneWidget);
     expect(find.byType(FadeTransition), findsNothing);
   });
 
   testWidgets('scope on: rows reveal through FadeTransition', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: MotionScope(
-      prefs: const MotionPrefs(),
-      child: Scaffold(body: HorizonListView.builder(itemCount: 2,
-        itemBuilder: (context, i) => Text('صف $i'))))));
+    await tester.pumpWidget(MaterialApp(
+        home: MotionScope(
+            prefs: const MotionPrefs(),
+            child: Scaffold(
+                body: HorizonListView.builder(
+                    itemCount: 2,
+                    itemBuilder: (context, i) => Text('صف $i'))))));
     await tester.pumpAndSettle();
     expect(find.byType(FadeTransition), findsWidgets);
     expect(find.text('صف 1'), findsOneWidget);
   });
 
-  testWidgets('fixed-children list reveals every row and keeps its order', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: MotionScope(
-      prefs: const MotionPrefs(),
-      child: Scaffold(body: HorizonListView.children(
-        children: const [Text('أ'), Text('ب'), Text('ج')])))));
+  testWidgets('fixed-children list reveals every row and keeps its order',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(
+        home: MotionScope(
+            prefs: const MotionPrefs(),
+            child: Scaffold(
+                body: HorizonListView.children(
+                    children: const [Text('أ'), Text('ب'), Text('ج')])))));
     await tester.pumpAndSettle();
     expect(find.text('أ'), findsOneWidget);
     expect(find.text('ج'), findsOneWidget);
     expect(tester.getTopLeft(find.text('ب')).dy,
-      greaterThan(tester.getTopLeft(find.text('أ')).dy));
+        greaterThan(tester.getTopLeft(find.text('أ')).dy));
   });
 
-  testWidgets('reorderable rows keep their keys and reveal once', (tester) async {
+  testWidgets('reorderable rows keep their keys and reveal once',
+      (tester) async {
     final rows = ['x', 'y'];
-    await tester.pumpWidget(MaterialApp(home: MotionScope(
-      prefs: const MotionPrefs(),
-      child: Scaffold(body: HorizonReorderableListView.builder(
-        itemCount: rows.length,
-        onReorder: (_, __) {},
-        itemBuilder: (context, i) => ListTile(key: ValueKey(rows[i]),
-          title: Text('صف ${rows[i]}')))))));
+    await tester.pumpWidget(MaterialApp(
+        home: MotionScope(
+            prefs: const MotionPrefs(),
+            child: Scaffold(
+                body: HorizonReorderableListView.builder(
+                    itemCount: rows.length,
+                    onReorder: (_, __) {},
+                    itemBuilder: (context, i) => ListTile(
+                        key: ValueKey(rows[i]),
+                        title: Text('صف ${rows[i]}')))))));
     await tester.pumpAndSettle();
     expect(find.text('صف x'), findsOneWidget);
     expect(find.text('صف y'), findsOneWidget);
     expect(find.byKey(const ValueKey('x')), findsOneWidget);
   });
 
-  testWidgets('reorderable rows resolve RTL directional padding', (tester) async {
+  testWidgets('reorderable rows resolve RTL directional padding',
+      (tester) async {
     // Previously EdgeInsetsGeometry was forwarded to an EdgeInsets-only API.
-    await tester.pumpWidget(MaterialApp(home: Directionality(
+    await tester.pumpWidget(MaterialApp(
+        home: Directionality(
       textDirection: TextDirection.rtl,
-      child: Scaffold(body: HorizonReorderableListView.builder(
+      child: Scaffold(
+          body: HorizonReorderableListView.builder(
         padding: const EdgeInsetsDirectional.only(start: 18, end: 12),
         itemCount: 2,
         onReorder: (oldIndex, newIndex) {},
         itemBuilder: (_, index) => ListTile(
-          key: ValueKey('rtl-row-$index'), title: Text('عنصر $index')),
+            key: ValueKey('rtl-row-$index'), title: Text('عنصر $index')),
       )),
     )));
     await tester.pumpAndSettle();
@@ -98,13 +123,20 @@ void main() {
     expect(find.text('عنصر 1'), findsOneWidget);
   });
 
-  testWidgets('dialogs and bottom sheets open with their content and close normally', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: MotionScope(
-      prefs: const MotionPrefs(),
-      child: Builder(builder: (context) => Scaffold(body: TextButton(
-        onPressed: () => horizonShowDialog<void>(context: context,
-          builder: (_) => const AlertDialog(content: Text('حوار'))),
-        child: const Text('افتح')))))));
+  testWidgets(
+      'dialogs and bottom sheets open with their content and close normally',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(
+        home: MotionScope(
+            prefs: const MotionPrefs(),
+            child: Builder(
+                builder: (context) => Scaffold(
+                    body: TextButton(
+                        onPressed: () => horizonShowDialog<void>(
+                            context: context,
+                            builder: (_) =>
+                                const AlertDialog(content: Text('حوار'))),
+                        child: const Text('افتح')))))));
     await tester.tap(find.text('افتح'));
     await tester.pumpAndSettle();
     expect(find.text('حوار'), findsOneWidget);

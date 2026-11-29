@@ -5,22 +5,27 @@ void main() {
   const titles = ['افتح الجهاز', 'اختبر الاتصال'];
 
   test('help lists only allowed teaching commands', () {
-    final out = TerminalSimulator.run('help', stepTitles: titles, completedSteps: 0);
+    final out =
+        TerminalSimulator.run('help', stepTitles: titles, completedSteps: 0);
     expect(out, contains('steps'));
     expect(out, contains('لا ينفذ أوامر حقيقية'));
   });
 
   test('steps and status reflect the given lab state', () {
-    expect(TerminalSimulator.run('steps', stepTitles: titles, completedSteps: 0),
+    expect(
+        TerminalSimulator.run('steps', stepTitles: titles, completedSteps: 0),
         contains('2. اختبر الاتصال'));
-    expect(TerminalSimulator.run('status', stepTitles: titles, completedSteps: 1),
+    expect(
+        TerminalSimulator.run('status', stepTitles: titles, completedSteps: 1),
         'أنجزت 1 من 2 خطوة.');
-    expect(TerminalSimulator.run('status', stepTitles: titles, completedSteps: 9),
+    expect(
+        TerminalSimulator.run('status', stepTitles: titles, completedSteps: 9),
         'أنجزت 2 من 2 خطوة.');
   });
 
   test('unknown commands are refused and never executed', () {
-    final out = TerminalSimulator.run('rm -rf /', stepTitles: titles, completedSteps: 0);
+    final out = TerminalSimulator.run('rm -rf /',
+        stepTitles: titles, completedSteps: 0);
     expect(out, contains('غير مدعوم'));
     expect(out, isNot(contains('ran')));
   });
@@ -32,12 +37,14 @@ void main() {
   });
 
   test('empty input prints nothing', () {
-    expect(TerminalSimulator.run('   ', stepTitles: titles, completedSteps: 0), '');
+    expect(TerminalSimulator.run('   ', stepTitles: titles, completedSteps: 0),
+        '');
   });
 
-  TerminalSession session({List<String>? titles, int done = 0}) => TerminalSession(
-      stepTitles: titles ?? const ['افتح الجهاز', 'اختبر الاتصال'],
-      completedSteps: () => done);
+  TerminalSession session({List<String>? titles, int done = 0}) =>
+      TerminalSession(
+          stepTitles: titles ?? const ['افتح الجهاز', 'اختبر الاتصال'],
+          completedSteps: () => done);
 
   test('ls lists the simulated files in their fixed order', () {
     expect(session().run('ls'), 'readme.txt  lab_notes.txt');
@@ -50,9 +57,15 @@ void main() {
     expect(s.run('cat'), 'الاستخدام: cat <اسم الملف>');
   });
 
-  test('paths outside the simulator are refused: host files, parents, home', () {
+  test('paths outside the simulator are refused: host files, parents, home',
+      () {
     final s = session();
-    for (final bad in ['cat /etc/passwd', 'cat ../secret', 'cat ~/.ssh/id_rsa', r'cat C:\x']) {
+    for (final bad in [
+      'cat /etc/passwd',
+      'cat ../secret',
+      'cat ~/.ssh/id_rsa',
+      r'cat C:\x'
+    ]) {
       expect(s.run(bad), 'لا وصول إلى ملفات المضيف من المحاكي.', reason: bad);
     }
   });
@@ -79,7 +92,8 @@ void main() {
     expect(out.length, lessThan(2100));
   });
 
-  test('the session refuses unknown commands through the simulator, unchanged', () {
+  test('the session refuses unknown commands through the simulator, unchanged',
+      () {
     expect(session().run('rm -rf /'), contains('غير مدعوم'));
   });
 }

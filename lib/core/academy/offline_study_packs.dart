@@ -37,10 +37,15 @@ class OfflineStudyPacks {
     DateTime? now,
   }) {
     final reachable = CurriculumLearningPath.build(
-      nodes: nodes, links: links, progress: progress,
-      questions: questions, attempts: attempts);
-    final readable = <String>{for (final lesson in reachable)
-      if (lesson.status != CurriculumLearningPath.blocked) lesson.id};
+        nodes: nodes,
+        links: links,
+        progress: progress,
+        questions: questions,
+        attempts: attempts);
+    final readable = <String>{
+      for (final lesson in reachable)
+        if (lesson.status != CurriculumLearningPath.blocked) lesson.id
+    };
     final attachmentProblems = LessonAttachments.validate(attachments);
     if (attachmentProblems.isNotEmpty) {
       throw FormatException(attachmentProblems.first);
@@ -55,7 +60,8 @@ class OfflineStudyPacks {
         throw StateError('يلزم استيفاء المتطلبات قبل تصدير الدرس: $lessonId');
       }
       final node = byId[lessonId];
-      if (node == null || node['type'] != 'lesson' ||
+      if (node == null ||
+          node['type'] != 'lesson' ||
           !AcademyCurriculum.isVisible(lessonId, nodes)) {
         throw StateError('لا يمكن تصدير درس غير منشور أو غير متاح: $lessonId');
       }
@@ -81,9 +87,14 @@ class OfflineStudyPacks {
     ];
     final stamp = (now ?? DateTime.now()).toUtc().toIso8601String();
     final result = <String, dynamic>{
-      'kind': kind, 'schemaVersion': schema,
-      'id': id, 'title': title.trim(), 'createdAt': stamp,
-      'archived': false, 'lessons': lessons, 'attachments': files,
+      'kind': kind,
+      'schemaVersion': schema,
+      'id': id,
+      'title': title.trim(),
+      'createdAt': stamp,
+      'archived': false,
+      'lessons': lessons,
+      'attachments': files,
     };
     validatePack(result);
     return result;
@@ -125,35 +136,56 @@ class OfflineStudyPacks {
       'smart_horizons_study_${now.toUtc().millisecondsSinceEpoch}.json';
 
   static void validatePack(Map<String, dynamic> pack) {
-    if (pack['kind'] != kind || pack['schemaVersion'] != schema ||
+    if (pack['kind'] != kind ||
+        pack['schemaVersion'] != schema ||
         pack['id'] is! String ||
         (pack['id'] as String).trim().isEmpty ||
         (pack['id'] as String).length > 120 ||
         pack['title'] is! String ||
         (pack['title'] as String).trim().isEmpty ||
         (pack['title'] as String).length > 160 ||
-        !_validStamp(pack['createdAt']) || pack['archived'] is! bool) {
+        !_validStamp(pack['createdAt']) ||
+        pack['archived'] is! bool) {
       throw const FormatException('بيانات تعريف الحزمة غير صالحة');
     }
-    const allowedPackKeys = {'kind', 'schemaVersion', 'id', 'title',
-      'createdAt', 'archived', 'lessons', 'attachments'};
+    const allowedPackKeys = {
+      'kind',
+      'schemaVersion',
+      'id',
+      'title',
+      'createdAt',
+      'archived',
+      'lessons',
+      'attachments'
+    };
     if (pack.keys.any((key) => !allowedPackKeys.contains(key))) {
       throw const FormatException('حقل غير معروف في الحزمة');
     }
     final lessons = pack['lessons'];
     final attachments = pack['attachments'];
-    if (lessons is! List || lessons.isEmpty || lessons.length > maxLessons ||
-        attachments is! List || attachments.length > LessonAttachments.maxRecords) {
+    if (lessons is! List ||
+        lessons.isEmpty ||
+        lessons.length > maxLessons ||
+        attachments is! List ||
+        attachments.length > LessonAttachments.maxRecords) {
       throw const FormatException('عدد الدروس أو المرفقات غير صالح');
     }
     final ids = <String>{};
-    const lessonKeys = {'id', 'title', 'body', 'outcome', 'description',
-      'sourceRef', 'sourceVersion'};
+    const lessonKeys = {
+      'id',
+      'title',
+      'body',
+      'outcome',
+      'description',
+      'sourceRef',
+      'sourceVersion'
+    };
     for (final row in lessons) {
       if (row is Map && row.keys.any((key) => !lessonKeys.contains(key))) {
         throw const FormatException('بيانات إضافية غير مسموحة في الدرس');
       }
-      if (row is! Map || row['id'] is! String ||
+      if (row is! Map ||
+          row['id'] is! String ||
           (row['id'] as String).trim().isEmpty ||
           (row['id'] as String).length > 120 ||
           !ids.add(row['id'] as String) ||
@@ -163,8 +195,10 @@ class OfflineStudyPacks {
           row['body'] is! String ||
           (row['body'] as String).trim().isEmpty ||
           (row['body'] as String).length > 20000 ||
-          row['outcome'] is! String || (row['outcome'] as String).length > 20000 ||
-          row['description'] is! String || (row['description'] as String).length > 20000 ||
+          row['outcome'] is! String ||
+          (row['outcome'] as String).length > 20000 ||
+          row['description'] is! String ||
+          (row['description'] as String).length > 20000 ||
           row['sourceRef'] is! String ||
           (row['sourceRef'] as String).trim().isEmpty ||
           (row['sourceRef'] as String).length > 20000 ||
@@ -176,8 +210,18 @@ class OfflineStudyPacks {
     for (final raw in attachments) {
       if (raw is! Map) throw const FormatException('مرفق غير صالح داخل الحزمة');
       final row = Map<String, dynamic>.from(raw);
-      const attachmentKeys = {'id', 'lessonId', 'fileName', 'extension',
-        'encoded', 'bytes', 'sourceVersion', 'archived', 'createdAt', 'updatedAt'};
+      const attachmentKeys = {
+        'id',
+        'lessonId',
+        'fileName',
+        'extension',
+        'encoded',
+        'bytes',
+        'sourceVersion',
+        'archived',
+        'createdAt',
+        'updatedAt'
+      };
       if (row.keys.any((key) => !attachmentKeys.contains(key))) {
         throw const FormatException('معلومات إضافية غير مسموحة في المرفق');
       }
@@ -246,7 +290,8 @@ class OfflineStudyPacks {
       }
       bytes += utf8.encode(jsonEncode(row)).length;
       if (bytes > maxLibraryBytes) {
-        throw const FormatException('مساحة الحزم تتجاوز الحد المحلي 28 ميجابايت');
+        throw const FormatException(
+            'مساحة الحزم تتجاوز الحد المحلي 28 ميجابايت');
       }
     }
   }

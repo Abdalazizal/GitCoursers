@@ -9,14 +9,23 @@ class RequirementTracker {
     'user_verified': 'مؤشر تحقق يدوي (غير معتمد)',
   };
 
-  static List<String> validate(Map<String, dynamic> entry, Set<String> allowedIds) {
+  static List<String> validate(
+      Map<String, dynamic> entry, Set<String> allowedIds) {
     final errors = <String>[];
     final id = entry['id'];
-    if (id is! String || !allowedIds.contains(id)) errors.add('معرف المتطلب غير صالح');
-    if (!states.containsKey(entry['status'])) errors.add('حالة المتطلب غير معروفة');
+    if (id is! String || !allowedIds.contains(id))
+      errors.add('معرف المتطلب غير صالح');
+    if (!states.containsKey(entry['status']))
+      errors.add('حالة المتطلب غير معروفة');
     if (entry['status'] == 'user_verified') {
-      for (final field in const ['check', 'result', 'environment', 'reviewer']) {
-        if (entry[field] is! String || (entry[field] as String).trim().isEmpty) {
+      for (final field in const [
+        'check',
+        'result',
+        'environment',
+        'reviewer'
+      ]) {
+        if (entry[field] is! String ||
+            (entry[field] as String).trim().isEmpty) {
           errors.add('لا يمكن توثيق مراجعة دون $field');
         }
       }
@@ -24,11 +33,12 @@ class RequirementTracker {
     return errors;
   }
 
-  static Map<String, int> counts(List<Map<String, dynamic>> evidence,
-      Iterable<String> allIds) {
+  static Map<String, int> counts(
+      List<Map<String, dynamic>> evidence, Iterable<String> allIds) {
     final lookup = {
-      for (final row in evidence) if (row['id'] is String)
-        row['id'] as String: row['status']?.toString() ?? 'not_started',
+      for (final row in evidence)
+        if (row['id'] is String)
+          row['id'] as String: row['status']?.toString() ?? 'not_started',
     };
     final items = allIds.toSet();
     return {

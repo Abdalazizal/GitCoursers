@@ -27,7 +27,14 @@ void main() {
   test('batch writes every key when expected raw values still match', () async {
     await store.write('a', '[]');
     await store.writeRecordsBatch(
-      {'a': [{'id': '1'}], 'b': [{'id': '2'}]},
+      {
+        'a': [
+          {'id': '1'}
+        ],
+        'b': [
+          {'id': '2'}
+        ]
+      },
       expectedRaw: {'a': '[]', 'b': null},
     );
     expect(store.readRecords('a').single['id'], '1');
@@ -39,7 +46,14 @@ void main() {
     await store.write('a', '[]');
     await expectLater(
       store.writeRecordsBatch(
-        {'a': [{'id': '1'}], 'b': [{'id': '2'}]},
+        {
+          'a': [
+            {'id': '1'}
+          ],
+          'b': [
+            {'id': '2'}
+          ]
+        },
         expectedRaw: {'a': 'OLD', 'b': null},
       ),
       throwsStateError,
@@ -53,7 +67,11 @@ void main() {
     await store.write('b', '[]');
     await expectLater(
       store.writeRecordsBatch(
-        {'a': [{'id': '1'}]},
+        {
+          'a': [
+            {'id': '1'}
+          ]
+        },
         expectedRaw: {'b': null},
       ),
       throwsStateError,
@@ -74,19 +92,24 @@ void main() {
     await store.writeRecordsBatch({});
     expect(notifications, 0);
   });
-  test('configuration write detects stale raw snapshot without overwriting', () async {
+  test('configuration write detects stale raw snapshot without overwriting',
+      () async {
     await store.write('config', '{"schema":[]}');
-    await expectLater(store.writeIfUnchanged('config', '{"schema":[1]}',
-      expectedRaw: null), throwsStateError);
+    await expectLater(
+        store.writeIfUnchanged('config', '{"schema":[1]}', expectedRaw: null),
+        throwsStateError);
     expect(store.read('config'), '{"schema":[]}');
     await store.writeIfUnchanged('config', '{"schema":[1]}',
-      expectedRaw: '{"schema":[]}');
+        expectedRaw: '{"schema":[]}');
     expect(store.read('config'), '{"schema":[1]}');
   });
-  test('configuration compare-and-set also guards related curriculum changes', () async {
+  test('configuration compare-and-set also guards related curriculum changes',
+      () async {
     await store.write('nodes', '[{"id":"a"}]');
-    await expectLater(store.writeIfUnchanged('config', '{}',
-      expectedRaw: null, additionalExpected: {'nodes': null}), throwsStateError);
+    await expectLater(
+        store.writeIfUnchanged('config', '{}',
+            expectedRaw: null, additionalExpected: {'nodes': null}),
+        throwsStateError);
     expect(store.read('config'), isNull);
   });
 }

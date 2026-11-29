@@ -22,8 +22,11 @@ class HomeOverview {
     final date = now ?? DateTime.now();
     final today = DateTime(date.year, date.month, date.day);
     final nodeIds = nodes.map((e) => e['id']?.toString()).toSet();
-    final completedIds = progress.where((e) => e['status'] == 2)
-        .map((e) => e['id']?.toString()).where(nodeIds.contains).toSet();
+    final completedIds = progress
+        .where((e) => e['status'] == 2)
+        .map((e) => e['id']?.toString())
+        .where(nodeIds.contains)
+        .toSet();
     final completedTasks = plan.where((e) => e['done'] == true).length;
     final overdue = plan.where((e) {
       if (e['done'] == true) return false;
@@ -42,9 +45,12 @@ class HomeOverview {
 
   static List<Map<String, dynamic>> timeline(List<Map<String, dynamic>> plan,
       {int limit = 10}) {
-    final items = plan.where((e) => e['done'] == true &&
-        DateTime.tryParse(e['completedAt']?.toString() ?? '') != null)
-        .map((e) => Map<String, dynamic>.from(e)).toList();
+    final items = plan
+        .where((e) =>
+            e['done'] == true &&
+            DateTime.tryParse(e['completedAt']?.toString() ?? '') != null)
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
     items.sort((a, b) => DateTime.parse(b['completedAt'].toString())
         .compareTo(DateTime.parse(a['completedAt'].toString())));
     return items.take(limit < 0 ? 0 : limit).toList();

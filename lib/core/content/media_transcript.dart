@@ -5,10 +5,13 @@ class TranscriptCue {
   final int endMs;
   final String text;
 
-  Map<String, dynamic> toJson() => {'startMs': startMs, 'endMs': endMs, 'text': text};
+  Map<String, dynamic> toJson() =>
+      {'startMs': startMs, 'endMs': endMs, 'text': text};
 
   static TranscriptCue fromJson(Map<String, dynamic> json) => TranscriptCue(
-    (json['startMs'] as num).toInt(), (json['endMs'] as num).toInt(), json['text'] as String);
+      (json['startMs'] as num).toInt(),
+      (json['endMs'] as num).toInt(),
+      json['text'] as String);
 }
 
 class MediaTranscript {
@@ -17,8 +20,10 @@ class MediaTranscript {
     var previousEnd = 0;
     for (var i = 0; i < cues.length; i++) {
       final c = cues[i];
-      if (c.startMs < 0 || c.endMs <= c.startMs) errors.add('المقطع ${i + 1}: توقيت غير صالح');
-      if (i > 0 && c.startMs < previousEnd) errors.add('المقطع ${i + 1}: تداخل مع السابق');
+      if (c.startMs < 0 || c.endMs <= c.startMs)
+        errors.add('المقطع ${i + 1}: توقيت غير صالح');
+      if (i > 0 && c.startMs < previousEnd)
+        errors.add('المقطع ${i + 1}: تداخل مع السابق');
       if (c.text.trim().isEmpty) errors.add('المقطع ${i + 1}: النص فارغ');
       previousEnd = c.endMs;
     }
@@ -36,14 +41,16 @@ class MediaTranscript {
   static String toSrt(List<TranscriptCue> cues) {
     final errors = validate(cues);
     if (errors.isNotEmpty) throw FormatException(errors.join('؛ '));
-    return [for (var i = 0; i < cues.length; i++)
-      '${i + 1}\n${timestamp(cues[i].startMs)} --> ${timestamp(cues[i].endMs)}\n${cues[i].text.trim()}\n'
+    return [
+      for (var i = 0; i < cues.length; i++)
+        '${i + 1}\n${timestamp(cues[i].startMs)} --> ${timestamp(cues[i].endMs)}\n${cues[i].text.trim()}\n'
     ].join('\n');
   }
 
   static int? parseSeconds(String source) {
     final value = double.tryParse(source.trim());
-    if (value == null || !value.isFinite || value < 0 || value > 86400) return null;
+    if (value == null || !value.isFinite || value < 0 || value > 86400)
+      return null;
     return (value * 1000).round();
   }
 }

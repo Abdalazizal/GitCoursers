@@ -9,7 +9,10 @@ void main() {
 
   test('the new ID of the same session is moved above the legacy range', () {
     expect(ReminderSchedule.notificationId(''), 118652613);
-    expect(ReminderSchedule.notificationId('') != ReminderSchedule.legacyNotificationId(''), isTrue);
+    expect(
+        ReminderSchedule.notificationId('') !=
+            ReminderSchedule.legacyNotificationId(''),
+        isTrue);
   });
 
   test('project deadline IDs and the review ID are reserved', () {

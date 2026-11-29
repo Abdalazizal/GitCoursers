@@ -38,15 +38,23 @@ class EnterpriseWorkflow {
     }
     final revision = (record['revision'] as int? ?? 0) + 1;
     final events = (record['history'] as List? ?? const [])
-        .map((entry) => Map<String, dynamic>.from(entry as Map)).toList();
+        .map((entry) => Map<String, dynamic>.from(entry as Map))
+        .toList();
     final timestamp = now.toUtc().toIso8601String();
     events.add({
-      'action': 'review_transition', 'from': before, 'to': target,
-      'reason': reason.trim(), 'at': timestamp, 'revision': revision,
+      'action': 'review_transition',
+      'from': before,
+      'to': target,
+      'reason': reason.trim(),
+      'at': timestamp,
+      'revision': revision,
     });
     return {
-      ...record, 'status': target, 'revision': revision,
-      'updatedAt': timestamp, 'history': events,
+      ...record,
+      'status': target,
+      'revision': revision,
+      'updatedAt': timestamp,
+      'history': events,
     };
   }
 

@@ -13,18 +13,23 @@ class KnowledgeFolders {
 
   /// Trims each segment and drops empty ones, so " عام / رياضيات //" becomes "عام/رياضيات".
   static String normalizePath(String raw) => raw
-      .split(separator).map((s) => s.trim()).where((s) => s.isNotEmpty).join(separator);
+      .split(separator)
+      .map((s) => s.trim())
+      .where((s) => s.isNotEmpty)
+      .join(separator);
 
   /// Message for an unusable path, or null when the path can be used.
   static String? validatePath(String raw) {
     final path = normalizePath(raw);
     if (path.isEmpty) return 'اكتب اسم المجلد';
     final segments = path.split(separator);
-    if (segments.length > maxDepth) return 'عمق المجلد أكثر من $maxDepth مستويات';
+    if (segments.length > maxDepth)
+      return 'عمق المجلد أكثر من $maxDepth مستويات';
     if (segments.any((s) => s.length > maxSegmentLength)) {
       return 'اسم مستوى المجلد أطول من $maxSegmentLength حرفًا';
     }
-    if (path.length > maxPathLength) return 'المسار أطول من $maxPathLength حرفًا';
+    if (path.length > maxPathLength)
+      return 'المسار أطول من $maxPathLength حرفًا';
     return null;
   }
 
@@ -73,7 +78,8 @@ class KnowledgeFolders {
   /// Moves the summaries with [ids] into [target]. Only the folder changes, so no version is
   /// created, but the summary's updated time is set so sync sees the change.
   static ({List<Map<String, dynamic>> docs, int changed}) move(
-      List<Map<String, dynamic>> docs, Set<String> ids, String target, {DateTime? now}) {
+      List<Map<String, dynamic>> docs, Set<String> ids, String target,
+      {DateTime? now}) {
     final issue = validatePath(target);
     if (issue != null) throw FormatException(issue);
     final path = normalizePath(target);
@@ -94,13 +100,16 @@ class KnowledgeFolders {
   /// Renames [from] and every folder below it so they start with [to]. Refuses a target
   /// inside the source, and any result that breaks the path rules.
   static ({List<Map<String, dynamic>> docs, int changed}) rename(
-      List<Map<String, dynamic>> docs, String from, String to, {DateTime? now}) {
+      List<Map<String, dynamic>> docs, String from, String to,
+      {DateTime? now}) {
     final source = normalizePath(from);
-    if (source.isEmpty) throw const FormatException('المجلد المراد تسميته غير محدد');
+    if (source.isEmpty)
+      throw const FormatException('المجلد المراد تسميته غير محدد');
     final target = normalizePath(to);
     final issue = validatePath(target);
     if (issue != null) throw FormatException(issue);
-    if (isWithin(target, source)) throw const FormatException('لا يمكن نقل المجلد داخل نفسه');
+    if (isWithin(target, source))
+      throw const FormatException('لا يمكن نقل المجلد داخل نفسه');
     final time = (now ?? DateTime.now()).toUtc().toIso8601String();
     var changed = 0;
     final result = <Map<String, dynamic>>[];
@@ -122,13 +131,17 @@ class KnowledgeFolders {
 
   /// Groups of active summaries that share a title inside the same folder. Titles are compared
   /// after SectionRecords.normalized. Nothing is removed: the user decides what to do.
-  static List<List<Map<String, dynamic>>> duplicates(List<Map<String, dynamic>> docs) {
+  static List<List<Map<String, dynamic>>> duplicates(
+      List<Map<String, dynamic>> docs) {
     final groups = <String, List<Map<String, dynamic>>>{};
     for (final doc in docs) {
       if (doc['archived'] == true) continue;
       final title = SectionRecords.normalized(doc['title']?.toString() ?? '');
       groups.putIfAbsent('${_pathOf(doc)}\u0000$title', () => []).add(doc);
     }
-    return [for (final group in groups.values) if (group.length > 1) group];
+    return [
+      for (final group in groups.values)
+        if (group.length > 1) group
+    ];
   }
 }

@@ -1,4 +1,5 @@
 import '../export/safe_csv.dart';
+
 /// Aggregate-only CSV. Never exports student identifiers or suppressed groups.
 /// CSV is explicitly non-official and is not proof of attendance or learning.
 String buildLearningHallCohortCsv(Map<String, dynamic> report) {
@@ -23,13 +24,16 @@ String buildLearningHallCohortCsv(Map<String, dynamic> report) {
   String cell(Object value) => SafeCsv.cell(value);
   for (final entry in metrics.entries) {
     final value = report[entry.key];
-    if (value is! num || !value.isFinite || value < 0 ||
+    if (value is! num ||
+        !value.isFinite ||
+        value < 0 ||
         (entry.key.endsWith('Percent') && value > 100) ||
         (!entry.key.endsWith('Percent') && value > denominator)) {
       throw FormatException('مؤشر غير صالح: ${entry.key}');
     }
     out.writeln('${cell(entry.key)},${cell(value)},${cell(entry.value)}\r');
   }
-  out.writeln('${cell('scope')},${cell('private_non_official_cohort')},${cell('غير رسمي؛ ليس إثبات حضور أو إتقان')}\r');
+  out.writeln(
+      '${cell('scope')},${cell('private_non_official_cohort')},${cell('غير رسمي؛ ليس إثبات حضور أو إتقان')}\r');
   return out.toString();
 }

@@ -16,14 +16,17 @@ void main() {
 
   test('digest honors chosen minute and rolls to next local calendar day', () {
     final late = task('late', '2026-11-18');
-    expect(HomeUrgency.digestTime([late], DateTime(2026, 11, 19, 16, 38),
-        hour: 16, minute: 37), DateTime(2026, 11, 20, 16, 37));
+    expect(
+        HomeUrgency.digestTime([late], DateTime(2026, 11, 19, 16, 38),
+            hour: 16, minute: 37),
+        DateTime(2026, 11, 20, 16, 37));
   });
 
   test('invalid clock time is rejected without modifying tasks', () {
     final late = task('late', '2026-11-18');
-    expect(() => HomeUrgency.digestTime([late], DateTime(2026, 11, 19),
-        hour: 24), throwsFormatException);
+    expect(
+        () => HomeUrgency.digestTime([late], DateTime(2026, 11, 19), hour: 24),
+        throwsFormatException);
     expect(late['date'], '2026-11-18');
   });
 }

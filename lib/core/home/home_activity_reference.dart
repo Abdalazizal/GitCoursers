@@ -18,9 +18,12 @@ class HomeActivityReference {
       if (matches.length != 1) return null;
       for (final task in matches) {
         return <String, String>{
-          'type': 'task', 'id': id,
+          'type': 'task',
+          'id': id,
           'title': task['title']?.toString() ?? 'مهمة محفوظة',
-          'detail': task['done'] == true ? 'مكتملة في الخطة الحالية' : 'غير مكتملة في الخطة الحالية',
+          'detail': task['done'] == true
+              ? 'مكتملة في الخطة الحالية'
+              : 'غير مكتملة في الخطة الحالية',
           'source': 'خطة الدراسة المحلية',
           if (task['date'] is String) 'date': task['date'] as String,
         };
@@ -37,14 +40,16 @@ class HomeActivityReference {
       final row = statuses.single;
       final title = matches.single['title']?.toString() ?? id;
       return <String, String>{
-          'type': 'lesson', 'id': id, 'title': title,
-          'detail': switch (row['status']) {
-            2 => 'مسجل كمكتمل؛ لا يعني إثبات إتقان المهارة',
-            1 => 'قيد الدراسة',
-            _ => 'لم يبدأ أو لا تتوفر حالة معتمدة',
-          },
-          'source': 'سجل تقدم الدروس المحلي',
-        };
+        'type': 'lesson',
+        'id': id,
+        'title': title,
+        'detail': switch (row['status']) {
+          2 => 'مسجل كمكتمل؛ لا يعني إثبات إتقان المهارة',
+          1 => 'قيد الدراسة',
+          _ => 'لم يبدأ أو لا تتوفر حالة معتمدة',
+        },
+        'source': 'سجل تقدم الدروس المحلي',
+      };
     }
     if (type == 'assessment') {
       if (id is! String || id.isEmpty) return null;
@@ -53,10 +58,12 @@ class HomeActivityReference {
       for (final row in matches) {
         final percent = row['percent'];
         return <String, String>{
-          'type': 'assessment', 'id': id, 'title': 'محاولة تقييم ذاتي',
+          'type': 'assessment',
+          'id': id,
+          'title': 'محاولة تقييم ذاتي',
           'detail': percent is num && percent >= 0 && percent <= 100
-            ? 'نتيجة التذكر الذاتي: ${percent.round()}%، وليست دليلاً مستقلاً على الإتقان'
-            : 'نتيجة غير متاحة',
+              ? 'نتيجة التذكر الذاتي: ${percent.round()}%، وليست دليلاً مستقلاً على الإتقان'
+              : 'نتيجة غير متاحة',
           'source': 'سجل محاولات التقييم المحلي',
         };
       }
@@ -75,26 +82,29 @@ class HomeActivityReference {
       final matches = focus.where((row) {
         final rowEnd = DateTime.tryParse(row['endedAt']?.toString() ?? '');
         final rowStart = DateTime.tryParse(row['startedAt']?.toString() ?? '');
-        return rowEnd != null && rowStart != null &&
-          rowEnd.isAtSameMomentAs(eventEnd) &&
-          rowStart.isAtSameMomentAs(eventStart);
+        return rowEnd != null &&
+            rowStart != null &&
+            rowEnd.isAtSameMomentAs(eventEnd) &&
+            rowStart.isAtSameMomentAs(eventStart);
       }).toList();
       // Timestamps are not unique identifiers. Refuse ambiguous matches.
       if (matches.length != 1) return null;
       final session = matches.single;
       // Direct navigation must have a stable, unique session identifier.
       final sessionId = session['id'];
-      if (sessionId is! String || sessionId.isEmpty ||
+      if (sessionId is! String ||
+          sessionId.isEmpty ||
           focus.where((row) => row['id'] == sessionId).length != 1) {
         return null;
       }
       final seconds = session['seconds'];
       return <String, String>{
-        'type': 'focus', 'id': session['id']?.toString() ?? '',
+        'type': 'focus',
+        'id': session['id']?.toString() ?? '',
         'title': session['title']?.toString() ?? 'جلسة تركيز محفوظة',
         'detail': seconds is int && seconds >= 0
-          ? 'مدة مؤقت مسجلة: ${(seconds / 60).toStringAsFixed(1)} دقيقة؛ ليست إثبات حضور'
-          : 'مدة الجلسة غير متاحة',
+            ? 'مدة مؤقت مسجلة: ${(seconds / 60).toStringAsFixed(1)} دقيقة؛ ليست إثبات حضور'
+            : 'مدة الجلسة غير متاحة',
         'source': 'سجل مؤقت التركيز المحلي',
       };
     }

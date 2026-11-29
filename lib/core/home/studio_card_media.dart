@@ -16,20 +16,30 @@ class StudioCardMedia {
       (bytes[offset] << 8) | bytes[offset + 1];
 
   static int _u32(Uint8List bytes, int offset) =>
-      (bytes[offset] << 24) | (bytes[offset + 1] << 16) |
-      (bytes[offset + 2] << 8) | bytes[offset + 3];
+      (bytes[offset] << 24) |
+      (bytes[offset + 1] << 16) |
+      (bytes[offset + 2] << 8) |
+      bytes[offset + 3];
 
-  static bool _dimensions(int w, int h) => w > 0 && h > 0 &&
-      w <= maxSide && h <= maxSide && w * h <= maxPixels;
+  static bool _dimensions(int w, int h) =>
+      w > 0 && h > 0 && w <= maxSide && h <= maxSide && w * h <= maxPixels;
 
   static String? mime(Uint8List bytes) {
     if (bytes.length < 45 || bytes.length > maxBytes) return null;
-    if (bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4e &&
-        bytes[3] == 0x47 && bytes[4] == 0x0d && bytes[5] == 0x0a &&
-        bytes[6] == 0x1a && bytes[7] == 0x0a) {
+    if (bytes[0] == 0x89 &&
+        bytes[1] == 0x50 &&
+        bytes[2] == 0x4e &&
+        bytes[3] == 0x47 &&
+        bytes[4] == 0x0d &&
+        bytes[5] == 0x0a &&
+        bytes[6] == 0x1a &&
+        bytes[7] == 0x0a) {
       // IHDR must start immediately after the 8-byte PNG signature.
-      if (_u32(bytes, 8) != 13 || bytes[12] != 73 || bytes[13] != 72 ||
-          bytes[14] != 68 || bytes[15] != 82) {
+      if (_u32(bytes, 8) != 13 ||
+          bytes[12] != 73 ||
+          bytes[13] != 72 ||
+          bytes[14] != 68 ||
+          bytes[15] != 82) {
         return null;
       }
       if (!_dimensions(_u32(bytes, 16), _u32(bytes, 20))) return null;
@@ -39,26 +49,35 @@ class StudioCardMedia {
       var hasData = false;
       while (offset + 12 <= bytes.length) {
         final chunkLength = _u32(bytes, offset);
-        if (chunkLength < 0 || chunkLength > maxBytes ||
+        if (chunkLength < 0 ||
+            chunkLength > maxBytes ||
             offset + 12 + chunkLength > bytes.length) {
           return null;
         }
         final start = offset + 4;
-        final isData = bytes[start] == 73 && bytes[start + 1] == 68 &&
-            bytes[start + 2] == 65 && bytes[start + 3] == 84;
-        final isEnd = bytes[start] == 73 && bytes[start + 1] == 69 &&
-            bytes[start + 2] == 78 && bytes[start + 3] == 68;
+        final isData = bytes[start] == 73 &&
+            bytes[start + 1] == 68 &&
+            bytes[start + 2] == 65 &&
+            bytes[start + 3] == 84;
+        final isEnd = bytes[start] == 73 &&
+            bytes[start + 1] == 69 &&
+            bytes[start + 2] == 78 &&
+            bytes[start + 3] == 68;
         if (isData) hasData = true;
         offset += 12 + chunkLength;
         if (isEnd) {
-          return chunkLength == 0 && hasData &&
-            offset == bytes.length ? 'image/png' : null;
+          return chunkLength == 0 && hasData && offset == bytes.length
+              ? 'image/png'
+              : null;
         }
       }
       return null;
     }
-    if (bytes[0] == 0xff && bytes[1] == 0xd8 && bytes[2] == 0xff &&
-        bytes[bytes.length - 2] == 0xff && bytes.last == 0xd9) {
+    if (bytes[0] == 0xff &&
+        bytes[1] == 0xd8 &&
+        bytes[2] == 0xff &&
+        bytes[bytes.length - 2] == 0xff &&
+        bytes.last == 0xd9) {
       // JPEG SOF markers provide dimensions without allocating an image.
       var i = 2;
       while (i + 3 < bytes.length) {
@@ -73,11 +92,25 @@ class StudioCardMedia {
         if (i + 2 > bytes.length) return null;
         final length = _u16(bytes, i);
         if (length < 2 || i + length > bytes.length) return null;
-        if (const [0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7,
-                   0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf].contains(marker)) {
+        if (const [
+          0xc0,
+          0xc1,
+          0xc2,
+          0xc3,
+          0xc5,
+          0xc6,
+          0xc7,
+          0xc9,
+          0xca,
+          0xcb,
+          0xcd,
+          0xce,
+          0xcf
+        ].contains(marker)) {
           if (length < 7) return null;
           return _dimensions(_u16(bytes, i + 3), _u16(bytes, i + 5))
-              ? 'image/jpeg' : null;
+              ? 'image/jpeg'
+              : null;
         }
         i += length;
       }
@@ -89,7 +122,8 @@ class StudioCardMedia {
       mime(bytes) != null ? base64Encode(bytes) : null;
 
   static Uint8List? decode(Object? text) {
-    if (text is! String || text.isEmpty ||
+    if (text is! String ||
+        text.isEmpty ||
         text.length > ((maxBytes + 2) ~/ 3) * 4 + 4 ||
         !RegExp(r'^[A-Za-z0-9+/]+={0,2}$').hasMatch(text)) {
       return null;
@@ -97,7 +131,9 @@ class StudioCardMedia {
     try {
       final bytes = base64Decode(text);
       return mime(bytes) != null ? bytes : null;
-    } catch (_) { return null; }
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Detect total media budget before persistence and after clipboard imports.

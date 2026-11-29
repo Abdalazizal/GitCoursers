@@ -51,20 +51,30 @@ class CodeSolutions {
   /// Replaces the language and text of one solution and bumps its revision.
   /// The title and id stay the same. Input rows are not mutated.
   static List<Map<String, dynamic>> update(List<Map<String, dynamic>> existing,
-      {required String id, required String language,
-      required String text, required DateTime at}) {
+      {required String id,
+      required String language,
+      required String text,
+      required DateTime at}) {
     final index = existing.indexWhere((r) => r['id'] == id);
     if (index < 0) throw const FormatException('الحل غير موجود');
     final old = existing[index];
-    final checked = create(id: id, title: old['title'] as String,
-        language: language, text: text, at: at);
+    final checked = create(
+        id: id,
+        title: old['title'] as String,
+        language: language,
+        text: text,
+        at: at);
     final next = [for (final r in existing) Map<String, dynamic>.from(r)];
-    next[index] = {...checked, 'revision': ((old['revision'] as int?) ?? 1) + 1};
+    next[index] = {
+      ...checked,
+      'revision': ((old['revision'] as int?) ?? 1) + 1
+    };
     return next;
   }
 
   /// Copies of the rows, newest first, for display.
-  static List<Map<String, dynamic>> newestFirst(List<Map<String, dynamic>> rows) =>
+  static List<Map<String, dynamic>> newestFirst(
+          List<Map<String, dynamic>> rows) =>
       [for (final r in rows.reversed) Map<String, dynamic>.from(r)];
 
   /// Marks one solution as archived instead of deleting it. Input is not mutated.
@@ -112,14 +122,18 @@ class CodeSolutions {
   /// write leaves the solution in place. Input lists are not mutated.
   static ({List<Map<String, dynamic>> rows, List<Map<String, dynamic>> backups})
       removeWithBackup(List<Map<String, dynamic>> existing,
-          List<Map<String, dynamic>> backups, String id, {required DateTime at}) {
+          List<Map<String, dynamic>> backups, String id,
+          {required DateTime at}) {
     if (backups.length >= maxBackups) {
-      throw const FormatException('قائمة النسخ ممتلئة؛ استعد نسخة قبل حذف حل آخر');
+      throw const FormatException(
+          'قائمة النسخ ممتلئة؛ استعد نسخة قبل حذف حل آخر');
     }
     final rows = remove(existing, id);
     final original = existing.firstWhere((r) => r['id'] == id);
-    final copy = {...Map<String, dynamic>.from(original),
-      'backedUpAt': at.toUtc().toIso8601String()};
+    final copy = {
+      ...Map<String, dynamic>.from(original),
+      'backedUpAt': at.toUtc().toIso8601String()
+    };
     return (
       rows: rows,
       backups: [...backups.map((b) => Map<String, dynamic>.from(b)), copy],
@@ -153,5 +167,4 @@ class CodeSolutions {
       ],
     );
   }
-
 }

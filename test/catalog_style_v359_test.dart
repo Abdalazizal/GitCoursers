@@ -5,8 +5,11 @@ import 'package:smart_horizons_academy/core/catalog/section_repository.dart';
 void main() {
   test('section controls normalize unsafe imported values', () {
     final value = SectionStyle.normalize({
-      'layout': 'bad', 'density': 'compact', 'cardStyle': 'tinted',
-      'columns': 9, 'secondaryColor': 'abcxyz',
+      'layout': 'bad',
+      'density': 'compact',
+      'cardStyle': 'tinted',
+      'columns': 9,
+      'secondaryColor': 'abcxyz',
     });
     expect(value['layout'], 'grid');
     expect(value['density'], 'compact');
@@ -23,10 +26,17 @@ void main() {
 
   test('catalog rejects invalid visual metadata and keeps valid values', () {
     final records = <Map<String, dynamic>>[
-      {'id': 'a', 'title': 'قسم', 'color': '3155D9',
-        'layout': 'grid', 'density': 'airy', 'columns': 2, 'children': [
+      {
+        'id': 'a',
+        'title': 'قسم',
+        'color': '3155D9',
+        'layout': 'grid',
+        'density': 'airy',
+        'columns': 2,
+        'children': [
           {'id': 'b', 'title': 'فرعي', 'cardStyle': 'outlined'},
-        ]},
+        ]
+      },
     ];
     expect(SectionRepository.check(records), isEmpty);
     records.first['columns'] = 99;

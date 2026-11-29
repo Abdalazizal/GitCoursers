@@ -14,27 +14,37 @@ class InstitutionLocalRules {
   }) {
     final problems = <String>[];
     if (editingId != null && moduleId == 'section_16_item_01') {
-      final old = store.readRecords(organizations)
-          .where((r) => r['id'] == editingId).firstOrNull;
+      final old = store
+          .readRecords(organizations)
+          .where((r) => r['id'] == editingId)
+          .firstOrNull;
       final oldId = old?['values'] is Map
-          ? (old!['values'] as Map)['organization_id']?.toString() : null;
-      if (oldId != null && oldId != values['organization_id'] &&
+          ? (old!['values'] as Map)['organization_id']?.toString()
+          : null;
+      if (oldId != null &&
+          oldId != values['organization_id'] &&
           store.readRecords(campuses).any((r) =>
-            r['archivedAt'] == null && r['values'] is Map &&
-            (r['values'] as Map)['organization_id']?.toString() == oldId)) {
+              r['archivedAt'] == null &&
+              r['values'] is Map &&
+              (r['values'] as Map)['organization_id']?.toString() == oldId)) {
         problems.add('لا يمكن تغيير هوية مؤسسة لها فروع مرتبطة');
       }
     }
     if (editingId != null && moduleId == 'section_16_item_02') {
-      final old = store.readRecords(campuses)
-          .where((r) => r['id'] == editingId).firstOrNull;
+      final old = store
+          .readRecords(campuses)
+          .where((r) => r['id'] == editingId)
+          .firstOrNull;
       final oldId = old?['values'] is Map
-          ? (old!['values'] as Map)['campus_id']?.toString() : null;
-      if (oldId != null && oldId != values['campus_id'] &&
+          ? (old!['values'] as Map)['campus_id']?.toString()
+          : null;
+      if (oldId != null &&
+          oldId != values['campus_id'] &&
           store.readRecords(campuses).any((r) =>
-            r['id'] != editingId && r['archivedAt'] == null &&
-            r['values'] is Map &&
-            (r['values'] as Map)['parent_id']?.toString() == oldId)) {
+              r['id'] != editingId &&
+              r['archivedAt'] == null &&
+              r['values'] is Map &&
+              (r['values'] as Map)['parent_id']?.toString() == oldId)) {
         problems.add('لا يمكن تغيير معرّف فرع له فروع تابعة');
       }
     }
@@ -54,7 +64,8 @@ class InstitutionLocalRules {
       if (campusId.isEmpty) problems.add('معرّف الفرع مطلوب');
       if (orgId.isEmpty) problems.add('معرّف المؤسسة المرجعية مطلوب');
       if (parentId.isNotEmpty) {
-        if (parentId == campusId) problems.add('لا يمكن جعل الفرع تابعاً لنفسه');
+        if (parentId == campusId)
+          problems.add('لا يمكن جعل الفرع تابعاً لنفسه');
         final rows = store.readRecords(campuses);
         final active = <String, Map<String, dynamic>>{};
         for (final row in rows) {
@@ -70,13 +81,15 @@ class InstitutionLocalRules {
           var current = parentId;
           while (current.isNotEmpty) {
             if (!seen.add(current)) {
-              problems.add('الربط يكوّن حلقة في شجرة الفروع'); break;
+              problems.add('الربط يكوّن حلقة في شجرة الفروع');
+              break;
             }
             final row = active[current];
             if (row == null) break;
             final item = row['values'] as Map;
             if (item['organization_id']?.toString() != orgId) {
-              problems.add('لا يمكن ربط فرع بمؤسسة أخرى'); break;
+              problems.add('لا يمكن ربط فرع بمؤسسة أخرى');
+              break;
             }
             current = item['parent_id']?.toString().trim() ?? '';
           }
@@ -103,7 +116,8 @@ class InstitutionLocalRules {
       final id = values['organization_id']?.toString() ?? '';
       if (id.isEmpty) return [];
       if (store.readRecords(campuses).any((row) =>
-          row['archivedAt'] == null && row['values'] is Map &&
+          row['archivedAt'] == null &&
+          row['values'] is Map &&
           (row['values'] as Map)['organization_id']?.toString() == id)) {
         return ['أرشف الفروع المرتبطة بهذه المؤسسة أولاً'];
       }
@@ -112,7 +126,8 @@ class InstitutionLocalRules {
       final id = values['campus_id']?.toString() ?? '';
       if (id.isEmpty) return [];
       if (store.readRecords(campuses).any((row) =>
-          row['id'] != record['id'] && row['archivedAt'] == null &&
+          row['id'] != record['id'] &&
+          row['archivedAt'] == null &&
           row['values'] is Map &&
           (row['values'] as Map)['parent_id']?.toString() == id)) {
         return ['انقل الفروع التابعة أو أرشفها قبل أرشفة الفرع الرئيسي'];

@@ -27,24 +27,35 @@ class _AcademyUnitLessonTransfersScreenState
   String? _notice;
 
   @override
-  void initState() { super.initState(); _load(); }
+  void initState() {
+    super.initState();
+    _load();
+  }
+
   @override
-  void dispose() { _reason.dispose(); _sequence.dispose(); super.dispose(); }
+  void dispose() {
+    _reason.dispose();
+    _sequence.dispose();
+    super.dispose();
+  }
 
   Future<Map<String, dynamic>> _call(Map<String, dynamic> payload) async {
     final result = await FirebaseFunctions.instanceFor(region: 'us-central1')
         .sessionCallable('academyUnitLessonMove')
         .call(<String, dynamic>{
-          'institutionId': _institution,
-          'courseId': widget.courseId,
-          ...payload,
-        });
+      'institutionId': _institution,
+      'courseId': widget.courseId,
+      ...payload,
+    });
     return Map<String, dynamic>.from(result.data as Map);
   }
 
   Future<void> _load() async {
     if (_busy) return;
-    setState(() { _busy = true; _notice = null; });
+    setState(() {
+      _busy = true;
+      _notice = null;
+    });
     try {
       final user = FirebaseAuth.instance.currentUser;
       if (user == null || !user.emailVerified) {
@@ -54,28 +65,41 @@ class _AcademyUnitLessonTransfersScreenState
       final role = identity.claims?['role'];
       final institution = identity.claims?['institutionId'];
       if (!const {'teacher', 'admin'}.contains(role) ||
-          institution is! String || institution.isEmpty) {
+          institution is! String ||
+          institution.isEmpty) {
         throw StateError('التحكم في نقل الدروس مخصص للمعلم والإدارة');
       }
-      _institution = institution; _role = role as String; _userId = user.uid;
-      final catalog = FirebaseFirestore.instance.collection('institutions')
-          .doc(institution).collection('academy_catalog');
-      final courseDoc = await catalog.doc(widget.courseId)
+      _institution = institution;
+      _role = role as String;
+      _userId = user.uid;
+      final catalog = FirebaseFirestore.instance
+          .collection('institutions')
+          .doc(institution)
+          .collection('academy_catalog');
+      final courseDoc = await catalog
+          .doc(widget.courseId)
           .get(const GetOptions(source: Source.server));
       final course = courseDoc.data();
-      if (course == null || course['type'] != 'course' ||
-          course['recordId'] != widget.courseId || course['status'] != 'published' ||
-          course['institutionId'] != institution || course['outline'] is! List) {
+      if (course == null ||
+          course['type'] != 'course' ||
+          course['recordId'] != widget.courseId ||
+          course['status'] != 'published' ||
+          course['institutionId'] != institution ||
+          course['outline'] is! List) {
         throw StateError('يلزم أن تكون الدورة منشورة وصالحة لإدارة نقل الدروس');
       }
-      final page = await catalog.where('parentId', isEqualTo: widget.courseId)
-          .limit(301).get(const GetOptions(source: Source.server));
+      final page = await catalog
+          .where('parentId', isEqualTo: widget.courseId)
+          .limit(301)
+          .get(const GetOptions(source: Source.server));
       final lessons = <Map<String, dynamic>>[];
       for (final doc in page.docs) {
         final item = doc.data();
-        if (item['type'] == 'lesson' && item['institutionId'] == institution &&
+        if (item['type'] == 'lesson' &&
+            item['institutionId'] == institution &&
             const {'draft', 'published'}.contains(item['status']) &&
-            item['sequence'] is int && item['unitId'] is String) {
+            item['sequence'] is int &&
+            item['unitId'] is String) {
           lessons.add({...item, 'recordId': doc.id});
         }
       }
@@ -107,7 +131,10 @@ class _AcademyUnitLessonTransfersScreenState
   List<Map<String, dynamic>> get _units {
     final raw = _course?['outline'];
     if (raw is! List) return [];
-    return raw.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
+    return raw
+        .whereType<Map>()
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
   }
 
   Map<String, dynamic>? get _lesson {
@@ -121,17 +148,25 @@ class _AcademyUnitLessonTransfersScreenState
     final lesson = _lesson;
     if (_busy || lesson == null || _target == null || _course == null) return;
     final nextSequence = int.tryParse(_sequence.text.trim());
-    if (nextSequence == null || nextSequence < 1 || nextSequence > 100 ||
+    if (nextSequence == null ||
+        nextSequence < 1 ||
+        nextSequence > 100 ||
         _reason.text.trim().length < 5) {
-      setState(() => _notice = 'أدخل موضعًا من 1 إلى 100 وسببًا من 5 أحرف على الأقل.');
+      setState(() =>
+          _notice = 'أدخل موضعًا من 1 إلى 100 وسببًا من 5 أحرف على الأقل.');
       return;
     }
-    if (_lessons.any((other) => other['recordId'] != _selectedLesson &&
-        other['unitId'] == _target && other['sequence'] == nextSequence)) {
+    if (_lessons.any((other) =>
+        other['recordId'] != _selectedLesson &&
+        other['unitId'] == _target &&
+        other['sequence'] == nextSequence)) {
       setState(() => _notice = 'موضع الدرس مستخدم بالفعل في الوحدة المستهدفة.');
       return;
     }
-    setState(() { _busy = true; _notice = null; });
+    setState(() {
+      _busy = true;
+      _notice = null;
+    });
     try {
       final response = await _call({
         'action': 'propose',
@@ -144,7 +179,8 @@ class _AcademyUnitLessonTransfersScreenState
       });
       if (!mounted) return;
       _reason.clear();
-      setState(() => _notice = 'تم إرسال طلب النقل للمراجعة: ${response['requestId']}.');
+      setState(() =>
+          _notice = 'تم إرسال طلب النقل للمراجعة: ${response['requestId']}.');
     } catch (error) {
       if (mounted) setState(() => _notice = 'تعذر إرسال طلب النقل: $error');
     } finally {
@@ -157,40 +193,57 @@ class _AcademyUnitLessonTransfersScreenState
     if (_busy) return;
     String reason = '';
     if (action == 'approve') {
-      final ok = await showDialog<bool>(context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('اعتماد نقل الدرس'),
-          content: const Text('سيُنقل الدرس إلى وحدة أخرى مع الاحتفاظ بمعرّفه، '
-              'وتغيير مراجعة الدرس وإعادة تقييم أدلة الإتمام السابقة. '
-              'لا يمكن النقل عند وجود متطلبات سابقة أو دروس تعتمد على هذا الدرس.'),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false),
-              child: const Text('رجوع')),
-            FilledButton(onPressed: () => Navigator.pop(context, true),
-              child: const Text('اعتماد مستقل')),
-          ],
-        ));
+      final ok = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+                title: const Text('اعتماد نقل الدرس'),
+                content: const Text(
+                    'سيُنقل الدرس إلى وحدة أخرى مع الاحتفاظ بمعرّفه، '
+                    'وتغيير مراجعة الدرس وإعادة تقييم أدلة الإتمام السابقة. '
+                    'لا يمكن النقل عند وجود متطلبات سابقة أو دروس تعتمد على هذا الدرس.'),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(context, false),
+                      child: const Text('رجوع')),
+                  FilledButton(
+                      onPressed: () => Navigator.pop(context, true),
+                      child: const Text('اعتماد مستقل')),
+                ],
+              ));
       if (ok != true || !mounted) return;
     }
     if (action == 'reject') {
       final controller = TextEditingController();
       try {
-        final result = await showDialog<String>(context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('سبب رفض النقل'),
-            content: TextField(controller: controller, maxLength: 500,
-              decoration: const InputDecoration(labelText: 'سبب الرفض'), maxLines: 3),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(context), child: const Text('إلغاء')),
-              FilledButton(onPressed: () => Navigator.pop(context, controller.text.trim()),
-                child: const Text('رفض الطلب')),
-            ],
-          ));
+        final result = await showDialog<String>(
+            context: context,
+            builder: (context) => AlertDialog(
+                  title: const Text('سبب رفض النقل'),
+                  content: TextField(
+                      controller: controller,
+                      maxLength: 500,
+                      decoration: const InputDecoration(labelText: 'سبب الرفض'),
+                      maxLines: 3),
+                  actions: [
+                    TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('إلغاء')),
+                    FilledButton(
+                        onPressed: () =>
+                            Navigator.pop(context, controller.text.trim()),
+                        child: const Text('رفض الطلب')),
+                  ],
+                ));
         if (result == null || result.length < 5 || !mounted) return;
         reason = result;
-      } finally { controller.dispose(); }
+      } finally {
+        controller.dispose();
+      }
     }
-    setState(() { _busy = true; _notice = null; });
+    setState(() {
+      _busy = true;
+      _notice = null;
+    });
     try {
       await _call({
         'action': action,
@@ -198,7 +251,8 @@ class _AcademyUnitLessonTransfersScreenState
         'expectedRevision': request['revision'],
         if (action == 'reject') 'decisionReason': reason,
       });
-      if (mounted) setState(() => _notice = 'تم تنفيذ قرار $action وحفظ سجل التدقيق.');
+      if (mounted)
+        setState(() => _notice = 'تم تنفيذ قرار $action وحفظ سجل التدقيق.');
     } catch (error) {
       if (mounted) setState(() => _notice = 'تعذر تنفيذ القرار: $error');
     } finally {
@@ -209,78 +263,140 @@ class _AcademyUnitLessonTransfersScreenState
 
   @override
   Widget build(BuildContext context) => Theme(
-    data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
-    child: Scaffold(
-      appBar: AppBar(title: const Text('نقل الدروس بين الوحدات'), actions: [
-        IconButton(onPressed: _busy ? null : _load, icon: const Icon(Icons.refresh),
-          tooltip: 'تحديث من الخادم'),
-      ]),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        const Text('نقل مدقّق بإذن المعلم واعتماد الإدارة، دون فقدان ملف الدرس أو أنشطته.'),
-        if (_busy) const LinearProgressIndicator(),
-        if (_notice != null) Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12), child: Text(_notice!)),
-        if (_course != null) ...[
-          Text(_course!['title']?.toString() ?? widget.courseId,
-              style: Theme.of(context).textTheme.titleLarge),
-          if (_truncated) const Card(child: Padding(
-            padding: EdgeInsets.all(12),
-            child: Text('النتائج أكبر من حد القراءة الآمن. '
-              'سيمنع الخادم اعتماد النقل قبل فحص جميع الروابط المطلوبة.'))),
-          DropdownButtonFormField<String>(initialValue: _selectedLesson,
-            isExpanded: true,
-            decoration: const InputDecoration(labelText: 'اختر الدرس المطلوب نقله'),
-            items: [for (final row in _lessons)
-              DropdownMenuItem(value: row['recordId'] as String,
-                child: Text('${row['title'] ?? row['recordId']} — ${row['unitId']} '
-                  '(ترتيب ${row['sequence']})', overflow: TextOverflow.ellipsis))],
-            onChanged: _busy ? null : (value) => setState(() => _selectedLesson = value)),
-          const SizedBox(height: 10),
-          DropdownButtonFormField<String>(initialValue: _target,
-            isExpanded: true,
-            decoration: const InputDecoration(labelText: 'الوحدة المستهدفة'),
-            items: [for (final unit in _units)
-              DropdownMenuItem(value: unit['id'] as String,
-                child: Text(unit['title']?.toString() ?? unit['id'].toString(),
-                  overflow: TextOverflow.ellipsis))],
-            onChanged: _busy ? null : (value) => setState(() => _target = value)),
-          const SizedBox(height: 10),
-          TextField(controller: _sequence, keyboardType: TextInputType.number,
-            decoration: const InputDecoration(labelText: 'ترتيب الدرس في الوحدة (1–100)')),
-          TextField(controller: _reason, maxLength: 500, maxLines: 2,
-            decoration: const InputDecoration(labelText: 'سبب النقل للمراجع المستقل')),
-          if (_lesson != null && (_lesson!['prerequisites'] as List?)?.isNotEmpty == true)
-            const Text('هذا الدرس له متطلبات سابقة؛ النقل مرفوض حتى تُعالج تبعياته.'),
-          FilledButton.icon(onPressed: _busy || _selectedLesson == null || _target == null
-              ? null : _propose,
-            icon: const Icon(Icons.move_down_outlined), label: const Text('إرسال طلب نقل')), 
-          const Divider(),
-          Text('طلبات النقل والمراجعة', style: Theme.of(context).textTheme.titleMedium),
-          if (_requests.isEmpty) const Text('لا توجد طلبات في الصفحة الحالية.'),
-          for (final request in _requests)
-            Card(child: Padding(padding: const EdgeInsets.all(12),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${request['lessonId']}  •  ${request['status']}',
-                  style: const TextStyle(fontWeight: FontWeight.bold)),
-                Text('${request['fromUnitId']} ← ${request['toUnitId']} '
-                  '• موضع ${request['toSequence']}'),
-                Text(request['reason']?.toString() ?? ''),
-                if ((request['decisionReason']?.toString() ?? '').isNotEmpty)
-                  Text('سبب القرار: ${request['decisionReason']}'),
-                if (request['status'] == 'submitted') Wrap(spacing: 8, children: [
-                  if (_role == 'admin' && request['requestedByUid'] != _userId) ...[
-                    FilledButton(onPressed: _busy ? null : () => _decision(request, 'approve'),
-                      child: const Text('اعتماد')),
-                    OutlinedButton(onPressed: _busy ? null : () => _decision(request, 'reject'),
-                      child: const Text('رفض')),
+        data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
+        child: Scaffold(
+          appBar: AppBar(title: const Text('نقل الدروس بين الوحدات'), actions: [
+            IconButton(
+                onPressed: _busy ? null : _load,
+                icon: const Icon(Icons.refresh),
+                tooltip: 'تحديث من الخادم'),
+          ]),
+          body: ListView(padding: const EdgeInsets.all(16), children: [
+            const Text(
+                'نقل مدقّق بإذن المعلم واعتماد الإدارة، دون فقدان ملف الدرس أو أنشطته.'),
+            if (_busy) const LinearProgressIndicator(),
+            if (_notice != null)
+              Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(_notice!)),
+            if (_course != null) ...[
+              Text(_course!['title']?.toString() ?? widget.courseId,
+                  style: Theme.of(context).textTheme.titleLarge),
+              if (_truncated)
+                const Card(
+                    child: Padding(
+                        padding: EdgeInsets.all(12),
+                        child: Text('النتائج أكبر من حد القراءة الآمن. '
+                            'سيمنع الخادم اعتماد النقل قبل فحص جميع الروابط المطلوبة.'))),
+              DropdownButtonFormField<String>(
+                  initialValue: _selectedLesson,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                      labelText: 'اختر الدرس المطلوب نقله'),
+                  items: [
+                    for (final row in _lessons)
+                      DropdownMenuItem(
+                          value: row['recordId'] as String,
+                          child: Text(
+                              '${row['title'] ?? row['recordId']} — ${row['unitId']} '
+                              '(ترتيب ${row['sequence']})',
+                              overflow: TextOverflow.ellipsis))
                   ],
-                  if (request['requestedByUid'] == _userId)
-                    TextButton(onPressed: _busy ? null : () => _decision(request, 'cancel'),
-                      child: const Text('إلغاء طلبي')),
-                ]),
-              ]))),
-        ],
-      ]),
-    ),
-  );
+                  onChanged: _busy
+                      ? null
+                      : (value) => setState(() => _selectedLesson = value)),
+              const SizedBox(height: 10),
+              DropdownButtonFormField<String>(
+                  initialValue: _target,
+                  isExpanded: true,
+                  decoration:
+                      const InputDecoration(labelText: 'الوحدة المستهدفة'),
+                  items: [
+                    for (final unit in _units)
+                      DropdownMenuItem(
+                          value: unit['id'] as String,
+                          child: Text(
+                              unit['title']?.toString() ??
+                                  unit['id'].toString(),
+                              overflow: TextOverflow.ellipsis))
+                  ],
+                  onChanged: _busy
+                      ? null
+                      : (value) => setState(() => _target = value)),
+              const SizedBox(height: 10),
+              TextField(
+                  controller: _sequence,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                      labelText: 'ترتيب الدرس في الوحدة (1–100)')),
+              TextField(
+                  controller: _reason,
+                  maxLength: 500,
+                  maxLines: 2,
+                  decoration: const InputDecoration(
+                      labelText: 'سبب النقل للمراجع المستقل')),
+              if (_lesson != null &&
+                  (_lesson!['prerequisites'] as List?)?.isNotEmpty == true)
+                const Text(
+                    'هذا الدرس له متطلبات سابقة؛ النقل مرفوض حتى تُعالج تبعياته.'),
+              FilledButton.icon(
+                  onPressed: _busy || _selectedLesson == null || _target == null
+                      ? null
+                      : _propose,
+                  icon: const Icon(Icons.move_down_outlined),
+                  label: const Text('إرسال طلب نقل')),
+              const Divider(),
+              Text('طلبات النقل والمراجعة',
+                  style: Theme.of(context).textTheme.titleMedium),
+              if (_requests.isEmpty)
+                const Text('لا توجد طلبات في الصفحة الحالية.'),
+              for (final request in _requests)
+                Card(
+                    child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                  '${request['lessonId']}  •  ${request['status']}',
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold)),
+                              Text(
+                                  '${request['fromUnitId']} ← ${request['toUnitId']} '
+                                  '• موضع ${request['toSequence']}'),
+                              Text(request['reason']?.toString() ?? ''),
+                              if ((request['decisionReason']?.toString() ?? '')
+                                  .isNotEmpty)
+                                Text(
+                                    'سبب القرار: ${request['decisionReason']}'),
+                              if (request['status'] == 'submitted')
+                                Wrap(spacing: 8, children: [
+                                  if (_role == 'admin' &&
+                                      request['requestedByUid'] != _userId) ...[
+                                    FilledButton(
+                                        onPressed: _busy
+                                            ? null
+                                            : () =>
+                                                _decision(request, 'approve'),
+                                        child: const Text('اعتماد')),
+                                    OutlinedButton(
+                                        onPressed: _busy
+                                            ? null
+                                            : () =>
+                                                _decision(request, 'reject'),
+                                        child: const Text('رفض')),
+                                  ],
+                                  if (request['requestedByUid'] == _userId)
+                                    TextButton(
+                                        onPressed: _busy
+                                            ? null
+                                            : () =>
+                                                _decision(request, 'cancel'),
+                                        child: const Text('إلغاء طلبي')),
+                                ]),
+                            ]))),
+            ],
+          ]),
+        ),
+      );
 }

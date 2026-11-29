@@ -18,20 +18,34 @@ class LearningHallPolicyCloud {
     'requireActivityReview': 'سياسة مراجعة النشاط (ليست شرطًا للإنجاز الرسمي)',
   };
   static const defaults = <String, dynamic>{
-    'videoEnabled': true,'audioEnabled': true,'pdfEnabled': true,
-    'notesEnabled': true,'allowDownload': true,'allowOffline': false,
-    'allowExport': true,'allowAssistant': false,'allowLiveSessions': false,
-    'allowStudentComments': false,'requireCaptions': false,
-    'requireActivityReview': false,'maxPlaybackSpeed': 1.5,
-    'maxDownloads': 50,'offlineDays': 0,'maxFileMiB': 24,
+    'videoEnabled': true,
+    'audioEnabled': true,
+    'pdfEnabled': true,
+    'notesEnabled': true,
+    'allowDownload': true,
+    'allowOffline': false,
+    'allowExport': true,
+    'allowAssistant': false,
+    'allowLiveSessions': false,
+    'allowStudentComments': false,
+    'requireCaptions': false,
+    'requireActivityReview': false,
+    'maxPlaybackSpeed': 1.5,
+    'maxDownloads': 50,
+    'offlineDays': 0,
+    'maxFileMiB': 24,
   };
-  static const scope = 'approved_learning_hall_controls_not_official_learning_evidence';
+  static const scope =
+      'approved_learning_hall_controls_not_official_learning_evidence';
   static Map<String, dynamic>? parseEffective(Object? response) {
     if (response is! Map) return null;
     final data = Map<String, dynamic>.from(response);
-    if (data['scope'] != scope || data['courseRevision'] is! int ||
-        data['lessonRevision'] is! int || data['settings'] is! Map ||
-        data['courseRevision'] < 0 || data['lessonRevision'] < 0) {
+    if (data['scope'] != scope ||
+        data['courseRevision'] is! int ||
+        data['lessonRevision'] is! int ||
+        data['settings'] is! Map ||
+        data['courseRevision'] < 0 ||
+        data['lessonRevision'] < 0) {
       return null;
     }
     final settings = Map<String, dynamic>.from(data['settings'] as Map);
@@ -43,10 +57,14 @@ class LearningHallPolicyCloud {
       if (settings[key] is! bool) return null;
     }
     if (![1, 1.25, 1.5, 1.75, 2].contains(settings['maxPlaybackSpeed']) ||
-        settings['maxDownloads'] is! int || settings['maxDownloads'] < 0 ||
-        settings['maxDownloads'] > 50 || settings['offlineDays'] is! int ||
-        settings['offlineDays'] < 0 || settings['offlineDays'] > 30 ||
-        settings['maxFileMiB'] is! int || settings['maxFileMiB'] < 1 ||
+        settings['maxDownloads'] is! int ||
+        settings['maxDownloads'] < 0 ||
+        settings['maxDownloads'] > 50 ||
+        settings['offlineDays'] is! int ||
+        settings['offlineDays'] < 0 ||
+        settings['offlineDays'] > 30 ||
+        settings['maxFileMiB'] is! int ||
+        settings['maxFileMiB'] < 1 ||
         settings['maxFileMiB'] > 48) {
       return null;
     }

@@ -12,10 +12,12 @@ void main() {
     expect(lesson, contains('راجع التفريغ'));
   });
   test('rejects overlapping transcript cues', () {
-    expect(() => LectureLearningBuilder.transcript([
-      const TranscriptCue(0, 2000, 'الأول'),
-      const TranscriptCue(1000, 3000, 'الثاني'),
-    ]), throwsFormatException);
+    expect(
+        () => LectureLearningBuilder.transcript([
+              const TranscriptCue(0, 2000, 'الأول'),
+              const TranscriptCue(1000, 3000, 'الثاني'),
+            ]),
+        throwsFormatException);
   });
   test('rejects empty transcript', () {
     expect(() => LectureLearningBuilder.transcript([]), throwsFormatException);

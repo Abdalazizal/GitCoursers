@@ -22,8 +22,10 @@ import '../../core/storage/local_store.dart';
 
 class LessonReadingScreen extends StatefulWidget {
   const LessonReadingScreen(
-      {super.key, required this.store, required this.lessonId,
-        this.canManageAttachments = false});
+      {super.key,
+      required this.store,
+      required this.lessonId,
+      this.canManageAttachments = false});
   final LocalStore store;
   final String lessonId;
   final bool canManageAttachments;
@@ -55,7 +57,8 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
 
   void _sourceChanged() {
     if (!mounted || busy) return;
-    final nodesChanged = widget.store.read(AcademyCurriculum.nodesKey) != rawNodes;
+    final nodesChanged =
+        widget.store.read(AcademyCurriculum.nodesKey) != rawNodes;
     final notesChanged = widget.store.read(LessonReading.key) != rawReadings;
     if (nodesChanged || notesChanged) {
       setState(() {
@@ -83,12 +86,13 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
       final questions = widget.store.readRecords(ObjectiveQuiz.questionsKey);
       final attempts = widget.store.readRecords(ObjectiveQuiz.attemptsKey);
       final skills = CurriculumSkillEvidence.passedSkillIds(
-        nodes: nodes, questions: questions, attempts: attempts);
+          nodes: nodes, questions: questions, attempts: attempts);
       final missing = LessonReading.incompletePrerequisites(
-        widget.lessonId, nodes, links, progress,
-        locallyAssessedSkillIds: skills);
+          widget.lessonId, nodes, links, progress,
+          locallyAssessedSkillIds: skills);
       if (missing.isNotEmpty) {
-        throw StateError('قبل قراءة الدرس أكمل المتطلبات: ${missing.join('، ')}');
+        throw StateError(
+            'قبل قراءة الدرس أكمل المتطلبات: ${missing.join('، ')}');
       }
       readings = widget.store.readRecords(LessonReading.key);
       final invalid = LessonReading.validate(readings);
@@ -124,9 +128,11 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
           textScale: scale, lineHeight: lineHeight);
       if (note != null) {
         row = LessonReading.addNote(row,
-          noteId: DateTime.now().microsecondsSinceEpoch.toString(),
-          text: note, quote: paragraphs[position], paragraph: position,
-          sourceVersion: lesson!['updatedAt'] as String);
+            noteId: DateTime.now().microsecondsSinceEpoch.toString(),
+            text: note,
+            quote: paragraphs[position],
+            paragraph: position,
+            sourceVersion: lesson!['updatedAt'] as String);
       }
       final next = [...readings.where((r) => r['id'] != widget.lessonId), row];
       final issues = LessonReading.validate(next);
@@ -167,8 +173,10 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
 
   /// All edits are compare-and-set; no annotation is silently lost if
   /// another screen changes the reader data while a dialog is open.
-  Future<void> _changeNote(String noteId, {String? text, bool? archived}) async {
-    if (busy || changed || readingsChanged || error != null || record == null) return;
+  Future<void> _changeNote(String noteId,
+      {String? text, bool? archived}) async {
+    if (busy || changed || readingsChanged || error != null || record == null)
+      return;
     setState(() => busy = true);
     try {
       final row = LessonReading.changeNote(record!, noteId,
@@ -176,19 +184,25 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
       final next = [...readings.where((r) => r['id'] != widget.lessonId), row];
       final problems = LessonReading.validate(next);
       if (problems.isNotEmpty) throw FormatException(problems.first);
-      await widget.store.writeRecordsBatch({LessonReading.key: next},
-          expectedRaw: {LessonReading.key: rawReadings,
-            AcademyCurriculum.nodesKey: rawNodes});
+      await widget.store.writeRecordsBatch({
+        LessonReading.key: next
+      }, expectedRaw: {
+        LessonReading.key: rawReadings,
+        AcademyCurriculum.nodesKey: rawNodes
+      });
       if (mounted) {
         setState(() {
-        readings = next;
-        record = row;
-        rawReadings = widget.store.read(LessonReading.key);
-        if (text != null) pendingNote = null;
-      });
+          readings = next;
+          record = row;
+          rawReadings = widget.store.read(LessonReading.key);
+          if (text != null) pendingNote = null;
+        });
       }
-      notice(archived == true ? 'أُرشفت الملاحظة دون حذفها' :
-          archived == false ? 'استُعيدت الملاحظة' : 'حُفظ تعديل الملاحظة');
+      notice(archived == true
+          ? 'أُرشفت الملاحظة دون حذفها'
+          : archived == false
+              ? 'استُعيدت الملاحظة'
+              : 'حُفظ تعديل الملاحظة');
     } catch (e) {
       if (mounted && text != null) setState(() => pendingNote = text);
       notice('لم يُحفظ تعديل الملاحظة؛ أعد تحميل المصدر: $e');
@@ -199,10 +213,11 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
 
   Future<void> _editNote(Map note) async {
     if (busy || changed || readingsChanged || error != null) return;
-    final text = await horizonShowDialog<String>(context: context,
-      builder: (_) => _ReadingNoteDialog(
-        paragraph: (note['paragraph'] as int) + 1,
-        initialText: note['text'] as String));
+    final text = await horizonShowDialog<String>(
+        context: context,
+        builder: (_) => _ReadingNoteDialog(
+            paragraph: (note['paragraph'] as int) + 1,
+            initialText: note['text'] as String));
     if (text == null || !mounted) return;
     if (changed || readingsChanged) {
       setState(() => pendingNote = text);
@@ -215,14 +230,20 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
   Future<void> _toggleNote(Map note) async {
     if (busy || changed || readingsChanged || error != null) return;
     final archive = note['archived'] != true;
-    final confirmed = await horizonShowDialog<bool>(context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(archive ? 'أرشفة الملاحظة؟' : 'استعادة الملاحظة؟'),
-        content: const Text('لن تُحذف الملاحظة أو اقتباسها أو مرجع إصدار الدرس.'),
-        actions: [TextButton(onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('إلغاء')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('تأكيد'))]));
+    final confirmed = await horizonShowDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+                title: Text(archive ? 'أرشفة الملاحظة؟' : 'استعادة الملاحظة؟'),
+                content: const Text(
+                    'لن تُحذف الملاحظة أو اقتباسها أو مرجع إصدار الدرس.'),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(ctx, false),
+                      child: const Text('إلغاء')),
+                  FilledButton(
+                      onPressed: () => Navigator.pop(ctx, true),
+                      child: const Text('تأكيد'))
+                ]));
     if (confirmed == true && mounted) {
       await _changeNote(note['id'] as String, archived: archive);
     }
@@ -260,7 +281,7 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
       final questions = widget.store.readRecords(ObjectiveQuiz.questionsKey);
       final attempts = widget.store.readRecords(ObjectiveQuiz.attemptsKey);
       final locallyAssessed = CurriculumSkillEvidence.passedSkillIds(
-        nodes: nodes, questions: questions, attempts: attempts);
+          nodes: nodes, questions: questions, attempts: attempts);
       final missing = LessonReading.incompletePrerequisites(
           widget.lessonId, nodes, links, progress,
           locallyAssessedSkillIds: locallyAssessed);
@@ -269,12 +290,16 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
             'متطلبات سابقة لم تثبت: ${missing.join(', ')}. يلزم تقييم المهارات الموضوعي المحلي.');
       }
       await HomeProgressCoordinator.commitAcademy(
-        store: widget.store, nodes: nodes, links: links,
-        before: progress, lessonId: widget.lessonId, status: 2,
-        evidenceRaw: {
-          ObjectiveQuiz.questionsKey: questionRaw,
-          ObjectiveQuiz.attemptsKey: attemptRaw,
-        });
+          store: widget.store,
+          nodes: nodes,
+          links: links,
+          before: progress,
+          lessonId: widget.lessonId,
+          status: 2,
+          evidenceRaw: {
+            ObjectiveQuiz.questionsKey: questionRaw,
+            ObjectiveQuiz.attemptsKey: attemptRaw,
+          });
       notice('سُجل إكمال الدراسة في سجل التقدم');
     } catch (e) {
       notice('لم يعتمد الإكمال: $e');
@@ -285,14 +310,21 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
 
   Future<void> _createSummary() async {
     if (busy || changed || error != null || lesson == null) return;
-    final choice = await horizonShowDialog<bool>(context: context, builder: (ctx) => AlertDialog(
-      title: const Text('إنشاء ملخص من فقرة الدرس؟'),
-      content: const Text('ينسخ النص إلى ملخص محلي خاص بك، مع ربطه بمعرّف الدرس وإصداره. '
-        'لا يعدّل الدرس ولا يشارك الملخص تلقائياً.'),
-      actions: [TextButton(onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('إلغاء')),
-        FilledButton(onPressed: () => Navigator.pop(ctx, true),
-          child: const Text('إنشاء ملخص'))]));
+    final choice = await horizonShowDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+                title: const Text('إنشاء ملخص من فقرة الدرس؟'),
+                content: const Text(
+                    'ينسخ النص إلى ملخص محلي خاص بك، مع ربطه بمعرّف الدرس وإصداره. '
+                    'لا يعدّل الدرس ولا يشارك الملخص تلقائياً.'),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(ctx, false),
+                      child: const Text('إلغاء')),
+                  FilledButton(
+                      onPressed: () => Navigator.pop(ctx, true),
+                      child: const Text('إنشاء ملخص'))
+                ]));
     if (choice != true || !mounted) return;
     setState(() => busy = true);
     try {
@@ -302,53 +334,82 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
       if (issues.isNotEmpty) throw FormatException(issues.first);
       final now = DateTime.now();
       final summary = LessonSummaryBridge.draft(
-        publishedLesson: lesson!, paragraph: position,
-        id: 'lesson_summary_${now.microsecondsSinceEpoch}', now: now);
+          publishedLesson: lesson!,
+          paragraph: position,
+          id: 'lesson_summary_${now.microsecondsSinceEpoch}',
+          now: now);
       final next = [...documents, summary];
       final nextIssues = KnowledgeStudio.validate(next);
       if (nextIssues.isNotEmpty) throw FormatException(nextIssues.first);
-      await widget.store.writeRecordsBatch({KnowledgeStudio.key: next},
-        expectedRaw: {KnowledgeStudio.key: oldJson,
-          AcademyCurriculum.nodesKey: rawNodes});
-      notice('تم إنشاء الملخص وربطه بنسخة الدرس. افتح استوديو الملخصات لتحريره.');
+      await widget.store.writeRecordsBatch({
+        KnowledgeStudio.key: next
+      }, expectedRaw: {
+        KnowledgeStudio.key: oldJson,
+        AcademyCurriculum.nodesKey: rawNodes
+      });
+      notice(
+          'تم إنشاء الملخص وربطه بنسخة الدرس. افتح استوديو الملخصات لتحريره.');
       if (mounted) {
         await Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => KnowledgeStudioScreen(store: widget.store)));
+            builder: (_) => KnowledgeStudioScreen(store: widget.store)));
       }
     } catch (e) {
       notice('لم يُنشأ الملخص ولم تُعدّل بيانات المصدر: $e');
-    } finally { if (mounted) setState(() => busy = false); }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
   }
 
   /// Re-checks committed summaries whenever their local collection changes.
   /// Stale citations remain visible with their source version, never silently
   /// rewritten to match a newly published lesson.
   Widget _linkedSummaries() => ValueListenableBuilder<int>(
-    valueListenable: widget.store.revision,
-    builder: (context, _, __) {
-      try {
-        final docs = widget.store.readRecords(KnowledgeStudio.key);
-        final issues = KnowledgeStudio.validate(docs);
-        if (issues.isNotEmpty) throw FormatException(issues.first);
-        final related = LessonSummaryBridge.relatedDocuments(docs, widget.lessonId);
-        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('ملخصاتي المربوطة بهذا الدرس',
-            style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 6),
-          if (related.isEmpty) const Text('لا يوجد ملخص مرتبط بهذا الدرس بعد.'),
-          for (final doc in related) HorizonListRow(leading: const Icon(Icons.note_alt_outlined), title: Text(doc['title'].toString()), subtitle: Text(
-              LessonSummaryReference.tryParse(doc['sourceRef'].toString())
-                  ?.sourceVersion == lesson!['updatedAt']
-                ? 'مرتبط بإصدار الدرس الحالي · النسخة ${doc['version']}'
-                : 'من إصدار سابق للدرس — الاقتباس محفوظ كما كان'), trailing: const Icon(Icons.chevron_left), onTap: busy ? null : () => Navigator.push(context,
-              MaterialPageRoute<void>(builder: (_) => KnowledgeStudioScreen(
-                store: widget.store, initialQuery: doc['title'].toString())))),
-        ]);
-      } catch (e) {
-        return HorizonNotice(icon: Icons.error_outline, title: 'تعذر عرض الملخصات المربوطة', body: 'لم يتم تغيير أي سجل: $e', isError: true);
-      }
-    },
-  );
+        valueListenable: widget.store.revision,
+        builder: (context, _, __) {
+          try {
+            final docs = widget.store.readRecords(KnowledgeStudio.key);
+            final issues = KnowledgeStudio.validate(docs);
+            if (issues.isNotEmpty) throw FormatException(issues.first);
+            final related =
+                LessonSummaryBridge.relatedDocuments(docs, widget.lessonId);
+            return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('ملخصاتي المربوطة بهذا الدرس',
+                      style: Theme.of(context).textTheme.titleLarge),
+                  const SizedBox(height: 6),
+                  if (related.isEmpty)
+                    const Text('لا يوجد ملخص مرتبط بهذا الدرس بعد.'),
+                  for (final doc in related)
+                    HorizonListRow(
+                        leading: const Icon(Icons.note_alt_outlined),
+                        title: Text(doc['title'].toString()),
+                        subtitle: Text(LessonSummaryReference.tryParse(
+                                        doc['sourceRef'].toString())
+                                    ?.sourceVersion ==
+                                lesson!['updatedAt']
+                            ? 'مرتبط بإصدار الدرس الحالي · النسخة ${doc['version']}'
+                            : 'من إصدار سابق للدرس — الاقتباس محفوظ كما كان'),
+                        trailing: const Icon(Icons.chevron_left),
+                        onTap: busy
+                            ? null
+                            : () => Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                    builder: (_) => KnowledgeStudioScreen(
+                                        store: widget.store,
+                                        initialQuery:
+                                            doc['title'].toString())))),
+                ]);
+          } catch (e) {
+            return HorizonNotice(
+                icon: Icons.error_outline,
+                title: 'تعذر عرض الملخصات المربوطة',
+                body: 'لم يتم تغيير أي سجل: $e',
+                isError: true);
+          }
+        },
+      );
 
   Future<void> _export() async {
     try {
@@ -369,12 +430,20 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => AcademySnowScope(builder: _buildContent);
+  Widget build(BuildContext context) =>
+      AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) {
     final disabled = busy || changed || readingsChanged || error != null;
     return Scaffold(
-        bottomNavigationBar: pendingNote == null ? null : SizedBox(height: 110, child: SingleChildScrollView(padding: const EdgeInsets.all(12), child: SelectableText('ملاحظة لم تُحفظ بعد — احتفظ بنسخة منها قبل مغادرة الشاشة:\n$pendingNote'))),
+        bottomNavigationBar: pendingNote == null
+            ? null
+            : SizedBox(
+                height: 110,
+                child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(12),
+                    child: SelectableText(
+                        'ملاحظة لم تُحفظ بعد — احتفظ بنسخة منها قبل مغادرة الشاشة:\n$pendingNote'))),
         appBar: AppBar(title: Text(lesson?['title'] ?? 'قارئ الدرس'), actions: [
           IconButton(
               tooltip: 'تحديث المصدر',
@@ -396,36 +465,60 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
                         onPressed: () => setState(_load),
                         child: const Text('تحديث المصدر'))
                   ]))
-                : HorizonListView.children(padding: const EdgeInsets.all(20), children: [
+                : HorizonListView
+                    .children(padding: const EdgeInsets.all(20), children: [
                     const Text(
                         'محتوى نصي محفوظ على الجهاز · لا يتطلب جلب خدمة خارجية أثناء القراءة. فتح التطبيق نفسه دون اتصال يعتمد على توافر نسخة مخزنة منه.'),
                     if (record != null &&
                         record!['sourceVersion'] != lesson!['updatedAt'])
-                      const HorizonPanel(padding: EdgeInsets.zero, 
+                      const HorizonPanel(
+                          padding: EdgeInsets.zero,
                           child: Padding(
                               padding: EdgeInsets.all(12),
                               child: Text(
                                   'تغير إصدار الدرس؛ بدأ القارئ من أول فقرة. الملاحظات القديمة محفوظة مع اقتباساتها.'))),
                     if (busy) const LinearProgressIndicator(),
-                    HorizonListRow(title: const Text('مخرج التعلم'), subtitle: Text(lesson!['outcome'] ?? '')),
-                    HorizonListRow(title: const Text('علامة الإتقان المطلوبة'), subtitle: Text(
-                        AcademyLessons.learnerView(lesson!)['masteryPercent'] == null
-                            ? 'لم تُحدَّد بعد' : '${AcademyLessons.learnerView(lesson!)['masteryPercent']}%')),
-                    HorizonListRow(title: const Text('الأنشطة'), subtitle: Text(
-                        (AcademyLessons.learnerView(lesson!)['activities'] as List<String>).isEmpty
-                            ? 'لا أنشطة بعد' : (AcademyLessons.learnerView(lesson!)['activities'] as List<String>).join('\n'))),
-                    HorizonListRow(title: const Text('التقييم المرتبط'), subtitle: Text(
-                        AcademyLessons.learnerView(lesson!)['linkedAssessmentId']?.toString() ?? 'غير مرتبط')),
-                    HorizonListRow(title: const Text('مرجع المصدر'), subtitle: SelectableText(
+                    HorizonListRow(
+                        title: const Text('مخرج التعلم'),
+                        subtitle: Text(lesson!['outcome'] ?? '')),
+                    HorizonListRow(
+                        title: const Text('علامة الإتقان المطلوبة'),
+                        subtitle: Text(AcademyLessons.learnerView(
+                                    lesson!)['masteryPercent'] ==
+                                null
+                            ? 'لم تُحدَّد بعد'
+                            : '${AcademyLessons.learnerView(lesson!)['masteryPercent']}%')),
+                    HorizonListRow(
+                        title: const Text('الأنشطة'),
+                        subtitle: Text((AcademyLessons.learnerView(
+                                    lesson!)['activities'] as List<String>)
+                                .isEmpty
+                            ? 'لا أنشطة بعد'
+                            : (AcademyLessons.learnerView(lesson!)['activities']
+                                    as List<String>)
+                                .join('\n'))),
+                    HorizonListRow(
+                        title: const Text('التقييم المرتبط'),
+                        subtitle: Text(AcademyLessons.learnerView(
+                                    lesson!)['linkedAssessmentId']
+                                ?.toString() ??
+                            'غير مرتبط')),
+                    HorizonListRow(
+                        title: const Text('مرجع المصدر'),
+                        subtitle: SelectableText(
                             lesson!['sourceRef']?.toString().isNotEmpty == true
                                 ? lesson!['sourceRef']
                                 : 'لا يوجد مرجع مصدر مسجل')),
-                    if (AcademyLessons.learnerView(lesson!)['videoUrl'] is String) ...[
+                    if (AcademyLessons.learnerView(lesson!)['videoUrl']
+                        is String) ...[
                       Text('فيديو الدرس'),
                       LessonVideoPanel(
-                          key: ValueKey(AcademyLessons.learnerView(lesson!)['videoUrl']),
-                          url: AcademyLessons.learnerView(lesson!)['videoUrl'] as String,
-                          store: widget.store, lessonId: widget.lessonId,
+                          key: ValueKey(
+                              AcademyLessons.learnerView(lesson!)['videoUrl']),
+                          url: AcademyLessons.learnerView(lesson!)['videoUrl']
+                              as String,
+                          store: widget.store,
+                          lessonId: widget.lessonId,
                           lessonTitle: lesson?['title']?.toString() ?? 'الدرس',
                           sourceVersion: lesson?['updatedAt']?.toString() ?? '',
                           captionsUrl: lesson?['captionsUrl']?.toString(),
@@ -461,77 +554,115 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
                           icon: const Icon(Icons.note_add_outlined),
                           label: const Text('إنشاء ملخص مرتبط بالدرس')),
                       OutlinedButton.icon(
-                          onPressed: disabled ? null : () => Navigator.push<void>(context,
-                            MaterialPageRoute(builder: (_) => LessonAttachmentsScreen(
-                              store: widget.store, lessonId: widget.lessonId,
-                              canManage: widget.canManageAttachments))),
+                          onPressed: disabled
+                              ? null
+                              : () => Navigator.push<void>(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (_) => LessonAttachmentsScreen(
+                                          store: widget.store,
+                                          lessonId: widget.lessonId,
+                                          canManage:
+                                              widget.canManageAttachments))),
                           icon: const Icon(Icons.attach_file_outlined),
                           label: const Text('ملفات ومرفقات الدرس')),
                       OutlinedButton.icon(
-                          onPressed: disabled ? null : () => Navigator.push<void>(context,
-                            MaterialPageRoute(builder: (_) => AudioLessonScreen(
-                              store: widget.store, lessonId: widget.lessonId,
-                              title: lesson?['title']?.toString() ?? 'الدرس'))),
+                          onPressed: disabled
+                              ? null
+                              : () => Navigator.push<void>(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (_) => AudioLessonScreen(
+                                          store: widget.store,
+                                          lessonId: widget.lessonId,
+                                          title: lesson?['title']?.toString() ??
+                                              'الدرس'))),
                           icon: const Icon(Icons.headphones_outlined),
                           label: const Text('استماع للدرس الصوتي'))
                     ]),
                     Row(children: [
                       const Text('حجم النص'),
-                      Expanded(child: Slider(
-                        value: scale, min: 0.8, max: 1.8, divisions: 10,
-                        onChanged: disabled ? null : (v) => setState(() => scale = v)))
+                      Expanded(
+                          child: Slider(
+                              value: scale,
+                              min: 0.8,
+                              max: 1.8,
+                              divisions: 10,
+                              onChanged: disabled
+                                  ? null
+                                  : (v) => setState(() => scale = v)))
                     ]),
                     Row(children: [
                       const Text('تباعد الأسطر'),
-                      Expanded(child: Slider(
-                        value: lineHeight, min: 1.4, max: 2.2, divisions: 8,
-                        onChanged: disabled ? null : (v) => setState(() => lineHeight = v)))
+                      Expanded(
+                          child: Slider(
+                              value: lineHeight,
+                              min: 1.4,
+                              max: 2.2,
+                              divisions: 8,
+                              onChanged: disabled
+                                  ? null
+                                  : (v) => setState(() => lineHeight = v)))
                     ]),
                     TextButton.icon(
-                      onPressed: disabled ? null : () => _save(),
-                      icon: const Icon(Icons.tune_outlined),
-                      label: const Text('حفظ إعدادات القراءة')),
-                    HorizonPanel(padding: EdgeInsets.zero, 
+                        onPressed: disabled ? null : () => _save(),
+                        icon: const Icon(Icons.tune_outlined),
+                        label: const Text('حفظ إعدادات القراءة')),
+                    HorizonPanel(
+                        padding: EdgeInsets.zero,
                         child: Padding(
                             padding: const EdgeInsets.all(24),
                             child: SelectableText(paragraphs[position],
                                 style: TextStyle(
-                                    fontSize: 18 * scale, height: lineHeight)))),
+                                    fontSize: 18 * scale,
+                                    height: lineHeight)))),
                     const SizedBox(height: 20),
                     Text('ملاحظاتي المرتبطة بالمصدر',
                         style: Theme.of(context).textTheme.titleLarge),
                     if ((record?['notes'] as List? ?? []).isNotEmpty)
                       SwitchListTile.adaptive(
-                        title: const Text('عرض الملاحظات المؤرشفة'),
-                        value: showArchivedNotes,
-                        onChanged: (v) => setState(() => showArchivedNotes = v)),
-                    if (LessonReading.notesFor(record, archived: showArchivedNotes).isEmpty)
+                          title: const Text('عرض الملاحظات المؤرشفة'),
+                          value: showArchivedNotes,
+                          onChanged: (v) =>
+                              setState(() => showArchivedNotes = v)),
+                    if (LessonReading.notesFor(record,
+                            archived: showArchivedNotes)
+                        .isEmpty)
                       Text(showArchivedNotes
                           ? 'لا توجد ملاحظات مؤرشفة'
                           : 'لا توجد ملاحظات بعد'),
-                    for (final n in LessonReading.notesFor(record, archived: showArchivedNotes))
-                      HorizonPanel(padding: EdgeInsets.zero, child: ExpansionTile(
-                        title: Text(n['text'] as String),
-                        subtitle: Text(
-                          'فقرة ${(n['paragraph'] as int) + 1} · ${n['createdAt']} '
-                          '${LessonReading.fromOlderVersion(n, lesson!['updatedAt']) ? '· من نسخة سابقة' : ''}'),
-                        children: [
-                          Padding(padding: const EdgeInsets.all(16),
-                            child: SelectableText(n['quote'] as String)),
-                          Wrap(spacing: 8, children: [
-                            TextButton.icon(
-                              onPressed: disabled || showArchivedNotes ? null :
-                                () => _editNote(n),
-                              icon: const Icon(Icons.edit_outlined),
-                              label: const Text('تعديل نص الملاحظة')),
-                            TextButton.icon(
-                              onPressed: disabled ? null : () => _toggleNote(n),
-                              icon: Icon(showArchivedNotes
-                                ? Icons.restore_outlined : Icons.archive_outlined),
-                              label: Text(showArchivedNotes ? 'استعادة' : 'أرشفة')),
-                          ]),
-                        ],
-                      )),
+                    for (final n in LessonReading.notesFor(record,
+                        archived: showArchivedNotes))
+                      HorizonPanel(
+                          padding: EdgeInsets.zero,
+                          child: ExpansionTile(
+                            title: Text(n['text'] as String),
+                            subtitle: Text(
+                                'فقرة ${(n['paragraph'] as int) + 1} · ${n['createdAt']} '
+                                '${LessonReading.fromOlderVersion(n, lesson!['updatedAt']) ? '· من نسخة سابقة' : ''}'),
+                            children: [
+                              Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: SelectableText(n['quote'] as String)),
+                              Wrap(spacing: 8, children: [
+                                TextButton.icon(
+                                    onPressed: disabled || showArchivedNotes
+                                        ? null
+                                        : () => _editNote(n),
+                                    icon: const Icon(Icons.edit_outlined),
+                                    label: const Text('تعديل نص الملاحظة')),
+                                TextButton.icon(
+                                    onPressed:
+                                        disabled ? null : () => _toggleNote(n),
+                                    icon: Icon(showArchivedNotes
+                                        ? Icons.restore_outlined
+                                        : Icons.archive_outlined),
+                                    label: Text(showArchivedNotes
+                                        ? 'استعادة'
+                                        : 'أرشفة')),
+                              ]),
+                            ],
+                          )),
                     const SizedBox(height: 20),
                     _linkedSummaries(),
                     const SizedBox(height: 20),
@@ -553,13 +684,18 @@ class _LearningRoomScreenState extends State<LearningRoomScreen> {
   String query = '';
   @override
   Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const Text('قاعة قراءة الدروس والملاحظات'),
-        actions: [IconButton(
+      appBar:
+          AppBar(title: const Text('قاعة قراءة الدروس والملاحظات'), actions: [
+        IconButton(
           tooltip: 'مساري التعليمي والمتطلبات السابقة',
           icon: const Icon(Icons.route_outlined),
-          onPressed: () => Navigator.push<void>(context, MaterialPageRoute(
-            builder: (_) => CurriculumLearningPathScreen(store: widget.store))),
-        )]),
+          onPressed: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(
+                  builder: (_) =>
+                      CurriculumLearningPathScreen(store: widget.store))),
+        )
+      ]),
       body: ValueListenableBuilder<int>(
           valueListenable: widget.store.revision,
           builder: (context, revision, _) {
@@ -589,16 +725,23 @@ class _LearningRoomScreenState extends State<LearningRoomScreen> {
                                 'لا توجد دروس منشورة مطابقة. انشر المحتوى من استوديو الأكاديمية أولاً.'))
                         : HorizonListView.children(
                             children: visible
-                                .map((n) => HorizonPanel(padding: EdgeInsets.zero, 
-                                    child: HorizonListRow(title: Text(n['title']), subtitle: Text(n['outcome'] ?? ''), leading: const Icon(
-                                            Icons.auto_stories_outlined), trailing: const Icon(Icons.chevron_left), onTap: () => Navigator.push(
+                                .map((n) => HorizonPanel(
+                                    padding: EdgeInsets.zero,
+                                    child: HorizonListRow(
+                                        title: Text(n['title']),
+                                        subtitle: Text(n['outcome'] ?? ''),
+                                        leading: const Icon(
+                                            Icons.auto_stories_outlined),
+                                        trailing:
+                                            const Icon(Icons.chevron_left),
+                                        onTap: () => Navigator.push(
                                             context,
                                             MaterialPageRoute(
                                                 builder: (_) =>
                                                     LessonReadingScreen(
-                                                        store: widget.store,
-                                                        lessonId: n['id'],
-                                                        ))))))
+                                                      store: widget.store,
+                                                      lessonId: n['id'],
+                                                    ))))))
                                 .toList()))
               ]);
             } catch (e) {
@@ -627,8 +770,8 @@ class _ReadingNoteDialogState extends State<_ReadingNoteDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
           title: Text(widget.initialText == null
-            ? 'ملاحظة مرتبطة بالفقرة ${widget.paragraph}'
-            : 'تعديل ملاحظة الفقرة ${widget.paragraph}'),
+              ? 'ملاحظة مرتبطة بالفقرة ${widget.paragraph}'
+              : 'تعديل ملاحظة الفقرة ${widget.paragraph}'),
           content: SizedBox(
               width: 600,
               child: TextField(

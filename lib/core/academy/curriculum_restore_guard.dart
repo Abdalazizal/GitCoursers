@@ -28,9 +28,13 @@ class CurriculumRestorePreview {
   final List<String> warnings;
 
   bool get canRestore => blockers.isEmpty;
-  bool get hasChanges => addedIds.isNotEmpty || removedIds.isNotEmpty ||
-      changedIds.isNotEmpty || addedLinkIds.isNotEmpty ||
-      removedLinkIds.isNotEmpty || changedLinkIds.isNotEmpty;
+  bool get hasChanges =>
+      addedIds.isNotEmpty ||
+      removedIds.isNotEmpty ||
+      changedIds.isNotEmpty ||
+      addedLinkIds.isNotEmpty ||
+      removedLinkIds.isNotEmpty ||
+      changedLinkIds.isNotEmpty;
 }
 
 class CurriculumRestoreGuard {
@@ -51,22 +55,31 @@ class CurriculumRestoreGuard {
     required List<Map<String, dynamic>> questions,
     List<Map<String, dynamic>> attempts = const [],
   }) {
-    final currentIssues = AcademyCurriculum.validateAll(currentNodes, currentLinks);
-    final targetIssues = AcademyCurriculum.validateAll(target.nodes, target.links);
+    final currentIssues =
+        AcademyCurriculum.validateAll(currentNodes, currentLinks);
+    final targetIssues =
+        AcademyCurriculum.validateAll(target.nodes, target.links);
     if (currentIssues.isNotEmpty) throw FormatException(currentIssues.first);
     if (targetIssues.isNotEmpty) throw FormatException(targetIssues.first);
 
     final before = {for (final row in currentNodes) row['id'] as String: row};
     final after = {for (final row in target.nodes) row['id'] as String: row};
-    final beforeLinks = {for (final row in currentLinks) row['id'] as String: row};
-    final afterLinks = {for (final row in target.links) row['id'] as String: row};
+    final beforeLinks = {
+      for (final row in currentLinks) row['id'] as String: row
+    };
+    final afterLinks = {
+      for (final row in target.links) row['id'] as String: row
+    };
 
     List<String> removed(Map<String, dynamic> a, Map<String, dynamic> b) =>
         (a.keys.toSet().difference(b.keys.toSet()).toList()..sort());
     List<String> changed(Map<String, dynamic> a, Map<String, dynamic> b) =>
-        (a.keys.toSet().intersection(b.keys.toSet())
-          .where((id) => _canonical(a[id]) != _canonical(b[id]))
-          .toList()..sort());
+        (a.keys
+            .toSet()
+            .intersection(b.keys.toSet())
+            .where((id) => _canonical(a[id]) != _canonical(b[id]))
+            .toList()
+          ..sort());
 
     final removedIds = removed(before, after);
     final addedIds = removed(after, before);
@@ -83,7 +96,8 @@ class CurriculumRestoreGuard {
       if (row['id'] is String) reference(row['id'] as String, 'تقدم الدراسة');
     }
     for (final row in reading) {
-      if (row['id'] is String) reference(row['id'] as String, 'القراءة والملاحظات');
+      if (row['id'] is String)
+        reference(row['id'] as String, 'القراءة والملاحظات');
     }
     for (final row in attachments) {
       if (row['lessonId'] is String) {
@@ -118,7 +132,8 @@ class CurriculumRestoreGuard {
     for (final id in removedIds) {
       final reasons = refs[id];
       if (reasons != null && reasons.isNotEmpty) {
-        blockers.add('لا يمكن إسقاط «${label(id)}»: مرتبط بـ${reasons.join('، ')}');
+        blockers
+            .add('لا يمكن إسقاط «${label(id)}»: مرتبط بـ${reasons.join('، ')}');
       }
     }
 
@@ -126,7 +141,8 @@ class CurriculumRestoreGuard {
       final current = before[id]!;
       final candidate = after[id]!;
       if (current['type'] != candidate['type']) {
-        blockers.add('لا يمكن تغيير نوع معرّف ثابت عند الاستعادة: ${label(id)}');
+        blockers
+            .add('لا يمكن تغيير نوع معرّف ثابت عند الاستعادة: ${label(id)}');
         continue;
       }
       final reasons = refs[id];
@@ -135,18 +151,22 @@ class CurriculumRestoreGuard {
       final wasVisible = AcademyCurriculum.isVisible(id, currentNodes);
       final willBeVisible = AcademyCurriculum.isVisible(id, target.nodes);
       if (wasVisible && !willBeVisible) {
-        blockers.add('ستتوقف إتاحة «${label(id)}» المرتبط بـ${reasons.join('، ')}');
+        blockers
+            .add('ستتوقف إتاحة «${label(id)}» المرتبط بـ${reasons.join('، ')}');
       } else if (current['updatedAt'] != candidate['updatedAt'] &&
           (current['type'] == 'lesson' || current['type'] == 'skill')) {
-        warnings.add('نسخة «${label(id)}» ستتغير؛ الملاحظات أو الاختبارات القديمة '
-            'تظل مرتبطة بنسختها الأصلية.');
+        warnings
+            .add('نسخة «${label(id)}» ستتغير؛ الملاحظات أو الاختبارات القديمة '
+                'تظل مرتبطة بنسختها الأصلية.');
       }
     }
     // Visibility may change because an ancestor is removed/withdrawn, not
     // because the referenced child itself is in changedIds.
     for (final id in refs.keys) {
-      if (removedIds.contains(id) || changedIds.contains(id) ||
-          !before.containsKey(id) || !after.containsKey(id)) {
+      if (removedIds.contains(id) ||
+          changedIds.contains(id) ||
+          !before.containsKey(id) ||
+          !after.containsKey(id)) {
         continue;
       }
       if (AcademyCurriculum.isVisible(id, currentNodes) &&

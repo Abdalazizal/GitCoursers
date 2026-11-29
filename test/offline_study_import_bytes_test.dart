@@ -5,11 +5,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/core/academy/offline_study_packs.dart';
 
 Map<String, dynamic> validPack() => {
-      'kind': OfflineStudyPacks.kind, 'schemaVersion': 1, 'id': 'P1', 'title': 'حزمة',
-      'createdAt': '2026-11-01T00:00:00.000Z', 'archived': false,
+      'kind': OfflineStudyPacks.kind,
+      'schemaVersion': 1,
+      'id': 'P1',
+      'title': 'حزمة',
+      'createdAt': '2026-11-01T00:00:00.000Z',
+      'archived': false,
       'lessons': [
-        {'id': 'L0', 'title': 'درس', 'body': 'نص', 'outcome': '', 'description': '',
-          'sourceRef': 'مرجع', 'sourceVersion': '2026-11-01T00:00:00.000Z'},
+        {
+          'id': 'L0',
+          'title': 'درس',
+          'body': 'نص',
+          'outcome': '',
+          'description': '',
+          'sourceRef': 'مرجع',
+          'sourceVersion': '2026-11-01T00:00:00.000Z'
+        },
       ],
       'attachments': <Map<String, dynamic>>[],
     };
@@ -24,7 +35,8 @@ void main() {
   test('bytes that are not valid UTF-8 are refused with a clear message', () {
     // 0xC3 starts a two-byte sequence, but 0x28 is not a continuation byte.
     final malformed = Uint8List.fromList([0xC3, 0x28]);
-    expect(() => OfflineStudyPacks.decodeBytes(malformed), throwsFormatException);
+    expect(
+        () => OfflineStudyPacks.decodeBytes(malformed), throwsFormatException);
   });
 
   test('a valid pack in UTF-8 bytes is decoded with its identity', () {
@@ -34,7 +46,8 @@ void main() {
     expect(restored['lessons'], hasLength(1));
   });
 
-  test('a valid UTF-8 body that is not a pack is refused by the pack checks', () {
+  test('a valid UTF-8 body that is not a pack is refused by the pack checks',
+      () {
     final bytes = Uint8List.fromList(utf8.encode('[]'));
     expect(() => OfflineStudyPacks.decodeBytes(bytes), throwsFormatException);
   });

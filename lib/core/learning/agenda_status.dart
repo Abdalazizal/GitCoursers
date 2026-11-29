@@ -7,9 +7,12 @@ class AgendaStatus {
   static const values = ['upcoming', 'now', 'late'];
 
   static String at(Map<String, dynamic> session, DateTime now) {
-    final start = DateTime.tryParse(session['startsAt']?.toString() ?? '')?.toUtc();
+    final start =
+        DateTime.tryParse(session['startsAt']?.toString() ?? '')?.toUtc();
     if (start == null) return 'upcoming';
-    final end = start.add(Duration(seconds: StudyDuration.seconds(session, minutesKey: 'durationMinutes')));
+    final end = start.add(Duration(
+        seconds:
+            StudyDuration.seconds(session, minutesKey: 'durationMinutes')));
     final instant = now.toUtc();
     if (instant.isBefore(start)) return 'upcoming';
     if (instant.isBefore(end)) return 'now';

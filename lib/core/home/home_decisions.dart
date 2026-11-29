@@ -21,11 +21,19 @@ class HomeDecisions {
     final boosts = <String, int>{};
     final explanations = <String, String>{};
     for (final goal in active) {
-      final stats = HomeGoals.measure(goal, tasks: tasks, progress: progress,
-        focus: focus, assessments: assessments, now: now);
+      final stats = HomeGoals.measure(goal,
+          tasks: tasks,
+          progress: progress,
+          focus: focus,
+          assessments: assessments,
+          now: now);
       if (stats['atRisk'] != true) continue;
       final metric = goal['metric'];
-      final type = metric == 'tasks' ? 'task' : metric == 'lessons' ? 'lesson' : null;
+      final type = metric == 'tasks'
+          ? 'task'
+          : metric == 'lessons'
+              ? 'lesson'
+              : null;
       if (type == null) continue;
       final delta = (stats['daysLeft'] as int) <= 2 ? 25 : 12;
       if (delta > (boosts[type] ?? 0)) {
@@ -39,16 +47,24 @@ class HomeDecisions {
       final type = original['type']?.toString() ?? '';
       final score = original['score'] is int ? original['score'] as int : 0;
       final boost = boosts[type] ?? 0;
-      entries.add({...original, 'score': score + boost, 'goalBoost': boost,
+      entries.add({
+        ...original,
+        'score': score + boost,
+        'goalBoost': boost,
         'reason': '${original['reason'] ?? ''}'
-          '${boost > 0 ? ' • ${explanations[type]}' : ''}',
-        '_rank': i});
+            '${boost > 0 ? ' • ${explanations[type]}' : ''}',
+        '_rank': i
+      });
     }
     entries.sort((a, b) {
       final score = (b['score'] as int).compareTo(a['score'] as int);
-      return score == 0 ? (a['_rank'] as int).compareTo(b['_rank'] as int) : score;
+      return score == 0
+          ? (a['_rank'] as int).compareTo(b['_rank'] as int)
+          : score;
     });
-    for (final row in entries) { row.remove('_rank'); }
+    for (final row in entries) {
+      row.remove('_rank');
+    }
     return entries;
   }
 
@@ -60,7 +76,10 @@ class HomeDecisions {
     required DateTime now,
     int horizonDays = 7,
   }) {
-    if (dailyMinutes < 5 || dailyMinutes > 480 || horizonDays < 1 || horizonDays > 90) {
+    if (dailyMinutes < 5 ||
+        dailyMinutes > 480 ||
+        horizonDays < 1 ||
+        horizonDays > 90) {
       throw const FormatException('Invalid capacity settings');
     }
     final start = DateTime(now.year, now.month, now.day);
@@ -70,21 +89,25 @@ class HomeDecisions {
     for (final t in tasks) {
       if (t['done'] == true) continue;
       final date = HomeHub.validDate(t['date']);
-      if (date == null || date.isAfter(end)) continue; // Overdue tasks count too.
+      if (date == null || date.isAfter(end))
+        continue; // Overdue tasks count too.
       final estimate = StudyDuration.seconds(t);
       if (estimate <= 0 || estimate > 28800) continue;
       requiredSeconds += estimate;
       dueTasks++;
     }
     final capacitySeconds = dailyMinutes * horizonDays * 60;
-    final excessSeconds = (requiredSeconds - capacitySeconds).clamp(0, requiredSeconds).toInt();
-    return {'tasks': dueTasks,
+    final excessSeconds =
+        (requiredSeconds - capacitySeconds).clamp(0, requiredSeconds).toInt();
+    return {
+      'tasks': dueTasks,
       'requiredSeconds': requiredSeconds,
       'requiredMinutes': StudyDuration.roundedMinutes(requiredSeconds),
       'availableSeconds': capacitySeconds,
       'availableMinutes': dailyMinutes * horizonDays,
       'overloaded': requiredSeconds > capacitySeconds,
       'excessSeconds': excessSeconds,
-      'excessMinutes': StudyDuration.roundedMinutes(excessSeconds)};
+      'excessMinutes': StudyDuration.roundedMinutes(excessSeconds)
+    };
   }
 }

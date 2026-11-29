@@ -10,7 +10,8 @@ void main() {
     {'id': 'other', 'title': 'درس آخر', 'level': 5, 'parentId': ''},
   ];
   final progress = <Map<String, dynamic>>[
-    {'id': 'l', 'status': 2}, {'id': 'a', 'status': 1},
+    {'id': 'l', 'status': 2},
+    {'id': 'a', 'status': 1},
   ];
   test('path summary excludes unrelated nodes and root', () {
     expect(PathInsights.summary(nodes, progress, 'p'),

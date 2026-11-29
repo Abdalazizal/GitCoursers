@@ -16,7 +16,8 @@ void main() {
 
   test('a right-joining letter breaks the join to the next letter', () {
     // م initial, ر final (ر joins only to the right), ح initial, ب medial, ا final.
-    expect(ArabicShaper.shape('مرحبا'), [0xFEE3, 0xFEAE, 0xFEA3, 0xFE92, 0xFE8E]);
+    expect(
+        ArabicShaper.shape('مرحبا'), [0xFEE3, 0xFEAE, 0xFEA3, 0xFE92, 0xFE8E]);
   });
 
   test('harakat are kept and do not change the joins', () {
@@ -25,11 +26,16 @@ void main() {
     expect(ArabicShaper.isMark(0x0628), isFalse);
   });
 
-  test('a mixed line is ordered for left-to-right drawing, Latin and digits keep their order', () {
+  test(
+      'a mixed line is ordered for left-to-right drawing, Latin and digits keep their order',
+      () {
     final tokens = ArabicShaper.visualTokens('مرحبا 2026 abc');
     expect(tokens, [
       (text: ' 2026 abc', arabic: false),
-      (text: String.fromCharCodes([0xFE8E, 0xFE92, 0xFEA3, 0xFEAE, 0xFEE3]), arabic: true),
+      (
+        text: String.fromCharCodes([0xFE8E, 0xFE92, 0xFEA3, 0xFEAE, 0xFEE3]),
+        arabic: true
+      ),
     ]);
   });
 

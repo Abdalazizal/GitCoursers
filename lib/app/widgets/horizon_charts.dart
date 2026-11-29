@@ -13,8 +13,11 @@ class HorizonBarItem {
 /// values are clamped for display; the original count remains visible so bad
 /// underlying records are not silently presented as successful achievements.
 class HorizonBarChart extends StatelessWidget {
-  const HorizonBarChart({super.key, required this.items,
-      this.emptyText = 'لا توجد بيانات بعد', this.onSelected,
+  const HorizonBarChart(
+      {super.key,
+      required this.items,
+      this.emptyText = 'لا توجد بيانات بعد',
+      this.onSelected,
       this.selectedIndex});
   final List<HorizonBarItem> items;
   final String emptyText;
@@ -29,71 +32,124 @@ class HorizonBarChart extends StatelessWidget {
     }
     final maxValue = items.fold<int>(1, (n, e) => e.value > n ? e.value : n);
     final ext = HorizonThemeExtension.of(context);
-    final colors = [theme.colorScheme.primary, ext.accent,
-      theme.colorScheme.tertiary, theme.colorScheme.secondary];
-    final reducedMotion = MediaQuery.disableAnimationsOf(context) || !PerformanceScope.of(context).animateEntrance;
-    return Semantics(container: true,
-      label: items.map((item) => '${item.label}: ${item.value}').join('، '),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        for (var index = 0; index < items.length; index++)
-          Padding(padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Semantics(button: onSelected != null,
-              selected: selectedIndex == index,
-              label: '${items[index].label}: ${items[index].value}',
-              child: Material(color: selectedIndex == index
-                ? colors[index % colors.length].withValues(alpha: .11)
-                : Colors.transparent,
-                borderRadius: BorderRadius.circular(12),
-                child: InkWell(
-                  onTap: onSelected == null ? null : () => onSelected!(index),
-                  borderRadius: BorderRadius.circular(12),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 7),
-                    child: LayoutBuilder(builder: (context, constraints) {
-                      final color = colors[index % colors.length];
-                      return Row(children: [
-                        SizedBox(width: constraints.maxWidth < 280 ? 72 : 116,
-                          child: Text(items[index].label, maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontWeight: selectedIndex == index
-                                  ? FontWeight.w800 : FontWeight.w500))),
-                        const SizedBox(width: 8),
-                        Expanded(child: ClipRRect(
-                          borderRadius: BorderRadius.circular(9),
-                          child: SizedBox(height: 13, child: Stack(children: [
-                            Positioned.fill(child: ColoredBox(color:
-                              color.withValues(alpha: .12))),
-                            Positioned.fill(child: Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: TweenAnimationBuilder<double>(
-                                tween: Tween(begin: reducedMotion ? items[index].value.clamp(0, maxValue) / maxValue : 0,
-                                  end: items[index].value.clamp(0, maxValue) / maxValue),
-                                duration: reducedMotion ? Duration.zero
-                                  : const Duration(milliseconds: 350),
-                                curve: Curves.easeOutCubic,
-                                builder: (context, value, child) => FractionallySizedBox(
-                                  widthFactor: value.clamp(0.0, 1.0),
-                                  child: DecoratedBox(decoration: BoxDecoration(
+    final colors = [
+      theme.colorScheme.primary,
+      ext.accent,
+      theme.colorScheme.tertiary,
+      theme.colorScheme.secondary
+    ];
+    final reducedMotion = MediaQuery.disableAnimationsOf(context) ||
+        !PerformanceScope.of(context).animateEntrance;
+    return Semantics(
+        container: true,
+        label: items.map((item) => '${item.label}: ${item.value}').join('، '),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          for (var index = 0; index < items.length; index++)
+            Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Semantics(
+                  button: onSelected != null,
+                  selected: selectedIndex == index,
+                  label: '${items[index].label}: ${items[index].value}',
+                  child: Material(
+                    color: selectedIndex == index
+                        ? colors[index % colors.length].withValues(alpha: .11)
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(12),
+                    child: InkWell(
+                      onTap:
+                          onSelected == null ? null : () => onSelected!(index),
+                      borderRadius: BorderRadius.circular(12),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 7, vertical: 7),
+                        child: LayoutBuilder(builder: (context, constraints) {
+                          final color = colors[index % colors.length];
+                          return Row(children: [
+                            SizedBox(
+                                width: constraints.maxWidth < 280 ? 72 : 116,
+                                child: Text(items[index].label,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                        fontWeight: selectedIndex == index
+                                            ? FontWeight.w800
+                                            : FontWeight.w500))),
+                            const SizedBox(width: 8),
+                            Expanded(
+                                child: ClipRRect(
                                     borderRadius: BorderRadius.circular(9),
-                                    gradient: LinearGradient(colors: [color,
-                                      Color.lerp(color, ext.accent, .36)!])))),
-                              ),
-                            )),
-                          ])))),
-                        const SizedBox(width: 8),
-                        SizedBox(width: 41, child: Text('${items[index].value}',
-                          textAlign: TextAlign.end,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            fontWeight: FontWeight.w800))),
-                        if (onSelected != null) Icon(Icons.chevron_left_rounded,
-                          size: 17, color: theme.colorScheme.onSurfaceVariant),
-                      ]);
-                    }),
+                                    child: SizedBox(
+                                        height: 13,
+                                        child: Stack(children: [
+                                          Positioned.fill(
+                                              child: ColoredBox(
+                                                  color: color.withValues(
+                                                      alpha: .12))),
+                                          Positioned.fill(
+                                              child: Align(
+                                            alignment: AlignmentDirectional
+                                                .centerStart,
+                                            child:
+                                                TweenAnimationBuilder<double>(
+                                              tween: Tween(
+                                                  begin: reducedMotion
+                                                      ? items[index]
+                                                              .value
+                                                              .clamp(
+                                                                  0, maxValue) /
+                                                          maxValue
+                                                      : 0,
+                                                  end: items[index]
+                                                          .value
+                                                          .clamp(0, maxValue) /
+                                                      maxValue),
+                                              duration: reducedMotion
+                                                  ? Duration.zero
+                                                  : const Duration(
+                                                      milliseconds: 350),
+                                              curve: Curves.easeOutCubic,
+                                              builder: (context, value,
+                                                      child) =>
+                                                  FractionallySizedBox(
+                                                      widthFactor:
+                                                          value.clamp(0.0, 1.0),
+                                                      child: DecoratedBox(
+                                                          decoration: BoxDecoration(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          9),
+                                                              gradient:
+                                                                  LinearGradient(
+                                                                      colors: [
+                                                                    color,
+                                                                    Color.lerp(
+                                                                        color,
+                                                                        ext.accent,
+                                                                        .36)!
+                                                                  ])))),
+                                            ),
+                                          )),
+                                        ])))),
+                            const SizedBox(width: 8),
+                            SizedBox(
+                                width: 41,
+                                child: Text('${items[index].value}',
+                                    textAlign: TextAlign.end,
+                                    style: theme.textTheme.labelMedium
+                                        ?.copyWith(
+                                            fontWeight: FontWeight.w800))),
+                            if (onSelected != null)
+                              Icon(Icons.chevron_left_rounded,
+                                  size: 17,
+                                  color: theme.colorScheme.onSurfaceVariant),
+                          ]);
+                        }),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            )),
-      ]));
+                )),
+        ]));
   }
 }

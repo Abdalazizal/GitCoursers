@@ -21,8 +21,13 @@ class AcademyWeeks {
   static String? nextWeekId(String weekId, List<Map<String, dynamic>> nodes) {
     final week = nodes.where((n) => n['id'] == weekId).firstOrNull;
     if (week == null || week['type'] != 'week') return null;
-    final siblings = nodes.where((n) => n['type'] == 'week' && n['archived'] != true &&
-        n['parentId'] == week['parentId']).toList()..sort(AcademyUnits.compareOrder);
+    final siblings = nodes
+        .where((n) =>
+            n['type'] == 'week' &&
+            n['archived'] != true &&
+            n['parentId'] == week['parentId'])
+        .toList()
+      ..sort(AcademyUnits.compareOrder);
     final index = siblings.indexWhere((n) => n['id'] == weekId);
     if (index < 0 || index + 1 >= siblings.length) return null;
     return siblings[index + 1]['id'].toString();
@@ -30,14 +35,16 @@ class AcademyWeeks {
 
   /// Moves a delayed week's unfinished lessons into the next week. Published
   /// and archived lessons stay where they are; links and IDs are unchanged.
-  static ({List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> links}) redistribute({
+  static ({List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> links})
+      redistribute({
     required List<Map<String, dynamic>> nodes,
     required List<Map<String, dynamic>> links,
     required String delayedWeekId,
     required String nextWeekId,
     DateTime? now,
   }) {
-    if (delayedWeekId == nextWeekId) throw const FormatException('اختر أسبوعاً آخر للتوزيع');
+    if (delayedWeekId == nextWeekId)
+      throw const FormatException('اختر أسبوعاً آخر للتوزيع');
     final byId = {for (final n in nodes) n['id'].toString(): n};
     final delayed = byId[delayedWeekId];
     final next = byId[nextWeekId];
@@ -45,24 +52,41 @@ class AcademyWeeks {
       throw const FormatException('التوزيع يكون بين أسبوعين فقط');
     }
     if (delayed?['parentId'] != next?['parentId']) {
-      throw const FormatException('لا يُوزَّع الدرس بين أسبوعين لوحدتين مختلفتين');
+      throw const FormatException(
+          'لا يُوزَّع الدرس بين أسبوعين لوحدتين مختلفتين');
     }
-    final movable = nodes.where((n) => n['type'] == 'lesson' && n['parentId'] == delayedWeekId &&
-        n['archived'] != true && n['status'] != 'published').map((n) => n['id'].toString()).toSet();
-    if (movable.isEmpty) throw const FormatException('لا توجد دروس غير منشورة للتوزيع');
+    final movable = nodes
+        .where((n) =>
+            n['type'] == 'lesson' &&
+            n['parentId'] == delayedWeekId &&
+            n['archived'] != true &&
+            n['status'] != 'published')
+        .map((n) => n['id'].toString())
+        .toSet();
+    if (movable.isEmpty)
+      throw const FormatException('لا توجد دروس غير منشورة للتوزيع');
     final time = (now ?? DateTime.now()).toUtc().toIso8601String();
-    final nextNodes = [for (final n in nodes)
-      if (movable.contains(n['id'].toString())) {...n, 'parentId': nextWeekId, 'updatedAt': time} else n];
+    final nextNodes = [
+      for (final n in nodes)
+        if (movable.contains(n['id'].toString()))
+          {...n, 'parentId': nextWeekId, 'updatedAt': time}
+        else
+          n
+    ];
     final issues = AcademyCurriculum.validateAll(nextNodes, links);
     if (issues.isNotEmpty) throw FormatException(issues.first);
     return (nodes: nextNodes, links: links);
   }
 
   /// A week must contain at least one lesson before publishing.
-  static List<String> publishIssues(Map<String, dynamic> week, List<Map<String, dynamic>> nodes) {
+  static List<String> publishIssues(
+      Map<String, dynamic> week, List<Map<String, dynamic>> nodes) {
     if (week['type'] != 'week') return const [];
-    final lessons = AcademyTrack.summary(week['id'].toString(), nodes)['lessons'] ?? 0;
-    return lessons == 0 ? const ['أضف درساً واحداً على الأقل قبل نشر الأسبوع'] : const [];
+    final lessons =
+        AcademyTrack.summary(week['id'].toString(), nodes)['lessons'] ?? 0;
+    return lessons == 0
+        ? const ['أضف درساً واحداً على الأقل قبل نشر الأسبوع']
+        : const [];
   }
 
   static List<String> fieldIssues(Map<String, dynamic> node) {
@@ -70,11 +94,13 @@ class AcademyWeeks {
     final id = node['id'];
     final issues = <String>[];
     final hours = node['targetHours'];
-    if (hours != null && (hours is! int || hours < 0 || hours > maxTargetHours)) {
+    if (hours != null &&
+        (hours is! int || hours < 0 || hours > maxTargetHours)) {
       issues.add('الهدف الزمني للأسبوع غير صالح: $id');
     }
     final points = node['achievementPoints'];
-    if (points != null && (points is! int || points < 0 || points > maxPoints)) {
+    if (points != null &&
+        (points is! int || points < 0 || points > maxPoints)) {
       issues.add('نقاط الأسبوع غير صالحة: $id');
     }
     return issues;

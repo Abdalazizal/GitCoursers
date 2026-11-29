@@ -26,6 +26,8 @@ class TerminalLog {
       throw const FormatException('سجل مكرر');
     }
     final next = [...existing.map((r) => Map<String, dynamic>.from(r)), row];
-    return next.length > maxEntries ? next.sublist(next.length - maxEntries) : next;
+    return next.length > maxEntries
+        ? next.sublist(next.length - maxEntries)
+        : next;
   }
 }

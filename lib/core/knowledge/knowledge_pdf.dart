@@ -17,7 +17,8 @@ class KnowledgePdf {
   static const _bodySize = 11.0;
   static const _headingSize = 15.0;
 
-  static Future<Uint8List> render(List<Map<String, dynamic>> docs, {
+  static Future<Uint8List> render(
+    List<Map<String, dynamic>> docs, {
     required Uint8List arabicFont,
     required Uint8List latinFont,
   }) async {
@@ -46,7 +47,10 @@ class KnowledgePdf {
 
       for (final p in KnowledgeExport.paragraphs(docs)) {
         final lineHeight = p.heading ? _headingSize * 1.6 : _bodySize * 1.6;
-        final lines = _wrap(p.text, (line) => measure(ArabicShaper.visualTokens(line), p.heading), width);
+        final lines = _wrap(
+            p.text,
+            (line) => measure(ArabicShaper.visualTokens(line), p.heading),
+            width);
         for (final line in lines) {
           if (y + lineHeight > size.height - _margin) {
             page = document.pages.add();
@@ -57,8 +61,10 @@ class KnowledgePdf {
           for (final t in tokens) {
             final font = _font(fonts, t.arabic, p.heading);
             final w = font.measureString(t.text).width;
-            page.graphics.drawString(t.text, font, brush: brush,
-              bounds: ui.Rect.fromLTWH(x, y, w + 4, lineHeight), format: pageFormat);
+            page.graphics.drawString(t.text, font,
+                brush: brush,
+                bounds: ui.Rect.fromLTWH(x, y, w + 4, lineHeight),
+                format: pageFormat);
             x += w;
           }
           y += lineHeight;
@@ -73,14 +79,16 @@ class KnowledgePdf {
     }
   }
 
-  static PdfTrueTypeFont _font(Map<String, PdfTrueTypeFont> fonts, bool arabic, bool heading) {
+  static PdfTrueTypeFont _font(
+      Map<String, PdfTrueTypeFont> fonts, bool arabic, bool heading) {
     final key = arabic ? 'ar' : 'la';
     return fonts[heading ? '${key}H' : key]!;
   }
 
   /// Splits [text] into lines of words whose measured width fits [maxWidth]. A word is never
   /// split, so an empty paragraph still makes one blank line.
-  static List<String> _wrap(String text, double Function(String line) measure, double maxWidth) {
+  static List<String> _wrap(
+      String text, double Function(String line) measure, double maxWidth) {
     final words = text.split(' ');
     final lines = <String>[];
     var current = '';

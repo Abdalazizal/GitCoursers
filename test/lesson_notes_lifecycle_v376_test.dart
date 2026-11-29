@@ -15,8 +15,11 @@ void main() {
     final initial = LessonReading.checkpoint(source, 0, null,
         now: original, textScale: 1.2, lineHeight: 2.0);
     return LessonReading.addNote(initial,
-        noteId: 'n-1', text: 'خلاصة أولية', quote: 'الفقرة الأولى',
-        paragraph: 0, sourceVersion: original.toIso8601String(),
+        noteId: 'n-1',
+        text: 'خلاصة أولية',
+        quote: 'الفقرة الأولى',
+        paragraph: 0,
+        sourceVersion: original.toIso8601String(),
         now: original);
   }
 
@@ -28,14 +31,20 @@ void main() {
         text: 'خلاصة مُحدّثة', now: changed);
     final note = Map<String, dynamic>.from((edited['notes'] as List).single);
     expect(note['text'], 'خلاصة مُحدّثة');
-    for (final key in ['id', 'quote', 'paragraph', 'sourceVersion', 'createdAt']) {
+    for (final key in [
+      'id',
+      'quote',
+      'paragraph',
+      'sourceVersion',
+      'createdAt'
+    ]) {
       expect(note[key], before[key], reason: 'must not overwrite $key');
     }
     expect((row['notes'] as List).single['text'], 'خلاصة أولية',
         reason: 'editing cannot mutate an earlier snapshot');
 
-    final archived = LessonReading.changeNote(edited, 'n-1',
-        archived: true, now: changed);
+    final archived =
+        LessonReading.changeNote(edited, 'n-1', archived: true, now: changed);
     expect((archived['notes'] as List).single['archived'], true);
     final restored = LessonReading.changeNote(archived, 'n-1',
         archived: false, now: changed);
@@ -57,12 +66,16 @@ void main() {
 
   test('legacy records without new fields still work', () {
     final originalRow = <String, dynamic>{
-      'id': 'lesson-101', 'paragraph': 0,
+      'id': 'lesson-101',
+      'paragraph': 0,
       'sourceVersion': original.toIso8601String(),
       'notes': [
         {
-          'id': 'legacy', 'text': 'ملاحظة قديمة', 'quote': 'مقتطف',
-          'paragraph': 0, 'sourceVersion': original.toIso8601String(),
+          'id': 'legacy',
+          'text': 'ملاحظة قديمة',
+          'quote': 'مقتطف',
+          'paragraph': 0,
+          'sourceVersion': original.toIso8601String(),
           'createdAt': original.toIso8601String(),
         }
       ],
@@ -80,18 +93,36 @@ void main() {
         throwsStateError);
     expect(() => LessonReading.changeNote(row, 'n-1', text: '  '),
         throwsFormatException);
-    expect(() => LessonReading.addNote(row, noteId: 'n-1', text: 'تكرار',
-        quote: 'نص', paragraph: 0,
-        sourceVersion: original.toIso8601String()), throwsFormatException);
-    expect(LessonReading.validate([{...row, 'lineHeight': 5.0}]),
+    expect(
+        () => LessonReading.addNote(row,
+            noteId: 'n-1',
+            text: 'تكرار',
+            quote: 'نص',
+            paragraph: 0,
+            sourceVersion: original.toIso8601String()),
+        throwsFormatException);
+    expect(
+        LessonReading.validate([
+          {...row, 'lineHeight': 5.0}
+        ]),
         isNotEmpty);
-    expect(LessonReading.validate([{...row, 'textScale': 0.2}]),
+    expect(
+        LessonReading.validate([
+          {...row, 'textScale': 0.2}
+        ]),
         isNotEmpty);
-    expect(LessonReading.validate([{...row, 'notes': [
-      ...row['notes'] as List,
-      for (var i = 0; i < LessonReading.maxNotesPerLesson; i++)
-        {'id': 'extra-$i'},
-    ]}]), isNotEmpty);
+    expect(
+        LessonReading.validate([
+          {
+            ...row,
+            'notes': [
+              ...row['notes'] as List,
+              for (var i = 0; i < LessonReading.maxNotesPerLesson; i++)
+                {'id': 'extra-$i'},
+            ]
+          }
+        ]),
+        isNotEmpty);
   });
 
   test('backup roundtrip retains archived notes and reader preferences', () {

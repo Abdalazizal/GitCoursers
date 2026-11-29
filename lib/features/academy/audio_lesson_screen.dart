@@ -15,7 +15,11 @@ import '../../core/storage/local_store.dart';
 /// speed, bookmarks and notes. Access checks belong to the server and are not
 /// enforced here: this screen only plays files the learner chooses on device.
 class AudioLessonScreen extends StatefulWidget {
-  const AudioLessonScreen({super.key, required this.store, required this.lessonId, required this.title});
+  const AudioLessonScreen(
+      {super.key,
+      required this.store,
+      required this.lessonId,
+      required this.title});
   final LocalStore store;
   final String lessonId;
   final String title;
@@ -64,7 +68,8 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
   }
 
   void _toast(String text) {
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    if (mounted)
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
   /// Moves the lifecycle; a refused move is shown to the learner.
@@ -80,8 +85,8 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
   }
 
   Future<void> _pickFile() async {
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.audio, withData: true);
+    final result = await FilePicker.platform
+        .pickFiles(type: FileType.audio, withData: true);
     final file = result?.files.single;
     if (file == null) return;
     final path = file.path;
@@ -118,23 +123,29 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
     }
     try {
       final ext = name.split('.').last.toLowerCase();
-      final mime = switch(ext) {
-        'mp3' => 'audio/mpeg', 'm4a' => 'audio/mp4',
-        'ogg' => 'audio/ogg', _ => 'audio/wav',
+      final mime = switch (ext) {
+        'mp3' => 'audio/mpeg',
+        'm4a' => 'audio/mp4',
+        'ogg' => 'audio/ogg',
+        _ => 'audio/wav',
       };
       final d = !kIsWeb && path != null
-        ? await _player.setFilePath(path)
-        : await _player.setAudioSource(AudioSource.uri(
-            Uri.dataFromBytes(bytes!, mimeType: mime)));
+          ? await _player.setFilePath(path)
+          : await _player.setAudioSource(
+              AudioSource.uri(Uri.dataFromBytes(bytes!, mimeType: mime)));
       final saved = AudioListening.find(_records(), widget.lessonId, name);
       record = saved.isEmpty
-          ? AudioListening.newRecord(lessonId: widget.lessonId, sourceRef: name,
-              contentType: 'audio/${name.split('.').last.toLowerCase()}', now: DateTime.now())
+          ? AudioListening.newRecord(
+              lessonId: widget.lessonId,
+              sourceRef: name,
+              contentType: 'audio/${name.split('.').last.toLowerCase()}',
+              now: DateTime.now())
           : saved;
       final knownDuration = d?.inMilliseconds ?? 0;
       await _player.setSpeed((record['speed'] as num).toDouble());
-      await _player.seek(Duration(milliseconds: AudioListening.clampPosition(
-          (record['positionMs'] as int?) ?? 0, knownDuration)));
+      await _player.seek(Duration(
+          milliseconds: AudioListening.clampPosition(
+              (record['positionMs'] as int?) ?? 0, knownDuration)));
       notesCtl.text = (record['notes'] ?? '').toString();
       if (!mounted) return;
       setState(() {
@@ -148,14 +159,16 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
     }
   }
 
-  List<Map<String, dynamic>> _records() => widget.store.readRecords(AudioListening.storageKey);
+  List<Map<String, dynamic>> _records() =>
+      widget.store.readRecords(AudioListening.storageKey);
 
   Future<void> _saveNow() async {
     if (fileName == null || record.isEmpty) return;
     try {
       final updated = AudioListening.savePosition(record,
           positionMs: _player.position.inMilliseconds,
-          durationMs: _player.duration?.inMilliseconds ?? duration.inMilliseconds,
+          durationMs:
+              _player.duration?.inMilliseconds ?? duration.inMilliseconds,
           now: DateTime.now());
       record = updated;
       await widget.store.writeRecords(AudioListening.storageKey,
@@ -205,7 +218,9 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
   Future<void> _addBookmark() async {
     try {
       record = AudioListening.addBookmark(record,
-          positionMs: _player.position.inMilliseconds, label: '', now: DateTime.now());
+          positionMs: _player.position.inMilliseconds,
+          label: '',
+          now: DateTime.now());
       await _saveNow();
       if (mounted) setState(() {});
     } catch (e) {
@@ -234,52 +249,86 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => AcademySnowScope(builder: _buildContent);
+  Widget build(BuildContext context) =>
+      AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) {
     final theme = Theme.of(context);
     final speed = (record['speed'] as num?)?.toDouble() ?? 1.0;
-    final bookmarks = ((record['bookmarks'] as List?) ?? const []).cast<Map<String, dynamic>>();
+    final bookmarks = ((record['bookmarks'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>();
     final total = duration.inMilliseconds;
-    final pos = position.inMilliseconds.clamp(0, total == 0 ? 0 : total).toDouble();
+    final pos =
+        position.inMilliseconds.clamp(0, total == 0 ? 0 : total).toDouble();
     final percentDone = AudioListening.percent(position.inMilliseconds, total);
     final playing = status == 'playing';
     return Scaffold(
-      appBar: AppBar(title: Text('استماع: ${widget.title}'), bottom: const HorizonAppBarAccent()),
-      body: HorizonListView.children(padding: const EdgeInsets.all(16), children: [
-        HorizonPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      appBar: AppBar(
+          title: Text('استماع: ${widget.title}'),
+          bottom: const HorizonAppBarAccent()),
+      body: HorizonListView
+          .children(padding: const EdgeInsets.all(16), children: [
+        HorizonPanel(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('الحالة: ${AudioListening.stateLabels[status] ?? status}',
               style: theme.textTheme.titleMedium),
           if (fileName != null) Text('الملف: $fileName'),
-          if (message != null) Padding(padding: const EdgeInsets.only(top: 6),
-            child: Text(message!, style: TextStyle(color: theme.colorScheme.error))),
+          if (message != null)
+            Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(message!,
+                    style: TextStyle(color: theme.colorScheme.error))),
         ])),
         const SizedBox(height: 10),
-        FilledButton.icon(onPressed: status == 'failed' || playing ? null : _pickFile,
-          icon: const Icon(Icons.library_music_outlined),
-          label: Text(fileName == null ? 'اختر ملف الصوت' : 'اختر ملفاً آخر')),
+        FilledButton.icon(
+            onPressed: status == 'failed' || playing ? null : _pickFile,
+            icon: const Icon(Icons.library_music_outlined),
+            label:
+                Text(fileName == null ? 'اختر ملف الصوت' : 'اختر ملفاً آخر')),
         const SizedBox(height: 14),
         if (fileName != null) ...[
-          Slider(value: pos, max: total == 0 ? 1 : total.toDouble(),
-            onChanged: total == 0 ? null : (v) => _player.seek(Duration(milliseconds: v.round()))),
+          Slider(
+              value: pos,
+              max: total == 0 ? 1 : total.toDouble(),
+              onChanged: total == 0
+                  ? null
+                  : (v) => _player.seek(Duration(milliseconds: v.round()))),
           Row(children: [
-            Text(_time(position)), const Spacer(), Text(_time(duration)),
+            Text(_time(position)),
+            const Spacer(),
+            Text(_time(duration)),
           ]),
           Text('أُنجز $percentDone%'),
           const SizedBox(height: 8),
-          Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-            IconButton.filled(tooltip: playing ? 'إيقاف مؤقت' : 'تشغيل',
-              onPressed: status == 'failed' ? null : (playing ? _pause : _play),
-              icon: Icon(playing ? Icons.pause : Icons.play_arrow)),
-            OutlinedButton.icon(onPressed: _addBookmark,
-              icon: const Icon(Icons.bookmark_add_outlined), label: const Text('علامة هنا')),
-            PopupMenuButton<double>(
-        constraints: const BoxConstraints(minWidth: 210, maxWidth: 350, maxHeight: 430), position: PopupMenuPosition.under, tooltip: 'السرعة',
-              onSelected: _setSpeed,
-              itemBuilder: (_) => [for (final s in AudioListening.speeds)
-                AcademyPremiumMenu.action<double>(s, '$s×', Icons.speed_rounded, selected: s == speed)],
-              child: Chip(label: Text('السرعة ${speed}x'))),
-          ]),
+          Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                IconButton.filled(
+                    tooltip: playing ? 'إيقاف مؤقت' : 'تشغيل',
+                    onPressed:
+                        status == 'failed' ? null : (playing ? _pause : _play),
+                    icon: Icon(playing ? Icons.pause : Icons.play_arrow)),
+                OutlinedButton.icon(
+                    onPressed: _addBookmark,
+                    icon: const Icon(Icons.bookmark_add_outlined),
+                    label: const Text('علامة هنا')),
+                PopupMenuButton<double>(
+                    constraints: const BoxConstraints(
+                        minWidth: 210, maxWidth: 350, maxHeight: 430),
+                    position: PopupMenuPosition.under,
+                    tooltip: 'السرعة',
+                    onSelected: _setSpeed,
+                    itemBuilder: (_) => [
+                          for (final s in AudioListening.speeds)
+                            AcademyPremiumMenu.action<double>(
+                                s, '$s×', Icons.speed_rounded,
+                                selected: s == speed)
+                        ],
+                    child: Chip(label: Text('السرعة ${speed}x'))),
+              ]),
           const SizedBox(height: 14),
           Text('العلامات', style: theme.textTheme.titleSmall),
           if (bookmarks.isEmpty) const Text('لا توجد علامات بعد.'),
@@ -287,15 +336,24 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.bookmark_outline),
-              title: Text('${bookmarks[i]['label']} · ${_time(Duration(milliseconds: bookmarks[i]['positionMs'] as int))}'),
-              onTap: () => _player.seek(Duration(milliseconds: bookmarks[i]['positionMs'] as int)),
-              trailing: IconButton(tooltip: 'حذف العلامة', icon: const Icon(Icons.delete_outline),
-                onPressed: () => _removeBookmark(i)),
+              title: Text(
+                  '${bookmarks[i]['label']} · ${_time(Duration(milliseconds: bookmarks[i]['positionMs'] as int))}'),
+              onTap: () => _player.seek(
+                  Duration(milliseconds: bookmarks[i]['positionMs'] as int)),
+              trailing: IconButton(
+                  tooltip: 'حذف العلامة',
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () => _removeBookmark(i)),
             ),
           const SizedBox(height: 14),
-          TextField(controller: notesCtl, maxLines: 4, maxLength: 2000,
-            decoration: const InputDecoration(labelText: 'ملاحظات وتفريغ مرجعي (نص حر)')),
-          OutlinedButton(onPressed: _saveNotes, child: const Text('حفظ الملاحظات')),
+          TextField(
+              controller: notesCtl,
+              maxLines: 4,
+              maxLength: 2000,
+              decoration: const InputDecoration(
+                  labelText: 'ملاحظات وتفريغ مرجعي (نص حر)')),
+          OutlinedButton(
+              onPressed: _saveNotes, child: const Text('حفظ الملاحظات')),
         ],
       ]),
     );

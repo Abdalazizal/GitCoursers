@@ -23,18 +23,25 @@ void main() {
       expect(light.canvasColor, light.colorScheme.surface);
       expect(light.popupMenuTheme.color, light.colorScheme.surface);
       expect(light.dropdownMenuTheme.menuStyle?.backgroundColor?.resolve({}),
-        light.colorScheme.surface);
+          light.colorScheme.surface);
       final dark = appearance.theme(Brightness.dark);
       expect(dark.canvasColor, dark.colorScheme.surface);
 
       String selected = 'today';
-      await tester.pumpWidget(MaterialApp(theme: light,
-        home: Scaffold(body: Center(child: SizedBox(width: 350,
-          child: AcademySelectField<String>(
-            label: 'طريقة العرض', value: selected,
-            options: const {'today': 'اليوم', 'week': 'الأسبوع'},
-            onChanged: (value) { if (value != null) selected = value; },
-          ))))));
+      await tester.pumpWidget(MaterialApp(
+          theme: light,
+          home: Scaffold(
+              body: Center(
+                  child: SizedBox(
+                      width: 350,
+                      child: AcademySelectField<String>(
+                        label: 'طريقة العرض',
+                        value: selected,
+                        options: const {'today': 'اليوم', 'week': 'الأسبوع'},
+                        onChanged: (value) {
+                          if (value != null) selected = value;
+                        },
+                      ))))));
       expect(find.text('طريقة العرض'), findsOneWidget);
       await tester.tap(find.byType(DropdownButtonFormField<String>));
       await tester.pumpAndSettle();

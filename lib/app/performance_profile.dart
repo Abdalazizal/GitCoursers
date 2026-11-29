@@ -7,16 +7,18 @@ enum PerformanceProfile { smooth, balanced, showcase }
 
 extension PerformanceProfileDetails on PerformanceProfile {
   String get label => switch (this) {
-    PerformanceProfile.smooth => 'انسيابي',
-    PerformanceProfile.balanced => 'متوازن',
-    PerformanceProfile.showcase => 'فاخر بالكامل',
-  };
+        PerformanceProfile.smooth => 'انسيابي',
+        PerformanceProfile.balanced => 'متوازن',
+        PerformanceProfile.showcase => 'فاخر بالكامل',
+      };
 
   String get description => switch (this) {
-    PerformanceProfile.smooth => 'سلاسة التمرير أولًا؛ ألوان فاخرة بلا ظلال وحركات مكلفة.',
-    PerformanceProfile.balanced => 'مؤثرات هادئة مع المحافظة على أداء جيد.',
-    PerformanceProfile.showcase => 'كل المؤثرات البصرية؛ مناسب للأجهزة القوية.',
-  };
+        PerformanceProfile.smooth =>
+          'سلاسة التمرير أولًا؛ ألوان فاخرة بلا ظلال وحركات مكلفة.',
+        PerformanceProfile.balanced => 'مؤثرات هادئة مع المحافظة على أداء جيد.',
+        PerformanceProfile.showcase =>
+          'كل المؤثرات البصرية؛ مناسب للأجهزة القوية.',
+      };
 
   bool get animateEntrance => this != PerformanceProfile.smooth;
   bool get animateHover => this != PerformanceProfile.smooth;
@@ -24,10 +26,10 @@ extension PerformanceProfileDetails on PerformanceProfile {
   bool get usePanelGradient => this != PerformanceProfile.smooth;
   bool get useLargeShadows => this == PerformanceProfile.showcase;
   double get panelElevationCap => switch (this) {
-    PerformanceProfile.smooth => 0,
-    PerformanceProfile.balanced => 1,
-    PerformanceProfile.showcase => 6,
-  };
+        PerformanceProfile.smooth => 0,
+        PerformanceProfile.balanced => 1,
+        PerformanceProfile.showcase => 6,
+      };
 
   static PerformanceProfile fromStored(Object? value) =>
       PerformanceProfile.values.firstWhere(
@@ -39,7 +41,8 @@ extension PerformanceProfileDetails on PerformanceProfile {
 /// Shared rendering preference. Tests and standalone previews without a scope
 /// retain the legacy balanced appearance rather than getting implicit mocks.
 class PerformanceScope extends InheritedWidget {
-  const PerformanceScope({super.key, required this.profile, required super.child});
+  const PerformanceScope(
+      {super.key, required this.profile, required super.child});
 
   final PerformanceProfile profile;
 
@@ -48,5 +51,6 @@ class PerformanceScope extends InheritedWidget {
       PerformanceProfile.balanced;
 
   @override
-  bool updateShouldNotify(PerformanceScope oldWidget) => profile != oldWidget.profile;
+  bool updateShouldNotify(PerformanceScope oldWidget) =>
+      profile != oldWidget.profile;
 }

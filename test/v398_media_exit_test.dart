@@ -9,7 +9,8 @@ import 'support/widget_hive.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('the media studio lets the user return after a safe local checkpoint',
+  testWidgets(
+      'the media studio lets the user return after a safe local checkpoint',
       (tester) async {
     final directory = await Directory.systemTemp.createTemp('sh_v398_exit_');
     late LocalStore store;
@@ -22,12 +23,15 @@ void main() {
       await tester.binding.setSurfaceSize(const Size(1300, 1000));
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
-      await tester.pumpWidget(MaterialApp(home: Scaffold(
-        body: Builder(builder: (context) => TextButton(
-          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => MediaStudio(store: store))),
-          child: const Text('افتح استوديو الوسائط'),
-        )),
+      await tester.pumpWidget(MaterialApp(
+          home: Scaffold(
+        body: Builder(
+            builder: (context) => TextButton(
+                  onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                          builder: (_) => MediaStudio(store: store))),
+                  child: const Text('افتح استوديو الوسائط'),
+                )),
       )));
       await tester.tap(find.text('افتح استوديو الوسائط'));
       await tester.pumpAndSettle();

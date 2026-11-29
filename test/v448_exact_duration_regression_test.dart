@@ -7,19 +7,31 @@ void main() {
   test('one-second session expires exactly at second boundary', () {
     final start = DateTime.utc(2026, 11, 18, 12);
     final session = <String, dynamic>{
-      'startsAt': start.toIso8601String(), 'durationMinutes': 1,
+      'startsAt': start.toIso8601String(),
+      'durationMinutes': 1,
       'durationSeconds': 1,
     };
     expect(AgendaStatus.at(session, start), 'now');
-    expect(AgendaStatus.at(session, start.add(const Duration(seconds: 1))), 'late');
+    expect(AgendaStatus.at(session, start.add(const Duration(seconds: 1))),
+        'late');
   });
   test('legacy minutes still read as exact seconds', () {
-    expect(StudyDuration.seconds({'durationMinutes': 3}, minutesKey: 'durationMinutes'), 180);
-    expect(StudyDuration.seconds({'durationMinutes': 3, 'durationSeconds': 61}, minutesKey: 'durationMinutes'), 61);
+    expect(
+        StudyDuration.seconds({'durationMinutes': 3},
+            minutesKey: 'durationMinutes'),
+        180);
+    expect(
+        StudyDuration.seconds({'durationMinutes': 3, 'durationSeconds': 61},
+            minutesKey: 'durationMinutes'),
+        61);
   });
   test('precise dashboard settings survive serialization', () {
-    const settings = DashboardSettings(name: '', mode: 'normal',
-      dayBudgetSeconds: 91, focusSeconds: 17, breakSeconds: 3);
+    const settings = DashboardSettings(
+        name: '',
+        mode: 'normal',
+        dayBudgetSeconds: 91,
+        focusSeconds: 17,
+        breakSeconds: 3);
     final restored = DashboardSettings.fromRecords(settings.toRecords());
     expect(restored.exactDayBudgetSeconds, 91);
     expect(restored.exactFocusSeconds, 17);

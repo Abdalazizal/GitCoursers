@@ -9,8 +9,12 @@ void main() {
       {'date': '2026-11-19', 'done': false},
     ];
     final results = StudentDashboardRecommendations.build(
-      tasks: tasks, goals: [], journeys: [], sessions: [],
-      integrity: {'brokenLinks': 2}, now: now);
+        tasks: tasks,
+        goals: [],
+        journeys: [],
+        sessions: [],
+        integrity: {'brokenLinks': 2},
+        now: now);
     expect(results.first['action'], 'refresh');
     expect(results[1]['action'], 'urgent');
     expect(results[2]['action'], 'tasks');
@@ -18,20 +22,33 @@ void main() {
   });
 
   test('unfinished journey and missing active goals are actionable', () {
-    final results = StudentDashboardRecommendations.build(
-      tasks: [], goals: [{'archived': true}],
-      journeys: [{'steps': [{'done': false}]}], sessions: [],
-      integrity: {}, now: now);
+    final results = StudentDashboardRecommendations.build(tasks: [], goals: [
+      {'archived': true}
+    ], journeys: [
+      {
+        'steps': [
+          {'done': false}
+        ]
+      }
+    ], sessions: [], integrity: {}, now: now);
     expect(results.any((r) => r['title']!.contains('الرحلات')), isTrue);
     expect(results.any((r) => r['title']!.contains('هدف')), isTrue);
   });
 
   test('limits suggestions and provides fallback', () {
-    final result = StudentDashboardRecommendations.build(
-      tasks: [], goals: [{'archived': false}], journeys: [], sessions: [],
-      integrity: {}, now: now);
+    final result = StudentDashboardRecommendations.build(tasks: [], goals: [
+      {'archived': false}
+    ], journeys: [], sessions: [], integrity: {}, now: now);
     expect(result.single['action'], 'new_task');
-    expect(StudentDashboardRecommendations.build(tasks: [], goals: [],
-      journeys: [], sessions: [], integrity: {}, now: now, limit: 0), isEmpty);
+    expect(
+        StudentDashboardRecommendations.build(
+            tasks: [],
+            goals: [],
+            journeys: [],
+            sessions: [],
+            integrity: {},
+            now: now,
+            limit: 0),
+        isEmpty);
   });
 }

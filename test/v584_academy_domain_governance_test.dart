@@ -5,7 +5,13 @@ void main() {
   test('flags owner, outcomes, and draft content under published field', () {
     final result = AcademyDomainGovernance.audit([
       {'id': 'f', 'type': 'field', 'title': 'برمجة', 'status': 'published'},
-      {'id': 'l', 'type': 'lesson', 'parentId': 'f', 'status': 'draft', 'outcome': ''},
+      {
+        'id': 'l',
+        'type': 'lesson',
+        'parentId': 'f',
+        'status': 'draft',
+        'outcome': ''
+      },
     ]);
     final issues = result.single['issues'] as List<String>;
     expect(issues, contains('missing_scientific_owner'));
@@ -17,8 +23,18 @@ void main() {
 
   test('flags duplicate fields with matching normalized names', () {
     final report = AcademyDomainGovernance.audit([
-      {'id': 'f1', 'type': 'field', 'title': 'Science', 'scientificOwner': 'Owner'},
-      {'id': 'f2', 'type': 'field', 'title': ' science ', 'scientificOwner': 'Owner'},
+      {
+        'id': 'f1',
+        'type': 'field',
+        'title': 'Science',
+        'scientificOwner': 'Owner'
+      },
+      {
+        'id': 'f2',
+        'type': 'field',
+        'title': ' science ',
+        'scientificOwner': 'Owner'
+      },
     ]);
     expect(report.length, 2);
     for (final row in report) {
@@ -31,7 +47,8 @@ void main() {
       {'id': 'f', 'type': 'field', 'title': 'X', 'archived': true},
       {'id': 'l', 'type': 'lesson', 'parentId': 'f', 'outcome': 'Learn'},
     ]);
-    expect(report.single['issues'], contains('archived_field_has_active_children'));
+    expect(report.single['issues'],
+        contains('archived_field_has_active_children'));
     expect(report.single['readyForReview'], false);
   });
 

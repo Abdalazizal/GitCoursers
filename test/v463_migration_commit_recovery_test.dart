@@ -16,19 +16,28 @@ void main() {
     await directory.delete(recursive: true);
   });
 
-  test('home settings are migrated durably, preserving the exact goal', () async {
+  test('home settings are migrated durably, preserving the exact goal',
+      () async {
     final box = await Hive.openBox<String>('home');
-    await box.put('home_hub_settings_v1', jsonEncode([
-      {'id': 'settings', 'dailyGoalMinutes': 35, 'layoutDensity': 'comfortable'}
-    ]));
+    await box.put(
+        'home_hub_settings_v1',
+        jsonEncode([
+          {
+            'id': 'settings',
+            'dailyGoalMinutes': 35,
+            'layoutDensity': 'comfortable'
+          }
+        ]));
     await DurationStorageUpgrade.run(box);
-    final record = (jsonDecode(box.get('home_hub_settings_v1')!) as List).single;
+    final record =
+        (jsonDecode(box.get('home_hub_settings_v1')!) as List).single;
     expect(record['dailyGoalSeconds'], 2100);
     expect(record['layoutDensity'], 'comfortable');
     expect(box.get(DurationStorageUpgrade.marker), 'true');
   });
 
-  test('committed journal is cleaned without reverting committed data', () async {
+  test('committed journal is cleaned without reverting committed data',
+      () async {
     final box = await Hive.openBox<String>('committed');
     const committed = '[{"id":"a","minutes":2,"durationSeconds":61}]';
     await box.put('stage3_study_plan', committed);
@@ -40,7 +49,8 @@ void main() {
     expect(box.get(DurationStorageUpgrade.journal), isNull);
   });
 
-  test('old committed migration journal does not roll back user changes', () async {
+  test('old committed migration journal does not roll back user changes',
+      () async {
     final box = await Hive.openBox<String>('previous');
     const current = '[{"id":"a","minutes":4,"durationSeconds":240}]';
     await box.put('stage3_study_plan', current);
@@ -52,7 +62,8 @@ void main() {
     expect(box.get('__duration_upgrade_v462_journal'), isNull);
   });
 
-  test('old unfinished migration restores and then reapplies conversion', () async {
+  test('old unfinished migration restores and then reapplies conversion',
+      () async {
     final box = await Hive.openBox<String>('unfinished');
     await box.put('stage3_study_plan', '[{"id":"a","minutes":99}]');
     await box.put('__duration_upgrade_v462_journal',
@@ -63,9 +74,13 @@ void main() {
   });
 
   test('invalid negative legacy minutes are rejected rather than hidden', () {
-    expect(() => DurationMigration.migrateRecord('stage3_study_plan',
-      {'id': 'a', 'minutes': -5}), throwsFormatException);
-    expect(DurationMigration.migrateRecord('academy_curriculum_nodes_v1',
-      {'id': 'untimed', 'durationMinutes': 0})['durationSeconds'], isNull);
+    expect(
+        () => DurationMigration.migrateRecord(
+            'stage3_study_plan', {'id': 'a', 'minutes': -5}),
+        throwsFormatException);
+    expect(
+        DurationMigration.migrateRecord('academy_curriculum_nodes_v1',
+            {'id': 'untimed', 'durationMinutes': 0})['durationSeconds'],
+        isNull);
   });
 }

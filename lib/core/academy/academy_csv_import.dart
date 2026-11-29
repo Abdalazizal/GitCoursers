@@ -6,8 +6,16 @@ import 'academy_duration.dart';
 class AcademyCsvImport {
   static const maxRows = 2000;
   static const fieldKeys = {
-    'id', 'type', 'title', 'parentId', 'description', 'outcome', 'body',
-    'sourceRef', 'durationMinutes', 'durationSeconds',
+    'id',
+    'type',
+    'title',
+    'parentId',
+    'description',
+    'outcome',
+    'body',
+    'sourceRef',
+    'durationMinutes',
+    'durationSeconds',
   };
 
   /// RFC 4180 style: quoted fields, doubled quotes, and CRLF or LF line ends.
@@ -58,14 +66,19 @@ class AcademyCsvImport {
   /// without it, a header that is itself a field name is used. Bad rows are
   /// skipped with a warning naming the line, so one error never hides the rest.
   static ({List<Map<String, dynamic>> nodes, List<String> warnings}) toNodes(
-      String text, {Map<String, String>? mapping, DateTime? now}) =>
+          String text,
+          {Map<String, String>? mapping,
+          DateTime? now}) =>
       fromRows(parseCsv(text), mapping: mapping, now: now);
 
   /// Same rules for rows that already came from CSV or an Excel sheet.
   static ({List<Map<String, dynamic>> nodes, List<String> warnings}) fromRows(
-      List<List<String>> rows, {Map<String, String>? mapping, DateTime? now}) {
+      List<List<String>> rows,
+      {Map<String, String>? mapping,
+      DateTime? now}) {
     if (rows.isEmpty) throw const FormatException('الملف فارغ');
-    if (rows.length - 1 > maxRows) throw FormatException('الحد الأقصى $maxRows سطراً');
+    if (rows.length - 1 > maxRows)
+      throw FormatException('الحد الأقصى $maxRows سطراً');
     final header = [for (final h in rows.first) h.trim()];
     final columns = <int, String>{};
     final warnings = <String>[];
@@ -76,7 +89,8 @@ class AcademyCsvImport {
         continue;
       }
       // A supplied mapping is used alone: a header missing from it is ignored.
-      final field = mapping != null ? mapping[h] : (fieldKeys.contains(h) ? h : null);
+      final field =
+          mapping != null ? mapping[h] : (fieldKeys.contains(h) ? h : null);
       if (field == null || !fieldKeys.contains(field)) {
         warnings.add('عمود غير مستخدم: $h');
         continue;
@@ -84,9 +98,11 @@ class AcademyCsvImport {
       columns[c] = field;
     }
     final mapped = columns.values.toSet();
-    final missing = ['id', 'type', 'title'].where((f) => !mapped.contains(f)).toList();
+    final missing =
+        ['id', 'type', 'title'].where((f) => !mapped.contains(f)).toList();
     if (missing.isNotEmpty) {
-      throw FormatException('الأعمدة المطلوبة غير موجودة: ${missing.join('، ')}');
+      throw FormatException(
+          'الأعمدة المطلوبة غير موجودة: ${missing.join('، ')}');
     }
 
     final nodes = <Map<String, dynamic>>[];
@@ -139,13 +155,16 @@ class AcademyCsvImport {
       }
       final parentId = values['parentId'];
       nodes.add(AcademyCurriculum.create(
-        id: id, type: type, title: title,
+        id: id,
+        type: type,
+        title: title,
         parentId: parentId == null || parentId.isEmpty ? null : parentId,
         description: values['description'] ?? '',
         outcome: values['outcome'] ?? '',
         body: values['body'] ?? '',
         sourceRef: values['sourceRef'] ?? '',
-        durationMinutes: minutes, durationSeconds: seconds,
+        durationMinutes: minutes,
+        durationSeconds: seconds,
         now: now,
       ));
     }
@@ -166,17 +185,21 @@ class AcademyCsvImport {
 
   /// Identity mapping for headers that are already field names.
   static Map<String, String> defaultMapping(List<String> headers) => {
-        for (final h in headers) if (fieldKeys.contains(h)) h: h,
+        for (final h in headers)
+          if (fieldKeys.contains(h)) h: h,
       };
 
   /// Required fields that are missing, or mapped more than once.
   static List<String> mappingIssues(Map<String, String> mapping) {
     final issues = <String>[];
     for (final f in ['id', 'type', 'title']) {
-      if (!mapping.values.contains(f)) issues.add('الحقل المطلوب غير مربوط: $f');
+      if (!mapping.values.contains(f))
+        issues.add('الحقل المطلوب غير مربوط: $f');
     }
     final counts = <String, int>{};
-    for (final f in mapping.values) { counts[f] = (counts[f] ?? 0) + 1; }
+    for (final f in mapping.values) {
+      counts[f] = (counts[f] ?? 0) + 1;
+    }
     for (final e in counts.entries) {
       if (e.value > 1) issues.add('الحقل ${e.key} مربوط أكثر من مرة');
     }
@@ -184,20 +207,32 @@ class AcademyCsvImport {
   }
 
   /// Field-by-field differences between a local record and an incoming one.
-  static List<String> fieldDifferences(Map<String, dynamic> local, Map<String, dynamic> incoming) {
+  static List<String> fieldDifferences(
+      Map<String, dynamic> local, Map<String, dynamic> incoming) {
     const keys = [
-      'type', 'title', 'parentId', 'description', 'outcome', 'body',
-      'sourceRef', 'durationMinutes', 'durationSeconds', 'status', 'archived',
+      'type',
+      'title',
+      'parentId',
+      'description',
+      'outcome',
+      'body',
+      'sourceRef',
+      'durationMinutes',
+      'durationSeconds',
+      'status',
+      'archived',
     ];
     return [
       for (final k in keys)
-        if ('${local[k]}' != '${incoming[k]}') '$k: "${local[k]}" ← "${incoming[k]}"',
+        if ('${local[k]}' != '${incoming[k]}')
+          '$k: "${local[k]}" ← "${incoming[k]}"',
     ];
   }
 
   /// One line per conflicting id, showing which fields differ.
   static List<String> conflictDetails(List<Map<String, dynamic>> local,
-      List<Map<String, dynamic>> incoming, List<String> conflictIds, {int limit = 3}) {
+      List<Map<String, dynamic>> incoming, List<String> conflictIds,
+      {int limit = 3}) {
     final localById = {for (final n in local) n['id'].toString(): n};
     final incomingById = {for (final n in incoming) n['id'].toString(): n};
     final out = <String>[];

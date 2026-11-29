@@ -11,7 +11,8 @@ class AcademyXlsxReader {
   static const maxEntries = 100;
   static const maxSheets = 16;
 
-  static List<List<String>> readFirstSheet(Uint8List bytes) => readSheet(bytes, 1);
+  static List<List<String>> readFirstSheet(Uint8List bytes) =>
+      readSheet(bytes, 1);
 
   /// Bounded, individually selectable sheet IDs. Spreadsheet formulas,
   /// external links, macros and embedded files are never evaluated or accepted.
@@ -26,7 +27,8 @@ class AcademyXlsxReader {
       throw const FormatException('ورقة Excel المطلوبة غير موجودة');
     }
     final sheet = files['xl/worksheets/sheet$sheetNumber.xml'];
-    if (sheet == null) throw const FormatException('ورقة Excel المطلوبة غير موجودة');
+    if (sheet == null)
+      throw const FormatException('ورقة Excel المطلوبة غير موجودة');
     final shared = _sharedStrings(files['xl/sharedStrings.xml']);
     final rows = _rows(_xml(sheet), shared);
     return rows.where((r) => r.any((c) => c.trim().isNotEmpty)).toList();
@@ -34,48 +36,58 @@ class AcademyXlsxReader {
 
   static List<int> _numbers(Map<String, ArchiveFile> files) {
     final numbers = <int>[];
-    final pattern=RegExp(r'^xl/worksheets/sheet([0-9]+)\.xml$');
+    final pattern = RegExp(r'^xl/worksheets/sheet([0-9]+)\.xml$');
     for (final name in files.keys) {
-      final match=pattern.firstMatch(name);
-      if(match!=null) {
-        final number=int.tryParse(match.group(1)!);
-        if(number!=null&&number>0&&number<=999)numbers.add(number);
+      final match = pattern.firstMatch(name);
+      if (match != null) {
+        final number = int.tryParse(match.group(1)!);
+        if (number != null && number > 0 && number <= 999) numbers.add(number);
       }
     }
     numbers.sort();
-    if(numbers.length>maxSheets)throw const FormatException('عدد أوراق Excel يتجاوز الحد المسموح');
+    if (numbers.length > maxSheets)
+      throw const FormatException('عدد أوراق Excel يتجاوز الحد المسموح');
     return numbers;
   }
 
   static Map<String, ArchiveFile> _checkedFiles(Uint8List bytes) {
-    if(bytes.isEmpty||bytes.length>maxBytes) {
+    if (bytes.isEmpty || bytes.length > maxBytes) {
       throw const FormatException('حجم ملف Excel غير مسموح');
     }
-    final archive=_decode(bytes);
-    if(archive.files.length>maxEntries)throw const FormatException('ملف Excel يحتوي مرفقات كثيرة');
-    final out=<String,ArchiveFile>{};
-    var size=0;
-    for(final file in archive.files){
-      if(!file.isFile)continue;
-      final name=file.name.toLowerCase();
-      if(file.name.startsWith('/')||file.name.contains('\\')||
-         file.name.split('/').contains('..')||out.containsKey(file.name)||
-         name.contains('vbaproject')||name.contains('externallinks')||
-         name.contains('activex')||name.contains('embeddings')||
-         name.contains('connections.xml')||name.contains('querytables')||
-         name.contains('oleobjects')) {
+    final archive = _decode(bytes);
+    if (archive.files.length > maxEntries)
+      throw const FormatException('ملف Excel يحتوي مرفقات كثيرة');
+    final out = <String, ArchiveFile>{};
+    var size = 0;
+    for (final file in archive.files) {
+      if (!file.isFile) continue;
+      final name = file.name.toLowerCase();
+      if (file.name.startsWith('/') ||
+          file.name.contains('\\') ||
+          file.name.split('/').contains('..') ||
+          out.containsKey(file.name) ||
+          name.contains('vbaproject') ||
+          name.contains('externallinks') ||
+          name.contains('activex') ||
+          name.contains('embeddings') ||
+          name.contains('connections.xml') ||
+          name.contains('querytables') ||
+          name.contains('oleobjects')) {
         throw const FormatException('ملف Excel يتضمن مكونات غير آمنة');
       }
-      size+=file.size;
-      if(file.size>8*1024*1024||size>maxExpandedBytes) {
+      size += file.size;
+      if (file.size > 8 * 1024 * 1024 || size > maxExpandedBytes) {
         throw const FormatException('ملف Excel موسع يتجاوز حد السلامة');
       }
-      out[file.name]=file;
-      if(file.name.endsWith('.xml')||file.name.endsWith('.rels')){
-        final xml=_xml(file);
-        if(RegExp(r'<!DOCTYPE|<!ENTITY|<f(?:\s|>|/)|TargetMode\s*=\s*["\x27]External',caseSensitive:false)
-          .hasMatch(xml)) {
-          throw const FormatException('ملف Excel يحتوي صيغًا أو مراجع خارجية مرفوضة');
+      out[file.name] = file;
+      if (file.name.endsWith('.xml') || file.name.endsWith('.rels')) {
+        final xml = _xml(file);
+        if (RegExp(
+                r'<!DOCTYPE|<!ENTITY|<f(?:\s|>|/)|TargetMode\s*=\s*["\x27]External',
+                caseSensitive: false)
+            .hasMatch(xml)) {
+          throw const FormatException(
+              'ملف Excel يحتوي صيغًا أو مراجع خارجية مرفوضة');
         }
       }
     }
@@ -90,13 +102,15 @@ class AcademyXlsxReader {
     }
   }
 
-  static String _xml(ArchiveFile file) => utf8.decode(file.content as List<int>);
+  static String _xml(ArchiveFile file) =>
+      utf8.decode(file.content as List<int>);
 
   static List<String> _sharedStrings(ArchiveFile? file) {
     if (file == null) return const [];
     final items = RegExp(r'<si\b[^>]*>(.*?)</si>', dotAll: true);
-    final matches=items.allMatches(_xml(file)).toList();
-    if(matches.length>10000)throw const FormatException('جدول سلاسل Excel كبير جداً');
+    final matches = items.allMatches(_xml(file)).toList();
+    if (matches.length > 10000)
+      throw const FormatException('جدول سلاسل Excel كبير جداً');
     return [for (final m in matches) _textRuns(m.group(1)!)];
   }
 
@@ -112,16 +126,18 @@ class AcademyXlsxReader {
     final refRe = RegExp(r'\br="([A-Z]+)\d+"');
     final typeRe = RegExp(r'\bt="([^"]+)"');
     final out = <List<String>>[];
-    var count=0;
+    var count = 0;
     for (final row in rowRe.allMatches(xml)) {
-      if(++count>2001)throw const FormatException('عدد صفوف Excel يتجاوز الحد');
+      if (++count > 2001)
+        throw const FormatException('عدد صفوف Excel يتجاوز الحد');
       final cells = <int, String>{};
       var last = -1;
       for (final cell in cellRe.allMatches(row.group(1)!)) {
         final attrs = cell.group(1)!;
         final ref = refRe.firstMatch(attrs)?.group(1);
         final col = ref == null ? last + 1 : _columnIndex(ref);
-        if (col > 100 || col < 0) throw const FormatException('عدد أعمدة Excel غير مقبول');
+        if (col > 100 || col < 0)
+          throw const FormatException('عدد أعمدة Excel غير مقبول');
         final type = typeRe.firstMatch(attrs)?.group(1);
         cells[col] = _cellValue(cell.group(2) ?? '', type, shared);
         if (col > last) last = col;
@@ -137,7 +153,7 @@ class AcademyXlsxReader {
     if (v == null) return '';
     if (type == 's') {
       final index = int.tryParse(v);
-      if(index==null||index<0||index>=shared.length) {
+      if (index == null || index < 0 || index >= shared.length) {
         throw const FormatException('مرجع نص Excel غير صالح');
       }
       return shared[index];

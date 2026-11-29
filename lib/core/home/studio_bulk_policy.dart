@@ -4,8 +4,12 @@ import 'studio_design_diagnostics.dart';
 /// Non-destructive policy batches, with a complete preview BEFORE saving.
 /// A lock protects from batch UX mistakes, not from server authorization.
 class StudioBulkPlan {
-  const StudioBulkPlan({required this.operation, required this.eligible,
-    required this.changed, required this.lockedSkipped, required this.after});
+  const StudioBulkPlan(
+      {required this.operation,
+      required this.eligible,
+      required this.changed,
+      required this.lockedSkipped,
+      required this.after});
   final String operation;
   final int eligible;
   final int changed;
@@ -21,7 +25,8 @@ class StudioBulkPolicy {
     'studyFocus': 'تنسيق مناسب للدراسة المطولة',
   };
 
-  static StudioBulkPlan prepare(Object? raw, String operation, {String group = 'all'}) {
+  static StudioBulkPlan prepare(Object? raw, String operation,
+      {String group = 'all'}) {
     if (!operations.containsKey(operation)) {
       throw const FormatException('سياسة تعديل غير مدعومة.');
     }
@@ -46,11 +51,16 @@ class StudioBulkPolicy {
           updated['opacity'] = 1.0;
           updated['components'] = [
             for (final part in HomeDynamicCards.components(card['components']))
-              {...part, 'fontScale': (part['fontScale'] as num).toDouble().clamp(1.0, 2.0)},
+              {
+                ...part,
+                'fontScale':
+                    (part['fontScale'] as num).toDouble().clamp(1.0, 2.0)
+              },
           ];
           // Reuse the actual conservative contrast-repair engine for custom
           // component surfaces instead of only toggling the auto flag.
-          updated.addAll(StudioDesignDiagnostics.repairContrast([updated]).single);
+          updated
+              .addAll(StudioDesignDiagnostics.repairContrast([updated]).single);
           break;
         case 'uniformSpacing':
           updated['padding'] = 16.0;
@@ -72,11 +82,16 @@ class StudioBulkPolicy {
       if (!_equals(updated, card)) changed++;
       result.add(updated);
     }
-    return StudioBulkPlan(operation: operation, eligible: eligible,
-      changed: changed, lockedSkipped: skipped, after: result);
+    return StudioBulkPlan(
+        operation: operation,
+        eligible: eligible,
+        changed: changed,
+        lockedSkipped: skipped,
+        after: result);
   }
 
-  static bool _equals(Map<String, dynamic> a, Map<String, dynamic> b) => _deepEquals(a, b);
+  static bool _equals(Map<String, dynamic> a, Map<String, dynamic> b) =>
+      _deepEquals(a, b);
 
   /// Structural equality. Nested maps were previously compared by identity,
   /// so every card with a nested map was reported as changed and repeated
@@ -99,5 +114,4 @@ class StudioBulkPolicy {
     if (x is num && y is num) return x == y;
     return x == y;
   }
-
 }

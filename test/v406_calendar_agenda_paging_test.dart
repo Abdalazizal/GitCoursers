@@ -6,18 +6,27 @@ import 'package:smart_horizons_academy/features/calendar/widgets/calendar_date_s
 void main() {
   testWidgets('Day agenda allows all events to be reached in bounded batches',
       (tester) async {
-    final entries = [for (var i = 0; i < 22; i++)
-      <String, dynamic>{
-        'id': 'appointment-$i', 'title': 'موعد رقم $i', 'type': 'study',
-        'startUtc': '2026-11-18T09:00:00Z',
-        'priority': 'normal', 'labelColor': 'blue',
-      }];
+    final entries = [
+      for (var i = 0; i < 22; i++)
+        <String, dynamic>{
+          'id': 'appointment-$i',
+          'title': 'موعد رقم $i',
+          'type': 'study',
+          'startUtc': '2026-11-18T09:00:00Z',
+          'priority': 'normal',
+          'labelColor': 'blue',
+        }
+    ];
     final opened = <String>[];
     await tester.binding.setSurfaceSize(const Size(900, 850));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(
-      child: CalendarProAgenda(events: entries, onNew: () {},
-        onOpen: (item) => opened.add(item['id'] as String)),
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: SingleChildScrollView(
+      child: CalendarProAgenda(
+          events: entries,
+          onNew: () {},
+          onOpen: (item) => opened.add(item['id'] as String)),
     ))));
     expect(find.text('جدول اليوم (22)'), findsOneWidget);
     expect(find.text('موعد رقم 7'), findsOneWidget);
@@ -43,9 +52,11 @@ void main() {
   testWidgets('Date shortcuts change the selected day without writing records',
       (tester) async {
     DateTime? picked;
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body:
-      CalendarDateShortcuts(selected: DateTime(2026, 11, 18),
-        onChoose: (date) => picked = date))));
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: CalendarDateShortcuts(
+                selected: DateTime(2026, 11, 18),
+                onChoose: (date) => picked = date))));
     await tester.tap(find.text('غدًا'));
     expect(picked, isNotNull);
     final expected = DateTime.now().add(const Duration(days: 1));

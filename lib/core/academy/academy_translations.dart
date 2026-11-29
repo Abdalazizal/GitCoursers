@@ -9,7 +9,8 @@ class AcademyTranslations {
     if (raw is! Map) return {};
     final result = <String, String>{};
     raw.forEach((key, value) {
-      if (key is! String || !languages.contains(key) || value is! String) return;
+      if (key is! String || !languages.contains(key) || value is! String)
+        return;
       final text = value.trim();
       if (text.isNotEmpty && text.length <= maxLength) result[key] = text;
     });
@@ -29,7 +30,8 @@ class AcademyTranslations {
     if (text.isEmpty) {
       next.remove('en');
     } else {
-      if (text.length > maxLength) throw const FormatException('الترجمة أطول من 180 حرفاً');
+      if (text.length > maxLength)
+        throw const FormatException('الترجمة أطول من 180 حرفاً');
       next['en'] = text;
     }
     return next;

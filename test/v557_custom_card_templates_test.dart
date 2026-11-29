@@ -6,8 +6,10 @@ void main() {
   test('four safe template kinds are retained', () {
     final settings = HomeHub.normalizeSettings({
       'customCardKinds': {
-        'custom_1': 'note', 'custom_2': 'checklist',
-        'custom_3': 'metric', 'custom_4': 'quote',
+        'custom_1': 'note',
+        'custom_2': 'checklist',
+        'custom_3': 'metric',
+        'custom_4': 'quote',
       },
     });
     expect((settings['customCardKinds'] as Map).length, 4);

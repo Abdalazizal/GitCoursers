@@ -10,8 +10,11 @@ class HomeAlerts {
     final errors = <String>[];
     for (final r in records) {
       final id = r['id'];
-      if (id is! String || id.isEmpty || !ids.add(id) ||
-          r['title'] is! String || DateTime.tryParse(r['until']?.toString() ?? '') == null) {
+      if (id is! String ||
+          id.isEmpty ||
+          !ids.add(id) ||
+          r['title'] is! String ||
+          DateTime.tryParse(r['until']?.toString() ?? '') == null) {
         errors.add('تنبيه مؤجل غير صالح');
       }
     }
@@ -27,38 +30,63 @@ class HomeAlerts {
   }) {
     final today = DateTime(now.year, now.month, now.day);
     final end = today.add(Duration(days: days));
-    final suppress = {for (final row in snoozes)
-      if ((DateTime.tryParse(row['until']?.toString() ?? '')?.isAfter(now) ?? false)) row['id']?.toString()};
+    final suppress = {
+      for (final row in snoozes)
+        if ((DateTime.tryParse(row['until']?.toString() ?? '')?.isAfter(now) ??
+            false))
+          row['id']?.toString()
+    };
     final result = <Map<String, dynamic>>[];
     for (final row in plan) {
       if (row['done'] == true) continue;
       final date = HomeHub.validDate(row['date']);
       final id = 'task:${row['id']}';
       if (date == null || date.isAfter(end) || suppress.contains(id)) continue;
-      result.add({'id': id, 'sourceId': row['id'], 'type': 'task',
+      result.add({
+        'id': id,
+        'sourceId': row['id'],
+        'type': 'task',
         'title': row['title']?.toString() ?? 'مهمة',
-        'due': row['date'], 'overdue': date.isBefore(today),
-        'sortAt': date.toIso8601String()});
+        'due': row['date'],
+        'overdue': date.isBefore(today),
+        'sortAt': date.toIso8601String()
+      });
     }
     for (final row in sessions) {
       if (!StudyPlanner.validSession(row) || row['done'] == true) continue;
       final date = StudyPlanner.parseTime(row['startsAt']);
       final id = 'session:${row['id']}';
-      if (date == null || date.isBefore(now) || date.isAfter(end) || suppress.contains(id)) continue;
-      result.add({'id': id, 'sourceId': row['id'], 'type': 'session',
+      if (date == null ||
+          date.isBefore(now) ||
+          date.isAfter(end) ||
+          suppress.contains(id)) continue;
+      result.add({
+        'id': id,
+        'sourceId': row['id'],
+        'type': 'session',
         'title': row['title']?.toString() ?? 'جلسة',
-        'due': HomeHub.localTimestamp(row['startsAt']), 'overdue': false,
-        'sortAt': date.toIso8601String()});
+        'due': HomeHub.localTimestamp(row['startsAt']),
+        'overdue': false,
+        'sortAt': date.toIso8601String()
+      });
     }
-    result.sort((a,b) => a['sortAt'].toString().compareTo(b['sortAt'].toString()));
+    result.sort(
+        (a, b) => a['sortAt'].toString().compareTo(b['sortAt'].toString()));
     return result;
   }
 
-  static List<Map<String, dynamic>> snooze(List<Map<String, dynamic>> original,
-      String id, DateTime until) {
+  static List<Map<String, dynamic>> snooze(
+      List<Map<String, dynamic>> original, String id, DateTime until) {
     if (id.isEmpty) throw const FormatException('Invalid alert');
-    final next = original.where((r) => r['id'] != id).map((r) => Map<String, dynamic>.from(r)).toList();
-    next.add({'id': id, 'title': 'تأجيل عرض تنبيه', 'until': until.toIso8601String()});
+    final next = original
+        .where((r) => r['id'] != id)
+        .map((r) => Map<String, dynamic>.from(r))
+        .toList();
+    next.add({
+      'id': id,
+      'title': 'تأجيل عرض تنبيه',
+      'until': until.toIso8601String()
+    });
     return next;
   }
 }

@@ -23,8 +23,11 @@ class AcademyDomains {
       final rows = buckets[key]!;
       if (rows.length < 2) continue;
       rows.sort((a, b) {
-        final byTime = a['createdAt'].toString().compareTo(b['createdAt'].toString());
-        return byTime != 0 ? byTime : a['id'].toString().compareTo(b['id'].toString());
+        final byTime =
+            a['createdAt'].toString().compareTo(b['createdAt'].toString());
+        return byTime != 0
+            ? byTime
+            : a['id'].toString().compareTo(b['id'].toString());
       });
       groups.add([for (final row in rows) row['id'].toString()]);
     }
@@ -37,7 +40,8 @@ class AcademyDomains {
   static String cleanOwner(Object? raw) => raw is String ? raw.trim() : '';
 
   static List<String> fieldIssues(Map<String, dynamic> node) {
-    if (node['type'] != 'field' || node['scientificOwner'] == null) return const [];
+    if (node['type'] != 'field' || node['scientificOwner'] == null)
+      return const [];
     final raw = node['scientificOwner'];
     if (raw is! String || raw.trim().length > maxOwner) {
       return ['المالك العلمي غير صالح: ${node['id']}'];
@@ -53,7 +57,8 @@ class AcademyDomains {
 
   /// The live field with the same normalised title under the same parent, if any.
   /// Used to refuse a new duplicate field, or a rename onto an existing name.
-  static Map<String, dynamic>? createConflict(List<Map<String, dynamic>> nodes, {
+  static Map<String, dynamic>? createConflict(
+    List<Map<String, dynamic>> nodes, {
     required String title,
     String? parentId,
     String? exceptId,
@@ -61,9 +66,11 @@ class AcademyDomains {
     final key = AcademyCurriculum.normalizeText(title);
     if (key.isEmpty) return null;
     for (final n in nodes) {
-      if (n['type'] != 'field' || n['archived'] == true || n['id'] == exceptId) continue;
+      if (n['type'] != 'field' || n['archived'] == true || n['id'] == exceptId)
+        continue;
       if (n['parentId']?.toString() != parentId) continue;
-      if (AcademyCurriculum.normalizeText(n['title']?.toString() ?? '') == key) return n;
+      if (AcademyCurriculum.normalizeText(n['title']?.toString() ?? '') == key)
+        return n;
     }
     return null;
   }
@@ -77,34 +84,45 @@ class AcademyDomains {
     Iterable<Map<String, dynamic>> rows = const [];
     switch (key) {
       case 'unreviewed':
-        rows = live.where((n) => n['status'] == 'draft' || n['status'] == 'in_review');
+        rows = live
+            .where((n) => n['status'] == 'draft' || n['status'] == 'in_review');
         break;
       case 'noOutcome':
-        rows = live.where((n) => (n['type'] == 'lesson' || n['type'] == 'skill') &&
+        rows = live.where((n) =>
+            (n['type'] == 'lesson' || n['type'] == 'skill') &&
             (n['outcome']?.toString().trim() ?? '').isEmpty);
         break;
       case 'publishedTracks':
-        rows = live.where((n) => n['type'] == 'track' && n['status'] == 'published');
+        rows = live
+            .where((n) => n['type'] == 'track' && n['status'] == 'published');
         break;
       case 'orphans':
         final ids = {for (final n in nodes) n['id'].toString()};
-        rows = nodes.where((n) => n['parentId'] != null && !ids.contains(n['parentId'].toString()));
+        rows = nodes.where((n) =>
+            n['parentId'] != null && !ids.contains(n['parentId'].toString()));
         break;
       case 'circularLinks':
         return _circularLinkSources(nodes, links);
       default:
         return const [];
     }
-    return [for (final n in rows) {'id': n['id'].toString(), 'title': n['title']?.toString() ?? ''}];
+    return [
+      for (final n in rows)
+        {'id': n['id'].toString(), 'title': n['title']?.toString() ?? ''}
+    ];
   }
 
   /// A link is circular when its after-node can reach its before-node again.
   static List<Map<String, String>> _circularLinkSources(
       List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> links) {
-    final titles = {for (final n in nodes) n['id'].toString(): n['title']?.toString() ?? ''};
+    final titles = {
+      for (final n in nodes) n['id'].toString(): n['title']?.toString() ?? ''
+    };
     final next = <String, Set<String>>{};
     for (final l in links) {
-      next.putIfAbsent(l['beforeId'].toString(), () => <String>{}).add(l['afterId'].toString());
+      next
+          .putIfAbsent(l['beforeId'].toString(), () => <String>{})
+          .add(l['afterId'].toString());
     }
     bool reaches(String from, String to) {
       final seen = <String>{};
@@ -117,6 +135,7 @@ class AcademyDomains {
       }
       return false;
     }
+
     return [
       for (final l in links)
         if (reaches(l['afterId'].toString(), l['beforeId'].toString()))
@@ -132,21 +151,33 @@ class AcademyDomains {
   /// reviewedPercent: approved or published share of live items.
   /// outcomePercent: lessons and skills that state an outcome.
   /// orphans: items whose parent id no longer exists. circularLinks: links that close a prerequisite cycle.
-  static Map<String, int> indicators(List<Map<String, dynamic>> nodes,
-      List<Map<String, dynamic>> links) {
+  static Map<String, int> indicators(
+      List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> links) {
     final live = nodes.where((n) => n['archived'] != true).toList();
     final total = live.length;
-    final reviewed = live.where((n) => n['status'] == 'approved' || n['status'] == 'published').length;
-    final teachable = live.where((n) => n['type'] == 'lesson' || n['type'] == 'skill').toList();
-    final withOutcome = teachable.where((n) => (n['outcome']?.toString().trim() ?? '').isNotEmpty).length;
+    final reviewed = live
+        .where((n) => n['status'] == 'approved' || n['status'] == 'published')
+        .length;
+    final teachable = live
+        .where((n) => n['type'] == 'lesson' || n['type'] == 'skill')
+        .toList();
+    final withOutcome = teachable
+        .where((n) => (n['outcome']?.toString().trim() ?? '').isNotEmpty)
+        .length;
     final ids = {for (final n in nodes) n['id'].toString()};
-    final orphans = nodes.where((n) => n['parentId'] != null && !ids.contains(n['parentId'].toString())).length;
+    final orphans = nodes
+        .where((n) =>
+            n['parentId'] != null && !ids.contains(n['parentId'].toString()))
+        .length;
     final circular = sources('circularLinks', nodes, links).length;
     return {
       'total': total,
       'reviewedPercent': total == 0 ? 0 : reviewed * 100 ~/ total,
-      'outcomePercent': teachable.isEmpty ? 0 : withOutcome * 100 ~/ teachable.length,
-      'publishedTracks': live.where((n) => n['type'] == 'track' && n['status'] == 'published').length,
+      'outcomePercent':
+          teachable.isEmpty ? 0 : withOutcome * 100 ~/ teachable.length,
+      'publishedTracks': live
+          .where((n) => n['type'] == 'track' && n['status'] == 'published')
+          .length,
       'orphans': orphans,
       'circularLinks': circular,
     };
@@ -155,7 +186,8 @@ class AcademyDomains {
   /// Merges a group into its first id. Children move to the kept node, links are
   /// redirected and de-duplicated, translations fill gaps, and the others are archived.
   /// Returns the new nodes and links; throws if the result is not valid.
-  static ({List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> links}) mergeGroup({
+  static ({List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> links})
+      mergeGroup({
     required List<Map<String, dynamic>> nodes,
     required List<Map<String, dynamic>> links,
     required List<String> group,
@@ -164,10 +196,13 @@ class AcademyDomains {
     if (group.length < 2) throw const FormatException('لا يوجد ما يُدمج');
     final byId = {for (final n in nodes) n['id'].toString(): n};
     final members = [for (final id in group) byId[id]];
-    if (members.any((m) => m == null)) throw const FormatException('عنصر غير موجود للدمج');
+    if (members.any((m) => m == null))
+      throw const FormatException('عنصر غير موجود للدمج');
     final keep = members.first!;
-    if (members.any((m) => m!['type'] != keep['type'] || m['parentId'] != keep['parentId'])) {
-      throw const FormatException('لا يُدمج إلا عناصر من النوع نفسه تحت الأب نفسه');
+    if (members.any((m) =>
+        m!['type'] != keep['type'] || m['parentId'] != keep['parentId'])) {
+      throw const FormatException(
+          'لا يُدمج إلا عناصر من النوع نفسه تحت الأب نفسه');
     }
     final dropped = group.skip(1).toSet();
     final time = (now ?? DateTime.now()).toUtc().toIso8601String();
@@ -196,8 +231,10 @@ class AcademyDomains {
     final seen = <String>{};
     final nextLinks = <Map<String, dynamic>>[];
     for (final link in links) {
-      final before = dropped.contains(link['beforeId']) ? keep['id'] : link['beforeId'];
-      final after = dropped.contains(link['afterId']) ? keep['id'] : link['afterId'];
+      final before =
+          dropped.contains(link['beforeId']) ? keep['id'] : link['beforeId'];
+      final after =
+          dropped.contains(link['afterId']) ? keep['id'] : link['afterId'];
       if (before == after || !seen.add('$before::$after')) continue;
       nextLinks.add({...link, 'beforeId': before, 'afterId': after});
     }

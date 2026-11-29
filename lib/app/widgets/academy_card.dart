@@ -31,15 +31,15 @@ class AcademyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-    color: color,
-    shadowColor: shadowColor,
-    surfaceTintColor: surfaceTintColor,
-    elevation: elevation,
-    shape: shape,
-    borderOnForeground: borderOnForeground,
-    margin: margin,
-    clipBehavior: clipBehavior,
-    semanticContainer: semanticContainer,
-    child: child,
-  );
+        color: color,
+        shadowColor: shadowColor,
+        surfaceTintColor: surfaceTintColor,
+        elevation: elevation,
+        shape: shape,
+        borderOnForeground: borderOnForeground,
+        margin: margin,
+        clipBehavior: clipBehavior,
+        semanticContainer: semanticContainer,
+        child: child,
+      );
 }

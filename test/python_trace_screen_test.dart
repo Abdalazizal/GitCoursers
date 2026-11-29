@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/features/labs/python_trace_screen.dart';
 
 void main() {
-  testWidgets('running a short program shows steps, memory and the final output', (tester) async {
+  testWidgets(
+      'running a short program shows steps, memory and the final output',
+      (tester) async {
     await tester.binding.setSurfaceSize(const Size(900, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(const MaterialApp(

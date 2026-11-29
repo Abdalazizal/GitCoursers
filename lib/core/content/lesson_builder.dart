@@ -16,8 +16,12 @@ class LessonBuilder {
     out.writeln('- ربط المعرفة بأمثلة من الواقع.\n');
     out.writeln('## المحتوى الأصلي المنظم');
     for (final part in parts) {
-      if (part.length < 85 && !part.contains('\n') &&
-          (part.startsWith('الفصل') || part.startsWith('الوحدة') || part.startsWith('درس ') || part.endsWith(':'))) {
+      if (part.length < 85 &&
+          !part.contains('\n') &&
+          (part.startsWith('الفصل') ||
+              part.startsWith('الوحدة') ||
+              part.startsWith('درس ') ||
+              part.endsWith(':'))) {
         out.writeln('\n### $part\n');
       } else {
         out.writeln('\n$part\n');
@@ -29,7 +33,8 @@ class LessonBuilder {
     out.writeln('1. ما الفكرة الأساسية في الدرس؟');
     out.writeln('2. كيف تطبق ما تعلمته في موقف عملي؟');
     out.writeln('3. ما النقاط التي تحتاج إلى مراجعة؟');
-    out.writeln('\n> ملاحظة: النص الأصلي لم يُصحَّح علمياً أو يُلخَّص باستخدام نموذج ذكاء اصطناعي.');
+    out.writeln(
+        '\n> ملاحظة: النص الأصلي لم يُصحَّح علمياً أو يُلخَّص باستخدام نموذج ذكاء اصطناعي.');
     return out.toString();
   }
 }

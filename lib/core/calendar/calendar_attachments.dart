@@ -26,9 +26,10 @@ class CalendarAttachments {
   }
 
   /// A missing/deleted library file is reported to the user, not recreated.
-  static List<String> missingIds(Map<String, dynamic> event,
-      List<Map<String, dynamic>> library) {
-    final available = library.map((row) => row['id']).whereType<String>().toSet();
+  static List<String> missingIds(
+      Map<String, dynamic> event, List<Map<String, dynamic>> library) {
+    final available =
+        library.map((row) => row['id']).whereType<String>().toSet();
     return linked(event).where((id) => !available.contains(id)).toList();
   }
 }

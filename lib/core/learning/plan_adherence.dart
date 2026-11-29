@@ -4,7 +4,8 @@ import 'study_duration.dart';
 /// Local, deterministic study-plan metrics. A completed task is credited on its
 /// scheduled day because the current schema does not record actual completion time.
 class PlanAdherence {
-  static Map<String, int> calculate(List<Map<String, dynamic>> plan, {DateTime? today}) {
+  static Map<String, int> calculate(List<Map<String, dynamic>> plan,
+      {DateTime? today}) {
     final issues = StudyPlan.validate(plan);
     if (issues.isNotEmpty) throw FormatException(issues.first);
     final now = today ?? DateTime.now();
@@ -19,12 +20,22 @@ class PlanAdherence {
       final minutes = StudyDuration.roundedMinutes(seconds);
       plannedMinutes += minutes;
       plannedSeconds += seconds;
-      if (done) { completedMinutes += minutes; completedSeconds += seconds; } else { remainingMinutes += minutes; remainingSeconds += seconds; }
+      if (done) {
+        completedMinutes += minutes;
+        completedSeconds += seconds;
+      } else {
+        remainingMinutes += minutes;
+        remainingSeconds += seconds;
+      }
       if (!scheduled.isAfter(day)) {
         due++;
-        if (done) { dueDone++; }
+        if (done) {
+          dueDone++;
+        }
         if (!done && scheduled.isBefore(day)) overdue++;
-      } else if (!done) { upcoming++; }
+      } else if (!done) {
+        upcoming++;
+      }
     }
     return {
       'total': plan.length,
@@ -40,7 +51,9 @@ class PlanAdherence {
       'completedSeconds': completedSeconds,
       'remainingSeconds': remainingSeconds,
       'adherencePercent': due == 0 ? 0 : (100 * dueDone ~/ due),
-      'completionPercent': plan.isEmpty ? 0 : (100 * plan.where((t) => t['done'] == true).length ~/ plan.length),
+      'completionPercent': plan.isEmpty
+          ? 0
+          : (100 * plan.where((t) => t['done'] == true).length ~/ plan.length),
     };
   }
 }

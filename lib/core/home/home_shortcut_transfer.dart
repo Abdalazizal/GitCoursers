@@ -7,10 +7,14 @@ class HomeShortcutTransfer {
   static const version = 1;
   static const maxBytes = 65536;
 
-  static String export({required Object? shortcuts, required Object? styles,
-      required Object? profiles, required Set<String> known}) =>
+  static String export(
+          {required Object? shortcuts,
+          required Object? styles,
+          required Object? profiles,
+          required Set<String> known}) =>
       const JsonEncoder.withIndent('  ').convert({
-        'format': 'smart_horizons_shortcuts', 'version': version,
+        'format': 'smart_horizons_shortcuts',
+        'version': version,
         'shortcuts': HomeShortcutProfiles.cleanIds(shortcuts, known),
         'styles': HomeShortcutStyles.normalize(styles, known),
         'profiles': HomeShortcutProfiles.normalize(profiles, known),
@@ -21,18 +25,24 @@ class HomeShortcutTransfer {
       throw const FormatException('ملف الاختصارات أكبر من الحجم المسموح');
     }
     Object? decoded;
-    try { decoded = jsonDecode(source); } on FormatException {
+    try {
+      decoded = jsonDecode(source);
+    } on FormatException {
       throw const FormatException('بيانات JSON غير صحيحة');
     }
-    if (decoded is! Map || decoded['format'] != 'smart_horizons_shortcuts' ||
-        decoded['version'] != version || decoded['shortcuts'] is! List ||
-        decoded['styles'] is! Map || decoded['profiles'] is! Map) {
+    if (decoded is! Map ||
+        decoded['format'] != 'smart_horizons_shortcuts' ||
+        decoded['version'] != version ||
+        decoded['shortcuts'] is! List ||
+        decoded['styles'] is! Map ||
+        decoded['profiles'] is! Map) {
       throw const FormatException('صيغة الاختصارات غير مدعومة');
     }
     return {
       'shortcuts': HomeShortcutProfiles.cleanIds(decoded['shortcuts'], known),
       'shortcutStyles': HomeShortcutStyles.normalize(decoded['styles'], known),
-      'shortcutProfiles': HomeShortcutProfiles.normalize(decoded['profiles'], known),
+      'shortcutProfiles':
+          HomeShortcutProfiles.normalize(decoded['profiles'], known),
     };
   }
 }

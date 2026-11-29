@@ -9,7 +9,8 @@ class SpacedReview {
     return 'text:${question['field0'] ?? ''}|${question['field1'] ?? ''}|${question['field2'] ?? ''}';
   }
 
-  static DateTime? parseDate(dynamic value) => DateTime.tryParse(value?.toString() ?? '');
+  static DateTime? parseDate(dynamic value) =>
+      DateTime.tryParse(value?.toString() ?? '');
 
   static bool isDue(Map<String, dynamic>? state, DateTime now) {
     if (state == null) return true;
@@ -25,19 +26,35 @@ class SpacedReview {
     required DateTime now,
     double intervalMultiplier = 1,
   }) {
-    if (questionId.trim().isEmpty || rating < 0 || rating > 2 ||
-        !intervalMultiplier.isFinite || intervalMultiplier < .5 || intervalMultiplier > 2) {
+    if (questionId.trim().isEmpty ||
+        rating < 0 ||
+        rating > 2 ||
+        !intervalMultiplier.isFinite ||
+        intervalMultiplier < .5 ||
+        intervalMultiplier > 2) {
       throw ArgumentError('Invalid question identifier or rating');
     }
     final previousStreak = (previous?['streak'] as num?)?.toInt() ?? 0;
-    final streak = rating == 0 ? 0 : rating == 1 ? 1 : previousStreak + 1;
+    final streak = rating == 0
+        ? 0
+        : rating == 1
+            ? 1
+            : previousStreak + 1;
     const intervals = [1, 3, 7, 14, 30, 60];
-    final baseDays = rating == 0 ? 1 : rating == 1 ? 2 :
-        intervals[(streak - 1).clamp(0, intervals.length - 1)];
+    final baseDays = rating == 0
+        ? 1
+        : rating == 1
+            ? 2
+            : intervals[(streak - 1).clamp(0, intervals.length - 1)];
     // Explicit reset remains tomorrow, irrespective of study intensity.
     final proposedDays = (baseDays * intervalMultiplier).round();
-    final days = rating == 0 ? 1 :
-        proposedDays < 1 ? 1 : proposedDays > 120 ? 120 : proposedDays;
+    final days = rating == 0
+        ? 1
+        : proposedDays < 1
+            ? 1
+            : proposedDays > 120
+                ? 120
+                : proposedDays;
     return {
       'id': questionId,
       'streak': streak,
@@ -61,8 +78,13 @@ class SpacedReview {
     return questions.where((q) => isDue(byId[questionKey(q)], now)).toList();
   }
 
-  static Map<String, int> progress(List<Map<String, dynamic>> states, DateTime now) {
+  static Map<String, int> progress(
+      List<Map<String, dynamic>> states, DateTime now) {
     final due = states.where((s) => isDue(s, now)).length;
-    return {'reviewed': states.length, 'due': due, 'scheduled': states.length - due};
+    return {
+      'reviewed': states.length,
+      'due': due,
+      'scheduled': states.length - due
+    };
   }
 }

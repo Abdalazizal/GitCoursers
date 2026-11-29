@@ -31,8 +31,8 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(900, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final store = await openStore(tester);
-    await tester.pumpWidget(MaterialApp(
-        home: KnowledgeStudioScreen(store: store, initialTab: 4)));
+    await tester.pumpWidget(
+        MaterialApp(home: KnowledgeStudioScreen(store: store, initialTab: 4)));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('لا توجد وسوم بعد'), findsOneWidget);
@@ -43,17 +43,31 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(900, 3000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final store = await openStore(tester);
-    final a = KnowledgeStudio.create(id: 'n1', title: 'أ', markdown: 'x',
-        sourceRef: 'مصدر', folder: 'علوم', tags: ['فيزياء', 'علوم'], now: at);
-    final b = KnowledgeStudio.create(id: 'n2', title: 'ب', markdown: 'y',
-        sourceRef: 'مصدر', folder: 'علوم', tags: ['فيزياء'], now: at);
-    await tester.runAsync(() => store.writeRecords(KnowledgeStudio.key, [a, b]));
+    final a = KnowledgeStudio.create(
+        id: 'n1',
+        title: 'أ',
+        markdown: 'x',
+        sourceRef: 'مصدر',
+        folder: 'علوم',
+        tags: ['فيزياء', 'علوم'],
+        now: at);
+    final b = KnowledgeStudio.create(
+        id: 'n2',
+        title: 'ب',
+        markdown: 'y',
+        sourceRef: 'مصدر',
+        folder: 'علوم',
+        tags: ['فيزياء'],
+        now: at);
+    await tester
+        .runAsync(() => store.writeRecords(KnowledgeStudio.key, [a, b]));
 
-    await tester.pumpWidget(MaterialApp(
-        home: KnowledgeStudioScreen(store: store, initialTab: 4)));
+    await tester.pumpWidget(
+        MaterialApp(home: KnowledgeStudioScreen(store: store, initialTab: 4)));
     await tester.pumpAndSettle();
 
-    expect(find.text('الوسوم: 2. اضغط وسمًا لتصفية الملخصات به.'), findsOneWidget);
+    expect(
+        find.text('الوسوم: 2. اضغط وسمًا لتصفية الملخصات به.'), findsOneWidget);
     expect(find.text('فيزياء (2)'), findsOneWidget);
     expect(find.text('علوم (1)'), findsOneWidget);
     expect(find.byIcon(Icons.check), findsNothing);

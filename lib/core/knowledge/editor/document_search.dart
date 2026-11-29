@@ -14,8 +14,9 @@ class DocumentSearch {
   }
 
   /// Replace exactly one of the current literal matches; reject a stale offset.
-  static String replaceAt(String source, String query, String replacement,
-      int offset, {required int limit}) {
+  static String replaceAt(
+      String source, String query, String replacement, int offset,
+      {required int limit}) {
     if (query.isEmpty || !offsets(source, query).contains(offset)) {
       throw const FormatException('موضع البحث غير صالح');
     }

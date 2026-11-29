@@ -13,14 +13,18 @@ class StudentDashboardIntegrity {
     required List<Map<String, dynamic>> tasks,
     required DateTime now,
   }) {
-    final goalIds = goals.where((g) => g['id'] is String).map((g) => g['id']).toSet();
-    final taskIds = tasks.where((t) => t['id'] is String).map((t) => t['id']).toSet();
+    final goalIds =
+        goals.where((g) => g['id'] is String).map((g) => g['id']).toSet();
+    final taskIds =
+        tasks.where((t) => t['id'] is String).map((t) => t['id']).toSet();
     var brokenLinks = 0;
     var stepsDone = 0;
     var stepsTotal = 0;
     for (final journey in journeys) {
-      if (journey['goalId'] != null && !goalIds.contains(journey['goalId'])) brokenLinks++;
-      if (journey['planTaskId'] != null && !taskIds.contains(journey['planTaskId'])) brokenLinks++;
+      if (journey['goalId'] != null && !goalIds.contains(journey['goalId']))
+        brokenLinks++;
+      if (journey['planTaskId'] != null &&
+          !taskIds.contains(journey['planTaskId'])) brokenLinks++;
       final steps = journey['steps'];
       if (steps is List) {
         for (final step in steps) {
@@ -34,7 +38,9 @@ class StudentDashboardIntegrity {
     var upcoming = 0;
     var overdue = 0;
     for (final session in sessions) {
-      if (!StudyPlanner.validSession(session) || session['done'] == true || session['cancelled'] == true) continue;
+      if (!StudyPlanner.validSession(session) ||
+          session['done'] == true ||
+          session['cancelled'] == true) continue;
       final start = StudyPlanner.parseTime(session['startsAt'])!;
       if (start.isBefore(now)) {
         overdue++;
@@ -45,7 +51,9 @@ class StudentDashboardIntegrity {
     var focusSeconds = 0;
     for (final record in focus) {
       final seconds = record['seconds'];
-      if (seconds is int && seconds > 0 && seconds <= 86400 &&
+      if (seconds is int &&
+          seconds > 0 &&
+          seconds <= 86400 &&
           DateTime.tryParse(record['endedAt']?.toString() ?? '') != null) {
         focusSeconds += seconds;
       }
@@ -62,7 +70,8 @@ class StudentDashboardIntegrity {
       'invalidGoals': HomeGoals.validate(goals).length,
       'invalidJourneys': HomeJourney.validate(journeys).length,
       'invalidFocus': HomeFocus.validateHistory(focus).length,
-      'invalidSessions': sessions.where((s) => !StudyPlanner.validSession(s)).length,
+      'invalidSessions':
+          sessions.where((s) => !StudyPlanner.validSession(s)).length,
     };
   }
 }

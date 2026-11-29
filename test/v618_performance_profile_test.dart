@@ -4,9 +4,12 @@ import 'package:smart_horizons_academy/app/widgets/performance_diagnostics_scree
 
 void main() {
   test('performance tiers preserve conservative defaults', () {
-    expect(PerformanceProfileDetails.fromStored(null), PerformanceProfile.smooth);
-    expect(PerformanceProfileDetails.fromStored('invalid'), PerformanceProfile.smooth);
-    expect(PerformanceProfileDetails.fromStored('showcase'), PerformanceProfile.showcase);
+    expect(
+        PerformanceProfileDetails.fromStored(null), PerformanceProfile.smooth);
+    expect(PerformanceProfileDetails.fromStored('invalid'),
+        PerformanceProfile.smooth);
+    expect(PerformanceProfileDetails.fromStored('showcase'),
+        PerformanceProfile.showcase);
     expect(PerformanceProfile.smooth.animateEntrance, isFalse);
     expect(PerformanceProfile.smooth.usePanelGradient, isFalse);
     expect(PerformanceProfile.showcase.useLargeShadows, isTrue);

@@ -13,12 +13,17 @@ class ReviewPolicy {
   }
 
   static List<String> validate(List<Map<String, dynamic>> records) {
-    if (records.length > 1) return ['يجب أن تحتوي سياسة المراجعة على سجل واحد فقط'];
+    if (records.length > 1)
+      return ['يجب أن تحتوي سياسة المراجعة على سجل واحد فقط'];
     if (records.isEmpty) return [];
     final item = records.single;
     final value = item['multiplier'];
-    if (item['id'] != id || value is! num || !value.isFinite ||
-        value < .5 || value > 2 || item['updatedAt'] is! String ||
+    if (item['id'] != id ||
+        value is! num ||
+        !value.isFinite ||
+        value < .5 ||
+        value > 2 ||
+        item['updatedAt'] is! String ||
         DateTime.tryParse(item['updatedAt'] as String) == null) {
       return ['سياسة التكرار المتباعد غير صالحة'];
     }
@@ -30,7 +35,8 @@ class ReviewPolicy {
       throw ArgumentError('المعامل يجب أن يكون بين 0.5 و 2');
     }
     return {
-      'id': id, 'multiplier': multiplier,
+      'id': id,
+      'multiplier': multiplier,
       'updatedAt': now.toUtc().toIso8601String(),
     };
   }

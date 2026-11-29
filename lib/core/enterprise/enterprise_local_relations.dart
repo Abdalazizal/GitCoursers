@@ -27,9 +27,11 @@ class EnterpriseLocalRelations {
     for (final record in rows) {
       if (record['archivedAt'] != null || record['values'] is! Map) continue;
       final naturalKey = fieldKey == 'class_id' ? 'cohort_id' : fieldKey;
-      final value = (record['values'] as Map)[naturalKey]?.toString().trim() ?? '';
+      final value =
+          (record['values'] as Map)[naturalKey]?.toString().trim() ?? '';
       if (value.isNotEmpty) {
-        output.add({'value': value, 'title': record['title']?.toString() ?? value});
+        output.add(
+            {'value': value, 'title': record['title']?.toString() ?? value});
       }
     }
     return output;
@@ -46,12 +48,14 @@ class EnterpriseLocalRelations {
       if (target == null || field.value.trim().isEmpty) continue;
       try {
         final allowed = options(store, moduleId, field.key)
-            .map((row) => row['value']).toSet();
+            .map((row) => row['value'])
+            .toSet();
         if (!allowed.contains(field.value.trim())) {
           issues.add('المرجع ${field.key} غير موجود في السجل المحلي المرتبط');
         }
       } catch (_) {
-        issues.add('تعذّر التحقق من مرجع ${field.key}: أصل البيانات غير قابل للقراءة');
+        issues.add(
+            'تعذّر التحقق من مرجع ${field.key}: أصل البيانات غير قابل للقراءة');
       }
     }
     return issues;

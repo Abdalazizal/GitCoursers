@@ -30,23 +30,29 @@ abstract final class AcademyCourseCloud {
     var total = 0;
     for (var index = 0; index < lines.length; index++) {
       final parts = lines[index].split('|').map((v) => v.trim()).toList();
-      if (parts.length != 4 || !_id.hasMatch(parts[0]) ||
-          !seen.add(parts[0]) || parts[1].isEmpty ||
-          parts[1].length > 160 || parts[2].isEmpty ||
+      if (parts.length != 4 ||
+          !_id.hasMatch(parts[0]) ||
+          !seen.add(parts[0]) ||
+          parts[1].isEmpty ||
+          parts[1].length > 160 ||
+          parts[2].isEmpty ||
           parts[2].length > 300) {
         throw FormatException('راجع تنسيق وبيانات الوحدة ${index + 1}');
       }
       final seconds = int.tryParse(parts[3]);
       if (seconds == null || seconds < 1 || seconds > 86400) {
-        throw FormatException('مدة الوحدة ${index + 1} يجب أن تكون من 1 إلى 86400 ثانية');
+        throw FormatException(
+            'مدة الوحدة ${index + 1} يجب أن تكون من 1 إلى 86400 ثانية');
       }
       total += seconds;
       if (total > 864000) {
         throw const FormatException('إجمالي الدورة يتجاوز 864000 ثانية');
       }
       result.add({
-        'id': parts[0], 'title': parts[1],
-        'outcome': parts[2], 'durationSeconds': seconds,
+        'id': parts[0],
+        'title': parts[1],
+        'outcome': parts[2],
+        'durationSeconds': seconds,
       });
     }
     return result;
@@ -54,16 +60,20 @@ abstract final class AcademyCourseCloud {
 
   static String outlineText(Object? source) {
     if (source is! List) return '';
-    return source.whereType<Map>().map((item) =>
-      '${item['id'] ?? ''} | ${item['title'] ?? ''} | '
-      '${item['outcome'] ?? ''} | ${item['durationSeconds'] ?? ''}').join('\n');
+    return source
+        .whereType<Map>()
+        .map((item) => '${item['id'] ?? ''} | ${item['title'] ?? ''} | '
+            '${item['outcome'] ?? ''} | ${item['durationSeconds'] ?? ''}')
+        .join('\n');
   }
 
   /// Fail closed on malformed or cross-program published records.
-  static Map<String, dynamic>? publishedCourse(
-      Object? raw, {required String programId, String? institutionId}) {
-    if (raw is! Map || raw['type'] != 'course' ||
-        raw['status'] != 'published' || raw['parentId'] != programId ||
+  static Map<String, dynamic>? publishedCourse(Object? raw,
+      {required String programId, String? institutionId}) {
+    if (raw is! Map ||
+        raw['type'] != 'course' ||
+        raw['status'] != 'published' ||
+        raw['parentId'] != programId ||
         (institutionId != null && raw['institutionId'] != institutionId)) {
       return null;
     }
@@ -77,18 +87,36 @@ abstract final class AcademyCourseCloud {
     final instructors = raw['instructors'];
     final outline = raw['outline'];
     final seconds = raw['plannedSeconds'];
-    if (id is! String || !_id.hasMatch(id) ||
-        title is! String || title.trim().isEmpty || title.length > 180 ||
-        code is! String || !_code.hasMatch(code) ||
-        !levels.containsKey(level) || !deliveryModes.containsKey(mode) ||
-        percent is! int || percent < 1 || percent > 100 ||
-        outcomes is! List || outcomes.isEmpty || outcomes.length > 12 ||
-        outcomes.any((v) => v is! String || v.trim().isEmpty || v.length > 300) ||
-        instructors is! List || instructors.isEmpty || instructors.length > 10 ||
-        instructors.any((v) => v is! String || v.trim().isEmpty || v.length > 80) ||
-        instructors.map((v) => (v as String).trim()).toSet().length != instructors.length ||
-        outline is! List || outline.isEmpty || outline.length > 100 ||
-        seconds is! int || seconds < 1 || seconds > 864000) {
+    if (id is! String ||
+        !_id.hasMatch(id) ||
+        title is! String ||
+        title.trim().isEmpty ||
+        title.length > 180 ||
+        code is! String ||
+        !_code.hasMatch(code) ||
+        !levels.containsKey(level) ||
+        !deliveryModes.containsKey(mode) ||
+        percent is! int ||
+        percent < 1 ||
+        percent > 100 ||
+        outcomes is! List ||
+        outcomes.isEmpty ||
+        outcomes.length > 12 ||
+        outcomes
+            .any((v) => v is! String || v.trim().isEmpty || v.length > 300) ||
+        instructors is! List ||
+        instructors.isEmpty ||
+        instructors.length > 10 ||
+        instructors
+            .any((v) => v is! String || v.trim().isEmpty || v.length > 80) ||
+        instructors.map((v) => (v as String).trim()).toSet().length !=
+            instructors.length ||
+        outline is! List ||
+        outline.isEmpty ||
+        outline.length > 100 ||
+        seconds is! int ||
+        seconds < 1 ||
+        seconds > 864000) {
       return null;
     }
     final units = <Map<String, dynamic>>[];
@@ -100,27 +128,44 @@ abstract final class AcademyCourseCloud {
       final unitTitle = item['title'];
       final outcome = item['outcome'];
       final duration = item['durationSeconds'];
-      if (unitId is! String || !_id.hasMatch(unitId) || !seen.add(unitId) ||
-          unitTitle is! String || unitTitle.trim().isEmpty || unitTitle.length > 160 ||
-          outcome is! String || outcome.trim().isEmpty || outcome.length > 300 ||
-          duration is! int || duration < 1 || duration > 86400) {
+      if (unitId is! String ||
+          !_id.hasMatch(unitId) ||
+          !seen.add(unitId) ||
+          unitTitle is! String ||
+          unitTitle.trim().isEmpty ||
+          unitTitle.length > 160 ||
+          outcome is! String ||
+          outcome.trim().isEmpty ||
+          outcome.length > 300 ||
+          duration is! int ||
+          duration < 1 ||
+          duration > 86400) {
         return null;
       }
       sum += duration;
-      units.add({'id': unitId, 'title': unitTitle,
-        'outcome': outcome, 'durationSeconds': duration});
+      units.add({
+        'id': unitId,
+        'title': unitTitle,
+        'outcome': outcome,
+        'durationSeconds': duration
+      });
     }
     if (sum != seconds) return null;
     final description = raw['description'];
     final requirements = raw['entryRequirements'];
     return {
-      'id': id, 'title': title, 'code': code,
+      'id': id,
+      'title': title,
+      'code': code,
       'description': description is String ? description : '',
       'requirements': requirements is String ? requirements : '',
-      'level': level, 'mode': mode, 'completionPercent': percent,
+      'level': level,
+      'mode': mode,
+      'completionPercent': percent,
       'outcomes': List<String>.from(outcomes),
       'instructors': List<String>.from(instructors),
-      'outline': units, 'seconds': seconds,
+      'outline': units,
+      'seconds': seconds,
     };
   }
 

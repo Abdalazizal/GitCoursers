@@ -13,16 +13,21 @@ class WorkspaceBackupCodec {
   // V3.20–V3.56 wrote these two singleton preferences without record IDs.
   // Import them with a deterministic ID so cloud conflict review can work.
   static const legacyIdlessSettings = <String>{
-    'stage3_planner_settings', 'stage3_dashboard_settings',
+    'stage3_planner_settings',
+    'stage3_dashboard_settings',
   };
 
   static String encode(Map<String, List<Map<String, dynamic>>> collections,
-      {DateTime? exportedAt}) => jsonEncode({
-    'schemaVersion': schemaVersion,
-    'exportedAt': (exportedAt ?? DateTime.now()).toIso8601String(),
-    'collections': {for (final entry in collections.entries)
-      entry.key: DurationMigration.normalizeForStorage(entry.key, entry.value)},
-  });
+          {DateTime? exportedAt}) =>
+      jsonEncode({
+        'schemaVersion': schemaVersion,
+        'exportedAt': (exportedAt ?? DateTime.now()).toIso8601String(),
+        'collections': {
+          for (final entry in collections.entries)
+            entry.key:
+                DurationMigration.normalizeForStorage(entry.key, entry.value)
+        },
+      });
 
   static Map<String, List<Map<String, dynamic>>> decode(
       String source, Iterable<String> knownKeys) {
@@ -35,7 +40,8 @@ class WorkspaceBackupCodec {
     final raw = decoded['collections'] as Map;
     final result = <String, List<Map<String, dynamic>>>{};
     for (final key in knownKeys) {
-      if (!raw.containsKey(key)) continue; // Keep current records for missing keys.
+      if (!raw.containsKey(key))
+        continue; // Keep current records for missing keys.
       final items = raw[key];
       if (items is! List || items.length > maxRecordsPerCollection) {
         throw FormatException('بيانات القسم غير صالحة: $key');
@@ -74,10 +80,12 @@ class WorkspaceBackupCodec {
         result.containsKey(ProjectTracker.tasksKey)) {
       if (!result.containsKey(ProjectTracker.projectsKey) ||
           !result.containsKey(ProjectTracker.tasksKey)) {
-        throw const FormatException('نسخة المشاريع ناقصة؛ يلزم المشاريع والمهام معاً');
+        throw const FormatException(
+            'نسخة المشاريع ناقصة؛ يلزم المشاريع والمهام معاً');
       }
       final issues = ProjectTracker.validateAll(
-        result[ProjectTracker.projectsKey]!, result[ProjectTracker.tasksKey]!);
+          result[ProjectTracker.projectsKey]!,
+          result[ProjectTracker.tasksKey]!);
       if (issues.isNotEmpty) throw FormatException(issues.first);
     }
     // Library annotations must be restored with their parent items.
@@ -86,10 +94,12 @@ class WorkspaceBackupCodec {
         result.containsKey(LibraryCatalog.annotationsKey)) {
       if (!result.containsKey(LibraryCatalog.itemsKey) ||
           !result.containsKey(LibraryCatalog.annotationsKey)) {
-        throw const FormatException('نسخة المكتبة ناقصة؛ يلزم المواد والملاحظات معاً');
+        throw const FormatException(
+            'نسخة المكتبة ناقصة؛ يلزم المواد والملاحظات معاً');
       }
       final issues = LibraryCatalog.validateAll(
-        result[LibraryCatalog.itemsKey]!, result[LibraryCatalog.annotationsKey]!);
+          result[LibraryCatalog.itemsKey]!,
+          result[LibraryCatalog.annotationsKey]!);
       if (issues.isNotEmpty) throw FormatException(issues.first);
     }
     // Cross-collection validation: the reference graph is only meaningful
@@ -98,11 +108,12 @@ class WorkspaceBackupCodec {
         result.containsKey(AcademyCurriculum.linksKey)) {
       if (!result.containsKey(AcademyCurriculum.nodesKey) ||
           !result.containsKey(AcademyCurriculum.linksKey)) {
-        throw const FormatException('نسخة المنهج ناقصة؛ يلزم العناصر والروابط معاً');
+        throw const FormatException(
+            'نسخة المنهج ناقصة؛ يلزم العناصر والروابط معاً');
       }
       final problems = AcademyCurriculum.validateAll(
-        result[AcademyCurriculum.nodesKey]!,
-        result[AcademyCurriculum.linksKey]!);
+          result[AcademyCurriculum.nodesKey]!,
+          result[AcademyCurriculum.linksKey]!);
       if (problems.isNotEmpty) throw FormatException(problems.first);
     }
     return result;

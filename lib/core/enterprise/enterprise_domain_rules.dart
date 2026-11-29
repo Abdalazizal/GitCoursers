@@ -8,7 +8,8 @@ class EnterpriseDomainRules {
       final raw = values[key]?.trim() ?? '';
       if (raw.isEmpty) return;
       final number = double.tryParse(raw);
-      if (number == null || !number.isFinite ||
+      if (number == null ||
+          !number.isFinite ||
           (min != null && number < min) ||
           (max != null && number > max) ||
           (integer && number != number.roundToDouble())) {
@@ -38,7 +39,8 @@ class EnterpriseDomainRules {
         decimal('token_budget', min: 1, integer: true);
         break;
       case 'section_20_item_04':
-        decimal('score', min: 0); // Scoring scale is chosen by this module's methodology.
+        decimal('score',
+            min: 0); // Scoring scale is chosen by this module's methodology.
         break;
       case 'section_20_item_06':
         decimal('spent', min: 0);
@@ -60,7 +62,8 @@ class EnterpriseDomainRules {
             hi != null && initial != null && initial > hi) {
           issues.add('القيمة الافتراضية يجب أن تكون داخل مجال المتغير');
         }
-        if (step != null && step <= 0) issues.add('خطوة المتغير يجب أن تكون موجبة');
+        if (step != null && step <= 0)
+          issues.add('خطوة المتغير يجب أن تكون موجبة');
         break;
       case 'section_21_item_06':
         decimal('reference_value');

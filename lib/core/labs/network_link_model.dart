@@ -12,11 +12,17 @@ class NetworkLinkModel {
     required int packetBytes,
     required double processingMs,
   }) {
-    if (!bandwidthMbps.isFinite || bandwidthMbps < minBandwidthMbps ||
-        bandwidthMbps > maxBandwidthMbps || !distanceKm.isFinite ||
-        distanceKm < 0 || distanceKm > 40000 ||
-        packetBytes < 64 || packetBytes > 65535 ||
-        !processingMs.isFinite || processingMs < 0 || processingMs > 1000) {
+    if (!bandwidthMbps.isFinite ||
+        bandwidthMbps < minBandwidthMbps ||
+        bandwidthMbps > maxBandwidthMbps ||
+        !distanceKm.isFinite ||
+        distanceKm < 0 ||
+        distanceKm > 40000 ||
+        packetBytes < 64 ||
+        packetBytes > 65535 ||
+        !processingMs.isFinite ||
+        processingMs < 0 ||
+        processingMs > 1000) {
       throw ArgumentError('قيم الوصلة خارج المدى التعليمي المسموح');
     }
     final transmissionMs = 8 * packetBytes / (bandwidthMbps * 1000);
@@ -28,9 +34,12 @@ class NetworkLinkModel {
     );
   }
 }
+
 class NetworkLinkMetrics {
-  const NetworkLinkMetrics({required this.transmissionMs,
-    required this.propagationMs, required this.processingMs});
+  const NetworkLinkMetrics(
+      {required this.transmissionMs,
+      required this.propagationMs,
+      required this.processingMs});
   final double transmissionMs;
   final double propagationMs;
   final double processingMs;

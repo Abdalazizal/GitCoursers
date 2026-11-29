@@ -6,7 +6,8 @@
 /// لا يدعم: الدوال، والقوائم، والقواميس، والاستيراد، والكلاسات، والتعليقات في آخر السطر.
 /// كل جملة منفّذة تُسجَّل مع لقطة للمتغيرات والمخرجات حتى تلك اللحظة.
 class PyTraceStep {
-  const PyTraceStep({required this.line, required this.vars, required this.output});
+  const PyTraceStep(
+      {required this.line, required this.vars, required this.output});
 
   /// رقم السطر الذي نُفّذ أو قُيّم.
   final int line;
@@ -19,7 +20,8 @@ class PyTraceStep {
 }
 
 class PyTraceResult {
-  const PyTraceResult({required this.steps, required this.output, this.error, this.errorLine});
+  const PyTraceResult(
+      {required this.steps, required this.output, this.error, this.errorLine});
 
   final List<PyTraceStep> steps;
   final String output;
@@ -95,7 +97,8 @@ int _floorDiv(int a, int b, int line) {
 
 (int, int) _ints(Object a, Object b, String op, int line) {
   if (a is int && b is int) return (a, b);
-  throw _PyError(line, 'العملية $op تحتاج عددين صحيحين، ووصلنا إلى ${_typeName(a)} و${_typeName(b)}');
+  throw _PyError(line,
+      'العملية $op تحتاج عددين صحيحين، ووصلنا إلى ${_typeName(a)} و${_typeName(b)}');
 }
 
 int _cmp(Object a, Object b, int line) {
@@ -287,7 +290,8 @@ class _ExParser {
 
   bool get atEnd => _i >= _t.length;
 
-  bool _isOp(Set<String> ops) => !atEnd && _t[_i].kind == 'op' && ops.contains(_t[_i].text);
+  bool _isOp(Set<String> ops) =>
+      !atEnd && _t[_i].kind == 'op' && ops.contains(_t[_i].text);
 
   _Ex parseCompare() {
     var left = parseAdd();
@@ -360,11 +364,13 @@ _Ex _expr(String src, int line) {
 /// Explains why a line is outside the supported subset.
 String _unsupportedMessage(String t) {
   if (t.startsWith('def ')) return 'الدوال (def) غير مدعومة في هذا التتبّع';
-  if (t.startsWith('class ')) return 'الكلاسات (class) غير مدعومة في هذا التتبّع';
+  if (t.startsWith('class '))
+    return 'الكلاسات (class) غير مدعومة في هذا التتبّع';
   if (t.startsWith('import ') || t.startsWith('from ')) {
     return 'الاستيراد غير مدعوم في هذا التتبّع';
   }
-  if (t.startsWith('return ') || t == 'return') return 'الدوال غير مدعومة، فلا يوجد return';
+  if (t.startsWith('return ') || t == 'return')
+    return 'الدوال غير مدعومة، فلا يوجد return';
   return 'جملة غير مدعومة: $t';
 }
 
@@ -397,7 +403,8 @@ class _Parser {
   List<_St> parseProgram() {
     final body = _block(0);
     if (_at < _lines.length) {
-      throw _PyError(_lines[_at].no, 'جملة غير متوقعة، تأكد من المسافة البادئة أو وجود if قبل elif');
+      throw _PyError(_lines[_at].no,
+          'جملة غير متوقعة، تأكد من المسافة البادئة أو وجود if قبل elif');
     }
     return body;
   }
@@ -434,7 +441,8 @@ class _Parser {
 
     if (t.startsWith('if ') && t.endsWith(':')) {
       final branches = <_Branch>[
-        _Branch(no, _expr(t.substring(3, t.length - 1), no), _body(ln.indent, no)),
+        _Branch(
+            no, _expr(t.substring(3, t.length - 1), no), _body(ln.indent, no)),
       ];
       List<_St>? orElse;
       while (_at < _lines.length && _lines[_at].indent == ln.indent) {
@@ -458,15 +466,19 @@ class _Parser {
     }
 
     if (t.startsWith('while ') && t.endsWith(':')) {
-      return _While(no, _expr(t.substring(6, t.length - 1), no), _body(ln.indent, no));
+      return _While(
+          no, _expr(t.substring(6, t.length - 1), no), _body(ln.indent, no));
     }
 
-    final forM = RegExp(r'^for ([A-Za-z_][A-Za-z0-9_]*) in range\((.+)\):$').firstMatch(t);
+    final forM = RegExp(r'^for ([A-Za-z_][A-Za-z0-9_]*) in range\((.+)\):$')
+        .firstMatch(t);
     if (forM != null) {
-      return _For(no, forM.group(1)!, _expr(forM.group(2)!, no), _body(ln.indent, no));
+      return _For(
+          no, forM.group(1)!, _expr(forM.group(2)!, no), _body(ln.indent, no));
     }
 
-    final assignM = RegExp(r'^([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)\s*(.+)$').firstMatch(t);
+    final assignM =
+        RegExp(r'^([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)\s*(.+)$').firstMatch(t);
     if (assignM != null) {
       return _Assign(no, assignM.group(1)!, _expr(assignM.group(2)!, no));
     }
@@ -485,7 +497,8 @@ class _Runner {
 
   void _record(int line) {
     if (steps.length >= maxSteps) {
-      throw _PyError(line, 'تجاوز الحد الأقصى للخطوات ($maxSteps)، والتتبّع توقّف هنا');
+      throw _PyError(
+          line, 'تجاوز الحد الأقصى للخطوات ($maxSteps)، والتتبّع توقّف هنا');
     }
     final keys = env.keys.toList()..sort();
     steps.add(PyTraceStep(

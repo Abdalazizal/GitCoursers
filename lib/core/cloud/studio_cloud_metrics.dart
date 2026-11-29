@@ -25,8 +25,11 @@ class StudioCloudMetrics {
   static StudioCloudMetricValue? parse(Map<String, dynamic>? data,
       String source, String expectedUid, DateTime now) {
     final field = fields[source];
-    if (field == null || data == null || data['ownerUid'] != expectedUid ||
-        data['schemaVersion'] != 1 || data['updatedAt'] is! Timestamp) {
+    if (field == null ||
+        data == null ||
+        data['ownerUid'] != expectedUid ||
+        data['schemaVersion'] != 1 ||
+        data['updatedAt'] is! Timestamp) {
       return null;
     }
     final timestamp = (data['updatedAt'] as Timestamp).toDate().toUtc();
@@ -40,14 +43,19 @@ class StudioCloudMetrics {
   }
 
   Stream<StudioCloudMetricValue?> watch(String source) {
-    if (!fields.containsKey(source)) throw const FormatException('مصدر بيانات غير معتمد.');
+    if (!fields.containsKey(source))
+      throw const FormatException('مصدر بيانات غير معتمد.');
     final user = _auth.currentUser;
     if (user == null || !user.emailVerified) {
       throw StateError('يلزم حساب موثّق لقراءة المؤشرات المؤسسية.');
     }
-    return _firestore.collection('users').doc(user.uid)
-      .collection('studio_metrics').doc('current')
-      .snapshots().map((snapshot) => parse(snapshot.data(), source,
-        user.uid, DateTime.now()));
+    return _firestore
+        .collection('users')
+        .doc(user.uid)
+        .collection('studio_metrics')
+        .doc('current')
+        .snapshots()
+        .map((snapshot) =>
+            parse(snapshot.data(), source, user.uid, DateTime.now()));
   }
 }

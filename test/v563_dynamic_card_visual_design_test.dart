@@ -4,9 +4,15 @@ import 'package:smart_horizons_academy/core/home/home_dynamic_cards.dart';
 void main() {
   test('visual design channels are validated and clamped', () {
     final card = HomeDynamicCards.normalizeCard({
-      'id': 'dc_1', 'title': 'تجربة', 'body': '', 'kind': 'note',
-      'gradientEndColor': 'not-a-color', 'gradientStrength': 8,
-      'gradientAngle': -40, 'cornerRadius': 100, 'shadowStrength': -2,
+      'id': 'dc_1',
+      'title': 'تجربة',
+      'body': '',
+      'kind': 'note',
+      'gradientEndColor': 'not-a-color',
+      'gradientStrength': 8,
+      'gradientAngle': -40,
+      'cornerRadius': 100,
+      'shadowStrength': -2,
     });
     expect(card['gradientEndColor'], '#202C46');
     expect(card['gradientStrength'], 1.0);
@@ -16,9 +22,14 @@ void main() {
   });
 
   test('legacy cards preserve safe visual defaults', () {
-    final cards = HomeDynamicCards.normalize([{
-      'id': 'dc_1', 'title': 'قديمة', 'body': 'نص', 'kind': 'note',
-    }]);
+    final cards = HomeDynamicCards.normalize([
+      {
+        'id': 'dc_1',
+        'title': 'قديمة',
+        'body': 'نص',
+        'kind': 'note',
+      }
+    ]);
     expect(cards, hasLength(1));
     expect(cards.first['gradientStrength'], 0.0);
     expect(cards.first['cornerRadius'], 16.0);

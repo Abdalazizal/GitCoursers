@@ -7,8 +7,8 @@ class TerminalSimulator {
 
   /// Returns the text to display for one input line. Unknown or oversized
   /// input is refused with an explanation; nothing is executed.
-  static String run(String input, {required List<String> stepTitles,
-      required int completedSteps}) {
+  static String run(String input,
+      {required List<String> stepTitles, required int completedSteps}) {
     final line = input.trim();
     if (line.isEmpty) return '';
     if (line.length > maxInputChars) {
@@ -23,7 +23,10 @@ class TerminalSimulator {
         return 'الأوامر المتاحة: ${allowedCommands.join('، ')}. هذا محاكٍ محلي ولا ينفذ أوامر حقيقية.';
       case 'steps':
         if (stepTitles.isEmpty) return 'لا توجد خطوات تدريب مسجلة.';
-        return [for (var i = 0; i < stepTitles.length; i++) '${i + 1}. ${stepTitles[i]}'].join('\n');
+        return [
+          for (var i = 0; i < stepTitles.length; i++)
+            '${i + 1}. ${stepTitles[i]}'
+        ].join('\n');
       case 'status':
         final total = stepTitles.length;
         final done = completedSteps.clamp(0, total);
@@ -82,14 +85,16 @@ class TerminalSession {
       case 'cat':
         if (parts.length != 2) return 'الاستخدام: cat <اسم الملف>';
         final name = parts[1];
-        if (name.contains('/') || name.contains('\\') || name.contains('..') ||
+        if (name.contains('/') ||
+            name.contains('\\') ||
+            name.contains('..') ||
             name.startsWith('~')) {
           return 'لا وصول إلى ملفات المضيف من المحاكي.';
         }
         return virtualFiles[name] ?? 'الملف غير موجود في المحاكي: $name';
       default:
-        return TerminalSimulator.run(line, stepTitles: stepTitles,
-            completedSteps: completedSteps());
+        return TerminalSimulator.run(line,
+            stepTitles: stepTitles, completedSteps: completedSteps());
     }
   }
 }

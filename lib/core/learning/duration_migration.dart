@@ -17,9 +17,11 @@ class DurationMigration {
 
   /// Only collections with an established duration schema are migrated.
   /// A missing duration is allowed for untimed curriculum nodes.
-  static bool supports(String key) => minuteFields.containsKey(key) ||
+  static bool supports(String key) =>
+      minuteFields.containsKey(key) ||
       key == 'stage3_planner_settings' ||
-      key == 'home_daily_journeys_v1' || key == 'home_hub_settings_v1';
+      key == 'home_daily_journeys_v1' ||
+      key == 'home_hub_settings_v1';
 
   static List<Map<String, dynamic>> normalizeForStorage(
       String key, List<Map<String, dynamic>> records) {
@@ -44,12 +46,14 @@ class DurationMigration {
     if (rawSeconds != null && (rawSeconds is! int || rawSeconds < 0)) {
       throw FormatException('Invalid durationSeconds in $collection');
     }
-    if (rawSeconds == null && record[minuteKey] != null &&
+    if (rawSeconds == null &&
+        record[minuteKey] != null &&
         (record[minuteKey] is! int || (record[minuteKey] as int) < 0)) {
       throw FormatException('Invalid $minuteKey in $collection');
     }
-    if (rawSeconds == 0 || (rawSeconds == null &&
-        (record[minuteKey] is! int || (record[minuteKey] as int) == 0))) {
+    if (rawSeconds == 0 ||
+        (rawSeconds == null &&
+            (record[minuteKey] is! int || (record[minuteKey] as int) == 0))) {
       // Non-timed records in a mixed collection are preserved unchanged.
       return Map<String, dynamic>.from(record);
     }
@@ -59,7 +63,7 @@ class DurationMigration {
   }
 
   static List<Map<String, dynamic>> migrateCollection(
-      String collection, List<Map<String, dynamic>> records) =>
+          String collection, List<Map<String, dynamic>> records) =>
       records.map((r) => migrateRecord(collection, r)).toList();
 
   /// Journeys store nested steps; migrate both budget and individual steps.
@@ -70,7 +74,8 @@ class DurationMigration {
     if (steps is List) {
       next['steps'] = steps.map((step) {
         if (step is! Map) throw const FormatException('Invalid journey step');
-        return _normalizeOptionalDuration(Map<String, dynamic>.from(step), 'minutes');
+        return _normalizeOptionalDuration(
+            Map<String, dynamic>.from(step), 'minutes');
       }).toList();
     }
     return next;

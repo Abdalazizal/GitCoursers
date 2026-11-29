@@ -15,6 +15,7 @@ class HomeDeepLink {
     if (section(params) != 'section_01') return null;
     final id = params['child'];
     return id != null && RegExp(r'^section_01_item_0[1-8]$').hasMatch(id)
-        ? id : null;
+        ? id
+        : null;
   }
 }

@@ -23,7 +23,9 @@ class CurriculumPublication {
     final dependent = nodes.where((e) => e['id'] == dependentId).firstOrNull;
     if (dependent == null) return const ['العنصر المعتمد غير موجود'];
     if (dependent['status'] == 'published' && dependent['archived'] != true) {
-      return const ['اسحب نشر الدرس أو المهارة المعتمدة قبل تعديل متطلباتها السابقة'];
+      return const [
+        'اسحب نشر الدرس أو المهارة المعتمدة قبل تعديل متطلباتها السابقة'
+      ];
     }
     return const [];
   }
@@ -44,7 +46,8 @@ class CurriculumPublication {
     for (final link in links) {
       if (link['beforeId'] != nodeId) continue;
       final dependent = byId[link['afterId']?.toString()];
-      if (dependent != null && dependent['archived'] != true &&
+      if (dependent != null &&
+          dependent['archived'] != true &&
           dependent['status'] == 'published') {
         issues.add('لا يمكن أرشفة المتطلب قبل سحب نشر العنصر المعتمد عليه: '
             '${dependent['title'] ?? dependent['id']}');
@@ -78,19 +81,24 @@ class CurriculumPublication {
     final parentId = node['parentId'];
     if (parentId != null) {
       final parent = byId[parentId.toString()];
-      if (parent == null || parent['status'] != 'published' ||
+      if (parent == null ||
+          parent['status'] != 'published' ||
           parent['archived'] == true) {
-        result.add('انشر المستوى الأب أولاً؛ لا يُسمح بعنصر منشور داخل فرع غير منشور');
+        result.add(
+            'انشر المستوى الأب أولاً؛ لا يُسمح بعنصر منشور داخل فرع غير منشور');
       }
     }
     final type = node['type']?.toString();
-    if (const {'track', 'program', 'course', 'lesson', 'skill'}.contains(type) &&
+    if (const {'track', 'program', 'course', 'lesson', 'skill'}
+            .contains(type) &&
         (node['outcome']?.toString().trim() ?? '').isEmpty) {
       result.add('حدد مخرجات التعلم أو معيار الإتقان قبل النشر');
     }
     if (type == 'track') result.addAll(AcademyTrack.publishIssues(node, nodes));
-    if (type == 'program') result.addAll(AcademyProgram.publishIssues(node, nodes));
-    if (type == 'course') result.addAll(AcademyCourse.publishIssues(node, nodes));
+    if (type == 'program')
+      result.addAll(AcademyProgram.publishIssues(node, nodes));
+    if (type == 'course')
+      result.addAll(AcademyCourse.publishIssues(node, nodes));
     if (type == 'unit') result.addAll(AcademyUnits.publishIssues(node, nodes));
     if (type == 'week') result.addAll(AcademyWeeks.publishIssues(node, nodes));
     result.addAll(AcademyDomains.publishIssues(node));
@@ -110,7 +118,8 @@ class CurriculumPublication {
     }
     for (final link in links.where((link) => link['afterId'] == id)) {
       final prerequisite = byId[link['beforeId']?.toString()];
-      if (prerequisite == null || prerequisite['archived'] == true ||
+      if (prerequisite == null ||
+          prerequisite['archived'] == true ||
           prerequisite['status'] != 'published') {
         result.add('المتطلب السابق ${link['beforeId']} غير منشور أو مؤرشف');
       }

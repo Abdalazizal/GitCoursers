@@ -3,11 +3,16 @@ import 'package:smart_horizons_academy/core/home/urgent_operations_insights.dart
 
 void main() {
   final now = DateTime(2026, 11, 19, 10);
-  Map<String, dynamic> task(String id, String date, {int seconds = 3600,
-      bool done = false, String? reason}) => {
-    'id': id, 'title': id, 'date': date, 'done': done,
-    'durationSeconds': seconds, if (reason != null) 'postponeReason': reason,
-  };
+  Map<String, dynamic> task(String id, String date,
+          {int seconds = 3600, bool done = false, String? reason}) =>
+      {
+        'id': id,
+        'title': id,
+        'date': date,
+        'done': done,
+        'durationSeconds': seconds,
+        if (reason != null) 'postponeReason': reason,
+      };
 
   test('daily capacity and excess use exact seconds', () {
     final result = UrgentOperationsInsights.analyze([
@@ -23,7 +28,8 @@ void main() {
 
   test('duplicate IDs excluded from all operational advice', () {
     final result = UrgentOperationsInsights.analyze([
-      task('same', '2026-11-19'), task('same', '2026-11-19'),
+      task('same', '2026-11-19'),
+      task('same', '2026-11-19'),
       task('unique', '2026-11-19', seconds: 60),
     ], now);
     expect(result['duplicateIds'], ['same']);
@@ -39,7 +45,11 @@ void main() {
   });
 
   test('invalid capacity and window are rejected', () {
-    expect(() => UrgentOperationsInsights.analyze([], now, dailyCapacityMinutes: 0), throwsArgumentError);
-    expect(() => UrgentOperationsInsights.analyze([], now, days: 32), throwsArgumentError);
+    expect(
+        () =>
+            UrgentOperationsInsights.analyze([], now, dailyCapacityMinutes: 0),
+        throwsArgumentError);
+    expect(() => UrgentOperationsInsights.analyze([], now, days: 32),
+        throwsArgumentError);
   });
 }

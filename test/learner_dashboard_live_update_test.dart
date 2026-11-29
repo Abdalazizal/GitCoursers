@@ -38,22 +38,23 @@ void main() {
       return opened;
     }))!;
 
-    await tester.pumpWidget(MaterialApp(
-        home: LearnerDashboardScreen(store: store)));
+    await tester
+        .pumpWidget(MaterialApp(home: LearnerDashboardScreen(store: store)));
     await tester.pumpAndSettle();
     expect(find.text('0 / 1'), findsOneWidget);
 
     // Completing the task through the store (as Home does) must refresh the
     // dashboard without reopening it.
-    await tester.runAsync(
-        () => store.writeRecords(StudyPlan.key, [task(done: true)]));
+    await tester
+        .runAsync(() => store.writeRecords(StudyPlan.key, [task(done: true)]));
     await tester.pumpAndSettle();
 
     expect(find.text('0 / 1'), findsNothing);
     expect(find.text('1 / 1'), findsOneWidget);
   });
 
-  testWidgets('a missing plan record opens without an error message', (tester) async {
+  testWidgets('a missing plan record opens without an error message',
+      (tester) async {
     final store = (await tester.runAsync(() async {
       Hive.init(dir.path);
       final box = await Hive.openBox<String>(
@@ -61,15 +62,17 @@ void main() {
       return LocalStore.fromBox(box);
     }))!;
 
-    await tester.pumpWidget(MaterialApp(
-        home: LearnerDashboardScreen(store: store)));
+    await tester
+        .pumpWidget(MaterialApp(home: LearnerDashboardScreen(store: store)));
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.textContaining('تعذر قراءة بيانات لوحة المتابعة'), findsNothing);
+    expect(
+        find.textContaining('تعذر قراءة بيانات لوحة المتابعة'), findsNothing);
   });
 
-  testWidgets('a corrupt plan record shows a recovery message and is not overwritten',
+  testWidgets(
+      'a corrupt plan record shows a recovery message and is not overwritten',
       (tester) async {
     final store = (await tester.runAsync(() async {
       Hive.init(dir.path);
@@ -80,16 +83,18 @@ void main() {
       return opened;
     }))!;
 
-    await tester.pumpWidget(MaterialApp(
-        home: LearnerDashboardScreen(store: store)));
+    await tester
+        .pumpWidget(MaterialApp(home: LearnerDashboardScreen(store: store)));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('تعذر قراءة بيانات لوحة المتابعة'), findsOneWidget);
+    expect(
+        find.textContaining('تعذر قراءة بيانات لوحة المتابعة'), findsOneWidget);
     // The unreadable record stays exactly as it was; nothing is deleted or replaced.
     expect(store.read(StudyPlan.key), 'not-a-json-list');
   });
 
-  testWidgets('the dashboard shows the same counts after being closed and reopened',
+  testWidgets(
+      'the dashboard shows the same counts after being closed and reopened',
       (tester) async {
     final store = (await tester.runAsync(() async {
       Hive.init(dir.path);
@@ -100,21 +105,22 @@ void main() {
       return opened;
     }))!;
 
-    await tester.pumpWidget(MaterialApp(
-        home: LearnerDashboardScreen(store: store)));
+    await tester
+        .pumpWidget(MaterialApp(home: LearnerDashboardScreen(store: store)));
     await tester.pumpAndSettle();
     expect(find.text('1 / 1'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
-    await tester.pumpWidget(MaterialApp(
-        home: LearnerDashboardScreen(store: store)));
+    await tester
+        .pumpWidget(MaterialApp(home: LearnerDashboardScreen(store: store)));
     await tester.pumpAndSettle();
 
     expect(find.text('1 / 1'), findsOneWidget);
   });
 
-  testWidgets('a plan row with an invalid done value shows a notice, keeps the screen, and leaves the rows unchanged',
+  testWidgets(
+      'a plan row with an invalid done value shows a notice, keeps the screen, and leaves the rows unchanged',
       (tester) async {
     final store = (await tester.runAsync(() async {
       Hive.init(dir.path);
@@ -129,13 +135,15 @@ void main() {
     }))!;
     final rawBefore = store.read(StudyPlan.key);
 
-    await tester.pumpWidget(MaterialApp(
-        home: LearnerDashboardScreen(store: store)));
+    await tester
+        .pumpWidget(MaterialApp(home: LearnerDashboardScreen(store: store)));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('سجل الخطة يحتوي على بيانات غير صالحة'), findsOneWidget);
+    expect(find.textContaining('سجل الخطة يحتوي على بيانات غير صالحة'),
+        findsOneWidget);
     expect(find.textContaining('حالة إنجاز غير صالحة'), findsOneWidget);
-    expect(find.textContaining('تعذر قراءة بيانات لوحة المتابعة'), findsNothing);
+    expect(
+        find.textContaining('تعذر قراءة بيانات لوحة المتابعة'), findsNothing);
     expect(store.read(StudyPlan.key), rawBefore);
   });
 }

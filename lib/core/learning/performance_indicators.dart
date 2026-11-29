@@ -4,9 +4,11 @@ import 'recent_activity.dart';
 /// Performance indicators computed only from stored records and their recorded timestamps.
 /// Self-reported assessments are counted and averaged, never presented as verified mastery.
 class PerformanceIndicators {
-  static DateTime _day(DateTime value) => DateTime(value.year, value.month, value.day);
+  static DateTime _day(DateTime value) =>
+      DateTime(value.year, value.month, value.day);
 
-  static DateTime? _at(Object? value) => value is String ? DateTime.tryParse(value) : null;
+  static DateTime? _at(Object? value) =>
+      value is String ? DateTime.tryParse(value) : null;
 
   static bool _within(DateTime? at, DateTime start, DateTime end) {
     if (at == null) return false;
@@ -18,12 +20,14 @@ class PerformanceIndicators {
   static String? validateWindow(DateTime start, DateTime end, DateTime now) {
     if (!end.isAfter(start)) return 'يجب أن تكون النهاية بعد البداية';
     if (end.isAfter(now)) return 'لا يمكن اختيار نهاية في المستقبل';
-    if (start.isBefore(DateTime(2000))) return 'تاريخ البداية خارج النطاق المدعوم';
+    if (start.isBefore(DateTime(2000)))
+      return 'تاريخ البداية خارج النطاق المدعوم';
     return null;
   }
 
   /// Exact rolling time window, including hours and minutes. End is inclusive.
-  static bool withinDuration(Object? timestamp, DateTime now, Duration duration) {
+  static bool withinDuration(
+      Object? timestamp, DateTime now, Duration duration) {
     final at = _at(timestamp)?.toLocal();
     if (at == null || duration <= Duration.zero) return false;
     final start = now.subtract(duration);
@@ -37,12 +41,14 @@ class PerformanceIndicators {
     required DateTime now,
     required Duration duration,
   }) {
-    if (duration <= Duration.zero) throw ArgumentError.value(duration, 'duration');
+    if (duration <= Duration.zero)
+      throw ArgumentError.value(duration, 'duration');
     final priorEnd = now.subtract(duration);
     bool current(Object? v) => withinDuration(v, now, duration);
-    bool previous(Object? v) => withinDuration(v, priorEnd, duration) &&
-        _at(v)?.toLocal() != priorEnd;
-    final firstCalendarDay = DateTime(now.subtract(duration).year, now.subtract(duration).month, now.subtract(duration).day);
+    bool previous(Object? v) =>
+        withinDuration(v, priorEnd, duration) && _at(v)?.toLocal() != priorEnd;
+    final firstCalendarDay = DateTime(now.subtract(duration).year,
+        now.subtract(duration).month, now.subtract(duration).day);
     final lastCalendarDay = DateTime(now.year, now.month, now.day);
     final planned = plan.where((t) {
       final date = _at(t['date'])?.toLocal();
@@ -50,9 +56,15 @@ class PerformanceIndicators {
       final day = DateTime(date.year, date.month, date.day);
       return !day.isBefore(firstCalendarDay) && !day.isAfter(lastCalendarDay);
     }).toList();
-    int count(List<Map<String, dynamic>> rows, bool Function(Map<String, dynamic>) match,
-        bool prior) => rows.where((r) => match(r) &&
-        (prior ? previous(r['completedAt']) : current(r['completedAt']))).length;
+    int count(List<Map<String, dynamic>> rows,
+            bool Function(Map<String, dynamic>) match, bool prior) =>
+        rows
+            .where((r) =>
+                match(r) &&
+                (prior
+                    ? previous(r['completedAt'])
+                    : current(r['completedAt'])))
+            .length;
     return {
       'planned': planned.length,
       'achieved': planned.where((t) => t['done'] == true).length,
@@ -62,50 +74,80 @@ class PerformanceIndicators {
       'previousLessons': count(progress, (r) => r['status'] == 2, true),
       'assessments': count(assessments, (_) => true, false),
       'previousAssessments': count(assessments, (_) => true, true),
-      'objective': count(assessments, (r) => r['grading'] == 'objective_auto', false),
-      'previousObjective': count(assessments, (r) => r['grading'] == 'objective_auto', true),
+      'objective':
+          count(assessments, (r) => r['grading'] == 'objective_auto', false),
+      'previousObjective':
+          count(assessments, (r) => r['grading'] == 'objective_auto', true),
     };
   }
 
-  static int? averageForDuration({required List<Map<String, dynamic>> assessments,
-    required DateTime now, required Duration duration, bool median = false}) {
-    final values = <int>[for (final a in assessments)
-      if (a['grading'] != 'objective_auto' &&
-          withinDuration(a['completedAt'], now, duration) && a['percent'] is int)
-        a['percent'] as int];
+  static int? averageForDuration(
+      {required List<Map<String, dynamic>> assessments,
+      required DateTime now,
+      required Duration duration,
+      bool median = false}) {
+    final values = <int>[
+      for (final a in assessments)
+        if (a['grading'] != 'objective_auto' &&
+            withinDuration(a['completedAt'], now, duration) &&
+            a['percent'] is int)
+          a['percent'] as int
+    ];
     if (values.isEmpty) return null;
     values.sort();
     if (median) {
       final mid = values.length ~/ 2;
-      return values.length.isOdd ? values[mid] : ((values[mid - 1] + values[mid]) / 2).round();
+      return values.length.isOdd
+          ? values[mid]
+          : ((values[mid - 1] + values[mid]) / 2).round();
     }
     return (values.reduce((a, b) => a + b) / values.length).round();
   }
 
-  static List<Map<String, String>> sourcesForDuration({required String kind,
-    required List<Map<String, dynamic>> plan,
-    required List<Map<String, dynamic>> progress,
-    required List<Map<String, dynamic>> nodes,
-    required List<Map<String, dynamic>> assessments,
-    required DateTime now, required Duration duration}) {
-    final titles = {for (final n in nodes) n['id']?.toString(): n['title']?.toString()};
+  static List<Map<String, String>> sourcesForDuration(
+      {required String kind,
+      required List<Map<String, dynamic>> plan,
+      required List<Map<String, dynamic>> progress,
+      required List<Map<String, dynamic>> nodes,
+      required List<Map<String, dynamic>> assessments,
+      required DateTime now,
+      required Duration duration}) {
+    final titles = {
+      for (final n in nodes) n['id']?.toString(): n['title']?.toString()
+    };
     final rows = <Map<String, String>>[];
-    void add(List<Map<String, dynamic>> records, bool Function(Map<String, dynamic>) accept,
-        String Function(Map<String, dynamic>) title, String Function(Map<String, dynamic>) detail) {
+    void add(
+        List<Map<String, dynamic>> records,
+        bool Function(Map<String, dynamic>) accept,
+        String Function(Map<String, dynamic>) title,
+        String Function(Map<String, dynamic>) detail) {
       for (final r in records) {
-        if (!accept(r) || !withinDuration(r['completedAt'], now, duration)) continue;
-        rows.add({'title': title(r), 'detail': detail(r), 'at': r['completedAt'].toString()});
+        if (!accept(r) || !withinDuration(r['completedAt'], now, duration))
+          continue;
+        rows.add({
+          'title': title(r),
+          'detail': detail(r),
+          'at': r['completedAt'].toString()
+        });
       }
     }
+
     if (kind == 'tasks') {
-      add(plan, (r) => r['done'] == true, (r) => r['title']?.toString() ?? 'مهمة', (_) => 'مهمة منجزة');
+      add(plan, (r) => r['done'] == true,
+          (r) => r['title']?.toString() ?? 'مهمة', (_) => 'مهمة منجزة');
     } else if (kind == 'lessons') {
-      add(progress, (r) => r['status'] == 2,
-        (r) => titles[r['id']?.toString()] ?? 'عنصر دراسي', (_) => 'مكتمل في سجل التقدم');
+      add(
+          progress,
+          (r) => r['status'] == 2,
+          (r) => titles[r['id']?.toString()] ?? 'عنصر دراسي',
+          (_) => 'مكتمل في سجل التقدم');
     } else {
-      add(assessments, (r) => kind != 'objective' || r['grading'] == 'objective_auto',
-        (r) => r['grading'] == 'objective_auto' ? 'تقييم موضوعي' : 'تقييم ذاتي',
-        (r) => r['percent'] is int ? '${r['percent']}%' : 'نسبة غير محفوظة');
+      add(
+          assessments,
+          (r) => kind != 'objective' || r['grading'] == 'objective_auto',
+          (r) =>
+              r['grading'] == 'objective_auto' ? 'تقييم موضوعي' : 'تقييم ذاتي',
+          (r) => r['percent'] is int ? '${r['percent']}%' : 'نسبة غير محفوظة');
     }
     rows.sort((a, b) => (b['at'] ?? '').compareTo(a['at'] ?? ''));
     return rows;
@@ -124,22 +166,35 @@ class PerformanceIndicators {
     final previousEnd = currentStart.subtract(const Duration(days: 1));
     final previousStart = previousEnd.subtract(Duration(days: days - 1));
 
-    int tasks(DateTime start, DateTime end) => plan.where((t) =>
-        t['done'] == true && _within(_at(t['completedAt']), start, end)).length;
-    int lessons(DateTime start, DateTime end) => progress.where((p) =>
-        p['status'] == 2 && _within(_at(p['completedAt']), start, end)).length;
-    int recorded(DateTime start, DateTime end) => assessments.where((a) =>
-        _within(_at(a['completedAt']), start, end)).length;
+    int tasks(DateTime start, DateTime end) => plan
+        .where((t) =>
+            t['done'] == true && _within(_at(t['completedAt']), start, end))
+        .length;
+    int lessons(DateTime start, DateTime end) => progress
+        .where((p) =>
+            p['status'] == 2 && _within(_at(p['completedAt']), start, end))
+        .length;
+    int recorded(DateTime start, DateTime end) => assessments
+        .where((a) => _within(_at(a['completedAt']), start, end))
+        .length;
 
-    final planned = plan.where((t) =>
-        _within(DateTime.tryParse(t['date']?.toString() ?? ''), currentStart, today)).toList();
+    final planned = plan
+        .where((t) => _within(DateTime.tryParse(t['date']?.toString() ?? ''),
+            currentStart, today))
+        .toList();
     return {
       'planned': planned.length,
       'achieved': planned.where((t) => t['done'] == true).length,
-      'objective': assessments.where((a) =>
-          a['grading'] == 'objective_auto' && _within(_at(a['completedAt']), currentStart, today)).length,
-      'previousObjective': assessments.where((a) =>
-          a['grading'] == 'objective_auto' && _within(_at(a['completedAt']), previousStart, previousEnd)).length,
+      'objective': assessments
+          .where((a) =>
+              a['grading'] == 'objective_auto' &&
+              _within(_at(a['completedAt']), currentStart, today))
+          .length,
+      'previousObjective': assessments
+          .where((a) =>
+              a['grading'] == 'objective_auto' &&
+              _within(_at(a['completedAt']), previousStart, previousEnd))
+          .length,
       'tasks': tasks(currentStart, today),
       'previousTasks': tasks(previousStart, previousEnd),
       'lessons': lessons(currentStart, today),
@@ -162,20 +217,25 @@ class PerformanceIndicators {
     final start = today.subtract(Duration(days: days - 1));
     final values = <int>[
       for (final a in assessments)
-        if (a['grading'] != 'objective_auto' && _within(_at(a['completedAt']), start, today) && a['percent'] is int)
+        if (a['grading'] != 'objective_auto' &&
+            _within(_at(a['completedAt']), start, today) &&
+            a['percent'] is int)
           a['percent'] as int,
     ];
     if (values.isEmpty) return null;
     if (median) {
       final sorted = [...values]..sort();
       final mid = sorted.length ~/ 2;
-      return sorted.length.isOdd ? sorted[mid] : ((sorted[mid - 1] + sorted[mid]) / 2).round();
+      return sorted.length.isOdd
+          ? sorted[mid]
+          : ((sorted[mid - 1] + sorted[mid]) / 2).round();
     }
     return (values.reduce((a, b) => a + b) / values.length).round();
   }
 
   /// Completed tasks per day, oldest day first, for the current window.
-  static List<int> dailyTasks(List<Map<String, dynamic>> plan, {required DateTime now, required int days}) {
+  static List<int> dailyTasks(List<Map<String, dynamic>> plan,
+      {required DateTime now, required int days}) {
     final today = _day(now);
     final start = today.subtract(Duration(days: days - 1));
     final result = List<int>.filled(days, 0);
@@ -194,13 +254,16 @@ class PerformanceIndicators {
   }) {
     final names = <String>{};
     for (final n in nodes) {
-      final title = n['level'] == 1 ? (n['title']?.toString().trim() ?? '') : '';
+      final title =
+          n['level'] == 1 ? (n['title']?.toString().trim() ?? '') : '';
       if (title.isNotEmpty) names.add(title);
     }
     for (final a in assessments) {
       final raw = a['bySubject'];
       if (raw is Map) {
-        names.addAll(raw.keys.map((k) => k.toString().trim()).where((k) => k.isNotEmpty));
+        names.addAll(raw.keys
+            .map((k) => k.toString().trim())
+            .where((k) => k.isNotEmpty));
       }
     }
     return names.toList()..sort();
@@ -208,12 +271,14 @@ class PerformanceIndicators {
 
   /// Tasks by priority ('all' keeps every priority) and completion state ('all', 'open' or 'done').
   static List<Map<String, dynamic>> filterTasks(List<Map<String, dynamic>> plan,
-      {required String priority, required String status}) => plan.where((t) {
-    if (priority != 'all' && (t['priority']?.toString() ?? 'normal') != priority) return false;
-    if (status == 'done') return t['done'] == true;
-    if (status == 'open') return t['done'] != true;
-    return true;
-  }).toList();
+          {required String priority, required String status}) =>
+      plan.where((t) {
+        if (priority != 'all' &&
+            (t['priority']?.toString() ?? 'normal') != priority) return false;
+        if (status == 'done') return t['done'] == true;
+        if (status == 'open') return t['done'] != true;
+        return true;
+      }).toList();
 
   /// Records limited to one subject. Tasks carry no subject, so they are excluded when a subject is chosen.
   static Map<String, List<Map<String, dynamic>>> scoped({
@@ -229,20 +294,26 @@ class PerformanceIndicators {
     }
     // Tasks carry no subject or track, so they drop out when a subject or track is chosen.
     // Assessments count toward a track only through their trackId; untracked ones drop out.
-    final titles = {for (final o in ProgressTracking.trackOptions(nodes)) o['id']: o['title']};
+    final titles = {
+      for (final o in ProgressTracking.trackOptions(nodes)) o['id']: o['title']
+    };
     final keptProgress = progress.where((p) {
       final id = p['id']?.toString() ?? '';
-      final subjectOk = subject == 'all' || RecentActivity.subjectFor(id, nodes) == subject;
-      final trackOk = track == 'all' || RecentActivity.ancestorAtLevel(id, nodes, 2) == track;
+      final subjectOk =
+          subject == 'all' || RecentActivity.subjectFor(id, nodes) == subject;
+      final trackOk = track == 'all' ||
+          RecentActivity.ancestorAtLevel(id, nodes, 2) == track;
       return subjectOk && trackOk;
     }).toList();
     return {
       'plan': <Map<String, dynamic>>[],
       'progress': keptProgress,
       'assessments': assessments.where((a) {
-        final trackOk = track == 'all' || titles[a['trackId']?.toString() ?? ''] == track;
+        final trackOk =
+            track == 'all' || titles[a['trackId']?.toString() ?? ''] == track;
         final subjectOk = subject == 'all' ||
-            (a['bySubject'] is Map && (a['bySubject'] as Map).containsKey(subject));
+            (a['bySubject'] is Map &&
+                (a['bySubject'] as Map).containsKey(subject));
         return trackOk && subjectOk;
       }).toList(),
     };
@@ -252,7 +323,8 @@ class PerformanceIndicators {
   static List<String> tracks(List<Map<String, dynamic>> nodes) {
     final names = <String>{
       for (final n in nodes)
-        if (n['level'] == 2 && (n['title']?.toString().trim() ?? '').isNotEmpty) n['title'].toString().trim(),
+        if (n['level'] == 2 && (n['title']?.toString().trim() ?? '').isNotEmpty)
+          n['title'].toString().trim(),
     };
     return names.toList()..sort();
   }
@@ -275,29 +347,55 @@ class PerformanceIndicators {
       for (final t in plan) {
         final at = _at(t['completedAt']);
         if (t['done'] == true && _within(at, start, today)) {
-          rows.add((at: at!, row: {'title': t['title']?.toString() ?? 'مهمة دراسية', 'detail': 'مهمة منجزة'}));
+          rows.add((
+            at: at!,
+            row: {
+              'title': t['title']?.toString() ?? 'مهمة دراسية',
+              'detail': 'مهمة منجزة'
+            }
+          ));
         }
       }
     } else if (kind == 'lessons') {
-      final titles = {for (final n in nodes) n['id']?.toString(): n['title']?.toString()};
+      final titles = {
+        for (final n in nodes) n['id']?.toString(): n['title']?.toString()
+      };
       for (final item in progress) {
         final at = _at(item['completedAt']);
         if (item['status'] == 2 && _within(at, start, today)) {
           final title = titles[item['id']?.toString()];
-          rows.add((at: at!, row: {'title': (title == null || title.isEmpty) ? 'عنصر دراسي' : title, 'detail': 'مكتمل في سجل التقدم'}));
+          rows.add((
+            at: at!,
+            row: {
+              'title': (title == null || title.isEmpty) ? 'عنصر دراسي' : title,
+              'detail': 'مكتمل في سجل التقدم'
+            }
+          ));
         }
       }
     } else if (kind == 'assessments' || kind == 'objective') {
       for (final a in assessments) {
         final at = _at(a['completedAt']);
-        if ((kind == 'assessments' || a['grading'] == 'objective_auto') && _within(at, start, today)) {
-          final percent = a['percent'] is int ? '${a['percent']}%' : 'نسبة غير محفوظة';
-          rows.add((at: at!, row: {'title': a['grading'] == 'objective_auto' ? 'تقييم موضوعي' : 'تقييم ذاتي', 'detail': percent}));
+        if ((kind == 'assessments' || a['grading'] == 'objective_auto') &&
+            _within(at, start, today)) {
+          final percent =
+              a['percent'] is int ? '${a['percent']}%' : 'نسبة غير محفوظة';
+          rows.add((
+            at: at!,
+            row: {
+              'title': a['grading'] == 'objective_auto'
+                  ? 'تقييم موضوعي'
+                  : 'تقييم ذاتي',
+              'detail': percent
+            }
+          ));
         }
       }
     }
     rows.sort((a, b) => b.at.compareTo(a.at));
-    return [for (final r in rows) {...r.row, 'at': r.at.toIso8601String()}];
+    return [
+      for (final r in rows) {...r.row, 'at': r.at.toIso8601String()}
+    ];
   }
 
   /// Completed lessons per subject against all lessons (level 5) under that subject, by current status.
@@ -305,7 +403,9 @@ class PerformanceIndicators {
     required List<Map<String, dynamic>> nodes,
     required List<Map<String, dynamic>> progress,
   }) {
-    final statusById = {for (final p in progress) p['id']?.toString() ?? '': p['status']};
+    final statusById = {
+      for (final p in progress) p['id']?.toString() ?? '': p['status']
+    };
     final totals = <String, List<int>>{};
     for (final n in nodes) {
       if (n['level'] != 5) continue;
@@ -318,10 +418,15 @@ class PerformanceIndicators {
     }
     final rows = <Map<String, dynamic>>[
       for (final e in totals.entries)
-        {'subject': e.key, 'done': e.value[0], 'total': e.value[1],
-          'percent': (100 * e.value[0] / e.value[1]).round()},
+        {
+          'subject': e.key,
+          'done': e.value[0],
+          'total': e.value[1],
+          'percent': (100 * e.value[0] / e.value[1]).round()
+        },
     ];
-    rows.sort((a, b) => (a['subject'] as String).compareTo(b['subject'] as String));
+    rows.sort(
+        (a, b) => (a['subject'] as String).compareTo(b['subject'] as String));
     return rows;
   }
 
@@ -339,7 +444,9 @@ class PerformanceIndicators {
       'إنجازات المهام: ${counts['tasks']} (${compare(counts['tasks']!, counts['previousTasks']!)})',
       'الدروس المكتملة: ${counts['lessons']} (${compare(counts['lessons']!, counts['previousLessons']!)})',
       'التقييمات المسجلة: ${counts['assessments']} (${compare(counts['assessments']!, counts['previousAssessments']!)})',
-      average == null ? 'متوسط التقييمات الذاتية: لا يوجد' : 'متوسط التقييمات الذاتية: $average%',
+      average == null
+          ? 'متوسط التقييمات الذاتية: لا يوجد'
+          : 'متوسط التقييمات الذاتية: $average%',
       'المخطط مقابل المنجز: ${counts['achieved'] ?? 0} من ${counts['planned'] ?? 0}',
       'التقييمات الموضوعية (تصحيح تلقائي): ${counts['objective'] ?? 0}',
       for (final row in completion)

@@ -29,7 +29,8 @@ class HomeUrgency {
   }
 
   /// Exact deadline when chosen; null for date-only tasks (no invented hour).
-  static DateTime? deadline(Map<String, dynamic> task) => DayPlanSchedule.start(task);
+  static DateTime? deadline(Map<String, dynamic> task) =>
+      DayPlanSchedule.start(task);
 
   static int overdueCount(List<Map<String, dynamic>> tasks, DateTime now) =>
       tasks.where((task) => isOverdue(task, now)).length;
@@ -38,8 +39,10 @@ class HomeUrgency {
   /// Date-only tasks sort by their day without implying a clock time.
   static List<Map<String, dynamic>> rankedOverdue(
       List<Map<String, dynamic>> tasks, DateTime now) {
-    final result = tasks.where((task) => isOverdue(task, now))
-        .map((task) => Map<String, dynamic>.from(task)).toList();
+    final result = tasks
+        .where((task) => isOverdue(task, now))
+        .map((task) => Map<String, dynamic>.from(task))
+        .toList();
     result.sort((a, b) {
       final ae = a['escalatedBy'] != null ? 0 : 1;
       final be = b['escalatedBy'] != null ? 0 : 1;
@@ -47,8 +50,9 @@ class HomeUrgency {
       final ad = deadline(a) ?? HomeHub.validDate(a['date'])!;
       final bd = deadline(b) ?? HomeHub.validDate(b['date'])!;
       final order = ad.compareTo(bd);
-      return order != 0 ? order :
-          (a['id']?.toString() ?? '').compareTo(b['id']?.toString() ?? '');
+      return order != 0
+          ? order
+          : (a['id']?.toString() ?? '').compareTo(b['id']?.toString() ?? '');
     });
     return result;
   }
@@ -70,10 +74,11 @@ class HomeUrgency {
 
   /// Exams occurring from today up to [days] days ahead, soonest first.
   static List<Map<String, dynamic>> upcomingExams(
-      List<Map<String, dynamic>> events, DateTime now, {int days = 7}) {
+      List<Map<String, dynamic>> events, DateTime now,
+      {int days = 7}) {
     final from = DateTime(now.year, now.month, now.day);
-    final exams = AcademicCalendar.occurrences(events, from,
-        from.add(Duration(days: days + 1)))
+    final exams = AcademicCalendar.occurrences(
+            events, from, from.add(Duration(days: days + 1)))
         .where((e) => e['type'] == 'exam' && e['status'] != 'done')
         .toList();
     return exams;
@@ -104,7 +109,8 @@ class HomeUrgency {
         if (examDay == null) continue;
         final days = examDay.difference(today).inDays;
         if (days < 0 || days > examWindowDays) continue;
-        final dueBeforeExam = !DateTime(due.year, due.month, due.day).isAfter(examDay);
+        final dueBeforeExam =
+            !DateTime(due.year, due.month, due.day).isAfter(examDay);
         if (!dueBeforeExam) continue;
         if (nearestDays == null || days < nearestDays) {
           nearest = exam;
@@ -132,8 +138,12 @@ class HomeUrgency {
   /// task's nodeId to its subject title; tasks without a subject match only
   /// when no subject filter is set.
   static List<Map<String, dynamic>> filter(List<Map<String, dynamic>> rows,
-      {required DateTime now, String status = 'all', String? subject,
-      Map<String, String?> subjects = const {}, String period = 'all', String kind = 'all'}) {
+      {required DateTime now,
+      String status = 'all',
+      String? subject,
+      Map<String, String?> subjects = const {},
+      String period = 'all',
+      String kind = 'all'}) {
     if (!statuses.contains(status)) throw ArgumentError('Unknown status');
     if (!periods.containsKey(period)) throw ArgumentError('Unknown period');
     if (!kinds.contains(kind)) throw ArgumentError('Unknown kind');
@@ -142,7 +152,8 @@ class HomeUrgency {
     return rows.where((row) {
       final due = HomeHub.validDate(row['date']);
       if (due == null) return false;
-      final days = DateTime(due.year, due.month, due.day).difference(today).inDays;
+      final days =
+          DateTime(due.year, due.month, due.day).difference(today).inDays;
       final statusOk = switch (status) {
         'overdue' => isOverdue(row, now),
         'upcoming' => !isOverdue(row, now) && days >= 0 && days <= 2,

@@ -8,13 +8,14 @@ class StudentDashboardProfile {
   static const version = 1;
   static const maxBytes = 32768;
 
-  static String serialize(List<Map<String, dynamic>> layout,
-      StudentVisualSettings visual) => const JsonEncoder.withIndent('  ').convert({
-    'schema': schema,
-    'version': version,
-    'layout': DashboardLayout.normalize(layout),
-    'visual': visual.toJson(),
-  });
+  static String serialize(
+          List<Map<String, dynamic>> layout, StudentVisualSettings visual) =>
+      const JsonEncoder.withIndent('  ').convert({
+        'schema': schema,
+        'version': version,
+        'layout': DashboardLayout.normalize(layout),
+        'visual': visual.toJson(),
+      });
 
   static ({List<Map<String, dynamic>> layout, StudentVisualSettings visual})
       parse(String raw) {
@@ -22,9 +23,13 @@ class StudentDashboardProfile {
       throw const FormatException('ملف التخصيص كبير جدًا');
     }
     final dynamic decoded;
-    try { decoded = jsonDecode(raw); }
-    catch (_) { throw const FormatException('تنسيق JSON غير صالح'); }
-    if (decoded is! Map || decoded['schema'] != schema ||
+    try {
+      decoded = jsonDecode(raw);
+    } catch (_) {
+      throw const FormatException('تنسيق JSON غير صالح');
+    }
+    if (decoded is! Map ||
+        decoded['schema'] != schema ||
         decoded['version'] != version) {
       throw const FormatException('ملف التخصيص غير مدعوم');
     }

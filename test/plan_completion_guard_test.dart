@@ -22,8 +22,9 @@ void main() {
 
   test('completeTask rejects an unknown id', () {
     expect(
-      () => HomeHub.completeTask(
-          [{'id': 'a', 'date': '2026-11-16', 'done': false}], 'missing', true, now),
+      () => HomeHub.completeTask([
+        {'id': 'a', 'date': '2026-11-16', 'done': false}
+      ], 'missing', true, now),
       throwsA(isA<FormatException>()),
     );
   });
@@ -40,24 +41,32 @@ void main() {
       if (dir.existsSync()) dir.deleteSync(recursive: true);
     });
 
-    test('a write based on an outdated snapshot is refused and nothing changes', () async {
+    test('a write based on an outdated snapshot is refused and nothing changes',
+        () async {
       Hive.init(dir.path);
       final box = await Hive.openBox<String>(
           'guard_${DateTime.now().microsecondsSinceEpoch}');
       final store = LocalStore.fromBox(box);
 
-      await store.writeRecords(StudyPlan.key, [{'id': 'a', 'done': false}]);
+      await store.writeRecords(StudyPlan.key, [
+        {'id': 'a', 'done': false}
+      ]);
       final snapshotRaw = store.read(StudyPlan.key);
 
       // Another change lands after the screen took its snapshot.
-      await store.writeRecords(StudyPlan.key,
-          [{'id': 'a', 'done': false, 'title': 'changed elsewhere'}]);
+      await store.writeRecords(StudyPlan.key, [
+        {'id': 'a', 'done': false, 'title': 'changed elsewhere'}
+      ]);
       final storedBefore = store.read(StudyPlan.key);
 
       await expectLater(
         store.writeRecordsBatch({
-          StudyPlan.key: [{'id': 'a', 'done': true}],
-        }, expectedRaw: {StudyPlan.key: snapshotRaw}),
+          StudyPlan.key: [
+            {'id': 'a', 'done': true}
+          ],
+        }, expectedRaw: {
+          StudyPlan.key: snapshotRaw
+        }),
         throwsA(isA<StateError>()),
       );
       expect(store.read(StudyPlan.key), storedBefore);

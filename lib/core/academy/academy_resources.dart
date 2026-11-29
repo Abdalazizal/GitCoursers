@@ -30,20 +30,25 @@ class AcademyResources {
       final parts = line.split('|');
       final title = parts.first.trim();
       if (title.isEmpty) continue;
-      rows.add({'title': title, 'ref': parts.length > 1 ? parts.sublist(1).join('|').trim() : ''});
+      rows.add({
+        'title': title,
+        'ref': parts.length > 1 ? parts.sublist(1).join('|').trim() : ''
+      });
     }
     return clean(rows);
   }
 
   /// Back to editable text: one line per entry.
   static String format(Object? raw) => [
-        for (final r in clean(raw)) r['ref']!.isEmpty ? r['title']! : '${r['title']} | ${r['ref']}',
+        for (final r in clean(raw))
+          r['ref']!.isEmpty ? r['title']! : '${r['title']} | ${r['ref']}',
       ].join('\n');
 
   static List<String> fieldIssues(Map<String, dynamic> node) {
     final raw = node['resources'];
     if (raw == null) return const [];
-    if (raw is! List || clean(raw).length != raw.length) return ['موارد غير صالحة: ${node['id']}'];
+    if (raw is! List || clean(raw).length != raw.length)
+      return ['موارد غير صالحة: ${node['id']}'];
     return const [];
   }
 }

@@ -34,7 +34,13 @@ void main() {
     expect(result['missingTimestamps'], 1);
   });
   test('empty and invalid ranges', () {
-    expect(ProgressTrackingInsights.analyze(nodes: [], progress: [], start: start, end: end)['percent'], isNull);
-    expect(() => ProgressTrackingInsights.analyze(nodes: [], progress: [], start: end, end: start), throwsFormatException);
+    expect(
+        ProgressTrackingInsights.analyze(
+            nodes: [], progress: [], start: start, end: end)['percent'],
+        isNull);
+    expect(
+        () => ProgressTrackingInsights.analyze(
+            nodes: [], progress: [], start: end, end: start),
+        throwsFormatException);
   });
 }

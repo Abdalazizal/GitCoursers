@@ -26,7 +26,8 @@ class ContentLinks {
       if (!nodeIds.contains(nodeId)) errors.add('عنصر معرفي مفقود: $nodeId');
       if (!collections.containsKey(collection)) {
         errors.add('قسم غير معروف: $collection');
-      } else if (!collections[collection]!.any((r) => r['id']?.toString() == recordId)) {
+      } else if (!collections[collection]!
+          .any((r) => r['id']?.toString() == recordId)) {
         errors.add('سجل مفقود: $collection/$recordId');
       }
     }
@@ -34,6 +35,6 @@ class ContentLinks {
   }
 
   static List<Map<String, dynamic>> forNode(
-      List<Map<String, dynamic>> links, String nodeId) =>
+          List<Map<String, dynamic>> links, String nodeId) =>
       links.where((link) => link['nodeId'] == nodeId).toList();
 }

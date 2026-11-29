@@ -9,7 +9,8 @@ import '../learning/review_policy.dart';
 /// from portable/cloud backups when new sections are added dynamically.
 class CatalogWorkspaceCollections {
   static const maxChildren = 2000;
-  static String key(String section, String child) => 'section_content_${section}_$child';
+  static String key(String section, String child) =>
+      'section_content_${section}_$child';
 
   static List<String> keysFor(List<Map<String, dynamic>> sections) {
     final keys = <String>{};
@@ -26,7 +27,9 @@ class CatalogWorkspaceCollections {
           keys.add('enterprise_drafts_v1_$id');
           keys.add('enterprise_field_settings_v1_$id');
         }
-        if (keys.length > maxChildren - 2) throw const FormatException('عدد أقسام النسخ أكبر من الحد؛ لم تُنشأ نسخة ناقصة');
+        if (keys.length > maxChildren - 2)
+          throw const FormatException(
+              'عدد أقسام النسخ أكبر من الحد؛ لم تُنشأ نسخة ناقصة');
       }
     }
     keys.add(RequirementTracker.key);
@@ -35,7 +38,7 @@ class CatalogWorkspaceCollections {
   }
 
   static Future<List<String>> localKeys(LocalStore store) async =>
-    keysFor(await SectionRepository(store).load());
+      keysFor(await SectionRepository(store).load());
 
   static Future<Map<String, List<Map<String, dynamic>>>> localData(
       LocalStore store) async {
@@ -46,7 +49,8 @@ class CatalogWorkspaceCollections {
 
   /// Whitelist only keys linked to actual section IDs in the imported catalog.
   /// This also restores records for sections added on a different device.
-  static Future<List<String>> importKeys(LocalStore store, String payload) async {
+  static Future<List<String>> importKeys(
+      LocalStore store, String payload) async {
     final local = await localKeys(store);
     final extra = <String>{...local};
     final decoded = jsonDecode(payload);

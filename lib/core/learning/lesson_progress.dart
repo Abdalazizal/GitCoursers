@@ -16,7 +16,8 @@ class LessonProgress {
         errors.add('حالة تقدم غير صالحة: $id');
       }
       final completedAt = r['completedAt'];
-      if (completedAt != null && DateTime.tryParse(completedAt.toString()) == null) {
+      if (completedAt != null &&
+          DateTime.tryParse(completedAt.toString()) == null) {
         errors.add('تاريخ إكمال غير صالح: $id');
       }
       final transitions = r['transitions'];
@@ -27,23 +28,33 @@ class LessonProgress {
         errors.add('سجل انتقالات غير صالح: $id');
       } else if (transitions is List) {
         for (final event in transitions) {
-          if (event is Map && event['at'] is String && event['from'] is int && event['to'] is int) {
+          if (event is Map &&
+              event['at'] is String &&
+              event['from'] is int &&
+              event['to'] is int) {
             final signature = '${event['from']}:${event['to']}:${event['at']}';
             if (!eventIds.add(signature)) errors.add('حدث تقدم مكرر: $id');
             final timestamp = DateTime.tryParse(event['at'] as String);
-            if (timestamp != null && lastEvent != null && timestamp.isBefore(lastEvent)) {
+            if (timestamp != null &&
+                lastEvent != null &&
+                timestamp.isBefore(lastEvent)) {
               errors.add('ترتيب زمني غير صالح: $id');
             }
             if (timestamp != null) lastEvent = timestamp;
             if (previousTo != null && event['from'] != previousTo) {
               errors.add('سلسلة انتقالات غير متصلة: $id');
             }
-            if (event['from'] == event['to']) errors.add('انتقال بلا تغيير: $id');
+            if (event['from'] == event['to'])
+              errors.add('انتقال بلا تغيير: $id');
             previousTo = event['to'] as int;
           }
-          if (event is! Map || event['from'] is! int || event['to'] is! int ||
-              (event['from'] as int) < 0 || (event['from'] as int) > 2 ||
-              (event['to'] as int) < 0 || (event['to'] as int) > 2 ||
+          if (event is! Map ||
+              event['from'] is! int ||
+              event['to'] is! int ||
+              (event['from'] as int) < 0 ||
+              (event['from'] as int) > 2 ||
+              (event['to'] as int) < 0 ||
+              (event['to'] as int) > 2 ||
               DateTime.tryParse(event['at']?.toString() ?? '') == null) {
             errors.add('انتقال حالة غير صالح: $id');
             break;
@@ -54,7 +65,8 @@ class LessonProgress {
         errors.add('آخر انتقال لا يطابق الحالة الحالية: $id');
       }
       final position = r['position'];
-      if (position != null && (position is! int || position < 0 || position > 100)) {
+      if (position != null &&
+          (position is! int || position < 0 || position > 100)) {
         errors.add('موضع داخل الدرس غير صالح: $id');
       }
     }
@@ -63,11 +75,14 @@ class LessonProgress {
 
   /// Position inside a lesson, as a percentage 0-100. Only a lesson in progress keeps one.
   /// Saving it does not change updatedAt, so browsing a lesson never counts as new activity.
-  static List<Map<String, dynamic>> setPosition(List<Map<String, dynamic>> records, String id, int percent) {
-    if (percent < 0 || percent > 100) throw const FormatException('Position must be 0-100');
+  static List<Map<String, dynamic>> setPosition(
+      List<Map<String, dynamic>> records, String id, int percent) {
+    if (percent < 0 || percent > 100)
+      throw const FormatException('Position must be 0-100');
     final index = records.indexWhere((r) => r['id'] == id);
     if (index < 0 || records[index]['status'] != 1) {
-      throw const FormatException('Position applies to lessons in progress only');
+      throw const FormatException(
+          'Position applies to lessons in progress only');
     }
     final next = records.map((r) => Map<String, dynamic>.from(r)).toList();
     next[index]['position'] = percent;
@@ -81,13 +96,16 @@ class LessonProgress {
       throw const FormatException('Invalid progress update');
     }
     final at = (now ?? DateTime.now()).toUtc().toIso8601String();
-    if (validate(records).isNotEmpty) throw const FormatException('Invalid existing progress');
+    if (validate(records).isNotEmpty)
+      throw const FormatException('Invalid existing progress');
     final next = records.map((r) => Map<String, dynamic>.from(r)).toList();
     final index = next.indexWhere((r) => r['id'] == id);
     // Repeated status writes are idempotent: they do not fabricate activity.
     if (index >= 0 && next[index]['status'] == status) return next;
     final record = <String, dynamic>{
-      'id': id, 'status': status, 'updatedAt': at,
+      'id': id,
+      'status': status,
+      'updatedAt': at,
       'completedAt': status == 2 ? at : null,
     };
     // Append-only transitions are persisted atomically in the existing progress record.
@@ -102,7 +120,8 @@ class LessonProgress {
     if (transitions.isNotEmpty) {
       final last = DateTime.tryParse(transitions.last['at']?.toString() ?? '');
       if (last != null && DateTime.parse(at).isBefore(last)) {
-        throw const FormatException('Transition timestamp precedes recorded history');
+        throw const FormatException(
+            'Transition timestamp precedes recorded history');
       }
     }
     if (previous != status) {
@@ -114,7 +133,9 @@ class LessonProgress {
         record['completedAt'] = next[index]['completedAt'] ?? at;
       }
       // Keep the position only while the lesson stays in progress; completing it or resetting it drops it.
-      if (status == 1 && next[index]['status'] == 1 && next[index]['position'] != null) {
+      if (status == 1 &&
+          next[index]['status'] == 1 &&
+          next[index]['position'] != null) {
         record['position'] = next[index]['position'];
       }
       // The position reached before completion is kept separately, so a completion rule can still check it.
@@ -131,8 +152,9 @@ class LessonProgress {
     return next;
   }
 
-  static Map<String, int> counts(List<Map<String, dynamic>> nodes,
-      List<Map<String, dynamic>> records, {int? level}) {
+  static Map<String, int> counts(
+      List<Map<String, dynamic>> nodes, List<Map<String, dynamic>> records,
+      {int? level}) {
     final states = {for (final r in records) r['id'].toString(): r['status']};
     final selected = nodes.where((n) => level == null || n['level'] == level);
     var completed = 0;
@@ -144,7 +166,11 @@ class LessonProgress {
       if (state == 2) completed++;
       if (state == 1) active++;
     }
-    return {'total': total, 'completed': completed, 'active': active,
-      'notStarted': total - completed - active};
+    return {
+      'total': total,
+      'completed': completed,
+      'active': active,
+      'notStarted': total - completed - active
+    };
   }
 }

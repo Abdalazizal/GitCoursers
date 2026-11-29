@@ -3,8 +3,22 @@ import 'package:smart_horizons_academy/core/learning/plan_calendar_bridge.dart';
 
 void main() {
   final tasks = [
-    {'id': 'task-1', 'nodeId': 'lesson-1', 'title': 'رياضيات', 'date': '2026-11-20', 'minutes': 30, 'done': false},
-    {'id': 'task-2', 'nodeId': 'lesson-2', 'title': 'فيزياء', 'date': '2026-11-21', 'minutes': 45, 'done': true},
+    {
+      'id': 'task-1',
+      'nodeId': 'lesson-1',
+      'title': 'رياضيات',
+      'date': '2026-11-20',
+      'minutes': 30,
+      'done': false
+    },
+    {
+      'id': 'task-2',
+      'nodeId': 'lesson-2',
+      'title': 'فيزياء',
+      'date': '2026-11-21',
+      'minutes': 45,
+      'done': true
+    },
   ];
 
   test('imports unfinished tasks without modifying completed tasks', () {
@@ -21,8 +35,10 @@ void main() {
   });
 
   test('invalid session duration is rejected', () {
-    expect(() => PlanCalendarBridge.merge([], [
-      {'id': 'x', 'date': '2026-11-20', 'minutes': 0, 'done': false},
-    ]), throwsFormatException);
+    expect(
+        () => PlanCalendarBridge.merge([], [
+              {'id': 'x', 'date': '2026-11-20', 'minutes': 0, 'done': false},
+            ]),
+        throwsFormatException);
   });
 }

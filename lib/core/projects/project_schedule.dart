@@ -11,6 +11,7 @@ class ProjectSchedule {
   static const exportLimit = 2000;
   static const reminderHour = 8;
   static const maxReminders = 60;
+
   /// Notification IDs for project reminders start here, away from the study
   /// planner's hashed IDs and the overdue digest.
   static const reminderIdBase = 40000000;
@@ -27,27 +28,37 @@ class ProjectSchedule {
 
   /// Items due up to [horizon] days from today, overdue ones included. Archived
   /// projects, completed projects, done tasks and done milestones are skipped.
-  static List<Map<String, dynamic>> items(List<Map<String, dynamic>> projects,
-      List<Map<String, dynamic>> tasks, {required DateTime now,
-      int horizon = horizonDays, int limit = maxItems}) {
+  static List<Map<String, dynamic>> items(
+      List<Map<String, dynamic>> projects, List<Map<String, dynamic>> tasks,
+      {required DateTime now,
+      int horizon = horizonDays,
+      int limit = maxItems}) {
     final today = DateTime(now.year, now.month, now.day);
     final last = _dayIndex(today) + horizon;
     final open = <String, Map<String, dynamic>>{
       for (final p in projects)
-        if (p['archived'] != true && p['status'] != 'completed' &&
+        if (p['archived'] != true &&
+            p['status'] != 'completed' &&
             ProjectWorkflow.stateOf(p) != 'completed')
           p['id'].toString(): p,
     };
     final out = <Map<String, dynamic>>[];
     void add(String kind, String uid, String title, DateTime day) {
       if (_dayIndex(day) > last) return;
-      out.add({'kind': kind, 'uid': uid, 'title': title, 'day': day,
-        'days': _dayIndex(day) - _dayIndex(today)});
+      out.add({
+        'kind': kind,
+        'uid': uid,
+        'title': title,
+        'day': day,
+        'days': _dayIndex(day) - _dayIndex(today)
+      });
     }
+
     for (final p in open.values) {
       final pid = p['id'].toString();
       final day = _localDay(p['dueUtc']);
-      if (day != null) add('project', 'project-$pid', p['title'].toString(), day);
+      if (day != null)
+        add('project', 'project-$pid', p['title'].toString(), day);
       for (final m in (p['milestones'] as List? ?? const [])) {
         if (m is! Map || m['done'] == true) continue;
         final parsed = ProjectWorkflow.parseDate(m['due']?.toString() ?? '');
@@ -61,11 +72,15 @@ class ProjectSchedule {
       final p = open[t['projectId']?.toString()];
       if (p == null) continue;
       final day = _localDay(t['dueUtc']);
-      if (day != null) add('task', 'task-${t['id']}', t['title'].toString(), day);
+      if (day != null)
+        add('task', 'task-${t['id']}', t['title'].toString(), day);
     }
     out.sort((a, b) {
-      final byDay = _dayIndex(a['day'] as DateTime).compareTo(_dayIndex(b['day'] as DateTime));
-      return byDay != 0 ? byDay : a['title'].toString().compareTo(b['title'].toString());
+      final byDay = _dayIndex(a['day'] as DateTime)
+          .compareTo(_dayIndex(b['day'] as DateTime));
+      return byDay != 0
+          ? byDay
+          : a['title'].toString().compareTo(b['title'].toString());
     });
     return out.take(limit).toList();
   }
@@ -78,10 +93,15 @@ class ProjectSchedule {
     for (final it in items) {
       final day = it['day'] as DateTime;
       for (final offset in const [1, 0]) {
-        final at = DateTime(day.year, day.month, day.day - offset, reminderHour);
+        final at =
+            DateTime(day.year, day.month, day.day - offset, reminderHour);
         if (!at.isAfter(now)) continue;
-        out.add({'at': at, 'title': it['title'], 'key': '${it['uid']}:$offset',
-          'body': offset == 1 ? 'يُستحق غداً' : 'يُستحق اليوم'});
+        out.add({
+          'at': at,
+          'title': it['title'],
+          'key': '${it['uid']}:$offset',
+          'body': offset == 1 ? 'يُستحق غداً' : 'يُستحق اليوم'
+        });
       }
     }
     out.sort((a, b) => (a['at'] as DateTime).compareTo(b['at'] as DateTime));
@@ -95,8 +115,10 @@ class ProjectSchedule {
   static String _ymd(DateTime d) => '${d.year}${_two(d.month)}${_two(d.day)}';
 
   static String _escape(String s) => s
-      .replaceAll('\\', '\\\\').replaceAll(';', '\\;')
-      .replaceAll(',', '\\,').replaceAll('\n', '\\n');
+      .replaceAll('\\', '\\\\')
+      .replaceAll(';', '\\;')
+      .replaceAll(',', '\\,')
+      .replaceAll('\n', '\\n');
 
   /// Folds a line at 75 octets (RFC 5545): continuation lines start with a space.
   static String fold(String line) {
@@ -118,14 +140,23 @@ class ProjectSchedule {
     return out.toString();
   }
 
-  static const _prefix = {'project': 'مشروع: ', 'milestone': 'مرحلة: ', 'task': 'مهمة: '};
+  static const _prefix = {
+    'project': 'مشروع: ',
+    'milestone': 'مرحلة: ',
+    'task': 'مهمة: '
+  };
 
   /// All-day events, one per item, in an iCalendar (.ics) file.
-  static String toIcs(List<Map<String, dynamic>> items, {required DateTime now}) {
+  static String toIcs(List<Map<String, dynamic>> items,
+      {required DateTime now}) {
     final utc = now.toUtc();
-    final stamp = '${_ymd(utc)}T${_two(utc.hour)}${_two(utc.minute)}${_two(utc.second)}Z';
+    final stamp =
+        '${_ymd(utc)}T${_two(utc.hour)}${_two(utc.minute)}${_two(utc.second)}Z';
     final lines = <String>[
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Smart Horizons//Projects//AR', 'CALSCALE:GREGORIAN',
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Smart Horizons//Projects//AR',
+      'CALSCALE:GREGORIAN',
     ];
     for (final it in items) {
       final day = it['day'] as DateTime;

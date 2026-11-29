@@ -5,7 +5,8 @@ import 'package:smart_horizons_academy/core/home/home_hub.dart';
 import 'package:smart_horizons_academy/core/home/home_layout.dart';
 
 void main() {
-  test('separate color channels and effects survive normalization and snapshot', () {
+  test('separate color channels and effects survive normalization and snapshot',
+      () {
     final normalized = HomeHub.normalizeSettings({
       'cardColors': {'welcome': '123456'},
       'cardTextColors': {'welcome': 'FFFFFF', 'invalid': 'FFFFFF'},
@@ -35,10 +36,11 @@ void main() {
   });
 
   test('contrast calculation and gradient orientation are deterministic', () {
-    expect(HomeCardPalette.contrast(Colors.black, Colors.white), closeTo(21, .01));
+    expect(
+        HomeCardPalette.contrast(Colors.black, Colors.white), closeTo(21, .01));
     expect(HomeCardPalette.hex(const Color(0xFF123456)), '123456');
     final gradient = HomeCardPalette.advancedGradient(
-      start: Colors.red, end: Colors.blue, intensity: 1, degrees: 90);
+        start: Colors.red, end: Colors.blue, intensity: 1, degrees: 90);
     expect(gradient, isNotNull);
     expect(gradient!.colors.last.toARGB32(), Colors.blue.toARGB32());
   });

@@ -10,8 +10,8 @@ import 'package:smart_horizons_academy/core/storage/duration_storage_upgrade.dar
 void main() {
   test('CSV exact seconds override stale compatibility minutes', () {
     final result = AcademyCsvImport.toNodes(
-      'id,type,title,durationMinutes,durationSeconds\n'
-      'lesson-1,lesson,Test,9999,75\n');
+        'id,type,title,durationMinutes,durationSeconds\n'
+        'lesson-1,lesson,Test,9999,75\n');
     expect(result.nodes, hasLength(1));
     expect(result.nodes.single['durationSeconds'], 75);
     expect(result.nodes.single['durationMinutes'], 2);
@@ -19,16 +19,19 @@ void main() {
 
   test('CSV rejects invalid seconds even if legacy minutes are valid', () {
     final result = AcademyCsvImport.toNodes(
-      'id,type,title,durationMinutes,durationSeconds\n'
-      'lesson-1,lesson,Test,2,0\n');
+        'id,type,title,durationMinutes,durationSeconds\n'
+        'lesson-1,lesson,Test,2,0\n');
     expect(result.nodes, isEmpty);
     expect(result.warnings, isNotEmpty);
   });
 
   test('planner rejects sessions exceeding eight hours', () {
     final row = <String, dynamic>{
-      'id': 'session', 'title': 'Test', 'startsAt': '2026-11-18T10:00:00',
-      'priority': 'normal', 'durationMinutes': 481,
+      'id': 'session',
+      'title': 'Test',
+      'startsAt': '2026-11-18T10:00:00',
+      'priority': 'normal',
+      'durationMinutes': 481,
     };
     expect(StudyPlanner.validSession(row), isFalse);
     row['durationMinutes'] = 2;
@@ -36,23 +39,28 @@ void main() {
     expect(StudyPlanner.validSession(row), isTrue);
   });
 
-  test('migration is idempotent and preserves fractional minutes as seconds', () {
+  test('migration is idempotent and preserves fractional minutes as seconds',
+      () {
     final first = DurationMigration.migrateRecord('stage3_planner_sessions',
-      {'id':'s', 'durationMinutes': 3, 'durationSeconds': 121});
+        {'id': 's', 'durationMinutes': 3, 'durationSeconds': 121});
     expect(first['durationMinutes'], 3);
     expect(first['durationSeconds'], 121);
-    expect(DurationMigration.migrateRecord('stage3_planner_sessions', first), first);
+    expect(DurationMigration.migrateRecord('stage3_planner_sessions', first),
+        first);
   });
 
-  test('recovers interrupted previous-version journal before upgrading', () async {
+  test('recovers interrupted previous-version journal before upgrading',
+      () async {
     final directory = await Directory.systemTemp.createTemp('duration458');
     Hive.init(directory.path);
     try {
       final box = await Hive.openBox<String>('upgrade458');
       await box.put('stage3_study_plan', '[{"id":"s","minutes":90}]');
-      await box.put('__duration_upgrade_v457_journal', jsonEncode({
-        'stage3_study_plan':'[{"id":"s","minutes":2}]',
-      }));
+      await box.put(
+          '__duration_upgrade_v457_journal',
+          jsonEncode({
+            'stage3_study_plan': '[{"id":"s","minutes":2}]',
+          }));
       await DurationStorageUpgrade.run(box);
       final rows = jsonDecode(box.get('stage3_study_plan')!) as List;
       expect(rows.single['durationSeconds'], 120);

@@ -17,7 +17,9 @@ class CalendarReminderRules {
     if (value is! List || value.length > 3) return false;
     final values = <int>{};
     for (final minute in value) {
-      if (minute is! int || !choices.containsKey(minute) || !values.add(minute)) {
+      if (minute is! int ||
+          !choices.containsKey(minute) ||
+          !values.add(minute)) {
         return false;
       }
     }
@@ -39,7 +41,10 @@ class CalendarReminderRules {
     if (value is! List || value.length > 3) return false;
     final unique = <int>{};
     for (final offset in value) {
-      if (offset is! int || offset < 0 || offset > 86400 || !unique.add(offset)) {
+      if (offset is! int ||
+          offset < 0 ||
+          offset > 86400 ||
+          !unique.add(offset)) {
         return false;
       }
     }
@@ -57,8 +62,11 @@ class CalendarReminderRules {
   static List<CalendarReminder> upcoming(
       List<Map<String, dynamic>> occurrences, DateTime now,
       {int maxCount = 40, int? horizonDays}) {
-    if (maxCount <= 0 || (horizonDays != null && horizonDays <= 0)) return const [];
-    final until = horizonDays == null ? null : now.toUtc().add(Duration(days: horizonDays));
+    if (maxCount <= 0 || (horizonDays != null && horizonDays <= 0))
+      return const [];
+    final until = horizonDays == null
+        ? null
+        : now.toUtc().add(Duration(days: horizonDays));
     final result = <CalendarReminder>[];
     for (final occurrence in occurrences) {
       if (occurrence['archived'] == true ||
@@ -68,16 +76,21 @@ class CalendarReminderRules {
       final id = occurrence['id'];
       if (id is! String) continue;
       final start = DateTime.tryParse(
-        (occurrence['instanceStartUtc'] ?? occurrence['startUtc'])?.toString() ?? '');
+          (occurrence['instanceStartUtc'] ?? occurrence['startUtc'])
+                  ?.toString() ??
+              '');
       if (start == null) continue;
       for (final seconds in offsetsSeconds(occurrence)) {
         final time = start.subtract(Duration(seconds: seconds));
         if (time.isAfter(now) &&
             (until == null || !time.toUtc().isAfter(until))) {
           result.add(CalendarReminder(
-            eventId: id, occurrenceUtc: start.toUtc(),
-            notifyAtUtc: time.toUtc(), title: occurrence['title']?.toString() ?? '',
-            minutesBefore: (seconds + 59) ~/ 60, secondsBefore: seconds));
+              eventId: id,
+              occurrenceUtc: start.toUtc(),
+              notifyAtUtc: time.toUtc(),
+              title: occurrence['title']?.toString() ?? '',
+              minutesBefore: (seconds + 59) ~/ 60,
+              secondsBefore: seconds));
         }
       }
     }
@@ -90,8 +103,13 @@ class CalendarReminderRules {
 }
 
 class CalendarReminder {
-  const CalendarReminder({required this.eventId, required this.occurrenceUtc,
-      required this.notifyAtUtc, required this.title, required this.minutesBefore, int? secondsBefore})
+  const CalendarReminder(
+      {required this.eventId,
+      required this.occurrenceUtc,
+      required this.notifyAtUtc,
+      required this.title,
+      required this.minutesBefore,
+      int? secondsBefore})
       : secondsBefore = secondsBefore ?? minutesBefore * 60;
   final String eventId;
   final DateTime occurrenceUtc;
@@ -99,5 +117,6 @@ class CalendarReminder {
   final String title;
   final int minutesBefore;
   final int secondsBefore;
-  String get identity => '$eventId|${occurrenceUtc.toIso8601String()}|$secondsBefore';
+  String get identity =>
+      '$eventId|${occurrenceUtc.toIso8601String()}|$secondsBefore';
 }

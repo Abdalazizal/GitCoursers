@@ -23,8 +23,13 @@ class PerformanceAudit {
     void event(Object? raw, {required bool valid}) {
       final date = _date(raw);
       if (date == null || !valid) return;
-      if (date.isBefore(start) || date.isAfter(end)) { outOfWindow++; } else { validEvents++; }
+      if (date.isBefore(start) || date.isAfter(end)) {
+        outOfWindow++;
+      } else {
+        validEvents++;
+      }
     }
+
     for (final row in tasks) {
       final id = row['id']?.toString();
       if (id != null && id.isNotEmpty && !seen.add('task:$id')) duplicates++;
@@ -44,10 +49,12 @@ class PerformanceAudit {
     }
     for (final row in assessments) {
       final id = row['id']?.toString();
-      if (id != null && id.isNotEmpty && !seen.add('assessment:$id')) duplicates++;
+      if (id != null && id.isNotEmpty && !seen.add('assessment:$id'))
+        duplicates++;
       if (_date(row['completedAt']) == null) invalidAssessmentTimes++;
       final score = row['percent'];
-      if (score != null && (score is! num || !score.isFinite || score < 0 || score > 100)) {
+      if (score != null &&
+          (score is! num || !score.isFinite || score < 0 || score > 100)) {
         invalidAssessmentScores++;
       }
       event(row['completedAt'], valid: true);
@@ -68,15 +75,22 @@ class PerformanceAudit {
   }
 
   static int issues(Map<String, int> audit) =>
-      (audit['duplicateIds'] ?? 0) + (audit['invalidTaskDates'] ?? 0) +
-      (audit['completedWithoutTime'] ?? 0) + (audit['invalidLessonTimes'] ?? 0) +
-      (audit['invalidAssessmentTimes'] ?? 0) + (audit['invalidAssessmentScores'] ?? 0);
+      (audit['duplicateIds'] ?? 0) +
+      (audit['invalidTaskDates'] ?? 0) +
+      (audit['completedWithoutTime'] ?? 0) +
+      (audit['invalidLessonTimes'] ?? 0) +
+      (audit['invalidAssessmentTimes'] ?? 0) +
+      (audit['invalidAssessmentScores'] ?? 0);
 
-  static String csv({required DateTime start, required DateTime end,
-    required Map<String, int> audit}) {
-    final lines = <String>['metric,value',
+  static String csv(
+      {required DateTime start,
+      required DateTime end,
+      required Map<String, int> audit}) {
+    final lines = <String>[
+      'metric,value',
       'window_start,${start.toIso8601String()}',
-      'window_end,${end.toIso8601String()}'];
+      'window_end,${end.toIso8601String()}'
+    ];
     for (final key in audit.keys.toList()..sort()) {
       lines.add('$key,${audit[key]}');
     }

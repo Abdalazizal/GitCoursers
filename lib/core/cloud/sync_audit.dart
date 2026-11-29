@@ -24,7 +24,8 @@ class SyncAudit {
           conflicts.add(id);
         }
       }
-      result[key] = SyncSectionAudit(localOnly, remoteOnly, identical, conflicts);
+      result[key] =
+          SyncSectionAudit(localOnly, remoteOnly, identical, conflicts);
     }
     return result;
   }
@@ -63,7 +64,8 @@ class SyncAudit {
 }
 
 class SyncSectionAudit {
-  const SyncSectionAudit(this.localOnly, this.remoteOnly, this.identical, this.conflicts);
+  const SyncSectionAudit(
+      this.localOnly, this.remoteOnly, this.identical, this.conflicts);
   final int localOnly;
   final int remoteOnly;
   final int identical;

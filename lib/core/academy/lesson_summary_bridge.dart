@@ -22,12 +22,17 @@ class LessonSummaryBridge {
     final quote = body[paragraph].split('\n').map((s) => '> $s').join('\n');
     final title = publishedLesson['title']?.toString() ?? 'درس';
     final summaryTitle = 'ملخص: $title';
-    return KnowledgeStudio.create(id: id,
-      title: summaryTitle.length > 180 ? summaryTitle.substring(0, 180) : summaryTitle,
-      markdown: '## مقتطف من الدرس\n\n$quote\n\n## أفكاري وملاحظاتي\n\n',
-      folder: 'ملخصات الدروس', tags: const ['من درس'],
-      sourceRef: 'academy:${publishedLesson['id']}@$version#paragraph=${paragraph + 1}',
-      now: now);
+    return KnowledgeStudio.create(
+        id: id,
+        title: summaryTitle.length > 180
+            ? summaryTitle.substring(0, 180)
+            : summaryTitle,
+        markdown: '## مقتطف من الدرس\n\n$quote\n\n## أفكاري وملاحظاتي\n\n',
+        folder: 'ملخصات الدروس',
+        tags: const ['من درس'],
+        sourceRef:
+            'academy:${publishedLesson['id']}@$version#paragraph=${paragraph + 1}',
+        now: now);
   }
 
   /// Index active local summaries by their immutable lesson reference.
@@ -40,15 +45,18 @@ class LessonSummaryBridge {
       return source is String &&
           LessonSummaryReference.tryParse(source)?.lessonId == lessonId;
     }).toList()
-      ..sort((a, b) => b['updatedAt'].toString().compareTo(a['updatedAt'].toString()));
+      ..sort((a, b) =>
+          b['updatedAt'].toString().compareTo(a['updatedAt'].toString()));
   }
 }
 
 /// Safely interpret only links produced by the local lesson-to-summary bridge.
 /// Arbitrary links or learner-written strings do not become trusted citations.
 class LessonSummaryReference {
-  const LessonSummaryReference({required this.lessonId,
-    required this.sourceVersion, required this.paragraph});
+  const LessonSummaryReference(
+      {required this.lessonId,
+      required this.sourceVersion,
+      required this.paragraph});
   final String lessonId;
   final String sourceVersion;
   final int paragraph;
@@ -59,12 +67,14 @@ class LessonSummaryReference {
     if (match == null) return null;
     final version = match.group(2)!;
     final paragraph = int.tryParse(match.group(3)!);
-    if (DateTime.tryParse(version) == null || paragraph == null ||
+    if (DateTime.tryParse(version) == null ||
+        paragraph == null ||
         paragraph > 100000) {
       return null;
     }
     return LessonSummaryReference(
-      lessonId: match.group(1)!, sourceVersion: version,
-      paragraph: paragraph);
+        lessonId: match.group(1)!,
+        sourceVersion: version,
+        paragraph: paragraph);
   }
 }

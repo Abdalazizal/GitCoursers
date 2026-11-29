@@ -3,8 +3,8 @@ import 'package:smart_horizons_academy/core/knowledge/knowledge_studio.dart';
 
 void main() {
   final at = DateTime.utc(2026, 11, 15);
-  Map<String, dynamic> note(String id, String title) =>
-    KnowledgeStudio.create(id: id, title: title, markdown: 'محتوى موثق', now: at);
+  Map<String, dynamic> note(String id, String title) => KnowledgeStudio.create(
+      id: id, title: title, markdown: 'محتوى موثق', now: at);
 
   test('استيراد JSON الفعلي يعيد السجلات المطابقة للبنية دون تغييرها', () {
     final docs = [note('a', 'الأول'), note('b', 'الثاني')];
@@ -31,15 +31,21 @@ void main() {
   });
 
   test('يرفض ملفاً خبيثاً أو غير متطابق أو ذا معرّفات مكررة', () {
-    expect(() => KnowledgeStudio.readJson('{"format":"unknown","documents":[]}'),
-      throwsFormatException);
+    expect(
+        () => KnowledgeStudio.readJson('{"format":"unknown","documents":[]}'),
+        throwsFormatException);
     expect(() => KnowledgeStudio.readJson('[]'), throwsFormatException);
     final duplicate = KnowledgeStudio.exportJson([note('one', 'أ')]);
-    final wrong = duplicate.replaceFirst('"documents":[{', '"documents":[{"id":"one"},');
+    final wrong =
+        duplicate.replaceFirst('"documents":[{', '"documents":[{"id":"one"},');
     expect(() => KnowledgeStudio.readJson(wrong), throwsFormatException);
-    expect(() => KnowledgeStudio.readJson(List.filled(4 * 1024 * 1024 + 1, 'a').join()),
-      throwsFormatException);
-    expect(() => KnowledgeStudio.previewImport([note('one', 'أ')],
-      [note('duplicate', 'ب'), note('duplicate', 'ج')]), throwsFormatException);
+    expect(
+        () => KnowledgeStudio.readJson(
+            List.filled(4 * 1024 * 1024 + 1, 'a').join()),
+        throwsFormatException);
+    expect(
+        () => KnowledgeStudio.previewImport([note('one', 'أ')],
+            [note('duplicate', 'ب'), note('duplicate', 'ج')]),
+        throwsFormatException);
   });
 }

@@ -17,12 +17,22 @@ class UnifiedProgress {
     final end = DateTime(now.year, now.month, now.day, 23, 59, 59);
     final calendar = RecurringSessions.progress(sessions, start, end);
     final recent = ProgressDashboard.recentScores(history);
-    final scores = recent.where((e) => e['percent'] is num).map((e) => (e['percent'] as num).toDouble()).toList();
-    final average = scores.isEmpty ? null : scores.reduce((a, b) => a + b) / scores.length;
-    final due = SpacedReview.dueQuestions(questions: questions, states: reviewStates, now: now).length;
+    final scores = recent
+        .where((e) => e['percent'] is num)
+        .map((e) => (e['percent'] as num).toDouble())
+        .toList();
+    final average =
+        scores.isEmpty ? null : scores.reduce((a, b) => a + b) / scores.length;
+    final due = SpacedReview.dueQuestions(
+            questions: questions, states: reviewStates, now: now)
+        .length;
     final pendingGoals = goals.where((g) => g['done'] != true).length;
     final performance = ProgressDashboard.subjectPerformance(history);
-    final weakSubjects = performance.entries.where((e) => e.value < 60).map((e) => e.key).toList()..sort();
+    final weakSubjects = performance.entries
+        .where((e) => e.value < 60)
+        .map((e) => e.key)
+        .toList()
+      ..sort();
     return {
       'lessons': lessonCounts(lessonProgress),
       'calendar': calendar,
@@ -34,9 +44,12 @@ class UnifiedProgress {
       'subjectPerformance': performance,
       'recommendations': [
         if (due > 0) 'راجع $due سؤالاً مستحقاً في المراجعة المتباعدة.',
-        if (weakSubjects.isNotEmpty) 'ركز على المواد الأقل من 60%: ${weakSubjects.join('، ')}.',
+        if (weakSubjects.isNotEmpty)
+          'ركز على المواد الأقل من 60%: ${weakSubjects.join('، ')}.',
         if (pendingGoals > 0) 'راجع أهدافك المفتوحة ($pendingGoals).',
-        if ((calendar['scheduled'] ?? 0) > 0 && (calendar['completed'] ?? 0) == 0) 'ابدأ بإكمال جلسة دراسية من جدول هذا الأسبوع.',
+        if ((calendar['scheduled'] ?? 0) > 0 &&
+            (calendar['completed'] ?? 0) == 0)
+          'ابدأ بإكمال جلسة دراسية من جدول هذا الأسبوع.',
       ],
     };
   }
@@ -51,7 +64,11 @@ class UnifiedProgress {
     for (final row in records) {
       final id = row['id'];
       final status = row['status'];
-      if (id is! String || id.isEmpty || status is! int || status < 0 || status > 2 ||
+      if (id is! String ||
+          id.isEmpty ||
+          status is! int ||
+          status < 0 ||
+          status > 2 ||
           !seen.add(id)) {
         invalid++;
         continue;

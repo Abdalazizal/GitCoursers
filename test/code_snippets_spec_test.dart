@@ -2,60 +2,89 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/core/knowledge/knowledge_studio.dart';
 import 'package:smart_horizons_academy/core/knowledge/code_snippets.dart';
 
-List<String> _texts(List<CodeToken> tokens, CodeTokenKind kind) =>
-    [for (final t in tokens) if (t.kind == kind) t.text];
+List<String> _texts(List<CodeToken> tokens, CodeTokenKind kind) => [
+      for (final t in tokens)
+        if (t.kind == kind) t.text
+    ];
 
 void main() {
-  test('the info string gives the language, the example marker and the lab reference', () {
-    final doc = KnowledgeStudio.create(id: 'a', title: 'T',
-      markdown: '```dart example lab=lab-7\nvoid main() {}\n```');
+  test(
+      'the info string gives the language, the example marker and the lab reference',
+      () {
+    final doc = KnowledgeStudio.create(
+        id: 'a',
+        title: 'T',
+        markdown: '```dart example lab=lab-7\nvoid main() {}\n```');
     final s = CodeSnippets.fromDocuments([doc]).single;
     expect(s.language, 'dart');
     expect(s.isExample, true);
     expect(s.labRef, 'lab-7');
   });
 
-  test('the Arabic example marker works, and a marker with no language reads as نص', () {
-    final doc = KnowledgeStudio.create(id: 'a', title: 'T', markdown: '```مثال\nx = 1\n```');
+  test(
+      'the Arabic example marker works, and a marker with no language reads as نص',
+      () {
+    final doc = KnowledgeStudio.create(
+        id: 'a', title: 'T', markdown: '```مثال\nx = 1\n```');
     final s = CodeSnippets.fromDocuments([doc]).single;
     expect(s.isExample, true);
     expect(s.language, 'نص');
   });
 
-  test('a lab reference is cut to 80 characters and an empty one is ignored', () {
-    final long = KnowledgeStudio.create(id: 'a', title: 'T', markdown: '```lab=${'a' * 100}\nx\n```');
+  test('a lab reference is cut to 80 characters and an empty one is ignored',
+      () {
+    final long = KnowledgeStudio.create(
+        id: 'a', title: 'T', markdown: '```lab=${'a' * 100}\nx\n```');
     expect(CodeSnippets.fromDocuments([long]).single.labRef!.length, 80);
-    final empty = KnowledgeStudio.create(id: 'b', title: 'T', markdown: '```lab=\nx\n```');
+    final empty = KnowledgeStudio.create(
+        id: 'b', title: 'T', markdown: '```lab=\nx\n```');
     expect(CodeSnippets.fromDocuments([empty]).single.labRef, isNull);
   });
 
   test('language and examples-only filters narrow the list', () {
-    final doc = KnowledgeStudio.create(id: 'a', title: 'T',
-      markdown: '```dart\nA\n```\n\n```Python example\nB\n```');
-    expect(CodeSnippets.fromDocuments([doc], language: 'python').map((s) => s.content), ['B']);
-    expect(CodeSnippets.fromDocuments([doc], examplesOnly: true).map((s) => s.content), ['B']);
-    expect(CodeSnippets.fromDocuments([doc], language: 'dart', examplesOnly: true), isEmpty);
+    final doc = KnowledgeStudio.create(
+        id: 'a',
+        title: 'T',
+        markdown: '```dart\nA\n```\n\n```Python example\nB\n```');
+    expect(
+        CodeSnippets.fromDocuments([doc], language: 'python')
+            .map((s) => s.content),
+        ['B']);
+    expect(
+        CodeSnippets.fromDocuments([doc], examplesOnly: true)
+            .map((s) => s.content),
+        ['B']);
+    expect(
+        CodeSnippets.fromDocuments([doc], language: 'dart', examplesOnly: true),
+        isEmpty);
   });
 
   test('search ignores Arabic diacritics and finds the lab reference', () {
-    final doc = KnowledgeStudio.create(id: 'a', title: 'مُقتطف',
-      markdown: '```dart lab=lab-7\nx\n```');
+    final doc = KnowledgeStudio.create(
+        id: 'a', title: 'مُقتطف', markdown: '```dart lab=lab-7\nx\n```');
     expect(CodeSnippets.fromDocuments([doc], query: 'مقتطف').length, 1);
     expect(CodeSnippets.fromDocuments([doc], query: 'LAB-7').length, 1);
     expect(CodeSnippets.fromDocuments([doc], query: 'غير موجود'), isEmpty);
   });
 
-  test('blank and unclosed fences give no snippet, and ids follow the order in the document', () {
-    final blank = KnowledgeStudio.create(id: 'b', title: 'T', markdown: '```dart\n   \n```');
+  test(
+      'blank and unclosed fences give no snippet, and ids follow the order in the document',
+      () {
+    final blank = KnowledgeStudio.create(
+        id: 'b', title: 'T', markdown: '```dart\n   \n```');
     expect(CodeSnippets.fromDocuments([blank]), isEmpty);
-    final open = KnowledgeStudio.create(id: 'o', title: 'T', markdown: '```dart\nx');
+    final open =
+        KnowledgeStudio.create(id: 'o', title: 'T', markdown: '```dart\nx');
     expect(CodeSnippets.fromDocuments([open]), isEmpty);
-    final two = KnowledgeStudio.create(id: 'a', title: 'T',
-      markdown: '```\nfirst\n```\n\n```\nsecond\n```');
-    expect(CodeSnippets.fromDocuments([two]).map((s) => s.id), ['a::0', 'a::1']);
+    final two = KnowledgeStudio.create(
+        id: 'a', title: 'T', markdown: '```\nfirst\n```\n\n```\nsecond\n```');
+    expect(
+        CodeSnippets.fromDocuments([two]).map((s) => s.id), ['a::0', 'a::1']);
   });
 
-  test('safe copy removes invisible characters and turns Windows line breaks into plain ones', () {
+  test(
+      'safe copy removes invisible characters and turns Windows line breaks into plain ones',
+      () {
     final r = CodeSnippets.safeCopy('a​b\r\nc﻿');
     expect(r.text, 'ab\nc');
     expect(r.removed, 2);
@@ -90,7 +119,9 @@ void main() {
     expect(_texts(t, CodeTokenKind.number), ['2.5']);
   });
 
-  test('an unknown language still colours strings and comments, and an open string stays plain', () {
+  test(
+      'an unknown language still colours strings and comments, and an open string stays plain',
+      () {
     expect(CodeHighlight.family('unknown'), 'generic');
     final t = CodeHighlight.tokenize('a // b\n"abc', 'unknown');
     expect(_texts(t, CodeTokenKind.comment), ['// b']);
