@@ -19,7 +19,10 @@ class CatalogInsights {
         final key =
             workspaceKey(section['id'].toString(), child['id'] as String);
         for (final record in records[key] ?? const <Map<String, dynamic>>[]) {
-          if (SectionRecords.isArchived(record)) continue;
+          if (SectionRecords.isArchived(record) ||
+              SectionRecords.isTrashed(record)) {
+            continue;
+          }
           sectionTotal++;
           if (record['status'] == 'done') sectionDone++;
           if (record['status'] == 'active') sectionActive++;
@@ -65,7 +68,9 @@ class CatalogInsights {
         final child = Map<String, dynamic>.from(raw);
         final key = workspaceKey(sid, child['id'].toString());
         for (final row in records[key] ?? const <Map<String, dynamic>>[]) {
-          if (SectionRecords.isArchived(row)) continue;
+          if (SectionRecords.isArchived(row) || SectionRecords.isTrashed(row)) {
+            continue;
+          }
           if (status != 'all' && row['status'] != status) continue;
           if (!SectionRecords.normalized(
                   "${row['title'] ?? ''} ${row['body'] ?? ''} ${row['extra'] ?? ''} ${row['tags'] ?? ''} "

@@ -2,6 +2,12 @@
 /// Archived records remain in the original key and can be restored, including
 /// when earlier versions of the app did not provide the `archivedAt` field.
 class SectionRecords {
+  /// In the trash (soft deleted, see SectionRecordOps); excluded everywhere
+  /// except the trash view.
+  static bool isTrashed(Map<String, dynamic> record) =>
+      record['deletedAt'] is String &&
+      (record['deletedAt'] as String).isNotEmpty;
+
   static bool isArchived(Map<String, dynamic> record) =>
       record['archivedAt'] is String &&
       (record['archivedAt'] as String).isNotEmpty;
@@ -40,6 +46,7 @@ class SectionRecords {
           {String query = '', String status = 'all', bool archived = false}) =>
       records
           .where((row) =>
+              !isTrashed(row) &&
               isArchived(row) == archived &&
               (status == 'all' || row['status'] == status) &&
               matches(row, query))
