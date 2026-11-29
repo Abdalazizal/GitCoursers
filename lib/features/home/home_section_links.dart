@@ -111,6 +111,7 @@ abstract final class HomeSectionLinks {
     'section_13_item_08': LinkedScreen.projectShowcase, // معرض الأعمال
     // الملف الشخصي (حساب سحابي)
     'section_14_item_01': LinkedScreen.mySecurity, // بيانات الحساب
+    'section_14_item_02': LinkedScreen.mySecurity, // البريد (العنوان والتوثيق)
     'section_14_item_03': LinkedScreen.mySecurity, // الأجهزة (إنهاء الجلسات)
     'section_14_item_04': LinkedScreen.mySecurity, // الأمان
     'section_14_item_07': LinkedScreen.mySecurity, // الخصوصية

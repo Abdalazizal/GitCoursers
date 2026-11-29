@@ -40,6 +40,7 @@ void main() {
       'section_13_item_06': 'تقييم المشرف',
       'section_13_item_08': 'معرض الأعمال',
       'section_14_item_01': 'بيانات الحساب',
+      'section_14_item_02': 'البريد',
       'section_14_item_03': 'الأجهزة',
       'section_14_item_04': 'الأمان',
       'section_14_item_07': 'الخصوصية',
