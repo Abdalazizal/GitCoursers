@@ -2,23 +2,49 @@
 
 نُفِّذت كلها على الكود النهائي لهذا الأمر. السجلات الكاملة في `delivery/v6206/phase2/`.
 
-## الملخص
+## الملخص (المرحلة 3، الكود النهائي)
 
 | الفحص | الأمر | النتيجة | السجل |
 |---|---|---|---|
-| التنسيق | `dart format --set-exit-if-changed lib test integration_test` | 1543 ملفًا، 0 تغيير | `format.log` |
-| التحليل الثابت | `flutter analyze` | **No issues found** | `analyze.log` |
-| اختبارات Flutter (وحدة + واجهة) | `flutter test` | **2670/2670** (7:56 دقيقة) | `flutter_test.log` |
-| فحص صياغة الخادم | `npm run check` و`npm run postcheck` | ناجح | `backend_check.log` |
-| اختبارات الخادم | `node --test test/*.test.cjs` | **2628/2628** | `backend_test.log` |
-| قواعد Firestore وStorage على المحاكي | `npm run test:rules` | **45/45** في تشغيلين متتاليين | `emulator_rules_run1.log`، `emulator_rules_run2.log` |
-| اختبار مكتب الاختبارات على المحاكي، مكررًا | `node --test emulator-tests/exam_lifecycle.test.cjs` ×8 | **8/8** | `emulator_exam_lifecycle_after_fix_x8.log` |
-| بناء الويب | `flutter build web --release` | ناجح | `build_web.log` |
-| بناء أندرويد | `flutter build apk --release --split-per-abi` ثم `--release` | ناجح (4 حزم) | `build_apk_split.log`، `build_apk_release.log` |
-| تفقد كل عناصر القائمة في المتصفح | `tool/functional_sweep/sweep.cjs` + `classify.py` | **134/134** تفتح، 0 أخطاء كونسول، 0 شاشات رمادية | `functional_sweep/` |
-| تفقد العناصر المرتبطة بقراءة نصوص محسّنة | `SWEEP_ONLY=… sweep.cjs` | **38/38**، و13 منها تعرض شرح الحاجة لحساب سحابي كما هو متوقع | `functional_sweep_linked/` |
+| التنسيق | `dart format --set-exit-if-changed lib test integration_test` | 1560 ملفًا، 0 تغيير | — |
+| التحليل الثابت | `flutter analyze` | **No issues found** | — |
+| اختبارات Flutter (وحدة + واجهة) | `flutter test` | **2701/2701** (7:03 دقيقة) | `flutter_test_p3.log` |
+| فحص صياغة الخادم | `npm run check` و`npm run postcheck` | ناجح | `backend_check_p3.log` |
+| اختبارات الخادم | `node --test test/*.test.cjs` | **2639/2639** | `backend_test_p3.log` |
+| قواعد Firestore وStorage وخدمات المحاكي | `npm run test:rules` | **47/47** في تشغيلين متتاليين | `emulator_rules_p3_run1.log`، `emulator_rules_p3_run2.log` |
+| بناء الويب | `flutter build web --release` | ناجح | `build_web_p3.log` |
+| بناء أندرويد | `flutter build apk` | انظر «بناء أندرويد بعد إضافة local_auth» أدناه | `build_apk_p3*.log` |
+| تفقد كل عناصر القائمة في المتصفح | `sweep.cjs` + `classify.py` | انظر `functional_sweep_p3/` | `functional_sweep_p3/` |
 
-## الاختبارات المضافة في هذا الأمر
+نتائج المرحلة 2 للمقارنة: Flutter 2670، الخادم 2628، المحاكي 45/45، تفقد 134/134.
+
+## الاختبارات المضافة في المرحلة 3
+
+| الملف | العدد | ما يتحقق منه |
+|---|---:|---|
+| `test/v6207_foundation_platform_panels_test.dart` | 3 | طلب ترقية مدير، ثم اعتماد مستقل، ثم تنفيذ المعتمِد؛ وإعدادات المنصة مع التحقق قبل الحفظ |
+| `backend/test/v6207_foundation_admin_queue.test.cjs` | 3 | قائمة الاعتمادات: الصلاحية، ومنع اعتماد صاحب الطلب، وإسقاط الصفوف التالفة |
+| `test/v6207_lab_template_edit_test.dart` | 2 | تعديل قالب المختبر بالمراجعة المتوقعة ونموذج الإجابة، ورفض نموذج إجابة لا يطابق المعايير |
+| `backend/test/v6207_lab_template_edit.test.cjs` | 3 | قراءة القالب للمالك فقط، ورفع المراجعة، والرفض عند التعارض أو عند خطأ الدرجات |
+| `test/v6207_learning_hall_retention_test.dart` | 3 | معاينة دون حذف أولًا، والتنفيذ بمعرف اعتماد وتأكيد، وشرح رفض الخادم، وحد الدفعة |
+| `test/v6207_assistant_hub_test.dart` | 5 | مدخل المساعد: كل عنصر له مسار، والتصريح بعدم وجود التلخيص وتوليد الأسئلة |
+| `test/v6207_app_lock_test.dart` | 13 | منطق القفل، والبوابة (عند البدء، وعند العودة بعد المهلة، وفشل التحقق، وجهاز بلا قفل)، وشاشة الإعداد، ونسخة الويب |
+| `test/v6207_preferences_hub_test.dart` | 1 | جامع التفضيلات وحفظ إعدادات الدراسة |
+| `test/v6207_staff_workload_test.dart` | 1 | عبء الكادر: الساعات، والحد، والنسبة، والأيام، واستبعاد الجلسات الملغاة |
+| `test/v6207_community_test.dart` | 6 | الرسائل (إرسال، وفتح المحادثة، وإبلاغ)، ورفض المراسلة بين الطلاب، وقائمة البلاغات لغير المسؤول، ومدخل المجتمع |
+| `backend/test/v6207_private_messages.test.cjs` | 5 | منطق الرسائل: صيغة الطلب، ومعرّف المحادثة، والأزواج المسموحة، والحد بالساعة، وصفوف الصندوق |
+| `backend/emulator-tests/private_messages.test.cjs` | 1 | خدمة الرسائل على المحاكي: الإرسال في الاتجاهين، وعدد غير المقروء، ومنع الغرباء، والإبلاغ وقرار المسؤول، والحد بالساعة |
+| `backend/emulator-tests/firestore_rules.test.cjs` (موسَّع) | +1 | مجموعات الرسائل الخاصة مغلقة على كل الأدوار حتى المشاركين |
+| `test/v6206_section_links_test.dart` (موسَّع) | — | الروابط الـ57 مثبتة بالمعرّف والعنوان |
+
+### عطل وُجد بالاختبار وأُصلح مركزيًا
+
+اختبار الرسائل كشف أن وحدة التحكم بالنص تُتلف بينما النافذة المنبثقة ما زالت في حركة الإغلاق، ويُبلغ Flutter عن «used after being disposed». النمط نفسه موجود في 111 موضعًا في المشروع.
+- **الإصلاح:** `horizonShowDialog` و`showSettledDialog` لا تُرجعان النتيجة إلا بعد انتهاء الإغلاق.
+- **أداة الاختبار:** `settleStorage` صارت تقدّم الوقت الوهمي في كل جولة، وعدد جولاتها 16، ليبدأ الحفظ اللاحق للإغلاق أثناء الإدخال والإخراج الحقيقي.
+- **التأكيدات:** لم يُعدَّل أي تأكيد. أول تشغيل بعد الإصلاح فشل فيه اختباران بسبب التوقيت، ثم مرّ الكل 2701/2701.
+
+## الاختبارات المضافة في المرحلة 2
 
 | الملف | العدد | ما يتحقق منه |
 |---|---:|---|

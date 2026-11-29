@@ -1,16 +1,16 @@
 # مصفوفة قواعد البيانات والعلاقات
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `7e98162`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `e617f34`. أعد تشغيله بعد أي تعديل.
 
 ## Firestore
 
-- عدد مسارات `match` في `firestore.rules`: **245**، وأسماء المجموعات المميزة: **35**.
+- عدد مسارات `match` في `firestore.rules`: **249**، وأسماء المجموعات المميزة: **35**.
 - مسارات `storage.rules`: **6**.
 - عزل المؤسسات: معظم البيانات تحت `institutions/{institutionId}/…`، والقواعد تقارن `institutionId` في رمز المستخدم بالمسار.
 - اختبارات القواعد على المحاكي: انظر `TEST_RESULTS.md`.
 
 | المجموعة | مرات ظهورها في مسارات القواعد |
 |---|---|
-| institutions | 202 |
+| institutions | 206 |
 | users | 6 |
 | history | 5 |
 | academy_calendar_device_bindings | 1 |
@@ -58,7 +58,7 @@
 
 ## التخزين المحلي (Hive عبر `LocalStore`)
 
-- مفاتيح معرّفة كثوابت في `lib/core`: **82**.
+- مفاتيح معرّفة كثوابت في `lib/core`: **83**.
 - الكتابة عبر `writeRecordsBatch` بمقارنة القيمة المتوقعة (compare-and-set)، مع سجل استرداد للمعاملات (`BatchRecoveryJournal`).
 - مفاتيح أقسام القائمة العامة: `section_content_<section>_<item>`، وسجل عملياتها `section_content_log_…`، وفلاترها المحفوظة `section_content_filters_…`.
 
@@ -79,6 +79,7 @@
 | academy_offline_study_packs_v1 | key | core/academy/offline_study_packs.dart |
 | academy_prerequisite_links_v1 | linksKey | core/academy/academy_curriculum.dart |
 | academy_studio_section_prefs_v1 | key | core/academy/studio_section_prefs.dart |
+| app_lock_settings_v1 | key | core/security/app_lock.dart |
 | audio_listening_v1 | storageKey | core/academy/audio_listening.dart |
 | calendar_view_preferences_v403 | key | core/calendar/calendar_view_preferences.dart |
 | catalog_edit_history_v6205 | key | core/catalog/catalog_edit_history.dart |

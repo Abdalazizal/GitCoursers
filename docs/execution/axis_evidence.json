@@ -40,7 +40,7 @@
   "title": "المؤسسة والهيكل الأكاديمي",
   "ui": 30,
   "backend": 21,
-  "tests": 12,
+  "tests": 13,
   "ui_sample": [
    "institution_snow_components.dart",
    "institution_surface_metrics.dart",
@@ -76,7 +76,7 @@
   "title": "المعلمون والموظفون",
   "ui": 0,
   "backend": 0,
-  "tests": 0,
+  "tests": 1,
   "ui_sample": [],
   "backend_sample": []
  },
@@ -117,9 +117,9 @@
  {
   "axis": 11,
   "title": "الوحدات والأسابيع والدروس",
-  "ui": 31,
+  "ui": 32,
   "backend": 38,
-  "tests": 49,
+  "tests": 50,
   "ui_sample": [
    "academy_lesson_assets_cloud.dart",
    "academy_lesson_cloud.dart",
@@ -242,9 +242,9 @@
  {
   "axis": 18,
   "title": "الحضور وقاعات التعلم",
-  "ui": 29,
+  "ui": 30,
   "backend": 41,
-  "tests": 27,
+  "tests": 28,
   "ui_sample": [
    "academy_learning_hall_assets_cloud.dart",
    "academy_learning_hall_journal_cloud.dart",
@@ -298,7 +298,7 @@
   "title": "مصمم القوالب",
   "ui": 27,
   "backend": 2,
-  "tests": 22,
+  "tests": 24,
   "ui_sample": [
    "studio_template_collections.dart",
    "template_bulk_fields.dart",
@@ -367,9 +367,9 @@
  {
   "axis": 26,
   "title": "الذكاء الاصطناعي والأتمتة",
-  "ui": 15,
+  "ui": 16,
   "backend": 10,
-  "tests": 4,
+  "tests": 5,
   "ui_sample": [
    "academy_recommendation_automation.dart",
    "academy_recommendation_automation_cloud.dart",
@@ -421,9 +421,9 @@
  {
   "axis": 29,
   "title": "الحوكمة والسياسات",
-  "ui": 57,
+  "ui": 58,
   "backend": 44,
-  "tests": 45,
+  "tests": 46,
   "ui_sample": [
    "academy_domain_governance.dart",
    "academy_dual_governance.dart",

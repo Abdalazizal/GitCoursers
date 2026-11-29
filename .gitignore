@@ -46,3 +46,7 @@ ui-debug.log
 # OS
 .DS_Store
 Thumbs.db
+
+# Python bytecode (tool/audit, tool/functional_sweep)
+__pycache__/
+*.pyc

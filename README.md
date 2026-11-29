@@ -2,7 +2,7 @@
 
 **Smart Horizons Comprehensive Academy** · تطبيق Flutter (Android وWeb) مع خادم Firebase Cloud Functions (Node.js).
 
-> الإصدار الحالي: **6.206.0+412** (الأمر التنفيذي الأول ثم الثاني).
+> الإصدار الحالي: **6.206.0+412** (الأمر التنفيذي الأول، ثم الثاني، ثم استكمال المتبقي).
 > - التقرير الهندسي للأمر الثاني ومصفوفاته: [`docs/execution/FINAL_ENGINEERING_REPORT_AR.md`](docs/execution/FINAL_ENGINEERING_REPORT_AR.md).
 > - تقرير الأمر الأول: [`docs/V6_206_ENGINEERING_REPORT_AR.md`](docs/V6_206_ENGINEERING_REPORT_AR.md).
 
@@ -12,12 +12,12 @@
 |---|---|
 | `flutter analyze` (مع قواعد `flutter_lints` القياسية) | **لا توجد مشكلات** |
 | `dart format --set-exit-if-changed lib test integration_test` | **ناجح** |
-| `flutter test` | **2670 ناجحًا، صفر فاشل** |
-| اختبارات الخادم `node --test backend/test/*.test.cjs` | **2628 ناجحًا، صفر فاشل** |
-| قواعد Firestore وStorage على المحاكي (`npm run test:rules`) | **45/45 في تشغيلين**؛ أُصلح سبب الإخفاق المتقطع في الخادم |
+| `flutter test` | **2701 ناجحًا، صفر فاشل** |
+| اختبارات الخادم `node --test backend/test/*.test.cjs` | **2639 ناجحًا، صفر فاشل** |
+| قواعد Firestore وStorage وخدمات المحاكي (`npm run test:rules`) | **47/47 في تشغيلين** |
 | `flutter build web --release` | **ناجح** |
 | `flutter build apk --release` / `--split-per-abi` | **ناجح** |
-| تفقّد عناصر القائمة الـ134 في المتصفح | **134/134 تُفتح، صفر أخطاء**: 115 بوظيفتها الحقيقية، و19 بمدير السجلات الموحد |
+| تفقّد عناصر القائمة الـ134 في المتصفح | كل العناصر تفتح وظيفتها أو مدخلًا حقيقيًا إليها (`delivery/v6206/phase2/functional_sweep_p3/`) |
 
 السجلات الكاملة في `delivery/v6206/` (الأمر الأول) و`delivery/v6206/phase2/` (الأمر الثاني). المصفوفات المطلوبة في `docs/execution/`.
 

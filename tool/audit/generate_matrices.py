@@ -72,6 +72,7 @@ for sc in screens:
 seed = json.loads(read('assets/data/sections_seed.json'))
 # Latest sweep first (phase 2), then the phase 1 sweep.
 sweep_path = next((p for p in (
+    os.path.join(ROOT, 'delivery', 'v6206', 'phase2', 'functional_sweep_p3', 'results.json'),
     os.path.join(ROOT, 'delivery', 'v6206', 'phase2', 'functional_sweep', 'results.json'),
     os.path.join(ROOT, 'delivery', 'v6206', 'functional_sweep', 'results.json')) if os.path.exists(p)), '')
 sweep = {}
@@ -224,6 +225,12 @@ write('SCREEN_COMPLETION_MATRIX.md', f"""# مصفوفة اكتمال الشاش�
 """)
 
 # ------------------------------------------------- SYSTEMS_COMPLETION --
+# Linked entries whose screen states that the named capability does not exist
+# and offers the nearest real alternative.
+DECLARED_MISSING = {
+    'section_10_item_03': 'التلخيص الآلي غير منفَّذ؛ الشاشة تصرّح بذلك وتقدّم استوديو الملخصات',
+    'section_10_item_04': 'توليد الأسئلة الآلي غير منفَّذ؛ الشاشة تصرّح بذلك وتقدّم بنك الأسئلة',
+}
 GENERIC_REASONS = {
     'section_10': 'المساعد الحقيقي موجود داخل نشاط كل درس، ويتطلب مؤسسة ودورة ودرسًا ومزود ذكاء اصطناعي خارجيًا مهيأً في الخادم',
     'section_12': 'لا يوجد نظام مجتمع (منتديات، رسائل، إشراف) في الخادم أو التطبيق',
@@ -238,6 +245,8 @@ for section in seed['sections']:
         r = sweep.get(c['id'], {})
         if c['id'] in linked:
             state = f"شاشة مخصصة مرتبطة ({linked[c['id']]})"
+            if c['id'] in DECLARED_MISSING:
+                state += ' — ' + DECLARED_MISSING[c['id']]
         elif r.get('generic') or not r:
             state = 'مدير السجلات الموحد (محلي)'
             reason = next((v for k, v in GENERIC_REASONS.items() if c['id'].startswith(k)), '')
@@ -438,6 +447,7 @@ json.dump(axis_rows, open(os.path.join(OUT, 'axis_evidence.json'), 'w', encoding
 # ---------------------------------------------------------- change manifest --
 BASELINE = 'a56709e'
 PHASE1_END = '8b92672'
+PHASE2_END = 'b530d75'
 
 
 def git(*args):
@@ -465,13 +475,16 @@ manifest = {
     'phases': [
         {'name': 'الأمر التنفيذي الأول (V6.206)', 'from': BASELINE, 'to': PHASE1_END,
          'commits': commits(BASELINE, PHASE1_END), 'files': changes(BASELINE, PHASE1_END)},
-        {'name': 'الأمر التنفيذي الثاني (V6.206 المرحلة 2)', 'from': PHASE1_END, 'to': 'HEAD',
-         'commits': commits(PHASE1_END, 'HEAD'), 'files': changes(PHASE1_END, 'HEAD')},
+        {'name': 'الأمر التنفيذي الثاني (V6.206 المرحلة 2)', 'from': PHASE1_END, 'to': PHASE2_END,
+         'commits': commits(PHASE1_END, PHASE2_END), 'files': changes(PHASE1_END, PHASE2_END)},
+        {'name': 'استكمال المتبقي (V6.207 المرحلة 3)', 'from': PHASE2_END, 'to': 'HEAD',
+         'commits': commits(PHASE2_END, 'HEAD'), 'files': changes(PHASE2_END, 'HEAD')},
     ],
 }
 for ph in manifest['phases']:
     ph['summary'] = dict(Counter(f['status'] for f in ph['files']))
 json.dump(manifest, open(os.path.join(OUT, 'CHANGE_MANIFEST.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 summary['phase2_files'] = manifest['phases'][1]['summary']
+summary['phase3_files'] = manifest['phases'][2]['summary']
 
 print(json.dumps(summary, ensure_ascii=False, indent=1))

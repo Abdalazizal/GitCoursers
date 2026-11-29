@@ -1,5 +1,5 @@
 # مصفوفة التكامل
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `7e98162`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `e617f34`. أعد تشغيله بعد أي تعديل.
 
 ## 1. التكامل بين الواجهة والخادم (دوال Firebase)
 
@@ -7,9 +7,9 @@
 
 | المؤشر | العدد |
 |---|---:|
-| دوال `onCall` يصدّرها الخادم | 342 |
-| منها يستدعيها التطبيق (اسمها مذكور في `lib/`) | 327 |
-| منها لا يذكرها التطبيق | 15 |
+| دوال `onCall` يصدّرها الخادم | 345 |
+| منها يستدعيها التطبيق (اسمها مذكور في `lib/`) | 336 |
+| منها لا يذكرها التطبيق | 9 |
 | أسماء يستدعيها التطبيق ولا يصدّرها الخادم | 0 |
 | مهام مجدولة `onSchedule` | 25 |
 | نقاط HTTP `onRequest` | 1 |
@@ -21,21 +21,15 @@
 
 | الدالة | الحالة بعد قراءة تعريفها |
 |---|---|
-| academyAssistantPolicy | قراءة سياسة المساعد؛ شاشة التحكم تستخدم مسار الإدارة foundationAssistant* |
-| academyLearningHallRetention | تنظيف احتفاظ قاعات التعلم يدويًا: لا واجهة |
-| foundationApproveAdminRole | اعتماد مدير (شخصان): متاح من الخادم فقط، لا واجهة |
-| foundationGetSettings | إعدادات المنصة العامة: لا توجد شاشة لها في التطبيق |
+| academyAssistantPolicy | بديلها academyAssistantQuotaStatus الذي يعيد السياسة مع الحصة لشاشة المساعد |
 | foundationReadIncidentNotification | المفردة؛ التطبيق يستخدم foundationReadIncidentNotifications للدفعات |
-| foundationRequestAdminApproval | طلب اعتماد مدير (شخصان): متاح من الخادم فقط، لا واجهة |
 | foundationRevokePermanentBadge | مغلقة عمدًا: ترفض دائمًا وتحيل إلى مسار الاعتماد المستقل للسحب |
-| foundationSetSetting | إعدادات المنصة العامة: لا توجد شاشة لها في التطبيق |
-| foundationUpdateMyPrivacy | تحديث الخصوصية: لا تستدعيه شاشة «أماني وخصوصيتي» الحالية |
-| knowledgeComparePrivateSnapshot | مقارنة لقطة المعرفة الخاصة: لا واجهة |
+| foundationUpdateMyPrivacy | بديلها foundationReviseMyConsent (مراجعات موافقة مؤرخة منذ V6.98) في «أماني وخصوصيتي» |
+| knowledgeComparePrivateSnapshot | بديلها: الاستوديو يقرأ النسخة السحابية ويحسب المقارنة محليًا قبل الاختيار |
 | knowledgeListShareComments | قديمة؛ التطبيق يستخدم knowledgePageShareComments |
 | knowledgeListShares | قديمة؛ التطبيق يستخدم الإصدار المقسّم إلى صفحات knowledgePageShares |
-| knowledgeMergePrivateSnapshot | دمج لقطة المعرفة الخاصة: لا واجهة |
-| knowledgeRestoreShareRevision | استعادة نسخة مشاركة: لا واجهة (التطبيق يستخدم معاينة/تنفيذ الاستعادة) |
-| labEditTemplate | تعديل قالب مختبر: لا واجهة (الإنشاء والعرض موجودان) |
+| knowledgeMergePrivateSnapshot | بديلها knowledgeUnionPrivateSnapshot (الدمج نفسه دون حذف) في الاستوديو |
+| knowledgeRestoreShareRevision | بديلها معاينة/تنفيذ الاستعادة knowledgePreviewShareRestore/CommitShareRestore |
 
 ### المهام المجدولة والمشغلات
 
@@ -160,6 +154,7 @@
 | academyLearningHallOfflineEntitlement | 1 |
 | academyLearningHallPlayback | 2 |
 | academyLearningHallPolicy | 2 |
+| academyLearningHallRetention | 1 |
 | academyLearningHallSessions | 3 |
 | academyLearningHallSourceSearch | 1 |
 | academyLearningInbox | 1 |
@@ -180,6 +175,7 @@
 | academyParticipationWalletAudit | 1 |
 | academyPracticeQuiz | 1 |
 | academyPrerequisites | 2 |
+| academyPrivateMessages | 1 |
 | academyProgramAdmissions | 10 |
 | academyRecognitionBoard | 1 |
 | academyRecognitionPublish | 1 |
@@ -207,6 +203,7 @@
 | academyWalletSelfAudit | 1 |
 | academyWalletVerificationStatus | 1 |
 | academyWeekControl | 1 |
+| foundationApproveAdminRole | 1 |
 | foundationAssistantPolicy | 1 |
 | foundationAssistantPolicyHistory | 1 |
 | foundationAssistantRetention | 1 |
@@ -247,6 +244,7 @@
 | foundationGetMySecurity | 1 |
 | foundationGetRecognitionCatalog | 1 |
 | foundationGetRelease | 1 |
+| foundationGetSettings | 1 |
 | foundationIdentityStatus | 1 |
 | foundationIncidentHistory | 1 |
 | foundationIncidentNotifications | 1 |
@@ -258,6 +256,7 @@
 | foundationInstitutionReadiness | 1 |
 | foundationLearningDeliveryPolicy | 2 |
 | foundationLearningDeliveryReport | 1 |
+| foundationListAdminApprovals | 1 |
 | foundationListBadgeRevocations | 1 |
 | foundationListIncidents | 1 |
 | foundationListInstitutionPolicyBundles | 1 |
@@ -301,6 +300,7 @@
 | foundationReportRetention | 2 |
 | foundationReportSchedule | 6 |
 | foundationReportTrash | 1 |
+| foundationRequestAdminApproval | 1 |
 | foundationRequestBadgeRevocation | 1 |
 | foundationRestoreAssistantPolicy | 1 |
 | foundationRestoreInstitutionPolicyBundle | 1 |
@@ -322,6 +322,7 @@
 | foundationSaveRecognitionCatalog | 1 |
 | foundationSetAccountDisabled | 1 |
 | foundationSetRole | 1 |
+| foundationSetSetting | 1 |
 | foundationSubmitPrivacyRequest | 1 |
 | foundationTransitionIncident | 1 |
 | foundationUpdateIncidentPlan | 1 |
@@ -391,6 +392,8 @@
 | labConfigureGrading | 1 |
 | labCreate | 1 |
 | labDeleteTemplate | 1 |
+| labEditTemplate | 1 |
+| labGetTemplate | 1 |
 | labList | 1 |
 | labListTemplates | 1 |
 | labPublish | 1 |
@@ -414,14 +417,14 @@
 | features/home | core/home | 127 |
 | features/knowledge | core/knowledge | 119 |
 | features/home | core/learning | 96 |
-| features/academy | core/security | 85 |
+| features/academy | core/security | 86 |
 | core/home | core/learning | 57 |
 | features/administration | core/academy | 49 |
 | features/administration | core/administration | 43 |
 | features/workspace | core/learning | 43 |
 | features/home | core/catalog | 26 |
+| features/academy | core/storage | 21 |
 | features/administration | core/security | 21 |
-| features/academy | core/storage | 20 |
 | features/home | core/storage | 20 |
 | features/home | features/workspace | 19 |
 | features/workspace | core/home | 19 |
@@ -433,7 +436,7 @@
 | features/learning | core/learning | 12 |
 | core/knowledge | core/catalog | 11 |
 | features/enterprise | core/enterprise | 10 |
-| features/home | features/academy | 9 |
+| features/home | features/academy | 10 |
 | features/academy | core/learning | 8 |
 | core/storage | core/academy | 7 |
 | features/academy | core/assessments | 7 |
@@ -473,6 +476,7 @@
 | core/home | core/export | 3 |
 | core/learning | core/home | 3 |
 | core/storage | core/knowledge | 3 |
+| features/academy | features/assessments | 3 |
 | features/delivery | core/delivery | 3 |
 | features/enterprise | core/storage | 3 |
 | features/home | core/assessments | 3 |
@@ -489,7 +493,6 @@
 | core/storage | core/labs | 2 |
 | core/storage | core/library | 2 |
 | core/storage | core/projects | 2 |
-| features/academy | core/home | 2 |
 
 ## 3. ربط القائمة بالوظائف الموجودة
 
@@ -503,7 +506,15 @@
 | section_09_item_05 | notificationChannels |
 | section_09_item_06 | notificationChannels |
 | section_09_item_07 | notificationChannels |
+| section_10_item_01 | assistant |
+| section_10_item_02 | assistant |
+| section_10_item_03 | assistant |
+| section_10_item_04 | assistant |
 | section_10_item_05 | studyPlanner |
+| section_10_item_06 | assistant |
+| section_10_item_07 | assistant |
+| section_10_item_08 | assistant |
+| section_10_item_09 | assistant |
 | section_11_item_01 | participationWallet |
 | section_11_item_02 | recognition |
 | section_11_item_03 | recognition |
@@ -512,6 +523,14 @@
 | section_11_item_06 | recognition |
 | section_11_item_07 | activityLog |
 | section_11_item_08 | knowledgeMap |
+| section_12_item_01 | community |
+| section_12_item_02 | community |
+| section_12_item_03 | community |
+| section_12_item_04 | community |
+| section_12_item_05 | community |
+| section_12_item_06 | community |
+| section_12_item_07 | community |
+| section_12_item_08 | community |
 | section_13_item_03 | projectTeams |
 | section_13_item_04 | projectSubmissions |
 | section_13_item_05 | projectPeerReview |
@@ -521,8 +540,11 @@
 | section_14_item_02 | mySecurity |
 | section_14_item_03 | mySecurity |
 | section_14_item_04 | mySecurity |
+| section_14_item_05 | appLockFingerprint |
+| section_14_item_06 | appLockFace |
 | section_14_item_07 | mySecurity |
 | section_14_item_08 | participationWallet |
+| section_14_item_09 | preferences |
 | section_15_item_01 | appearance |
 | section_15_item_02 | appLanguage |
 | section_15_item_03 | appearance |

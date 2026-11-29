@@ -1,7 +1,7 @@
 # مصفوفة تغطية التصميم
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `7e98162`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `e617f34`. أعد تشغيله بعد أي تعديل.
 
-- شاشات تستخدم مكونًا واحدًا على الأقل من نظام التصميم المشترك: **89 من 196**.
+- شاشات تستخدم مكونًا واحدًا على الأقل من نظام التصميم المشترك: **91 من 204**.
 - شاشات فيها ألوان ثابتة `Color(0x…)`: **13**، وهي لا تتبع إعدادات المظهر ما لم تكن ألوان علامة أو معاينة مقصودة.
 - المحرك المركزي للمظهر: `lib/app/appearance.dart` (`Appearance.theme`) مع `InstitutionVisualTheme` و`HorizonThemeExtension`.
 - الوضع الليلي والنهاري واتجاه RTL مطبّقان على مستوى `MaterialApp`.
@@ -83,15 +83,18 @@
 | AcademyUnitsManagementScreen | — |
 | AcademyWeekControlScreen | — |
 | AppInfoScreen | — |
+| AppLockScreen | — |
 | AppearanceScreen | AcademySnowScope/InstitutionVisualTheme |
 | AssessmentInsightsScreen | HorizonPanel، HorizonSectionHeader، HorizonEmptyState |
 | AssessmentScreen | HorizonPanel، HorizonSectionHeader، HorizonEmptyState |
+| AssistantHubScreen | HorizonPanel |
 | AudioLessonScreen | HorizonPanel، AcademySnowScope/InstitutionVisualTheme |
 | BookPublishingStudio | HorizonPanel، AcademySelectField |
 | BookReaderScreen | HorizonPanel |
 | CatalogInsightsScreen | HorizonPanel، AcademySelectField، HorizonEmptyState |
 | CatalogManagerScreen | HorizonPanel، AcademySelectField |
 | CloudSyncScreen | HorizonPanel، AcademySelectField |
+| CommunityHubScreen | HorizonPanel |
 | ContentLinksScreen | AcademySelectField |
 | CurriculumImportCenterScreen | AcademySnowScope/InstitutionVisualTheme |
 | CurriculumLearningPathScreen | HorizonPanel، AcademySnowScope/InstitutionVisualTheme |
@@ -189,6 +192,7 @@
 | LearningHallInsightsScreen | — |
 | LearningHallPdfReaderScreen | AcademySnowScope/InstitutionVisualTheme |
 | LearningHallPrivacyScreen | AcademySnowScope/InstitutionVisualTheme |
+| LearningHallRetentionScreen | — |
 | LearningHallScreen | HorizonPanel، HorizonSectionHeader، AcademySnowScope/InstitutionVisualTheme، HorizonEmptyState |
 | LearningHallStudentRightsScreen | AcademySnowScope/InstitutionVisualTheme |
 | LearningHallStudyGuideScreen | AcademySnowScope/InstitutionVisualTheme |
@@ -208,6 +212,8 @@
 | OfflineStudyScreen | HorizonPanel، AcademySnowScope/InstitutionVisualTheme، HorizonEmptyState |
 | PerformanceDiagnosticsScreen | HorizonPanel |
 | PerformanceIndicatorsScreen | HorizonPanel، HorizonSectionHeader، HorizonEmptyState |
+| PreferencesHubScreen | — |
+| PrivateMessagesScreen | — |
 | ProgressDashboardScreen | — |
 | ProgressTrackingScreen | HorizonPanel، HorizonSectionHeader، HorizonEmptyState |
 | ProjectControlScreen | HorizonPanel، AcademySelectField |
@@ -224,3 +230,5 @@
 | UnifiedProgressScreen | — |
 | _IncidentHistoryScreen | — |
 | _KnowledgeAccountScreen | HorizonPanel، AcademySelectField، HorizonEmptyState |
+| _ReportsScreen | — |
+| _ThreadScreen | — |

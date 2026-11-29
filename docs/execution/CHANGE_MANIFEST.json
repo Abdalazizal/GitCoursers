@@ -3,7 +3,7 @@
   "commit": "a56709e",
   "description": "SHCA V6.205 FULL كما استُلم (نقطة الاستعادة)"
  },
- "head": "7e98162",
+ "head": "e617f34",
  "phases": [
   {
    "name": "الأمر التنفيذي الأول (V6.206)",
@@ -13124,7 +13124,7 @@
   {
    "name": "الأمر التنفيذي الثاني (V6.206 المرحلة 2)",
    "from": "8b92672",
-   "to": "HEAD",
+   "to": "b530d75",
    "commits": [
     {
      "commit": "aa64184",
@@ -13165,6 +13165,10 @@
     {
      "commit": "7e98162",
      "subject": "Second directive: execution matrices, verification evidence and reports"
+    },
+    {
+     "commit": "b530d75",
+     "subject": "Regenerate execution matrices and change manifest at the final head"
     }
    ],
    "files": [
@@ -13752,6 +13756,414 @@
    "summary": {
     "modified": 49,
     "added": 67
+   }
+  },
+  {
+   "name": "استكمال المتبقي (V6.207 المرحلة 3)",
+   "from": "b530d75",
+   "to": "HEAD",
+   "commits": [
+    {
+     "commit": "a69f916",
+     "subject": "Root console: two-person admin approval and platform settings UI"
+    },
+    {
+     "commit": "0fc1c88",
+     "subject": "Lab templates: edit content (labEditTemplate was unreachable)"
+    },
+    {
+     "commit": "a570c87",
+     "subject": "Learning hall: retention of private journals for institution admins"
+    },
+    {
+     "commit": "8d4a9ff",
+     "subject": "Audit: classify the remaining server-only callables after reading their replacements"
+    },
+    {
+     "commit": "59f7bab",
+     "subject": "Smart assistant entries open an honest hub to the real lesson assistant"
+    },
+    {
+     "commit": "ab7c165",
+     "subject": "App lock with fingerprint/face (local_auth) and a preferences hub"
+    },
+    {
+     "commit": "e817cbb",
+     "subject": "Test the preferences hub: rows, study settings saved through the studio, app lock"
+    },
+    {
+     "commit": "9fd3197",
+     "subject": "Department operations: weekly staff workload against capacity"
+    },
+    {
+     "commit": "8fe668c",
+     "subject": "Community: hub to the existing lesson discussion, plus private messages"
+    },
+    {
+     "commit": "e617f34",
+     "subject": "Dialogs return after their closing animation (controllers no longer used after dispose)"
+    }
+   ],
+   "files": [
+    {
+     "path": "android/app/src/main/res/values-night/styles.xml",
+     "status": "modified",
+     "area": "android"
+    },
+    {
+     "path": "android/app/src/main/res/values/styles.xml",
+     "status": "modified",
+     "area": "android"
+    },
+    {
+     "path": "backend/emulator-tests/firestore_rules.test.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/emulator-tests/private_messages.test.cjs",
+     "status": "added",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/academy_foundation_admin.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/academy_foundation_admin_logic.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/academy_private_messages.cjs",
+     "status": "added",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/academy_private_messages_logic.cjs",
+     "status": "added",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/academy_private_messages_service.cjs",
+     "status": "added",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/index.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/lab_institution.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/functions/lab_institution_logic.cjs",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/package.json",
+     "status": "modified",
+     "area": "backend"
+    },
+    {
+     "path": "backend/test/v6207_foundation_admin_queue.test.cjs",
+     "status": "added",
+     "area": "backend"
+    },
+    {
+     "path": "backend/test/v6207_lab_template_edit.test.cjs",
+     "status": "added",
+     "area": "backend"
+    },
+    {
+     "path": "backend/test/v6207_private_messages.test.cjs",
+     "status": "added",
+     "area": "backend"
+    },
+    {
+     "path": "firestore.rules",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "lib/app/app.dart",
+     "status": "modified",
+     "area": "lib/app/app.dart"
+    },
+    {
+     "path": "lib/app/widgets/horizon_motion_list.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/core/academy/academy_department_operations.dart",
+     "status": "modified",
+     "area": "lib/core/academy"
+    },
+    {
+     "path": "lib/core/security/app_lock.dart",
+     "status": "added",
+     "area": "lib/core/security"
+    },
+    {
+     "path": "lib/features/academy/academy_competencies_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_competency_evidence_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_criterion_insights_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_department_operations_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_departments_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_learning_hall_journal_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_lesson_assets_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_lesson_studio_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_practice_quizzes_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_prerequisites_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_program_admissions_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_training_assignments_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_unit_availability_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_unit_lesson_transfers_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_units_management_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_week_control_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/assistant/assistant_hub_screen.dart",
+     "status": "added",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_control_center_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_pdf_reader_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_retention_screen.dart",
+     "status": "added",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/administration/foundation_admin_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_incidents_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_operations_console.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_platform_panels.dart",
+     "status": "added",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/auth/auth_gate.dart",
+     "status": "modified",
+     "area": "lib/features/auth"
+    },
+    {
+     "path": "lib/features/community/community_hub_screen.dart",
+     "status": "added",
+     "area": "lib/features/community"
+    },
+    {
+     "path": "lib/features/community/private_messages_screen.dart",
+     "status": "added",
+     "area": "lib/features/community"
+    },
+    {
+     "path": "lib/features/home/home_layout_editor_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_section_links.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/student_customization_studio.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/template_layout_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/labs/institution_lab_screen.dart",
+     "status": "modified",
+     "area": "lib/features/labs"
+    },
+    {
+     "path": "lib/features/security/app_lock_gate.dart",
+     "status": "added",
+     "area": "lib/features/security"
+    },
+    {
+     "path": "lib/features/security/app_lock_screen.dart",
+     "status": "added",
+     "area": "lib/features/security"
+    },
+    {
+     "path": "lib/features/settings/preferences_hub_screen.dart",
+     "status": "added",
+     "area": "lib/features/settings"
+    },
+    {
+     "path": "lib/features/workspace/workspace_backup_password_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "pubspec.lock",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "pubspec.yaml",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "test/support/widget_hive.dart",
+     "status": "modified",
+     "area": "test"
+    },
+    {
+     "path": "test/v6206_section_links_test.dart",
+     "status": "modified",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_app_lock_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_assistant_hub_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_community_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_foundation_platform_panels_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_lab_template_edit_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_learning_hall_retention_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_preferences_hub_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_staff_workload_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "tool/audit/generate_matrices.py",
+     "status": "modified",
+     "area": "tool"
+    }
+   ],
+   "summary": {
+    "modified": 47,
+    "added": 24
    }
   }
  ]
