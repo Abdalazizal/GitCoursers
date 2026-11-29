@@ -37,6 +37,9 @@ import '../../core/learning/assessment_engine.dart';
 import 'home_module_screen.dart';
 import 'home_section_links.dart';
 import '../administration/foundation_my_security_screen.dart';
+import '../academy/academy_recognition_screen.dart';
+import '../academy/academy_participation_wallet_screen.dart';
+import '../academy/academy_completion_certificate_screen.dart';
 import 'navigation/home_route_keys.dart';
 import 'navigation/home_navigation_policy.dart';
 import 'navigation/home_catalog_cache.dart';
@@ -386,6 +389,17 @@ class _HomeScreenState extends State<HomeScreen> {
         LinkedScreen.mySecurity => CloudRequired(
             title: child['title'].toString(),
             builder: (_) => const FoundationMySecurityScreen()),
+        LinkedScreen.recognition => InstitutionScoped(
+            title: child['title'].toString(),
+            builder: (_, id) => AcademyRecognitionScreen(institutionId: id)),
+        LinkedScreen.participationWallet => InstitutionScoped(
+            title: child['title'].toString(),
+            builder: (_, id) =>
+                AcademyParticipationWalletScreen(institutionId: id)),
+        LinkedScreen.certificates => InstitutionScoped(
+            title: child['title'].toString(),
+            builder: (_, id) =>
+                AcademyCompletionCertificateScreen(institutionId: id)),
         LinkedScreen.activityLog => HomeModuleScreen(
             store: widget.store,
             appearance: widget.appearance,

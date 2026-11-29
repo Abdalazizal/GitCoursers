@@ -7,8 +7,8 @@
 /// sweep that opened all 134 sub-systems in the browser.
 ///
 /// Only exact functional matches are listed. Entries that have no real
-/// implementation yet (AI conversations, community, profile security, …) keep
-/// the generic template rather than pointing at an unrelated screen.
+/// implementation yet (AI conversations, community, biometrics, …) keep the
+/// generic records manager rather than pointing at an unrelated screen.
 enum LinkedScreen {
   /// Appearance and colours editor (`AppearanceScreen`).
   appearance,
@@ -40,6 +40,18 @@ enum LinkedScreen {
   /// My security and privacy centre (cloud account): sessions, privacy
   /// preferences, personal-data requests, consent log, account summary.
   mySecurity,
+
+  /// Ranks, badges and honour board of the signed-in student's institution
+  /// (`AcademyRecognitionScreen`, cloud account with an institution).
+  recognition,
+
+  /// Training achievements wallet: participation points across courses
+  /// (`AcademyParticipationWalletScreen`, cloud account with an institution).
+  participationWallet,
+
+  /// Completion statements and electronic verification
+  /// (`AcademyCompletionCertificateScreen`, cloud account with an institution).
+  certificates,
 }
 
 abstract final class HomeSectionLinks {
@@ -56,13 +68,19 @@ abstract final class HomeSectionLinks {
     'section_09_item_07': LinkedScreen.notificationChannels,
     // المساعد الذكي: خطة المذاكرة
     'section_10_item_05': LinkedScreen.studyPlanner,
-    // الإنجازات: سجل التعلم
-    'section_11_item_07': LinkedScreen.activityLog,
+    // الإنجازات (حساب سحابي مرتبط بمؤسسة)
+    'section_11_item_01': LinkedScreen.participationWallet, // نقاط الخبرة
+    'section_11_item_02': LinkedScreen.recognition, // الشارات
+    'section_11_item_03': LinkedScreen.recognition, // المستويات (الرتب)
+    'section_11_item_05': LinkedScreen.certificates, // الشهادات
+    'section_11_item_06': LinkedScreen.recognition, // لوحة الشرف
+    'section_11_item_07': LinkedScreen.activityLog, // سجل التعلم
     // الملف الشخصي (حساب سحابي)
     'section_14_item_01': LinkedScreen.mySecurity, // بيانات الحساب
     'section_14_item_03': LinkedScreen.mySecurity, // الأجهزة (إنهاء الجلسات)
     'section_14_item_04': LinkedScreen.mySecurity, // الأمان
     'section_14_item_07': LinkedScreen.mySecurity, // الخصوصية
+    'section_14_item_08': LinkedScreen.participationWallet, // الإنجازات
     // الإعدادات
     'section_15_item_01': LinkedScreen.appearance, // المظهر
     'section_15_item_03': LinkedScreen.appearance, // إمكانية الوصول

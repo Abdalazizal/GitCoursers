@@ -23,11 +23,17 @@ void main() {
       'section_09_item_06': 'البريد',
       'section_09_item_07': 'واتساب',
       'section_10_item_05': 'خطة المذاكرة',
+      'section_11_item_01': 'نقاط الخبرة',
+      'section_11_item_02': 'الشارات',
+      'section_11_item_03': 'المستويات',
+      'section_11_item_05': 'الشهادات',
+      'section_11_item_06': 'لوحة الشرف',
       'section_11_item_07': 'سجل التعلم',
       'section_14_item_01': 'بيانات الحساب',
       'section_14_item_03': 'الأجهزة',
       'section_14_item_04': 'الأمان',
       'section_14_item_07': 'الخصوصية',
+      'section_14_item_08': 'الإنجازات',
       'section_15_item_01': 'المظهر',
       'section_15_item_03': 'إمكانية الوصول',
       'section_15_item_04': 'التخزين',
@@ -55,6 +61,23 @@ void main() {
         LinkedScreen.workspaceRestore);
     expect(HomeSectionLinks.forChild('section_15_item_08'),
         LinkedScreen.notifications);
+  });
+
+  test('achievement entries open the institution achievement screens', () {
+    for (final id in [
+      'section_11_item_02',
+      'section_11_item_03',
+      'section_11_item_06'
+    ]) {
+      expect(HomeSectionLinks.forChild(id), LinkedScreen.recognition,
+          reason: id);
+    }
+    expect(HomeSectionLinks.forChild('section_11_item_01'),
+        LinkedScreen.participationWallet);
+    expect(HomeSectionLinks.forChild('section_14_item_08'),
+        LinkedScreen.participationWallet);
+    expect(HomeSectionLinks.forChild('section_11_item_05'),
+        LinkedScreen.certificates);
   });
 
   test('library storage tab matches the library menu order', () {
