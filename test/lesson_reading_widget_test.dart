@@ -45,13 +45,15 @@ void main() {
     await tester.tap(find.text('التالية'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('حفظ موضع التوقف'));
-    await settleStorage(tester, rounds: 6, settle: false); // real I/O time
+    // Real I/O time for the Hive write; bounded frames (the reader always
+    // shows a progress bar, so it never "settles").
+    await settleStorage(tester, rounds: 12, settle: false);
     expect(store.readRecords(LessonReading.key).single['paragraph'], 1);
     await tester.tap(find.text('ملاحظة على الفقرة'));
-    await tester.pumpAndSettle();
+    await settleStorage(tester, rounds: 4, settle: false);
     await tester.enterText(find.byType(TextField), 'ملاحظتي المرتبطة');
     await tester.tap(find.text('حفظ الملاحظة'));
-    await settleStorage(tester, rounds: 6, settle: false);
+    await settleStorage(tester, rounds: 12, settle: false);
     final saved = store.readRecords(LessonReading.key).single;
     expect((saved['notes'] as List).single['quote'], 'المصدر الثاني');
     expect(store.readRecords(LessonProgress.key), isEmpty);
