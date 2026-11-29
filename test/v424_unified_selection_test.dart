@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_horizons_academy/app/widgets/academy_search_select_dialog.dart';
 import 'package:smart_horizons_academy/app/widgets/academy_select_field.dart';
 
 void main() {
@@ -61,8 +62,17 @@ void main() {
         onChanged: (_) {},
       )),
     )));
-    await tester.tap(find.byType(DropdownButtonFormField<int>));
+    // V6.204: more than 18 options open a searchable, scrollable dialog
+    // instead of a long dropdown popup.
+    await tester.tap(find.text('العنصر رقم 0'));
     await tester.pumpAndSettle();
+    expect(find.byType(AcademySearchSelectDialog<int>), findsOneWidget);
+    expect(find.byType(Scrollable), findsWidgets);
+    await tester.enterText(find.byType(TextField), '44');
+    await tester.pumpAndSettle();
+    expect(
+        find.byWidgetPredicate((w) => w is Text && w.data == 'العنصر رقم 44'),
+        findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

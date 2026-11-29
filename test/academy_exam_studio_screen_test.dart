@@ -227,7 +227,7 @@ void main() {
     final s = _AuthoringServer(emptyFirstPage: true);
     await _paper(tester, s);
     expect(s.reads[1]['cursor'], 'page2');
-    await _tap(tester, 'فحص الموعد والتعارضات');
+    await _tap(tester, 'فحص الموعد وتغطية المخرجات');
     expect(find.textContaining('اختبار في قسم آخر'), findsOneWidget);
     expect(s.writes, isEmpty);
     await _tap(tester, 'اعتماد الاختبار');

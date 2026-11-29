@@ -1,5 +1,6 @@
 import 'academy_program.dart';
 import 'academy_program_admissions.dart';
+import '../../app/widgets/academy_search_text.dart';
 
 /// Pure display helpers for the published, server-authorized programme page.
 /// Filters and counts apply ONLY to programmes already loaded on this device;
@@ -19,13 +20,10 @@ class AcademyProgramDirectory {
   static bool mayRequest(Object? state) =>
       state == null || state == 'open' || state == 'waitlist';
 
-  static String _normalized(Object? value) => (value?.toString() ?? '')
-      .trim()
-      .toLowerCase()
-      .replaceAll(RegExp(r'[\u064B-\u065F\u0670]'), '')
-      .replaceAll(RegExp(r'[إأآ]'), 'ا')
-      .replaceAll('ى', 'ي')
-      .replaceAll(RegExp(r'\s+'), ' ');
+  // One shared Arabic search normalizer (accents, tatweel, alef forms,
+  // taa marbuta, digit forms) instead of a divergent local copy.
+  static String _normalized(Object? value) =>
+      AcademySearchText.normalize(value?.toString() ?? '');
 
   static List<Map<String, dynamic>> visible(
     Iterable<Map<String, dynamic>> programs, {

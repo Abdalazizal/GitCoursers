@@ -7,12 +7,16 @@ import 'package:smart_horizons_academy/core/academy/academy_curriculum.dart';
 import 'package:smart_horizons_academy/core/academy/lesson_reading.dart';
 import 'package:smart_horizons_academy/core/learning/lesson_progress.dart';
 import 'package:smart_horizons_academy/features/academy/lesson_reading_screen.dart';
+import 'support/widget_hive.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
       'reader stores a sourced note and checkpoint without awarding progress; withdrawal hides content',
       (tester) async {
+    // Tall surface: the reader's actions sit below the default 800x600 view.
+    await tester.binding.setSurfaceSize(const Size(900, 2000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final dir = Directory.systemTemp.createTempSync('academy_reader_test_');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
@@ -40,21 +44,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('التالية'));
     await tester.pumpAndSettle();
-    await tester.runAsync(() async {
-      await tester.tap(find.text('حفظ موضع التوقف'));
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    });
-    await tester.pumpAndSettle();
+    await tester.tap(find.text('حفظ موضع التوقف'));
+    await settleStorage(tester, rounds: 6, settle: false); // real I/O time
     expect(store.readRecords(LessonReading.key).single['paragraph'], 1);
     await tester.tap(find.text('ملاحظة على الفقرة'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'ملاحظتي المرتبطة');
-    await tester.runAsync(() async {
-      await tester.tap(find.text('حفظ الملاحظة'));
-      await tester.pump();
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    });
-    await tester.pumpAndSettle();
+    await tester.tap(find.text('حفظ الملاحظة'));
+    await settleStorage(tester, rounds: 6, settle: false);
     final saved = store.readRecords(LessonReading.key).single;
     expect((saved['notes'] as List).single['quote'], 'المصدر الثاني');
     expect(store.readRecords(LessonProgress.key), isEmpty);
@@ -81,7 +78,7 @@ void main() {
     expect(find.text('المصدر الثاني'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
-    await tester.runAsync(store.close);
+    await closeHiveInWidgetTest(tester, settle: false);
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
             const MethodChannel('plugins.flutter.io/path_provider'), null);

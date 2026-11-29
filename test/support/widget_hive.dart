@@ -47,20 +47,31 @@ class WidgetHive {
 /// Lets chained storage writes started by the widget finish: each write needs
 /// real time for its file I/O, then a pump to run its continuation in the
 /// fake-async zone (which may start the next write).
-Future<void> settleStorage(WidgetTester tester, {int rounds = 4}) async {
+///
+/// Screens that show an indeterminate progress animation never "settle":
+/// pass `settle: false` to finish with bounded frames instead.
+Future<void> settleStorage(WidgetTester tester,
+    {int rounds = 4, bool settle = true}) async {
   for (var i = 0; i < rounds; i++) {
     await tester
         .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
     await tester.pump();
   }
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
 }
 
 /// Per-test close for widget tests that reuse box names: settle pending
 /// writes first (so nothing is stuck in the fake zone), then close in real
 /// time with a bound.
-Future<void> closeHiveInWidgetTest(WidgetTester tester) async {
-  await settleStorage(tester, rounds: 3);
+Future<void> closeHiveInWidgetTest(WidgetTester tester,
+    {bool settle = true}) async {
+  await settleStorage(tester, rounds: 3, settle: settle);
   await tester.runAsync(() => Future.any<void>([
         Hive.close(),
         Future<void>.delayed(const Duration(seconds: 5)),

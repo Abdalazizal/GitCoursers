@@ -29,11 +29,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('ميزانية اليوم'));
     await tester.pumpAndSettle();
+    // The budget is edited in exact seconds since the V4.45 migration.
     await tester.enterText(
-        find.byKey(const ValueKey('settings_dayBudgetMinutes')), '235');
+        find.byKey(const ValueKey('settings_dayBudgetSeconds')), '14100');
     await tester.tap(find.text('حفظ وتطبيق'));
     await tester.pumpAndSettle();
-    expect(saved?.dayBudgetMinutes, 235);
+    expect(saved?.exactDayBudgetSeconds, 14100);
+    expect(saved?.toRecords().single['dayBudgetMinutes'], 235);
   });
 
   testWidgets('saving refuses an invalid budget', (tester) async {
@@ -49,7 +51,7 @@ void main() {
     await tester.tap(find.text('ميزانية اليوم'));
     await tester.pumpAndSettle();
     await tester.enterText(
-        find.byKey(const ValueKey('settings_dayBudgetMinutes')), '9999');
+        find.byKey(const ValueKey('settings_dayBudgetSeconds')), '99999');
     await tester.tap(find.text('حفظ وتطبيق'));
     await tester.pumpAndSettle();
     expect(find.textContaining('أدخل قيمة صحيحة'), findsOneWidget);

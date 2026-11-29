@@ -20,8 +20,6 @@ android/app/debug/
 android/app/profile/
 android/app/release/
 android/captures/
-android/gradlew
-android/gradlew.bat
 android/gradle/wrapper/gradle-wrapper.jar
 android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
 *.jks

@@ -16,6 +16,8 @@ void main() {
             observed = Theme.of(context);
             return const Scaffold(body: Text('اختبار'));
           })));
+      // MaterialApp animates between themes; read the settled theme.
+      await tester.pumpAndSettle();
     }
 
     await pump('snow');

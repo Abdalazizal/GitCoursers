@@ -66,7 +66,8 @@ void main() {
     expect(store.read('custom_content'), 'untouched');
   });
   test('Arabic search normalizes presentation only', () {
-    expect(AcademySearchText.normalize('إِدَارَة  ٢٣'), 'ادارة 23');
+    // Taa marbuta folds to haa for search only; stored labels never change.
+    expect(AcademySearchText.normalize('إِدَارَة  ٢٣'), 'اداره 23');
     expect(AcademySearchText.matches('ادارة البرامج 23', '23 ادارة'), isTrue);
     expect(AcademySearchText.matches('ادارة البرامج 23', 'الطلاب'), isFalse);
   });

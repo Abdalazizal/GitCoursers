@@ -45,8 +45,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'قارئ الكتب');
     await tester.pumpAndSettle();
-    expect(find.text('قارئ الكتب'), findsOneWidget);
-    await tester.tap(find.text('قارئ الكتب'));
+    // find.text also matches the query echoed in the search field.
+    final result =
+        find.byWidgetPredicate((w) => w is Text && w.data == 'قارئ الكتب');
+    expect(result, findsOneWidget);
+    await tester.tap(result);
     await tester.pumpAndSettle();
     expect(selected, 'section_07_item_01');
     expect(find.text('كتاب مخفي'), findsNothing);

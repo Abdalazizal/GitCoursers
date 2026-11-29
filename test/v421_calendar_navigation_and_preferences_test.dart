@@ -31,9 +31,13 @@ void main() {
                 busy: false,
                 onRestore: () {},
                 onChanged: (prefs) => saved = prefs))));
-    await tester.tap(find.byType(DropdownButton<int>));
+    // Open the unified select by its current value, as a user would.
+    await tester.tap(find.text('اليوم'));
     await tester.pumpAndSettle();
-    expect(find.text('المنطقة الزمنية').last, findsOneWidget);
+    // The popup list is lazy: scroll to the tenth (last) section.
+    await tester.scrollUntilVisible(find.text('المنطقة الزمنية'), 60,
+        scrollable: find.byType(Scrollable).last);
+    expect(find.text('المنطقة الزمنية'), findsWidgets);
     await tester.tap(find.text('المنطقة الزمنية').last);
     await tester.pumpAndSettle();
     expect(saved.initialTab, 9);

@@ -30,21 +30,28 @@ class PremiumStatGrid extends StatelessWidget {
       theme.colorScheme.tertiary,
       theme.colorScheme.secondary
     ];
+    // Enlarged system text needs wider tiles: choose the column count from
+    // the width available per unit of text scale (as HorizonResponsiveDesign
+    // does), so 2x text on a phone collapses to one column instead of
+    // clipping labels. Normal text size is unaffected.
+    final textScale =
+        MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 3.0).toDouble();
     return LayoutBuilder(builder: (context, constraints) {
       final width = constraints.maxWidth;
+      final effective = width / textScale;
       // Reference mobile cards appear in a compact two-up grid, not a
       // four-row list. Only truly tiny layouts fall back to a single tile.
-      final columns = width < 315
+      final columns = effective < 315
           ? 1
           : compact
-              ? (width >= 830
+              ? (effective >= 830
                   ? 4
-                  : width >= 540
+                  : effective >= 540
                       ? 3
                       : 2)
-              : width >= 1120
+              : effective >= 1120
                   ? 4
-                  : width >= 780
+                  : effective >= 780
                       ? 3
                       : 2;
       final spacing = metrics.gap;

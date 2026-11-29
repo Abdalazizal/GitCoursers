@@ -88,16 +88,21 @@ class AcademySelectField<T> extends StatelessWidget {
       dropdownColor: Theme.of(context).cardColor,
       alignment: AlignmentDirectional.centerStart,
       borderRadius: AcademyDesignMetrics.borderRadius(context),
-      icon: Icon(Icons.keyboard_arrow_down_rounded, color: scheme.primary),
+      // The dropdown icon occupies the decoration's suffix slot, so a
+      // separate suffixIcon is not shown: the icon itself signals the lock.
+      icon: enabled
+          ? Icon(Icons.keyboard_arrow_down_rounded, color: scheme.primary)
+          : Icon(Icons.lock_outline_rounded,
+              size: 17, color: scheme.onSurfaceVariant),
+      disabledHint: safeValue == null
+          ? null
+          : Text(options[safeValue]!,
+              maxLines: 1, overflow: TextOverflow.ellipsis),
       decoration: InputDecoration(
         labelText: label,
         helperText: helperText,
         helperMaxLines: helperMaxLines,
         prefixIcon: Icon(icon, color: scheme.primary),
-        suffixIcon: enabled
-            ? null
-            : Icon(Icons.lock_outline_rounded,
-                size: 17, color: scheme.onSurfaceVariant),
       ),
       validator: validator,
       items: options.entries

@@ -12,7 +12,7 @@ void main() {
   testWidgets(
       'the media studio lets the user return after a safe local checkpoint',
       (tester) async {
-    final directory = await Directory.systemTemp.createTemp('sh_v398_exit_');
+    final directory = Directory.systemTemp.createTempSync('sh_v398_exit_');
     late LocalStore store;
     try {
       final box = await tester.runAsync(() async {
@@ -40,15 +40,14 @@ void main() {
       // The first pop attempt triggers the async journal checkpoint. Once
       // it succeeds, the next frame permits exactly one Navigator.pop().
       await tester.tap(find.byType(BackButton));
-      await tester.pumpAndSettle();
+      await settleStorage(tester); // checkpoint write needs real I/O time
       expect(find.text('افتح استوديو الوسائط'), findsOneWidget);
       expect(find.text('قاعة التعلم · استوديو الوسائط'), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
-      await tester.runAsync(store.close);
     } finally {
       await closeHiveInWidgetTest(tester);
-      if (directory.existsSync()) await directory.delete(recursive: true);
+      if (directory.existsSync()) directory.deleteSync(recursive: true);
     }
   });
 }

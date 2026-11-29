@@ -7,6 +7,9 @@ void main() {
       (tester) async {
     for (final mode in ['snow', 'application', 'legacy']) {
       await tester.pumpWidget(MaterialApp(
+          // Expectations run during build: compare settled themes, not an
+          // interpolation between the previous and the next mode.
+          themeAnimationDuration: Duration.zero,
           theme: ThemeData.dark()
               .copyWith(extensions: [InstitutionVisualTheme(mode, 20)]),
           home: Builder(builder: (context) {
