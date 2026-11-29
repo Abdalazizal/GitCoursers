@@ -39,7 +39,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('صفحة 2 من 2'), findsOneWidget);
     expect(calls.where((c) => c == 'render').length, 2);
-    final next = tester.widget<IconButton>(find.byTooltip('الصفحة التالية'));
+    final next = tester.widget<IconButton>(find
+        .ancestor(
+            of: find.byTooltip('الصفحة التالية'),
+            matching: find.byType(IconButton))
+        .first);
     expect(next.onPressed, isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();

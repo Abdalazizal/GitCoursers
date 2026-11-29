@@ -27,8 +27,12 @@ void main() {
     };
     expect(StudioFreeCanvas.canChange(raw, cards, 'desktop', 'dc_2', dx: 1),
         false);
+    // On the 12-column grid dc_1 resolves to x=6,w=6: it already touches the
+    // edge, so moving right is refused; moving down is a legal change.
+    expect(StudioFreeCanvas.canChange(raw, cards, 'desktop', 'dc_1', dx: 1),
+        false);
     expect(
-        StudioFreeCanvas.canChange(raw, cards, 'desktop', 'dc_1', dx: 1), true);
+        StudioFreeCanvas.canChange(raw, cards, 'desktop', 'dc_1', dy: 1), true);
     expect(StudioFreeCanvas.canChange(raw, cards, 'desktop', 'dc_1', dx: -1),
         false);
   });

@@ -98,7 +98,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'قسم 23');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('قسم 23'));
+    // find.text also matches the search field's EditableText; tap the option.
+    await tester
+        .tap(find.byWidgetPredicate((w) => w is Text && w.data == 'قسم 23'));
     await tester.pumpAndSettle();
     expect(selected, 23);
   });

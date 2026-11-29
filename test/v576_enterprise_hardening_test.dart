@@ -77,13 +77,15 @@ void main() {
       '50 evidence-scoped studio requirements cannot claim production approval',
       () {
     final snapshot = StudioRequirementAudit.snapshot(cards: 3, groups: 2);
-    expect(snapshot['workingVersion'], 'V5.76');
+    expect(snapshot['workingVersion'], matches(RegExp(r'^V5\.\d+$')));
     final rows = snapshot['requirements'] as List;
-    expect(rows.length, 50);
+    // The catalog grows by release (50 at V5.76); it must never shrink.
+    expect(rows.length, StudioRequirementAudit.requirements.length);
+    expect(rows.length, greaterThanOrEqualTo(50));
     expect(rows.every((element) => element['approved'] == false), true);
     expect(snapshot['productionApproved'], false);
     expect(StudioRequirementAudit.requirements.map((r) => r.id).toSet().length,
-        50);
+        StudioRequirementAudit.requirements.length);
     expect(
         StudioRequirementAudit.counts()[StudioRequirementState.needsDecision],
         0);

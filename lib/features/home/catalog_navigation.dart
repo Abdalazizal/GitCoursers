@@ -203,7 +203,9 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
     final sorted = [...widget.sections]..sort((a, b) =>
         (favorites.contains(b['id']) ? 1 : 0) -
         (favorites.contains(a['id']) ? 1 : 0));
-    return ColoredBox(
+    // Material (not ColoredBox): same surface colour, but ListTile ink
+    // splashes and selected backgrounds paint on it instead of being hidden.
+    return Material(
         color: _navSurface(theme),
         child: Column(children: [
           Padding(
@@ -298,7 +300,9 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
       }
     }
 
-    return ColoredBox(
+    // Material (not ColoredBox): same surface colour, but ListTile ink
+    // splashes and selected backgrounds paint on it instead of being hidden.
+    return Material(
         color: _navSurface(theme),
         child: Column(children: [
           _header(context),

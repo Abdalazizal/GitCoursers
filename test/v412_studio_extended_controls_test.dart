@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/core/home/dashboard_layout.dart';
 import 'package:smart_horizons_academy/core/home/student_visual_settings.dart';
 import 'package:smart_horizons_academy/features/home/widgets/student_customization_studio.dart';
+import 'support/studio_tabs.dart';
 
 void main() {
   test('new visual settings survive local encode/decode', () {
@@ -33,11 +34,13 @@ void main() {
         home: StudentCustomizationStudio(
             initialLayout: DashboardLayout.defaults(),
             initialVisual: const StudentVisualSettings())));
+    // The section list (ReorderableListView) lives on the sections tab.
+    expect(find.byType(ReorderableListView), findsOneWidget);
+    await openStudioTab(tester, 'المظهر والتخطيط');
     expect(find.text('الحركة وسرعة الاستجابة'), findsOneWidget);
     expect(find.text('وضع الأداء الخفيف'), findsOneWidget);
     expect(find.text('مدة ظهور التلميحات'), findsOneWidget);
     expect(find.text('3 ث'), findsOneWidget);
-    expect(find.byType(ReorderableListView), findsOneWidget);
   });
 
   testWidgets('cancelling a changed studio does not return saved preferences',

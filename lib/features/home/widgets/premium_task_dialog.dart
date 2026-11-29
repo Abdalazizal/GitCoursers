@@ -539,10 +539,17 @@ class _PremiumTaskDialogState extends State<PremiumTaskDialog> {
                                           Icon(Icons.visibility_rounded,
                                               color: scheme.primary),
                                           const SizedBox(width: 8),
-                                          const Text(
-                                              'معاينة المهمة قبل الإضافة',
-                                              style: TextStyle(
-                                                  fontWeight: FontWeight.w800))
+                                          // Expanded: overflowed by 112px
+                                          // on a 360px-wide phone.
+                                          const Expanded(
+                                              child: Text(
+                                                  'معاينة المهمة قبل الإضافة',
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.w800)))
                                         ]),
                                         const SizedBox(height: 8),
                                         Text(

@@ -83,7 +83,7 @@ void main() {
     await tester.tap(find.byTooltip('خيارات عرض السجلات'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('بطاقات شبكية').last);
-    await tester.pumpAndSettle();
+    await settleStorage(tester); // let the Hive write finish in real time
     final saved = SectionViewPreferences.read(
         store.readRecords(SectionViewPreferences.key), 'section_04');
     expect(saved.layout, 'grid');

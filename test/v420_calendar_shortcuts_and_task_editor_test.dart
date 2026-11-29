@@ -41,12 +41,14 @@ void main() {
     await tester.tap(find.text('فتح المحرر'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).first, 'مذاكرة البرمجة');
-    await tester.enterText(find.byType(TextFormField).at(1), '999');
+    // Target the minutes field by its label: a notes field now precedes it.
+    final minutes = find.widgetWithText(TextFormField, 'الدقائق');
+    await tester.enterText(minutes, '999');
     await tester.tap(find.text('إضافة المهمة'));
     await tester.pumpAndSettle();
-    expect(find.text('أدخل مدة بين 5 و480 دقيقة'), findsOneWidget);
+    expect(find.text('حدد مدة من ثانية إلى 8 ساعات'), findsOneWidget);
     expect(result, isNull);
-    await tester.enterText(find.byType(TextFormField).at(1), '40');
+    await tester.enterText(minutes, '40');
     await tester.tap(find.text('إضافة المهمة'));
     await tester.pumpAndSettle();
     expect(result?.title, 'مذاكرة البرمجة');

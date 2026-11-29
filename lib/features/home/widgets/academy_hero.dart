@@ -108,19 +108,26 @@ class AcademyHero extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(children: [
-                          Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 6),
-                              decoration: BoxDecoration(
-                                  color: brandGold.withValues(alpha: .12),
-                                  borderRadius: BorderRadius.circular(99),
-                                  border: Border.all(
-                                      color: brandGold.withValues(alpha: .28))),
-                              child: Text('SMART HORIZONS  /  مساحة معرفة حية',
-                                  style: TextStyle(
-                                      color: ink,
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w700))),
+                          // Flexible: the chip used to overflow on narrow
+                          // phones and with enlarged system text.
+                          Flexible(
+                              child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 6),
+                                  decoration: BoxDecoration(
+                                      color: brandGold.withValues(alpha: .12),
+                                      borderRadius: BorderRadius.circular(99),
+                                      border: Border.all(
+                                          color: brandGold.withValues(
+                                              alpha: .28))),
+                                  child: Text(
+                                      'SMART HORIZONS  /  مساحة معرفة حية',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                          color: ink,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w700)))),
                           const Spacer(),
                           if (!compact) const AcademyBrandMark(size: 54),
                         ]),

@@ -3,6 +3,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_horizons_academy/app/motion_prefs.dart';
 import 'package:smart_horizons_academy/app/widgets/horizon_motion_list.dart';
 
+/// Motion off: the wrapper stays in the tree (so a preference change does not
+/// destroy row state) but is fixed at full opacity with no running animation.
+void expectStillRows(WidgetTester tester) {
+  final fades = find.descendant(
+      of: find.byType(HorizonStaggerIn), matching: find.byType(FadeTransition));
+  expect(fades, findsWidgets);
+  for (final fade in tester.widgetList<FadeTransition>(fades)) {
+    expect(fade.opacity, isA<AlwaysStoppedAnimation<double>>());
+    expect(fade.opacity.value, 1.0);
+  }
+}
+
 void main() {
   Widget host(MotionPrefs prefs, {int index = 0}) => MaterialApp(
       home: Scaffold(
@@ -13,7 +25,7 @@ void main() {
       (tester) async {
     await tester.pumpWidget(host(const MotionPrefs(enabled: false)));
     expect(find.text('صف'), findsOneWidget);
-    expect(find.byType(FadeTransition), findsNothing);
+    expectStillRows(tester);
   });
 
   testWidgets('enabled row fades in after its stagger delay', (tester) async {
@@ -37,7 +49,7 @@ void main() {
                     index: 3,
                     prefs: const MotionPrefs(),
                     child: const Text('صف'))))));
-    expect(find.byType(FadeTransition), findsNothing);
+    expectStillRows(tester);
     expect(find.text('صف'), findsOneWidget);
   });
 
@@ -53,7 +65,7 @@ void main() {
                     itemBuilder: (context, i) => Text('صف $i'))))));
     expect(find.text('صف 0'), findsOneWidget);
     expect(find.text('صف 2'), findsOneWidget);
-    expect(find.byType(FadeTransition), findsNothing);
+    expectStillRows(tester);
   });
 
   testWidgets('scope on: rows reveal through FadeTransition', (tester) async {
@@ -100,7 +112,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('صف x'), findsOneWidget);
     expect(find.text('صف y'), findsOneWidget);
-    expect(find.byKey(const ValueKey('x')), findsOneWidget);
+    // ReorderableListView needs the key on the outermost item, so the
+    // reveal wrapper carries the row's key as well as the row itself.
+    expect(
+        find.byWidgetPredicate(
+            (w) => w is HorizonStaggerIn && w.key == const ValueKey('x')),
+        findsOneWidget);
   });
 
   testWidgets('reorderable rows resolve RTL directional padding',
