@@ -51,7 +51,7 @@ class WidgetHive {
 /// Screens that show an indeterminate progress animation never "settle":
 /// pass `settle: false` to finish with bounded frames instead.
 Future<void> settleStorage(WidgetTester tester,
-    {int rounds = 4, bool settle = true}) async {
+    {int rounds = 10, bool settle = true}) async {
   for (var i = 0; i < rounds; i++) {
     await tester
         .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
