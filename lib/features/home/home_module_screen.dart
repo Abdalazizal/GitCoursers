@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import 'widgets/studio_remote_media_player.dart';
 import 'widgets/studio_cloud_metric_tile.dart';
@@ -604,7 +605,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     final controller = TextEditingController(text: '${total ~/ 2}');
     final ok = await horizonShowDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
                 title: const Text('تجزئة المهمة بالثواني'),
                 content: TextField(
                     inputFormatters: [
@@ -621,7 +624,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('تجزئة')),
-                ]));
+                ])));
     if (ok != true || !mounted) {
       controller.dispose();
       return;
@@ -5215,46 +5218,49 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     final selected = <String>[];
     final result = await showDialog<bool>(
         context: context,
-        builder: (ctx) => StatefulBuilder(
-            builder: (ctx, update) => AlertDialog(
-                    title: const Text('سلسلة اختصارات آمنة'),
-                    content: SizedBox(
-                        width: 420,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              TextField(
-                                  controller: name,
-                                  maxLength: 32,
-                                  decoration: const InputDecoration(
-                                      labelText: 'اسم السلسلة')),
-                              Text(
-                                  'الخطوات: ${selected.map((id) => shortcutNames[id] ?? id).join(' ← ')}'),
-                              for (final id in HomeHub.shortcutIds)
-                                ListTile(
-                                    dense: true,
-                                    title: Text(shortcutNames[id] ?? id),
-                                    trailing: const Icon(Icons.add),
-                                    onTap: selected.length >= 6
-                                        ? null
-                                        : () => update(() => selected.add(id))),
-                              TextButton(
-                                  onPressed: () => update(() {
-                                        if (selected.isNotEmpty) {
-                                          selected.removeLast();
-                                        }
-                                      }),
-                                  child: const Text('حذف آخر خطوة')),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: const Text('حفظ'))
-                    ])));
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [name],
+            child: StatefulBuilder(
+                builder: (ctx, update) => AlertDialog(
+                        title: const Text('سلسلة اختصارات آمنة'),
+                        content: SizedBox(
+                            width: 420,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  TextField(
+                                      controller: name,
+                                      maxLength: 32,
+                                      decoration: const InputDecoration(
+                                          labelText: 'اسم السلسلة')),
+                                  Text(
+                                      'الخطوات: ${selected.map((id) => shortcutNames[id] ?? id).join(' ← ')}'),
+                                  for (final id in HomeHub.shortcutIds)
+                                    ListTile(
+                                        dense: true,
+                                        title: Text(shortcutNames[id] ?? id),
+                                        trailing: const Icon(Icons.add),
+                                        onTap: selected.length >= 6
+                                            ? null
+                                            : () =>
+                                                update(() => selected.add(id))),
+                                  TextButton(
+                                      onPressed: () => update(() {
+                                            if (selected.isNotEmpty) {
+                                              selected.removeLast();
+                                            }
+                                          }),
+                                      child: const Text('حذف آخر خطوة')),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('حفظ'))
+                        ]))));
     final label = name.text.trim();
     name.dispose();
     if (result != true || !mounted) return;
@@ -5401,7 +5407,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     final controller = TextEditingController();
     final confirmed = await showDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
                 title: const Text('استيراد اختصارات JSON'),
                 content: SizedBox(
                     width: 460,
@@ -5419,7 +5427,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('فحص البيانات'))
-                ]));
+                ])));
     final source = controller.text;
     controller.dispose();
     if (confirmed != true || !mounted) return;
@@ -5452,7 +5460,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     final controller = TextEditingController();
     final name = await showDialog<String>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
               title: const Text('حفظ ملف اختصارات'),
               content: TextField(
                   controller: controller,
@@ -5466,7 +5476,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                     onPressed: () => Navigator.pop(ctx, controller.text),
                     child: const Text('حفظ')),
               ],
-            ));
+            )));
     controller.dispose();
     if (name == null || !mounted) return;
     try {
@@ -5553,45 +5563,50 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     var icon = current['icon'] ?? 'default';
     final ok = await horizonShowDialog<bool>(
         context: context,
-        builder: (ctx) => StatefulBuilder(
-            builder: (ctx, update) => AlertDialog(
-                    title: Text('تعديل ${shortcutNames[id] ?? id}'),
-                    content: SingleChildScrollView(
-                        child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                          TextField(
-                              controller: name,
-                              maxLength: HomeShortcutStyles.maxLabelLength,
-                              decoration: const InputDecoration(
-                                  labelText: 'اسم مختصر (اختياري)')),
-                          const SizedBox(height: 8),
-                          Wrap(spacing: 8, children: [
-                            for (final c in HomeShortcutStyles.colors)
-                              ChoiceChip(
-                                  label: Text(c == 'default' ? 'افتراضي' : c),
-                                  selected: color == c,
-                                  onSelected: (_) => update(() => color = c))
-                          ]),
-                          const SizedBox(height: 8),
-                          Wrap(spacing: 8, children: [
-                            for (final i in HomeShortcutStyles.icons)
-                              ChoiceChip(
-                                  avatar: Icon(_shortcutIcon(i), size: 18),
-                                  label: Text(i == 'default' ? 'افتراضية' : i),
-                                  selected: icon == i,
-                                  onSelected: (_) => update(() => icon = i))
-                          ]),
-                        ])),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: const Text('حفظ')),
-                    ])));
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [name],
+            child: StatefulBuilder(
+                builder: (ctx, update) => AlertDialog(
+                        title: Text('تعديل ${shortcutNames[id] ?? id}'),
+                        content: SingleChildScrollView(
+                            child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                              TextField(
+                                  controller: name,
+                                  maxLength: HomeShortcutStyles.maxLabelLength,
+                                  decoration: const InputDecoration(
+                                      labelText: 'اسم مختصر (اختياري)')),
+                              const SizedBox(height: 8),
+                              Wrap(spacing: 8, children: [
+                                for (final c in HomeShortcutStyles.colors)
+                                  ChoiceChip(
+                                      label:
+                                          Text(c == 'default' ? 'افتراضي' : c),
+                                      selected: color == c,
+                                      onSelected: (_) =>
+                                          update(() => color = c))
+                              ]),
+                              const SizedBox(height: 8),
+                              Wrap(spacing: 8, children: [
+                                for (final i in HomeShortcutStyles.icons)
+                                  ChoiceChip(
+                                      avatar: Icon(_shortcutIcon(i), size: 18),
+                                      label:
+                                          Text(i == 'default' ? 'افتراضية' : i),
+                                      selected: icon == i,
+                                      onSelected: (_) => update(() => icon = i))
+                              ]),
+                            ])),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('حفظ')),
+                        ]))));
     if (ok != true || !mounted) return;
     try {
       final next = HomeShortcutStyles.withStyle(

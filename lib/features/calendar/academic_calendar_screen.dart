@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import '../../app/widgets/academy_action_toolbar.dart';
@@ -325,7 +326,9 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
     try {
       return await horizonShowDialog<Set<String>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(builder: (ctx, refresh) {
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [search],
+              child: StatefulBuilder(builder: (ctx, refresh) {
                 final term = search.text.trim().toLowerCase();
                 final filtered = library
                     .where((file) =>
@@ -384,7 +387,7 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                         child: const Text('تطبيق اختيار الملفات'))
                   ],
                 );
-              }));
+              })));
     } finally {
       search.dispose();
     }
@@ -478,468 +481,502 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
     try {
       final result = await horizonShowDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                    insetPadding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 20),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(25)),
-                    titlePadding: EdgeInsets.zero,
-                    title: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 21),
-                        decoration: const BoxDecoration(
-                            gradient: LinearGradient(colors: [
-                              Color(0xFF053A81),
-                              Color(0xFF126CE6),
-                              Color(0xFF17B9D2)
-                            ]),
-                            borderRadius: BorderRadius.vertical(
-                                top: Radius.circular(25))),
-                        child: Row(children: [
-                          const Icon(Icons.event_available_rounded,
-                              color: Colors.white, size: 31),
-                          const SizedBox(width: 12),
-                          Expanded(
-                              child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                Text(
-                                    existing == null
-                                        ? 'إضافة موعد جديد'
-                                        : rescheduleOnly
-                                            ? 'إعادة جدولة الموعد'
-                                            : 'تعديل الموعد',
-                                    style: Theme.of(ctx)
-                                        .textTheme
-                                        .titleLarge
-                                        ?.copyWith(
-                                            fontWeight: FontWeight.w900,
-                                            color: Colors.white)),
-                                const SizedBox(height: 4),
-                                const Text(
-                                    'التقويم الذكي · تنظيم المواعيد والمهام',
-                                    style: TextStyle(
-                                        fontSize: 12, color: Colors.white70)),
-                              ])),
-                          IconButton(
-                              tooltip: 'إغلاق دون حفظ',
-                              onPressed: () => Navigator.pop(ctx),
-                              icon: const Icon(Icons.close_rounded,
-                                  color: Colors.white)),
-                        ])),
-                    content: SizedBox(
-                        width: 650,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              const Text(
-                                  'كل تغيير يُحفظ في التقويم المحلي. يمكنك العودة وتعديل الموعد لاحقًا.'),
-                              const SizedBox(height: 14),
-                              if (!rescheduleOnly) ...[
-                                TextField(
-                                    controller: title,
-                                    maxLength: 180,
-                                    autofocus: existing == null,
-                                    decoration: const InputDecoration(
-                                        labelText: 'عنوان المهمة أو الموعد *',
-                                        prefixIcon:
-                                            Icon(Icons.edit_note_rounded))),
-                                const SizedBox(height: 7),
-                                Text('التصنيف',
-                                    style: Theme.of(ctx).textTheme.titleSmall),
-                                const SizedBox(height: 6),
-                                Wrap(spacing: 8, runSpacing: 8, children: [
-                                  for (final entry
-                                      in AcademicCalendar.types.entries)
-                                    ChoiceChip(
-                                        label: Text(entry.value),
-                                        selected: category == entry.key,
-                                        onSelected: (_) =>
-                                            update(() => category = entry.key)),
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, notes, link],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => AlertDialog(
+                        insetPadding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 20),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25)),
+                        titlePadding: EdgeInsets.zero,
+                        title: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 21),
+                            decoration: const BoxDecoration(
+                                gradient: LinearGradient(colors: [
+                                  Color(0xFF053A81),
+                                  Color(0xFF126CE6),
+                                  Color(0xFF17B9D2)
                                 ]),
-                                const SizedBox(height: 10),
-                                TextField(
-                                    controller: notes,
-                                    maxLines: 3,
-                                    maxLength: 3000,
-                                    decoration: const InputDecoration(
-                                        labelText: 'ملاحظاتك وتفاصيل الموعد',
-                                        prefixIcon: Icon(Icons.notes_rounded))),
-                                TextField(
-                                    controller: link,
-                                    maxLength: 150,
-                                    decoration: const InputDecoration(
-                                        labelText:
-                                            'معرف الدرس أو المشروع المرتبط (اختياري)')),
-                                const SizedBox(height: 10),
-                                Text('الأولوية',
-                                    style: Theme.of(ctx).textTheme.titleSmall),
-                                Wrap(spacing: 6, runSpacing: 6, children: [
-                                  for (final item
-                                      in AcademicCalendar.priorities.entries)
-                                    ChoiceChip(
-                                        label: Text(item.value),
-                                        selected: priority == item.key,
-                                        onSelected: (_) =>
-                                            update(() => priority = item.key)),
-                                ]),
-                                const SizedBox(height: 10),
-                                Text('طريقة الاجتماع',
-                                    style: Theme.of(ctx).textTheme.titleSmall),
-                                Wrap(spacing: 6, runSpacing: 6, children: [
-                                  for (final item
-                                      in AcademicCalendar.meetingModes.entries)
-                                    ChoiceChip(
-                                        label: Text(item.value),
-                                        selected: meetingMode == item.key,
-                                        onSelected: (_) => update(
-                                            () => meetingMode = item.key)),
-                                ]),
-                                const SizedBox(height: 10),
-                                Text('اللون التعريفي',
-                                    style: Theme.of(ctx).textTheme.titleSmall),
-                                Wrap(spacing: 6, runSpacing: 6, children: [
-                                  for (final item
-                                      in AcademicCalendar.labelColors.entries)
-                                    ChoiceChip(
-                                        label: Text(item.value),
-                                        selected: labelColor == item.key,
-                                        onSelected: (_) => update(
-                                            () => labelColor = item.key)),
-                                ]),
-                              ],
-                              if (!rescheduleOnly) ...[
-                                const Divider(height: 20),
-                                Row(children: [
-                                  const Icon(
-                                      Icons.notifications_active_outlined,
-                                      color: Color(0xFF126CE6)),
-                                  const SizedBox(width: 8),
-                                  Text('التذكير بالموعد',
-                                      style:
-                                          Theme.of(ctx).textTheme.titleMedium)
-                                ]),
-                                const SizedBox(height: 8),
-                                Wrap(spacing: 6, runSpacing: 6, children: [
-                                  for (final option
-                                      in CalendarReminderRules.choices.entries)
-                                    FilterChip(
-                                        label: Text(option.value),
-                                        selected: reminderMinutes
-                                            .contains(option.key),
-                                        onSelected: (selected) => update(() {
-                                              if (selected &&
-                                                  reminderMinutes.length < 3) {
-                                                reminderMinutes.add(option.key);
-                                              } else if (!selected) {
-                                                reminderMinutes
-                                                    .remove(option.key);
-                                              }
-                                            })),
-                                ]),
-                                const SizedBox(height: 5),
-                                Text(
-                                    'اختر حتى ثلاثة تذكيرات. تظهر في مركز التنبيهات؛ وإشعارات الهاتف تحتاج تفعيلًا وإذن Android.',
-                                    style: Theme.of(ctx).textTheme.bodySmall),
-                              ],
-                              if (!rescheduleOnly) ...[
-                                const Divider(height: 20),
-                                Row(children: [
-                                  const Icon(Icons.attach_file_rounded,
-                                      color: Color(0xFF126CE6)),
-                                  const SizedBox(width: 8),
-                                  Text('مرفقات من المكتبة المحلية',
-                                      style:
-                                          Theme.of(ctx).textTheme.titleMedium)
-                                ]),
-                                if (attachmentError != null)
-                                  Text('تعذر قراءة المكتبة: $attachmentError',
-                                      style: TextStyle(
-                                          color:
-                                              Theme.of(ctx).colorScheme.error)),
-                                Column(
+                                borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(25))),
+                            child: Row(children: [
+                              const Icon(Icons.event_available_rounded,
+                                  color: Colors.white, size: 31),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                  child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                    Text(
+                                        existing == null
+                                            ? 'إضافة موعد جديد'
+                                            : rescheduleOnly
+                                                ? 'إعادة جدولة الموعد'
+                                                : 'تعديل الموعد',
+                                        style: Theme.of(ctx)
+                                            .textTheme
+                                            .titleLarge
+                                            ?.copyWith(
+                                                fontWeight: FontWeight.w900,
+                                                color: Colors.white)),
+                                    const SizedBox(height: 4),
+                                    const Text(
+                                        'التقويم الذكي · تنظيم المواعيد والمهام',
+                                        style: TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.white70)),
+                                  ])),
+                              IconButton(
+                                  tooltip: 'إغلاق دون حفظ',
+                                  onPressed: () => Navigator.pop(ctx),
+                                  icon: const Icon(Icons.close_rounded,
+                                      color: Colors.white)),
+                            ])),
+                        content: SizedBox(
+                            width: 650,
+                            child: SingleChildScrollView(
+                                child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      OutlinedButton.icon(
-                                          icon: const Icon(
-                                              Icons.attach_file_rounded),
-                                          label: Text(
-                                              'اختيار الملفات (${linkedIds.length})'),
-                                          onPressed: () async {
-                                            try {
-                                              final loaded = widget.store
-                                                  .readRecords(
-                                                      CalendarAttachments
-                                                          .libraryKey);
-                                              if (loaded.any((f) =>
-                                                  f['id'] is! String ||
-                                                  f['name'] is! String ||
-                                                  f['data'] is! String)) {
-                                                throw const FormatException(
-                                                    'ملفات المكتبة غير سليمة');
-                                              }
-                                              if (loaded.isEmpty) {
-                                                if (ctx.mounted) {
-                                                  update(() => attachmentError =
-                                                      'لا توجد ملفات؛ أضف PDF أو نصًا من المكتبة أولًا.');
-                                                }
-                                                return;
-                                              }
-                                              final selected =
-                                                  await _chooseAttachments(
-                                                      linkedIds, loaded);
-                                              if (selected != null &&
-                                                  ctx.mounted) {
-                                                update(() {
-                                                  libraryFiles = loaded;
-                                                  attachmentError = null;
-                                                  linkedIds
-                                                    ..clear()
-                                                    ..addAll(selected);
-                                                });
-                                              }
-                                            } catch (e) {
-                                              if (ctx.mounted) {
-                                                update(() =>
-                                                    attachmentError = '$e');
-                                              }
-                                            }
-                                          }),
-                                      for (final id in linkedIds)
-                                        Text(
-                                            libraryFiles
-                                                    .where((f) => f['id'] == id)
-                                                    .map((f) =>
-                                                        f['name'].toString())
-                                                    .firstOrNull ??
-                                                'ملف مرتبط برقم $id',
-                                            style: Theme.of(ctx)
-                                                .textTheme
-                                                .bodySmall),
+                                  const Text(
+                                      'كل تغيير يُحفظ في التقويم المحلي. يمكنك العودة وتعديل الموعد لاحقًا.'),
+                                  const SizedBox(height: 14),
+                                  if (!rescheduleOnly) ...[
+                                    TextField(
+                                        controller: title,
+                                        maxLength: 180,
+                                        autofocus: existing == null,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'عنوان المهمة أو الموعد *',
+                                            prefixIcon:
+                                                Icon(Icons.edit_note_rounded))),
+                                    const SizedBox(height: 7),
+                                    Text('التصنيف',
+                                        style:
+                                            Theme.of(ctx).textTheme.titleSmall),
+                                    const SizedBox(height: 6),
+                                    Wrap(spacing: 8, runSpacing: 8, children: [
+                                      for (final entry
+                                          in AcademicCalendar.types.entries)
+                                        ChoiceChip(
+                                            label: Text(entry.value),
+                                            selected: category == entry.key,
+                                            onSelected: (_) => update(
+                                                () => category = entry.key)),
                                     ]),
-                                Text(
-                                    'حتى ${CalendarAttachments.maxPerEvent} ملفات لكل موعد؛ تُحفظ روابط الملفات فقط دون نسخ الملف أو رفعه للخارج.',
-                                    style: Theme.of(ctx).textTheme.bodySmall),
-                              ],
-                              const Divider(height: 20),
-                              Row(children: [
-                                const Icon(Icons.schedule_rounded,
-                                    color: Color(0xFF148FDF)),
-                                const SizedBox(width: 8),
-                                Text('وقت الموعد',
-                                    style: Theme.of(ctx).textTheme.titleMedium)
-                              ]),
-                              const SizedBox(height: 8),
-                              Wrap(spacing: 7, runSpacing: 5, children: [
-                                for (final minutes in [
-                                  15,
-                                  30,
-                                  45,
-                                  60,
-                                  90,
-                                  120,
-                                  180
-                                ])
-                                  ActionChip(
-                                      label: Text('$minutes دقيقة'),
-                                      avatar: const Icon(Icons.timer_outlined,
-                                          size: 17),
-                                      onPressed: () => update(() => end = start
-                                          .add(Duration(minutes: minutes)))),
-                              ]),
-                              const SizedBox(height: 8),
-                              Wrap(spacing: 7, runSpacing: 6, children: [
-                                ActionChip(
-                                    avatar: const Icon(Icons.access_time),
-                                    label: const Text('ابدأ الآن'),
-                                    onPressed: () => update(() {
-                                          final length = end.difference(start);
-                                          start = DateTime.now();
-                                          end = start.add(length.isNegative ||
-                                                  length == Duration.zero
-                                              ? const Duration(minutes: 45)
-                                              : length);
-                                        })),
-                                ActionChip(
-                                    avatar: const Icon(Icons.skip_next),
-                                    label: const Text('بداية +15 د'),
-                                    onPressed: () => update(() {
-                                          start = start
-                                              .add(const Duration(minutes: 15));
-                                          end = end
-                                              .add(const Duration(minutes: 15));
-                                        })),
-                                ActionChip(
-                                    avatar: const Icon(Icons.replay_rounded),
-                                    label: const Text('بداية −15 د'),
-                                    onPressed: () => update(() {
-                                          start = start.subtract(
-                                              const Duration(minutes: 15));
-                                          end = end.subtract(
-                                              const Duration(minutes: 15));
-                                        })),
-                              ]),
-                              const SizedBox(height: 7),
-                              HorizonListRow(
-                                  leading:
-                                      const Icon(Icons.play_circle_outline),
-                                  title: const Text('البداية'),
-                                  subtitle: Text(_time(start)),
-                                  trailing: const Icon(Icons.edit_calendar),
-                                  onTap: () async {
-                                    final value = await _pickDateTime(start);
-                                    if (value != null) {
-                                      update(() {
-                                        final length = end.difference(start);
-                                        start = value;
-                                        end = start.add(length <= Duration.zero
-                                            ? const Duration(minutes: 45)
-                                            : length);
-                                      });
-                                    }
-                                  }),
-                              HorizonListRow(
-                                  leading:
-                                      const Icon(Icons.stop_circle_outlined),
-                                  title: const Text('النهاية'),
-                                  subtitle: Text(_time(end)),
-                                  trailing: const Icon(Icons.edit_calendar),
-                                  onTap: () async {
-                                    final value = await _pickDateTime(end);
-                                    if (value != null) {
-                                      update(() => end = value);
-                                    }
-                                  }),
-                              if (!rescheduleOnly)
-                                AcademySelectField<String>(
-                                    label: 'التكرار (توقيت ثابت UTC)',
-                                    icon: Icons.repeat_rounded,
-                                    value: repeat,
-                                    options: AcademicCalendar.repeats,
-                                    onChanged: (v) => update(() {
-                                          repeat = v ?? repeat;
-                                          if (repeat == 'none') {
-                                            repeatUntil = null;
-                                          }
-                                        })),
-                              if (!rescheduleOnly && repeat != 'none')
-                                Container(
-                                    margin: const EdgeInsets.only(
-                                        top: 10, bottom: 10),
-                                    padding: const EdgeInsets.all(12),
-                                    decoration: BoxDecoration(
-                                        color: Theme.of(ctx)
-                                            .colorScheme
-                                            .primaryContainer
-                                            .withValues(alpha: .40),
-                                        borderRadius:
-                                            BorderRadius.circular(16)),
-                                    child: Column(
+                                    const SizedBox(height: 10),
+                                    TextField(
+                                        controller: notes,
+                                        maxLines: 3,
+                                        maxLength: 3000,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'ملاحظاتك وتفاصيل الموعد',
+                                            prefixIcon:
+                                                Icon(Icons.notes_rounded))),
+                                    TextField(
+                                        controller: link,
+                                        maxLength: 150,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'معرف الدرس أو المشروع المرتبط (اختياري)')),
+                                    const SizedBox(height: 10),
+                                    Text('الأولوية',
+                                        style:
+                                            Theme.of(ctx).textTheme.titleSmall),
+                                    Wrap(spacing: 6, runSpacing: 6, children: [
+                                      for (final item in AcademicCalendar
+                                          .priorities.entries)
+                                        ChoiceChip(
+                                            label: Text(item.value),
+                                            selected: priority == item.key,
+                                            onSelected: (_) => update(
+                                                () => priority = item.key)),
+                                    ]),
+                                    const SizedBox(height: 10),
+                                    Text('طريقة الاجتماع',
+                                        style:
+                                            Theme.of(ctx).textTheme.titleSmall),
+                                    Wrap(spacing: 6, runSpacing: 6, children: [
+                                      for (final item in AcademicCalendar
+                                          .meetingModes.entries)
+                                        ChoiceChip(
+                                            label: Text(item.value),
+                                            selected: meetingMode == item.key,
+                                            onSelected: (_) => update(
+                                                () => meetingMode = item.key)),
+                                    ]),
+                                    const SizedBox(height: 10),
+                                    Text('اللون التعريفي',
+                                        style:
+                                            Theme.of(ctx).textTheme.titleSmall),
+                                    Wrap(spacing: 6, runSpacing: 6, children: [
+                                      for (final item in AcademicCalendar
+                                          .labelColors.entries)
+                                        ChoiceChip(
+                                            label: Text(item.value),
+                                            selected: labelColor == item.key,
+                                            onSelected: (_) => update(
+                                                () => labelColor = item.key)),
+                                    ]),
+                                  ],
+                                  if (!rescheduleOnly) ...[
+                                    const Divider(height: 20),
+                                    Row(children: [
+                                      const Icon(
+                                          Icons.notifications_active_outlined,
+                                          color: Color(0xFF126CE6)),
+                                      const SizedBox(width: 8),
+                                      Text('التذكير بالموعد',
+                                          style: Theme.of(ctx)
+                                              .textTheme
+                                              .titleMedium)
+                                    ]),
+                                    const SizedBox(height: 8),
+                                    Wrap(spacing: 6, runSpacing: 6, children: [
+                                      for (final option in CalendarReminderRules
+                                          .choices.entries)
+                                        FilterChip(
+                                            label: Text(option.value),
+                                            selected: reminderMinutes
+                                                .contains(option.key),
+                                            onSelected: (selected) =>
+                                                update(() {
+                                                  if (selected &&
+                                                      reminderMinutes.length <
+                                                          3) {
+                                                    reminderMinutes
+                                                        .add(option.key);
+                                                  } else if (!selected) {
+                                                    reminderMinutes
+                                                        .remove(option.key);
+                                                  }
+                                                })),
+                                    ]),
+                                    const SizedBox(height: 5),
+                                    Text(
+                                        'اختر حتى ثلاثة تذكيرات. تظهر في مركز التنبيهات؛ وإشعارات الهاتف تحتاج تفعيلًا وإذن Android.',
+                                        style:
+                                            Theme.of(ctx).textTheme.bodySmall),
+                                  ],
+                                  if (!rescheduleOnly) ...[
+                                    const Divider(height: 20),
+                                    Row(children: [
+                                      const Icon(Icons.attach_file_rounded,
+                                          color: Color(0xFF126CE6)),
+                                      const SizedBox(width: 8),
+                                      Text('مرفقات من المكتبة المحلية',
+                                          style: Theme.of(ctx)
+                                              .textTheme
+                                              .titleMedium)
+                                    ]),
+                                    if (attachmentError != null)
+                                      Text(
+                                          'تعذر قراءة المكتبة: $attachmentError',
+                                          style: TextStyle(
+                                              color: Theme.of(ctx)
+                                                  .colorScheme
+                                                  .error)),
+                                    Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          const Text('إدارة تكرار الموعد',
-                                              style: TextStyle(
-                                                  fontWeight: FontWeight.w800)),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                              'يتكرر الموعد: ${AcademicCalendar.repeats[repeat] ?? repeat}',
-                                              style: Theme.of(ctx)
-                                                  .textTheme
-                                                  .bodyMedium),
-                                          const SizedBox(height: 6),
-                                          Text(repeatUntil == null
-                                              ? 'بدون تاريخ انتهاء. يُعرض عدد محدود من التكرارات في كل مرة.'
-                                              : 'آخر موعد للتكرار: ${_time(repeatUntil!)}'),
-                                          Wrap(
-                                              spacing: 8,
-                                              runSpacing: 6,
-                                              children: [
-                                                OutlinedButton.icon(
-                                                    icon: const Icon(
-                                                        Icons.event_rounded),
-                                                    label: Text(repeatUntil ==
-                                                            null
-                                                        ? 'تحديد نهاية التكرار'
-                                                        : 'تعديل تاريخ النهاية'),
-                                                    onPressed: () async {
-                                                      final value = await _pickDateTime(
-                                                          repeatUntil ??
-                                                              start.add(
-                                                                  const Duration(
-                                                                      days:
-                                                                          30)));
-                                                      if (value != null &&
-                                                          ctx.mounted) {
-                                                        update(() =>
-                                                            repeatUntil =
-                                                                value);
-                                                      }
-                                                    }),
-                                                if (repeatUntil != null)
-                                                  TextButton.icon(
-                                                      onPressed: () => update(
-                                                          () => repeatUntil =
-                                                              null),
-                                                      icon: const Icon(
-                                                          Icons.close_rounded),
-                                                      label: const Text(
-                                                          'إزالة تاريخ النهاية')),
-                                              ]),
-                                          Text(
-                                              'التوقيت الصيفي: التكرارات تستخدم إزاحة UTC ثابتة.',
-                                              style: Theme.of(ctx)
-                                                  .textTheme
-                                                  .bodySmall),
-                                        ])),
-                              if (formError != null)
-                                Text(formError!,
-                                    style: TextStyle(
-                                        color:
-                                            Theme.of(ctx).colorScheme.error)),
-                            ]))),
-                    actions: [
-                      TextButton.icon(
-                          onPressed: () => Navigator.pop(ctx),
-                          icon: const Icon(Icons.close_rounded),
-                          label: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            if (title.text.trim().isEmpty ||
-                                !end.isAfter(start) ||
-                                end.difference(start) >
-                                    const Duration(days: 7) ||
-                                (repeatUntil != null &&
-                                    repeatUntil!.isBefore(start))) {
-                              update(() => formError =
-                                  'يلزم عنوان ووقت بداية قبل النهاية، ومدة ≤ 7 أيام، ونهاية تكرار سليمة.');
-                              return;
-                            }
-                            Navigator.pop(ctx, {
-                              'start': start,
-                              'end': end,
-                              'title': title.text.trim(),
-                              'type': category,
-                              'repeat': repeat,
-                              'until': repeatUntil,
-                              'notes': notes.text,
-                              'link': link.text,
-                              'priority': priority,
-                              'meetingMode': meetingMode,
-                              'labelColor': labelColor,
-                              'reminderMinutes':
-                                  List<int>.from(reminderMinutes),
-                              'attachmentIds': linkedIds.toList()
-                            });
-                          },
-                          child: const Text('حفظ الموعد'))
-                    ],
-                  )));
+                                          OutlinedButton.icon(
+                                              icon: const Icon(
+                                                  Icons.attach_file_rounded),
+                                              label: Text(
+                                                  'اختيار الملفات (${linkedIds.length})'),
+                                              onPressed: () async {
+                                                try {
+                                                  final loaded = widget.store
+                                                      .readRecords(
+                                                          CalendarAttachments
+                                                              .libraryKey);
+                                                  if (loaded.any((f) =>
+                                                      f['id'] is! String ||
+                                                      f['name'] is! String ||
+                                                      f['data'] is! String)) {
+                                                    throw const FormatException(
+                                                        'ملفات المكتبة غير سليمة');
+                                                  }
+                                                  if (loaded.isEmpty) {
+                                                    if (ctx.mounted) {
+                                                      update(() => attachmentError =
+                                                          'لا توجد ملفات؛ أضف PDF أو نصًا من المكتبة أولًا.');
+                                                    }
+                                                    return;
+                                                  }
+                                                  final selected =
+                                                      await _chooseAttachments(
+                                                          linkedIds, loaded);
+                                                  if (selected != null &&
+                                                      ctx.mounted) {
+                                                    update(() {
+                                                      libraryFiles = loaded;
+                                                      attachmentError = null;
+                                                      linkedIds
+                                                        ..clear()
+                                                        ..addAll(selected);
+                                                    });
+                                                  }
+                                                } catch (e) {
+                                                  if (ctx.mounted) {
+                                                    update(() =>
+                                                        attachmentError = '$e');
+                                                  }
+                                                }
+                                              }),
+                                          for (final id in linkedIds)
+                                            Text(
+                                                libraryFiles
+                                                        .where((f) =>
+                                                            f['id'] == id)
+                                                        .map((f) => f['name']
+                                                            .toString())
+                                                        .firstOrNull ??
+                                                    'ملف مرتبط برقم $id',
+                                                style: Theme.of(ctx)
+                                                    .textTheme
+                                                    .bodySmall),
+                                        ]),
+                                    Text(
+                                        'حتى ${CalendarAttachments.maxPerEvent} ملفات لكل موعد؛ تُحفظ روابط الملفات فقط دون نسخ الملف أو رفعه للخارج.',
+                                        style:
+                                            Theme.of(ctx).textTheme.bodySmall),
+                                  ],
+                                  const Divider(height: 20),
+                                  Row(children: [
+                                    const Icon(Icons.schedule_rounded,
+                                        color: Color(0xFF148FDF)),
+                                    const SizedBox(width: 8),
+                                    Text('وقت الموعد',
+                                        style:
+                                            Theme.of(ctx).textTheme.titleMedium)
+                                  ]),
+                                  const SizedBox(height: 8),
+                                  Wrap(spacing: 7, runSpacing: 5, children: [
+                                    for (final minutes in [
+                                      15,
+                                      30,
+                                      45,
+                                      60,
+                                      90,
+                                      120,
+                                      180
+                                    ])
+                                      ActionChip(
+                                          label: Text('$minutes دقيقة'),
+                                          avatar: const Icon(
+                                              Icons.timer_outlined,
+                                              size: 17),
+                                          onPressed: () => update(() => end =
+                                              start.add(
+                                                  Duration(minutes: minutes)))),
+                                  ]),
+                                  const SizedBox(height: 8),
+                                  Wrap(spacing: 7, runSpacing: 6, children: [
+                                    ActionChip(
+                                        avatar: const Icon(Icons.access_time),
+                                        label: const Text('ابدأ الآن'),
+                                        onPressed: () => update(() {
+                                              final length =
+                                                  end.difference(start);
+                                              start = DateTime.now();
+                                              end = start.add(length
+                                                          .isNegative ||
+                                                      length == Duration.zero
+                                                  ? const Duration(minutes: 45)
+                                                  : length);
+                                            })),
+                                    ActionChip(
+                                        avatar: const Icon(Icons.skip_next),
+                                        label: const Text('بداية +15 د'),
+                                        onPressed: () => update(() {
+                                              start = start.add(
+                                                  const Duration(minutes: 15));
+                                              end = end.add(
+                                                  const Duration(minutes: 15));
+                                            })),
+                                    ActionChip(
+                                        avatar:
+                                            const Icon(Icons.replay_rounded),
+                                        label: const Text('بداية −15 د'),
+                                        onPressed: () => update(() {
+                                              start = start.subtract(
+                                                  const Duration(minutes: 15));
+                                              end = end.subtract(
+                                                  const Duration(minutes: 15));
+                                            })),
+                                  ]),
+                                  const SizedBox(height: 7),
+                                  HorizonListRow(
+                                      leading:
+                                          const Icon(Icons.play_circle_outline),
+                                      title: const Text('البداية'),
+                                      subtitle: Text(_time(start)),
+                                      trailing: const Icon(Icons.edit_calendar),
+                                      onTap: () async {
+                                        final value =
+                                            await _pickDateTime(start);
+                                        if (value != null) {
+                                          update(() {
+                                            final length =
+                                                end.difference(start);
+                                            start = value;
+                                            end = start.add(length <=
+                                                    Duration.zero
+                                                ? const Duration(minutes: 45)
+                                                : length);
+                                          });
+                                        }
+                                      }),
+                                  HorizonListRow(
+                                      leading: const Icon(
+                                          Icons.stop_circle_outlined),
+                                      title: const Text('النهاية'),
+                                      subtitle: Text(_time(end)),
+                                      trailing: const Icon(Icons.edit_calendar),
+                                      onTap: () async {
+                                        final value = await _pickDateTime(end);
+                                        if (value != null) {
+                                          update(() => end = value);
+                                        }
+                                      }),
+                                  if (!rescheduleOnly)
+                                    AcademySelectField<String>(
+                                        label: 'التكرار (توقيت ثابت UTC)',
+                                        icon: Icons.repeat_rounded,
+                                        value: repeat,
+                                        options: AcademicCalendar.repeats,
+                                        onChanged: (v) => update(() {
+                                              repeat = v ?? repeat;
+                                              if (repeat == 'none') {
+                                                repeatUntil = null;
+                                              }
+                                            })),
+                                  if (!rescheduleOnly && repeat != 'none')
+                                    Container(
+                                        margin: const EdgeInsets.only(
+                                            top: 10, bottom: 10),
+                                        padding: const EdgeInsets.all(12),
+                                        decoration: BoxDecoration(
+                                            color: Theme.of(ctx)
+                                                .colorScheme
+                                                .primaryContainer
+                                                .withValues(alpha: .40),
+                                            borderRadius:
+                                                BorderRadius.circular(16)),
+                                        child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              const Text('إدارة تكرار الموعد',
+                                                  style: TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.w800)),
+                                              const SizedBox(height: 4),
+                                              Text(
+                                                  'يتكرر الموعد: ${AcademicCalendar.repeats[repeat] ?? repeat}',
+                                                  style: Theme.of(ctx)
+                                                      .textTheme
+                                                      .bodyMedium),
+                                              const SizedBox(height: 6),
+                                              Text(repeatUntil == null
+                                                  ? 'بدون تاريخ انتهاء. يُعرض عدد محدود من التكرارات في كل مرة.'
+                                                  : 'آخر موعد للتكرار: ${_time(repeatUntil!)}'),
+                                              Wrap(
+                                                  spacing: 8,
+                                                  runSpacing: 6,
+                                                  children: [
+                                                    OutlinedButton.icon(
+                                                        icon: const Icon(Icons
+                                                            .event_rounded),
+                                                        label: Text(repeatUntil ==
+                                                                null
+                                                            ? 'تحديد نهاية التكرار'
+                                                            : 'تعديل تاريخ النهاية'),
+                                                        onPressed: () async {
+                                                          final value =
+                                                              await _pickDateTime(
+                                                                  repeatUntil ??
+                                                                      start.add(
+                                                                          const Duration(
+                                                                              days: 30)));
+                                                          if (value != null &&
+                                                              ctx.mounted) {
+                                                            update(() =>
+                                                                repeatUntil =
+                                                                    value);
+                                                          }
+                                                        }),
+                                                    if (repeatUntil != null)
+                                                      TextButton.icon(
+                                                          onPressed: () =>
+                                                              update(() =>
+                                                                  repeatUntil =
+                                                                      null),
+                                                          icon: const Icon(Icons
+                                                              .close_rounded),
+                                                          label: const Text(
+                                                              'إزالة تاريخ النهاية')),
+                                                  ]),
+                                              Text(
+                                                  'التوقيت الصيفي: التكرارات تستخدم إزاحة UTC ثابتة.',
+                                                  style: Theme.of(ctx)
+                                                      .textTheme
+                                                      .bodySmall),
+                                            ])),
+                                  if (formError != null)
+                                    Text(formError!,
+                                        style: TextStyle(
+                                            color: Theme.of(ctx)
+                                                .colorScheme
+                                                .error)),
+                                ]))),
+                        actions: [
+                          TextButton.icon(
+                              onPressed: () => Navigator.pop(ctx),
+                              icon: const Icon(Icons.close_rounded),
+                              label: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () {
+                                if (title.text.trim().isEmpty ||
+                                    !end.isAfter(start) ||
+                                    end.difference(start) >
+                                        const Duration(days: 7) ||
+                                    (repeatUntil != null &&
+                                        repeatUntil!.isBefore(start))) {
+                                  update(() => formError =
+                                      'يلزم عنوان ووقت بداية قبل النهاية، ومدة ≤ 7 أيام، ونهاية تكرار سليمة.');
+                                  return;
+                                }
+                                Navigator.pop(ctx, {
+                                  'start': start,
+                                  'end': end,
+                                  'title': title.text.trim(),
+                                  'type': category,
+                                  'repeat': repeat,
+                                  'until': repeatUntil,
+                                  'notes': notes.text,
+                                  'link': link.text,
+                                  'priority': priority,
+                                  'meetingMode': meetingMode,
+                                  'labelColor': labelColor,
+                                  'reminderMinutes':
+                                      List<int>.from(reminderMinutes),
+                                  'attachmentIds': linkedIds.toList()
+                                });
+                              },
+                              child: const Text('حفظ الموعد'))
+                        ],
+                      ))));
       if (result == null || !mounted) return;
       try {
         final now = DateTime.now();
@@ -1085,12 +1122,13 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                 child: Text(details,
                     style: const TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 12))),
-            Tooltip(
-                message: 'إعادة قراءة المواعيد المحفوظة دون مسحها',
-                child: IconButton.filledTonal(
-                  onPressed: busy ? null : _reload,
-                  icon: const Icon(Icons.sync_rounded),
-                )),
+            // The tooltip sits inside the button so it also labels it for
+            // screen readers (an outer Tooltip labels the row instead).
+            IconButton.filledTonal(
+              tooltip: 'إعادة قراءة المواعيد المحفوظة دون مسحها',
+              onPressed: busy ? null : _reload,
+              icon: const Icon(Icons.sync_rounded),
+            ),
           ])),
     );
   }

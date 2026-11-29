@@ -292,6 +292,7 @@ class _DepartmentState extends State<_Department> {
                   if (_busy) const LinearProgressIndicator(),
                   if (_error != null) _ErrorText(_error!),
                   DropdownButtonFormField<String>(
+                      isExpanded: true,
                       initialValue: _status ?? 'all',
                       decoration:
                           const InputDecoration(labelText: 'حالة الاختبار'),

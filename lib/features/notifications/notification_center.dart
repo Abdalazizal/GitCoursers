@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:async';
@@ -148,7 +149,9 @@ class _NotificationCenterState extends State<NotificationCenter> {
     try {
       final ok = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, body, to],
+              child: AlertDialog(
                   title: const Text('مسودة رسالة — لا تُرسل خارجيًا'),
                   content: SizedBox(
                       width: 580,
@@ -187,7 +190,7 @@ class _NotificationCenterState extends State<NotificationCenter> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, true),
                         child: const Text('حفظ المسودة'))
-                  ]));
+                  ])));
       if (ok != true) return;
       if (title.text.trim().isEmpty || body.text.trim().isEmpty) {
         notify('الموضوع والرسالة مطلوبان');

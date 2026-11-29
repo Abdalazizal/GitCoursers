@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -156,131 +157,138 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, change) => AlertDialog(
-                    title: Row(children: [
-                      Icon(Icons.self_improvement_rounded,
-                          color: Theme.of(ctx).colorScheme.primary),
-                      const SizedBox(width: 10),
-                      const Expanded(child: Text('جلسة تركيز جديدة')),
-                    ]),
-                    content: SizedBox(
-                        width: 460,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              TextField(
-                                  controller: title,
-                                  maxLength: 100,
-                                  decoration: const InputDecoration(
-                                      labelText: 'ماذا ستدرس؟')),
-                              const SizedBox(height: 10),
-                              AcademySelectField<String>(
-                                  label: 'مهمة مرتبطة (اختياري)',
-                                  icon: Icons.link_rounded,
-                                  value: taskId,
-                                  options: {
-                                    '': 'جلسة مستقلة',
-                                    for (final task in choices)
-                                      task['id'] as String:
-                                          task['title'] as String
-                                  },
-                                  onChanged: (value) =>
-                                      change(() => taskId = value ?? '')),
-                              const SizedBox(height: 12),
-                              const Align(
-                                  alignment: AlignmentDirectional.centerStart,
-                                  child: Text('مدة التركيز بالدقائق',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w700))),
-                              const SizedBox(height: 8),
-                              Row(children: [
-                                IconButton.filledTonal(
-                                    tooltip: 'تقليل دقيقة واحدة',
-                                    onPressed: () => change(() {
-                                          targetMinutes = (int.tryParse(
-                                                      durationText.text) ??
-                                                  25) -
-                                              1;
-                                          targetMinutes =
-                                              targetMinutes.clamp(1, 480);
-                                          durationText.text = '$targetMinutes';
-                                        }),
-                                    icon: const Icon(Icons.remove)),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                    child: TextField(
-                                        inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                        controller: durationText,
-                                        keyboardType: TextInputType.number,
-                                        textAlign: TextAlign.center,
-                                        decoration: const InputDecoration(
-                                            border: OutlineInputBorder(),
-                                            suffixText: 'دقيقة',
-                                            helperText: 'من 1 إلى 480 دقيقة'))),
-                                const SizedBox(width: 8),
-                                IconButton.filledTonal(
-                                    tooltip: 'زيادة دقيقة واحدة',
-                                    onPressed: () => change(() {
-                                          targetMinutes = (int.tryParse(
-                                                      durationText.text) ??
-                                                  25) +
-                                              1;
-                                          targetMinutes =
-                                              targetMinutes.clamp(1, 480);
-                                          durationText.text = '$targetMinutes';
-                                        }),
-                                    icon: const Icon(Icons.add)),
-                              ]),
-                              const SizedBox(height: 10),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: secondsText,
-                                  keyboardType: TextInputType.number,
-                                  decoration: const InputDecoration(
-                                      labelText: 'ثوانٍ إضافية (0–59)',
-                                      helperText:
-                                          'ضبط دقيق لمدة جلسة التركيز')),
-                              const SizedBox(height: 10),
-                              Wrap(spacing: 7, runSpacing: 7, children: [
-                                for (final number in [
-                                  1,
-                                  5,
-                                  12,
-                                  20,
-                                  25,
-                                  45,
-                                  60,
-                                  90
-                                ])
-                                  ChoiceChip(
-                                      label: Text('$number دقيقة'),
-                                      selected: durationText.text == '$number',
-                                      onSelected: (_) => change(() {
-                                            targetMinutes = number;
-                                            durationText.text = '$number';
-                                          }))
-                              ]),
-                              const SizedBox(height: 8),
-                              const Text(
-                                  'المدة هدف إرشادي وليست إيقافاً تلقائياً. عند مغادرة التطبيق يتوقف احتساب الوقت.'),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: const Text('بدء'))
-                    ],
-                  )));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, durationText, secondsText],
+              child: StatefulBuilder(
+                  builder: (ctx, change) => AlertDialog(
+                        title: Row(children: [
+                          Icon(Icons.self_improvement_rounded,
+                              color: Theme.of(ctx).colorScheme.primary),
+                          const SizedBox(width: 10),
+                          const Expanded(child: Text('جلسة تركيز جديدة')),
+                        ]),
+                        content: SizedBox(
+                            width: 460,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  TextField(
+                                      controller: title,
+                                      maxLength: 100,
+                                      decoration: const InputDecoration(
+                                          labelText: 'ماذا ستدرس؟')),
+                                  const SizedBox(height: 10),
+                                  AcademySelectField<String>(
+                                      label: 'مهمة مرتبطة (اختياري)',
+                                      icon: Icons.link_rounded,
+                                      value: taskId,
+                                      options: {
+                                        '': 'جلسة مستقلة',
+                                        for (final task in choices)
+                                          task['id'] as String:
+                                              task['title'] as String
+                                      },
+                                      onChanged: (value) =>
+                                          change(() => taskId = value ?? '')),
+                                  const SizedBox(height: 12),
+                                  const Align(
+                                      alignment:
+                                          AlignmentDirectional.centerStart,
+                                      child: Text('مدة التركيز بالدقائق',
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.w700))),
+                                  const SizedBox(height: 8),
+                                  Row(children: [
+                                    IconButton.filledTonal(
+                                        tooltip: 'تقليل دقيقة واحدة',
+                                        onPressed: () => change(() {
+                                              targetMinutes = (int.tryParse(
+                                                          durationText.text) ??
+                                                      25) -
+                                                  1;
+                                              targetMinutes =
+                                                  targetMinutes.clamp(1, 480);
+                                              durationText.text =
+                                                  '$targetMinutes';
+                                            }),
+                                        icon: const Icon(Icons.remove)),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                        child: TextField(
+                                            inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                            controller: durationText,
+                                            keyboardType: TextInputType.number,
+                                            textAlign: TextAlign.center,
+                                            decoration: const InputDecoration(
+                                                border: OutlineInputBorder(),
+                                                suffixText: 'دقيقة',
+                                                helperText:
+                                                    'من 1 إلى 480 دقيقة'))),
+                                    const SizedBox(width: 8),
+                                    IconButton.filledTonal(
+                                        tooltip: 'زيادة دقيقة واحدة',
+                                        onPressed: () => change(() {
+                                              targetMinutes = (int.tryParse(
+                                                          durationText.text) ??
+                                                      25) +
+                                                  1;
+                                              targetMinutes =
+                                                  targetMinutes.clamp(1, 480);
+                                              durationText.text =
+                                                  '$targetMinutes';
+                                            }),
+                                        icon: const Icon(Icons.add)),
+                                  ]),
+                                  const SizedBox(height: 10),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: secondsText,
+                                      keyboardType: TextInputType.number,
+                                      decoration: const InputDecoration(
+                                          labelText: 'ثوانٍ إضافية (0–59)',
+                                          helperText:
+                                              'ضبط دقيق لمدة جلسة التركيز')),
+                                  const SizedBox(height: 10),
+                                  Wrap(spacing: 7, runSpacing: 7, children: [
+                                    for (final number in [
+                                      1,
+                                      5,
+                                      12,
+                                      20,
+                                      25,
+                                      45,
+                                      60,
+                                      90
+                                    ])
+                                      ChoiceChip(
+                                          label: Text('$number دقيقة'),
+                                          selected:
+                                              durationText.text == '$number',
+                                          onSelected: (_) => change(() {
+                                                targetMinutes = number;
+                                                durationText.text = '$number';
+                                              }))
+                                  ]),
+                                  const SizedBox(height: 8),
+                                  const Text(
+                                      'المدة هدف إرشادي وليست إيقافاً تلقائياً. عند مغادرة التطبيق يتوقف احتساب الوقت.'),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('بدء'))
+                        ],
+                      ))));
       if (!mounted || accepted != true) return;
       if (title.text.trim().isEmpty) {
         _toast('أدخل اسم الجلسة');

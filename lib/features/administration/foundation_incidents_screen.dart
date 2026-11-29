@@ -1,3 +1,5 @@
+import '../../app/widgets/discard_changes_guard.dart';
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -11,14 +13,27 @@ import 'foundation_design.dart';
 import 'foundation_incident_inbox_screen.dart';
 
 /// Private platform-root register. Authorization and revisions are checked on the server.
-class FoundationIncidentsScreen extends StatefulWidget {
+class FoundationIncidentsScreen extends StatelessWidget {
   const FoundationIncidentsScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationIncidentsScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'الحوادث والمخاطر والقرارات',
+      builder: (_) => _FoundationIncidentsScreenBody());
+}
+
+class _FoundationIncidentsScreenBody extends StatefulWidget {
+  const _FoundationIncidentsScreenBody();
+
+  @override
+  State<_FoundationIncidentsScreenBody> createState() =>
       _FoundationIncidentsScreenState();
 }
 
-class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
+class _FoundationIncidentsScreenState
+    extends State<_FoundationIncidentsScreenBody> {
   final _functions = FirebaseFunctions.instanceFor(region: 'us-central1');
   final _rows = <Map<String, dynamic>>[];
   String? _cursor, _error;
@@ -79,157 +94,177 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     try {
       result = await showSettledDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                    title: const Text('سياسة الحوكمة المؤسسية'),
-                    content: SingleChildScrollView(
-                        child:
-                            Column(mainAxisSize: MainAxisSize.min, children: [
-                      DropdownButtonFormField<int>(
-                          initialValue: stages,
-                          decoration: const InputDecoration(
-                              labelText: 'عدد المعتمدين للقرارات الجديدة'),
-                          items: [
-                            for (var i = 2; i <= 5; i++)
-                              DropdownMenuItem(value: i, child: Text('$i'))
-                          ],
-                          onChanged: (v) {
-                            if (v != null) update(() => stages = v);
-                          }),
-                      Text('عتبة أولوية المخاطر: $threshold / 20'),
-                      Slider(
-                          value: threshold.toDouble(),
-                          min: 1,
-                          max: 20,
-                          divisions: 19,
-                          onChanged: (v) =>
-                              update(() => threshold = v.round())),
-                      SwitchListTile(
-                          title: const Text('تعيين معتمدين لكل مرحلة'),
-                          value: restricted,
-                          onChanged: (v) => update(() => restricted = v)),
-                      if (restricted)
-                        for (var i = 0; i < stages; i++)
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: stageControllers[i],
-                              decoration: InputDecoration(
-                                  labelText:
-                                      'معرفات مديري المرحلة ${i + 1} (بفاصلة)')),
-                      const Text(
-                          'لا يجوز تكرار معتمد بين المراحل. التعيين لا يمنح صلاحية جديدة.'),
-                      ExpansionTile(
-                          title: const Text('تخصيص مصفوفة الدرجات (20 خانة)'),
-                          children: [
-                            for (var r = 0; r < 4; r++) ...[
-                              Text(_severity.values.elementAt(r)),
-                              Wrap(spacing: 4, children: [
-                                for (var c = 0; c < 5; c++)
-                                  SizedBox(
-                                      width: 75,
-                                      child: DropdownButton<int>(
-                                          isExpanded: true,
-                                          value: matrix[r * 5 + c],
-                                          items: [
-                                            for (var n = 1; n <= 20; n++)
-                                              DropdownMenuItem(
-                                                  value: n, child: Text('$n'))
-                                          ],
-                                          onChanged: (v) {
-                                            if (v != null) {
-                                              update(
-                                                  () => matrix[r * 5 + c] = v);
-                                            }
-                                          }))
-                              ])
-                            ],
-                            TextButton(
-                                onPressed: () => update(() {
-                                      matrix.setAll(0, defaults);
-                                    }),
-                                child: const Text('إعادة المصفوفة الافتراضية')),
-                            const Text(
-                                'لا يجوز أن تنخفض الدرجة مع ارتفاع الأهمية أو الاحتمال.'),
-                          ]),
-                      if (policyError != null)
-                        Text(policyError!,
-                            style: TextStyle(
-                                color: Theme.of(ctx).colorScheme.error)),
-                      SwitchListTile(
-                          title: const Text('التصعيد الآلي في السجل'),
-                          value: automatic,
-                          onChanged: (v) => update(() => automatic = v)),
-                      TextField(
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(TextLimits.short)
-                          ],
-                          controller: grace,
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                              labelText: 'مهلة إضافية بالدقائق (0–10080)')),
-                      const Text(
-                          'تُطبق مراحل الاعتماد على القرارات الجديدة فقط. التصعيد الآلي يتطلب نشر الوظيفة المجدولة وينشئ إشعارًا خاصًا داخل التطبيق؛ لا يرسل إشعارات خارجية.'),
-                    ])),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            final minutes = int.tryParse(grace.text.trim());
-                            if (minutes == null ||
-                                minutes < 0 ||
-                                minutes > 10080) {
-                              update(() => policyError = 'مهلة غير صالحة');
-                              return;
-                            }
-                            for (var i = 0; i < 20; i++) {
-                              if ((i % 5 > 0 && matrix[i] < matrix[i - 1]) ||
-                                  (i >= 5 && matrix[i] < matrix[i - 5])) {
-                                update(() => policyError =
-                                    'المصفوفة يجب أن تكون غير تنازلية');
-                                return;
-                              }
-                            }
-                            final assigned = [
-                              for (var i = 0; i < stages; i++)
-                                {
-                                  'uids': stageControllers[i]
-                                      .text
-                                      .split(',')
-                                      .map((v) => v.trim())
-                                      .where((v) => v.isNotEmpty)
-                                      .toList()
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [grace],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => AlertDialog(
+                        title: const Text('سياسة الحوكمة المؤسسية'),
+                        content: SingleChildScrollView(
+                            child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                              DropdownButtonFormField<int>(
+                                  isExpanded: true,
+                                  initialValue: stages,
+                                  decoration: const InputDecoration(
+                                      labelText:
+                                          'عدد المعتمدين للقرارات الجديدة'),
+                                  items: [
+                                    for (var i = 2; i <= 5; i++)
+                                      DropdownMenuItem(
+                                          value: i, child: Text('$i'))
+                                  ],
+                                  onChanged: (v) {
+                                    if (v != null) update(() => stages = v);
+                                  }),
+                              Text('عتبة أولوية المخاطر: $threshold / 20'),
+                              Slider(
+                                  value: threshold.toDouble(),
+                                  min: 1,
+                                  max: 20,
+                                  divisions: 19,
+                                  onChanged: (v) =>
+                                      update(() => threshold = v.round())),
+                              SwitchListTile(
+                                  title: const Text('تعيين معتمدين لكل مرحلة'),
+                                  value: restricted,
+                                  onChanged: (v) =>
+                                      update(() => restricted = v)),
+                              if (restricted)
+                                for (var i = 0; i < stages; i++)
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: stageControllers[i],
+                                      decoration: InputDecoration(
+                                          labelText:
+                                              'معرفات مديري المرحلة ${i + 1} (بفاصلة)')),
+                              const Text(
+                                  'لا يجوز تكرار معتمد بين المراحل. التعيين لا يمنح صلاحية جديدة.'),
+                              ExpansionTile(
+                                  title: const Text(
+                                      'تخصيص مصفوفة الدرجات (20 خانة)'),
+                                  children: [
+                                    for (var r = 0; r < 4; r++) ...[
+                                      Text(_severity.values.elementAt(r)),
+                                      Wrap(spacing: 4, children: [
+                                        for (var c = 0; c < 5; c++)
+                                          SizedBox(
+                                              width: 75,
+                                              child: DropdownButton<int>(
+                                                  isExpanded: true,
+                                                  value: matrix[r * 5 + c],
+                                                  items: [
+                                                    for (var n = 1;
+                                                        n <= 20;
+                                                        n++)
+                                                      DropdownMenuItem(
+                                                          value: n,
+                                                          child: Text('$n'))
+                                                  ],
+                                                  onChanged: (v) {
+                                                    if (v != null) {
+                                                      update(() =>
+                                                          matrix[r * 5 + c] =
+                                                              v);
+                                                    }
+                                                  }))
+                                      ])
+                                    ],
+                                    TextButton(
+                                        onPressed: () => update(() {
+                                              matrix.setAll(0, defaults);
+                                            }),
+                                        child: const Text(
+                                            'إعادة المصفوفة الافتراضية')),
+                                    const Text(
+                                        'لا يجوز أن تنخفض الدرجة مع ارتفاع الأهمية أو الاحتمال.'),
+                                  ]),
+                              if (policyError != null)
+                                Text(policyError!,
+                                    style: TextStyle(
+                                        color:
+                                            Theme.of(ctx).colorScheme.error)),
+                              SwitchListTile(
+                                  title: const Text('التصعيد الآلي في السجل'),
+                                  value: automatic,
+                                  onChanged: (v) =>
+                                      update(() => automatic = v)),
+                              TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
+                                  controller: grace,
+                                  keyboardType: TextInputType.number,
+                                  decoration: const InputDecoration(
+                                      labelText:
+                                          'مهلة إضافية بالدقائق (0–10080)')),
+                              const Text(
+                                  'تُطبق مراحل الاعتماد على القرارات الجديدة فقط. التصعيد الآلي يتطلب نشر الوظيفة المجدولة وينشئ إشعارًا خاصًا داخل التطبيق؛ لا يرسل إشعارات خارجية.'),
+                            ])),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () {
+                                final minutes = int.tryParse(grace.text.trim());
+                                if (minutes == null ||
+                                    minutes < 0 ||
+                                    minutes > 10080) {
+                                  update(() => policyError = 'مهلة غير صالحة');
+                                  return;
                                 }
-                            ];
-                            if (restricted) {
-                              final ids =
-                                  assigned.expand((g) => g['uids']!).toList();
-                              if (assigned.any((g) =>
-                                      g['uids']!.isEmpty ||
-                                      g['uids']!.length > 10) ||
-                                  ids.toSet().length != ids.length) {
-                                update(() => policyError =
-                                    'تحقق من المعتمدين وعدم التكرار');
-                                return;
-                              }
-                            }
-                            Navigator.pop(ctx, <String, dynamic>{
-                              'revision': current['revision'],
-                              'approvalStages': stages,
-                              'riskThreshold': threshold,
-                              'autoEscalation': automatic,
-                              'graceMinutes': minutes,
-                              'riskMatrix': matrix,
-                              'approvalStageUids': restricted ? assigned : null
-                            });
-                          },
-                          child: const Text('حفظ السياسة'))
-                    ],
-                  )));
+                                for (var i = 0; i < 20; i++) {
+                                  if ((i % 5 > 0 &&
+                                          matrix[i] < matrix[i - 1]) ||
+                                      (i >= 5 && matrix[i] < matrix[i - 5])) {
+                                    update(() => policyError =
+                                        'المصفوفة يجب أن تكون غير تنازلية');
+                                    return;
+                                  }
+                                }
+                                final assigned = [
+                                  for (var i = 0; i < stages; i++)
+                                    {
+                                      'uids': stageControllers[i]
+                                          .text
+                                          .split(',')
+                                          .map((v) => v.trim())
+                                          .where((v) => v.isNotEmpty)
+                                          .toList()
+                                    }
+                                ];
+                                if (restricted) {
+                                  final ids = assigned
+                                      .expand((g) => g['uids']!)
+                                      .toList();
+                                  if (assigned.any((g) =>
+                                          g['uids']!.isEmpty ||
+                                          g['uids']!.length > 10) ||
+                                      ids.toSet().length != ids.length) {
+                                    update(() => policyError =
+                                        'تحقق من المعتمدين وعدم التكرار');
+                                    return;
+                                  }
+                                }
+                                Navigator.pop(ctx, <String, dynamic>{
+                                  'revision': current['revision'],
+                                  'approvalStages': stages,
+                                  'riskThreshold': threshold,
+                                  'autoEscalation': automatic,
+                                  'graceMinutes': minutes,
+                                  'riskMatrix': matrix,
+                                  'approvalStageUids':
+                                      restricted ? assigned : null
+                                });
+                              },
+                              child: const Text('حفظ السياسة'))
+                        ],
+                      ))));
     } finally {
       grace.dispose();
       for (final controller in stageControllers) {
@@ -385,76 +420,82 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     try {
       input = await showSettledDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                    title: const Text('إضافة سجل مؤسسي'),
-                    content: SingleChildScrollView(
-                        child:
-                            Column(mainAxisSize: MainAxisSize.min, children: [
-                      DropdownButtonFormField<String>(
-                          initialValue: type,
-                          decoration:
-                              const InputDecoration(labelText: 'نوع السجل'),
-                          items: _types.entries
-                              .map((e) => DropdownMenuItem(
-                                  value: e.key, child: Text(e.value)))
-                              .toList(),
-                          onChanged: (v) {
-                            if (v != null) update(() => type = v);
-                          }),
-                      const SizedBox(height: 12),
-                      DropdownButtonFormField<String>(
-                          initialValue: severity,
-                          decoration:
-                              const InputDecoration(labelText: 'الأهمية'),
-                          items: _severity.entries
-                              .map((e) => DropdownMenuItem(
-                                  value: e.key, child: Text(e.value)))
-                              .toList(),
-                          onChanged: (v) {
-                            if (v != null) update(() => severity = v);
-                          }),
-                      const SizedBox(height: 12),
-                      TextField(
-                          controller: title,
-                          maxLength: 120,
-                          decoration:
-                              const InputDecoration(labelText: 'العنوان')),
-                      TextField(
-                          controller: description,
-                          maxLength: 2000,
-                          maxLines: 4,
-                          decoration: const InputDecoration(
-                              labelText: 'الوصف والإجراء المقترح')),
-                      const Text(
-                          'لا تسجل كلمات مرور أو مفاتيح أو بيانات شخصية غير لازمة.'),
-                      if (error != null)
-                        Text(error!,
-                            style: TextStyle(
-                                color: Theme.of(ctx).colorScheme.error)),
-                    ])),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            if (title.text.trim().length < 3 ||
-                                description.text.trim().length < 5) {
-                              update(
-                                  () => error = 'أدخل عنوانًا ووصفًا واضحين.');
-                              return;
-                            }
-                            Navigator.pop(ctx, <String, dynamic>{
-                              'type': type,
-                              'severity': severity,
-                              'title': title.text.trim(),
-                              'description': description.text.trim()
-                            });
-                          },
-                          child: const Text('إنشاء'))
-                    ],
-                  )));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, description],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => AlertDialog(
+                        title: const Text('إضافة سجل مؤسسي'),
+                        content: SingleChildScrollView(
+                            child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                              DropdownButtonFormField<String>(
+                                  isExpanded: true,
+                                  initialValue: type,
+                                  decoration: const InputDecoration(
+                                      labelText: 'نوع السجل'),
+                                  items: _types.entries
+                                      .map((e) => DropdownMenuItem(
+                                          value: e.key, child: Text(e.value)))
+                                      .toList(),
+                                  onChanged: (v) {
+                                    if (v != null) update(() => type = v);
+                                  }),
+                              const SizedBox(height: 12),
+                              DropdownButtonFormField<String>(
+                                  isExpanded: true,
+                                  initialValue: severity,
+                                  decoration: const InputDecoration(
+                                      labelText: 'الأهمية'),
+                                  items: _severity.entries
+                                      .map((e) => DropdownMenuItem(
+                                          value: e.key, child: Text(e.value)))
+                                      .toList(),
+                                  onChanged: (v) {
+                                    if (v != null) update(() => severity = v);
+                                  }),
+                              const SizedBox(height: 12),
+                              TextField(
+                                  controller: title,
+                                  maxLength: 120,
+                                  decoration: const InputDecoration(
+                                      labelText: 'العنوان')),
+                              TextField(
+                                  controller: description,
+                                  maxLength: 2000,
+                                  maxLines: 4,
+                                  decoration: const InputDecoration(
+                                      labelText: 'الوصف والإجراء المقترح')),
+                              const Text(
+                                  'لا تسجل كلمات مرور أو مفاتيح أو بيانات شخصية غير لازمة.'),
+                              if (error != null)
+                                Text(error!,
+                                    style: TextStyle(
+                                        color:
+                                            Theme.of(ctx).colorScheme.error)),
+                            ])),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () {
+                                if (title.text.trim().length < 3 ||
+                                    description.text.trim().length < 5) {
+                                  update(() =>
+                                      error = 'أدخل عنوانًا ووصفًا واضحين.');
+                                  return;
+                                }
+                                Navigator.pop(ctx, <String, dynamic>{
+                                  'type': type,
+                                  'severity': severity,
+                                  'title': title.text.trim(),
+                                  'description': description.text.trim()
+                                });
+                              },
+                              child: const Text('إنشاء'))
+                        ],
+                      ))));
     } finally {
       title.dispose();
       description.dispose();
@@ -472,7 +513,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     try {
       reason = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                 title: Text('الانتقال إلى ${_statuses[status]}'),
                 content: TextField(
                     controller: controller,
@@ -492,7 +535,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                       },
                       child: const Text('اعتماد'))
                 ],
-              ));
+              )));
     } finally {
       controller.dispose();
     }
@@ -514,7 +557,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     try {
       value = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [reason],
+              child: AlertDialog(
                   title: Text(const {
                     'approve': 'اعتماد المرحلة التالية',
                     'reject': 'إرجاع القرار للمراجعة',
@@ -537,7 +582,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                           }
                         },
                         child: const Text('تأكيد'))
-                  ]));
+                  ])));
     } finally {
       reason.dispose();
     }
@@ -566,7 +611,9 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     try {
       plan = await showSettledDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [reason],
+              child: AlertDialog(
                   title: const Text('إعادة تعيين معتمدي القرار'),
                   content: SingleChildScrollView(
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -610,7 +657,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                           });
                         },
                         child: const Text('إعادة التعيين وإلغاء الموافقات'))
-                  ]));
+                  ])));
     } finally {
       for (final c in controls) {
         c.dispose();
@@ -640,84 +687,97 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
     try {
       input = await showSettledDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                    title: const Text('خطة المعالجة وتقييم المخاطر'),
-                    content: SingleChildScrollView(
-                        child:
-                            Column(mainAxisSize: MainAxisSize.min, children: [
-                      TextField(
-                          controller: owner,
-                          decoration: const InputDecoration(
-                              labelText: 'معرّف مدير المنصة المسؤول (اختياري)'),
-                          maxLength: 128),
-                      Text('الموعد: ${_date(due)}'),
-                      Wrap(children: [
-                        TextButton(
-                            onPressed: () async {
-                              final now = DateTime.now();
-                              final first =
-                                  DateTime(now.year, now.month, now.day);
-                              final chosen = await showDatePicker(
-                                  context: ctx,
-                                  initialDate: first,
-                                  firstDate: first,
-                                  lastDate:
-                                      first.add(const Duration(days: 365)));
-                              if (chosen != null && ctx.mounted) {
-                                update(() => due = DateTime(chosen.year,
-                                        chosen.month, chosen.day, 23, 59, 59)
-                                    .millisecondsSinceEpoch);
-                              }
-                            },
-                            child: const Text('تحديد نهاية يوم المعالجة')),
-                        TextButton(
-                            onPressed: () => update(() => due = null),
-                            child: const Text('إزالة الموعد'))
-                      ]),
-                      if (row['type'] == 'risk')
-                        DropdownButtonFormField<int>(
-                            initialValue: likelihood ?? 0,
-                            decoration: const InputDecoration(
-                                labelText: 'احتمال الخطر (1–5)'),
-                            items: [
-                              const DropdownMenuItem(
-                                  value: 0, child: Text('غير محدد')),
-                              for (var i = 1; i <= 5; i++)
-                                DropdownMenuItem(value: i, child: Text('$i'))
-                            ],
-                            onChanged: (v) =>
-                                update(() => likelihood = v == 0 ? null : v)),
-                      TextField(
-                          controller: reason,
-                          maxLength: 1000,
-                          maxLines: 3,
-                          decoration: const InputDecoration(
-                              labelText: 'سبب تعديل الخطة (5 أحرف على الأقل)')),
-                      const Text(
-                          'لا يُسند السجل إلا إلى حساب مدير منصة نشط وموثق. الإسناد لا يغيّر صلاحيات الوصول.'),
-                    ])),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            if (reason.text.trim().length < 5) return;
-                            Navigator.pop(ctx, <String, dynamic>{
-                              'id': row['id'],
-                              'expectedRevision': row['revision'],
-                              'ownerUid': owner.text.trim().isEmpty
-                                  ? null
-                                  : owner.text.trim(),
-                              'dueAtMs': due,
-                              'likelihood': likelihood,
-                              'reason': reason.text.trim()
-                            });
-                          },
-                          child: const Text('حفظ الخطة'))
-                    ],
-                  )));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [owner, reason],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => AlertDialog(
+                        title: const Text('خطة المعالجة وتقييم المخاطر'),
+                        content: SingleChildScrollView(
+                            child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                              TextField(
+                                  controller: owner,
+                                  decoration: const InputDecoration(
+                                      labelText:
+                                          'معرّف مدير المنصة المسؤول (اختياري)'),
+                                  maxLength: 128),
+                              Text('الموعد: ${_date(due)}'),
+                              Wrap(children: [
+                                TextButton(
+                                    onPressed: () async {
+                                      final now = DateTime.now();
+                                      final first = DateTime(
+                                          now.year, now.month, now.day);
+                                      final chosen = await showDatePicker(
+                                          context: ctx,
+                                          initialDate: first,
+                                          firstDate: first,
+                                          lastDate: first
+                                              .add(const Duration(days: 365)));
+                                      if (chosen != null && ctx.mounted) {
+                                        update(() => due = DateTime(
+                                                chosen.year,
+                                                chosen.month,
+                                                chosen.day,
+                                                23,
+                                                59,
+                                                59)
+                                            .millisecondsSinceEpoch);
+                                      }
+                                    },
+                                    child:
+                                        const Text('تحديد نهاية يوم المعالجة')),
+                                TextButton(
+                                    onPressed: () => update(() => due = null),
+                                    child: const Text('إزالة الموعد'))
+                              ]),
+                              if (row['type'] == 'risk')
+                                DropdownButtonFormField<int>(
+                                    isExpanded: true,
+                                    initialValue: likelihood ?? 0,
+                                    decoration: const InputDecoration(
+                                        labelText: 'احتمال الخطر (1–5)'),
+                                    items: [
+                                      const DropdownMenuItem(
+                                          value: 0, child: Text('غير محدد')),
+                                      for (var i = 1; i <= 5; i++)
+                                        DropdownMenuItem(
+                                            value: i, child: Text('$i'))
+                                    ],
+                                    onChanged: (v) => update(
+                                        () => likelihood = v == 0 ? null : v)),
+                              TextField(
+                                  controller: reason,
+                                  maxLength: 1000,
+                                  maxLines: 3,
+                                  decoration: const InputDecoration(
+                                      labelText:
+                                          'سبب تعديل الخطة (5 أحرف على الأقل)')),
+                              const Text(
+                                  'لا يُسند السجل إلا إلى حساب مدير منصة نشط وموثق. الإسناد لا يغيّر صلاحيات الوصول.'),
+                            ])),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () {
+                                if (reason.text.trim().length < 5) return;
+                                Navigator.pop(ctx, <String, dynamic>{
+                                  'id': row['id'],
+                                  'expectedRevision': row['revision'],
+                                  'ownerUid': owner.text.trim().isEmpty
+                                      ? null
+                                      : owner.text.trim(),
+                                  'dueAtMs': due,
+                                  'likelihood': likelihood,
+                                  'reason': reason.text.trim()
+                                });
+                              },
+                              child: const Text('حفظ الخطة'))
+                        ],
+                      ))));
     } finally {
       owner.dispose();
       reason.dispose();
@@ -821,6 +881,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                 ]),
                 const Text('الأعداد والتصفية تخص السجلات المحمّلة فقط.'),
                 DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _filter,
                     decoration: const InputDecoration(
                         labelText: 'تصفية كامل السجل حسب الحالة'),
@@ -844,6 +905,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                           }),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _typeFilter,
                     decoration: const InputDecoration(labelText: 'نوع السجل'),
                     items: [
@@ -866,6 +928,7 @@ class _FoundationIncidentsScreenState extends State<FoundationIncidentsScreen> {
                           }),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _severityFilter,
                     decoration: const InputDecoration(labelText: 'الأهمية'),
                     items: [

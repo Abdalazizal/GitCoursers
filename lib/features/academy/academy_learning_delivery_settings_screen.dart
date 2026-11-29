@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -9,14 +10,26 @@ import 'inbox/learning_delivery_preferences_card.dart';
 import 'inbox/learning_delivery_devices_card.dart';
 import 'widgets/academy_program_visual_identity.dart';
 
-class AcademyLearningDeliverySettingsScreen extends StatefulWidget {
+class AcademyLearningDeliverySettingsScreen extends StatelessWidget {
   const AcademyLearningDeliverySettingsScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyLearningDeliverySettingsScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تفضيلات التنبيهات',
+      builder: (_) => _AcademyLearningDeliverySettingsScreenBody());
+}
+
+class _AcademyLearningDeliverySettingsScreenBody extends StatefulWidget {
+  const _AcademyLearningDeliverySettingsScreenBody();
+
+  @override
+  State<_AcademyLearningDeliverySettingsScreenBody> createState() =>
       _SettingsState();
 }
 
-class _SettingsState extends State<AcademyLearningDeliverySettingsScreen> {
+class _SettingsState extends State<_AcademyLearningDeliverySettingsScreenBody> {
   LearningDeliverySettingsClient? _client;
   LearningDeliveryPreferences? _preferences;
   List<LearningDeliveryDevice> _devices = [];

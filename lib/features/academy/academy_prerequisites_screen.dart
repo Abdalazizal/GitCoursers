@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -247,7 +248,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     try {
       return await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [ctl],
+              child: AlertDialog(
                   title: Text(title),
                   content: TextField(
                       inputFormatters: [
@@ -264,7 +267,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
                         child: const Text('تأكيد'))
-                  ]));
+                  ])));
     } finally {
       ctl.dispose();
     }
@@ -591,7 +594,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     try {
       final input = await showSettledDialog<Map<String, String>>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [uid, cohort, reason, expires],
+              child: AlertDialog(
                   title: const Text('طلب إعفاء قابل للمراجعة'),
                   content: SizedBox(
                       width: 540,
@@ -639,7 +644,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                               'expiresOn': expires.text.trim()
                             }),
                         child: const Text('إرسال للمراجعة'))
-                  ]));
+                  ])));
       if (input == null) return;
       final current =
           await _call('exemptionList', {'policyId': row['policyId']});
@@ -824,7 +829,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       if (!mounted) return;
       final raw = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('استيراد السياسات بصيغة JSON'),
                   content: SizedBox(
                       width: 650,
@@ -850,7 +857,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, controller.text),
                         child: const Text('فحص الملف على الخادم'))
-                  ]));
+                  ])));
       if (raw == null) return;
       if (raw.length > 120000) {
         throw StateError('ملف ضخم؛ الحد الأقصى 120 ألف حرف');
@@ -1061,6 +1068,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                               'الاعتراف يمنح استيفاء شرط محدد فقط. لا ينشئ شهادة رسمية أو درجة امتحان. '
                               'تتطلب الموافقة مسؤولًا آخر غير مقدم الطلب، وتُوثق بصمة دليل SHA-256.'),
                           DropdownButtonFormField<String>(
+                              isExpanded: true,
                               initialValue: type,
                               items: const [
                                 DropdownMenuItem(
@@ -1072,6 +1080,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                                   ? null
                                   : (v) => update(() => type = v ?? type)),
                           DropdownButtonFormField<String>(
+                              isExpanded: true,
                               initialValue: decision,
                               items: const [
                                 DropdownMenuItem(
@@ -1263,7 +1272,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     try {
       final raw = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('مقارنة استيفاء المتطلبات بين الشعب'),
                   content: SizedBox(
                       width: 520,
@@ -1289,7 +1300,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                         onPressed: () =>
                             Navigator.pop(ctx, controller.text.trim()),
                         child: const Text('مقارنة'))
-                  ]));
+                  ])));
       if (raw == null) return;
       final ids = raw
           .split(RegExp(r'[,،\n]'))
@@ -1399,7 +1410,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     try {
       final cohortId = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [cohort],
+              child: AlertDialog(
                   title: const Text('تقرير استيفاء جميع طلاب الشعبة'),
                   content: TextField(
                       inputFormatters: [
@@ -1415,7 +1428,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, cohort.text.trim()),
                         child: const Text('استعراض التقرير'))
-                  ]));
+                  ])));
       if (cohortId == null || cohortId.isEmpty) return;
       Map<String, dynamic>? report;
       String? reportError;

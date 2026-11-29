@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import '../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/premium_stat_grid.dart';
 import '../../app/widgets/reference_design_shell.dart';
@@ -274,7 +275,9 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (dialog) => AlertDialog(
+          builder: (dialog) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                 title: Text('تغيير الحالة: ${states[target] ?? target}'),
                 content: Column(mainAxisSize: MainAxisSize.min, children: [
                   const Text(
@@ -297,7 +300,7 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
                       onPressed: () => Navigator.pop(dialog, true),
                       child: const Text('تسجيل القرار'))
                 ],
-              ));
+              )));
       if (accepted != true || !mounted) return;
       final index = records.indexWhere((e) => e['id'] == item['id']);
       if (index < 0 || records[index]['revision'] != item['revision']) {
@@ -347,7 +350,9 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
       final submitted = await horizonShowDialog<bool>(
         context: context,
         builder: (dialog) => StatefulBuilder(
-            builder: (dialog, refresh) => AlertDialog(
+            builder: (dialog, refresh) => DiscardChangesGuard(
+                controllers: [name, note, ...controllers.values],
+                child: AlertDialog(
                   title: Text(previous == null
                       ? 'إنشاء سجل محلي · ${widget.module['title']}'
                       : 'تعديل السجل · ${widget.module['title']}'),
@@ -446,7 +451,7 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
                       label: const Text('حفظ المسودة'),
                     ),
                   ],
-                )),
+                ))),
       );
       if (submitted != true || !mounted) return;
       final now = DateTime.now().toUtc().toIso8601String();

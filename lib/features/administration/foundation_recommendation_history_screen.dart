@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_recommendation_policy.dart';
 import '../../core/academy/academy_recommendation_policy_revision.dart';
@@ -8,16 +9,32 @@ import 'foundation_report_design.dart';
 import 'widgets/foundation_recommendation_policy_revision_card.dart';
 import 'widgets/foundation_recommendation_archive_status_panel.dart';
 
-class FoundationRecommendationHistoryScreen extends StatefulWidget {
-  final String initialInstitution;
+class FoundationRecommendationHistoryScreen extends StatelessWidget {
   const FoundationRecommendationHistoryScreen(
       {super.key, this.initialInstitution = ''});
+  final String initialInstitution;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationRecommendationHistoryScreen> createState() => _HistoryState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تاريخ سياسات التوصيات والأرشيف',
+      builder: (_) => _FoundationRecommendationHistoryScreenBody(
+          initialInstitution: initialInstitution));
+}
+
+class _FoundationRecommendationHistoryScreenBody extends StatefulWidget {
+  const _FoundationRecommendationHistoryScreenBody(
+      {required this.initialInstitution});
+  final String initialInstitution;
+
+  @override
+  State<_FoundationRecommendationHistoryScreenBody> createState() =>
+      _HistoryState();
 }
 
 class _HistoryState extends FoundationInstitutionAdminState<
-    FoundationRecommendationHistoryScreen> {
+    _FoundationRecommendationHistoryScreenBody> {
   AcademyRecommendationPolicy? _current;
   List<AcademyRecommendationPolicyRevision> _rows = [];
   int? _cursor;

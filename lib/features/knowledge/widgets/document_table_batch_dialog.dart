@@ -85,6 +85,7 @@ class _State extends State<DocumentTableBatchDialog> {
                   Text(
                       'الصفوف المحددة ${selected.length} من ${t.bodyRows} • لا يتغير رأس الجدول'),
                   DropdownButtonFormField<int>(
+                      isExpanded: true,
                       initialValue: column,
                       decoration: const InputDecoration(labelText: 'العمود'),
                       items: [
@@ -100,6 +101,7 @@ class _State extends State<DocumentTableBatchDialog> {
                             invalidate();
                           })),
                   DropdownButtonFormField<String>(
+                      isExpanded: true,
                       initialValue: action,
                       decoration:
                           const InputDecoration(labelText: 'العملية الجماعية'),

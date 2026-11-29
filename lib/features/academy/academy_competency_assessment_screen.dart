@@ -1,3 +1,5 @@
+import '../../app/widgets/discard_changes_guard.dart';
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -11,7 +13,7 @@ import 'widgets/academy_program_visual_identity.dart';
 
 /// Formative rubric assessments. Human criterion scores are NOT official marks.
 /// Every read/write is independently re-authorized in the callable.
-class AcademyCompetencyAssessmentScreen extends StatefulWidget {
+class AcademyCompetencyAssessmentScreen extends StatelessWidget {
   const AcademyCompetencyAssessmentScreen(
       {super.key,
       required this.institutionId,
@@ -19,14 +21,41 @@ class AcademyCompetencyAssessmentScreen extends StatefulWidget {
       required this.competency,
       required this.role,
       this.studentCohortId});
+
   final String institutionId, courseId, role;
   final Map<String, dynamic> competency;
   final String? studentCohortId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyCompetencyAssessmentScreen> createState() => _State();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مركز تقييم معايير الإتقان',
+      builder: (_) => _AcademyCompetencyAssessmentScreenBody(
+          institutionId: institutionId,
+          courseId: courseId,
+          role: role,
+          competency: competency,
+          studentCohortId: studentCohortId));
 }
 
-class _State extends State<AcademyCompetencyAssessmentScreen> {
+class _AcademyCompetencyAssessmentScreenBody extends StatefulWidget {
+  const _AcademyCompetencyAssessmentScreenBody(
+      {required this.institutionId,
+      required this.courseId,
+      required this.role,
+      required this.competency,
+      required this.studentCohortId});
+
+  final String institutionId, courseId, role;
+  final Map<String, dynamic> competency;
+  final String? studentCohortId;
+
+  @override
+  State<_AcademyCompetencyAssessmentScreenBody> createState() => _State();
+}
+
+class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
   final cohort = TextEditingController(),
       learner = TextEditingController(),
       cycle = TextEditingController(text: '1'),
@@ -466,7 +495,9 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
     if (!approve) {
       final value = await showDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [reason],
+              child: AlertDialog(
                   title: const Text('سبب الرفض'),
                   content: TextField(inputFormatters: [
                     LengthLimitingTextInputFormatter(TextLimits.long)
@@ -478,7 +509,7 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, reason.text),
                         child: const Text('رفض'))
-                  ]));
+                  ])));
       reason.dispose();
       if (value == null || value.trim().length < 12) return;
       await _decision(row, id, approve, value.trim());
@@ -542,6 +573,7 @@ class _State extends State<AcademyCompetencyAssessmentScreen> {
                               labelText: 'درجة المعيار 0–100')),
                       const SizedBox(height: 8),
                       DropdownButtonFormField<String>(
+                          isExpanded: true,
                           initialValue: quizIds.contains(quizzes['${c['id']}'])
                               ? quizzes['${c['id']}']
                               : null,

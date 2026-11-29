@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -175,7 +176,9 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
     try {
       return await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: Text(title),
                   content: TextField(
                       controller: controller,
@@ -191,7 +194,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
                         onPressed: () =>
                             Navigator.pop(ctx, controller.text.trim()),
                         child: const Text('تأكيد'))
-                  ]));
+                  ])));
     } finally {
       controller.dispose();
     }
@@ -657,6 +660,7 @@ class _QuizEditorDialogState extends State<_QuizEditorDialog> {
                           labelText: 'آخر موعد UTC (YYYY-MM-DD) أو فارغ',
                           border: OutlineInputBorder())),
                   DropdownButtonFormField<int>(
+                      isExpanded: true,
                       initialValue: maxAttempts,
                       decoration: const InputDecoration(
                           labelText: 'الحد الأقصى للمحاولات'),
@@ -743,6 +747,7 @@ class _QuizEditorDialogState extends State<_QuizEditorDialog> {
                                           label: const Text('إضافة خيار')),
                                   ]),
                                   DropdownButtonFormField<int>(
+                                      isExpanded: true,
                                       key: ValueKey(
                                           'choice_${index}_${questions[index].options.length}'),
                                       initialValue: questions[index].correct,

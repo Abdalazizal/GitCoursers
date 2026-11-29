@@ -58,6 +58,7 @@ class _AnalysisState extends State<DocumentTableAnalysisDialog> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                   DropdownButtonFormField<int>(
+                      isExpanded: true,
                       initialValue: column,
                       decoration:
                           const InputDecoration(labelText: 'عمود التحليل'),

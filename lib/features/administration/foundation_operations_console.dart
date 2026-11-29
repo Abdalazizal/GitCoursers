@@ -1,3 +1,5 @@
+import '../../app/widgets/discard_changes_guard.dart';
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -37,15 +39,27 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 
 /// Platform-root console. Server-side authorization is mandatory on every call.
-class FoundationOperationsConsole extends StatefulWidget {
+class FoundationOperationsConsole extends StatelessWidget {
   const FoundationOperationsConsole({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationOperationsConsole> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مركز العمليات المؤسسية',
+      builder: (_) => _FoundationOperationsConsoleBody());
+}
+
+class _FoundationOperationsConsoleBody extends StatefulWidget {
+  const _FoundationOperationsConsoleBody();
+
+  @override
+  State<_FoundationOperationsConsoleBody> createState() =>
       _FoundationOperationsConsoleState();
 }
 
 class _FoundationOperationsConsoleState
-    extends State<FoundationOperationsConsole> {
+    extends State<_FoundationOperationsConsoleBody> {
   final _openedUid = FirebaseAuth.instance.currentUser?.uid;
   StreamSubscription<User?>? _authChanges;
   bool _invalidSession = false;
@@ -321,48 +335,55 @@ class _FoundationOperationsConsoleState
     try {
       plan = await showSettledDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, setLocal) => AlertDialog(
-                      title: const Text('إعداد بيانات التكامل'),
-                      content: SingleChildScrollView(
-                          child:
-                              Column(mainAxisSize: MainAxisSize.min, children: [
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                            controller: service,
-                            readOnly: item != null,
-                            decoration: const InputDecoration(
-                                labelText: 'معرف الخدمة بالإنجليزية')),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                            controller: endpoint,
-                            decoration: const InputDecoration(
-                                labelText: 'عنوان HTTPS العام (دون أسرار)')),
-                        SwitchListTile(
-                            value: enabled,
-                            onChanged: (v) => setLocal(() => enabled = v),
-                            title: const Text('مفعّل')),
-                        const Text(
-                            'تعديل البيانات الوصفية فقط؛ لا يُنشئ اتصالًا بالمزود ولا يغيّر مفاتيح الأسرار.'),
-                      ])),
-                      actions: [
-                        TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: const Text('إلغاء')),
-                        FilledButton(
-                            onPressed: () =>
-                                Navigator.pop(ctx, <String, dynamic>{
-                                  'service': service.text.trim(),
-                                  'endpoint': endpoint.text.trim(),
-                                  'enabled': enabled,
-                                  'expectedRevision': item?['revision'] ?? 0
-                                }),
-                            child: const Text('حفظ'))
-                      ])));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [service, endpoint],
+              child: StatefulBuilder(
+                  builder: (ctx, setLocal) => AlertDialog(
+                          title: const Text('إعداد بيانات التكامل'),
+                          content: SingleChildScrollView(
+                              child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: service,
+                                    readOnly: item != null,
+                                    decoration: const InputDecoration(
+                                        labelText: 'معرف الخدمة بالإنجليزية')),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: endpoint,
+                                    decoration: const InputDecoration(
+                                        labelText:
+                                            'عنوان HTTPS العام (دون أسرار)')),
+                                SwitchListTile(
+                                    value: enabled,
+                                    onChanged: (v) =>
+                                        setLocal(() => enabled = v),
+                                    title: const Text('مفعّل')),
+                                const Text(
+                                    'تعديل البيانات الوصفية فقط؛ لا يُنشئ اتصالًا بالمزود ولا يغيّر مفاتيح الأسرار.'),
+                              ])),
+                          actions: [
+                            TextButton(
+                                onPressed: () => Navigator.pop(ctx),
+                                child: const Text('إلغاء')),
+                            FilledButton(
+                                onPressed: () =>
+                                    Navigator.pop(ctx, <String, dynamic>{
+                                      'service': service.text.trim(),
+                                      'endpoint': endpoint.text.trim(),
+                                      'enabled': enabled,
+                                      'expectedRevision': item?['revision'] ?? 0
+                                    }),
+                                child: const Text('حفظ'))
+                          ]))));
     } finally {
       service.dispose();
       endpoint.dispose();
@@ -385,61 +406,71 @@ class _FoundationOperationsConsoleState
     try {
       plan = await showSettledDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, setLocal) => AlertDialog(
-                      title: Text('نشر بيانات الإصدار — $_releaseChannel'),
-                      content: SingleChildScrollView(
-                          child:
-                              Column(mainAxisSize: MainAxisSize.min, children: [
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                            controller: version,
-                            keyboardType: const TextInputType.numberWithOptions(
-                                decimal: true),
-                            decoration: const InputDecoration(
-                                labelText: 'رقم الإصدار')),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                            controller: minBuild,
-                            keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                                labelText: 'الحد الأدنى للبناء')),
-                        TextField(
-                            controller: notes,
-                            maxLength: 1000,
-                            maxLines: 4,
-                            decoration: const InputDecoration(
-                                labelText: 'ملاحظات الإصدار')),
-                        SwitchListTile(
-                            value: maintenance,
-                            onChanged: (v) => setLocal(() => maintenance = v),
-                            title: const Text('إعلان الصيانة')),
-                        const Text(
-                            'ينشر بيانات الإصدار فقط؛ لا يرفع APK ولا ينشر التطبيق إلى المتاجر.'),
-                      ])),
-                      actions: [
-                        TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: const Text('إلغاء')),
-                        FilledButton(
-                            onPressed: () {
-                              final build = int.tryParse(minBuild.text.trim());
-                              if (build == null || build < 0) return;
-                              Navigator.pop(ctx, <String, dynamic>{
-                                'channel': _releaseChannel,
-                                'version': version.text.trim(),
-                                'minBuild': build,
-                                'notes': notes.text.replaceAll('\r\n', '\n'),
-                                'maintenance': maintenance,
-                                'expectedRevision': _release?['revision'] ?? 0
-                              });
-                            },
-                            child: const Text('اعتماد النشر'))
-                      ])));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [version, minBuild, notes],
+              child: StatefulBuilder(
+                  builder: (ctx, setLocal) => AlertDialog(
+                          title: Text('نشر بيانات الإصدار — $_releaseChannel'),
+                          content: SingleChildScrollView(
+                              child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: version,
+                                    keyboardType:
+                                        const TextInputType.numberWithOptions(
+                                            decimal: true),
+                                    decoration: const InputDecoration(
+                                        labelText: 'رقم الإصدار')),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: minBuild,
+                                    keyboardType: TextInputType.number,
+                                    decoration: const InputDecoration(
+                                        labelText: 'الحد الأدنى للبناء')),
+                                TextField(
+                                    controller: notes,
+                                    maxLength: 1000,
+                                    maxLines: 4,
+                                    decoration: const InputDecoration(
+                                        labelText: 'ملاحظات الإصدار')),
+                                SwitchListTile(
+                                    value: maintenance,
+                                    onChanged: (v) =>
+                                        setLocal(() => maintenance = v),
+                                    title: const Text('إعلان الصيانة')),
+                                const Text(
+                                    'ينشر بيانات الإصدار فقط؛ لا يرفع APK ولا ينشر التطبيق إلى المتاجر.'),
+                              ])),
+                          actions: [
+                            TextButton(
+                                onPressed: () => Navigator.pop(ctx),
+                                child: const Text('إلغاء')),
+                            FilledButton(
+                                onPressed: () {
+                                  final build =
+                                      int.tryParse(minBuild.text.trim());
+                                  if (build == null || build < 0) return;
+                                  Navigator.pop(ctx, <String, dynamic>{
+                                    'channel': _releaseChannel,
+                                    'version': version.text.trim(),
+                                    'minBuild': build,
+                                    'notes':
+                                        notes.text.replaceAll('\r\n', '\n'),
+                                    'maintenance': maintenance,
+                                    'expectedRevision':
+                                        _release?['revision'] ?? 0
+                                  });
+                                },
+                                child: const Text('اعتماد النشر'))
+                          ]))));
     } finally {
       version.dispose();
       minBuild.dispose();
@@ -468,89 +499,98 @@ class _FoundationOperationsConsoleState
     try {
       plan = await showSettledDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                      title: const Text('سياسة الإنجازات والمراقبة'),
-                      content: SingleChildScrollView(
-                          child:
-                              Column(mainAxisSize: MainAxisSize.min, children: [
-                        const Text(
-                            'سياسة عامة لجميع المؤسسات. تُعاد حساب المؤشرات التدريبية المحمّلة وفق القواعد الجديدة، ولا تتغير الدرجات الرسمية.'),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                            controller: points,
-                            keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                                labelText: 'نقاط النشاط (0–100)')),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                            controller: level,
-                            keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                                labelText: 'نقاط كل مستوى (1–10000)')),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                            controller: minutes,
-                            keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                                labelText: 'دقائق تأخر العمليات (5–1440)')),
-                        SwitchListTile(
-                            value: first,
-                            onChanged: (v) => update(() => first = v),
-                            title: const Text('شارة أول مشاركة')),
-                        SwitchListTile(
-                            value: lesson,
-                            onChanged: (v) => update(() => lesson = v),
-                            title: const Text('شارة أنشطة الدرس')),
-                        SwitchListTile(
-                            value: loaded,
-                            onChanged: (v) => update(() => loaded = v),
-                            title: const Text('شارة كل الأنشطة المحمّلة')),
-                        if (problem != null)
-                          Text(problem!,
-                              style: TextStyle(
-                                  color: Theme.of(ctx).colorScheme.error)),
-                      ])),
-                      actions: [
-                        TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: const Text('إلغاء')),
-                        FilledButton(
-                            onPressed: () {
-                              final p = int.tryParse(points.text.trim()),
-                                  l = int.tryParse(level.text.trim()),
-                                  m = int.tryParse(minutes.text.trim());
-                              if (p == null ||
-                                  p < 0 ||
-                                  p > 100 ||
-                                  l == null ||
-                                  l < 1 ||
-                                  l > 10000 ||
-                                  m == null ||
-                                  m < 5 ||
-                                  m > 1440) {
-                                update(() =>
-                                    problem = 'راجع الحدود الرقمية الموضحة');
-                                return;
-                              }
-                              Navigator.pop(ctx, <String, dynamic>{
-                                'revision': policy['revision'],
-                                'pointsPerActivity': p,
-                                'pointsPerLevel': l,
-                                'staleMinutes': m,
-                                'firstBadge': first,
-                                'lessonBadge': lesson,
-                                'loadedBadge': loaded
-                              });
-                            },
-                            child: const Text('اعتماد السياسة'))
-                      ])));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [points, level, minutes],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => AlertDialog(
+                          title: const Text('سياسة الإنجازات والمراقبة'),
+                          content: SingleChildScrollView(
+                              child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                const Text(
+                                    'سياسة عامة لجميع المؤسسات. تُعاد حساب المؤشرات التدريبية المحمّلة وفق القواعد الجديدة، ولا تتغير الدرجات الرسمية.'),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: points,
+                                    keyboardType: TextInputType.number,
+                                    decoration: const InputDecoration(
+                                        labelText: 'نقاط النشاط (0–100)')),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: level,
+                                    keyboardType: TextInputType.number,
+                                    decoration: const InputDecoration(
+                                        labelText: 'نقاط كل مستوى (1–10000)')),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: minutes,
+                                    keyboardType: TextInputType.number,
+                                    decoration: const InputDecoration(
+                                        labelText:
+                                            'دقائق تأخر العمليات (5–1440)')),
+                                SwitchListTile(
+                                    value: first,
+                                    onChanged: (v) => update(() => first = v),
+                                    title: const Text('شارة أول مشاركة')),
+                                SwitchListTile(
+                                    value: lesson,
+                                    onChanged: (v) => update(() => lesson = v),
+                                    title: const Text('شارة أنشطة الدرس')),
+                                SwitchListTile(
+                                    value: loaded,
+                                    onChanged: (v) => update(() => loaded = v),
+                                    title:
+                                        const Text('شارة كل الأنشطة المحمّلة')),
+                                if (problem != null)
+                                  Text(problem!,
+                                      style: TextStyle(
+                                          color:
+                                              Theme.of(ctx).colorScheme.error)),
+                              ])),
+                          actions: [
+                            TextButton(
+                                onPressed: () => Navigator.pop(ctx),
+                                child: const Text('إلغاء')),
+                            FilledButton(
+                                onPressed: () {
+                                  final p = int.tryParse(points.text.trim()),
+                                      l = int.tryParse(level.text.trim()),
+                                      m = int.tryParse(minutes.text.trim());
+                                  if (p == null ||
+                                      p < 0 ||
+                                      p > 100 ||
+                                      l == null ||
+                                      l < 1 ||
+                                      l > 10000 ||
+                                      m == null ||
+                                      m < 5 ||
+                                      m > 1440) {
+                                    update(() => problem =
+                                        'راجع الحدود الرقمية الموضحة');
+                                    return;
+                                  }
+                                  Navigator.pop(ctx, <String, dynamic>{
+                                    'revision': policy['revision'],
+                                    'pointsPerActivity': p,
+                                    'pointsPerLevel': l,
+                                    'staleMinutes': m,
+                                    'firstBadge': first,
+                                    'lessonBadge': lesson,
+                                    'loadedBadge': loaded
+                                  });
+                                },
+                                child: const Text('اعتماد السياسة'))
+                          ]))));
     } finally {
       points.dispose();
       level.dispose();
@@ -937,6 +977,7 @@ class _FoundationOperationsConsoleState
                       Padding(
                           padding: const EdgeInsets.all(12),
                           child: DropdownButtonFormField<String>(
+                              isExpanded: true,
                               initialValue: _operationStatus,
                               decoration: const InputDecoration(
                                   labelText: 'تصفية سجل العمليات'),
@@ -1067,6 +1108,7 @@ class _FoundationOperationsConsoleState
                     ]),
                     ListView(padding: const EdgeInsets.all(12), children: [
                       DropdownButtonFormField<String>(
+                          isExpanded: true,
                           initialValue: _releaseChannel,
                           decoration:
                               const InputDecoration(labelText: 'قناة الإصدار'),

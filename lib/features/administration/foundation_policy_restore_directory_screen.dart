@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -7,17 +8,34 @@ import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 import 'widgets/foundation_metric_grid.dart';
 
-class FoundationPolicyRestoreDirectoryScreen extends StatefulWidget {
+class FoundationPolicyRestoreDirectoryScreen extends StatelessWidget {
   const FoundationPolicyRestoreDirectoryScreen(
       {super.key, required this.institutionId});
+
   final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationPolicyRestoreDirectoryScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'دليل تفويضات الاستعادة',
+      builder: (_) => _FoundationPolicyRestoreDirectoryScreenBody(
+          institutionId: institutionId));
+}
+
+class _FoundationPolicyRestoreDirectoryScreenBody extends StatefulWidget {
+  const _FoundationPolicyRestoreDirectoryScreenBody(
+      {required this.institutionId});
+
+  final String institutionId;
+
+  @override
+  State<_FoundationPolicyRestoreDirectoryScreenBody> createState() =>
       _DirectoryState();
 }
 
 class _DirectoryState extends FoundationInstitutionAdminState<
-    FoundationPolicyRestoreDirectoryScreen> {
+    _FoundationPolicyRestoreDirectoryScreenBody> {
   List<PolicyRestoreDirectoryRow> rows = [];
   String? cursor;
   String filter = 'all', query = '';

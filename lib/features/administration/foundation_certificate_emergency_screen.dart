@@ -1,16 +1,29 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 
-class FoundationCertificateEmergencyScreen extends StatefulWidget {
+class FoundationCertificateEmergencyScreen extends StatelessWidget {
   const FoundationCertificateEmergencyScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationCertificateEmergencyScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'طوارئ مشاركة الإفادات',
+      builder: (_) => _FoundationCertificateEmergencyScreenBody());
+}
+
+class _FoundationCertificateEmergencyScreenBody extends StatefulWidget {
+  const _FoundationCertificateEmergencyScreenBody();
+
+  @override
+  State<_FoundationCertificateEmergencyScreenBody> createState() =>
       _EmergencyState();
 }
 
 class _EmergencyState extends FoundationInstitutionAdminState<
-    FoundationCertificateEmergencyScreen> {
+    _FoundationCertificateEmergencyScreenBody> {
   Map<String, dynamic>? control;
   @override
   void clearData() {

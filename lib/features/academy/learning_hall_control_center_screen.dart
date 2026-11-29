@@ -359,6 +359,7 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
                             }
                           })),
             DropdownButtonFormField<double>(
+              isExpanded: true,
               initialValue: (_values['maxPlaybackSpeed'] as num).toDouble(),
               decoration: const InputDecoration(
                   labelText: 'الحد الأعلى لسرعة تشغيل الوسائط'),

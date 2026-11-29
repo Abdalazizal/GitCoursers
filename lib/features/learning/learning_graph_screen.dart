@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -301,76 +302,81 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
     try {
       final ok = await horizonShowDialog<bool>(
           context: context,
-          builder: (context) => StatefulBuilder(
-              builder: (context, refresh) => AlertDialog(
-                    title: Text(
-                        existing == null ? 'إضافة عنصر معرفي' : 'تعديل العنصر'),
-                    content: SizedBox(
-                        width: 560,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: title,
-                                  decoration: const InputDecoration(
-                                      labelText: 'العنوان *')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.long)
-                                  ],
-                                  controller: description,
-                                  maxLines: 3,
-                                  decoration: const InputDecoration(
-                                      labelText: 'الوصف وأهداف التعلم')),
-                              AcademySelectField<int>(
-                                  label: 'نوع العنصر',
-                                  value: level,
-                                  icon: Icons.account_tree_outlined,
-                                  options: {
-                                    for (var i = 0;
-                                        i < LearningGraph.levels.length;
-                                        i++)
-                                      i: LearningGraph.levels[i]
-                                  },
-                                  onChanged: (value) =>
-                                      refresh(() => level = value ?? 0)),
-                              AcademySelectField<String>(
-                                  label: 'العنصر الأب',
-                                  value: parent,
-                                  icon: Icons.account_tree_rounded,
-                                  options: {
-                                    '': 'بدون أب (جذر)',
-                                    for (final n in options.where((n) =>
-                                        n['level'] is int &&
-                                        (n['level'] as int) < level))
-                                      n['id'] as String: n['title'].toString()
-                                  },
-                                  onChanged: (value) =>
-                                      refresh(() => parent = value ?? '')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: recordId,
-                                  decoration: const InputDecoration(
-                                      labelText: 'معرّف سجل مرتبط (اختياري)')),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(context, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(context, true),
-                          child: const Text('حفظ'))
-                    ],
-                  )));
+          builder: (context) => DiscardChangesGuard(
+              controllers: [title, description, recordId],
+              child: StatefulBuilder(
+                  builder: (context, refresh) => AlertDialog(
+                        title: Text(existing == null
+                            ? 'إضافة عنصر معرفي'
+                            : 'تعديل العنصر'),
+                        content: SizedBox(
+                            width: 560,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: title,
+                                      decoration: const InputDecoration(
+                                          labelText: 'العنوان *')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
+                                      controller: description,
+                                      maxLines: 3,
+                                      decoration: const InputDecoration(
+                                          labelText: 'الوصف وأهداف التعلم')),
+                                  AcademySelectField<int>(
+                                      label: 'نوع العنصر',
+                                      value: level,
+                                      icon: Icons.account_tree_outlined,
+                                      options: {
+                                        for (var i = 0;
+                                            i < LearningGraph.levels.length;
+                                            i++)
+                                          i: LearningGraph.levels[i]
+                                      },
+                                      onChanged: (value) =>
+                                          refresh(() => level = value ?? 0)),
+                                  AcademySelectField<String>(
+                                      label: 'العنصر الأب',
+                                      value: parent,
+                                      icon: Icons.account_tree_rounded,
+                                      options: {
+                                        '': 'بدون أب (جذر)',
+                                        for (final n in options.where((n) =>
+                                            n['level'] is int &&
+                                            (n['level'] as int) < level))
+                                          n['id'] as String:
+                                              n['title'].toString()
+                                      },
+                                      onChanged: (value) =>
+                                          refresh(() => parent = value ?? '')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: recordId,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'معرّف سجل مرتبط (اختياري)')),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(context, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(context, true),
+                              child: const Text('حفظ'))
+                        ],
+                      ))));
       if (ok != true || !mounted) return;
       if (title.text.trim().isEmpty) {
         setState(() => error = 'العنوان مطلوب');

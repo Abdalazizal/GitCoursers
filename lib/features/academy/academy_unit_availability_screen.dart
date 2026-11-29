@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -185,7 +186,9 @@ class _AcademyUnitAvailabilityState
       try {
         final value = await showSettledDialog<String>(
             context: context,
-            builder: (context) => AlertDialog(
+            builder: (context) => DiscardChangesGuard(
+                controllers: [controller],
+                child: AlertDialog(
                   title: const Text('سبب رفض طلب الإتاحة'),
                   content: TextField(
                       controller: controller,
@@ -202,7 +205,7 @@ class _AcademyUnitAvailabilityState
                             Navigator.pop(context, controller.text.trim()),
                         child: const Text('تأكيد الرفض'))
                   ],
-                ));
+                )));
         if (value == null || value.length < 8) return;
         reason = value;
       } finally {
@@ -270,6 +273,7 @@ class _AcademyUnitAvailabilityState
                   padding: const EdgeInsets.all(12), child: Text(_message!)),
             if (_units.isNotEmpty) ...[
               DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: _selectedUnit,
                   decoration: const InputDecoration(
                       labelText: 'الوحدة المطلوب ضبط إتاحتها'),
@@ -305,6 +309,7 @@ class _AcademyUnitAvailabilityState
                             'متطلب سابق: ${_current?['requiresPrevious'] == true ? 'نعم' : 'لا'} • إخفاء الاسم: ${_current?['hideTitle'] == true ? 'نعم' : 'لا'} • الفترة: ${_current?['startOn']} — ${_current?['endOn']} '
                             '• مراجعة الإتاحة ${_current?['revision']}'))),
               DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: _mode,
                   decoration:
                       const InputDecoration(labelText: 'الإتاحة الجديدة'),

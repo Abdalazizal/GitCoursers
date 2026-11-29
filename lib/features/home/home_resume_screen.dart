@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -114,96 +115,99 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
     try {
       final ok = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, change) => EducationalToolsDialog(
-                      title: const Text('حفظ نقطة متابعة للمحتوى'),
-                      content: SizedBox(
-                          width: 480,
-                          child: SingleChildScrollView(
-                              child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                // PDF positions are sourced from the reader, never entered manually.
-                                AcademySelectField<String>(
-                                    label: 'نوع المحتوى',
-                                    icon: Icons.category_outlined,
-                                    value: kind,
-                                    options: {
-                                      for (final e in HomeResume.kinds.entries)
-                                        if (e.key != 'pdf') e.key: e.value
-                                    },
-                                    onChanged: (v) {
-                                      if (v != null) {
-                                        change(() {
-                                          kind = v;
-                                          load();
-                                        });
-                                      }
-                                    }),
-                                const SizedBox(height: 10),
-                                if (!readOk)
-                                  const Text(
-                                      'تعذر قراءة مصادر هذا القسم. لم تُحذف بيانات.'),
-                                if (sources.isEmpty)
-                                  const Text(
-                                      'لا توجد عناصر محفوظة من هذا النوع حتى الآن.'),
-                                if (sources.isNotEmpty)
-                                  AcademySelectField<String>(
-                                      label: 'المصدر',
-                                      icon: Icons.source_outlined,
-                                      value: selected,
-                                      options: {
-                                        for (final r in sources.take(200))
-                                          r['id'].toString():
-                                              r['title'].toString()
-                                      },
-                                      onChanged: (v) {
-                                        if (v != null) {
-                                          change(() => selected = v);
-                                        }
-                                      }),
-                                const SizedBox(height: 10),
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: offset,
-                                    keyboardType: TextInputType.number,
-                                    decoration: InputDecoration(
-                                        labelText: kind == 'book'
-                                            ? 'الصفحة (قديم) أو الفصل (الكتاب المنشور)'
-                                            : kind == 'lecture'
-                                                ? 'الثانية الحالية'
-                                                : 'الخطوة الحالية')),
-                                const SizedBox(height: 8),
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: total,
-                                    keyboardType: TextInputType.number,
-                                    decoration: InputDecoration(
-                                        labelText: kind == 'book'
-                                            ? 'إجمالي الصفحات أو الفصول'
-                                            : kind == 'lecture'
-                                                ? 'إجمالي الثواني'
-                                                : 'إجمالي الخطوات')),
-                                const SizedBox(height: 10),
-                                const Text(
-                                    'حفظ موضع الكتاب المنشور أصبح متاحاً من قارئ الفصول. أما الدروس فمواضعها يدوية. لمحاضرة محفوظة يمكن استعادة الثانية '
-                                    'بعد اختيار ملف الوسائط المحلي المطابق؛ ملفات الوسائط لا تُحفظ داخل التطبيق.',
-                                    style: TextStyle(fontSize: 12)),
-                              ]))),
-                      actions: [
-                        TextButton(
-                            onPressed: () => Navigator.pop(ctx, false),
-                            child: const Text('إلغاء')),
-                        FilledButton(
-                            onPressed: () => Navigator.pop(ctx, true),
-                            child: const Text('حفظ'))
-                      ])));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [offset, total],
+              child: StatefulBuilder(
+                  builder: (ctx, change) => EducationalToolsDialog(
+                          title: const Text('حفظ نقطة متابعة للمحتوى'),
+                          content: SizedBox(
+                              width: 480,
+                              child: SingleChildScrollView(
+                                  child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                    // PDF positions are sourced from the reader, never entered manually.
+                                    AcademySelectField<String>(
+                                        label: 'نوع المحتوى',
+                                        icon: Icons.category_outlined,
+                                        value: kind,
+                                        options: {
+                                          for (final e
+                                              in HomeResume.kinds.entries)
+                                            if (e.key != 'pdf') e.key: e.value
+                                        },
+                                        onChanged: (v) {
+                                          if (v != null) {
+                                            change(() {
+                                              kind = v;
+                                              load();
+                                            });
+                                          }
+                                        }),
+                                    const SizedBox(height: 10),
+                                    if (!readOk)
+                                      const Text(
+                                          'تعذر قراءة مصادر هذا القسم. لم تُحذف بيانات.'),
+                                    if (sources.isEmpty)
+                                      const Text(
+                                          'لا توجد عناصر محفوظة من هذا النوع حتى الآن.'),
+                                    if (sources.isNotEmpty)
+                                      AcademySelectField<String>(
+                                          label: 'المصدر',
+                                          icon: Icons.source_outlined,
+                                          value: selected,
+                                          options: {
+                                            for (final r in sources.take(200))
+                                              r['id'].toString():
+                                                  r['title'].toString()
+                                          },
+                                          onChanged: (v) {
+                                            if (v != null) {
+                                              change(() => selected = v);
+                                            }
+                                          }),
+                                    const SizedBox(height: 10),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: offset,
+                                        keyboardType: TextInputType.number,
+                                        decoration: InputDecoration(
+                                            labelText: kind == 'book'
+                                                ? 'الصفحة (قديم) أو الفصل (الكتاب المنشور)'
+                                                : kind == 'lecture'
+                                                    ? 'الثانية الحالية'
+                                                    : 'الخطوة الحالية')),
+                                    const SizedBox(height: 8),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: total,
+                                        keyboardType: TextInputType.number,
+                                        decoration: InputDecoration(
+                                            labelText: kind == 'book'
+                                                ? 'إجمالي الصفحات أو الفصول'
+                                                : kind == 'lecture'
+                                                    ? 'إجمالي الثواني'
+                                                    : 'إجمالي الخطوات')),
+                                    const SizedBox(height: 10),
+                                    const Text(
+                                        'حفظ موضع الكتاب المنشور أصبح متاحاً من قارئ الفصول. أما الدروس فمواضعها يدوية. لمحاضرة محفوظة يمكن استعادة الثانية '
+                                        'بعد اختيار ملف الوسائط المحلي المطابق؛ ملفات الوسائط لا تُحفظ داخل التطبيق.',
+                                        style: TextStyle(fontSize: 12)),
+                                  ]))),
+                          actions: [
+                            TextButton(
+                                onPressed: () => Navigator.pop(ctx, false),
+                                child: const Text('إلغاء')),
+                            FilledButton(
+                                onPressed: () => Navigator.pop(ctx, true),
+                                child: const Text('حفظ'))
+                          ]))));
       if (ok != true || !mounted || selected.isEmpty) return;
       final item = sources.where((s) => s['id'].toString() == selected).first;
       final position = int.tryParse(offset.text.trim()) ?? -1;

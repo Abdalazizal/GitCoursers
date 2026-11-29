@@ -1,18 +1,36 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_institution_admin_session.dart';
 import 'foundation_report_design.dart';
 
-class FoundationReportDelegationHistoryScreen extends StatefulWidget {
+class FoundationReportDelegationHistoryScreen extends StatelessWidget {
   const FoundationReportDelegationHistoryScreen(
       {super.key, required this.institutionId, required this.targetUid});
+
   final String institutionId, targetUid;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationReportDelegationHistoryScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تاريخ التفويض',
+      builder: (_) => _FoundationReportDelegationHistoryScreenBody(
+          institutionId: institutionId, targetUid: targetUid));
+}
+
+class _FoundationReportDelegationHistoryScreenBody extends StatefulWidget {
+  const _FoundationReportDelegationHistoryScreenBody(
+      {required this.institutionId, required this.targetUid});
+
+  final String institutionId, targetUid;
+
+  @override
+  State<_FoundationReportDelegationHistoryScreenBody> createState() =>
       _HistoryState();
 }
 
 class _HistoryState extends FoundationInstitutionAdminState<
-    FoundationReportDelegationHistoryScreen> {
+    _FoundationReportDelegationHistoryScreenBody> {
   final rows = <Map<String, dynamic>>[];
   int? cursor;
   @override

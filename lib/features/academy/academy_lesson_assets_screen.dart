@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -327,7 +328,9 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
       try {
         final result = await showSettledDialog<String>(
             context: context,
-            builder: (context) => AlertDialog(
+            builder: (context) => DiscardChangesGuard(
+                controllers: [controller],
+                child: AlertDialog(
                     title: Text(action == 'reject'
                         ? 'سبب رفض المرفق'
                         : 'سبب سحب المرفق'),
@@ -345,7 +348,7 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
                           onPressed: () =>
                               Navigator.pop(context, controller.text),
                           child: const Text('تأكيد')),
-                    ]));
+                    ])));
         if (result == null) return;
         reason = result.trim();
         if (reason.length < 10) {

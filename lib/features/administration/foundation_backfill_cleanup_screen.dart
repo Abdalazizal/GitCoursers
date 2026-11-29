@@ -1,16 +1,29 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_backfill_cleanup_preview.dart';
 import 'foundation_institution_admin_session.dart';
 import 'foundation_report_design.dart';
 
-class FoundationBackfillCleanupScreen extends StatefulWidget {
+class FoundationBackfillCleanupScreen extends StatelessWidget {
   const FoundationBackfillCleanupScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationBackfillCleanupScreen> createState() => _CleanupState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'احتفاظ خطط الترحيل',
+      builder: (_) => _FoundationBackfillCleanupScreenBody());
 }
 
-class _CleanupState
-    extends FoundationInstitutionAdminState<FoundationBackfillCleanupScreen> {
+class _FoundationBackfillCleanupScreenBody extends StatefulWidget {
+  const _FoundationBackfillCleanupScreenBody();
+
+  @override
+  State<_FoundationBackfillCleanupScreenBody> createState() => _CleanupState();
+}
+
+class _CleanupState extends FoundationInstitutionAdminState<
+    _FoundationBackfillCleanupScreenBody> {
   AcademyBackfillCleanupPreview? preview;
   @override
   void clearData() {

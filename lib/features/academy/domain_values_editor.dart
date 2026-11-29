@@ -114,6 +114,7 @@ class _DomainValuesEditorState extends State<DomainValuesEditor> {
       case 'choice':
         final options = (field['options'] as List).cast<String>();
         return DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue:
               options.contains(values[key]) ? values[key] as String? : null,
           decoration: InputDecoration(

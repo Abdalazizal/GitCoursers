@@ -83,6 +83,7 @@ class _RuleState extends State<TemplateFieldRuleDialog> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                     DropdownButtonFormField<String>(
+                        isExpanded: true,
                         initialValue: kind,
                         decoration:
                             const InputDecoration(labelText: 'نوع الحقل'),

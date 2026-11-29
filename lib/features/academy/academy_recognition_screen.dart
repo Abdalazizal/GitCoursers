@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'widgets/academy_wallet_verification_panel.dart';
 import 'dart:async';
@@ -7,14 +8,30 @@ import 'package:flutter/material.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
 
-class AcademyRecognitionScreen extends StatefulWidget {
+class AcademyRecognitionScreen extends StatelessWidget {
   const AcademyRecognitionScreen({super.key, required this.institutionId});
+
   final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyRecognitionScreen> createState() => _RecognitionState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'رتبي وشاراتي ولوحة الشرف',
+      builder: (_) =>
+          _AcademyRecognitionScreenBody(institutionId: institutionId));
 }
 
-class _RecognitionState extends State<AcademyRecognitionScreen> {
+class _AcademyRecognitionScreenBody extends StatefulWidget {
+  const _AcademyRecognitionScreenBody({required this.institutionId});
+
+  final String institutionId;
+
+  @override
+  State<_AcademyRecognitionScreenBody> createState() => _RecognitionState();
+}
+
+class _RecognitionState extends State<_AcademyRecognitionScreenBody> {
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   StreamSubscription<User?>? _auth;
   Map<String, dynamic>? _view, _board;

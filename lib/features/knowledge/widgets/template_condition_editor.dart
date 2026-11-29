@@ -72,6 +72,7 @@ class TemplateConditionEditor extends StatelessWidget {
           ]),
           if (c.composite) ...[
             DropdownButtonFormField<String>(
+                isExpanded: true,
                 key: ValueKey('$path:mode:${c.mode}'),
                 initialValue: c.mode,
                 decoration: const InputDecoration(labelText: 'طريقة المطابقة'),

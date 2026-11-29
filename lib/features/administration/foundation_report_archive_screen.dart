@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_report_design.dart';
 import 'package:flutter/services.dart';
@@ -11,17 +12,36 @@ import 'foundation_report_trash_screen.dart';
 import 'widgets/foundation_enterprise_report_panel.dart';
 import 'widgets/foundation_report_archive_difference_panel.dart';
 
-class FoundationReportArchiveScreen extends StatefulWidget {
+class FoundationReportArchiveScreen extends StatelessWidget {
   const FoundationReportArchiveScreen(
       {super.key, this.delegatedInstitution, this.maxReportDays = 90});
+
   final String? delegatedInstitution;
   final int maxReportDays;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationReportArchiveScreen> createState() => _ArchiveState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'أرشيف التقارير والمقارنة',
+      builder: (_) => _FoundationReportArchiveScreenBody(
+          delegatedInstitution: delegatedInstitution,
+          maxReportDays: maxReportDays));
 }
 
-class _ArchiveState
-    extends FoundationInstitutionAdminState<FoundationReportArchiveScreen> {
+class _FoundationReportArchiveScreenBody extends StatefulWidget {
+  const _FoundationReportArchiveScreenBody(
+      {required this.delegatedInstitution, required this.maxReportDays});
+
+  final String? delegatedInstitution;
+  final int maxReportDays;
+
+  @override
+  State<_FoundationReportArchiveScreenBody> createState() => _ArchiveState();
+}
+
+class _ArchiveState extends FoundationInstitutionAdminState<
+    _FoundationReportArchiveScreenBody> {
   bool get delegated => widget.delegatedInstitution != null;
   String get scope => delegated
       ? 'institution_delegated_report_archive'
@@ -178,6 +198,7 @@ class _ArchiveState
                     else
                       institutionField(),
                     DropdownButtonFormField<int>(
+                        isExpanded: true,
                         initialValue: _days,
                         items: [
                           for (final d in [7, 30, 90].where(

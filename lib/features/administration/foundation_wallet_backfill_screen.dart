@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'foundation_backfill_plan_screen.dart';
@@ -7,14 +8,26 @@ import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 
 /// Root-only, explicitly selected historical evidence migration; server owns all amounts.
-class FoundationWalletBackfillScreen extends StatefulWidget {
+class FoundationWalletBackfillScreen extends StatelessWidget {
   const FoundationWalletBackfillScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationWalletBackfillScreen> createState() => _BackfillState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'الترحيل التاريخي الجماعي',
+      builder: (_) => _FoundationWalletBackfillScreenBody());
 }
 
-class _BackfillState
-    extends FoundationInstitutionAdminState<FoundationWalletBackfillScreen> {
+class _FoundationWalletBackfillScreenBody extends StatefulWidget {
+  const _FoundationWalletBackfillScreenBody();
+
+  @override
+  State<_FoundationWalletBackfillScreenBody> createState() => _BackfillState();
+}
+
+class _BackfillState extends FoundationInstitutionAdminState<
+    _FoundationWalletBackfillScreenBody> {
   final course = TextEditingController(),
       cohort = TextEditingController(),
       lesson = TextEditingController(),

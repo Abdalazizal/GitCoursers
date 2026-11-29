@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import '../../core/academy/academy_signed_certificate_payload.dart';
@@ -14,7 +15,7 @@ import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
 
 /// Internal completion statements based on the existing independently approved record.
-class AcademyCompletionCertificateScreen extends StatefulWidget {
+class AcademyCompletionCertificateScreen extends StatelessWidget {
   const AcademyCompletionCertificateScreen(
       {super.key,
       this.institutionId,
@@ -22,14 +23,40 @@ class AcademyCompletionCertificateScreen extends StatefulWidget {
       this.cohortId,
       this.rootAdmin = false,
       this.verificationOnly = false});
+
   final String? institutionId, courseId, cohortId;
   final bool rootAdmin, verificationOnly;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyCompletionCertificateScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'هذه الشاشة',
+      builder: (_) => _AcademyCompletionCertificateScreenBody(
+          institutionId: institutionId,
+          courseId: courseId,
+          cohortId: cohortId,
+          rootAdmin: rootAdmin,
+          verificationOnly: verificationOnly));
+}
+
+class _AcademyCompletionCertificateScreenBody extends StatefulWidget {
+  const _AcademyCompletionCertificateScreenBody(
+      {required this.institutionId,
+      required this.courseId,
+      required this.cohortId,
+      required this.rootAdmin,
+      required this.verificationOnly});
+
+  final String? institutionId, courseId, cohortId;
+  final bool rootAdmin, verificationOnly;
+
+  @override
+  State<_AcademyCompletionCertificateScreenBody> createState() =>
       _CertificateState();
 }
 
-class _CertificateState extends State<AcademyCompletionCertificateScreen> {
+class _CertificateState extends State<_AcademyCompletionCertificateScreenBody> {
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   late final _institution = TextEditingController(text: widget.institutionId);
   final _code = TextEditingController(),
@@ -617,6 +644,7 @@ class _CertificateState extends State<AcademyCompletionCertificateScreen> {
                     decoration:
                         const InputDecoration(labelText: 'معرف المؤسسة')),
                 DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _registryStatus,
                     decoration: const InputDecoration(
                         labelText: 'حالة الإفادات المسجلة'),

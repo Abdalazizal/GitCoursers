@@ -1,15 +1,29 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_institution_admin_session.dart';
 import 'foundation_report_design.dart';
 
-class FoundationLearningDeliveryScreen extends StatefulWidget {
+class FoundationLearningDeliveryScreen extends StatelessWidget {
   const FoundationLearningDeliveryScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationLearningDeliveryScreen> createState() => _DeliveryState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'حوكمة تنبيهات التعلم',
+      builder: (_) => _FoundationLearningDeliveryScreenBody());
 }
 
-class _DeliveryState
-    extends FoundationInstitutionAdminState<FoundationLearningDeliveryScreen> {
+class _FoundationLearningDeliveryScreenBody extends StatefulWidget {
+  const _FoundationLearningDeliveryScreenBody();
+
+  @override
+  State<_FoundationLearningDeliveryScreenBody> createState() =>
+      _DeliveryState();
+}
+
+class _DeliveryState extends FoundationInstitutionAdminState<
+    _FoundationLearningDeliveryScreenBody> {
   Map<String, dynamic>? _policy, _report;
   bool _push = false, _email = false;
   final _roles = <String>{};

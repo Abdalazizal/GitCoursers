@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -6,14 +7,27 @@ import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 import 'widgets/bounded_report_picker.dart';
 
-class FoundationBundleRehearsalScreen extends StatefulWidget {
+class FoundationBundleRehearsalScreen extends StatelessWidget {
   const FoundationBundleRehearsalScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationBundleRehearsalScreen> createState() => _RehearsalState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مراجعة الاستعادة المعزولة',
+      builder: (_) => _FoundationBundleRehearsalScreenBody());
 }
 
-class _RehearsalState
-    extends FoundationInstitutionAdminState<FoundationBundleRehearsalScreen> {
+class _FoundationBundleRehearsalScreenBody extends StatefulWidget {
+  const _FoundationBundleRehearsalScreenBody();
+
+  @override
+  State<_FoundationBundleRehearsalScreenBody> createState() =>
+      _RehearsalState();
+}
+
+class _RehearsalState extends FoundationInstitutionAdminState<
+    _FoundationBundleRehearsalScreenBody> {
   final source = TextEditingController(), target = TextEditingController();
   BundleRehearsalReport? plan, result;
   @override

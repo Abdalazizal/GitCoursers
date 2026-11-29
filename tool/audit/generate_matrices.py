@@ -448,6 +448,7 @@ json.dump(axis_rows, open(os.path.join(OUT, 'axis_evidence.json'), 'w', encoding
 BASELINE = 'a56709e'
 PHASE1_END = '8b92672'
 PHASE2_END = 'b530d75'
+PHASE3_END = '925cfad'
 
 
 def git(*args):
@@ -477,8 +478,10 @@ manifest = {
          'commits': commits(BASELINE, PHASE1_END), 'files': changes(BASELINE, PHASE1_END)},
         {'name': 'الأمر التنفيذي الثاني (V6.206 المرحلة 2)', 'from': PHASE1_END, 'to': PHASE2_END,
          'commits': commits(PHASE1_END, PHASE2_END), 'files': changes(PHASE1_END, PHASE2_END)},
-        {'name': 'استكمال المتبقي (V6.207 المرحلة 3)', 'from': PHASE2_END, 'to': 'HEAD',
-         'commits': commits(PHASE2_END, 'HEAD'), 'files': changes(PHASE2_END, 'HEAD')},
+        {'name': 'استكمال المتبقي (V6.207 المرحلة 3)', 'from': PHASE2_END, 'to': PHASE3_END,
+         'commits': commits(PHASE2_END, PHASE3_END), 'files': changes(PHASE2_END, PHASE3_END)},
+        {'name': 'مراجعة الشاشات والأمر التنفيذي الثالث (V6.207 المرحلة 4)', 'from': PHASE3_END, 'to': 'HEAD',
+         'commits': commits(PHASE3_END, 'HEAD'), 'files': changes(PHASE3_END, 'HEAD')},
     ],
 }
 for ph in manifest['phases']:
@@ -486,5 +489,6 @@ for ph in manifest['phases']:
 json.dump(manifest, open(os.path.join(OUT, 'CHANGE_MANIFEST.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 summary['phase2_files'] = manifest['phases'][1]['summary']
 summary['phase3_files'] = manifest['phases'][2]['summary']
+summary['phase4_files'] = manifest['phases'][3]['summary']
 
 print(json.dumps(summary, ensure_ascii=False, indent=1))

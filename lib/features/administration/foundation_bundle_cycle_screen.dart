@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'dart:convert';
@@ -13,14 +14,26 @@ import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 import 'widgets/foundation_metric_grid.dart';
 
-class FoundationBundleCycleScreen extends StatefulWidget {
+class FoundationBundleCycleScreen extends StatelessWidget {
   const FoundationBundleCycleScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationBundleCycleScreen> createState() => _BundleCycleState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مراقبة دورة البيانات والوسائط',
+      builder: (_) => _FoundationBundleCycleScreenBody());
+}
+
+class _FoundationBundleCycleScreenBody extends StatefulWidget {
+  const _FoundationBundleCycleScreenBody();
+
+  @override
+  State<_FoundationBundleCycleScreenBody> createState() => _BundleCycleState();
 }
 
 class _BundleCycleState
-    extends FoundationInstitutionAdminState<FoundationBundleCycleScreen> {
+    extends FoundationInstitutionAdminState<_FoundationBundleCycleScreenBody> {
   final project = TextEditingController();
   BundleCycleTimeline? timeline;
   BundleAuditReport? audit;
@@ -211,6 +224,7 @@ class _BundleCycleState
                                             }))
                                 ]),
                                 DropdownButtonFormField<String>(
+                                    isExpanded: true,
                                     key: ValueKey('stage_$generation'),
                                     initialValue: stage,
                                     decoration: const InputDecoration(

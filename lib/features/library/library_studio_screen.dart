@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_action_toolbar.dart';
 import '../../app/widgets/academy_filter_menu.dart';
@@ -183,132 +184,148 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
     try {
       final submitted = await horizonShowDialog<Map<String, dynamic>>(
           context: context,
-          builder: (dialogContext) => StatefulBuilder(
-              builder: (dialogContext, refresh) => AlertDialog(
-                    title: Text(current == null
-                        ? 'إضافة مصدر إلى المكتبة'
-                        : 'تحرير المصدر'),
-                    content: SizedBox(
-                        width: 680,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                              TextField(
-                                  controller: title,
-                                  maxLength: 200,
-                                  decoration: const InputDecoration(
-                                      labelText: 'عنوان المادة *')),
-                              TextField(
-                                  controller: author,
-                                  maxLength: 200,
-                                  decoration: const InputDecoration(
-                                      labelText: 'المؤلف أو الجهة')),
-                              AcademySelectField<String>(
-                                  label: 'نوع المصدر',
-                                  value: type,
-                                  icon: Icons.local_library_outlined,
-                                  options: LibraryCatalog.types,
-                                  onChanged: (value) {
-                                    if (value != null) {
-                                      refresh(() => type = value);
+          builder: (dialogContext) => DiscardChangesGuard(
+                  controllers: [
+                    title,
+                    author,
+                    description,
+                    text,
+                    source,
+                    collectionController,
+                    tags
+                  ],
+                  child: StatefulBuilder(
+                      builder: (dialogContext, refresh) => AlertDialog(
+                            title: Text(current == null
+                                ? 'إضافة مصدر إلى المكتبة'
+                                : 'تحرير المصدر'),
+                            content: SizedBox(
+                                width: 680,
+                                child: SingleChildScrollView(
+                                    child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: [
+                                      TextField(
+                                          controller: title,
+                                          maxLength: 200,
+                                          decoration: const InputDecoration(
+                                              labelText: 'عنوان المادة *')),
+                                      TextField(
+                                          controller: author,
+                                          maxLength: 200,
+                                          decoration: const InputDecoration(
+                                              labelText: 'المؤلف أو الجهة')),
+                                      AcademySelectField<String>(
+                                          label: 'نوع المصدر',
+                                          value: type,
+                                          icon: Icons.local_library_outlined,
+                                          options: LibraryCatalog.types,
+                                          onChanged: (value) {
+                                            if (value != null) {
+                                              refresh(() => type = value);
+                                            }
+                                          }),
+                                      AcademySelectField<String>(
+                                          label:
+                                              'حالة الحقوق (حسب معلومات المستخدم)',
+                                          value: rights,
+                                          icon: Icons.verified_user_outlined,
+                                          options: LibraryCatalog.licenses,
+                                          onChanged: (value) {
+                                            if (value != null) {
+                                              refresh(() => rights = value);
+                                            }
+                                          }),
+                                      TextField(
+                                          controller: source,
+                                          maxLength: 1200,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'رابط المصدر HTTPS (اختياري)'),
+                                          keyboardType: TextInputType.url),
+                                      TextField(
+                                          controller: collectionController,
+                                          maxLength: 100,
+                                          decoration: const InputDecoration(
+                                              labelText: 'المجموعة')),
+                                      TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                          controller: tags,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'وسوم، مفصولة بفاصلة')),
+                                      TextField(
+                                          controller: description,
+                                          maxLines: 3,
+                                          maxLength: 3000,
+                                          decoration: const InputDecoration(
+                                              labelText: 'ملخص / وصف المصدر')),
+                                      TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.long)
+                                          ],
+                                          controller: text,
+                                          maxLines: 7,
+                                          minLines: 3,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'النص الذي تملك حق حفظه للقراءة دون اتصال',
+                                              helperText:
+                                                  'النص الذي تضيفه محفوظ محلياً؛ لا يوجد تنزيل تلقائي أو استخراج PDF هنا')),
+                                      if (validation != null)
+                                        Text(validation!,
+                                            style: TextStyle(
+                                                color: Theme.of(dialogContext)
+                                                    .colorScheme
+                                                    .error)),
+                                    ]))),
+                            actions: [
+                              TextButton(
+                                  onPressed: () => Navigator.pop(dialogContext),
+                                  child: const Text('إلغاء')),
+                              FilledButton(
+                                  onPressed: () {
+                                    try {
+                                      final result = current == null
+                                          ? LibraryCatalog.createItem(
+                                              id: _newId('lib'),
+                                              title: title.text,
+                                              type: type,
+                                              author: author.text,
+                                              description: description.text,
+                                              text: text.text,
+                                              sourceUrl: source.text,
+                                              license: rights,
+                                              collection:
+                                                  collectionController.text,
+                                              tags: LibraryCatalog.tagsFromText(
+                                                  tags.text))
+                                          : LibraryCatalog.editItem(current,
+                                              title: title.text,
+                                              type: type,
+                                              author: author.text,
+                                              description: description.text,
+                                              text: text.text,
+                                              sourceUrl: source.text,
+                                              license: rights,
+                                              collection:
+                                                  collectionController.text,
+                                              tags: LibraryCatalog.tagsFromText(
+                                                  tags.text));
+                                      Navigator.pop(dialogContext, result);
+                                    } catch (e) {
+                                      refresh(() => validation = e.toString());
                                     }
-                                  }),
-                              AcademySelectField<String>(
-                                  label: 'حالة الحقوق (حسب معلومات المستخدم)',
-                                  value: rights,
-                                  icon: Icons.verified_user_outlined,
-                                  options: LibraryCatalog.licenses,
-                                  onChanged: (value) {
-                                    if (value != null) {
-                                      refresh(() => rights = value);
-                                    }
-                                  }),
-                              TextField(
-                                  controller: source,
-                                  maxLength: 1200,
-                                  decoration: const InputDecoration(
-                                      labelText: 'رابط المصدر HTTPS (اختياري)'),
-                                  keyboardType: TextInputType.url),
-                              TextField(
-                                  controller: collectionController,
-                                  maxLength: 100,
-                                  decoration: const InputDecoration(
-                                      labelText: 'المجموعة')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: tags,
-                                  decoration: const InputDecoration(
-                                      labelText: 'وسوم، مفصولة بفاصلة')),
-                              TextField(
-                                  controller: description,
-                                  maxLines: 3,
-                                  maxLength: 3000,
-                                  decoration: const InputDecoration(
-                                      labelText: 'ملخص / وصف المصدر')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.long)
-                                  ],
-                                  controller: text,
-                                  maxLines: 7,
-                                  minLines: 3,
-                                  decoration: const InputDecoration(
-                                      labelText:
-                                          'النص الذي تملك حق حفظه للقراءة دون اتصال',
-                                      helperText:
-                                          'النص الذي تضيفه محفوظ محلياً؛ لا يوجد تنزيل تلقائي أو استخراج PDF هنا')),
-                              if (validation != null)
-                                Text(validation!,
-                                    style: TextStyle(
-                                        color: Theme.of(dialogContext)
-                                            .colorScheme
-                                            .error)),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(dialogContext),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            try {
-                              final result = current == null
-                                  ? LibraryCatalog.createItem(
-                                      id: _newId('lib'),
-                                      title: title.text,
-                                      type: type,
-                                      author: author.text,
-                                      description: description.text,
-                                      text: text.text,
-                                      sourceUrl: source.text,
-                                      license: rights,
-                                      collection: collectionController.text,
-                                      tags: LibraryCatalog.tagsFromText(
-                                          tags.text))
-                                  : LibraryCatalog.editItem(current,
-                                      title: title.text,
-                                      type: type,
-                                      author: author.text,
-                                      description: description.text,
-                                      text: text.text,
-                                      sourceUrl: source.text,
-                                      license: rights,
-                                      collection: collectionController.text,
-                                      tags: LibraryCatalog.tagsFromText(
-                                          tags.text));
-                              Navigator.pop(dialogContext, result);
-                            } catch (e) {
-                              refresh(() => validation = e.toString());
-                            }
-                          },
-                          child: const Text('تحقق واحفظ'))
-                    ],
-                  )));
+                                  },
+                                  child: const Text('تحقق واحفظ'))
+                            ],
+                          ))));
       if (submitted != null && mounted) {
         final next = [
           for (final e in items)
@@ -379,79 +396,82 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
     try {
       final result = await horizonShowDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                    title: Text(current == null
-                        ? 'أضف ملاحظة موثقة'
-                        : 'تعديل الملاحظة'),
-                    content: SizedBox(
-                        width: 560,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              AcademySelectField<String>(
-                                  label: 'نوع العلامة',
-                                  value: kind,
-                                  icon: Icons.bookmark_outline_rounded,
-                                  options: const {
-                                    'note': 'ملاحظة',
-                                    'highlight': 'اقتباس بارز',
-                                    'bookmark': 'علامة مرجعية'
-                                  },
-                                  onChanged: (v) {
-                                    if (v != null) update(() => kind = v);
-                                  }),
-                              TextField(
-                                  controller: content,
-                                  maxLines: 4,
-                                  maxLength: 5000,
-                                  decoration: const InputDecoration(
-                                      labelText: 'الشرح أو الملاحظة')),
-                              TextField(
-                                  controller: quote,
-                                  maxLines: 2,
-                                  maxLength: 1500,
-                                  decoration: const InputDecoration(
-                                      labelText: 'نص مقتبس اختياري')),
-                              TextField(
-                                  controller: location,
-                                  maxLength: 160,
-                                  decoration: const InputDecoration(
-                                      labelText: 'صفحة أو فصل أو توقيت')),
-                              if (problem != null)
-                                Text(problem!,
-                                    style: TextStyle(
-                                        color:
-                                            Theme.of(ctx).colorScheme.error)),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            try {
-                              final result = current == null
-                                  ? LibraryCatalog.createAnnotation(
-                                      id: _newId('annotation'),
-                                      itemId: item['id'].toString(),
-                                      content: content.text,
-                                      quote: quote.text,
-                                      location: location.text,
-                                      kind: kind)
-                                  : LibraryCatalog.editAnnotation(current,
-                                      content: content.text,
-                                      quote: quote.text,
-                                      location: location.text);
-                              Navigator.pop(ctx, result);
-                            } catch (e) {
-                              update(() => problem = e.toString());
-                            }
-                          },
-                          child: const Text('حفظ الملاحظة'))
-                    ],
-                  )));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [content, quote, location],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => AlertDialog(
+                        title: Text(current == null
+                            ? 'أضف ملاحظة موثقة'
+                            : 'تعديل الملاحظة'),
+                        content: SizedBox(
+                            width: 560,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  AcademySelectField<String>(
+                                      label: 'نوع العلامة',
+                                      value: kind,
+                                      icon: Icons.bookmark_outline_rounded,
+                                      options: const {
+                                        'note': 'ملاحظة',
+                                        'highlight': 'اقتباس بارز',
+                                        'bookmark': 'علامة مرجعية'
+                                      },
+                                      onChanged: (v) {
+                                        if (v != null) update(() => kind = v);
+                                      }),
+                                  TextField(
+                                      controller: content,
+                                      maxLines: 4,
+                                      maxLength: 5000,
+                                      decoration: const InputDecoration(
+                                          labelText: 'الشرح أو الملاحظة')),
+                                  TextField(
+                                      controller: quote,
+                                      maxLines: 2,
+                                      maxLength: 1500,
+                                      decoration: const InputDecoration(
+                                          labelText: 'نص مقتبس اختياري')),
+                                  TextField(
+                                      controller: location,
+                                      maxLength: 160,
+                                      decoration: const InputDecoration(
+                                          labelText: 'صفحة أو فصل أو توقيت')),
+                                  if (problem != null)
+                                    Text(problem!,
+                                        style: TextStyle(
+                                            color: Theme.of(ctx)
+                                                .colorScheme
+                                                .error)),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () {
+                                try {
+                                  final result = current == null
+                                      ? LibraryCatalog.createAnnotation(
+                                          id: _newId('annotation'),
+                                          itemId: item['id'].toString(),
+                                          content: content.text,
+                                          quote: quote.text,
+                                          location: location.text,
+                                          kind: kind)
+                                      : LibraryCatalog.editAnnotation(current,
+                                          content: content.text,
+                                          quote: quote.text,
+                                          location: location.text);
+                                  Navigator.pop(ctx, result);
+                                } catch (e) {
+                                  update(() => problem = e.toString());
+                                }
+                              },
+                              child: const Text('حفظ الملاحظة'))
+                        ],
+                      ))));
       if (result != null && mounted) {
         final next = [
           for (final old in annotations)
@@ -631,7 +651,9 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
     try {
       source = await horizonShowDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('استيراد مكتبة JSON — استبدال بعد معاينة'),
                   content: SizedBox(
                       width: 660,
@@ -652,7 +674,7 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, controller.text),
                         child: const Text('فحص المحتوى'))
-                  ]));
+                  ])));
     } finally {
       controller.dispose();
     }
@@ -1155,17 +1177,16 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                     Expanded(
                         child: Text('المواد المطابقة: ${found.length}',
                             style: theme.textTheme.titleMedium)),
-                    Tooltip(
-                        message: _listLayout
+                    IconButton.filledTonal(
+                        tooltip: _listLayout
                             ? 'عرض شبكة البطاقات'
                             : 'عرض قائمة عريضة',
-                        child: IconButton.filledTonal(
-                            onPressed: _layoutSaving
-                                ? null
-                                : () => _setListLayout(!_listLayout),
-                            icon: Icon(_listLayout
-                                ? Icons.grid_view_rounded
-                                : Icons.view_agenda_outlined))),
+                        onPressed: _layoutSaving
+                            ? null
+                            : () => _setListLayout(!_listLayout),
+                        icon: Icon(_listLayout
+                            ? Icons.grid_view_rounded
+                            : Icons.view_agenda_outlined)),
                   ]),
                   const SizedBox(height: 8),
                   if (found.length > 120)

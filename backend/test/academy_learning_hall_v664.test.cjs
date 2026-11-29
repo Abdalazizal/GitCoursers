@@ -279,3 +279,87 @@ test('v6175 provider output rejected if policy changes during generation',async(
 test('v6175 output rejected if source changes during generation',async()=>{const f=fake();let lesson=approvedLesson;await assert.rejects(Assistant.runLearningHallAssistant({db:f.db,auth:people.student,input:assistantRequest,authorize:async()=>({lesson,proof:{enrollmentRecordId:'enrollment'}}),generate:async()=>{lesson={...lesson,revision:lesson.revision+1};return 'reply [B1P1]';}}),/source_changed/);});
 test('v6175 lower quota is not treated as corrupt old usage and next UTC day resets',async()=>{const f=assistantFixture();await f.call();await f.call();await save175(f,{...AP175.DEFAULT,dailyLimit:1});await assert.rejects(f.call(),/daily_limit/);const r=await Assistant.runLearningHallAssistant({db:f.db,auth:people.student,input:assistantRequest,now:()=>new Date('2026-11-23T00:00:00Z'),authorize:async()=>({lesson:approvedLesson,proof:{enrollmentRecordId:'enrollment'}}),generate:async()=> 'reply [B1P1]'});assert.equal(r.quota.used,1);});
 test('v6176 local search rechecks policy and source before returning matches',async()=>{const f=fake();await assert.rejects(Assistant.runLearningHallAssistant({db:f.db,auth:people.student,input:assistantRequest,local:true,authorize:async()=>({lesson:approvedLesson,proof:{enrollmentRecordId:'enrollment'}}),revalidate:async()=>{await save175(f,{...AP175.DEFAULT,localEnabled:false});}}),/policy_changed/);});
+// V6.207: teacher-featured contributions (not a grade, staff only, CAS, audited).
+test('teacher features a published contribution; students see the mark only',async()=>{
+  const f=discussionFixture(),post=(await f.call({action:'post',text:textBody})).item;
+  const feature={action:'feature',postId:post.id,expectedRevision:1,decision:'feature',reason:'إجابة واضحة تفيد الزملاء'};
+  await assert.rejects(f.call(feature,people.teacher),/feature_transition_invalid/);
+  await f.call({action:'moderate',postId:post.id,expectedRevision:1,
+    decision:'approve',reason:'محتوى تعليمي واضح'},people.teacher);
+  await assert.rejects(f.call({...feature,expectedRevision:2},people.other),/permission_denied/);
+  await assert.rejects(f.call(feature,people.teacher),/revision_conflict/);
+  const featured=await f.call({...feature,expectedRevision:2},people.teacher);
+  assert.equal(featured.item.featured,true);
+  assert.equal(featured.item.featuredBy,'teacher_one');
+  const peer=(await f.call({action:'list'},people.other)).items[0];
+  assert.equal(peer.featured,true);
+  assert.equal('featuredBy' in peer,false);
+  await assert.rejects(f.call({...feature,expectedRevision:3},people.teacher),/feature_transition_invalid/);
+  const audit=[...f.memory.entries()].filter(([k])=>k.includes('discussion_audit/')).map(([,v])=>v.action);
+  assert.deepEqual(audit.sort(),['approve','feature','post']);
+  const cleared=await f.call({...feature,expectedRevision:3,decision:'unfeature',reason:'تحديث الإجابة المميزة للدرس'},people.admin);
+  assert.equal(cleared.item.featured,false);
+});
+test('feature contract rejects bad decisions and short reasons; hiding clears the mark',async()=>{
+  assert.throws(()=>D.request({...scope,action:'feature',postId:'p1',expectedRevision:1,decision:'pin',reason:'سبب كافٍ للعرض'}),/feature/);
+  assert.throws(()=>D.request({...scope,action:'feature',postId:'p1',expectedRevision:1,decision:'feature',reason:'قصير'}),/feature/);
+  const f=discussionFixture(),post=(await f.call({action:'post',text:textBody})).item;
+  await f.call({action:'moderate',postId:post.id,expectedRevision:1,decision:'approve',reason:'محتوى تعليمي واضح'},people.teacher);
+  await f.call({action:'feature',postId:post.id,expectedRevision:2,decision:'feature',reason:'إجابة واضحة تفيد الزملاء'},people.teacher);
+  const hidden=await f.call({action:'moderate',postId:post.id,expectedRevision:3,decision:'hide',reason:'تمت مراجعة بلاغ الطالب'},people.teacher);
+  assert.equal(hidden.item.featured,false);
+  const entry=[...f.memory.keys()].find(k=>k.endsWith('/'+post.id));
+  f.memory.get(entry).featured='yes';
+  await assert.rejects(f.call({action:'list'},people.teacher),/record_integrity_failed/);
+});
+// V6.207: lesson summary and self-practice questions through the same gates.
+const summaryRequest={...scope,action:'summarize',consent:true};
+test('summary and practice requests take no question and keep consent',()=>{
+  assert.deepEqual(A.request(summaryRequest),summaryRequest);
+  assert.throws(()=>A.request({...summaryRequest,question:'سؤال غير مطلوب هنا'}),/consent/);
+  assert.throws(()=>A.request({...summaryRequest,consent:false}),/consent/);
+  assert.throws(()=>A.request({...summaryRequest,action:'grade'}),/consent/);
+  const outline=A.outline(approvedLesson);
+  assert.deepEqual(outline.map(s=>s.id),['B1P1','B1P2']);
+  assert.throws(()=>A.outline({...approvedLesson,status:'draft'}),/published/);
+  assert.match(A.userContent('practice','',outline),/أسئلة تدريب ذاتي/);
+});
+test('external summary uses lesson passages in order and the shared quota',async()=>{
+  const f=fake();let seen=null;
+  const run=(input)=>Assistant.runLearningHallAssistant({db:f.db,auth:people.student,input,
+    now:()=>new Date('2026-11-22T15:00:00Z'),
+    authorize:async()=>({lesson:approvedLesson,proof:{enrollmentRecordId:'enrollment'}}),
+    generate:async(args)=>{seen=args;return 'النقطة الأولى [B1P1]';}});
+  const r=await run(summaryRequest);
+  assert.equal(seen.mode,'summarize');
+  assert.deepEqual(seen.sources.map(s=>s.id),['B1P1','B1P2']);
+  assert.equal(r.mode,'summarize');assert.equal(r.scope,A.SCOPE);
+  assert.equal(r.citationReview.status,'references_present');
+  assert.equal(r.quota.used,1);
+  const p=await run({...summaryRequest,action:'practice'});
+  assert.equal(seen.mode,'practice');assert.equal(p.quota.used,2);
+});
+test('local summary is extractive and local practice gives fixed review prompts',async()=>{
+  const f=fake();
+  const run=(input)=>Assistant.runLearningHallAssistant({db:f.db,auth:people.student,input,local:true,
+    now:()=>new Date('2026-11-22T15:00:00Z'),
+    authorize:async()=>({lesson:approvedLesson,proof:{enrollmentRecordId:'enrollment'}}),
+    generate:()=>{throw Error('unexpected external request');}});
+  const s=await run(summaryRequest);
+  assert.equal(s.scope,'published_lesson_source_search');
+  assert.deepEqual(s.extract,['المبدأ الأساسي يستخدم الأمثلة لترتيب المعرفة وتطبيقها. [B1P1]',
+    'يمكن حل مسائل جديدة عبر تفكيك الخطوات. [B1P2]']);
+  const p=await run({...summaryRequest,action:'practice'});
+  assert.equal(p.prompts.length,2);
+  assert.ok(p.prompts.every(q=>q.includes('«المبدأ الأساسي»')));
+});
+test('provider sends the mode instructions and rejects unknown modes',async()=>{
+  let body=null;
+  const fetchImpl=async(url,init)=>{body=JSON.parse(init.body);return {ok:true,json:async()=>({status:'completed',
+    output:[{type:'message',content:[{type:'output_text',text:'سؤال [B1P1]'}]}]})};};
+  const sources=A.outline(approvedLesson);
+  assert.equal(await A.provider({sources,mode:'practice',fetchImpl,apiKey:'test-key',model:'model-x'}),'سؤال [B1P1]');
+  assert.match(body.instructions,/أسئلة تدريب ذاتي/);
+  assert.equal(body.store,false);
+  await assert.rejects(A.provider({sources,mode:'grade',fetchImpl,apiKey:'test-key',model:'model-x'}),/invalid_assistant/);
+});

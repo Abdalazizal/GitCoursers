@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:async';
@@ -8,14 +9,27 @@ import '../academy/assistant/assistant_policy_model.dart';
 import 'assistant/assistant_usage_panel.dart';
 import 'foundation_report_design.dart';
 
-class FoundationAssistantControlScreen extends StatefulWidget {
+class FoundationAssistantControlScreen extends StatelessWidget {
   const FoundationAssistantControlScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationAssistantControlScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'حوكمة المساعد التعليمي',
+      builder: (_) => _FoundationAssistantControlScreenBody());
+}
+
+class _FoundationAssistantControlScreenBody extends StatefulWidget {
+  const _FoundationAssistantControlScreenBody();
+
+  @override
+  State<_FoundationAssistantControlScreenBody> createState() =>
       _AssistantControlState();
 }
 
-class _AssistantControlState extends State<FoundationAssistantControlScreen> {
+class _AssistantControlState
+    extends State<_FoundationAssistantControlScreenBody> {
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   final _institution = TextEditingController(),
       _reason = TextEditingController(),

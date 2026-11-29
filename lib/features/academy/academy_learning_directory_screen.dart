@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -6,15 +7,31 @@ import '../../core/academy/academy_cross_course_recommendation.dart';
 import 'widgets/academy_directory_page_list.dart';
 import 'widgets/academy_program_visual_identity.dart';
 
-class AcademyLearningDirectoryScreen extends StatefulWidget {
+class AcademyLearningDirectoryScreen extends StatelessWidget {
   const AcademyLearningDirectoryScreen(
       {super.key, required this.institutionId});
+
   final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyLearningDirectoryScreen> createState() => _DirectoryState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'دليل تسجيلاتي المعتمدة',
+      builder: (_) =>
+          _AcademyLearningDirectoryScreenBody(institutionId: institutionId));
 }
 
-class _DirectoryState extends State<AcademyLearningDirectoryScreen> {
+class _AcademyLearningDirectoryScreenBody extends StatefulWidget {
+  const _AcademyLearningDirectoryScreenBody({required this.institutionId});
+
+  final String institutionId;
+
+  @override
+  State<_AcademyLearningDirectoryScreenBody> createState() => _DirectoryState();
+}
+
+class _DirectoryState extends State<_AcademyLearningDirectoryScreenBody> {
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   StreamSubscription<User?>? _sub;
   String _action = 'cohorts';

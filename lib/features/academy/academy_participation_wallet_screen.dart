@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'widgets/academy_wallet_self_audit_panel.dart';
 import 'widgets/academy_wallet_verification_panel.dart';
@@ -11,15 +12,31 @@ import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
 
 /// Private institution-wide formative participation rewards, distinct from marks.
-class AcademyParticipationWalletScreen extends StatefulWidget {
+class AcademyParticipationWalletScreen extends StatelessWidget {
   const AcademyParticipationWalletScreen(
       {super.key, required this.institutionId});
+
   final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyParticipationWalletScreen> createState() => _WalletState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'محفظة إنجازاتي التدريبية',
+      builder: (_) =>
+          _AcademyParticipationWalletScreenBody(institutionId: institutionId));
 }
 
-class _WalletState extends State<AcademyParticipationWalletScreen> {
+class _AcademyParticipationWalletScreenBody extends StatefulWidget {
+  const _AcademyParticipationWalletScreenBody({required this.institutionId});
+
+  final String institutionId;
+
+  @override
+  State<_AcademyParticipationWalletScreenBody> createState() => _WalletState();
+}
+
+class _WalletState extends State<_AcademyParticipationWalletScreenBody> {
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   StreamSubscription<User?>? _subscription;
   Map<String, dynamic>? _summary, _audit;

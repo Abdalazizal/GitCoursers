@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'dart:async';
@@ -174,7 +175,9 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
     try {
       final text = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [ctl],
+              child: AlertDialog(
                   title: Text('ملاحظة الصفحة ${_currentPage + 1}'),
                   content: TextField(
                       controller: ctl,
@@ -189,7 +192,7 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, ctl.text),
                         child: const Text('حفظ'))
-                  ]));
+                  ])));
       if (text == null || text.trim().isEmpty || !mounted) return;
       _debounce?.cancel();
       final moved = LearningHallPdfNotes.move(current, _currentPage, _pages);

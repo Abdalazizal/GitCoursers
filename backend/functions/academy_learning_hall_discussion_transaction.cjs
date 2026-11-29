@@ -142,6 +142,10 @@ async function runLearningHallDiscussion({db,auth,input,now=()=>new Date(),autho
       if(r.decision==='approve'&&old.status!=='pending')throw Error('discussion_review_transition_invalid');
       if(r.decision==='reject'&&old.status!=='pending')throw Error('discussion_review_transition_invalid');
       if(r.decision==='hide'&&old.status!=='published')throw Error('discussion_review_transition_invalid');
+    }else if(r.action==='feature'){
+      if(role==='student')throw Error('permission_denied');
+      if(old.status!=='published'||(r.decision==='feature')===(old.featured===true))
+        throw Error('discussion_feature_transition_invalid');
     }
     const time=clock(),row={...old,revision:old.revision+1,updatedAt:time};
     if(r.action==='edit')row.text=D.validateText(r.text);
@@ -149,11 +153,16 @@ async function runLearningHallDiscussion({db,auth,input,now=()=>new Date(),autho
     if(r.action==='moderate'){
       row.status={approve:'published',reject:'rejected',hide:'hidden'}[r.decision];
       row.reviewedBy=auth.uid;row.moderationReason=r.reason.trim();
+      if(row.status!=='published')row.featured=false;
+    }
+    if(r.action==='feature'){
+      row.featured=r.decision==='feature';row.featuredBy=auth.uid;
+      row.featureReason=r.reason.trim();row.featuredAt=time;
     }
     tx.set(ref,row);
     tx.create(audit.doc(`${r.postId}_r${row.revision}`),{
       id:r.postId,revision:row.revision,digest:D.digest(row),
-      action:r.action==='moderate'?r.decision:r.action,
+      action:['moderate','feature'].includes(r.action)?r.decision:r.action,
       actorUid:auth.uid,at:time});
     return {item:D.publicPost(row,role!=='student',auth.uid),scope:D.PUBLIC_SCOPE};
   });

@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -11,19 +12,42 @@ import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
 
 /// Historical snapshots are archived training data, never live official grades.
-class AcademyCompetencyHistoryScreen extends StatefulWidget {
+class AcademyCompetencyHistoryScreen extends StatelessWidget {
   const AcademyCompetencyHistoryScreen(
       {super.key,
       required this.institutionId,
       required this.courseId,
       required this.competencyId,
       required this.title});
+
   final String institutionId, courseId, competencyId, title;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyCompetencyHistoryScreen> createState() => _HistoryState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تاريخ إتقان الشعب ومقارنتها',
+      builder: (_) => _AcademyCompetencyHistoryScreenBody(
+          institutionId: institutionId,
+          courseId: courseId,
+          competencyId: competencyId,
+          title: title));
 }
 
-class _HistoryState extends State<AcademyCompetencyHistoryScreen> {
+class _AcademyCompetencyHistoryScreenBody extends StatefulWidget {
+  const _AcademyCompetencyHistoryScreenBody(
+      {required this.institutionId,
+      required this.courseId,
+      required this.competencyId,
+      required this.title});
+
+  final String institutionId, courseId, competencyId, title;
+
+  @override
+  State<_AcademyCompetencyHistoryScreenBody> createState() => _HistoryState();
+}
+
+class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
   final _items = <Map<String, dynamic>>[];
   String? _cursor, _left, _right, _error;
   bool _more = true, _busy = false;

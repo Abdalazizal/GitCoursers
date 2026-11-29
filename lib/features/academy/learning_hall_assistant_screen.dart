@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -10,23 +11,50 @@ import 'assistant/assistant_result_model.dart';
 import 'assistant/assistant_result_panel.dart';
 
 /// Published-source search and separately consented external assistance.
-class LearningHallAssistantScreen extends StatefulWidget {
+class LearningHallAssistantScreen extends StatelessWidget {
   const LearningHallAssistantScreen(
       {super.key,
       required this.institutionId,
       required this.courseId,
       required this.lessonId,
       required this.cohortId});
+
   final String institutionId, courseId, lessonId, cohortId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<LearningHallAssistantScreen> createState() => _AssistantState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مركز المساعدة التعليمية',
+      builder: (_) => _LearningHallAssistantScreenBody(
+          institutionId: institutionId,
+          courseId: courseId,
+          lessonId: lessonId,
+          cohortId: cohortId));
 }
 
-class _AssistantState extends State<LearningHallAssistantScreen> {
+class _LearningHallAssistantScreenBody extends StatefulWidget {
+  const _LearningHallAssistantScreenBody(
+      {required this.institutionId,
+      required this.courseId,
+      required this.lessonId,
+      required this.cohortId});
+
+  final String institutionId, courseId, lessonId, cohortId;
+
+  @override
+  State<_LearningHallAssistantScreenBody> createState() => _AssistantState();
+}
+
+class _AssistantState extends State<_LearningHallAssistantScreenBody> {
   final _question = TextEditingController();
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   StreamSubscription<User?>? _sub;
   bool _busy = false, _consent = false, _local = true, _invalid = false;
+
+  /// What the learner asks for: a question, a lesson summary, or
+  /// self-practice questions (V6.207). All use the same policy and quota.
+  String _mode = 'ask';
   String? _error;
   AssistantPolicyModel? _policy;
   AssistantQuotaStatusModel? _quota;
@@ -100,8 +128,8 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
             : !_policy!.externalEnabled || !_consent)) {
       return;
     }
-    final local = _local, question = _question.text.trim();
-    if (question.length < 8) {
+    final local = _local, question = _question.text.trim(), mode = _mode;
+    if (mode == 'ask' && question.length < 8) {
       setState(() => _error = 'اكتب سؤالًا من ثمانية أحرف على الأقل.');
       return;
     }
@@ -116,12 +144,12 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
               ? 'academyLearningHallSourceSearch'
               : 'academyLearningHallAssistant',
           {
-            'action': 'ask',
+            'action': mode,
             'institutionId': widget.institutionId,
             'courseId': widget.courseId,
             'lessonId': widget.lessonId,
             'cohortId': widget.cohortId,
-            'question': question,
+            if (mode == 'ask') 'question': question,
             'consent': true
           });
       final result = AssistantResultModel.fromMap(r, local: local);
@@ -210,14 +238,52 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
                               subtitle: Text(
                                   '${_policy!.dailyLimit} طلبًا يوميًا، وفق حصة المؤسسة')),
                         ])),
-                    TextField(
-                        controller: _question,
-                        enabled: !_busy,
-                        minLines: 2,
-                        maxLines: 4,
-                        maxLength: 450,
-                        decoration:
-                            const InputDecoration(labelText: 'سؤالك عن الدرس')),
+                    const SizedBox(height: 8),
+                    SegmentedButton<String>(
+                        segments: const [
+                          ButtonSegment(
+                              value: 'ask',
+                              icon: Icon(Icons.help_outline_rounded),
+                              label: Text('سؤال')),
+                          ButtonSegment(
+                              value: 'summarize',
+                              icon: Icon(Icons.short_text_rounded),
+                              label: Text('ملخص الدرس')),
+                          ButtonSegment(
+                              value: 'practice',
+                              icon: Icon(Icons.quiz_outlined),
+                              label: Text('أسئلة تدريب')),
+                        ],
+                        selected: {
+                          _mode
+                        },
+                        onSelectionChanged: _busy
+                            ? null
+                            : (v) => setState(() {
+                                  _mode = v.first;
+                                  _result = null;
+                                  _error = null;
+                                })),
+                    const SizedBox(height: 10),
+                    if (_mode == 'ask')
+                      TextField(
+                          controller: _question,
+                          enabled: !_busy,
+                          minLines: 2,
+                          maxLines: 4,
+                          maxLength: 450,
+                          decoration: const InputDecoration(
+                              labelText: 'سؤالك عن الدرس'))
+                    else
+                      Text(
+                          _local
+                              ? (_mode == 'summarize'
+                                  ? 'يعرض أول جملة من كل فقرة منشورة في الدرس مع رمز مصدرها، دون أي توليد.'
+                                  : 'يعرض أسئلة مراجعة ثابتة مبنية على عناوين أقسام الدرس، دون أي توليد.')
+                              : (_mode == 'summarize'
+                                  ? 'يُرسل نص الدرس المنشور (حتى ست فقرات) إلى المزود ليكتب ملخصًا مع الاستشهاد.'
+                                  : 'يُرسل نص الدرس المنشور (حتى ست فقرات) إلى المزود ليقترح أسئلة تدريب ذاتي غير محتسبة.'),
+                          style: Theme.of(context).textTheme.bodySmall),
                     if (!_local)
                       CheckboxListTile(
                           value: _consent,
@@ -225,7 +291,7 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
                               ? null
                               : (v) => setState(() => _consent = v == true),
                           title: const Text(
-                              'أوافق على إرسال السؤال ومقاطع الدرس إلى مزود خارجي'),
+                              'أوافق على إرسال طلبي ومقاطع الدرس إلى مزود خارجي'),
                           subtitle: const Text(
                               'لا تكتب بيانات شخصية أو أسرارًا في السؤال.')),
                     FilledButton.icon(
@@ -238,9 +304,14 @@ class _AssistantState extends State<LearningHallAssistantScreen> {
                         icon: Icon(_local
                             ? Icons.search
                             : Icons.auto_awesome_outlined),
-                        label: Text(_local
-                            ? 'ابحث في المصادر'
-                            : 'اطلب إجابة مع المصادر')),
+                        label: Text(switch ((_mode, _local)) {
+                          ('summarize', true) => 'اعرض الملخص الاستخراجي',
+                          ('summarize', false) => 'اطلب ملخصًا مع المصادر',
+                          ('practice', true) => 'اعرض أسئلة المراجعة',
+                          ('practice', false) => 'اطلب أسئلة تدريب',
+                          (_, true) => 'ابحث في المصادر',
+                          _ => 'اطلب إجابة مع المصادر',
+                        })),
                   ],
                   if (_busy) const LinearProgressIndicator(),
                   if (_error != null)

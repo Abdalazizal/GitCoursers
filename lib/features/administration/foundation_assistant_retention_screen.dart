@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:async';
@@ -6,13 +7,26 @@ import 'package:flutter/material.dart';
 import '../academy/assistant/assistant_cloud_client.dart';
 import 'foundation_report_design.dart';
 
-class FoundationAssistantRetentionScreen extends StatefulWidget {
+class FoundationAssistantRetentionScreen extends StatelessWidget {
   const FoundationAssistantRetentionScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationAssistantRetentionScreen> createState() => _RetentionState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'احتفاظ عدادات المساعد',
+      builder: (_) => _FoundationAssistantRetentionScreenBody());
 }
 
-class _RetentionState extends State<FoundationAssistantRetentionScreen> {
+class _FoundationAssistantRetentionScreenBody extends StatefulWidget {
+  const _FoundationAssistantRetentionScreenBody();
+
+  @override
+  State<_FoundationAssistantRetentionScreenBody> createState() =>
+      _RetentionState();
+}
+
+class _RetentionState extends State<_FoundationAssistantRetentionScreenBody> {
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   final _institution = TextEditingController(),
       _reason = TextEditingController();
@@ -149,6 +163,7 @@ class _RetentionState extends State<FoundationAssistantRetentionScreen> {
                       decoration:
                           const InputDecoration(labelText: 'معرف المؤسسة')),
                   DropdownButtonFormField<String>(
+                      isExpanded: true,
                       initialValue: _collection,
                       items: [
                         for (final e in _collections.entries)

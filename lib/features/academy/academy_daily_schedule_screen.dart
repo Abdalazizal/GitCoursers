@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
@@ -299,60 +300,63 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
     String mode = '${_plan['mode'] ?? 'draft'}';
     final changed = await showDialog<bool>(
         context: context,
-        builder: (ctx) => StatefulBuilder(
-            builder: (ctx, refresh) => AlertDialog(
-                    title: const Text('إعدادات الجدول الأسبوعي'),
-                    content: SizedBox(
-                        width: 520,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              TextField(
-                                  controller: title,
-                                  maxLength: 120,
-                                  decoration: const InputDecoration(
-                                      labelText: 'عنوان الجدول')),
-                              TextField(
-                                  controller: timezone,
-                                  maxLength: 64,
-                                  decoration: const InputDecoration(
-                                      labelText:
-                                          'المنطقة الزمنية IANA (مثل Asia/Aden)')),
-                              DropdownButtonFormField<String>(
-                                  initialValue: mode,
-                                  items: [
-                                    for (final m in const [
-                                      'draft',
-                                      'published',
-                                      'hidden',
-                                      'archived'
-                                    ])
-                                      DropdownMenuItem(
-                                          value: m, child: Text(_mode(m)))
-                                  ],
-                                  onChanged: (m) {
-                                    if (m != null) refresh(() => mode = m);
-                                  },
-                                  decoration: const InputDecoration(
-                                      labelText: 'حالة نشر الجدول')),
-                              TextField(
-                                  controller: notes,
-                                  maxLength: 700,
-                                  maxLines: 3,
-                                  decoration: const InputDecoration(
-                                      labelText: 'ملاحظات عامة')),
-                              const Text(
-                                  'ساعات الحصص أوقات محلية في المنطقة المحددة؛ الأوقات لا تُقرب إلى 5 دقائق.'),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: const Text('تطبيق محلي'))
-                    ])));
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [title, timezone, notes],
+            child: StatefulBuilder(
+                builder: (ctx, refresh) => AlertDialog(
+                        title: const Text('إعدادات الجدول الأسبوعي'),
+                        content: SizedBox(
+                            width: 520,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  TextField(
+                                      controller: title,
+                                      maxLength: 120,
+                                      decoration: const InputDecoration(
+                                          labelText: 'عنوان الجدول')),
+                                  TextField(
+                                      controller: timezone,
+                                      maxLength: 64,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'المنطقة الزمنية IANA (مثل Asia/Aden)')),
+                                  DropdownButtonFormField<String>(
+                                      isExpanded: true,
+                                      initialValue: mode,
+                                      items: [
+                                        for (final m in const [
+                                          'draft',
+                                          'published',
+                                          'hidden',
+                                          'archived'
+                                        ])
+                                          DropdownMenuItem(
+                                              value: m, child: Text(_mode(m)))
+                                      ],
+                                      onChanged: (m) {
+                                        if (m != null) refresh(() => mode = m);
+                                      },
+                                      decoration: const InputDecoration(
+                                          labelText: 'حالة نشر الجدول')),
+                                  TextField(
+                                      controller: notes,
+                                      maxLength: 700,
+                                      maxLines: 3,
+                                      decoration: const InputDecoration(
+                                          labelText: 'ملاحظات عامة')),
+                                  const Text(
+                                      'ساعات الحصص أوقات محلية في المنطقة المحددة؛ الأوقات لا تُقرب إلى 5 دقائق.'),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('تطبيق محلي'))
+                        ]))));
     if (changed == true && mounted) {
       _change((p) {
         p['title'] = title.text.trim();
@@ -373,37 +377,43 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
     bool enabled = current['enabled'] == true;
     final changed = await showDialog<bool>(
         context: context,
-        builder: (ctx) => StatefulBuilder(
-            builder: (ctx, refresh) => AlertDialog(
-                    title: Text('تحرير يوم ${_days[_selectedDay]}'),
-                    content: SizedBox(
-                        width: 490,
-                        child:
-                            Column(mainAxisSize: MainAxisSize.min, children: [
-                          TextField(
-                              controller: title,
-                              maxLength: 90,
-                              decoration: const InputDecoration(
-                                  labelText: 'اسم اليوم المخصص')),
-                          TextField(
-                              controller: notes,
-                              maxLength: 400,
-                              maxLines: 3,
-                              decoration: const InputDecoration(
-                                  labelText: 'الأهداف واليوميات والملاحظات')),
-                          SwitchListTile(
-                              title: const Text('تفعيل اليوم في الجدول'),
-                              value: enabled,
-                              onChanged: (v) => refresh(() => enabled = v)),
-                        ])),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: const Text('حفظ'))
-                    ])));
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [title, notes],
+            child: StatefulBuilder(
+                builder: (ctx, refresh) => AlertDialog(
+                        title: Text('تحرير يوم ${_days[_selectedDay]}'),
+                        content: SizedBox(
+                            width: 490,
+                            child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  TextField(
+                                      controller: title,
+                                      maxLength: 90,
+                                      decoration: const InputDecoration(
+                                          labelText: 'اسم اليوم المخصص')),
+                                  TextField(
+                                      controller: notes,
+                                      maxLength: 400,
+                                      maxLines: 3,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'الأهداف واليوميات والملاحظات')),
+                                  SwitchListTile(
+                                      title:
+                                          const Text('تفعيل اليوم في الجدول'),
+                                      value: enabled,
+                                      onChanged: (v) =>
+                                          refresh(() => enabled = v)),
+                                ])),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('حفظ'))
+                        ]))));
     if (changed == true && mounted) {
       _change((p) {
         final d = (p['days'] as List)[_selectedDay] as Map;
@@ -446,223 +456,275 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
     String? validation;
     final approved = await showDialog<bool>(
         context: context,
-        builder: (ctx) => StatefulBuilder(
-            builder: (ctx, refresh) => AlertDialog(
-                    title: Text(source == null
-                        ? 'إضافة نشاط إلى اليوم'
-                        : 'تعديل الحصة أو النشاط'),
-                    content: SizedBox(
-                        width: 620,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              if (validation != null)
-                                Text(validation!,
-                                    style: TextStyle(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .error)),
-                              TextField(
-                                  controller: title,
-                                  maxLength: 120,
-                                  decoration: const InputDecoration(
-                                      labelText: 'اسم الحصة أو النشاط')),
-                              DropdownButtonFormField<String>(
-                                  initialValue: type,
-                                  decoration: const InputDecoration(
-                                      labelText: 'نوع النشاط'),
-                                  items: [
-                                    for (final entry in _types.entries)
-                                      DropdownMenuItem(
-                                          value: entry.key,
-                                          child: Text(entry.value))
-                                  ],
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => type = v);
-                                  }),
-                              Wrap(spacing: 8, runSpacing: 6, children: [
-                                SizedBox(
-                                    width: 130,
-                                    child: TextField(
-                                        inputFormatters: [
-                                          LengthLimitingTextInputFormatter(
-                                              TextLimits.short)
-                                        ],
-                                        controller: start,
-                                        decoration: const InputDecoration(
-                                            labelText: 'البداية HH:MM:SS'))),
-                                SizedBox(
-                                    width: 130,
-                                    child: TextField(
-                                        inputFormatters: [
-                                          LengthLimitingTextInputFormatter(
-                                              TextLimits.short)
-                                        ],
-                                        controller: end,
-                                        decoration: const InputDecoration(
-                                            labelText: 'النهاية HH:MM:SS'))),
-                                SizedBox(
-                                    width: 180,
-                                    child: TextField(
-                                        controller: track,
-                                        maxLength: 30,
-                                        decoration: const InputDecoration(
-                                            labelText: 'المسار / المجموعة'))),
-                              ]),
-                              if (widget.weekLessonIds.isNotEmpty)
-                                DropdownButtonFormField<String>(
-                                    initialValue:
-                                        widget.weekLessonIds.contains(lessonId)
-                                            ? lessonId
-                                            : '',
-                                    decoration: const InputDecoration(
-                                        labelText:
-                                            'ربط بدرس من الأسبوع (اختياري لغير الدرس)'),
-                                    items: [
-                                      const DropdownMenuItem(
-                                          value: '',
-                                          child: Text('لا يوجد ربط')),
-                                      for (final id in widget.weekLessonIds)
-                                        DropdownMenuItem(
-                                            value: id, child: Text(id))
-                                    ],
-                                    onChanged: (v) =>
-                                        refresh(() => lessonId = v ?? '')),
-                              TextField(
-                                  controller: description,
-                                  maxLength: 350,
-                                  maxLines: 2,
-                                  decoration: const InputDecoration(
-                                      labelText: 'تفاصيل النشاط')),
-                              TextField(
-                                  controller: location,
-                                  maxLength: 140,
-                                  decoration: const InputDecoration(
-                                      labelText:
-                                          'القاعة / الموقع / الرابط الوصفي')),
-                              const SizedBox(height: 8),
-                              const Text(
-                                  'حجز مؤسسي اختياري: أدخل معرفات السجلات المعتمدة، وليس أسماء العرض. '
-                                  'يُرفض الحجز المتداخل عند موافقة الإدارة. عدم إدخال أي معرف يعني أن النشاط تخطيطي فقط.'),
-                              Wrap(spacing: 8, runSpacing: 6, children: [
-                                SizedBox(
-                                    width: 180,
-                                    child: TextField(
-                                        controller: cohortId,
-                                        maxLength: 120,
-                                        decoration: const InputDecoration(
-                                            labelText: 'معرّف الشعبة الرسمي'))),
-                                SizedBox(
-                                    width: 180,
-                                    child: TextField(
-                                        controller: staffId,
-                                        maxLength: 120,
-                                        decoration: const InputDecoration(
-                                            labelText:
-                                                'معرّف المعلم المعتمد'))),
-                                SizedBox(
-                                    width: 180,
-                                    child: TextField(
-                                        controller: resourceId,
-                                        maxLength: 120,
-                                        decoration: const InputDecoration(
-                                            labelText:
-                                                'معرّف القاعة / المورد'))),
-                                SizedBox(
-                                    width: 180,
-                                    child: TextField(
-                                        controller: sessionId,
-                                        maxLength: 120,
-                                        decoration: const InputDecoration(
-                                            labelText:
-                                                'ربط حصة رسمية (اختياري)'))),
-                              ]),
-                              DropdownButtonFormField<String>(
-                                  initialValue: color,
-                                  decoration: const InputDecoration(
-                                      labelText: 'لون النشاط'),
-                                  items: [
-                                    for (final entry in _colors.entries)
-                                      DropdownMenuItem(
-                                          value: entry.key,
-                                          child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(Icons.circle,
-                                                    color: entry.value,
-                                                    size: 16),
-                                                const SizedBox(width: 8),
-                                                Text(entry.key)
-                                              ]))
-                                  ],
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => color = v);
-                                  }),
-                              Wrap(spacing: 12, children: [
-                                SizedBox(
-                                    width: 130,
-                                    child: TextField(
-                                        inputFormatters: [
-                                          LengthLimitingTextInputFormatter(
-                                              TextLimits.short)
-                                        ],
-                                        controller: points,
-                                        keyboardType: TextInputType.number,
-                                        decoration: const InputDecoration(
-                                            labelText: 'نقاط تخطيطية'))),
-                                SizedBox(
-                                    width: 165,
-                                    child: TextField(
-                                        inputFormatters: [
-                                          LengthLimitingTextInputFormatter(
-                                              TextLimits.short)
-                                        ],
-                                        controller: reminder,
-                                        keyboardType: TextInputType.number,
-                                        decoration: const InputDecoration(
-                                            labelText: 'تنبيه قبل (ثانية)'))),
-                              ]),
-                              SwitchListTile(
-                                  title:
-                                      const Text('إظهار النشاط في جدول الطالب'),
-                                  value: visible,
-                                  onChanged: (v) => refresh(() => visible = v)),
-                              const Text(
-                                  'قيمة التنبيه للجدولة فقط؛ لا تُرسل إشعارات Push من هذه الشاشة.'),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            final a = _parseClock(start.text),
-                                b = _parseClock(end.text);
-                            if (a == null ||
-                                b == null ||
-                                b <= a ||
-                                title.text.trim().length < 2 ||
-                                track.text.trim().isEmpty ||
-                                (type == 'lesson' && lessonId.isEmpty) ||
-                                (sessionId.text.trim().isNotEmpty &&
-                                    (cohortId.text.trim().isEmpty ||
-                                        staffId.text.trim().isEmpty ||
-                                        resourceId.text.trim().isEmpty)) ||
-                                int.tryParse(points.text) == null ||
-                                int.tryParse(reminder.text) == null ||
-                                int.parse(points.text) < 0 ||
-                                int.parse(points.text) > 1000 ||
-                                int.parse(reminder.text) < 0 ||
-                                int.parse(reminder.text) > 86400) {
-                              refresh(() => validation =
-                                  'راجع الزمن والعنوان ورابط الدرس والنقاط؛ الحد الأدنى ثانية واحدة.');
-                              return;
-                            }
-                            Navigator.pop(ctx, true);
-                          },
-                          child: const Text('تطبيق التعديل'))
-                    ])));
+        builder: (ctx) => DiscardChangesGuard(
+                controllers: [
+                  title,
+                  description,
+                  location,
+                  staffId,
+                  resourceId,
+                  sessionId,
+                  cohortId,
+                  track,
+                  start,
+                  end,
+                  points,
+                  reminder
+                ],
+                child: StatefulBuilder(
+                    builder: (ctx, refresh) => AlertDialog(
+                            title: Text(source == null
+                                ? 'إضافة نشاط إلى اليوم'
+                                : 'تعديل الحصة أو النشاط'),
+                            content: SizedBox(
+                                width: 620,
+                                child: SingleChildScrollView(
+                                    child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                      if (validation != null)
+                                        Text(validation!,
+                                            style: TextStyle(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .error)),
+                                      TextField(
+                                          controller: title,
+                                          maxLength: 120,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'اسم الحصة أو النشاط')),
+                                      DropdownButtonFormField<String>(
+                                          isExpanded: true,
+                                          initialValue: type,
+                                          decoration: const InputDecoration(
+                                              labelText: 'نوع النشاط'),
+                                          items: [
+                                            for (final entry in _types.entries)
+                                              DropdownMenuItem(
+                                                  value: entry.key,
+                                                  child: Text(entry.value))
+                                          ],
+                                          onChanged: (v) {
+                                            if (v != null) {
+                                              refresh(() => type = v);
+                                            }
+                                          }),
+                                      Wrap(
+                                          spacing: 8,
+                                          runSpacing: 6,
+                                          children: [
+                                            SizedBox(
+                                                width: 130,
+                                                child: TextField(
+                                                    inputFormatters: [
+                                                      LengthLimitingTextInputFormatter(
+                                                          TextLimits.short)
+                                                    ],
+                                                    controller: start,
+                                                    decoration:
+                                                        const InputDecoration(
+                                                            labelText:
+                                                                'البداية HH:MM:SS'))),
+                                            SizedBox(
+                                                width: 130,
+                                                child: TextField(
+                                                    inputFormatters: [
+                                                      LengthLimitingTextInputFormatter(
+                                                          TextLimits.short)
+                                                    ],
+                                                    controller: end,
+                                                    decoration:
+                                                        const InputDecoration(
+                                                            labelText:
+                                                                'النهاية HH:MM:SS'))),
+                                            SizedBox(
+                                                width: 180,
+                                                child: TextField(
+                                                    controller: track,
+                                                    maxLength: 30,
+                                                    decoration:
+                                                        const InputDecoration(
+                                                            labelText:
+                                                                'المسار / المجموعة'))),
+                                          ]),
+                                      if (widget.weekLessonIds.isNotEmpty)
+                                        DropdownButtonFormField<String>(
+                                            isExpanded: true,
+                                            initialValue: widget.weekLessonIds
+                                                    .contains(lessonId)
+                                                ? lessonId
+                                                : '',
+                                            decoration: const InputDecoration(
+                                                labelText:
+                                                    'ربط بدرس من الأسبوع (اختياري لغير الدرس)'),
+                                            items: [
+                                              const DropdownMenuItem(
+                                                  value: '',
+                                                  child: Text('لا يوجد ربط')),
+                                              for (final id
+                                                  in widget.weekLessonIds)
+                                                DropdownMenuItem(
+                                                    value: id, child: Text(id))
+                                            ],
+                                            onChanged: (v) => refresh(
+                                                () => lessonId = v ?? '')),
+                                      TextField(
+                                          controller: description,
+                                          maxLength: 350,
+                                          maxLines: 2,
+                                          decoration: const InputDecoration(
+                                              labelText: 'تفاصيل النشاط')),
+                                      TextField(
+                                          controller: location,
+                                          maxLength: 140,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'القاعة / الموقع / الرابط الوصفي')),
+                                      const SizedBox(height: 8),
+                                      const Text(
+                                          'حجز مؤسسي اختياري: أدخل معرفات السجلات المعتمدة، وليس أسماء العرض. '
+                                          'يُرفض الحجز المتداخل عند موافقة الإدارة. عدم إدخال أي معرف يعني أن النشاط تخطيطي فقط.'),
+                                      Wrap(
+                                          spacing: 8,
+                                          runSpacing: 6,
+                                          children: [
+                                            SizedBox(
+                                                width: 180,
+                                                child: TextField(
+                                                    controller: cohortId,
+                                                    maxLength: 120,
+                                                    decoration:
+                                                        const InputDecoration(
+                                                            labelText:
+                                                                'معرّف الشعبة الرسمي'))),
+                                            SizedBox(
+                                                width: 180,
+                                                child: TextField(
+                                                    controller: staffId,
+                                                    maxLength: 120,
+                                                    decoration:
+                                                        const InputDecoration(
+                                                            labelText:
+                                                                'معرّف المعلم المعتمد'))),
+                                            SizedBox(
+                                                width: 180,
+                                                child: TextField(
+                                                    controller: resourceId,
+                                                    maxLength: 120,
+                                                    decoration:
+                                                        const InputDecoration(
+                                                            labelText:
+                                                                'معرّف القاعة / المورد'))),
+                                            SizedBox(
+                                                width: 180,
+                                                child: TextField(
+                                                    controller: sessionId,
+                                                    maxLength: 120,
+                                                    decoration:
+                                                        const InputDecoration(
+                                                            labelText:
+                                                                'ربط حصة رسمية (اختياري)'))),
+                                          ]),
+                                      DropdownButtonFormField<String>(
+                                          isExpanded: true,
+                                          initialValue: color,
+                                          decoration: const InputDecoration(
+                                              labelText: 'لون النشاط'),
+                                          items: [
+                                            for (final entry in _colors.entries)
+                                              DropdownMenuItem(
+                                                  value: entry.key,
+                                                  child: Row(
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      children: [
+                                                        Icon(Icons.circle,
+                                                            color: entry.value,
+                                                            size: 16),
+                                                        const SizedBox(
+                                                            width: 8),
+                                                        Text(entry.key)
+                                                      ]))
+                                          ],
+                                          onChanged: (v) {
+                                            if (v != null) {
+                                              refresh(() => color = v);
+                                            }
+                                          }),
+                                      Wrap(spacing: 12, children: [
+                                        SizedBox(
+                                            width: 130,
+                                            child: TextField(
+                                                inputFormatters: [
+                                                  LengthLimitingTextInputFormatter(
+                                                      TextLimits.short)
+                                                ],
+                                                controller: points,
+                                                keyboardType:
+                                                    TextInputType.number,
+                                                decoration:
+                                                    const InputDecoration(
+                                                        labelText:
+                                                            'نقاط تخطيطية'))),
+                                        SizedBox(
+                                            width: 165,
+                                            child: TextField(
+                                                inputFormatters: [
+                                                  LengthLimitingTextInputFormatter(
+                                                      TextLimits.short)
+                                                ],
+                                                controller: reminder,
+                                                keyboardType:
+                                                    TextInputType.number,
+                                                decoration: const InputDecoration(
+                                                    labelText:
+                                                        'تنبيه قبل (ثانية)'))),
+                                      ]),
+                                      SwitchListTile(
+                                          title: const Text(
+                                              'إظهار النشاط في جدول الطالب'),
+                                          value: visible,
+                                          onChanged: (v) =>
+                                              refresh(() => visible = v)),
+                                      const Text(
+                                          'قيمة التنبيه للجدولة فقط؛ لا تُرسل إشعارات Push من هذه الشاشة.'),
+                                    ]))),
+                            actions: [
+                              TextButton(
+                                  onPressed: () => Navigator.pop(ctx, false),
+                                  child: const Text('إلغاء')),
+                              FilledButton(
+                                  onPressed: () {
+                                    final a = _parseClock(start.text),
+                                        b = _parseClock(end.text);
+                                    if (a == null ||
+                                        b == null ||
+                                        b <= a ||
+                                        title.text.trim().length < 2 ||
+                                        track.text.trim().isEmpty ||
+                                        (type == 'lesson' &&
+                                            lessonId.isEmpty) ||
+                                        (sessionId.text.trim().isNotEmpty &&
+                                            (cohortId.text.trim().isEmpty ||
+                                                staffId.text.trim().isEmpty ||
+                                                resourceId.text
+                                                    .trim()
+                                                    .isEmpty)) ||
+                                        int.tryParse(points.text) == null ||
+                                        int.tryParse(reminder.text) == null ||
+                                        int.parse(points.text) < 0 ||
+                                        int.parse(points.text) > 1000 ||
+                                        int.parse(reminder.text) < 0 ||
+                                        int.parse(reminder.text) > 86400) {
+                                      refresh(() => validation =
+                                          'راجع الزمن والعنوان ورابط الدرس والنقاط؛ الحد الأدنى ثانية واحدة.');
+                                      return;
+                                    }
+                                    Navigator.pop(ctx, true);
+                                  },
+                                  child: const Text('تطبيق التعديل'))
+                            ]))));
     if (approved == true && mounted) {
       final item = <String, dynamic>{
         'id': source?['id'] ?? _newId(),
@@ -755,7 +817,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
     final controller = TextEditingController(text: '0');
     final moved = await showDialog<int>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
                 title: const Text('تحريك جميع حصص اليوم بالثواني'),
                 content: Column(mainAxisSize: MainAxisSize.min, children: [
                   TextField(
@@ -780,7 +844,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                       onPressed: () => Navigator.pop(
                           ctx, int.tryParse(controller.text.trim())),
                       child: const Text('تطبيق'))
-                ]));
+                ])));
     controller.dispose();
     if (moved == null || moved == 0 || !mounted) return;
     final entries = _slots;
@@ -1009,33 +1073,37 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
     bool closed = true;
     final approved = await showDialog<bool>(
         context: context,
-        builder: (ctx) => StatefulBuilder(
-            builder: (ctx, refresh) => AlertDialog(
-                    title: Text('استثناء يوم $date'),
-                    content: Column(mainAxisSize: MainAxisSize.min, children: [
-                      TextField(
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(TextLimits.short)
-                          ],
-                          controller: reason,
-                          decoration: const InputDecoration(
-                              labelText: 'سبب العطلة أو التعويض')),
-                      SwitchListTile(
-                          title: const Text('إغلاق هذا اليوم (عطلة)'),
-                          value: closed,
-                          onChanged: (v) => refresh(() => closed = v)),
-                      const Text(
-                          'عند إلغاء الإغلاق يمكنك إضافة حصص تعويضية للاستثناء.'),
-                    ]),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(
-                              ctx, reason.text.trim().length >= 2),
-                          child: const Text('إضافة الاستثناء'))
-                    ])));
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [reason],
+            child: StatefulBuilder(
+                builder: (ctx, refresh) => AlertDialog(
+                        title: Text('استثناء يوم $date'),
+                        content:
+                            Column(mainAxisSize: MainAxisSize.min, children: [
+                          TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
+                              controller: reason,
+                              decoration: const InputDecoration(
+                                  labelText: 'سبب العطلة أو التعويض')),
+                          SwitchListTile(
+                              title: const Text('إغلاق هذا اليوم (عطلة)'),
+                              value: closed,
+                              onChanged: (v) => refresh(() => closed = v)),
+                          const Text(
+                              'عند إلغاء الإغلاق يمكنك إضافة حصص تعويضية للاستثناء.'),
+                        ]),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(
+                                  ctx, reason.text.trim().length >= 2),
+                              child: const Text('إضافة الاستثناء'))
+                        ]))));
     if (approved == true && mounted) {
       _change((p) {
         (p['exceptions'] as List).add({
@@ -1054,7 +1122,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
     final field = TextEditingController(text: initial ?? '');
     final reason = await showDialog<String>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [field],
+            child: AlertDialog(
                 title: Text(title),
                 content: TextField(
                     controller: field,
@@ -1069,7 +1139,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, field.text.trim()),
                       child: const Text('تأكيد'))
-                ]));
+                ])));
     field.dispose();
     return reason != null && reason.length >= 8 ? reason : null;
   }

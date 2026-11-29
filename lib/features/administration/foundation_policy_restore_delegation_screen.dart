@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'foundation_policy_restore_directory_screen.dart';
@@ -8,20 +9,42 @@ import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 
 /// Issuance requires a current root preview from the policy backup studio.
-class FoundationPolicyRestoreDelegationScreen extends StatefulWidget {
+class FoundationPolicyRestoreDelegationScreen extends StatelessWidget {
   const FoundationPolicyRestoreDelegationScreen(
       {super.key,
       required this.institutionId,
       this.backupId,
       this.expectedDigest});
+
   final String institutionId;
   final String? backupId, expectedDigest;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationPolicyRestoreDelegationScreen> createState() => _State();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تفويض استعادة السياسات',
+      builder: (_) => _FoundationPolicyRestoreDelegationScreenBody(
+          institutionId: institutionId,
+          backupId: backupId,
+          expectedDigest: expectedDigest));
+}
+
+class _FoundationPolicyRestoreDelegationScreenBody extends StatefulWidget {
+  const _FoundationPolicyRestoreDelegationScreenBody(
+      {required this.institutionId,
+      required this.backupId,
+      required this.expectedDigest});
+
+  final String institutionId;
+  final String? backupId, expectedDigest;
+
+  @override
+  State<_FoundationPolicyRestoreDelegationScreenBody> createState() => _State();
 }
 
 class _State extends FoundationInstitutionAdminState<
-    FoundationPolicyRestoreDelegationScreen> {
+    _FoundationPolicyRestoreDelegationScreenBody> {
   final target = TextEditingController();
   PolicyRestoreDelegation? grant;
   String? loadedTarget;
@@ -207,6 +230,7 @@ class _State extends FoundationInstitutionAdminState<
                         label: const Text('تاريخ التفويضات')),
                   if (widget.backupId != null) ...[
                     DropdownButtonFormField<int>(
+                        isExpanded: true,
                         initialValue: minutes,
                         decoration: const InputDecoration(
                             labelText: 'الصلاحية بالدقائق'),

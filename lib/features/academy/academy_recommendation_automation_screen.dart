@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_recommendation_automation.dart';
 import '../../core/academy/academy_recommendation_automation_cloud.dart';
@@ -5,17 +6,32 @@ import 'academy_recommendation_session.dart';
 import 'widgets/academy_program_visual_identity.dart';
 import 'widgets/academy_recommendation_automation_panel.dart';
 
-class AcademyRecommendationAutomationScreen extends StatefulWidget {
-  final String institutionId;
+class AcademyRecommendationAutomationScreen extends StatelessWidget {
   const AcademyRecommendationAutomationScreen(
       {super.key, required this.institutionId});
+  final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyRecommendationAutomationScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'التشغيل الخلفي للتوصيات',
+      builder: (_) => _AcademyRecommendationAutomationScreenBody(
+          institutionId: institutionId));
+}
+
+class _AcademyRecommendationAutomationScreenBody extends StatefulWidget {
+  const _AcademyRecommendationAutomationScreenBody(
+      {required this.institutionId});
+  final String institutionId;
+
+  @override
+  State<_AcademyRecommendationAutomationScreenBody> createState() =>
       _AutomationState();
 }
 
 class _AutomationState extends AcademyRecommendationSession<
-    AcademyRecommendationAutomationScreen> {
+    _AcademyRecommendationAutomationScreenBody> {
   AcademyRecommendationAutomationResponse? _data;
   @override
   String get institutionId => widget.institutionId;

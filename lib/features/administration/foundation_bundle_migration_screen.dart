@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:convert';
@@ -11,14 +12,27 @@ import 'widgets/bundle_migration_counts_card.dart';
 import '../../core/administration/recovery_bundle/bundle_stage_report.dart';
 import 'widgets/bundle_stage_report_card.dart';
 
-class FoundationBundleMigrationScreen extends StatefulWidget {
+class FoundationBundleMigrationScreen extends StatelessWidget {
   const FoundationBundleMigrationScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationBundleMigrationScreen> createState() => _MigrationState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'استوديو مراجعة الترحيل',
+      builder: (_) => _FoundationBundleMigrationScreenBody());
 }
 
-class _MigrationState
-    extends FoundationInstitutionAdminState<FoundationBundleMigrationScreen> {
+class _FoundationBundleMigrationScreenBody extends StatefulWidget {
+  const _FoundationBundleMigrationScreenBody();
+
+  @override
+  State<_FoundationBundleMigrationScreenBody> createState() =>
+      _MigrationState();
+}
+
+class _MigrationState extends FoundationInstitutionAdminState<
+    _FoundationBundleMigrationScreenBody> {
   final source = TextEditingController(), target = TextEditingController();
   BundleMigrationReport? report;
   BundleStageReport? staged;

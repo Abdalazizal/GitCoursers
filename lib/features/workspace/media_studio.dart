@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -762,7 +763,9 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
         try {
           final result = await horizonShowDialog<Map<String, String>>(
               context: context,
-              builder: (ctx) => AlertDialog(
+              builder: (ctx) => DiscardChangesGuard(
+                  controllers: [question, answer],
+                  child: AlertDialog(
                     title: Text(
                         'مراجعة بطاقة ${edited.length + 1} من ${drafts.length}'),
                     content: SizedBox(
@@ -803,7 +806,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
                               }),
                           child: const Text('التالي')),
                     ],
-                  ));
+                  )));
           if (result == null) return;
           if (result['question']!.isEmpty || result['answer']!.isEmpty) {
             message('السؤال والإجابة مطلوبان');

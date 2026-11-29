@@ -1,18 +1,36 @@
+import '../../app/widgets/cloud_required.dart';
 import 'delegated_policy_restore_screen.dart';
 import 'package:flutter/material.dart';
 import 'foundation_design.dart';
 import '../../core/administration/backup_grants/grant_registry.dart';
 import 'foundation_institution_admin_session.dart';
 
-class DelegatedPolicyBackupScreen extends StatefulWidget {
+class DelegatedPolicyBackupScreen extends StatelessWidget {
   const DelegatedPolicyBackupScreen({super.key, required this.institutionId});
+
   final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<DelegatedPolicyBackupScreen> createState() => _DelegatedBackupState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'إنشاء نسخة بتفويض',
+      builder: (_) =>
+          _DelegatedPolicyBackupScreenBody(institutionId: institutionId));
+}
+
+class _DelegatedPolicyBackupScreenBody extends StatefulWidget {
+  const _DelegatedPolicyBackupScreenBody({required this.institutionId});
+
+  final String institutionId;
+
+  @override
+  State<_DelegatedPolicyBackupScreenBody> createState() =>
+      _DelegatedBackupState();
 }
 
 class _DelegatedBackupState
-    extends FoundationInstitutionAdminState<DelegatedPolicyBackupScreen> {
+    extends FoundationInstitutionAdminState<_DelegatedPolicyBackupScreenBody> {
   String? receipt;
   OwnBackupGrant? status;
   @override

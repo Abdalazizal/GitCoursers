@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -8,14 +9,27 @@ import 'package:flutter/material.dart';
 import '../../core/security/academy_firebase.dart';
 import '../academy/widgets/academy_program_visual_identity.dart';
 
-class FoundationCalendarDeliveryMonitorScreen extends StatefulWidget {
+class FoundationCalendarDeliveryMonitorScreen extends StatelessWidget {
   const FoundationCalendarDeliveryMonitorScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationCalendarDeliveryMonitorScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مراقبة تنبيهات التقويم',
+      builder: (_) => _FoundationCalendarDeliveryMonitorScreenBody());
+}
+
+class _FoundationCalendarDeliveryMonitorScreenBody extends StatefulWidget {
+  const _FoundationCalendarDeliveryMonitorScreenBody();
+
+  @override
+  State<_FoundationCalendarDeliveryMonitorScreenBody> createState() =>
       _MonitorState();
 }
 
-class _MonitorState extends State<FoundationCalendarDeliveryMonitorScreen> {
+class _MonitorState
+    extends State<_FoundationCalendarDeliveryMonitorScreenBody> {
   final _institution = TextEditingController();
   String? _uid, _error;
   Map<String, dynamic>? _data;

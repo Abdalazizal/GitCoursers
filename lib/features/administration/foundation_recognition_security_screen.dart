@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -10,13 +11,26 @@ import '../../core/security/academy_firebase.dart';
 import 'foundation_design.dart';
 
 /// Root-only certificate sharing policy and permanent award revocation.
-class FoundationRecognitionSecurityScreen extends StatefulWidget {
+class FoundationRecognitionSecurityScreen extends StatelessWidget {
   const FoundationRecognitionSecurityScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationRecognitionSecurityScreen> createState() => _SecurityState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'حوكمة الإفادات والجوائز',
+      builder: (_) => _FoundationRecognitionSecurityScreenBody());
 }
 
-class _SecurityState extends State<FoundationRecognitionSecurityScreen> {
+class _FoundationRecognitionSecurityScreenBody extends StatefulWidget {
+  const _FoundationRecognitionSecurityScreenBody();
+
+  @override
+  State<_FoundationRecognitionSecurityScreenBody> createState() =>
+      _SecurityState();
+}
+
+class _SecurityState extends State<_FoundationRecognitionSecurityScreenBody> {
   final _institution = TextEditingController(),
       _student = TextEditingController(),
       _limit = TextEditingController(),

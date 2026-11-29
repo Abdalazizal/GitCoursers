@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../assessments/academy_exam_desk_screen.dart';
 import '../../app/widgets/academy_premium_menu.dart';
@@ -348,86 +349,91 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
     try {
       final ok = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                      title:
-                          Text(old == null ? 'إضافة محتوى' : 'تعديل المحتوى'),
-                      content: SizedBox(
-                          width: 520,
-                          child: SingleChildScrollView(
-                              child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                TextField(
-                                    controller: title,
-                                    maxLength: 300,
-                                    decoration: InputDecoration(
-                                        labelText: 'العنوان',
-                                        errorText: error)),
-                                const SizedBox(height: 12),
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.long)
-                                    ],
-                                    controller: body,
-                                    minLines: 5,
-                                    maxLines: 12,
-                                    decoration: const InputDecoration(
-                                        labelText: 'التفاصيل والملاحظات')),
-                                const SizedBox(height: 12),
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: extra,
-                                    decoration:
-                                        InputDecoration(labelText: extraLabel)),
-                                const SizedBox(height: 12),
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: tags,
-                                    decoration: const InputDecoration(
-                                        labelText: 'وسوم (افصل بفاصلة)')),
-                                const SizedBox(height: 12),
-                                AcademySelectField<String>(
-                                    label: 'حالة العمل',
-                                    icon: Icons.task_alt_rounded,
-                                    value: status,
-                                    options: SectionRecordOps.statusLabels,
-                                    onChanged: (v) {
-                                      if (v != null) update(() => status = v);
-                                    }),
-                                const SizedBox(height: 10),
-                                AcademySelectField<int>(
-                                    label: 'أولوية السجل',
-                                    icon: Icons.flag_outlined,
-                                    value: priority,
-                                    options: SectionRecordOps.priorityLabels,
-                                    onChanged: (v) {
-                                      if (v != null) {
-                                        update(() => priority = v);
-                                      }
-                                    }),
-                              ]))),
-                      actions: [
-                        TextButton(
-                            onPressed: () => Navigator.pop(ctx, false),
-                            child: const Text('إلغاء')),
-                        FilledButton(
-                            onPressed: () {
-                              if (title.text.trim().isEmpty) {
-                                update(() => error = 'العنوان مطلوب');
-                                return;
-                              }
-                              Navigator.pop(ctx, true);
-                            },
-                            child: const Text('حفظ'))
-                      ])));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, body, extra, tags],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => AlertDialog(
+                          title: Text(
+                              old == null ? 'إضافة محتوى' : 'تعديل المحتوى'),
+                          content: SizedBox(
+                              width: 520,
+                              child: SingleChildScrollView(
+                                  child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                    TextField(
+                                        controller: title,
+                                        maxLength: 300,
+                                        decoration: InputDecoration(
+                                            labelText: 'العنوان',
+                                            errorText: error)),
+                                    const SizedBox(height: 12),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.long)
+                                        ],
+                                        controller: body,
+                                        minLines: 5,
+                                        maxLines: 12,
+                                        decoration: const InputDecoration(
+                                            labelText: 'التفاصيل والملاحظات')),
+                                    const SizedBox(height: 12),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: extra,
+                                        decoration: InputDecoration(
+                                            labelText: extraLabel)),
+                                    const SizedBox(height: 12),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: tags,
+                                        decoration: const InputDecoration(
+                                            labelText: 'وسوم (افصل بفاصلة)')),
+                                    const SizedBox(height: 12),
+                                    AcademySelectField<String>(
+                                        label: 'حالة العمل',
+                                        icon: Icons.task_alt_rounded,
+                                        value: status,
+                                        options: SectionRecordOps.statusLabels,
+                                        onChanged: (v) {
+                                          if (v != null) {
+                                            update(() => status = v);
+                                          }
+                                        }),
+                                    const SizedBox(height: 10),
+                                    AcademySelectField<int>(
+                                        label: 'أولوية السجل',
+                                        icon: Icons.flag_outlined,
+                                        value: priority,
+                                        options:
+                                            SectionRecordOps.priorityLabels,
+                                        onChanged: (v) {
+                                          if (v != null) {
+                                            update(() => priority = v);
+                                          }
+                                        }),
+                                  ]))),
+                          actions: [
+                            TextButton(
+                                onPressed: () => Navigator.pop(ctx, false),
+                                child: const Text('إلغاء')),
+                            FilledButton(
+                                onPressed: () {
+                                  if (title.text.trim().isEmpty) {
+                                    update(() => error = 'العنوان مطلوب');
+                                    return;
+                                  }
+                                  Navigator.pop(ctx, true);
+                                },
+                                child: const Text('حفظ'))
+                          ]))));
       if (ok != true || !mounted) return;
       final id = old?['id']?.toString() ??
           DateTime.now().microsecondsSinceEpoch.toString();
@@ -644,7 +650,9 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
     try {
       final value = await horizonShowDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: Text(title),
                   content: TextField(
                       inputFormatters: [
@@ -661,7 +669,7 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
                         onPressed: () =>
                             Navigator.pop(ctx, controller.text.trim()),
                         child: const Text('تأكيد'))
-                  ]));
+                  ])));
       return value == null || value.isEmpty || !mounted ? null : value;
     } finally {
       controller.dispose();
@@ -694,7 +702,9 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
     try {
       final text = await horizonShowDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('استيراد سجلات'),
                   content: SizedBox(
                       width: 560,
@@ -737,7 +747,7 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, controller.text),
                         child: const Text('معاينة الاستيراد'))
-                  ]));
+                  ])));
       if (text == null || !mounted) return;
       final now = DateTime.now();
       final SectionImportResult result;

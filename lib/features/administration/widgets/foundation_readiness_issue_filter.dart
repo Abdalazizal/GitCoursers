@@ -36,6 +36,7 @@ class FoundationReadinessIssueFilter extends StatelessWidget {
       Text('تفاصيل المشكلات', style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 12),
       DropdownButtonFormField<String>(
+          isExpanded: true,
           key: ValueKey(section),
           initialValue: section,
           decoration: const InputDecoration(labelText: 'القسم'),

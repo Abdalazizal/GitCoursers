@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/storage/workspace_backup_cipher.dart';
@@ -237,7 +238,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
     try {
       final approved = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, source],
+              child: AlertDialog(
                 title: const Text('تحويل نص إلى درس منظم — محلياً'),
                 content: SizedBox(
                     width: 640,
@@ -274,7 +277,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('إنشاء الدرس'))
                 ],
-              ));
+              )));
       if (approved != true) return;
       if (title.text.trim().isEmpty || source.text.trim().isEmpty) {
         _notify('أدخل عنواناً ونصاً قبل المتابعة');
@@ -349,7 +352,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
     try {
       final approved = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, author, source],
+              child: AlertDialog(
                 title: const Text('مصنع الكتب — تنظيم النص محلياً'),
                 content: SizedBox(
                     width: 680,
@@ -399,7 +404,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('تنظيم ومعاينة'))
                 ],
-              ));
+              )));
       if (approved != true || !mounted) return;
       late final BookRestoration result;
       try {
@@ -912,7 +917,9 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
     final controller = TextEditingController();
     var payload = await horizonShowDialog<String>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
                 title: const Text('استيراد نسخة احتياطية'),
                 content: SizedBox(
                     width: 600,
@@ -959,7 +966,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, controller.text),
                       child: const Text('استيراد النص'))
-                ]));
+                ])));
     controller.dispose();
     if (payload == null || !mounted || widget.store.activeAccount != account) {
       return;

@@ -428,6 +428,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
               enabled: widget.canEdit,
               decoration: const InputDecoration(labelText: 'اسم الحقل')),
           DropdownButtonFormField<String>(
+              isExpanded: true,
               initialValue: fieldType,
               items: const [
                 DropdownMenuItem(value: 'text', child: Text('نص')),
@@ -523,6 +524,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
           }),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
+              isExpanded: true,
               initialValue: status,
               decoration: const InputDecoration(
                   labelText: 'حالة محلية (ليست اعتمادًا)'),

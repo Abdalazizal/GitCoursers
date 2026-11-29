@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:convert';
@@ -166,92 +167,97 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (dialog) => StatefulBuilder(
-              builder: (dialog, refresh) => AlertDialog(
-                    title: const Text('هوية القسم ومعلوماته'),
-                    content: SizedBox(
-                        width: 480,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              TextField(
-                                  controller: title,
-                                  maxLength: 90,
-                                  decoration: const InputDecoration(
-                                      labelText: 'اسم القسم')),
-                              TextField(
-                                  controller: description,
-                                  maxLength: 280,
-                                  maxLines: 2,
-                                  decoration: const InputDecoration(
-                                      labelText: 'وصف القسم')),
-                              TextField(
-                                  controller: hex,
-                                  maxLength: 7,
-                                  decoration: const InputDecoration(
-                                      labelText: 'لون HEX (اختياري)',
-                                      prefixText: '#')),
-                              Wrap(spacing: 6, runSpacing: 6, children: [
-                                for (final p in CatalogVisuals.presets.entries)
-                                  ActionChip(
-                                      label: Text(p.key),
-                                      avatar: CircleAvatar(
-                                          radius: 9,
-                                          backgroundColor:
-                                              CatalogVisuals.color(p.value)),
-                                      onPressed: () =>
-                                          refresh(() => hex.text = p.value))
-                              ]),
-                              if (isChild)
-                                AcademySelectField<String>(
-                                    label: 'نوع النظام الفرعي',
-                                    icon: Icons.account_tree_outlined,
-                                    value: const [
-                                      'resource',
-                                      'assessment',
-                                      'project',
-                                      'lesson',
-                                      'note',
-                                      'enterprise_workflow'
-                                    ].contains(kind)
-                                        ? kind
-                                        : 'note',
-                                    options: const {
-                                      'enterprise_workflow':
-                                          'عقد مؤسسي مرتبط ببيانات محلية (ثابت)',
-                                      'resource': 'مكتبة موارد ومراجع',
-                                      'assessment': 'أسئلة وتقييمات',
-                                      'project': 'مشاريع ومختبرات',
-                                      'lesson': 'دروس ومحاضرات',
-                                      'note': 'ملاحظات ومعرفة'
-                                    },
-                                    enabled: kind != 'enterprise_workflow',
-                                    onChanged: (v) =>
-                                        refresh(() => kind = v ?? 'note')),
-                              AcademySelectField<String>(
-                                  label: 'الأيقونة المخصصة',
-                                  icon: Icons.emoji_symbols_outlined,
-                                  value: CatalogVisuals.icons.containsKey(icon)
-                                      ? icon
-                                      : 'folder',
-                                  options: {
+          builder: (dialog) => DiscardChangesGuard(
+              controllers: [title, description, hex],
+              child: StatefulBuilder(
+                  builder: (dialog, refresh) => AlertDialog(
+                        title: const Text('هوية القسم ومعلوماته'),
+                        content: SizedBox(
+                            width: 480,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  TextField(
+                                      controller: title,
+                                      maxLength: 90,
+                                      decoration: const InputDecoration(
+                                          labelText: 'اسم القسم')),
+                                  TextField(
+                                      controller: description,
+                                      maxLength: 280,
+                                      maxLines: 2,
+                                      decoration: const InputDecoration(
+                                          labelText: 'وصف القسم')),
+                                  TextField(
+                                      controller: hex,
+                                      maxLength: 7,
+                                      decoration: const InputDecoration(
+                                          labelText: 'لون HEX (اختياري)',
+                                          prefixText: '#')),
+                                  Wrap(spacing: 6, runSpacing: 6, children: [
                                     for (final p
-                                        in CatalogVisuals.icons.entries)
-                                      p.key: p.key
-                                  },
-                                  onChanged: (value) =>
-                                      refresh(() => icon = value ?? 'folder')),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(dialog, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(dialog, true),
-                          child: const Text('حفظ'))
-                    ],
-                  )));
+                                        in CatalogVisuals.presets.entries)
+                                      ActionChip(
+                                          label: Text(p.key),
+                                          avatar: CircleAvatar(
+                                              radius: 9,
+                                              backgroundColor:
+                                                  CatalogVisuals.color(
+                                                      p.value)),
+                                          onPressed: () =>
+                                              refresh(() => hex.text = p.value))
+                                  ]),
+                                  if (isChild)
+                                    AcademySelectField<String>(
+                                        label: 'نوع النظام الفرعي',
+                                        icon: Icons.account_tree_outlined,
+                                        value: const [
+                                          'resource',
+                                          'assessment',
+                                          'project',
+                                          'lesson',
+                                          'note',
+                                          'enterprise_workflow'
+                                        ].contains(kind)
+                                            ? kind
+                                            : 'note',
+                                        options: const {
+                                          'enterprise_workflow':
+                                              'عقد مؤسسي مرتبط ببيانات محلية (ثابت)',
+                                          'resource': 'مكتبة موارد ومراجع',
+                                          'assessment': 'أسئلة وتقييمات',
+                                          'project': 'مشاريع ومختبرات',
+                                          'lesson': 'دروس ومحاضرات',
+                                          'note': 'ملاحظات ومعرفة'
+                                        },
+                                        enabled: kind != 'enterprise_workflow',
+                                        onChanged: (v) =>
+                                            refresh(() => kind = v ?? 'note')),
+                                  AcademySelectField<String>(
+                                      label: 'الأيقونة المخصصة',
+                                      icon: Icons.emoji_symbols_outlined,
+                                      value:
+                                          CatalogVisuals.icons.containsKey(icon)
+                                              ? icon
+                                              : 'folder',
+                                      options: {
+                                        for (final p
+                                            in CatalogVisuals.icons.entries)
+                                          p.key: p.key
+                                      },
+                                      onChanged: (value) => refresh(
+                                          () => icon = value ?? 'folder')),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(dialog, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(dialog, true),
+                              child: const Text('حفظ'))
+                        ],
+                      ))));
       if (accepted != true || !mounted) return;
       final color = hex.text.trim().replaceAll('#', '');
       if (title.text.trim().isEmpty ||
@@ -293,123 +299,144 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (dialog) => StatefulBuilder(
-              builder: (dialog, refresh) => AlertDialog(
-                    title: const Text('استوديو تصميم القسم'),
-                    content: SizedBox(
-                        width: 490,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              const Text(
-                                  'التصميم مستقل لكل قسم؛ ويمكن توحيد جميع الأقسام من لوحة الإدارة.'),
-                              const SizedBox(height: 10),
-                              _choice('نمط العرض', SectionStyle.layouts, layout,
-                                  (v) => refresh(() => layout = v)),
-                              _choice('الكثافة', SectionStyle.densities,
-                                  density, (v) => refresh(() => density = v)),
-                              _choice(
-                                  'شكل البطاقة',
-                                  SectionStyle.cards,
-                                  cardStyle,
-                                  (v) => refresh(() => cardStyle = v)),
-                              _choice(
-                                  'نوع الترويسة',
-                                  SectionStyle.headers,
-                                  headerStyle,
-                                  (v) => refresh(() => headerStyle = v)),
-                              AcademySelectField<int>(
-                                  label: 'عدد الأعمدة',
-                                  icon: Icons.view_column_outlined,
-                                  value: columns,
-                                  options: {
-                                    for (final n in SectionStyle.columns)
-                                      n: n == 0 ? 'تلقائي متجاوب' : '$n أعمدة'
-                                  },
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => columns = v);
-                                  }),
-                              AcademySelectField<int>(
-                                  label: 'استدارة زوايا البطاقات',
-                                  icon: Icons.rounded_corner,
-                                  value: corners,
-                                  options: {
-                                    for (final n in SectionStyle.corners)
-                                      n: '$n px'
-                                  },
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => corners = v);
-                                  }),
-                              AcademySelectField<int>(
-                                  label: 'حجم أيقونات البطاقات',
-                                  icon: Icons.widgets_outlined,
-                                  value: iconSize,
-                                  options: {
-                                    for (final n in SectionStyle.iconSizes)
-                                      n: '$n px'
-                                  },
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => iconSize = v);
-                                  }),
-                              AcademySelectField<int>(
-                                  label: 'الحشوة الداخلية للبطاقات',
-                                  icon: Icons.space_bar_rounded,
-                                  value: padding,
-                                  options: {
-                                    for (final n in SectionStyle.paddings)
-                                      n: '$n px'
-                                  },
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => padding = v);
-                                  }),
-                              AcademySelectField<double>(
-                                  label: 'حجم الخط في البطاقات',
-                                  icon: Icons.format_size,
-                                  value: textScale,
-                                  options: {
-                                    for (final n in SectionStyle.textScales)
-                                      n: '${(n * 100).round()}%'
-                                  },
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => textScale = v);
-                                  }),
-                              TextField(
-                                  controller: secondary,
-                                  maxLength: 7,
-                                  decoration: const InputDecoration(
-                                      labelText: 'اللون الثانوي HEX (اختياري)',
-                                      prefixText: '#')),
-                              const SizedBox(height: 6),
-                              Container(
-                                  height: 54,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(16),
-                                      gradient: LinearGradient(colors: [
-                                        CatalogVisuals.color(item['color']) ??
-                                            Theme.of(dialog)
-                                                .colorScheme
-                                                .primary,
-                                        CatalogVisuals.color(secondary.text) ??
-                                            Theme.of(dialog)
-                                                .colorScheme
-                                                .tertiary
-                                      ])),
-                                  child: const Text('معاينة هوية القسم',
-                                      style: TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold))),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(dialog, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(dialog, true),
-                          child: const Text('اعتماد التصميم'))
-                    ],
-                  )));
+          builder: (dialog) => DiscardChangesGuard(
+              controllers: [secondary],
+              child: StatefulBuilder(
+                  builder: (dialog, refresh) => AlertDialog(
+                        title: const Text('استوديو تصميم القسم'),
+                        content: SizedBox(
+                            width: 490,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  const Text(
+                                      'التصميم مستقل لكل قسم؛ ويمكن توحيد جميع الأقسام من لوحة الإدارة.'),
+                                  const SizedBox(height: 10),
+                                  _choice('نمط العرض', SectionStyle.layouts,
+                                      layout, (v) => refresh(() => layout = v)),
+                                  _choice(
+                                      'الكثافة',
+                                      SectionStyle.densities,
+                                      density,
+                                      (v) => refresh(() => density = v)),
+                                  _choice(
+                                      'شكل البطاقة',
+                                      SectionStyle.cards,
+                                      cardStyle,
+                                      (v) => refresh(() => cardStyle = v)),
+                                  _choice(
+                                      'نوع الترويسة',
+                                      SectionStyle.headers,
+                                      headerStyle,
+                                      (v) => refresh(() => headerStyle = v)),
+                                  AcademySelectField<int>(
+                                      label: 'عدد الأعمدة',
+                                      icon: Icons.view_column_outlined,
+                                      value: columns,
+                                      options: {
+                                        for (final n in SectionStyle.columns)
+                                          n: n == 0
+                                              ? 'تلقائي متجاوب'
+                                              : '$n أعمدة'
+                                      },
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          refresh(() => columns = v);
+                                        }
+                                      }),
+                                  AcademySelectField<int>(
+                                      label: 'استدارة زوايا البطاقات',
+                                      icon: Icons.rounded_corner,
+                                      value: corners,
+                                      options: {
+                                        for (final n in SectionStyle.corners)
+                                          n: '$n px'
+                                      },
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          refresh(() => corners = v);
+                                        }
+                                      }),
+                                  AcademySelectField<int>(
+                                      label: 'حجم أيقونات البطاقات',
+                                      icon: Icons.widgets_outlined,
+                                      value: iconSize,
+                                      options: {
+                                        for (final n in SectionStyle.iconSizes)
+                                          n: '$n px'
+                                      },
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          refresh(() => iconSize = v);
+                                        }
+                                      }),
+                                  AcademySelectField<int>(
+                                      label: 'الحشوة الداخلية للبطاقات',
+                                      icon: Icons.space_bar_rounded,
+                                      value: padding,
+                                      options: {
+                                        for (final n in SectionStyle.paddings)
+                                          n: '$n px'
+                                      },
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          refresh(() => padding = v);
+                                        }
+                                      }),
+                                  AcademySelectField<double>(
+                                      label: 'حجم الخط في البطاقات',
+                                      icon: Icons.format_size,
+                                      value: textScale,
+                                      options: {
+                                        for (final n in SectionStyle.textScales)
+                                          n: '${(n * 100).round()}%'
+                                      },
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          refresh(() => textScale = v);
+                                        }
+                                      }),
+                                  TextField(
+                                      controller: secondary,
+                                      maxLength: 7,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'اللون الثانوي HEX (اختياري)',
+                                          prefixText: '#')),
+                                  const SizedBox(height: 6),
+                                  Container(
+                                      height: 54,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(16),
+                                          gradient: LinearGradient(colors: [
+                                            CatalogVisuals.color(
+                                                    item['color']) ??
+                                                Theme.of(dialog)
+                                                    .colorScheme
+                                                    .primary,
+                                            CatalogVisuals.color(
+                                                    secondary.text) ??
+                                                Theme.of(dialog)
+                                                    .colorScheme
+                                                    .tertiary
+                                          ])),
+                                      child: const Text('معاينة هوية القسم',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold))),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(dialog, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(dialog, true),
+                              child: const Text('اعتماد التصميم'))
+                        ],
+                      ))));
       if (accepted != true || !mounted) return;
       if (secondary.text.trim().isNotEmpty &&
           SectionStyle.color(secondary.text) == null) {
@@ -500,7 +527,9 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (dialog) => AlertDialog(
+          builder: (dialog) => DiscardChangesGuard(
+              controllers: [title],
+              child: AlertDialog(
                   title:
                       Text(parent == null ? 'قسم رئيسي جديد' : 'قسم فرعي جديد'),
                   content: TextField(
@@ -516,7 +545,7 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(dialog, true),
                         child: const Text('إضافة'))
-                  ]));
+                  ])));
       if (accepted != true || title.text.trim().isEmpty || !mounted) return;
       final id = 'custom_${DateTime.now().microsecondsSinceEpoch}';
       if (parent == null) {

@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'package:flutter/material.dart';
@@ -9,14 +10,26 @@ import 'widgets/foundation_metric_grid.dart';
 
 /// Reads only the operator's local report, never executes a copy or validates
 /// actual archives. Both institution and project must match the selected scope.
-class FoundationRecoveryReplicaScreen extends StatefulWidget {
+class FoundationRecoveryReplicaScreen extends StatelessWidget {
   const FoundationRecoveryReplicaScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationRecoveryReplicaScreen> createState() => _ReplicaState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'النسخ الاحتياطية المستقلة',
+      builder: (_) => _FoundationRecoveryReplicaScreenBody());
 }
 
-class _ReplicaState
-    extends FoundationInstitutionAdminState<FoundationRecoveryReplicaScreen> {
+class _FoundationRecoveryReplicaScreenBody extends StatefulWidget {
+  const _FoundationRecoveryReplicaScreenBody();
+
+  @override
+  State<_FoundationRecoveryReplicaScreenBody> createState() => _ReplicaState();
+}
+
+class _ReplicaState extends FoundationInstitutionAdminState<
+    _FoundationRecoveryReplicaScreenBody> {
   final project = TextEditingController();
   ReplicaReport? report;
   String filter = 'all', query = '';

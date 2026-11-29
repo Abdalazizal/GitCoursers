@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:math';
@@ -146,133 +147,144 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
     try {
       final proposed = await horizonShowDialog<Map<String, dynamic>>(
         context: context,
-        builder: (dialogContext) => StatefulBuilder(
-            builder: (dialogContext, update) => AlertDialog(
-                  title: Text(
-                      original == null ? 'إنشاء سؤال موضوعي' : 'تعديل السؤال'),
-                  content: SizedBox(
-                      width: 540,
-                      child: SingleChildScrollView(
-                          child:
-                              Column(mainAxisSize: MainAxisSize.min, children: [
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.long)
-                            ],
-                            controller: prompt,
-                            maxLines: 2,
-                            decoration: const InputDecoration(
-                                labelText: 'نص السؤال *')),
-                        const SizedBox(height: 8),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                            controller: subject,
-                            decoration: const InputDecoration(
-                                labelText: 'المادة أو المجال')),
-                        const SizedBox(height: 8),
-                        AcademySelectField<String>(
-                          label: 'مهارة المنهج المرتبطة (اختياري)',
-                          icon: Icons.school_outlined,
-                          helperText:
-                              'تُستخدم نتائج أسئلة المهارة لفتح التدريب المحلي فقط',
-                          value: selectedSkill,
-                          options: {
-                            '': 'سؤال عام — دون مهارة مرتبطة',
-                            if (oldLinkUnavailable)
-                              selectedSkill:
-                                  'ارتباط قديم غير متاح: $selectedSkill',
-                            for (final skill in activeSkills)
-                              skill['id'].toString(): skill['title'].toString(),
-                          },
-                          onChanged: (value) =>
-                              update(() => selectedSkill = value ?? ''),
-                        ),
-                        const SizedBox(height: 8),
-                        for (var i = 0; i < 4; i++)
-                          Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              child: TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: options[i],
-                                  decoration: InputDecoration(
-                                      labelText: 'الاختيار ${i + 1} *',
-                                      prefixIcon: i == correctIndex
-                                          ? const Icon(
-                                              Icons.check_circle_outline)
-                                          : const Icon(
-                                              Icons.circle_outlined)))),
-                        AcademySelectField<int>(
-                            label: 'رقم الإجابة الصحيحة',
-                            icon: Icons.verified_outlined,
-                            value: correctIndex,
-                            options: {
-                              for (var i = 0; i < 4; i++) i: 'الاختيار ${i + 1}'
+        builder: (dialogContext) => DiscardChangesGuard(
+            controllers: [prompt, subject, explanation],
+            child: StatefulBuilder(
+                builder: (dialogContext, update) => AlertDialog(
+                      title: Text(original == null
+                          ? 'إنشاء سؤال موضوعي'
+                          : 'تعديل السؤال'),
+                      content: SizedBox(
+                          width: 540,
+                          child: SingleChildScrollView(
+                              child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.long)
+                                    ],
+                                    controller: prompt,
+                                    maxLines: 2,
+                                    decoration: const InputDecoration(
+                                        labelText: 'نص السؤال *')),
+                                const SizedBox(height: 8),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: subject,
+                                    decoration: const InputDecoration(
+                                        labelText: 'المادة أو المجال')),
+                                const SizedBox(height: 8),
+                                AcademySelectField<String>(
+                                  label: 'مهارة المنهج المرتبطة (اختياري)',
+                                  icon: Icons.school_outlined,
+                                  helperText:
+                                      'تُستخدم نتائج أسئلة المهارة لفتح التدريب المحلي فقط',
+                                  value: selectedSkill,
+                                  options: {
+                                    '': 'سؤال عام — دون مهارة مرتبطة',
+                                    if (oldLinkUnavailable)
+                                      selectedSkill:
+                                          'ارتباط قديم غير متاح: $selectedSkill',
+                                    for (final skill in activeSkills)
+                                      skill['id'].toString():
+                                          skill['title'].toString(),
+                                  },
+                                  onChanged: (value) =>
+                                      update(() => selectedSkill = value ?? ''),
+                                ),
+                                const SizedBox(height: 8),
+                                for (var i = 0; i < 4; i++)
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4),
+                                      child: TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                          controller: options[i],
+                                          decoration: InputDecoration(
+                                              labelText: 'الاختيار ${i + 1} *',
+                                              prefixIcon: i == correctIndex
+                                                  ? const Icon(Icons
+                                                      .check_circle_outline)
+                                                  : const Icon(
+                                                      Icons.circle_outlined)))),
+                                AcademySelectField<int>(
+                                    label: 'رقم الإجابة الصحيحة',
+                                    icon: Icons.verified_outlined,
+                                    value: correctIndex,
+                                    options: {
+                                      for (var i = 0; i < 4; i++)
+                                        i: 'الاختيار ${i + 1}'
+                                    },
+                                    onChanged: (v) =>
+                                        update(() => correctIndex = v ?? 0)),
+                                AcademySelectField<int>(
+                                    label: 'مستوى الصعوبة',
+                                    icon: Icons.signal_cellular_alt_outlined,
+                                    value: difficulty,
+                                    options: {
+                                      0: 'غير محدد',
+                                      for (final e
+                                          in QuizPractice.levels.entries)
+                                        e.key: e.value
+                                    },
+                                    onChanged: (v) =>
+                                        update(() => difficulty = v ?? 0)),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.long)
+                                    ],
+                                    controller: explanation,
+                                    maxLines: 2,
+                                    decoration: const InputDecoration(
+                                        labelText: 'تفسير الإجابة (اختياري)')),
+                                if (validation != null)
+                                  Padding(
+                                      padding: const EdgeInsets.only(top: 12),
+                                      child: Text(validation!,
+                                          style: TextStyle(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .error))),
+                              ]))),
+                      actions: [
+                        TextButton(
+                            onPressed: () => Navigator.pop(dialogContext),
+                            child: const Text('إلغاء')),
+                        FilledButton(
+                            onPressed: () {
+                              final candidate = <String, dynamic>{
+                                'id': original?['id'] ??
+                                    'q_${DateTime.now().microsecondsSinceEpoch}',
+                                'prompt': prompt.text.trim(),
+                                'subject': subject.text.trim(),
+                                'skillId': selectedSkill,
+                                'options':
+                                    options.map((o) => o.text.trim()).toList(),
+                                'correctIndex': correctIndex,
+                                'explanation': explanation.text.trim(),
+                                if (difficulty != 0) 'difficulty': difficulty,
+                                'archived': original?['archived'] == true,
+                                'updatedAt': DateTime.now().toIso8601String(),
+                              };
+                              final issue = ObjectiveQuiz.validate(candidate);
+                              if (issue != null) {
+                                update(() => validation = issue);
+                                return;
+                              }
+                              Navigator.pop(dialogContext, candidate);
                             },
-                            onChanged: (v) =>
-                                update(() => correctIndex = v ?? 0)),
-                        AcademySelectField<int>(
-                            label: 'مستوى الصعوبة',
-                            icon: Icons.signal_cellular_alt_outlined,
-                            value: difficulty,
-                            options: {
-                              0: 'غير محدد',
-                              for (final e in QuizPractice.levels.entries)
-                                e.key: e.value
-                            },
-                            onChanged: (v) =>
-                                update(() => difficulty = v ?? 0)),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.long)
-                            ],
-                            controller: explanation,
-                            maxLines: 2,
-                            decoration: const InputDecoration(
-                                labelText: 'تفسير الإجابة (اختياري)')),
-                        if (validation != null)
-                          Padding(
-                              padding: const EdgeInsets.only(top: 12),
-                              child: Text(validation!,
-                                  style: TextStyle(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .error))),
-                      ]))),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(dialogContext),
-                        child: const Text('إلغاء')),
-                    FilledButton(
-                        onPressed: () {
-                          final candidate = <String, dynamic>{
-                            'id': original?['id'] ??
-                                'q_${DateTime.now().microsecondsSinceEpoch}',
-                            'prompt': prompt.text.trim(),
-                            'subject': subject.text.trim(),
-                            'skillId': selectedSkill,
-                            'options':
-                                options.map((o) => o.text.trim()).toList(),
-                            'correctIndex': correctIndex,
-                            'explanation': explanation.text.trim(),
-                            if (difficulty != 0) 'difficulty': difficulty,
-                            'archived': original?['archived'] == true,
-                            'updatedAt': DateTime.now().toIso8601String(),
-                          };
-                          final issue = ObjectiveQuiz.validate(candidate);
-                          if (issue != null) {
-                            update(() => validation = issue);
-                            return;
-                          }
-                          Navigator.pop(dialogContext, candidate);
-                        },
-                        child: const Text('حفظ السؤال')),
-                  ],
-                )),
+                            child: const Text('حفظ السؤال')),
+                      ],
+                    ))),
       );
       if (proposed == null || !mounted) return;
       final next = bank.map((e) => Map<String, dynamic>.from(e)).toList();

@@ -28,17 +28,19 @@ async function runLearningHallAssistant({db,auth,input,now=()=>new Date(),
     const verified=await authorize(tx,root,auth,r);
     if(!verified?.lesson||!verified.proof?.enrollmentRecordId)
       throw Error('assistant_enrollment_required');
-    const citations=A.evidence(verified.lesson,r.question);
+    const citations=A.sourcesFor(verified.lesson,r);
     if(!citations.length)throw Error('assistant_no_relevant_published_text');
     const budget=await B.prepare(tx,root,auth.uid,now(),local);
     budget.write();
     return {citations,lessonRevision:verified.lesson.revision,
       lessonTitle:verified.lesson.title,quota:budget.quota,policyRevision:budget.policy.revision};
   });
-  if(local){await revalidate();await db.runTransaction(async tx=>{const policy=await P.readPolicy(tx,root);if(!policy.localEnabled||policy.revision!==secured.policyRevision)throw Error('assistant_policy_changed');const fresh=await authorize(tx,root,auth,r);if(fresh?.lesson?.revision!==secured.lessonRevision||JSON.stringify(A.evidence(fresh.lesson,r.question))!==JSON.stringify(secured.citations))throw Error('assistant_source_changed');});return {scope:'published_lesson_source_search',sources:secured.citations,lessonRevision:secured.lessonRevision,lessonTitle:secured.lessonTitle,quota:secured.quota};}
+  if(local){await revalidate();await db.runTransaction(async tx=>{const policy=await P.readPolicy(tx,root);if(!policy.localEnabled||policy.revision!==secured.policyRevision)throw Error('assistant_policy_changed');const fresh=await authorize(tx,root,auth,r);if(fresh?.lesson?.revision!==secured.lessonRevision||JSON.stringify(A.sourcesFor(fresh.lesson,r))!==JSON.stringify(secured.citations))throw Error('assistant_source_changed');});return {scope:'published_lesson_source_search',mode:r.action,sources:secured.citations,lessonRevision:secured.lessonRevision,lessonTitle:secured.lessonTitle,quota:secured.quota,
+    ...(r.action==='summarize'?{extract:A.extractiveSummary(secured.citations)}:{}),
+    ...(r.action==='practice'?{prompts:A.reviewPrompts(secured.citations)}:{})};}
   await revalidate();
   await db.runTransaction(async tx=>{const policy=await P.readPolicy(tx,root);if(!policy.externalEnabled||policy.revision!==secured.policyRevision)throw Error('assistant_policy_changed');});
-  const answer=await generate({question:r.question,sources:secured.citations,apiKey,model});
+  const answer=await generate({question:r.question||'',sources:secured.citations,mode:r.action,apiKey,model});
   if(typeof answer!=='string'||!answer.trim()||answer.length>5000)
     throw Error('assistant_provider_invalid_response');
   await revalidate();
@@ -46,9 +48,9 @@ async function runLearningHallAssistant({db,auth,input,now=()=>new Date(),
     const policy=await P.readPolicy(tx,root);
     if(!policy.externalEnabled||policy.revision!==secured.policyRevision)throw Error('assistant_policy_changed');
     const fresh=await authorize(tx,root,auth,r);
-    if(fresh?.lesson?.revision!==secured.lessonRevision||JSON.stringify(A.evidence(fresh.lesson,r.question))!==JSON.stringify(secured.citations))throw Error('assistant_source_changed');
+    if(fresh?.lesson?.revision!==secured.lessonRevision||JSON.stringify(A.sourcesFor(fresh.lesson,r))!==JSON.stringify(secured.citations))throw Error('assistant_source_changed');
   });
-  return {answer,lessonTitle:secured.lessonTitle,lessonRevision:secured.lessonRevision,
+  return {answer,mode:r.action,lessonTitle:secured.lessonTitle,lessonRevision:secured.lessonRevision,
     sources:secured.citations,scope:A.SCOPE,
     citationReview:A.citationReview(answer,secured.citations),quota:secured.quota,
     warning:'إجابة مولدة استرشادية، راجع المراجع ولا تعتمد عليها كدرجة أو تقييم رسمي.'};

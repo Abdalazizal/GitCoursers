@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
@@ -10,14 +11,27 @@ import 'widgets/recovery_inventory_summary.dart';
 import 'widgets/recovery_inventory_entry_card.dart';
 import 'widgets/recovery_inventory_scenario_card.dart';
 
-class FoundationRecoveryInventoryScreen extends StatefulWidget {
+class FoundationRecoveryInventoryScreen extends StatelessWidget {
   const FoundationRecoveryInventoryScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationRecoveryInventoryScreen> createState() => _InventoryState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'جرد النسخ وسياسة الاحتفاظ',
+      builder: (_) => _FoundationRecoveryInventoryScreenBody());
 }
 
-class _InventoryState
-    extends FoundationInstitutionAdminState<FoundationRecoveryInventoryScreen> {
+class _FoundationRecoveryInventoryScreenBody extends StatefulWidget {
+  const _FoundationRecoveryInventoryScreenBody();
+
+  @override
+  State<_FoundationRecoveryInventoryScreenBody> createState() =>
+      _InventoryState();
+}
+
+class _InventoryState extends FoundationInstitutionAdminState<
+    _FoundationRecoveryInventoryScreenBody> {
   RecoveryInventoryReport? report;
   String filter = 'all', query = '';
   int generation = 0;

@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -12,20 +13,41 @@ import 'widgets/academy_recommendation_item.dart';
 import 'academy_learning_directory_screen.dart';
 import 'academy_recommendation_walk_screen.dart';
 
-class AcademyCrossCourseRecommendationScreen extends StatefulWidget {
+class AcademyCrossCourseRecommendationScreen extends StatelessWidget {
   const AcademyCrossCourseRecommendationScreen(
       {super.key,
       required this.institutionId,
       required this.courseId,
       required this.cohortId});
+
   final String institutionId, courseId, cohortId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyCrossCourseRecommendationScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'توصياتي عبر الدورات',
+      builder: (_) => _AcademyCrossCourseRecommendationScreenBody(
+          institutionId: institutionId,
+          courseId: courseId,
+          cohortId: cohortId));
+}
+
+class _AcademyCrossCourseRecommendationScreenBody extends StatefulWidget {
+  const _AcademyCrossCourseRecommendationScreenBody(
+      {required this.institutionId,
+      required this.courseId,
+      required this.cohortId});
+
+  final String institutionId, courseId, cohortId;
+
+  @override
+  State<_AcademyCrossCourseRecommendationScreenBody> createState() =>
       _RecommendationState();
 }
 
 class _RecommendationState
-    extends State<AcademyCrossCourseRecommendationScreen> {
+    extends State<_AcademyCrossCourseRecommendationScreenBody> {
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   final _course = <TextEditingController>[],
       _cohort = <TextEditingController>[];

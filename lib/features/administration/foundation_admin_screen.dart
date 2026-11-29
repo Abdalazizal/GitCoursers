@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -9,13 +10,26 @@ import 'foundation_my_security_screen.dart';
 import 'foundation_platform_panels.dart';
 
 /// Root console: client controls are advisory; every mutation is authorized server-side.
-class FoundationAdminScreen extends StatefulWidget {
+class FoundationAdminScreen extends StatelessWidget {
   const FoundationAdminScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationAdminScreen> createState() => _FoundationAdminScreenState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مركز قيادة الهوية والأمان',
+      builder: (_) => _FoundationAdminScreenBody());
 }
 
-class _FoundationAdminScreenState extends State<FoundationAdminScreen> {
+class _FoundationAdminScreenBody extends StatefulWidget {
+  const _FoundationAdminScreenBody();
+
+  @override
+  State<_FoundationAdminScreenBody> createState() =>
+      _FoundationAdminScreenState();
+}
+
+class _FoundationAdminScreenState extends State<_FoundationAdminScreenBody> {
   final _functions = FirebaseFunctions.instanceFor(region: 'us-central1');
   final _search = TextEditingController();
   final _ticket = TextEditingController();
@@ -347,6 +361,7 @@ class _FoundationAdminScreenState extends State<FoundationAdminScreen> {
                                                             'بحث مطابق في جميع حسابات النظام'))),
                                                 const SizedBox(height: 8),
                                                 DropdownButtonFormField<String>(
+                                                    isExpanded: true,
                                                     initialValue: _filter,
                                                     decoration:
                                                         const InputDecoration(
@@ -439,6 +454,7 @@ class _FoundationAdminScreenState extends State<FoundationAdminScreen> {
                                                   const SizedBox(height: 12),
                                                   DropdownButtonFormField<
                                                           String>(
+                                                      isExpanded: true,
                                                       initialValue: _role,
                                                       decoration:
                                                           const InputDecoration(

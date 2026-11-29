@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'curriculum_workspace_sync_screen.dart';
@@ -504,588 +505,663 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
     try {
       final draft = await horizonShowDialog<Map<String, dynamic>>(
         context: context,
-        builder: (dialogCtx) => StatefulBuilder(
-            builder: (dialogCtx, update) => AlertDialog(
-                  title: Text(item == null
-                      ? 'إنشاء ${AcademyCurriculum.titles[type]}'
-                      : 'تحرير ${AcademyCurriculum.titles[type]}'),
-                  content: SizedBox(
-                      width: 600,
-                      child: SingleChildScrollView(
-                          child:
-                              Column(mainAxisSize: MainAxisSize.min, children: [
-                        TextField(
-                            controller: titleEn,
-                            maxLength: 180,
-                            decoration: const InputDecoration(
-                                labelText: 'العنوان بالإنجليزية (اختياري)')),
-                        TextField(
-                            controller: title,
-                            maxLength: 180,
-                            decoration:
-                                const InputDecoration(labelText: 'العنوان *')),
-                        if (parentChoices.isNotEmpty)
-                          AcademySelectField<String>(
-                              label: type == 'lesson'
-                                  ? 'التبعية: وحدة مباشرة أو أسبوع اختياري'
-                                  : 'التبعية: ${AcademyCurriculum.titles[AcademyCurriculum.parentType[type]]}',
-                              icon: Icons.account_tree_outlined,
-                              value: parentId,
-                              options: {
-                                for (final p in parentChoices)
-                                  p['id'].toString():
-                                      '${AcademyCurriculum.titles[p['type']]} · ${p['title']}'
-                              },
-                              onChanged: (v) => update(() => parentId = v)),
-                        if (type == 'program') ...[
-                          TextField(
-                              controller: instructorsCtl,
-                              maxLength: 400,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'المدرّسون (أسماء مفصولة بفواصل، واحد على الأقل قبل النشر)')),
-                          AcademySelectField<String>(
-                              label: 'نمط تقديم البرنامج',
-                              icon: Icons.school_outlined,
-                              value: deliveryMode,
-                              options: AcademyProgram.deliveryModes,
-                              onChanged: (value) => update(
-                                  () => deliveryMode = value ?? 'self_paced')),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: startCtl,
-                              decoration: InputDecoration(
-                                  labelText:
-                                      'تاريخ البداية YYYY-MM-DD (اختياري)',
-                                  suffixIcon: IconButton(
-                                      icon: const Icon(
-                                          Icons.calendar_today_outlined),
-                                      tooltip: 'اختيار تاريخ البداية',
-                                      onPressed: () async {
-                                        final picked = await showDatePicker(
-                                            context: dialogCtx,
-                                            initialDate: DateTime.tryParse(
-                                                    startCtl.text) ??
-                                                DateTime.now(),
-                                            firstDate: DateTime(1900),
-                                            lastDate: DateTime(2200, 12, 31));
-                                        if (picked != null) {
-                                          startCtl.text =
-                                              '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
-                                        }
-                                      }))),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: endCtl,
-                              decoration: InputDecoration(
-                                  labelText:
-                                      'تاريخ النهاية YYYY-MM-DD (اختياري)',
-                                  suffixIcon: IconButton(
-                                      icon: const Icon(
-                                          Icons.calendar_today_outlined),
-                                      tooltip: 'اختيار تاريخ النهاية',
-                                      onPressed: () async {
-                                        final picked = await showDatePicker(
-                                            context: dialogCtx,
-                                            initialDate: DateTime.tryParse(
-                                                    endCtl.text) ??
-                                                DateTime.now(),
-                                            firstDate: DateTime(1900),
-                                            lastDate: DateTime(2200, 12, 31));
-                                        if (picked != null) {
-                                          endCtl.text =
-                                              '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
-                                        }
-                                      }))),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: deadlineCtl,
-                              decoration: InputDecoration(
-                                  labelText:
-                                      'آخر موعد للالتحاق YYYY-MM-DD (اختياري، حتى نهاية البرنامج)',
-                                  suffixIcon: IconButton(
-                                      icon: const Icon(
-                                          Icons.calendar_today_outlined),
-                                      tooltip: 'اختيار آخر موعد للالتحاق',
-                                      onPressed: () async {
-                                        final picked = await showDatePicker(
-                                            context: dialogCtx,
-                                            initialDate: DateTime.tryParse(
-                                                    deadlineCtl.text) ??
-                                                DateTime.now(),
-                                            firstDate: DateTime(1900),
-                                            lastDate: DateTime(2200, 12, 31));
-                                        if (picked != null) {
-                                          deadlineCtl.text =
-                                              '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
-                                        }
-                                      }))),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: capacityCtl,
-                              keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'السعة المخططة للمقاعد (اختياري، دون تسجيل طلاب فعلي)')),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: percentCtl,
-                              keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'نسبة الإتمام المطلوبة 1–100 (مطلوبة قبل النشر)')),
-                          TextField(
-                              controller: certCtl,
-                              maxLength: AcademyProgram.maxCertificateLength,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'عنوان الشهادة (اختياري، لا يصدر شهادة رسمية)')),
-                        ],
-                        if (type == 'field')
-                          TextField(
-                              controller: ownerCtl,
-                              maxLength: AcademyDomains.maxOwner,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'المالك العلمي (مطلوب قبل النشر)')),
-                        if (type == 'course' || type == 'unit')
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.long)
-                              ],
-                              controller: resourcesCtl,
-                              maxLines: 4,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'الموارد: سطر لكل مورد بصيغة العنوان | المرجع')),
-                        if (type == 'week') ...[
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: weekHoursCtl,
-                              keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'الهدف الزمني بالساعات 0–100 (اختياري)')),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: weekPointsCtl,
-                              keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(
-                                  labelText: 'نقاط التحصيل 0–1000 (اختياري)')),
-                        ],
-                        if (type == 'unit') ...[
-                          TextField(
-                              controller: finalCtl,
-                              maxLength: AcademyUnits.maxAssessmentLength,
-                              decoration: const InputDecoration(
-                                  labelText: 'اسم الاختبار الختامي (اختياري)')),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: unitPercentCtl,
-                              keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'نسبة إكمال الوحدة 1–100 (اختياري)')),
-                        ],
-                        if (type == 'track')
-                          TextField(
-                              controller: entryCtl,
-                              maxLines: 3,
-                              maxLength: AcademyTrack.maxEntryLength,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'متطلبات الدخول للمسار (مطلوبة قبل النشر)')),
-                        TextField(
-                            controller: tagsCtl,
-                            maxLength: 200,
-                            decoration: const InputDecoration(
-                                labelText:
-                                    'وسوم التصنيف المتقاطع (مفصولة بفواصل)')),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.long)
-                            ],
-                            controller: description,
-                            maxLines: 2,
-                            decoration: const InputDecoration(
-                                labelText: 'الوصف / هدف الوحدة')),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.long)
-                            ],
-                            controller: outcome,
-                            maxLines: 2,
-                            decoration: InputDecoration(
-                                labelText: type == 'skill'
-                                    ? 'معيار إتقان المهارة'
-                                    : 'مخرجات التعلم')),
-                        if (type == 'lesson' || type == 'skill')
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.long)
-                              ],
-                              controller: body,
-                              maxLines: 5,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'المحتوى التعليمي / أدلة الإنجاز')),
-                        if (type == 'lesson') ...[
-                          TextField(
-                              controller: teacherCtl,
-                              maxLines: 3,
-                              maxLength: AcademyLessons.maxTeacherInstructions,
-                              decoration: const InputDecoration(
-                                  labelText: 'تعليمات المعلم')),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: masteryCtl,
-                              keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'علامة الإتقان 1–100 (مطلوبة قبل النشر)')),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.long)
-                              ],
-                              controller: activitiesCtl,
-                              maxLines: 3,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'الأنشطة: نشاط في كل سطر (حتى 10)')),
-                          TextField(
-                              controller: assessmentCtl,
-                              maxLength: AcademyLessons.maxAssessmentRef,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'معرّف التقييم المرتبط (اختياري)')),
-                          TextField(
-                              controller: videoCtl,
-                              maxLength: AcademyLessons.maxVideoUrl,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'رابط فيديو الدرس https (اختياري)')),
-                        ],
-                        if (AcademyLessons.metaTypes.contains(type))
-                          TextField(
-                              controller: authorCtl,
-                              maxLength: AcademyLessons.maxAuthor,
-                              decoration: const InputDecoration(
-                                  labelText: 'المؤلف (اختياري)')),
-                        if (AcademyLessons.metaTypes.contains(type))
-                          AcademySelectField<String>(
-                              label: 'المستوى',
-                              icon: Icons.stairs_outlined,
-                              value: AcademyLessons.levelLabels
-                                      .containsKey(levelValue)
-                                  ? levelValue
-                                  : '',
-                              options: AcademyLessons.levelLabels,
-                              onChanged: (v) =>
-                                  update(() => levelValue = v ?? '')),
-                        if (type == 'skill') ...[
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.long)
-                              ],
-                              controller: stepsCtl,
-                              maxLines: 4,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'أدلة التطبيق: خطوة في كل سطر (حتى 10)')),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.long)
-                              ],
-                              controller: levelsCtl,
-                              maxLines: 4,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'مستويات الإتقان: عنوان | نسبة في كل سطر، والأخير 100')),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.long)
-                              ],
-                              controller: projectsCtl,
-                              maxLines: 3,
-                              decoration: const InputDecoration(
-                                  labelText:
-                                      'المشاريع المرتبطة: معرّف | عنوان في كل سطر (حتى 10)')),
-                        ],
-                        if (type == 'lesson')
-                          AcademySelectField<String>(
-                              label: 'المهارة المرتبطة',
-                              icon: Icons.psychology_outlined,
-                              value: (linkedSkill.isEmpty ||
-                                      nodes.any((n) =>
-                                          n['id'] == linkedSkill &&
-                                          n['type'] == 'skill'))
-                                  ? linkedSkill
-                                  : '',
-                              options: {
-                                '': 'بلا مهارة مرتبطة',
-                                for (final skill in nodes.where((n) =>
-                                    n['type'] == 'skill' &&
-                                    n['archived'] != true))
-                                  skill['id'].toString():
-                                      skill['title'].toString()
-                              },
-                              onChanged: (v) =>
-                                  update(() => linkedSkill = v ?? '')),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.long)
-                            ],
-                            controller: source,
-                            maxLines: 2,
-                            decoration: const InputDecoration(
-                                labelText: 'مرجع المصدر أو ترخيص المحتوى')),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                            controller: duration,
-                            keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                                labelText: 'الوقت المتوقع بالثواني (1–86400)')),
-                        if (fieldError != null)
-                          Padding(
-                              padding: const EdgeInsets.only(top: 8),
-                              child: Text(fieldError!,
-                                  style: TextStyle(
-                                      color: Theme.of(dialogCtx)
-                                          .colorScheme
-                                          .error))),
-                      ]))),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(dialogCtx),
-                        child: const Text('إلغاء')),
-                    FilledButton(
-                        onPressed: () {
-                          final seconds = int.tryParse(duration.text.trim());
-                          if (seconds == null ||
-                              seconds < 1 ||
-                              seconds > 86400 ||
-                              title.text.trim().isEmpty) {
-                            update(() => fieldError =
-                                'أدخل عنواناً ومدة بالثواني (1–86400)');
-                            return;
-                          }
-                          if (type == 'program' &&
-                              percentCtl.text.trim().isNotEmpty &&
-                              AcademyProgram.completionPercent(
-                                      int.tryParse(percentCtl.text.trim())) ==
-                                  null) {
-                            update(() => fieldError =
-                                'نسبة الإتمام المطلوبة يجب أن تكون عدداً صحيحاً من 1 إلى 100');
-                            return;
-                          }
-                          if (type == 'field') {
-                            final dup = AcademyDomains.createConflict(nodes,
-                                title: title.text,
-                                parentId: parentId,
-                                exceptId: item?['id']?.toString());
-                            if (dup != null) {
-                              update(() => fieldError =
-                                  'يوجد مجال بالاسم نفسه تحت الأب نفسه: "${dup['title']}"');
-                              return;
-                            }
-                          }
-                          final now = DateTime.now();
-                          final edited = item == null
-                              ? AcademyCurriculum.create(
-                                  id:
-                                      'academy_${now.microsecondsSinceEpoch}_$tab',
-                                  type: type,
-                                  title: title.text,
-                                  parentId: parentId,
-                                  description: description.text,
-                                  outcome: outcome.text,
-                                  body: body.text,
-                                  sourceRef: source.text,
-                                  durationMinutes:
-                                      AcademyDuration.legacyMinutes(seconds),
-                                  durationSeconds: seconds,
-                                  now: now)
-                              : <String, dynamic>{
-                                  ...item,
-                                  'title': title.text.trim(),
-                                  'parentId': parentId,
-                                  'description': description.text.trim(),
-                                  'outcome': outcome.text.trim(),
-                                  'body': body.text.trim(),
-                                  'sourceRef': source.text.trim(),
-                                  'durationMinutes':
-                                      AcademyDuration.legacyMinutes(seconds),
-                                  'durationSeconds': seconds,
-                                  'updatedAt': now.toUtc().toIso8601String()
-                                };
-                          final candidate = item == null
-                              ? edited
-                              : CurriculumRevisions.edit(item, edited);
-                          final translations = AcademyTranslations.withEnglish(
-                              item?['translations'], titleEn.text);
-                          final tags = AcademyTree.cleanTags(
-                              tagsCtl.text.split(RegExp(r'[,،]')));
-                          final entry = type == 'track'
-                              ? entryCtl.text.trim()
-                              : candidate['entryRequirements'];
-                          final resourceFields = (type == 'course' ||
-                                  type == 'unit')
-                              ? <String, dynamic>{
-                                  'resources':
-                                      AcademyResources.parse(resourcesCtl.text),
+        builder: (dialogCtx) => DiscardChangesGuard(
+            controllers: [
+              title,
+              instructorsCtl,
+              startCtl,
+              endCtl,
+              deadlineCtl,
+              capacityCtl,
+              percentCtl,
+              certCtl,
+              finalCtl,
+              unitPercentCtl,
+              weekHoursCtl,
+              weekPointsCtl,
+              resourcesCtl,
+              ownerCtl,
+              teacherCtl,
+              masteryCtl,
+              activitiesCtl,
+              assessmentCtl,
+              videoCtl,
+              authorCtl,
+              stepsCtl,
+              levelsCtl,
+              projectsCtl,
+              entryCtl,
+              tagsCtl,
+              titleEn,
+              description,
+              body,
+              outcome,
+              source,
+              duration
+            ],
+            child: StatefulBuilder(
+                builder: (dialogCtx, update) => AlertDialog(
+                      title: Text(item == null
+                          ? 'إنشاء ${AcademyCurriculum.titles[type]}'
+                          : 'تحرير ${AcademyCurriculum.titles[type]}'),
+                      content: SizedBox(
+                          width: 600,
+                          child: SingleChildScrollView(
+                              child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                TextField(
+                                    controller: titleEn,
+                                    maxLength: 180,
+                                    decoration: const InputDecoration(
+                                        labelText:
+                                            'العنوان بالإنجليزية (اختياري)')),
+                                TextField(
+                                    controller: title,
+                                    maxLength: 180,
+                                    decoration: const InputDecoration(
+                                        labelText: 'العنوان *')),
+                                if (parentChoices.isNotEmpty)
+                                  AcademySelectField<String>(
+                                      label: type == 'lesson'
+                                          ? 'التبعية: وحدة مباشرة أو أسبوع اختياري'
+                                          : 'التبعية: ${AcademyCurriculum.titles[AcademyCurriculum.parentType[type]]}',
+                                      icon: Icons.account_tree_outlined,
+                                      value: parentId,
+                                      options: {
+                                        for (final p in parentChoices)
+                                          p['id'].toString():
+                                              '${AcademyCurriculum.titles[p['type']]} · ${p['title']}'
+                                      },
+                                      onChanged: (v) =>
+                                          update(() => parentId = v)),
+                                if (type == 'program') ...[
+                                  TextField(
+                                      controller: instructorsCtl,
+                                      maxLength: 400,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'المدرّسون (أسماء مفصولة بفواصل، واحد على الأقل قبل النشر)')),
+                                  AcademySelectField<String>(
+                                      label: 'نمط تقديم البرنامج',
+                                      icon: Icons.school_outlined,
+                                      value: deliveryMode,
+                                      options: AcademyProgram.deliveryModes,
+                                      onChanged: (value) => update(() =>
+                                          deliveryMode =
+                                              value ?? 'self_paced')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: startCtl,
+                                      decoration: InputDecoration(
+                                          labelText:
+                                              'تاريخ البداية YYYY-MM-DD (اختياري)',
+                                          suffixIcon: IconButton(
+                                              icon: const Icon(Icons
+                                                  .calendar_today_outlined),
+                                              tooltip: 'اختيار تاريخ البداية',
+                                              onPressed: () async {
+                                                final picked =
+                                                    await showDatePicker(
+                                                        context: dialogCtx,
+                                                        initialDate:
+                                                            DateTime.tryParse(
+                                                                    startCtl
+                                                                        .text) ??
+                                                                DateTime.now(),
+                                                        firstDate:
+                                                            DateTime(1900),
+                                                        lastDate: DateTime(
+                                                            2200, 12, 31));
+                                                if (picked != null) {
+                                                  startCtl.text =
+                                                      '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+                                                }
+                                              }))),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: endCtl,
+                                      decoration: InputDecoration(
+                                          labelText:
+                                              'تاريخ النهاية YYYY-MM-DD (اختياري)',
+                                          suffixIcon: IconButton(
+                                              icon: const Icon(Icons
+                                                  .calendar_today_outlined),
+                                              tooltip: 'اختيار تاريخ النهاية',
+                                              onPressed: () async {
+                                                final picked =
+                                                    await showDatePicker(
+                                                        context: dialogCtx,
+                                                        initialDate: DateTime
+                                                                .tryParse(endCtl
+                                                                    .text) ??
+                                                            DateTime.now(),
+                                                        firstDate:
+                                                            DateTime(1900),
+                                                        lastDate: DateTime(
+                                                            2200, 12, 31));
+                                                if (picked != null) {
+                                                  endCtl.text =
+                                                      '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+                                                }
+                                              }))),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: deadlineCtl,
+                                      decoration: InputDecoration(
+                                          labelText:
+                                              'آخر موعد للالتحاق YYYY-MM-DD (اختياري، حتى نهاية البرنامج)',
+                                          suffixIcon: IconButton(
+                                              icon: const Icon(Icons
+                                                  .calendar_today_outlined),
+                                              tooltip:
+                                                  'اختيار آخر موعد للالتحاق',
+                                              onPressed: () async {
+                                                final picked =
+                                                    await showDatePicker(
+                                                        context: dialogCtx,
+                                                        initialDate:
+                                                            DateTime.tryParse(
+                                                                    deadlineCtl
+                                                                        .text) ??
+                                                                DateTime.now(),
+                                                        firstDate:
+                                                            DateTime(1900),
+                                                        lastDate: DateTime(
+                                                            2200, 12, 31));
+                                                if (picked != null) {
+                                                  deadlineCtl.text =
+                                                      '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+                                                }
+                                              }))),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: capacityCtl,
+                                      keyboardType: TextInputType.number,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'السعة المخططة للمقاعد (اختياري، دون تسجيل طلاب فعلي)')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: percentCtl,
+                                      keyboardType: TextInputType.number,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'نسبة الإتمام المطلوبة 1–100 (مطلوبة قبل النشر)')),
+                                  TextField(
+                                      controller: certCtl,
+                                      maxLength:
+                                          AcademyProgram.maxCertificateLength,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'عنوان الشهادة (اختياري، لا يصدر شهادة رسمية)')),
+                                ],
+                                if (type == 'field')
+                                  TextField(
+                                      controller: ownerCtl,
+                                      maxLength: AcademyDomains.maxOwner,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'المالك العلمي (مطلوب قبل النشر)')),
+                                if (type == 'course' || type == 'unit')
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
+                                      controller: resourcesCtl,
+                                      maxLines: 4,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'الموارد: سطر لكل مورد بصيغة العنوان | المرجع')),
+                                if (type == 'week') ...[
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: weekHoursCtl,
+                                      keyboardType: TextInputType.number,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'الهدف الزمني بالساعات 0–100 (اختياري)')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: weekPointsCtl,
+                                      keyboardType: TextInputType.number,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'نقاط التحصيل 0–1000 (اختياري)')),
+                                ],
+                                if (type == 'unit') ...[
+                                  TextField(
+                                      controller: finalCtl,
+                                      maxLength:
+                                          AcademyUnits.maxAssessmentLength,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'اسم الاختبار الختامي (اختياري)')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: unitPercentCtl,
+                                      keyboardType: TextInputType.number,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'نسبة إكمال الوحدة 1–100 (اختياري)')),
+                                ],
+                                if (type == 'track')
+                                  TextField(
+                                      controller: entryCtl,
+                                      maxLines: 3,
+                                      maxLength: AcademyTrack.maxEntryLength,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'متطلبات الدخول للمسار (مطلوبة قبل النشر)')),
+                                TextField(
+                                    controller: tagsCtl,
+                                    maxLength: 200,
+                                    decoration: const InputDecoration(
+                                        labelText:
+                                            'وسوم التصنيف المتقاطع (مفصولة بفواصل)')),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.long)
+                                    ],
+                                    controller: description,
+                                    maxLines: 2,
+                                    decoration: const InputDecoration(
+                                        labelText: 'الوصف / هدف الوحدة')),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.long)
+                                    ],
+                                    controller: outcome,
+                                    maxLines: 2,
+                                    decoration: InputDecoration(
+                                        labelText: type == 'skill'
+                                            ? 'معيار إتقان المهارة'
+                                            : 'مخرجات التعلم')),
+                                if (type == 'lesson' || type == 'skill')
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
+                                      controller: body,
+                                      maxLines: 5,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'المحتوى التعليمي / أدلة الإنجاز')),
+                                if (type == 'lesson') ...[
+                                  TextField(
+                                      controller: teacherCtl,
+                                      maxLines: 3,
+                                      maxLength:
+                                          AcademyLessons.maxTeacherInstructions,
+                                      decoration: const InputDecoration(
+                                          labelText: 'تعليمات المعلم')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: masteryCtl,
+                                      keyboardType: TextInputType.number,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'علامة الإتقان 1–100 (مطلوبة قبل النشر)')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
+                                      controller: activitiesCtl,
+                                      maxLines: 3,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'الأنشطة: نشاط في كل سطر (حتى 10)')),
+                                  TextField(
+                                      controller: assessmentCtl,
+                                      maxLength:
+                                          AcademyLessons.maxAssessmentRef,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'معرّف التقييم المرتبط (اختياري)')),
+                                  TextField(
+                                      controller: videoCtl,
+                                      maxLength: AcademyLessons.maxVideoUrl,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'رابط فيديو الدرس https (اختياري)')),
+                                ],
+                                if (AcademyLessons.metaTypes.contains(type))
+                                  TextField(
+                                      controller: authorCtl,
+                                      maxLength: AcademyLessons.maxAuthor,
+                                      decoration: const InputDecoration(
+                                          labelText: 'المؤلف (اختياري)')),
+                                if (AcademyLessons.metaTypes.contains(type))
+                                  AcademySelectField<String>(
+                                      label: 'المستوى',
+                                      icon: Icons.stairs_outlined,
+                                      value: AcademyLessons.levelLabels
+                                              .containsKey(levelValue)
+                                          ? levelValue
+                                          : '',
+                                      options: AcademyLessons.levelLabels,
+                                      onChanged: (v) =>
+                                          update(() => levelValue = v ?? '')),
+                                if (type == 'skill') ...[
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
+                                      controller: stepsCtl,
+                                      maxLines: 4,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'أدلة التطبيق: خطوة في كل سطر (حتى 10)')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
+                                      controller: levelsCtl,
+                                      maxLines: 4,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'مستويات الإتقان: عنوان | نسبة في كل سطر، والأخير 100')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
+                                      controller: projectsCtl,
+                                      maxLines: 3,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'المشاريع المرتبطة: معرّف | عنوان في كل سطر (حتى 10)')),
+                                ],
+                                if (type == 'lesson')
+                                  AcademySelectField<String>(
+                                      label: 'المهارة المرتبطة',
+                                      icon: Icons.psychology_outlined,
+                                      value: (linkedSkill.isEmpty ||
+                                              nodes.any((n) =>
+                                                  n['id'] == linkedSkill &&
+                                                  n['type'] == 'skill'))
+                                          ? linkedSkill
+                                          : '',
+                                      options: {
+                                        '': 'بلا مهارة مرتبطة',
+                                        for (final skill in nodes.where((n) =>
+                                            n['type'] == 'skill' &&
+                                            n['archived'] != true))
+                                          skill['id'].toString():
+                                              skill['title'].toString()
+                                      },
+                                      onChanged: (v) =>
+                                          update(() => linkedSkill = v ?? '')),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.long)
+                                    ],
+                                    controller: source,
+                                    maxLines: 2,
+                                    decoration: const InputDecoration(
+                                        labelText:
+                                            'مرجع المصدر أو ترخيص المحتوى')),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: duration,
+                                    keyboardType: TextInputType.number,
+                                    decoration: const InputDecoration(
+                                        labelText:
+                                            'الوقت المتوقع بالثواني (1–86400)')),
+                                if (fieldError != null)
+                                  Padding(
+                                      padding: const EdgeInsets.only(top: 8),
+                                      child: Text(fieldError!,
+                                          style: TextStyle(
+                                              color: Theme.of(dialogCtx)
+                                                  .colorScheme
+                                                  .error))),
+                              ]))),
+                      actions: [
+                        TextButton(
+                            onPressed: () => Navigator.pop(dialogCtx),
+                            child: const Text('إلغاء')),
+                        FilledButton(
+                            onPressed: () {
+                              final seconds =
+                                  int.tryParse(duration.text.trim());
+                              if (seconds == null ||
+                                  seconds < 1 ||
+                                  seconds > 86400 ||
+                                  title.text.trim().isEmpty) {
+                                update(() => fieldError =
+                                    'أدخل عنواناً ومدة بالثواني (1–86400)');
+                                return;
+                              }
+                              if (type == 'program' &&
+                                  percentCtl.text.trim().isNotEmpty &&
+                                  AcademyProgram.completionPercent(int.tryParse(
+                                          percentCtl.text.trim())) ==
+                                      null) {
+                                update(() => fieldError =
+                                    'نسبة الإتمام المطلوبة يجب أن تكون عدداً صحيحاً من 1 إلى 100');
+                                return;
+                              }
+                              if (type == 'field') {
+                                final dup = AcademyDomains.createConflict(nodes,
+                                    title: title.text,
+                                    parentId: parentId,
+                                    exceptId: item?['id']?.toString());
+                                if (dup != null) {
+                                  update(() => fieldError =
+                                      'يوجد مجال بالاسم نفسه تحت الأب نفسه: "${dup['title']}"');
+                                  return;
                                 }
-                              : const <String, dynamic>{};
-                          final metaFields =
-                              AcademyLessons.metaTypes.contains(type)
+                              }
+                              final now = DateTime.now();
+                              final edited = item == null
+                                  ? AcademyCurriculum.create(
+                                      id:
+                                          'academy_${now.microsecondsSinceEpoch}_$tab',
+                                      type: type,
+                                      title: title.text,
+                                      parentId: parentId,
+                                      description: description.text,
+                                      outcome: outcome.text,
+                                      body: body.text,
+                                      sourceRef: source.text,
+                                      durationMinutes:
+                                          AcademyDuration.legacyMinutes(
+                                              seconds),
+                                      durationSeconds: seconds,
+                                      now: now)
+                                  : <String, dynamic>{
+                                      ...item,
+                                      'title': title.text.trim(),
+                                      'parentId': parentId,
+                                      'description': description.text.trim(),
+                                      'outcome': outcome.text.trim(),
+                                      'body': body.text.trim(),
+                                      'sourceRef': source.text.trim(),
+                                      'durationMinutes':
+                                          AcademyDuration.legacyMinutes(
+                                              seconds),
+                                      'durationSeconds': seconds,
+                                      'updatedAt': now.toUtc().toIso8601String()
+                                    };
+                              final candidate = item == null
+                                  ? edited
+                                  : CurriculumRevisions.edit(item, edited);
+                              final translations =
+                                  AcademyTranslations.withEnglish(
+                                      item?['translations'], titleEn.text);
+                              final tags = AcademyTree.cleanTags(
+                                  tagsCtl.text.split(RegExp(r'[,،]')));
+                              final entry = type == 'track'
+                                  ? entryCtl.text.trim()
+                                  : candidate['entryRequirements'];
+                              final resourceFields =
+                                  (type == 'course' || type == 'unit')
+                                      ? <String, dynamic>{
+                                          'resources': AcademyResources.parse(
+                                              resourcesCtl.text),
+                                        }
+                                      : const <String, dynamic>{};
+                              final metaFields =
+                                  AcademyLessons.metaTypes.contains(type)
+                                      ? <String, dynamic>{
+                                          'author': authorCtl.text.trim(),
+                                          'level': levelValue,
+                                          if (type == 'lesson')
+                                            'linkedSkillId': linkedSkill.isEmpty
+                                                ? null
+                                                : linkedSkill,
+                                        }
+                                      : const <String, dynamic>{};
+                              final skillFields = type == 'skill'
                                   ? <String, dynamic>{
-                                      'author': authorCtl.text.trim(),
-                                      'level': levelValue,
-                                      if (type == 'lesson')
-                                        'linkedSkillId': linkedSkill.isEmpty
-                                            ? null
-                                            : linkedSkill,
+                                      'applicationSteps': [
+                                        for (final l
+                                            in stepsCtl.text.split('\n'))
+                                          if (l.trim().isNotEmpty) l.trim()
+                                      ],
+                                      'masteryLevels':
+                                          AcademySkills.sortLevelRows(
+                                              AcademySkills.parseLevelLines(
+                                                  levelsCtl.text)),
+                                      'linkedProjects':
+                                          AcademySkills.parseProjectLines(
+                                              projectsCtl.text),
                                     }
                                   : const <String, dynamic>{};
-                          final skillFields = type == 'skill'
-                              ? <String, dynamic>{
-                                  'applicationSteps': [
-                                    for (final l in stepsCtl.text.split('\n'))
-                                      if (l.trim().isNotEmpty) l.trim()
-                                  ],
-                                  'masteryLevels': AcademySkills.sortLevelRows(
-                                      AcademySkills.parseLevelLines(
-                                          levelsCtl.text)),
-                                  'linkedProjects':
-                                      AcademySkills.parseProjectLines(
-                                          projectsCtl.text),
-                                }
-                              : const <String, dynamic>{};
-                          final lessonFields = type == 'lesson'
-                              ? <String, dynamic>{
-                                  'teacherInstructions': teacherCtl.text.trim(),
-                                  'masteryPercent':
-                                      int.tryParse(masteryCtl.text.trim()),
-                                  'activities': [
-                                    for (final l
-                                        in activitiesCtl.text.split('\n'))
-                                      if (l.trim().isNotEmpty) l.trim()
-                                  ],
-                                  'linkedAssessmentId':
-                                      assessmentCtl.text.trim(),
-                                  'videoUrl': videoCtl.text.trim().isEmpty
-                                      ? null
-                                      : videoCtl.text.trim(),
-                                }
-                              : const <String, dynamic>{};
-                          final fieldFields = type == 'field'
-                              ? <String, dynamic>{
-                                  'scientificOwner':
-                                      AcademyDomains.cleanOwner(ownerCtl.text),
-                                }
-                              : const <String, dynamic>{};
-                          final weekFields = type == 'week'
-                              ? <String, dynamic>{
-                                  'targetHours':
-                                      int.tryParse(weekHoursCtl.text.trim()),
-                                  'achievementPoints':
-                                      int.tryParse(weekPointsCtl.text.trim()),
-                                }
-                              : const <String, dynamic>{};
-                          final unitFields = type == 'unit'
-                              ? <String, dynamic>{
-                                  'finalAssessment': finalCtl.text.trim(),
-                                  'completionPercent':
-                                      int.tryParse(unitPercentCtl.text.trim()),
-                                }
-                              : const <String, dynamic>{};
-                          final programFields = type == 'program'
-                              ? <String, dynamic>{
-                                  'instructors':
-                                      AcademyProgram.cleanInstructors(
-                                          instructorsCtl.text
-                                              .split(RegExp(r'[,،]'))),
-                                  'startDate': startCtl.text.trim(),
-                                  'endDate': endCtl.text.trim(),
-                                  'deliveryMode': deliveryMode,
-                                  'enrollmentDeadline': deadlineCtl.text.trim(),
-                                  'seatCapacity': capacityCtl.text
-                                          .trim()
-                                          .isEmpty
-                                      ? null
-                                      : int.tryParse(capacityCtl.text.trim()) ??
-                                          0,
-                                  'completionPercent':
-                                      int.tryParse(percentCtl.text.trim()),
-                                  'certificateTitle': certCtl.text.trim(),
-                                }
-                              : const <String, dynamic>{};
-                          final ready = AcademyLessons.stampVersion(item, {
-                            ...candidate,
-                            'translations': translations,
-                            'tags': tags,
-                            'entryRequirements': entry,
-                            ...programFields,
-                            ...unitFields,
-                            ...weekFields,
-                            ...resourceFields,
-                            ...fieldFields,
-                            ...lessonFields,
-                            ...metaFields,
-                            ...skillFields
-                          });
-                          // Validate the actual form payload BEFORE closing the editor.
-                          // Previously only the unmodified candidate was preflighted.
-                          final proposed = [
-                            for (final n in nodes)
-                              if (n['id'] == ready['id']) ready else n,
-                            if (item == null) ready
-                          ];
-                          final issues =
-                              AcademyCurriculum.validateAll(proposed, links);
-                          if (issues.isNotEmpty) {
-                            update(() => fieldError = issues.first);
-                            return;
-                          }
-                          Navigator.pop(dialogCtx, ready);
-                        },
-                        child: const Text('حفظ')),
-                  ],
-                )),
+                              final lessonFields = type == 'lesson'
+                                  ? <String, dynamic>{
+                                      'teacherInstructions':
+                                          teacherCtl.text.trim(),
+                                      'masteryPercent':
+                                          int.tryParse(masteryCtl.text.trim()),
+                                      'activities': [
+                                        for (final l
+                                            in activitiesCtl.text.split('\n'))
+                                          if (l.trim().isNotEmpty) l.trim()
+                                      ],
+                                      'linkedAssessmentId':
+                                          assessmentCtl.text.trim(),
+                                      'videoUrl': videoCtl.text.trim().isEmpty
+                                          ? null
+                                          : videoCtl.text.trim(),
+                                    }
+                                  : const <String, dynamic>{};
+                              final fieldFields = type == 'field'
+                                  ? <String, dynamic>{
+                                      'scientificOwner':
+                                          AcademyDomains.cleanOwner(
+                                              ownerCtl.text),
+                                    }
+                                  : const <String, dynamic>{};
+                              final weekFields = type == 'week'
+                                  ? <String, dynamic>{
+                                      'targetHours': int.tryParse(
+                                          weekHoursCtl.text.trim()),
+                                      'achievementPoints': int.tryParse(
+                                          weekPointsCtl.text.trim()),
+                                    }
+                                  : const <String, dynamic>{};
+                              final unitFields = type == 'unit'
+                                  ? <String, dynamic>{
+                                      'finalAssessment': finalCtl.text.trim(),
+                                      'completionPercent': int.tryParse(
+                                          unitPercentCtl.text.trim()),
+                                    }
+                                  : const <String, dynamic>{};
+                              final programFields = type == 'program'
+                                  ? <String, dynamic>{
+                                      'instructors':
+                                          AcademyProgram.cleanInstructors(
+                                              instructorsCtl.text
+                                                  .split(RegExp(r'[,،]'))),
+                                      'startDate': startCtl.text.trim(),
+                                      'endDate': endCtl.text.trim(),
+                                      'deliveryMode': deliveryMode,
+                                      'enrollmentDeadline':
+                                          deadlineCtl.text.trim(),
+                                      'seatCapacity': capacityCtl.text
+                                              .trim()
+                                              .isEmpty
+                                          ? null
+                                          : int.tryParse(
+                                                  capacityCtl.text.trim()) ??
+                                              0,
+                                      'completionPercent':
+                                          int.tryParse(percentCtl.text.trim()),
+                                      'certificateTitle': certCtl.text.trim(),
+                                    }
+                                  : const <String, dynamic>{};
+                              final ready = AcademyLessons.stampVersion(item, {
+                                ...candidate,
+                                'translations': translations,
+                                'tags': tags,
+                                'entryRequirements': entry,
+                                ...programFields,
+                                ...unitFields,
+                                ...weekFields,
+                                ...resourceFields,
+                                ...fieldFields,
+                                ...lessonFields,
+                                ...metaFields,
+                                ...skillFields
+                              });
+                              // Validate the actual form payload BEFORE closing the editor.
+                              // Previously only the unmodified candidate was preflighted.
+                              final proposed = [
+                                for (final n in nodes)
+                                  if (n['id'] == ready['id']) ready else n,
+                                if (item == null) ready
+                              ];
+                              final issues = AcademyCurriculum.validateAll(
+                                  proposed, links);
+                              if (issues.isNotEmpty) {
+                                update(() => fieldError = issues.first);
+                                return;
+                              }
+                              Navigator.pop(dialogCtx, ready);
+                            },
+                            child: const Text('حفظ')),
+                      ],
+                    ))),
       );
       if (draft == null || !mounted) return;
       final next = [
@@ -3046,146 +3122,154 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
     try {
       await showDialog<void>(
           context: context,
-          builder: (dialogContext) => StatefulBuilder(
-              builder: (dialogContext, update) => AlertDialog(
-                    title: const Text('استيراد التخصصات — JSON / CSV / Excel'),
-                    content: SizedBox(
-                        width: 600,
-                        child: SingleChildScrollView(
-                            child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                                'الأعمدة الإلزامية للجدول: id وtitle وparentId. تحفظ التخصصات الجديدة كمسودات فقط.'),
-                            OutlinedButton.icon(
-                                onPressed: () async {
-                                  try {
-                                    final file = await FilePicker.platform
-                                        .pickFiles(
-                                            type: FileType.custom,
-                                            allowedExtensions: [
-                                              'json',
-                                              'csv',
-                                              'xlsx'
-                                            ],
-                                            withData: true);
-                                    if (file == null ||
-                                        !dialogContext.mounted) {
-                                      return;
-                                    }
-                                    final picked = file.files.single;
-                                    final bytes = picked.bytes;
-                                    if (bytes == null) {
-                                      throw StateError(
-                                          'لم تتوفر بيانات الملف للمعاينة');
-                                    }
-                                    final normalized =
-                                        AcademySpecializationImportFormats
-                                            .normalize(picked.name, bytes);
-                                    update(() {
-                                      controller.text = normalized;
-                                      sourceName = picked.name;
-                                      preview = null;
-                                      expectedNodes = null;
-                                    });
-                                  } catch (error) {
-                                    _notice('تعذر قراءة الملف: $error');
-                                  }
-                                },
-                                icon: const Icon(Icons.attach_file),
-                                label: const Text(
-                                    'اختيار ملف JSON أو CSV أو XLSX')),
-                            if (sourceName != null) Text('المصدر: $sourceName'),
-                            TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.long)
+          builder: (dialogContext) => DiscardChangesGuard(
+              controllers: [controller],
+              child: StatefulBuilder(
+                  builder: (dialogContext, update) => AlertDialog(
+                        title:
+                            const Text('استيراد التخصصات — JSON / CSV / Excel'),
+                        content: SizedBox(
+                            width: 600,
+                            child: SingleChildScrollView(
+                                child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                    'الأعمدة الإلزامية للجدول: id وtitle وparentId. تحفظ التخصصات الجديدة كمسودات فقط.'),
+                                OutlinedButton.icon(
+                                    onPressed: () async {
+                                      try {
+                                        final file = await FilePicker.platform
+                                            .pickFiles(
+                                                type: FileType.custom,
+                                                allowedExtensions: [
+                                                  'json',
+                                                  'csv',
+                                                  'xlsx'
+                                                ],
+                                                withData: true);
+                                        if (file == null ||
+                                            !dialogContext.mounted) {
+                                          return;
+                                        }
+                                        final picked = file.files.single;
+                                        final bytes = picked.bytes;
+                                        if (bytes == null) {
+                                          throw StateError(
+                                              'لم تتوفر بيانات الملف للمعاينة');
+                                        }
+                                        final normalized =
+                                            AcademySpecializationImportFormats
+                                                .normalize(picked.name, bytes);
+                                        update(() {
+                                          controller.text = normalized;
+                                          sourceName = picked.name;
+                                          preview = null;
+                                          expectedNodes = null;
+                                        });
+                                      } catch (error) {
+                                        _notice('تعذر قراءة الملف: $error');
+                                      }
+                                    },
+                                    icon: const Icon(Icons.attach_file),
+                                    label: const Text(
+                                        'اختيار ملف JSON أو CSV أو XLSX')),
+                                if (sourceName != null)
+                                  Text('المصدر: $sourceName'),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.long)
+                                    ],
+                                    controller: controller,
+                                    maxLines: 8,
+                                    onChanged: (_) => update(() {
+                                          preview = null;
+                                          expectedNodes = null;
+                                        }),
+                                    decoration: const InputDecoration(
+                                        labelText:
+                                            'البيانات الموحدة قبل المعاينة',
+                                        border: OutlineInputBorder())),
+                                if (preview != null) ...[
+                                  const SizedBox(height: 10),
+                                  Text(
+                                      'مقبول: ${(preview!['accepted'] as List).length} • مرفوض: ${(preview!['rejected'] as List).length} • مشكلات: ${(preview!['issues'] as List).length}'),
+                                  for (final row
+                                      in (preview!['accepted'] as List).take(5))
+                                    Text('✓ ${row['id']} — ${row['title']}'),
+                                  for (final row
+                                      in (preview!['rejected'] as List).take(5))
+                                    Text(
+                                        '✗ ${row['reason']} (${row['index'] ?? '—'})'),
+                                  for (final issue
+                                      in (preview!['issues'] as List).take(5))
+                                    Text('! $issue'),
+                                  const Text(
+                                      'المعاينة بلا كتابة. يتوقف الاستيراد بالكامل إن وجدت أي مشكلة.'),
                                 ],
-                                controller: controller,
-                                maxLines: 8,
-                                onChanged: (_) => update(() {
-                                      preview = null;
-                                      expectedNodes = null;
-                                    }),
-                                decoration: const InputDecoration(
-                                    labelText: 'البيانات الموحدة قبل المعاينة',
-                                    border: OutlineInputBorder())),
-                            if (preview != null) ...[
-                              const SizedBox(height: 10),
-                              Text(
-                                  'مقبول: ${(preview!['accepted'] as List).length} • مرفوض: ${(preview!['rejected'] as List).length} • مشكلات: ${(preview!['issues'] as List).length}'),
-                              for (final row
-                                  in (preview!['accepted'] as List).take(5))
-                                Text('✓ ${row['id']} — ${row['title']}'),
-                              for (final row
-                                  in (preview!['rejected'] as List).take(5))
-                                Text(
-                                    '✗ ${row['reason']} (${row['index'] ?? '—'})'),
-                              for (final issue
-                                  in (preview!['issues'] as List).take(5))
-                                Text('! $issue'),
-                              const Text(
-                                  'المعاينة بلا كتابة. يتوقف الاستيراد بالكامل إن وجدت أي مشكلة.'),
-                            ],
-                          ],
-                        ))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(dialogContext),
-                          child: const Text('إلغاء')),
-                      OutlinedButton(
-                          onPressed: () {
-                            try {
-                              final n = widget.store
-                                  .readRecords(AcademyCurriculum.nodesKey);
-                              final l = widget.store
-                                  .readRecords(AcademyCurriculum.linksKey);
-                              final plan =
-                                  AcademySpecializationImportService.prepare(
-                                      controller.text, n, l);
-                              update(() {
-                                preview = plan;
-                                expectedNodes = widget.store
-                                    .read(AcademyCurriculum.nodesKey);
-                                expectedLinks = widget.store
-                                    .read(AcademyCurriculum.linksKey);
-                                expectedRevisions =
-                                    widget.store.read(CurriculumRevisions.key);
-                              });
-                            } catch (error) {
-                              _notice('تعذرت المعاينة: $error');
-                            }
-                          },
-                          child: const Text('معاينة وتحليل التعارضات')),
-                      FilledButton(
-                          onPressed: preview?['ready'] == true
-                              ? () async {
-                                  try {
-                                    final count =
-                                        await AcademySpecializationImportService
-                                            .commit(
-                                                widget.store, controller.text,
-                                                canEdit: widget.canEdit,
-                                                expectedNodesRaw: expectedNodes,
-                                                expectedLinksRaw: expectedLinks,
-                                                expectedRevisionsRaw:
-                                                    expectedRevisions);
-                                    if (!mounted || !dialogContext.mounted) {
-                                      return;
-                                    }
-                                    Navigator.pop(dialogContext);
-                                    setState(_load);
-                                    _notice(
-                                        'استُورد $count تخصصًا كمسودات محلية مع إصدار سابق قابل للاستعادة.');
-                                  } catch (error) {
-                                    _notice('لم يتم الاستيراد: $error');
-                                  }
+                              ],
+                            ))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(dialogContext),
+                              child: const Text('إلغاء')),
+                          OutlinedButton(
+                              onPressed: () {
+                                try {
+                                  final n = widget.store
+                                      .readRecords(AcademyCurriculum.nodesKey);
+                                  final l = widget.store
+                                      .readRecords(AcademyCurriculum.linksKey);
+                                  final plan =
+                                      AcademySpecializationImportService
+                                          .prepare(controller.text, n, l);
+                                  update(() {
+                                    preview = plan;
+                                    expectedNodes = widget.store
+                                        .read(AcademyCurriculum.nodesKey);
+                                    expectedLinks = widget.store
+                                        .read(AcademyCurriculum.linksKey);
+                                    expectedRevisions = widget.store
+                                        .read(CurriculumRevisions.key);
+                                  });
+                                } catch (error) {
+                                  _notice('تعذرت المعاينة: $error');
                                 }
-                              : null,
-                          child: const Text('تأكيد الحفظ بعد المعاينة')),
-                    ],
-                  )));
+                              },
+                              child: const Text('معاينة وتحليل التعارضات')),
+                          FilledButton(
+                              onPressed: preview?['ready'] == true
+                                  ? () async {
+                                      try {
+                                        final count =
+                                            await AcademySpecializationImportService
+                                                .commit(widget.store,
+                                                    controller.text,
+                                                    canEdit: widget.canEdit,
+                                                    expectedNodesRaw:
+                                                        expectedNodes,
+                                                    expectedLinksRaw:
+                                                        expectedLinks,
+                                                    expectedRevisionsRaw:
+                                                        expectedRevisions);
+                                        if (!mounted ||
+                                            !dialogContext.mounted) {
+                                          return;
+                                        }
+                                        Navigator.pop(dialogContext);
+                                        setState(_load);
+                                        _notice(
+                                            'استُورد $count تخصصًا كمسودات محلية مع إصدار سابق قابل للاستعادة.');
+                                      } catch (error) {
+                                        _notice('لم يتم الاستيراد: $error');
+                                      }
+                                    }
+                                  : null,
+                              child: const Text('تأكيد الحفظ بعد المعاينة')),
+                        ],
+                      ))));
     } finally {
       controller.dispose();
     }

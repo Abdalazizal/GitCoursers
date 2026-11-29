@@ -273,6 +273,7 @@ class _CurriculumWorkspaceSyncScreenState
             Padding(
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 child: DropdownButtonFormField<String>(
+                    isExpanded: true,
                     key: ValueKey(key),
                     initialValue: _decisions[key],
                     decoration: InputDecoration(
@@ -297,6 +298,7 @@ class _CurriculumWorkspaceSyncScreenState
           Text('إصدارات النسخ السحابية الخاصة',
               style: Theme.of(context).textTheme.titleMedium),
           DropdownButtonFormField<int>(
+              isExpanded: true,
               initialValue: _restoreVersion,
               items: [
                 for (final n in _history)

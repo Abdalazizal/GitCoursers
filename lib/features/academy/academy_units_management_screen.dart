@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -215,7 +216,9 @@ class _AcademyUnitsManagementScreenState
     try {
       final result = await showSettledDialog<Map<String, dynamic>>(
           context: context,
-          builder: (context) => AlertDialog(
+          builder: (context) => DiscardChangesGuard(
+              controllers: [id, title, outcome, seconds],
+              child: AlertDialog(
                 title: Text(edit
                     ? 'تعديل الوحدة'
                     : duplicate
@@ -288,7 +291,7 @@ class _AcademyUnitsManagementScreenState
                       },
                       child: const Text('حفظ الوحدة')),
                 ],
-              ));
+              )));
       if (result == null || !mounted) return;
       if (_units.any((unit) =>
           unit['id'] == result['id'] &&
@@ -414,7 +417,9 @@ class _AcademyUnitsManagementScreenState
       try {
         final result = await showSettledDialog<String>(
             context: context,
-            builder: (context) => AlertDialog(
+            builder: (context) => DiscardChangesGuard(
+                controllers: [ctl],
+                child: AlertDialog(
                   title: const Text('سبب رفض خطة الوحدات'),
                   content: TextField(
                       controller: ctl,
@@ -431,7 +436,7 @@ class _AcademyUnitsManagementScreenState
                             Navigator.pop(context, ctl.text.trim()),
                         child: const Text('تأكيد الرفض'))
                   ],
-                ));
+                )));
         if (result == null || result.length < 5 || !mounted) return;
         reason = result;
       } finally {

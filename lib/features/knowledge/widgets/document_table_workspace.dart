@@ -238,6 +238,7 @@ class _TableState extends State<DocumentTableWorkspace> {
                         if (v != null) setState(() => column = v);
                       }),
                   DropdownButtonFormField<String>(
+                      isExpanded: true,
                       key: ValueKey('alignment:$column:${t.alignment[column]}'),
                       initialValue: t.alignment[column],
                       decoration:

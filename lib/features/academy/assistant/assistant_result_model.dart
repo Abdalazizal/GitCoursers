@@ -1,7 +1,15 @@
 class AssistantResultModel {
   const AssistantResultModel(
-      this.answer, this.sources, this.quota, this.citationReview, this.local);
+      this.answer, this.sources, this.quota, this.citationReview, this.local,
+      {this.mode = 'ask', this.extract = const [], this.prompts = const []});
   final String? answer;
+
+  /// 'ask', 'summarize' or 'practice' (V6.207).
+  final String mode;
+
+  /// Local mode only: first sentence of each passage (summary) or fixed
+  /// review prompts from section titles (practice). Never generated text.
+  final List<String> extract, prompts;
   final List<Map<String, dynamic>> sources;
   final Map<String, dynamic> quota, citationReview;
   final bool local;
@@ -27,6 +35,19 @@ class AssistantResultModel {
       }
       sources.add(Map<String, dynamic>.from(raw));
     }
+    List<String> lines(Object? raw) {
+      if (raw == null) return const [];
+      if (raw is! List || raw.any((e) => e is! String)) {
+        throw const FormatException('Invalid assistant lines');
+      }
+      return List.unmodifiable(raw.cast<String>());
+    }
+
+    final mode = m['mode'] ?? 'ask';
+    if (mode is! String ||
+        !const ['ask', 'summarize', 'practice'].contains(mode)) {
+      throw const FormatException('Invalid assistant mode');
+    }
     return AssistantResultModel(
         local ? null : m['answer'] as String,
         List.unmodifiable(sources),
@@ -34,6 +55,9 @@ class AssistantResultModel {
         m['citationReview'] is Map
             ? Map<String, dynamic>.from(m['citationReview'] as Map)
             : {},
-        local);
+        local,
+        mode: mode,
+        extract: lines(m['extract']),
+        prompts: lines(m['prompts']));
   }
 }

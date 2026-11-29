@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -232,7 +233,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
     try {
       id = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('نسخ درس إلى مسودة جديدة'),
                   content: Column(mainAxisSize: MainAxisSize.min, children: [
                     const Text(
@@ -254,7 +257,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                         onPressed: () =>
                             Navigator.pop(ctx, controller.text.trim()),
                         child: const Text('إنشاء مسودة'))
-                  ]));
+                  ])));
     } finally {
       controller.dispose();
     }
@@ -460,7 +463,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       try {
         why = await showSettledDialog<String>(
             context: context,
-            builder: (ctx) => AlertDialog(
+            builder: (ctx) => DiscardChangesGuard(
+                controllers: [reason],
+                child: AlertDialog(
                     title: const Text('سبب استعادة النسخة'),
                     content: TextField(
                         controller: reason,
@@ -476,7 +481,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                           onPressed: () =>
                               Navigator.pop(ctx, reason.text.trim()),
                           child: const Text('استعادة كمسودة'))
-                    ]));
+                    ])));
       } finally {
         reason.dispose();
       }
@@ -516,156 +521,171 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       try {
         await showSettledDialog<void>(
             context: context,
-            builder: (ctx) => StatefulBuilder(
-                builder: (ctx, refresh) => AlertDialog(
-                      title: Text('إتاحة الدرس: ${lesson['title']}'),
-                      content: SizedBox(
-                          width: 610,
-                          child: SingleChildScrollView(
-                              child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                Text(
-                                    'السياسة الحالية: ${current['mode']} • المراجعة ${data['gateRevision']}'),
-                                const Text(
-                                    'سياسة الوحدة لها الأولوية؛ فتح درس لا يفتح وحدة مخفية.'),
-                                DropdownButtonFormField<String>(
-                                    initialValue: mode,
-                                    decoration: const InputDecoration(
-                                        labelText: 'حالة إتاحة الدرس'),
-                                    items: const [
-                                      DropdownMenuItem(
-                                          value: 'open', child: Text('مفتوح')),
-                                      DropdownMenuItem(
-                                          value: 'hidden', child: Text('مخفي')),
-                                      DropdownMenuItem(
-                                          value: 'scheduled',
-                                          child: Text('مجدول'))
+            builder: (ctx) => DiscardChangesGuard(
+                controllers: [start, end, reason],
+                child: StatefulBuilder(
+                    builder: (ctx, refresh) => AlertDialog(
+                          title: Text('إتاحة الدرس: ${lesson['title']}'),
+                          content: SizedBox(
+                              width: 610,
+                              child: SingleChildScrollView(
+                                  child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                    Text(
+                                        'السياسة الحالية: ${current['mode']} • المراجعة ${data['gateRevision']}'),
+                                    const Text(
+                                        'سياسة الوحدة لها الأولوية؛ فتح درس لا يفتح وحدة مخفية.'),
+                                    DropdownButtonFormField<String>(
+                                        isExpanded: true,
+                                        initialValue: mode,
+                                        decoration: const InputDecoration(
+                                            labelText: 'حالة إتاحة الدرس'),
+                                        items: const [
+                                          DropdownMenuItem(
+                                              value: 'open',
+                                              child: Text('مفتوح')),
+                                          DropdownMenuItem(
+                                              value: 'hidden',
+                                              child: Text('مخفي')),
+                                          DropdownMenuItem(
+                                              value: 'scheduled',
+                                              child: Text('مجدول'))
+                                        ],
+                                        onChanged: (v) {
+                                          if (v != null) {
+                                            refresh(() => mode = v);
+                                          }
+                                        }),
+                                    if (mode == 'scheduled') ...[
+                                      TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                          controller: start,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'تاريخ البداية UTC (YYYY-MM-DD)')),
+                                      TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                          controller: end,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'تاريخ النهاية UTC (غير شامل)')),
                                     ],
-                                    onChanged: (v) {
-                                      if (v != null) refresh(() => mode = v);
-                                    }),
-                                if (mode == 'scheduled') ...[
-                                  TextField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
-                                      controller: start,
-                                      decoration: const InputDecoration(
-                                          labelText:
-                                              'تاريخ البداية UTC (YYYY-MM-DD)')),
-                                  TextField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
-                                      controller: end,
-                                      decoration: const InputDecoration(
-                                          labelText:
-                                              'تاريخ النهاية UTC (غير شامل)')),
-                                ],
-                                TextField(
-                                    controller: reason,
-                                    maxLength: 400,
-                                    maxLines: 2,
-                                    decoration: const InputDecoration(
-                                        labelText: 'سبب طلب التغيير')),
-                                const Divider(),
-                                const Text('طلبات المراجعة'),
-                                for (final item in requests)
-                                  ListTile(
-                                      dense: true,
-                                      title: Text(
-                                          '${item['mode']} • ${item['status']}'),
-                                      subtitle: Text('${item['reason']}'),
-                                      trailing: item['status'] == 'submitted'
-                                          ? PopupMenuButton<String>(
-                                              onSelected: (decision) async {
-                                                try {
-                                                  await _call('gateDecide', {
-                                                    'lessonId': lesson['id'],
-                                                    'requestId':
-                                                        item['requestId'],
-                                                    'decision': decision,
-                                                    'expectedRevision':
-                                                        item['revision'],
-                                                    if (decision == 'reject')
-                                                      'decisionReason':
-                                                          'تحتاج سياسة الإتاحة إلى مراجعة أوسع'
-                                                  });
-                                                  if (ctx.mounted) {
-                                                    Navigator.pop(ctx);
-                                                  }
-                                                  if (mounted) await _load();
-                                                } catch (e) {
-                                                  if (mounted) {
-                                                    setState(() => _error =
-                                                        'تعذر تنفيذ قرار الإتاحة: $e');
-                                                  }
-                                                }
-                                              },
-                                              itemBuilder: (_) => [
-                                                    if (_role == 'admin' &&
-                                                        item['requestedByUid'] !=
+                                    TextField(
+                                        controller: reason,
+                                        maxLength: 400,
+                                        maxLines: 2,
+                                        decoration: const InputDecoration(
+                                            labelText: 'سبب طلب التغيير')),
+                                    const Divider(),
+                                    const Text('طلبات المراجعة'),
+                                    for (final item in requests)
+                                      ListTile(
+                                          dense: true,
+                                          title: Text(
+                                              '${item['mode']} • ${item['status']}'),
+                                          subtitle: Text('${item['reason']}'),
+                                          trailing: item['status'] ==
+                                                  'submitted'
+                                              ? PopupMenuButton<String>(
+                                                  onSelected: (decision) async {
+                                                    try {
+                                                      await _call(
+                                                          'gateDecide', {
+                                                        'lessonId':
+                                                            lesson['id'],
+                                                        'requestId':
+                                                            item['requestId'],
+                                                        'decision': decision,
+                                                        'expectedRevision':
+                                                            item['revision'],
+                                                        if (decision ==
+                                                            'reject')
+                                                          'decisionReason':
+                                                              'تحتاج سياسة الإتاحة إلى مراجعة أوسع'
+                                                      });
+                                                      if (ctx.mounted) {
+                                                        Navigator.pop(ctx);
+                                                      }
+                                                      if (mounted) {
+                                                        await _load();
+                                                      }
+                                                    } catch (e) {
+                                                      if (mounted) {
+                                                        setState(() => _error =
+                                                            'تعذر تنفيذ قرار الإتاحة: $e');
+                                                      }
+                                                    }
+                                                  },
+                                                  itemBuilder: (_) => [
+                                                        if (_role == 'admin' &&
+                                                            item['requestedByUid'] !=
+                                                                _uid)
+                                                          const PopupMenuItem(
+                                                              value: 'approve',
+                                                              child: Text(
+                                                                  'اعتماد')),
+                                                        if (_role == 'admin' &&
+                                                            item['requestedByUid'] !=
+                                                                _uid)
+                                                          const PopupMenuItem(
+                                                              value: 'reject',
+                                                              child: Text(
+                                                                  'رفض بسبب')),
+                                                        if (item[
+                                                                'requestedByUid'] ==
                                                             _uid)
-                                                      const PopupMenuItem(
-                                                          value: 'approve',
-                                                          child:
-                                                              Text('اعتماد')),
-                                                    if (_role == 'admin' &&
-                                                        item['requestedByUid'] !=
-                                                            _uid)
-                                                      const PopupMenuItem(
-                                                          value: 'reject',
-                                                          child:
-                                                              Text('رفض بسبب')),
-                                                    if (item[
-                                                            'requestedByUid'] ==
-                                                        _uid)
-                                                      const PopupMenuItem(
-                                                          value: 'cancel',
-                                                          child: Text(
-                                                              'إلغاء طلبي')),
-                                                  ])
-                                          : null),
-                              ]))),
-                      actions: [
-                        TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: const Text('إغلاق')),
-                        FilledButton(
-                            onPressed: () async {
-                              try {
-                                await _call('gatePropose', {
-                                  'lessonId': lesson['id'],
-                                  'mode': mode,
-                                  'startOn': mode == 'scheduled'
-                                      ? start.text.trim()
-                                      : '',
-                                  'endOn': mode == 'scheduled'
-                                      ? end.text.trim()
-                                      : '',
-                                  'reason': reason.text.trim(),
-                                  'expectedCourseRevision':
-                                      data['courseRevision'],
-                                  'expectedLessonRevision':
-                                      data['lessonRevision'],
-                                  'expectedGateRevision': data['gateRevision']
-                                });
-                                if (ctx.mounted) Navigator.pop(ctx);
-                                if (mounted) await _load();
-                              } catch (e) {
-                                if (mounted) {
-                                  setState(() =>
-                                      _error = 'تعذر تقديم سياسة الإتاحة: $e');
-                                }
-                              }
-                            },
-                            child: const Text('إرسال للمراجعة')),
-                      ],
-                    )));
+                                                          const PopupMenuItem(
+                                                              value: 'cancel',
+                                                              child: Text(
+                                                                  'إلغاء طلبي')),
+                                                      ])
+                                              : null),
+                                  ]))),
+                          actions: [
+                            TextButton(
+                                onPressed: () => Navigator.pop(ctx),
+                                child: const Text('إغلاق')),
+                            FilledButton(
+                                onPressed: () async {
+                                  try {
+                                    await _call('gatePropose', {
+                                      'lessonId': lesson['id'],
+                                      'mode': mode,
+                                      'startOn': mode == 'scheduled'
+                                          ? start.text.trim()
+                                          : '',
+                                      'endOn': mode == 'scheduled'
+                                          ? end.text.trim()
+                                          : '',
+                                      'reason': reason.text.trim(),
+                                      'expectedCourseRevision':
+                                          data['courseRevision'],
+                                      'expectedLessonRevision':
+                                          data['lessonRevision'],
+                                      'expectedGateRevision':
+                                          data['gateRevision']
+                                    });
+                                    if (ctx.mounted) Navigator.pop(ctx);
+                                    if (mounted) await _load();
+                                  } catch (e) {
+                                    if (mounted) {
+                                      setState(() => _error =
+                                          'تعذر تقديم سياسة الإتاحة: $e');
+                                    }
+                                  }
+                                },
+                                child: const Text('إرسال للمراجعة')),
+                          ],
+                        ))));
       } finally {
         start.dispose();
         end.dispose();
@@ -1036,7 +1056,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
     try {
       id = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('استكمال استيراد الدروس'),
                   content: TextField(
                       inputFormatters: [
@@ -1053,7 +1075,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                         onPressed: () =>
                             Navigator.pop(ctx, controller.text.trim()),
                         child: const Text('استكمال'))
-                  ]));
+                  ])));
     } finally {
       controller.dispose();
     }
@@ -1347,6 +1369,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                     SizedBox(
                         width: 195,
                         child: DropdownButtonFormField<String>(
+                            isExpanded: true,
                             initialValue: _selectedUnit,
                             decoration:
                                 const InputDecoration(labelText: 'الوحدة'),
@@ -1363,6 +1386,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                     SizedBox(
                         width: 195,
                         child: DropdownButtonFormField<String>(
+                            isExpanded: true,
                             initialValue: _status,
                             decoration:
                                 const InputDecoration(labelText: 'حالة الدرس'),
@@ -1744,6 +1768,7 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                                 decoration: const InputDecoration(
                                     labelText: 'وصف ومخرجات الدرس')),
                             DropdownButtonFormField<String>(
+                                isExpanded: true,
                                 initialValue: _unit,
                                 decoration:
                                     const InputDecoration(labelText: 'الوحدة'),
@@ -1817,6 +1842,7 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                                           Expanded(
                                               child: DropdownButtonFormField<
                                                       String>(
+                                                  isExpanded: true,
                                                   initialValue: _blocks[i].kind,
                                                   items: const [
                                                     DropdownMenuItem(

@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -105,99 +106,103 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                    title: Text('تتبع المتطلب · ${child['title']}'),
-                    content: SizedBox(
-                        width: 620,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              AcademySelectField<String>(
-                                  label: 'حالة تنفيذ المتطلب',
-                                  icon: Icons.assignment_turned_in_outlined,
-                                  value: state,
-                                  options: RequirementTracker.states,
-                                  onChanged: (value) => update(
-                                      () => state = value ?? 'not_started')),
-                              const SizedBox(height: 10),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.long)
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [note, check, result, environment, reviewer],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => AlertDialog(
+                        title: Text('تتبع المتطلب · ${child['title']}'),
+                        content: SizedBox(
+                            width: 620,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  AcademySelectField<String>(
+                                      label: 'حالة تنفيذ المتطلب',
+                                      icon: Icons.assignment_turned_in_outlined,
+                                      value: state,
+                                      options: RequirementTracker.states,
+                                      onChanged: (value) => update(() =>
+                                          state = value ?? 'not_started')),
+                                  const SizedBox(height: 10),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.long)
+                                      ],
+                                      controller: note,
+                                      minLines: 2,
+                                      maxLines: 5,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'التفاصيل، الأعطال، النواقص')),
+                                  const SizedBox(height: 10),
+                                  if (state == 'user_verified') ...[
+                                    const Text(
+                                        'هذا تأشير يدوي لا يثبت نجاح اختبارات Flutter ولا يغيّر قرار الاعتماد.'),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: check,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'أمر التحقق أو خطوة الاختبار *')),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: result,
+                                        decoration: const InputDecoration(
+                                            labelText: 'النتيجة والدليل *')),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: environment,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'بيئة التنفيذ والإصدار *')),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: reviewer,
+                                        decoration: const InputDecoration(
+                                            labelText: 'اسم المراجع *')),
                                   ],
-                                  controller: note,
-                                  minLines: 2,
-                                  maxLines: 5,
-                                  decoration: const InputDecoration(
-                                      labelText: 'التفاصيل، الأعطال، النواقص')),
-                              const SizedBox(height: 10),
-                              if (state == 'user_verified') ...[
-                                const Text(
-                                    'هذا تأشير يدوي لا يثبت نجاح اختبارات Flutter ولا يغيّر قرار الاعتماد.'),
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: check,
-                                    decoration: const InputDecoration(
-                                        labelText:
-                                            'أمر التحقق أو خطوة الاختبار *')),
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: result,
-                                    decoration: const InputDecoration(
-                                        labelText: 'النتيجة والدليل *')),
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: environment,
-                                    decoration: const InputDecoration(
-                                        labelText: 'بيئة التنفيذ والإصدار *')),
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: reviewer,
-                                    decoration: const InputDecoration(
-                                        labelText: 'اسم المراجع *')),
-                              ],
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            final row = <String, dynamic>{
-                              'id': child['id'],
-                              'status': state,
-                              'note': note.text,
-                              'check': check.text,
-                              'result': result.text,
-                              'environment': environment.text,
-                              'reviewer': reviewer.text
-                            };
-                            final issues =
-                                RequirementTracker.validate(row, allIds);
-                            if (issues.isNotEmpty) {
-                              ScaffoldMessenger.of(ctx).showSnackBar(
-                                  SnackBar(content: Text(issues.first)));
-                              return;
-                            }
-                            Navigator.pop(ctx, true);
-                          },
-                          child: const Text('حفظ المتابعة')),
-                    ],
-                  )));
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () {
+                                final row = <String, dynamic>{
+                                  'id': child['id'],
+                                  'status': state,
+                                  'note': note.text,
+                                  'check': check.text,
+                                  'result': result.text,
+                                  'environment': environment.text,
+                                  'reviewer': reviewer.text
+                                };
+                                final issues =
+                                    RequirementTracker.validate(row, allIds);
+                                if (issues.isNotEmpty) {
+                                  ScaffoldMessenger.of(ctx).showSnackBar(
+                                      SnackBar(content: Text(issues.first)));
+                                  return;
+                                }
+                                Navigator.pop(ctx, true);
+                              },
+                              child: const Text('حفظ المتابعة')),
+                        ],
+                      ))));
       if (accepted != true || !mounted) return;
       final row = <String, dynamic>{
         'id': child['id'],

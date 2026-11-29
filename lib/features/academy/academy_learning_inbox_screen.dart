@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -8,13 +9,25 @@ import 'inbox/learning_inbox_summary.dart';
 import 'inbox/learning_inbox_tile.dart';
 import 'widgets/academy_program_visual_identity.dart';
 
-class AcademyLearningInboxScreen extends StatefulWidget {
+class AcademyLearningInboxScreen extends StatelessWidget {
   const AcademyLearningInboxScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyLearningInboxScreen> createState() => _LearningInboxState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مركز الإشعارات',
+      builder: (_) => _AcademyLearningInboxScreenBody());
 }
 
-class _LearningInboxState extends State<AcademyLearningInboxScreen> {
+class _AcademyLearningInboxScreenBody extends StatefulWidget {
+  const _AcademyLearningInboxScreenBody();
+
+  @override
+  State<_AcademyLearningInboxScreenBody> createState() => _LearningInboxState();
+}
+
+class _LearningInboxState extends State<_AcademyLearningInboxScreenBody> {
   LearningInboxClient? _client;
   StreamSubscription<User?>? _auth;
   final _items = <LearningInboxItem>[];

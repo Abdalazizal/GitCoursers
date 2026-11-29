@@ -42,15 +42,18 @@ class _TimedTooltipState extends State<TimedTooltip> {
     if (mounted && !_visible) setState(() => _visible = true);
   }
 
+  // MergeSemantics folds the tooltip into the wrapped button's own node, so
+  // screen readers announce the button with its description (V6.207).
   @override
-  Widget build(BuildContext context) => MouseRegion(
-      onEnter: _enter,
-      onExit: _exit,
-      child: TooltipVisibility(
-          visible: _visible,
-          child: Tooltip(
-              message: widget.message,
-              waitDuration: widget.waitDuration,
-              showDuration: widget.visibleFor,
-              child: widget.child)));
+  Widget build(BuildContext context) => MergeSemantics(
+      child: MouseRegion(
+          onEnter: _enter,
+          onExit: _exit,
+          child: TooltipVisibility(
+              visible: _visible,
+              child: Tooltip(
+                  message: widget.message,
+                  waitDuration: widget.waitDuration,
+                  showDuration: widget.visibleFor,
+                  child: widget.child))));
 }

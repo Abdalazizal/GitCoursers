@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -6,13 +7,26 @@ import 'package:flutter/services.dart';
 import '../academy/assistant/assistant_cloud_client.dart';
 import 'foundation_report_design.dart';
 
-class FoundationCertificateKeyRingScreen extends StatefulWidget {
+class FoundationCertificateKeyRingScreen extends StatelessWidget {
   const FoundationCertificateKeyRingScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationCertificateKeyRingScreen> createState() => _KeyRingState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'إدارة مفاتيح توقيع الإفادات',
+      builder: (_) => _FoundationCertificateKeyRingScreenBody());
 }
 
-class _KeyRingState extends State<FoundationCertificateKeyRingScreen> {
+class _FoundationCertificateKeyRingScreenBody extends StatefulWidget {
+  const _FoundationCertificateKeyRingScreenBody();
+
+  @override
+  State<_FoundationCertificateKeyRingScreenBody> createState() =>
+      _KeyRingState();
+}
+
+class _KeyRingState extends State<_FoundationCertificateKeyRingScreenBody> {
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   final _institution = TextEditingController(),
       _key = TextEditingController(),

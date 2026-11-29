@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import 'widgets/share_restore_dialog.dart';
 import 'knowledge_local_draft_directory_screen.dart';
@@ -387,7 +388,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     final controller = TextEditingController(text: sourceFilter);
     final value = await horizonShowDialog<String>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
                 title: const Text('المصدر يحتوي'),
                 content: TextField(
                     controller: controller,
@@ -404,7 +407,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, controller.text),
                       child: const Text('تطبيق')),
-                ]));
+                ])));
     if (value == null || !mounted) return;
     setState(() => sourceFilter = value.trim());
   }
@@ -430,7 +433,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     final controller = TextEditingController();
     final name = await horizonShowDialog<String>(
         context: dialogContext,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
                 title: const Text('اسم البحث المحفوظ'),
                 content: TextField(
                     controller: controller,
@@ -443,7 +448,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, controller.text),
                       child: const Text('حفظ')),
-                ]));
+                ])));
     if (name == null || !mounted) return;
     late final List<Map<String, dynamic>> next;
     try {
@@ -658,259 +663,279 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     try {
       final entered = await horizonShowDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => KnowledgeAccountFence(
-              account: openedAccount,
-              child: StatefulBuilder(
-                  builder: (ctx, setDialog) => AlertDialog(
-                        title: Text(original == null
-                            ? 'قالب معرفي جديد'
-                            : 'تعديل قالب معرفي'),
-                        content: SizedBox(
-                            width: 650,
-                            child: SingleChildScrollView(
-                                child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                  TextField(
-                                      controller: title,
-                                      maxLength: 120,
-                                      decoration: const InputDecoration(
-                                          labelText: 'اسم القالب *')),
-                                  TextField(
-                                      controller: description,
-                                      maxLength: 350,
-                                      decoration: const InputDecoration(
-                                          labelText: 'وصف الاستخدام')),
-                                  AcademySelectField<String>(
-                                      label: 'الأولوية',
-                                      icon: Icons.flag_outlined,
-                                      value: priority,
-                                      options: {
-                                        for (final p
-                                            in KnowledgeTemplates.priorities)
-                                          p: KnowledgeTemplates
-                                              .priorityLabels[p]!
-                                      },
-                                      onChanged: (v) => setDialog(
-                                          () => priority = v ?? priority)),
-                                  AcademySelectField<String>(
-                                      label: 'أيقونة القالب',
-                                      icon: Icons.emoji_symbols_outlined,
-                                      value: icon,
-                                      options: {
-                                        for (final k
-                                            in KnowledgeTemplates.icons)
-                                          k: KnowledgeTemplates.iconLabels[k]!
-                                      },
-                                      onChanged: (v) =>
-                                          setDialog(() => icon = v ?? icon)),
-                                  AcademySelectField<String>(
-                                      label: 'لون القالب',
-                                      icon: Icons.palette_outlined,
-                                      value: color,
-                                      options: {
-                                        for (final k
-                                            in KnowledgeTemplates.colors)
-                                          k: KnowledgeTemplates.colorLabels[k]!
-                                      },
-                                      onChanged: (v) =>
-                                          setDialog(() => color = v ?? color)),
-                                  if (original != null)
-                                    TextField(
-                                        controller: reason,
-                                        maxLength: KnowledgeTemplates.maxReason,
-                                        decoration: const InputDecoration(
-                                            labelText:
-                                                'سبب التغيير (اختياري)')),
-                                  OutlinedButton.icon(
-                                      onPressed: () => openTemplateLayout(
-                                          ctx, markdown,
-                                          canEdit: () =>
-                                              ctx.mounted && sameAccount,
-                                          limit: 20000),
-                                      icon: const Icon(
-                                          Icons.dashboard_customize_outlined),
-                                      label:
-                                          const Text('مصمم الأقسام والحقول')),
-                                  OutlinedButton.icon(
-                                      onPressed: () => openDocumentTools(
-                                          ctx, markdown,
-                                          canRead: () =>
-                                              ctx.mounted && sameAccount,
-                                          canEdit: () =>
-                                              ctx.mounted && sameAccount,
-                                          limit: 20000),
-                                      icon: const Icon(Icons.manage_search),
-                                      label: const Text('بحث وتنظيم القالب')),
-                                  OutlinedButton.icon(
-                                      onPressed: () async {
-                                        final quality = TemplateQuality.inspect(
-                                            markdown.text);
-                                        await showDialog<void>(
-                                            context: ctx,
-                                            builder: (auditCtx) => KnowledgeAccountFence(
-                                                account: openedAccount,
-                                                child: AlertDialog(
-                                                    title: const Text(
-                                                        'مراجعة جودة القالب'),
-                                                    content: SizedBox(
-                                                        width: 650,
-                                                        child: SingleChildScrollView(
-                                                            child: DocumentHealthPanel(health: quality.health, template: quality))),
-                                                    actions: [
-                                                      TextButton(
-                                                          onPressed: () =>
-                                                              Navigator.pop(
-                                                                  auditCtx),
-                                                          child: const Text(
-                                                              'إغلاق'))
-                                                    ])));
-                                      },
-                                      icon:
-                                          const Icon(Icons.fact_check_outlined),
-                                      label: const Text(
-                                          'فحص بنية القالب والحقول')),
-                                  OutlinedButton.icon(
-                                      onPressed: () async {
-                                        final source = markdown.text;
-                                        final changes = await showDialog<
-                                                Map<String, String>>(
-                                            context: ctx,
-                                            builder: (_) =>
-                                                KnowledgeAccountFence(
-                                                    account: openedAccount,
-                                                    child:
-                                                        TemplateBulkFieldsDialog(
-                                                            source: source,
-                                                            limit: 20000)));
-                                        if (!ctx.mounted ||
-                                            !sameAccount ||
-                                            changes == null ||
-                                            markdown.text != source) {
-                                          return;
-                                        }
-                                        try {
-                                          final plan = TemplateRuleRename.plan(
-                                              source, fieldRules, changes,
-                                              limit: 20000);
-                                          setDialog(() {
-                                            markdown.text = plan.markdown;
-                                            fieldRules = plan.rules;
-                                            error = null;
-                                          });
-                                        } on FormatException catch (e) {
-                                          setDialog(() => error = e.message);
-                                        }
-                                      },
-                                      icon: const Icon(Icons.swap_horiz),
-                                      label: const Text(
-                                          'إعادة تسمية الحقول والقواعد معًا')),
-                                  OutlinedButton.icon(
-                                      onPressed: () async {
-                                        try {
-                                          final checked =
-                                              TemplateFieldRules.read(
-                                                  TemplateFieldRules.encode(
-                                                      fieldRules),
-                                                  markdown.text);
-                                          await showDialog<Map<String, String>>(
-                                              context: ctx,
-                                              builder: (_) =>
-                                                  KnowledgeAccountFence(
-                                                      account: openedAccount,
-                                                      child: TemplateFillDialog(
-                                                          source: markdown.text,
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, markdown, description, reason],
+              child: KnowledgeAccountFence(
+                  account: openedAccount,
+                  child: StatefulBuilder(
+                      builder: (ctx, setDialog) => AlertDialog(
+                            title: Text(original == null
+                                ? 'قالب معرفي جديد'
+                                : 'تعديل قالب معرفي'),
+                            content: SizedBox(
+                                width: 650,
+                                child: SingleChildScrollView(
+                                    child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                      TextField(
+                                          controller: title,
+                                          maxLength: 120,
+                                          decoration: const InputDecoration(
+                                              labelText: 'اسم القالب *')),
+                                      TextField(
+                                          controller: description,
+                                          maxLength: 350,
+                                          decoration: const InputDecoration(
+                                              labelText: 'وصف الاستخدام')),
+                                      AcademySelectField<String>(
+                                          label: 'الأولوية',
+                                          icon: Icons.flag_outlined,
+                                          value: priority,
+                                          options: {
+                                            for (final p in KnowledgeTemplates
+                                                .priorities)
+                                              p: KnowledgeTemplates
+                                                  .priorityLabels[p]!
+                                          },
+                                          onChanged: (v) => setDialog(
+                                              () => priority = v ?? priority)),
+                                      AcademySelectField<String>(
+                                          label: 'أيقونة القالب',
+                                          icon: Icons.emoji_symbols_outlined,
+                                          value: icon,
+                                          options: {
+                                            for (final k
+                                                in KnowledgeTemplates.icons)
+                                              k: KnowledgeTemplates
+                                                  .iconLabels[k]!
+                                          },
+                                          onChanged: (v) => setDialog(
+                                              () => icon = v ?? icon)),
+                                      AcademySelectField<String>(
+                                          label: 'لون القالب',
+                                          icon: Icons.palette_outlined,
+                                          value: color,
+                                          options: {
+                                            for (final k
+                                                in KnowledgeTemplates.colors)
+                                              k: KnowledgeTemplates
+                                                  .colorLabels[k]!
+                                          },
+                                          onChanged: (v) => setDialog(
+                                              () => color = v ?? color)),
+                                      if (original != null)
+                                        TextField(
+                                            controller: reason,
+                                            maxLength:
+                                                KnowledgeTemplates.maxReason,
+                                            decoration: const InputDecoration(
+                                                labelText:
+                                                    'سبب التغيير (اختياري)')),
+                                      OutlinedButton.icon(
+                                          onPressed: () => openTemplateLayout(
+                                              ctx, markdown,
+                                              canEdit: () =>
+                                                  ctx.mounted && sameAccount,
+                                              limit: 20000),
+                                          icon: const Icon(Icons
+                                              .dashboard_customize_outlined),
+                                          label: const Text(
+                                              'مصمم الأقسام والحقول')),
+                                      OutlinedButton.icon(
+                                          onPressed: () => openDocumentTools(
+                                              ctx, markdown,
+                                              canRead: () =>
+                                                  ctx.mounted && sameAccount,
+                                              canEdit: () =>
+                                                  ctx.mounted && sameAccount,
+                                              limit: 20000),
+                                          icon: const Icon(Icons.manage_search),
+                                          label:
+                                              const Text('بحث وتنظيم القالب')),
+                                      OutlinedButton.icon(
+                                          onPressed: () async {
+                                            final quality =
+                                                TemplateQuality.inspect(
+                                                    markdown.text);
+                                            await showDialog<void>(
+                                                context: ctx,
+                                                builder: (auditCtx) =>
+                                                    KnowledgeAccountFence(
+                                                        account: openedAccount,
+                                                        child: AlertDialog(
+                                                            title: const Text(
+                                                                'مراجعة جودة القالب'),
+                                                            content: SizedBox(width: 650, child: SingleChildScrollView(child: DocumentHealthPanel(health: quality.health, template: quality))),
+                                                            actions: [
+                                                              TextButton(
+                                                                  onPressed: () =>
+                                                                      Navigator.pop(
+                                                                          auditCtx),
+                                                                  child: const Text(
+                                                                      'إغلاق'))
+                                                            ])));
+                                          },
+                                          icon: const Icon(
+                                              Icons.fact_check_outlined),
+                                          label: const Text(
+                                              'فحص بنية القالب والحقول')),
+                                      OutlinedButton.icon(
+                                          onPressed: () async {
+                                            final source = markdown.text;
+                                            final changes = await showDialog<
+                                                    Map<String, String>>(
+                                                context: ctx,
+                                                builder: (_) =>
+                                                    KnowledgeAccountFence(
+                                                        account: openedAccount,
+                                                        child:
+                                                            TemplateBulkFieldsDialog(
+                                                                source: source,
+                                                                limit: 20000)));
+                                            if (!ctx.mounted ||
+                                                !sameAccount ||
+                                                changes == null ||
+                                                markdown.text != source) {
+                                              return;
+                                            }
+                                            try {
+                                              final plan =
+                                                  TemplateRuleRename.plan(
+                                                      source,
+                                                      fieldRules,
+                                                      changes,
+                                                      limit: 20000);
+                                              setDialog(() {
+                                                markdown.text = plan.markdown;
+                                                fieldRules = plan.rules;
+                                                error = null;
+                                              });
+                                            } on FormatException catch (e) {
+                                              setDialog(
+                                                  () => error = e.message);
+                                            }
+                                          },
+                                          icon: const Icon(Icons.swap_horiz),
+                                          label: const Text(
+                                              'إعادة تسمية الحقول والقواعد معًا')),
+                                      OutlinedButton.icon(
+                                          onPressed: () async {
+                                            try {
+                                              final checked =
+                                                  TemplateFieldRules.read(
+                                                      TemplateFieldRules.encode(
+                                                          fieldRules),
+                                                      markdown.text);
+                                              await showDialog<
+                                                      Map<String, String>>(
+                                                  context: ctx,
+                                                  builder: (_) =>
+                                                      KnowledgeAccountFence(
                                                           account:
                                                               openedAccount,
-                                                          limit: 100000,
-                                                          rules: checked,
-                                                          simulation: true)));
-                                        } on FormatException catch (e) {
-                                          if (ctx.mounted) {
-                                            setDialog(() => error = e.message);
-                                          }
-                                        }
-                                      },
-                                      icon: const Icon(Icons.science_outlined),
-                                      label: const Text(
-                                          'محاكاة النموذج قبل الحفظ')),
-                                  OutlinedButton.icon(
-                                      onPressed: () async {
-                                        final result = await showDialog<
-                                                List<TemplateFieldRule>>(
-                                            context: ctx,
-                                            builder: (_) => KnowledgeAccountFence(
-                                                account: openedAccount,
-                                                child: TemplateFieldRulesDialog(
-                                                    source: markdown.text,
-                                                    initial: fieldRules,
-                                                    account: openedAccount)));
-                                        if (ctx.mounted &&
-                                            sameAccount &&
-                                            result != null) {
-                                          setDialog(() => fieldRules = result);
-                                        }
-                                      },
-                                      icon: const Icon(Icons.tune),
-                                      label: Text(
-                                          'تصميم قواعد الحقول (${fieldRules.length})')),
-                                  TextField(
-                                      controller: markdown,
-                                      maxLength: 20000,
-                                      minLines: 6,
-                                      maxLines: 12,
-                                      decoration: const InputDecoration(
-                                          labelText: 'نموذج Markdown *',
-                                          border: OutlineInputBorder())),
-                                  if (error != null)
-                                    Text(error!,
-                                        style: TextStyle(
-                                            color: Theme.of(ctx)
-                                                .colorScheme
-                                                .error)),
-                                ]))),
-                        actions: [
-                          TextButton(
-                              onPressed: () => Navigator.pop(ctx),
-                              child: const Text('إلغاء')),
-                          FilledButton(
-                              onPressed: () {
-                                if (title.text.trim().isEmpty ||
-                                    markdown.text.trim().isEmpty) {
-                                  setDialog(
-                                      () => error = 'العنوان والمحتوى مطلوبان');
-                                  return;
-                                }
-                                final conflict =
-                                    KnowledgeTemplates.titleConflict(
-                                        templates, title.text,
-                                        exceptId: original?['id']?.toString());
-                                if (conflict != null) {
-                                  setDialog(() => error = conflict);
-                                  return;
-                                }
-                                try {
-                                  TemplateFieldRules.read(
-                                      TemplateFieldRules.encode(fieldRules),
-                                      markdown.text);
-                                } on FormatException catch (e) {
-                                  setDialog(() => error = e.message);
-                                  return;
-                                }
-                                Navigator.pop(ctx, {
-                                  'title': title.text.trim(),
-                                  'fieldRules': fieldRules,
-                                  'markdown': markdown.text,
-                                  'description': description.text.trim(),
-                                  'priority': priority,
-                                  'reason': reason.text.trim(),
-                                  'icon': icon,
-                                  'color': color
-                                });
-                              },
-                              child: const Text('حفظ القالب'))
-                        ],
-                      ))));
+                                                          child: TemplateFillDialog(
+                                                              source:
+                                                                  markdown.text,
+                                                              account:
+                                                                  openedAccount,
+                                                              limit: 100000,
+                                                              rules: checked,
+                                                              simulation:
+                                                                  true)));
+                                            } on FormatException catch (e) {
+                                              if (ctx.mounted) {
+                                                setDialog(
+                                                    () => error = e.message);
+                                              }
+                                            }
+                                          },
+                                          icon: const Icon(
+                                              Icons.science_outlined),
+                                          label: const Text(
+                                              'محاكاة النموذج قبل الحفظ')),
+                                      OutlinedButton.icon(
+                                          onPressed: () async {
+                                            final result = await showDialog<
+                                                    List<TemplateFieldRule>>(
+                                                context: ctx,
+                                                builder: (_) => KnowledgeAccountFence(
+                                                    account: openedAccount,
+                                                    child:
+                                                        TemplateFieldRulesDialog(
+                                                            source:
+                                                                markdown.text,
+                                                            initial: fieldRules,
+                                                            account:
+                                                                openedAccount)));
+                                            if (ctx.mounted &&
+                                                sameAccount &&
+                                                result != null) {
+                                              setDialog(
+                                                  () => fieldRules = result);
+                                            }
+                                          },
+                                          icon: const Icon(Icons.tune),
+                                          label: Text(
+                                              'تصميم قواعد الحقول (${fieldRules.length})')),
+                                      TextField(
+                                          controller: markdown,
+                                          maxLength: 20000,
+                                          minLines: 6,
+                                          maxLines: 12,
+                                          decoration: const InputDecoration(
+                                              labelText: 'نموذج Markdown *',
+                                              border: OutlineInputBorder())),
+                                      if (error != null)
+                                        Text(error!,
+                                            style: TextStyle(
+                                                color: Theme.of(ctx)
+                                                    .colorScheme
+                                                    .error)),
+                                    ]))),
+                            actions: [
+                              TextButton(
+                                  onPressed: () => Navigator.pop(ctx),
+                                  child: const Text('إلغاء')),
+                              FilledButton(
+                                  onPressed: () {
+                                    if (title.text.trim().isEmpty ||
+                                        markdown.text.trim().isEmpty) {
+                                      setDialog(() =>
+                                          error = 'العنوان والمحتوى مطلوبان');
+                                      return;
+                                    }
+                                    final conflict =
+                                        KnowledgeTemplates.titleConflict(
+                                            templates, title.text,
+                                            exceptId:
+                                                original?['id']?.toString());
+                                    if (conflict != null) {
+                                      setDialog(() => error = conflict);
+                                      return;
+                                    }
+                                    try {
+                                      TemplateFieldRules.read(
+                                          TemplateFieldRules.encode(fieldRules),
+                                          markdown.text);
+                                    } on FormatException catch (e) {
+                                      setDialog(() => error = e.message);
+                                      return;
+                                    }
+                                    Navigator.pop(ctx, {
+                                      'title': title.text.trim(),
+                                      'fieldRules': fieldRules,
+                                      'markdown': markdown.text,
+                                      'description': description.text.trim(),
+                                      'priority': priority,
+                                      'reason': reason.text.trim(),
+                                      'icon': icon,
+                                      'color': color
+                                    });
+                                  },
+                                  child: const Text('حفظ القالب'))
+                            ],
+                          )))));
       if (entered == null ||
           !sameAccount ||
           templateRaw != openedRaw ||
@@ -1061,7 +1086,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     final controller = TextEditingController();
     final into = await horizonShowDialog<String>(
         context: dialogContext,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
                 title: Text('دمج «$from» في'),
                 content: TextField(
                     controller: controller,
@@ -1075,7 +1102,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, controller.text),
                       child: const Text('معاينة')),
-                ]));
+                ])));
     if (into == null || !mounted) return;
     final issue = KnowledgeTags.validateTarget(from, into);
     if (issue != null) {
@@ -1255,7 +1282,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     var asJson = false;
     await horizonShowDialog<void>(
         context: context,
-        builder: (ctx) => StatefulBuilder(builder: (ctx, setDialog) {
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [termsCtl],
+            child: StatefulBuilder(builder: (ctx, setDialog) {
               String? error;
               var preview = '';
               try {
@@ -1356,7 +1385,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                 row, preview, asJson ? 'json' : 'md'),
                         child: const Text('حفظ كملف')),
                   ]);
-            }));
+            })));
   }
 
   Future<void> _saveViewFile(
@@ -1390,7 +1419,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     final known = _folderPaths();
     return horizonShowDialog<String>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
                 title: Text(title),
                 content: SizedBox(
                     width: 420,
@@ -1420,7 +1451,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, controller.text),
                       child: const Text('متابعة')),
-                ]));
+                ])));
   }
 
   Future<void> _moveSummary(Map<String, dynamic> row) async {
@@ -2435,7 +2466,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     final ctl = TextEditingController(text: _editorLabel());
     await horizonShowDialog<void>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [ctl],
+            child: AlertDialog(
                 title: const Text('اسم المحرر على هذا الجهاز'),
                 content: TextField(
                     controller: ctl,
@@ -2465,7 +2498,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                         }
                       },
                       child: const Text('حفظ')),
-                ]));
+                ])));
   }
 
   Future<void> _pairDialog(Map<String, dynamic> row) async {
@@ -3517,84 +3550,88 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           if (!mounted) return;
           final ok = await horizonShowDialog<bool>(
               context: context,
-              builder: (ctx) => StatefulBuilder(
-                  builder: (ctx, update) => AlertDialog(
-                          title: const Text('مشاركة نسخة مستقلة'),
-                          content: SizedBox(
-                              width: 440,
-                              child: SingleChildScrollView(
-                                  child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                    const Text(
-                                        'تُشارك العنوان والمحتوى فقط مع معرف حساب محدد. لا تتزامن النسخة مع الأصل المحلي.'),
-                                    DropdownButton<Map<String, dynamic>>(
-                                        isExpanded: true,
-                                        value: selected,
-                                        hint: const Text('اختر الملخص'),
-                                        items: [
-                                          for (final row in records)
-                                            DropdownMenuItem(
-                                                value: row,
-                                                child: Text('${row['title']}',
-                                                    overflow:
-                                                        TextOverflow.ellipsis))
-                                        ],
-                                        onChanged: (v) =>
-                                            update(() => selected = v)),
-                                    TextField(
-                                        inputFormatters: [
-                                          LengthLimitingTextInputFormatter(
-                                              TextLimits.short)
-                                        ],
-                                        controller: recipient,
-                                        decoration: const InputDecoration(
-                                            labelText:
-                                                'معرف حساب المستلم UID')),
-                                    DropdownButton<String>(
-                                        value: role,
-                                        items: const [
-                                          DropdownMenuItem(
-                                              value: 'read',
-                                              child: Text('قراءة فقط')),
-                                          DropdownMenuItem(
-                                              value: 'edit',
-                                              child: Text('قراءة وتعديل'))
-                                        ],
-                                        onChanged: (v) =>
-                                            update(() => role = v ?? 'read')),
-                                    if (role == 'edit')
-                                      DropdownButton<int>(
-                                          isExpanded: true,
-                                          value: editDays ?? 0,
-                                          items: const [
-                                            DropdownMenuItem(
-                                                value: 0,
-                                                child:
-                                                    Text('تعديل دون انتهاء')),
-                                            DropdownMenuItem(
-                                                value: 1,
-                                                child: Text('يوم واحد')),
-                                            DropdownMenuItem(
-                                                value: 7,
-                                                child: Text('7 أيام')),
-                                            DropdownMenuItem(
-                                                value: 30,
-                                                child: Text('30 يومًا'))
-                                          ],
-                                          onChanged: (v) => update(() =>
-                                              editDays = v == 0 ? null : v)),
-                                  ]))),
-                          actions: [
-                            TextButton(
-                                onPressed: () => Navigator.pop(ctx),
-                                child: const Text('إلغاء')),
-                            FilledButton(
-                                onPressed: selected == null
-                                    ? null
-                                    : () => Navigator.pop(ctx, true),
-                                child: const Text('مشاركة'))
-                          ])));
+              builder: (ctx) => DiscardChangesGuard(
+                  controllers: [recipient],
+                  child: StatefulBuilder(
+                      builder: (ctx, update) => AlertDialog(
+                              title: const Text('مشاركة نسخة مستقلة'),
+                              content: SizedBox(
+                                  width: 440,
+                                  child: SingleChildScrollView(
+                                      child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                        const Text(
+                                            'تُشارك العنوان والمحتوى فقط مع معرف حساب محدد. لا تتزامن النسخة مع الأصل المحلي.'),
+                                        DropdownButton<Map<String, dynamic>>(
+                                            isExpanded: true,
+                                            value: selected,
+                                            hint: const Text('اختر الملخص'),
+                                            items: [
+                                              for (final row in records)
+                                                DropdownMenuItem(
+                                                    value: row,
+                                                    child: Text(
+                                                        '${row['title']}',
+                                                        overflow: TextOverflow
+                                                            .ellipsis))
+                                            ],
+                                            onChanged: (v) =>
+                                                update(() => selected = v)),
+                                        TextField(
+                                            inputFormatters: [
+                                              LengthLimitingTextInputFormatter(
+                                                  TextLimits.short)
+                                            ],
+                                            controller: recipient,
+                                            decoration: const InputDecoration(
+                                                labelText:
+                                                    'معرف حساب المستلم UID')),
+                                        DropdownButton<String>(
+                                            value: role,
+                                            items: const [
+                                              DropdownMenuItem(
+                                                  value: 'read',
+                                                  child: Text('قراءة فقط')),
+                                              DropdownMenuItem(
+                                                  value: 'edit',
+                                                  child: Text('قراءة وتعديل'))
+                                            ],
+                                            onChanged: (v) => update(
+                                                () => role = v ?? 'read')),
+                                        if (role == 'edit')
+                                          DropdownButton<int>(
+                                              isExpanded: true,
+                                              value: editDays ?? 0,
+                                              items: const [
+                                                DropdownMenuItem(
+                                                    value: 0,
+                                                    child: Text(
+                                                        'تعديل دون انتهاء')),
+                                                DropdownMenuItem(
+                                                    value: 1,
+                                                    child: Text('يوم واحد')),
+                                                DropdownMenuItem(
+                                                    value: 7,
+                                                    child: Text('7 أيام')),
+                                                DropdownMenuItem(
+                                                    value: 30,
+                                                    child: Text('30 يومًا'))
+                                              ],
+                                              onChanged: (v) => update(() =>
+                                                  editDays =
+                                                      v == 0 ? null : v)),
+                                      ]))),
+                              actions: [
+                                TextButton(
+                                    onPressed: () => Navigator.pop(ctx),
+                                    child: const Text('إلغاء')),
+                                FilledButton(
+                                    onPressed: selected == null
+                                        ? null
+                                        : () => Navigator.pop(ctx, true),
+                                    child: const Text('مشاركة'))
+                              ]))));
           if (!same() || ok != true || selected == null) return;
           await api.sessionCallable('knowledgeCreateShare').call({
             'recipient': recipient.text.trim(),
@@ -3768,7 +3805,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         if (!mounted) return;
         final action = await horizonShowDialog<String>(
             context: context,
-            builder: (ctx) => AlertDialog(
+            builder: (ctx) => DiscardChangesGuard(
+                controllers: [input],
+                child: AlertDialog(
                     title: const Text('إدارة التعليقات'),
                     content: SizedBox(
                         width: 480,
@@ -3811,7 +3850,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                       FilledButton(
                           onPressed: () => Navigator.pop(ctx, 'send'),
                           child: const Text('إرسال'))
-                    ]));
+                    ])));
         if (!same() || action == null) return;
         if (action == 'next') {
           cursor = page['next'] as String;
@@ -4965,6 +5004,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                         width: 170,
                                                         child: DropdownButtonFormField<
                                                                 String>(
+                                                            isExpanded: true,
                                                             initialValue:
                                                                 templatePriority,
                                                             decoration:
@@ -4996,6 +5036,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                         width: 180,
                                                         child: DropdownButtonFormField<
                                                                 String>(
+                                                            isExpanded: true,
                                                             initialValue:
                                                                 templateFieldKind,
                                                             decoration:
@@ -5039,6 +5080,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                         width: 180,
                                                         child: DropdownButtonFormField<
                                                                 String>(
+                                                            isExpanded: true,
                                                             initialValue:
                                                                 templateSort,
                                                             decoration:

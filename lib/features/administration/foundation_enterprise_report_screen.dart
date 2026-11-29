@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'foundation_operations_health_screen.dart';
 import 'package:flutter/material.dart';
 import 'foundation_report_design.dart';
@@ -8,16 +9,33 @@ import 'foundation_institution_admin_session.dart';
 import 'foundation_report_archive_screen.dart';
 import 'widgets/foundation_enterprise_report_panel.dart';
 
-class FoundationEnterpriseReportScreen extends StatefulWidget {
+class FoundationEnterpriseReportScreen extends StatelessWidget {
   const FoundationEnterpriseReportScreen(
       {super.key, this.delegatedInstitution});
+
   final String? delegatedInstitution;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationEnterpriseReportScreen> createState() => _ReportState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'التقارير التشغيلية المؤسسية',
+      builder: (_) => _FoundationEnterpriseReportScreenBody(
+          delegatedInstitution: delegatedInstitution));
 }
 
-class _ReportState
-    extends FoundationInstitutionAdminState<FoundationEnterpriseReportScreen> {
+class _FoundationEnterpriseReportScreenBody extends StatefulWidget {
+  const _FoundationEnterpriseReportScreenBody(
+      {required this.delegatedInstitution});
+
+  final String? delegatedInstitution;
+
+  @override
+  State<_FoundationEnterpriseReportScreenBody> createState() => _ReportState();
+}
+
+class _ReportState extends FoundationInstitutionAdminState<
+    _FoundationEnterpriseReportScreenBody> {
   bool get delegated => widget.delegatedInstitution != null;
   @override
   void initState() {
@@ -159,6 +177,7 @@ class _ReportState
                       institutionField(),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<int>(
+                        isExpanded: true,
                         key: ValueKey('$_days:$_maxDays'),
                         initialValue: _days,
                         decoration: const InputDecoration(
@@ -198,6 +217,7 @@ class _ReportState
                         const Text(
                             'التقرير جزئي؛ راجع الأقسام غير المتاحة أو المتعارضة.'),
                       DropdownButtonFormField<String>(
+                          isExpanded: true,
                           initialValue: _group,
                           decoration:
                               const InputDecoration(labelText: 'قسم التقرير'),

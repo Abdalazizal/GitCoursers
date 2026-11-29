@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -570,7 +571,9 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
     final query = TextEditingController();
     await showDialog<void>(
         context: context,
-        builder: (ctx) => StatefulBuilder(builder: (ctx, refresh) {
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [query],
+            child: StatefulBuilder(builder: (ctx, refresh) {
               final needle = query.text.trim().toLowerCase();
               final matches = needle.isEmpty
                   ? <LearningHallCue>[]
@@ -611,7 +614,7 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
                         onPressed: () => Navigator.pop(ctx),
                         child: const Text('إغلاق'))
                   ]);
-            }));
+            })));
     query.dispose();
   }
 
@@ -623,7 +626,9 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
     final nameController = TextEditingController();
     final label = await showDialog<String>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [nameController],
+            child: AlertDialog(
               title: const Text('علامة زمنية على فيديو الدرس'),
               content: TextField(
                 controller: nameController,
@@ -642,7 +647,7 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
                     },
                     child: const Text('حفظ')),
               ],
-            ));
+            )));
     nameController.dispose();
     if (label == null) return;
     try {

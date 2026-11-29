@@ -2,10 +2,11 @@
 """Generates test/v6207_screen_smoke_test.dart (V6.207 phase 4).
 
 The test builds every screen whose constructor can be satisfied with test
-values (LocalStore, Appearance, ids, flags, empty collections), renders it at
-phone size with enlarged text, and records every error Flutter reports
+values (LocalStore, Appearance, ids, flags, empty collections), renders it in three
+passes (phone with enlarged text, dark tablet, phone with tap-target and
+label guidelines), and records every error Flutter reports
 (layout overflow, exceptions, error widgets). Results go to
-build/screen_smoke.json; the test fails on any error that is not the
+build/screen_smoke.json; the test fails on any accessibility finding and on any error that is not the
 documented "cloud not configured" or "native plugin absent in tests" case.
 
     python3 tool/audit/gen_screen_smoke.py && flutter test test/v6207_screen_smoke_test.dart
@@ -103,68 +104,104 @@ String classify(String text) {{
   return 'error';
 }}
 
+/// One configuration every screen is rendered in.
+class Pass {{
+  const Pass(this.id, this.size, this.textScale, this.brightness,
+      {{this.accessibility = false}});
+  final String id;
+  final Size size;
+  final double textScale;
+  final Brightness brightness;
+  final bool accessibility;
+}}
+
+const passes = [
+  Pass('phone_light_large_text', Size(360, 740), 1.3, Brightness.light),
+  Pass('tablet_dark', Size(1024, 768), 1.0, Brightness.dark),
+  Pass('phone_a11y', Size(390, 844), 1.0, Brightness.light,
+      accessibility: true),
+];
+
 void main() {{
   WidgetHive.register();
-  testWidgets('every screen renders at phone size with large text', (tester) async {{
-    final dir = WidgetHive.tempDir('screen_smoke_');
-    final store = (await tester.runAsync(() async {{
-      Hive.init(dir.path);
-      return LocalStore.fromBox(await Hive.openBox<String>('screen_smoke'));
-    }}))!;
-    final appearance = Appearance(store);
-    tester.view.physicalSize = const Size(360 * 3, 740 * 3);
-    tester.view.devicePixelRatio = 3;
-    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
-    addTearDown(() {{
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-      tester.platformDispatcher.clearTextScaleFactorTestValue();
-    }});
-    final results = <String, Map<String, Object>>{{}};
-    final original = FlutterError.onError;
-    for (final entry in screens.entries.where(
-        (e) => only.isEmpty || only.split(',').contains(e.key))) {{
-      final errors = <String>[];
-      FlutterError.onError = (details) {{
-        final where = RegExp(r'lib/[\w/]+\.dart:\d+')
-            .firstMatch(details.toString())
-            ?.group(0);
-        errors.add('${{details.exceptionAsString()}}${{where == null ? '' : ' @ $where'}}');
-      }};
-      try {{
-        await tester.pumpWidget(MaterialApp(
-            theme: appearance.theme(Brightness.light),
-            home: Directionality(
-                textDirection: TextDirection.rtl,
-                child: entry.value(store, appearance))));
-        await settleStorage(tester, rounds: 3, settle: false);
-      }} catch (e) {{
-        errors.add('$e');
+  final results = <String, Map<String, Map<String, Object>>>{{}};
+  for (final pass in passes) {{
+    testWidgets('every screen renders: ${{pass.id}}', (tester) async {{
+      final dir = WidgetHive.tempDir('screen_smoke_');
+      final store = (await tester.runAsync(() async {{
+        Hive.init(dir.path);
+        return LocalStore.fromBox(await Hive.openBox<String>('screen_smoke'));
+      }}))!;
+      final appearance = Appearance(store);
+      tester.view.physicalSize = pass.size * 3;
+      tester.view.devicePixelRatio = 3;
+      tester.platformDispatcher.textScaleFactorTestValue = pass.textScale;
+      addTearDown(() {{
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      }});
+      final passResults = results[pass.id] = <String, Map<String, Object>>{{}};
+      final original = FlutterError.onError;
+      for (final entry in screens.entries.where(
+          (e) => only.isEmpty || only.split(',').contains(e.key))) {{
+        final errors = <String>[];
+        final a11y = <String>[];
+        FlutterError.onError = (details) {{
+          final where = RegExp(r'lib/[\\w/]+\\.dart:\\d+')
+              .firstMatch(details.toString())
+              ?.group(0);
+          errors.add('${{details.exceptionAsString()}}${{where == null ? '' : ' @ $where'}}');
+        }};
+        try {{
+          await tester.pumpWidget(MaterialApp(
+              theme: appearance.theme(pass.brightness),
+              home: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: entry.value(store, appearance))));
+          await settleStorage(tester, rounds: 3, settle: false);
+          if (pass.accessibility) {{
+            for (final (name, guideline) in [
+              ('labeled_tap_target', labeledTapTargetGuideline),
+              ('android_tap_target', androidTapTargetGuideline),
+            ]) {{
+              final evaluation = await guideline.evaluate(tester);
+              if (!evaluation.passed) {{
+                a11y.add('$name: ${{evaluation.reason?.split('\\n').where((l) => l.trim().isNotEmpty).take(3).join(' | ')}}');
+              }}
+            }}
+          }}
+        }} catch (e) {{
+          errors.add('$e');
+        }}
+        final pending = tester.takeException();
+        if (pending != null) {{
+          errors.add('$pending');
+        }}
+        if (find.byType(ErrorWidget).evaluate().isNotEmpty) {{
+          errors.add('ErrorWidget shown');
+        }}
+        await tester.pumpWidget(const SizedBox.shrink());
+        await settleStorage(tester, rounds: 1, settle: false);
+        tester.takeException();
+        FlutterError.onError = original;
+        final kinds = {{for (final e in errors) classify(e)}};
+        passResults[entry.key] = {{
+          // An accessibility finding (unlabeled button, small tap target)
+          // fails the pass like a layout error does.
+          'status': a11y.isNotEmpty ? 'fail' : errors.isEmpty ? 'ok' : (kinds.difference({{'cloud', 'platform'}}).isEmpty ? kinds.join('+') : 'fail'),
+          'errors': errors.map((e) => e.split('\\n').first).toSet().take(4).toList(),
+          if (pass.accessibility) 'accessibility': a11y,
+        }};
       }}
-      final pending = tester.takeException();
-      if (pending != null) {{
-        errors.add('$pending');
-      }}
-      if (find.byType(ErrorWidget).evaluate().isNotEmpty) {{
-        errors.add('ErrorWidget shown');
-      }}
-      await tester.pumpWidget(const SizedBox.shrink());
-      await settleStorage(tester, rounds: 1, settle: false);
-      tester.takeException();
       FlutterError.onError = original;
-      final kinds = {{for (final e in errors) classify(e)}};
-      results[entry.key] = {{
-        'status': errors.isEmpty ? 'ok' : (kinds.difference({{'cloud', 'platform'}}).isEmpty ? kinds.join('+') : 'fail'),
-        'errors': errors.map((e) => e.split('\\n').first).toSet().take(4).toList(),
-      }};
-    }}
-    FlutterError.onError = original;
-    Directory('build').createSync(recursive: true);
-    File('build/screen_smoke.json').writeAsStringSync(
-        const JsonEncoder.withIndent(' ').convert(results));
-    final failed = results.entries.where((e) => e.value['status'] == 'fail').map((e) => e.key).toList();
-    expect(failed, isEmpty, reason: failed.map((n) => '$n: ${{results[n]!['errors']}}').join('\\n'));
-  }}, timeout: const Timeout(Duration(minutes: 20)));
+      Directory('build').createSync(recursive: true);
+      File(only.isEmpty ? 'build/screen_smoke.json' : 'build/screen_smoke_only.json')
+          .writeAsStringSync(const JsonEncoder.withIndent(' ').convert(results));
+      final failed = passResults.entries.where((e) => e.value['status'] == 'fail').map((e) => e.key).toList();
+      expect(failed, isEmpty, reason: failed.map((n) => '$n: ${{passResults[n]!['errors']}} ${{passResults[n]!['accessibility'] ?? ''}}').join('\\n'));
+    }}, timeout: const Timeout(Duration(minutes: 30)));
+  }}
 }}
 """
     open(os.path.join(ROOT, 'test', 'v6207_screen_smoke_test.dart'), 'w', encoding='utf-8').write(out)

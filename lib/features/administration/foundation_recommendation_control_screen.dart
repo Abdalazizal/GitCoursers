@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'foundation_recommendation_history_screen.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_recommendation_policy.dart';
@@ -7,14 +8,27 @@ import 'foundation_report_design.dart';
 import 'widgets/foundation_recommendation_policy_editor.dart';
 import 'widgets/foundation_recommendation_status_panel.dart';
 
-class FoundationRecommendationControlScreen extends StatefulWidget {
+class FoundationRecommendationControlScreen extends StatelessWidget {
   const FoundationRecommendationControlScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationRecommendationControlScreen> createState() => _ControlState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'حوكمة التوصيات التعليمية',
+      builder: (_) => _FoundationRecommendationControlScreenBody());
+}
+
+class _FoundationRecommendationControlScreenBody extends StatefulWidget {
+  const _FoundationRecommendationControlScreenBody();
+
+  @override
+  State<_FoundationRecommendationControlScreenBody> createState() =>
+      _ControlState();
 }
 
 class _ControlState extends FoundationInstitutionAdminState<
-    FoundationRecommendationControlScreen> {
+    _FoundationRecommendationControlScreenBody> {
   AcademyRecommendationPolicy? _policy;
   AcademyRecommendationAdminStatus? _status;
   @override

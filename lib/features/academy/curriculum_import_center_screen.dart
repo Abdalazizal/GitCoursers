@@ -909,6 +909,7 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                           ],
                           if (count > 1)
                             DropdownButtonFormField<int>(
+                                isExpanded: true,
                                 initialValue: _page,
                                 decoration: const InputDecoration(
                                     labelText:

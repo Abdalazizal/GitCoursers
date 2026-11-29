@@ -1,3 +1,5 @@
+import '../../app/widgets/discard_changes_guard.dart';
+import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
@@ -5,15 +7,27 @@ import 'foundation_design.dart';
 import 'foundation_identity_screen.dart';
 
 /// Authenticated account security controls. Server authorizes every request.
-class FoundationMySecurityScreen extends StatefulWidget {
+class FoundationMySecurityScreen extends StatelessWidget {
   const FoundationMySecurityScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationMySecurityScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'أمان حسابي وخصوصيتي',
+      builder: (_) => _FoundationMySecurityScreenBody());
+}
+
+class _FoundationMySecurityScreenBody extends StatefulWidget {
+  const _FoundationMySecurityScreenBody();
+
+  @override
+  State<_FoundationMySecurityScreenBody> createState() =>
       _FoundationMySecurityScreenState();
 }
 
 class _FoundationMySecurityScreenState
-    extends State<FoundationMySecurityScreen> {
+    extends State<_FoundationMySecurityScreenBody> {
   final _functions = FirebaseFunctions.instanceFor(region: 'us-central1');
   bool _loading = true,
       _saving = false,
@@ -109,12 +123,15 @@ class _FoundationMySecurityScreenState
     final note = TextEditingController();
     final submitted = await showDialog<bool>(
         context: context,
-        builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext) => DiscardChangesGuard(
+            controllers: [note],
+            child: StatefulBuilder(
               builder: (dialogContext, setDialogState) => AlertDialog(
                 title: const Text('طلب متعلق ببياناتي'),
                 content: SingleChildScrollView(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                   DropdownButtonFormField<String>(
+                      isExpanded: true,
                       initialValue: kind,
                       decoration: const InputDecoration(labelText: 'نوع الطلب'),
                       items: const [
@@ -150,7 +167,7 @@ class _FoundationMySecurityScreenState
                       child: const Text('إرسال'))
                 ],
               ),
-            ));
+            )));
     final details = note.text;
     note.dispose();
     if (submitted != true || !mounted) return;

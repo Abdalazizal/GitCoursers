@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -103,77 +104,85 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
     try {
       final accept = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => EducationalToolsDialog(
-                      title: Text(original == null
-                          ? 'هدف تعليمي قابل للقياس'
-                          : 'تعديل الهدف التعليمي'),
-                      content: SizedBox(
-                          width: 450,
-                          child: SingleChildScrollView(
-                              child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                TextField(
-                                    controller: title,
-                                    maxLength: 140,
-                                    decoration: const InputDecoration(
-                                        labelText: 'عنوان الهدف')),
-                                const SizedBox(height: 8),
-                                AcademySelectField<String>(
-                                    label: 'ما الذي سنقيسه؟',
-                                    icon: Icons.insights_rounded,
-                                    value: metric,
-                                    options: HomeGoals.metrics,
-                                    onChanged: (v) {
-                                      if (v != null) update(() => metric = v);
-                                    }),
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: value,
-                                    keyboardType: TextInputType.number,
-                                    decoration: const InputDecoration(
-                                        labelText: 'القيمة المستهدفة')),
-                                ListTile(
-                                    title: const Text('بداية القياس'),
-                                    subtitle: Text(HomeHub.day(start)),
-                                    trailing: const Icon(Icons.event),
-                                    onTap: () async {
-                                      final d = await horizonShowDatePicker(
-                                          context: ctx,
-                                          initialDate: start,
-                                          firstDate: DateTime(2020),
-                                          lastDate: DateTime(2100));
-                                      if (d != null) update(() => start = d);
-                                    }),
-                                HorizonListRow(
-                                    title: const Text('موعد انتهاء الهدف'),
-                                    subtitle: Text(HomeHub.day(due)),
-                                    trailing: const Icon(Icons.event_available),
-                                    onTap: () async {
-                                      final d = await horizonShowDatePicker(
-                                          context: ctx,
-                                          initialDate: due,
-                                          firstDate: DateTime(2020),
-                                          lastDate: DateTime(2100));
-                                      if (d != null) update(() => due = d);
-                                    }),
-                                const Text(
-                                    'يُحسب التقدم من الأحداث المسجلة بتواريخها. بيانات الماضي بلا تاريخ إنجاز لا تُحتسب.',
-                                    style: TextStyle(fontSize: 12)),
-                              ]))),
-                      actions: [
-                        TextButton(
-                            onPressed: () => Navigator.pop(ctx, false),
-                            child: const Text('إلغاء')),
-                        FilledButton(
-                            onPressed: () => Navigator.pop(ctx, true),
-                            child: Text(
-                                original == null ? 'إنشاء' : 'حفظ التعديلات'))
-                      ])));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, value],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => EducationalToolsDialog(
+                          title: Text(original == null
+                              ? 'هدف تعليمي قابل للقياس'
+                              : 'تعديل الهدف التعليمي'),
+                          content: SizedBox(
+                              width: 450,
+                              child: SingleChildScrollView(
+                                  child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                    TextField(
+                                        controller: title,
+                                        maxLength: 140,
+                                        decoration: const InputDecoration(
+                                            labelText: 'عنوان الهدف')),
+                                    const SizedBox(height: 8),
+                                    AcademySelectField<String>(
+                                        label: 'ما الذي سنقيسه؟',
+                                        icon: Icons.insights_rounded,
+                                        value: metric,
+                                        options: HomeGoals.metrics,
+                                        onChanged: (v) {
+                                          if (v != null) {
+                                            update(() => metric = v);
+                                          }
+                                        }),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: value,
+                                        keyboardType: TextInputType.number,
+                                        decoration: const InputDecoration(
+                                            labelText: 'القيمة المستهدفة')),
+                                    ListTile(
+                                        title: const Text('بداية القياس'),
+                                        subtitle: Text(HomeHub.day(start)),
+                                        trailing: const Icon(Icons.event),
+                                        onTap: () async {
+                                          final d = await horizonShowDatePicker(
+                                              context: ctx,
+                                              initialDate: start,
+                                              firstDate: DateTime(2020),
+                                              lastDate: DateTime(2100));
+                                          if (d != null) {
+                                            update(() => start = d);
+                                          }
+                                        }),
+                                    HorizonListRow(
+                                        title: const Text('موعد انتهاء الهدف'),
+                                        subtitle: Text(HomeHub.day(due)),
+                                        trailing:
+                                            const Icon(Icons.event_available),
+                                        onTap: () async {
+                                          final d = await horizonShowDatePicker(
+                                              context: ctx,
+                                              initialDate: due,
+                                              firstDate: DateTime(2020),
+                                              lastDate: DateTime(2100));
+                                          if (d != null) update(() => due = d);
+                                        }),
+                                    const Text(
+                                        'يُحسب التقدم من الأحداث المسجلة بتواريخها. بيانات الماضي بلا تاريخ إنجاز لا تُحتسب.',
+                                        style: TextStyle(fontSize: 12)),
+                                  ]))),
+                          actions: [
+                            TextButton(
+                                onPressed: () => Navigator.pop(ctx, false),
+                                child: const Text('إلغاء')),
+                            FilledButton(
+                                onPressed: () => Navigator.pop(ctx, true),
+                                child: Text(original == null
+                                    ? 'إنشاء'
+                                    : 'حفظ التعديلات'))
+                          ]))));
       if (accept != true || !mounted) return;
       if (due.isBefore(start)) {
         _toast('موعد النهاية يجب ألا يسبق تاريخ البداية');

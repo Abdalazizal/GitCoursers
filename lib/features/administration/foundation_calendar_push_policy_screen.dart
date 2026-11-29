@@ -1,15 +1,29 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_institution_admin_session.dart';
 import 'foundation_report_design.dart';
 
-class FoundationCalendarPushPolicyScreen extends StatefulWidget {
+class FoundationCalendarPushPolicyScreen extends StatelessWidget {
   const FoundationCalendarPushPolicyScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationCalendarPushPolicyScreen> createState() => _PolicyState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'حوكمة تنبيهات التقويم',
+      builder: (_) => _FoundationCalendarPushPolicyScreenBody());
+}
+
+class _FoundationCalendarPushPolicyScreenBody extends StatefulWidget {
+  const _FoundationCalendarPushPolicyScreenBody();
+
+  @override
+  State<_FoundationCalendarPushPolicyScreenBody> createState() =>
+      _PolicyState();
 }
 
 class _PolicyState extends FoundationInstitutionAdminState<
-    FoundationCalendarPushPolicyScreen> {
+    _FoundationCalendarPushPolicyScreenBody> {
   Map<String, dynamic>? policy;
   @override
   void clearData() => policy = null;

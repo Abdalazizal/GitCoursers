@@ -323,6 +323,7 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
               Text('معرّف الكشف: $_recordId • المراجعة $_revision • $_status'),
             if (_revision > 0)
               DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: _mode,
                   decoration: const InputDecoration(labelText: 'نوع الطلب'),
                   items: const [

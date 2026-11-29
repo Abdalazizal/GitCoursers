@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -7,16 +8,27 @@ import '../../core/academy/academy_official_results_cloud.dart';
 
 /// Source-signed import amendments, isolated from internally-authored results.
 /// Ed25519 signature and independent approval are verified by Cloud Functions.
-class AcademyImportedCorrectionsScreen extends StatefulWidget {
+class AcademyImportedCorrectionsScreen extends StatelessWidget {
   const AcademyImportedCorrectionsScreen({super.key});
 
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyImportedCorrectionsScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تصحيحات أدلة التقييم المستوردة',
+      builder: (_) => _AcademyImportedCorrectionsScreenBody());
+}
+
+class _AcademyImportedCorrectionsScreenBody extends StatefulWidget {
+  const _AcademyImportedCorrectionsScreenBody();
+
+  @override
+  State<_AcademyImportedCorrectionsScreenBody> createState() =>
       _AcademyImportedCorrectionsScreenState();
 }
 
 class _AcademyImportedCorrectionsScreenState
-    extends State<AcademyImportedCorrectionsScreen> {
+    extends State<_AcademyImportedCorrectionsScreenBody> {
   final AcademyOfficialResultsCloud _api = AcademyOfficialResultsCloud();
   final TextEditingController _id = TextEditingController();
   final TextEditingController _revision = TextEditingController(text: '0');

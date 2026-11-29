@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'institution_lab_screen.dart';
@@ -1092,24 +1093,27 @@ class _ReviewTabState extends State<_ReviewTab> {
     final noteController = TextEditingController();
     final note = await horizonShowDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('ملاحظة التعديل'),
-        content: TextField(
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(TextLimits.long)
+      builder: (ctx) => DiscardChangesGuard(
+          controllers: [noteController],
+          child: AlertDialog(
+            title: const Text('ملاحظة التعديل'),
+            content: TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.long)
+                ],
+                controller: noteController,
+                maxLines: 4,
+                decoration:
+                    const InputDecoration(labelText: 'ما الذي يحتاج تعديلاً؟')),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  child: const Text('إلغاء')),
+              FilledButton(
+                  onPressed: () => Navigator.pop(ctx, noteController.text),
+                  child: const Text('حفظ')),
             ],
-            controller: noteController,
-            maxLines: 4,
-            decoration:
-                const InputDecoration(labelText: 'ما الذي يحتاج تعديلاً؟')),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
-          FilledButton(
-              onPressed: () => Navigator.pop(ctx, noteController.text),
-              child: const Text('حفظ')),
-        ],
-      ),
+          )),
     );
     noteController.dispose();
     if (note != null) await _decide(row, 'needs_revision', note);

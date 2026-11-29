@@ -1,18 +1,35 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 
-class FoundationAwardApprovalScreen extends StatefulWidget {
+class FoundationAwardApprovalScreen extends StatelessWidget {
   const FoundationAwardApprovalScreen({super.key, this.initialInstitution});
+
   final String? initialInstitution;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationAwardApprovalScreen> createState() => _ApprovalState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'الموافقات المستقلة على إلغاء الجوائز',
+      builder: (_) => _FoundationAwardApprovalScreenBody(
+          initialInstitution: initialInstitution));
 }
 
-class _ApprovalState
-    extends FoundationInstitutionAdminState<FoundationAwardApprovalScreen> {
+class _FoundationAwardApprovalScreenBody extends StatefulWidget {
+  const _FoundationAwardApprovalScreenBody({required this.initialInstitution});
+
+  final String? initialInstitution;
+
+  @override
+  State<_FoundationAwardApprovalScreenBody> createState() => _ApprovalState();
+}
+
+class _ApprovalState extends FoundationInstitutionAdminState<
+    _FoundationAwardApprovalScreenBody> {
   final items = <Map<String, dynamic>>[];
   String status = 'pending';
   String? cursor;
@@ -118,6 +135,7 @@ class _ApprovalState
               const Text(
                   'لا يملك مقدم الطلب اعتماد إلغائه بنفسه. الموافقة من مدير منصة آخر مؤهل خلال سبعة أيام؛ انتهاء الطلب لا يلغي الجائزة.'),
               DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: status,
                   items: const [
                     DropdownMenuItem(

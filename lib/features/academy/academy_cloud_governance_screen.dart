@@ -733,6 +733,7 @@ class _AcademyCloudGovernanceScreenState
                         decoration: const InputDecoration(
                             labelText: 'المراجعة الدورية (1–36 شهرًا)')),
                     DropdownButtonFormField<String>(
+                        isExpanded: true,
                         initialValue: _language,
                         decoration:
                             const InputDecoration(labelText: 'لغة التدريس'),
@@ -790,6 +791,7 @@ class _AcademyCloudGovernanceScreenState
                             labelText:
                                 'الساعات المخططة (1–2000 عند الاعتماد)')),
                     DropdownButtonFormField<String>(
+                        isExpanded: true,
                         key: ValueKey('level-$_level'),
                         initialValue: _level,
                         decoration: const InputDecoration(labelText: 'المستوى'),
@@ -804,6 +806,7 @@ class _AcademyCloudGovernanceScreenState
                         onChanged:
                             _busy ? null : (v) => setState(() => _level = v!)),
                     DropdownButtonFormField<String>(
+                        isExpanded: true,
                         key: ValueKey('mode-$_deliveryMode'),
                         initialValue: _deliveryMode,
                         decoration: const InputDecoration(
@@ -835,6 +838,7 @@ class _AcademyCloudGovernanceScreenState
                         decoration: const InputDecoration(
                             labelText: 'المدرّسون (مفصولون بفواصل، حتى 10)')),
                     DropdownButtonFormField<String>(
+                        isExpanded: true,
                         initialValue: _programMode,
                         decoration:
                             const InputDecoration(labelText: 'نمط التقديم'),
@@ -910,6 +914,7 @@ class _AcademyCloudGovernanceScreenState
                         decoration: const InputDecoration(
                             labelText: 'المدرّسون (بفواصل، حتى 10)')),
                     DropdownButtonFormField<String>(
+                        isExpanded: true,
                         key: ValueKey('course-level-$_courseLevel'),
                         initialValue: _courseLevel,
                         decoration:
@@ -925,6 +930,7 @@ class _AcademyCloudGovernanceScreenState
                             : (v) =>
                                 setState(() => _courseLevel = v ?? 'beginner')),
                     DropdownButtonFormField<String>(
+                        isExpanded: true,
                         key: ValueKey('course-mode-$_courseMode'),
                         initialValue: _courseMode,
                         decoration: const InputDecoration(
@@ -1086,6 +1092,7 @@ class _AcademyCloudGovernanceScreenState
                   SizedBox(
                       width: 180,
                       child: DropdownButtonFormField<String>(
+                          isExpanded: true,
                           initialValue: _listType,
                           decoration:
                               const InputDecoration(labelText: 'نوع السجل'),
@@ -1111,6 +1118,7 @@ class _AcademyCloudGovernanceScreenState
                   SizedBox(
                       width: 175,
                       child: DropdownButtonFormField<String>(
+                          isExpanded: true,
                           initialValue: _listStatus,
                           decoration:
                               const InputDecoration(labelText: 'حالة القرار'),

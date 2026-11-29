@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -215,7 +216,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
       try {
         reason = await showSettledDialog<String>(
             context: context,
-            builder: (ctx) => AlertDialog(
+            builder: (ctx) => DiscardChangesGuard(
+                controllers: [ctrl],
+                child: AlertDialog(
                     title: const Text('سبب رفض طلب اعتماد المهارة'),
                     content: TextField(
                         inputFormatters: [
@@ -232,7 +235,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                       FilledButton(
                           onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
                           child: const Text('رفض مع توثيق السبب'))
-                    ]));
+                    ])));
       } finally {
         ctrl.dispose();
       }

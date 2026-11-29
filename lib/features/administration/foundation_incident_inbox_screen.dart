@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -7,13 +8,25 @@ import 'foundation_design.dart';
 import '../../core/security/academy_firebase.dart';
 
 /// Private server-scoped in-app escalation inbox (not push/email).
-class FoundationIncidentInboxScreen extends StatefulWidget {
+class FoundationIncidentInboxScreen extends StatelessWidget {
   const FoundationIncidentInboxScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationIncidentInboxScreen> createState() => _InboxState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'إشعارات التصعيد الخاصة بي',
+      builder: (_) => _FoundationIncidentInboxScreenBody());
 }
 
-class _InboxState extends State<FoundationIncidentInboxScreen> {
+class _FoundationIncidentInboxScreenBody extends StatefulWidget {
+  const _FoundationIncidentInboxScreenBody();
+
+  @override
+  State<_FoundationIncidentInboxScreenBody> createState() => _InboxState();
+}
+
+class _InboxState extends State<_FoundationIncidentInboxScreenBody> {
   final _functions = FirebaseFunctions.instanceFor(region: 'us-central1');
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   final _rows = <Map<String, dynamic>>[];

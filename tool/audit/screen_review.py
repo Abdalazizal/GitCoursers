@@ -13,7 +13,8 @@ plus a JSON with every finding (file, line, rule):
   hard_color          Color(0x...) literals outside brand/palette files
   empty_handler       onPressed/onTap: () {} (control that does nothing)
   fixed_width         SizedBox/Container width >= 500 without constraints
-                      (may overflow phones)
+                      (may overflow phones); dialog content and children of
+                      horizontal scroll views are clamped/intended and skipped
 
 A field can be exempted with a justified `// review-ok: <reason>` comment
 inside its call (for example comma-separated numbers that need a comma key).
@@ -121,7 +122,14 @@ def review(path):
     for m in re.finditer(r'(?:SizedBox|Container)\(\s*width:\s*(\d{3,4})(?:\.0)?\s*,', src):
         if int(m.group(1)) >= 500:
             ctx = src[max(0, m.start() - 400):m.start()]
-            if 'ConstrainedBox' not in ctx and 'LayoutBuilder' not in ctx:
+            before = src[max(0, m.start() - 160):m.start()]
+            # A dialog clamps its content to the screen (Dialog/AlertDialog
+            # constraints), and a child of a horizontal scroll view is meant
+            # to be wider than the screen: neither can overflow
+            # (test/v6207_dialog_width_test.dart checks the dialog case).
+            in_dialog = re.search(r'(content:|Dialog\(\s*child:)\s*(const\s+)?$', before)
+            in_hscroll = 'scrollDirection: Axis.horizontal' in before
+            if 'ConstrainedBox' not in ctx and 'LayoutBuilder' not in ctx and not in_dialog and not in_hscroll:
                 found.append(('fixed_width', line(m.start())))
     return found
 

@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/learning/calendar_session_query.dart';
@@ -184,7 +185,9 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
     try {
       final chosen = await horizonShowDialog<int>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [hours, minutes],
+              child: AlertDialog(
                 title: const Text('موعد تذكير الجلسة'),
                 content: SizedBox(
                     width: 360,
@@ -238,7 +241,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                       },
                       child: const Text('اعتماد')),
                 ],
-              ));
+              )));
       if (chosen == null || !mounted) return;
       setState(() => minutesBefore = chosen);
       await _saveSettings();
@@ -291,156 +294,169 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-                builder: (ctx, update) => AlertDialog(
-                    title: Text(index == null ? 'جلسة جديدة' : 'تعديل الجلسة'),
-                    content: SizedBox(
-                        width: 440,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: title,
-                                  decoration: const InputDecoration(
-                                      labelText: 'عنوان الجلسة')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: subject,
-                                  decoration: const InputDecoration(
-                                      labelText: 'المادة')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: duration,
-                                  keyboardType: TextInputType.number,
-                                  decoration: const InputDecoration(
-                                      labelText: 'الدقائق (0–480)')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: secondsInput,
-                                  keyboardType: TextInputType.number,
-                                  decoration: const InputDecoration(
-                                      labelText: 'الثواني (0–59)')),
-                              const SizedBox(height: 12),
-                              HorizonListRow(
-                                  title: const Text('التاريخ والوقت'),
-                                  subtitle: Text(
-                                      '${start.year}-${start.month.toString().padLeft(2, '0')}-${start.day.toString().padLeft(2, '0')}  ${start.hour.toString().padLeft(2, '0')}:${start.minute.toString().padLeft(2, '0')}'),
-                                  trailing: const Icon(Icons.edit_calendar),
-                                  onTap: () async {
-                                    final day = await horizonShowDatePicker(
-                                        context: ctx,
-                                        initialDate: start,
-                                        firstDate: DateTime(2020),
-                                        lastDate: DateTime(2100));
-                                    if (day == null || !ctx.mounted) return;
-                                    final time = await horizonShowTimePicker(
-                                        context: ctx,
-                                        initialTime:
-                                            TimeOfDay.fromDateTime(start));
-                                    if (time != null) {
-                                      update(() => start = DateTime(
-                                          day.year,
-                                          day.month,
-                                          day.day,
-                                          time.hour,
-                                          time.minute));
-                                    }
-                                  }),
-                              AcademySelectField<String>(
-                                  label: 'نوع الموعد',
-                                  value: category,
-                                  icon: Icons.event_note_outlined,
-                                  options: const {
-                                    'study': 'جلسة دراسة',
-                                    'exam': 'اختبار'
-                                  },
-                                  onChanged: (value) {
-                                    if (value != null) {
-                                      update(() => category = value);
-                                    }
-                                  }),
-                              AcademySelectField<String>(
-                                  label: 'التكرار',
-                                  value: repeat,
-                                  icon: Icons.repeat_rounded,
-                                  options: const {
-                                    'none': 'مرة واحدة',
-                                    'daily': 'يومي',
-                                    'weekly': 'أسبوعي'
-                                  },
-                                  onChanged: (value) {
-                                    if (value != null) {
-                                      update(() => repeat = value);
-                                    }
-                                  }),
-                              AcademySelectField<String>(
-                                  label: 'الأولوية',
-                                  value: priority,
-                                  icon: Icons.flag_outlined,
-                                  options: const {
-                                    'low': 'منخفضة',
-                                    'normal': 'عادية',
-                                    'high': 'عالية'
-                                  },
-                                  onChanged: (value) {
-                                    if (value != null) {
-                                      update(() => priority = value);
-                                    }
-                                  }),
-                              SwitchListTile.adaptive(
-                                  title: const Text('تذكير لهذه الجلسة'),
-                                  subtitle: const Text(
-                                      'يخضع أيضًا لمفتاح التذكيرات العام وأوقات الهدوء'),
-                                  value: sessionReminderEnabled,
-                                  onChanged: (value) => update(
-                                      () => sessionReminderEnabled = value)),
-                              if (sessionReminderEnabled)
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: reminderLead,
-                                    keyboardType: TextInputType.number,
-                                    decoration: const InputDecoration(
-                                        labelText:
-                                            'التذكير قبل الموعد (بالدقائق)',
-                                        helperText:
-                                            'من 0 إلى 480 دقيقة؛ خاص بهذه الجلسة')),
-                              if (sessionReminderEnabled)
-                                TextField(
-                                    controller: reminderLeads,
-                                    // review-ok: comma-separated minutes; a number keyboard may
-                                    // lack the comma key.
-                                    textDirection: TextDirection.ltr,
-                                    decoration: const InputDecoration(
-                                        labelText: 'تذكيرات متعددة (بالدقائق)',
-                                        helperText:
-                                            'حتى 5 أوقات: 120, 30, 5, 0 — صفر عند البداية')),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: const Text('حفظ'))
-                    ]),
-              ));
+          builder: (ctx) => DiscardChangesGuard(
+                  controllers: [
+                    title,
+                    subject,
+                    duration,
+                    secondsInput,
+                    reminderLead,
+                    reminderLeads
+                  ],
+                  child: StatefulBuilder(
+                    builder: (ctx, update) => AlertDialog(
+                        title:
+                            Text(index == null ? 'جلسة جديدة' : 'تعديل الجلسة'),
+                        content: SizedBox(
+                            width: 440,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: title,
+                                      decoration: const InputDecoration(
+                                          labelText: 'عنوان الجلسة')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: subject,
+                                      decoration: const InputDecoration(
+                                          labelText: 'المادة')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: duration,
+                                      keyboardType: TextInputType.number,
+                                      decoration: const InputDecoration(
+                                          labelText: 'الدقائق (0–480)')),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: secondsInput,
+                                      keyboardType: TextInputType.number,
+                                      decoration: const InputDecoration(
+                                          labelText: 'الثواني (0–59)')),
+                                  const SizedBox(height: 12),
+                                  HorizonListRow(
+                                      title: const Text('التاريخ والوقت'),
+                                      subtitle: Text(
+                                          '${start.year}-${start.month.toString().padLeft(2, '0')}-${start.day.toString().padLeft(2, '0')}  ${start.hour.toString().padLeft(2, '0')}:${start.minute.toString().padLeft(2, '0')}'),
+                                      trailing: const Icon(Icons.edit_calendar),
+                                      onTap: () async {
+                                        final day = await horizonShowDatePicker(
+                                            context: ctx,
+                                            initialDate: start,
+                                            firstDate: DateTime(2020),
+                                            lastDate: DateTime(2100));
+                                        if (day == null || !ctx.mounted) return;
+                                        final time =
+                                            await horizonShowTimePicker(
+                                                context: ctx,
+                                                initialTime:
+                                                    TimeOfDay.fromDateTime(
+                                                        start));
+                                        if (time != null) {
+                                          update(() => start = DateTime(
+                                              day.year,
+                                              day.month,
+                                              day.day,
+                                              time.hour,
+                                              time.minute));
+                                        }
+                                      }),
+                                  AcademySelectField<String>(
+                                      label: 'نوع الموعد',
+                                      value: category,
+                                      icon: Icons.event_note_outlined,
+                                      options: const {
+                                        'study': 'جلسة دراسة',
+                                        'exam': 'اختبار'
+                                      },
+                                      onChanged: (value) {
+                                        if (value != null) {
+                                          update(() => category = value);
+                                        }
+                                      }),
+                                  AcademySelectField<String>(
+                                      label: 'التكرار',
+                                      value: repeat,
+                                      icon: Icons.repeat_rounded,
+                                      options: const {
+                                        'none': 'مرة واحدة',
+                                        'daily': 'يومي',
+                                        'weekly': 'أسبوعي'
+                                      },
+                                      onChanged: (value) {
+                                        if (value != null) {
+                                          update(() => repeat = value);
+                                        }
+                                      }),
+                                  AcademySelectField<String>(
+                                      label: 'الأولوية',
+                                      value: priority,
+                                      icon: Icons.flag_outlined,
+                                      options: const {
+                                        'low': 'منخفضة',
+                                        'normal': 'عادية',
+                                        'high': 'عالية'
+                                      },
+                                      onChanged: (value) {
+                                        if (value != null) {
+                                          update(() => priority = value);
+                                        }
+                                      }),
+                                  SwitchListTile.adaptive(
+                                      title: const Text('تذكير لهذه الجلسة'),
+                                      subtitle: const Text(
+                                          'يخضع أيضًا لمفتاح التذكيرات العام وأوقات الهدوء'),
+                                      value: sessionReminderEnabled,
+                                      onChanged: (value) => update(() =>
+                                          sessionReminderEnabled = value)),
+                                  if (sessionReminderEnabled)
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: reminderLead,
+                                        keyboardType: TextInputType.number,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'التذكير قبل الموعد (بالدقائق)',
+                                            helperText:
+                                                'من 0 إلى 480 دقيقة؛ خاص بهذه الجلسة')),
+                                  if (sessionReminderEnabled)
+                                    TextField(
+                                        controller: reminderLeads,
+                                        // review-ok: comma-separated minutes; a number keyboard may
+                                        // lack the comma key.
+                                        textDirection: TextDirection.ltr,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'تذكيرات متعددة (بالدقائق)',
+                                            helperText:
+                                                'حتى 5 أوقات: 120, 30, 5, 0 — صفر عند البداية')),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('حفظ'))
+                        ]),
+                  )));
       if (accepted != true || !mounted) return;
       final enteredMinutes = int.tryParse(duration.text.trim());
       final enteredSeconds = int.tryParse(secondsInput.text.trim());
@@ -525,49 +541,57 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
     try {
       final action = await horizonShowDialog<String>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                    title: const Text('تعديل هذا الموعد فقط'),
-                    content: Column(mainAxisSize: MainAxisSize.min, children: [
-                      TextField(
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(TextLimits.short)
-                          ],
-                          controller: title,
-                          decoration:
-                              const InputDecoration(labelText: 'عنوان الموعد')),
-                      ListTile(
-                          title: const Text('موعد هذه الجلسة'),
-                          subtitle: Text(start.toString().substring(0, 16)),
-                          onTap: () async {
-                            final day = await horizonShowDatePicker(
-                                context: ctx,
-                                initialDate: start,
-                                firstDate: DateTime(2020),
-                                lastDate: DateTime(2100));
-                            if (day == null || !ctx.mounted) return;
-                            final time = await horizonShowTimePicker(
-                                context: ctx,
-                                initialTime: TimeOfDay.fromDateTime(start));
-                            if (time != null) {
-                              update(() => start = DateTime(day.year, day.month,
-                                  day.day, time.hour, time.minute));
-                            }
-                          }),
-                    ]),
-                    actions: [
-                      TextButton(
-                          onPressed: () =>
-                              Navigator.pop(ctx, 'cancelOccurrence'),
-                          child: const Text('إلغاء هذا الموعد')),
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: const Text('رجوع')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(ctx, 'save'),
-                          child: const Text('حفظ')),
-                    ],
-                  )));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => AlertDialog(
+                        title: const Text('تعديل هذا الموعد فقط'),
+                        content:
+                            Column(mainAxisSize: MainAxisSize.min, children: [
+                          TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
+                              controller: title,
+                              decoration: const InputDecoration(
+                                  labelText: 'عنوان الموعد')),
+                          ListTile(
+                              title: const Text('موعد هذه الجلسة'),
+                              subtitle: Text(start.toString().substring(0, 16)),
+                              onTap: () async {
+                                final day = await horizonShowDatePicker(
+                                    context: ctx,
+                                    initialDate: start,
+                                    firstDate: DateTime(2020),
+                                    lastDate: DateTime(2100));
+                                if (day == null || !ctx.mounted) return;
+                                final time = await horizonShowTimePicker(
+                                    context: ctx,
+                                    initialTime: TimeOfDay.fromDateTime(start));
+                                if (time != null) {
+                                  update(() => start = DateTime(
+                                      day.year,
+                                      day.month,
+                                      day.day,
+                                      time.hour,
+                                      time.minute));
+                                }
+                              }),
+                        ]),
+                        actions: [
+                          TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(ctx, 'cancelOccurrence'),
+                              child: const Text('إلغاء هذا الموعد')),
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx),
+                              child: const Text('رجوع')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(ctx, 'save'),
+                              child: const Text('حفظ')),
+                        ],
+                      ))));
       if (action == null || !mounted) return;
       if (action == 'save' && title.text.trim().isEmpty) return;
       final change = action == 'save'

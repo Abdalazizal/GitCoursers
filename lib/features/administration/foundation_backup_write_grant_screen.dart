@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -7,14 +8,26 @@ import 'foundation_backup_grant_history_screen.dart';
 import 'foundation_institution_admin_session.dart';
 
 /// Root-only grant administration. Delegates never receive root claims.
-class FoundationBackupWriteGrantScreen extends StatefulWidget {
+class FoundationBackupWriteGrantScreen extends StatelessWidget {
   const FoundationBackupWriteGrantScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationBackupWriteGrantScreen> createState() => _GrantState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تفويض عمليات النسخ',
+      builder: (_) => _FoundationBackupWriteGrantScreenBody());
 }
 
-class _GrantState
-    extends FoundationInstitutionAdminState<FoundationBackupWriteGrantScreen> {
+class _FoundationBackupWriteGrantScreenBody extends StatefulWidget {
+  const _FoundationBackupWriteGrantScreenBody();
+
+  @override
+  State<_FoundationBackupWriteGrantScreenBody> createState() => _GrantState();
+}
+
+class _GrantState extends FoundationInstitutionAdminState<
+    _FoundationBackupWriteGrantScreenBody> {
   final target = TextEditingController();
   Map<String, dynamic>? grant;
   bool loaded = false, active = false;
@@ -170,6 +183,7 @@ class _GrantState
                           icon: const Icon(Icons.history),
                           label: const Text('تاريخ المراجعات')),
                     DropdownButtonFormField<int>(
+                        isExpanded: true,
                         initialValue: days,
                         decoration:
                             const InputDecoration(labelText: 'مدة التفويض'),

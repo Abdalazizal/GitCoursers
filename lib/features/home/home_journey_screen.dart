@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../core/academy/academy_curriculum.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -408,7 +409,9 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => EducationalToolsDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title],
+              child: EducationalToolsDialog(
                   title: const Text('تعديل الرحلة الدراسية'),
                   content: SizedBox(
                       width: 420,
@@ -456,7 +459,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, true),
                         child: const Text('حفظ التعديلات'))
-                  ]));
+                  ])));
       if (accepted != true || !mounted) return;
       final h = int.tryParse(hours.text.trim());
       final m = int.tryParse(mins.text.trim());

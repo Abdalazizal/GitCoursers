@@ -1,18 +1,37 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/administration/backup_grants/grant_history.dart';
 import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 
-class FoundationBackupGrantHistoryScreen extends StatefulWidget {
+class FoundationBackupGrantHistoryScreen extends StatelessWidget {
   const FoundationBackupGrantHistoryScreen(
       {super.key, required this.institutionId, required this.targetUid});
+
   final String institutionId, targetUid;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationBackupGrantHistoryScreen> createState() => _HistoryState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تاريخ تفويض إنشاء النسخ',
+      builder: (_) => _FoundationBackupGrantHistoryScreenBody(
+          institutionId: institutionId, targetUid: targetUid));
+}
+
+class _FoundationBackupGrantHistoryScreenBody extends StatefulWidget {
+  const _FoundationBackupGrantHistoryScreenBody(
+      {required this.institutionId, required this.targetUid});
+
+  final String institutionId, targetUid;
+
+  @override
+  State<_FoundationBackupGrantHistoryScreenBody> createState() =>
+      _HistoryState();
 }
 
 class _HistoryState extends FoundationInstitutionAdminState<
-    FoundationBackupGrantHistoryScreen> {
+    _FoundationBackupGrantHistoryScreenBody> {
   final rows = <BackupGrantRevision>[];
   int? cursor, current;
   bool loaded = false;

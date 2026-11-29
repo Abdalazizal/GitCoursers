@@ -235,6 +235,7 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
               const SizedBox(height: 12),
               if (widget.units.isNotEmpty)
                 DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _unit,
                     decoration: const InputDecoration(labelText: 'الوحدة'),
                     items: [

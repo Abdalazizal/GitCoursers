@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
@@ -13,14 +14,26 @@ import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 import 'widgets/recovery_cycle_inventory_card.dart';
 
-class FoundationRecoveryCycleScreen extends StatefulWidget {
+class FoundationRecoveryCycleScreen extends StatelessWidget {
   const FoundationRecoveryCycleScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationRecoveryCycleScreen> createState() => _CycleState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مراقبة دورة النسخ المؤسسية',
+      builder: (_) => _FoundationRecoveryCycleScreenBody());
 }
 
-class _CycleState
-    extends FoundationInstitutionAdminState<FoundationRecoveryCycleScreen> {
+class _FoundationRecoveryCycleScreenBody extends StatefulWidget {
+  const _FoundationRecoveryCycleScreenBody();
+
+  @override
+  State<_FoundationRecoveryCycleScreenBody> createState() => _CycleState();
+}
+
+class _CycleState extends FoundationInstitutionAdminState<
+    _FoundationRecoveryCycleScreenBody> {
   final project = TextEditingController();
   RecoveryCycleReport? report;
   RecoveryCycleTimeline? timeline;

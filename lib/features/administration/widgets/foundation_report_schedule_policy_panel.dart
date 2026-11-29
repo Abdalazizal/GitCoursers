@@ -32,6 +32,7 @@ class FoundationReportSchedulePolicyPanel extends StatelessWidget {
                 value: enabled,
                 onChanged: busy ? null : onEnabled),
             DropdownButtonFormField<int>(
+                isExpanded: true,
                 key: ValueKey('interval-$interval'),
                 initialValue: interval,
                 decoration:
@@ -43,6 +44,7 @@ class FoundationReportSchedulePolicyPanel extends StatelessWidget {
                 onChanged: busy ? null : (n) => onInterval(n!)),
             const SizedBox(height: 12),
             DropdownButtonFormField<int>(
+                isExpanded: true,
                 key: ValueKey('retention-$retention'),
                 initialValue: retention,
                 decoration: const InputDecoration(

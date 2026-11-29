@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/export/safe_csv.dart';
@@ -189,238 +190,267 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
     if (previousWeekId.isEmpty) previousWeekId = null;
     final saved = await showSettledDialog<Map<String, dynamic>>(
         context: context,
-        builder: (dialogContext) => StatefulBuilder(
-              builder: (context, refresh) => AlertDialog(
-                title: Text(duplicate
-                    ? 'نسخ خطة أسبوع جديد'
-                    : from == null
-                        ? 'إنشاء أسبوع تعليمي'
-                        : 'تعديل الأسبوع'),
-                content: SizedBox(
-                    width: 640,
-                    child: SingleChildScrollView(
-                        child:
-                            Column(mainAxisSize: MainAxisSize.min, children: [
-                      TextField(
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(TextLimits.short)
-                          ],
-                          controller: id,
-                          enabled: from == null || duplicate,
-                          decoration: const InputDecoration(
-                              labelText: 'المعرّف الثابت للأسبوع')),
-                      const SizedBox(height: 8),
-                      TextField(
-                          controller: title,
-                          maxLength: 160,
-                          decoration: const InputDecoration(
-                              labelText: 'عنوان الأسبوع')),
-                      TextField(
-                          controller: outcome,
-                          maxLength: 400,
-                          maxLines: 2,
-                          decoration: const InputDecoration(
-                              labelText: 'مخرج التعلم المستهدف')),
-                      DropdownButtonFormField<String>(
-                          initialValue: unit,
-                          decoration: const InputDecoration(
-                              labelText: 'الوحدة التابعة لها الخطة'),
-                          items: [
-                            for (final u in _units)
-                              DropdownMenuItem<String>(
-                                  value: '${u['id']}',
-                                  child: Text('${u['title']}'))
-                          ],
-                          onChanged: (v) => refresh(() => unit = v)),
-                      const SizedBox(height: 8),
-                      DropdownButtonFormField<String>(
-                          initialValue: mode,
-                          decoration: const InputDecoration(
-                              labelText: 'حالة عرض الأسبوع'),
-                          items: [
-                            for (final value in const [
-                              'draft',
-                              'published',
-                              'scheduled',
-                              'hidden',
-                              'archived'
-                            ])
-                              DropdownMenuItem(
-                                  value: value, child: Text(_modeName(value)))
-                          ],
-                          onChanged: (v) {
-                            if (v != null) refresh(() => mode = v);
-                          }),
-                      const SizedBox(height: 8),
-                      SwitchListTile(
-                          title: const Text('اشتراط إنجاز الأسبوع السابق'),
-                          subtitle: const Text(
-                              'يفحص الخادم اعتماد دروس الأسبوع السابق قبل عرض التفاصيل'),
-                          value: requiresPreviousWeek,
-                          onChanged: (v) =>
-                              refresh(() => requiresPreviousWeek = v)),
-                      if (requiresPreviousWeek)
-                        DropdownButtonFormField<String>(
-                            initialValue: previousWeekId,
-                            decoration: const InputDecoration(
-                                labelText: 'الأسبوع المطلوب إنجازه أولًا'),
-                            items: [
-                              for (final w in _weeks)
-                                if (w['weekId'] != id.text.trim() &&
-                                    w['mode'] != 'archived')
-                                  DropdownMenuItem<String>(
-                                      value: '${w['weekId']}',
-                                      child:
-                                          Text('${w['order']} — ${w['title']}'))
-                            ],
-                            onChanged: (v) =>
-                                refresh(() => previousWeekId = v)),
-                      const SizedBox(height: 8),
-                      Wrap(spacing: 10, runSpacing: 8, children: [
-                        SizedBox(
-                            width: 145,
-                            child: TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.short)
-                                ],
-                                controller: order,
-                                keyboardType: TextInputType.number,
-                                decoration: const InputDecoration(
-                                    labelText: 'الترتيب (1–104)'))),
-                        SizedBox(
-                            width: 170,
-                            child: TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.short)
-                                ],
-                                controller: seconds,
-                                keyboardType: TextInputType.number,
-                                decoration: const InputDecoration(
-                                    labelText: 'الهدف بالثواني'))),
-                        SizedBox(
-                            width: 130,
-                            child: TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.short)
-                                ],
-                                controller: points,
-                                keyboardType: TextInputType.number,
-                                decoration: const InputDecoration(
-                                    labelText: 'النقاط (0–1000)'))),
-                      ]),
-                      const SizedBox(height: 8),
-                      Row(children: [
-                        Expanded(
-                            child: TextField(
-                                inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                                controller: start,
-                                decoration: const InputDecoration(
-                                    labelText: 'البداية UTC: YYYY-MM-DD'))),
-                        const SizedBox(width: 8),
-                        Expanded(
-                            child: TextField(
-                                inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                                controller: end,
-                                decoration: const InputDecoration(
-                                    labelText: 'النهاية UTC غير شاملة'))),
-                      ]),
-                      const SizedBox(height: 8),
-                      TextField(
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(TextLimits.long)
-                          ],
-                          controller: linked,
-                          minLines: 2,
-                          maxLines: 4,
-                          decoration: const InputDecoration(
-                              labelText:
-                                  'معرّفات الدروس المرتبطة (فواصل، حتى 24)',
-                              helperText:
-                                  'يُتحقق من الدروس والوحدة وإصداراتها في الخادم')),
-                      if (_lessonScanTruncated)
-                        const Padding(
-                            padding: EdgeInsets.only(top: 8),
-                            child: Text(
-                                'قائمة اقتراحات الدروس محدودة بأول 301 سجل؛ يمكن كتابة المعرفات الأخرى يدويًا.')),
-                      if (_lessons.isNotEmpty)
-                        Padding(
-                            padding: const EdgeInsets.only(top: 6),
-                            child: Align(
-                                alignment: Alignment.centerRight,
-                                child: Text(
-                                    'أمثلة دروس الوحدة: ${_lessons.where((l) => l['unitId'] == unit).take(5).map((l) => l['id']).join('، ')}',
-                                    style: const TextStyle(fontSize: 12)))),
-                      const SizedBox(height: 8),
-                      TextField(
-                          controller: reason,
-                          maxLines: 2,
-                          maxLength: 600,
-                          decoration: const InputDecoration(
-                              labelText: 'سبب التغيير للمراجعة المستقلة')),
-                      const SizedBox(height: 8),
-                      const Text(
-                          'إخفاء الأسبوع هنا يخفيه من المخطط الأسبوعي فقط؛ '
-                          'إتاحة الدرس نفسها تُفرض من سياسة الوحدة عبر الخدمات المختصة.',
-                          style: TextStyle(fontSize: 12)),
-                    ]))),
-                actions: [
-                  TextButton(
-                      onPressed: () => Navigator.pop(dialogContext),
-                      child: const Text('إلغاء')),
-                  FilledButton(
-                      onPressed: () {
-                        final ids = linked.text
-                            .split(RegExp(r'[,\n،]'))
-                            .map((s) => s.trim())
-                            .where((s) => s.isNotEmpty)
-                            .toList();
-                        if (unit == null ||
-                            id.text.trim().isEmpty ||
-                            title.text.trim().length < 3 ||
-                            reason.text.trim().length < 8 ||
-                            int.tryParse(order.text) == null ||
-                            int.tryParse(seconds.text) == null ||
-                            int.tryParse(points.text) == null ||
-                            ids.length > 24) {
-                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                              content: Text(
-                                  'تحقق من العنوان والسبب والأرقام والدروس (24 كحد أقصى)')));
-                          return;
-                        }
-                        Navigator.pop(dialogContext, {
-                          'week': {
-                            'weekId': id.text.trim(),
-                            'unitId': unit,
-                            'title': title.text.trim(),
-                            'outcome': outcome.text.trim(),
-                            'order': int.parse(order.text),
-                            'targetSeconds': int.parse(seconds.text),
-                            'points': int.parse(points.text),
-                            'mode': mode,
-                            'startOn': start.text.trim(),
-                            'endOn': end.text.trim(),
-                            'lessonIds': ids,
-                            'requiresPreviousWeek': requiresPreviousWeek,
-                            'previousWeekId': requiresPreviousWeek
-                                ? (previousWeekId ?? '')
-                                : ''
-                          },
-                          'reason': reason.text.trim(),
-                          'expectedWeekRevision':
-                              duplicate ? 0 : (from?['revision'] ?? 0),
-                        });
-                      },
-                      child: const Text('إرسال للمراجعة')),
+        builder: (dialogContext) => DiscardChangesGuard(
+                controllers: [
+                  id,
+                  title,
+                  outcome,
+                  order,
+                  seconds,
+                  points,
+                  start,
+                  end,
+                  linked,
+                  reason
                 ],
-              ),
-            ));
+                child: StatefulBuilder(
+                  builder: (context, refresh) => AlertDialog(
+                    title: Text(duplicate
+                        ? 'نسخ خطة أسبوع جديد'
+                        : from == null
+                            ? 'إنشاء أسبوع تعليمي'
+                            : 'تعديل الأسبوع'),
+                    content: SizedBox(
+                        width: 640,
+                        child: SingleChildScrollView(
+                            child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                              TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
+                                  controller: id,
+                                  enabled: from == null || duplicate,
+                                  decoration: const InputDecoration(
+                                      labelText: 'المعرّف الثابت للأسبوع')),
+                              const SizedBox(height: 8),
+                              TextField(
+                                  controller: title,
+                                  maxLength: 160,
+                                  decoration: const InputDecoration(
+                                      labelText: 'عنوان الأسبوع')),
+                              TextField(
+                                  controller: outcome,
+                                  maxLength: 400,
+                                  maxLines: 2,
+                                  decoration: const InputDecoration(
+                                      labelText: 'مخرج التعلم المستهدف')),
+                              DropdownButtonFormField<String>(
+                                  isExpanded: true,
+                                  initialValue: unit,
+                                  decoration: const InputDecoration(
+                                      labelText: 'الوحدة التابعة لها الخطة'),
+                                  items: [
+                                    for (final u in _units)
+                                      DropdownMenuItem<String>(
+                                          value: '${u['id']}',
+                                          child: Text('${u['title']}'))
+                                  ],
+                                  onChanged: (v) => refresh(() => unit = v)),
+                              const SizedBox(height: 8),
+                              DropdownButtonFormField<String>(
+                                  isExpanded: true,
+                                  initialValue: mode,
+                                  decoration: const InputDecoration(
+                                      labelText: 'حالة عرض الأسبوع'),
+                                  items: [
+                                    for (final value in const [
+                                      'draft',
+                                      'published',
+                                      'scheduled',
+                                      'hidden',
+                                      'archived'
+                                    ])
+                                      DropdownMenuItem(
+                                          value: value,
+                                          child: Text(_modeName(value)))
+                                  ],
+                                  onChanged: (v) {
+                                    if (v != null) refresh(() => mode = v);
+                                  }),
+                              const SizedBox(height: 8),
+                              SwitchListTile(
+                                  title:
+                                      const Text('اشتراط إنجاز الأسبوع السابق'),
+                                  subtitle: const Text(
+                                      'يفحص الخادم اعتماد دروس الأسبوع السابق قبل عرض التفاصيل'),
+                                  value: requiresPreviousWeek,
+                                  onChanged: (v) =>
+                                      refresh(() => requiresPreviousWeek = v)),
+                              if (requiresPreviousWeek)
+                                DropdownButtonFormField<String>(
+                                    isExpanded: true,
+                                    initialValue: previousWeekId,
+                                    decoration: const InputDecoration(
+                                        labelText:
+                                            'الأسبوع المطلوب إنجازه أولًا'),
+                                    items: [
+                                      for (final w in _weeks)
+                                        if (w['weekId'] != id.text.trim() &&
+                                            w['mode'] != 'archived')
+                                          DropdownMenuItem<String>(
+                                              value: '${w['weekId']}',
+                                              child: Text(
+                                                  '${w['order']} — ${w['title']}'))
+                                    ],
+                                    onChanged: (v) =>
+                                        refresh(() => previousWeekId = v)),
+                              const SizedBox(height: 8),
+                              Wrap(spacing: 10, runSpacing: 8, children: [
+                                SizedBox(
+                                    width: 145,
+                                    child: TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: order,
+                                        keyboardType: TextInputType.number,
+                                        decoration: const InputDecoration(
+                                            labelText: 'الترتيب (1–104)'))),
+                                SizedBox(
+                                    width: 170,
+                                    child: TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: seconds,
+                                        keyboardType: TextInputType.number,
+                                        decoration: const InputDecoration(
+                                            labelText: 'الهدف بالثواني'))),
+                                SizedBox(
+                                    width: 130,
+                                    child: TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: points,
+                                        keyboardType: TextInputType.number,
+                                        decoration: const InputDecoration(
+                                            labelText: 'النقاط (0–1000)'))),
+                              ]),
+                              const SizedBox(height: 8),
+                              Row(children: [
+                                Expanded(
+                                    child: TextField(
+                                        inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                        controller: start,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'البداية UTC: YYYY-MM-DD'))),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                    child: TextField(
+                                        inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                        controller: end,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'النهاية UTC غير شاملة'))),
+                              ]),
+                              const SizedBox(height: 8),
+                              TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.long)
+                                  ],
+                                  controller: linked,
+                                  minLines: 2,
+                                  maxLines: 4,
+                                  decoration: const InputDecoration(
+                                      labelText:
+                                          'معرّفات الدروس المرتبطة (فواصل، حتى 24)',
+                                      helperText:
+                                          'يُتحقق من الدروس والوحدة وإصداراتها في الخادم')),
+                              if (_lessonScanTruncated)
+                                const Padding(
+                                    padding: EdgeInsets.only(top: 8),
+                                    child: Text(
+                                        'قائمة اقتراحات الدروس محدودة بأول 301 سجل؛ يمكن كتابة المعرفات الأخرى يدويًا.')),
+                              if (_lessons.isNotEmpty)
+                                Padding(
+                                    padding: const EdgeInsets.only(top: 6),
+                                    child: Align(
+                                        alignment: Alignment.centerRight,
+                                        child: Text(
+                                            'أمثلة دروس الوحدة: ${_lessons.where((l) => l['unitId'] == unit).take(5).map((l) => l['id']).join('، ')}',
+                                            style: const TextStyle(
+                                                fontSize: 12)))),
+                              const SizedBox(height: 8),
+                              TextField(
+                                  controller: reason,
+                                  maxLines: 2,
+                                  maxLength: 600,
+                                  decoration: const InputDecoration(
+                                      labelText:
+                                          'سبب التغيير للمراجعة المستقلة')),
+                              const SizedBox(height: 8),
+                              const Text(
+                                  'إخفاء الأسبوع هنا يخفيه من المخطط الأسبوعي فقط؛ '
+                                  'إتاحة الدرس نفسها تُفرض من سياسة الوحدة عبر الخدمات المختصة.',
+                                  style: TextStyle(fontSize: 12)),
+                            ]))),
+                    actions: [
+                      TextButton(
+                          onPressed: () => Navigator.pop(dialogContext),
+                          child: const Text('إلغاء')),
+                      FilledButton(
+                          onPressed: () {
+                            final ids = linked.text
+                                .split(RegExp(r'[,\n،]'))
+                                .map((s) => s.trim())
+                                .where((s) => s.isNotEmpty)
+                                .toList();
+                            if (unit == null ||
+                                id.text.trim().isEmpty ||
+                                title.text.trim().length < 3 ||
+                                reason.text.trim().length < 8 ||
+                                int.tryParse(order.text) == null ||
+                                int.tryParse(seconds.text) == null ||
+                                int.tryParse(points.text) == null ||
+                                ids.length > 24) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                      content: Text(
+                                          'تحقق من العنوان والسبب والأرقام والدروس (24 كحد أقصى)')));
+                              return;
+                            }
+                            Navigator.pop(dialogContext, {
+                              'week': {
+                                'weekId': id.text.trim(),
+                                'unitId': unit,
+                                'title': title.text.trim(),
+                                'outcome': outcome.text.trim(),
+                                'order': int.parse(order.text),
+                                'targetSeconds': int.parse(seconds.text),
+                                'points': int.parse(points.text),
+                                'mode': mode,
+                                'startOn': start.text.trim(),
+                                'endOn': end.text.trim(),
+                                'lessonIds': ids,
+                                'requiresPreviousWeek': requiresPreviousWeek,
+                                'previousWeekId': requiresPreviousWeek
+                                    ? (previousWeekId ?? '')
+                                    : ''
+                              },
+                              'reason': reason.text.trim(),
+                              'expectedWeekRevision':
+                                  duplicate ? 0 : (from?['revision'] ?? 0),
+                            });
+                          },
+                          child: const Text('إرسال للمراجعة')),
+                    ],
+                  ),
+                )));
     for (final c in [
       id,
       title,
@@ -469,7 +499,9 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
       try {
         final result = await showSettledDialog<String>(
             context: context,
-            builder: (ctx) => AlertDialog(
+            builder: (ctx) => DiscardChangesGuard(
+                controllers: [c],
+                child: AlertDialog(
                     title: const Text('سبب الرفض المؤسسي'),
                     content:
                         TextField(controller: c, maxLength: 600, maxLines: 3),
@@ -480,7 +512,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                       FilledButton(
                           onPressed: () => Navigator.pop(ctx, c.text.trim()),
                           child: const Text('تأكيد'))
-                    ]));
+                    ])));
         if (result == null || result.length < 8) return;
         why = result;
       } finally {
@@ -844,6 +876,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                         SizedBox(
                             width: 230,
                             child: DropdownButtonFormField<String>(
+                                isExpanded: true,
                                 initialValue: _filterUnit,
                                 decoration:
                                     const InputDecoration(labelText: 'الوحدة'),
@@ -860,6 +893,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                         SizedBox(
                             width: 190,
                             child: DropdownButtonFormField<String>(
+                                isExpanded: true,
                                 initialValue: _filterMode,
                                 decoration: const InputDecoration(
                                     labelText: 'حالة العرض'),

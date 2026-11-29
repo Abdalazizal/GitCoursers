@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -15,16 +16,34 @@ import 'widgets/sync_run_monitor_card.dart';
 
 /// Opt-in foreground synchronization of the private template catalog. Never
 /// deletes templates or silently selects a winner for a same-ID conflict.
-class KnowledgePreferencesSyncScreen extends StatefulWidget {
+class KnowledgePreferencesSyncScreen extends StatelessWidget {
   const KnowledgePreferencesSyncScreen(
       {super.key, required this.store, required this.uid});
+
   final LocalStore store;
   final String uid;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<KnowledgePreferencesSyncScreen> createState() => _SyncState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مركز مزامنة القوالب',
+      builder: (_) =>
+          _KnowledgePreferencesSyncScreenBody(store: store, uid: uid));
 }
 
-class _SyncState extends State<KnowledgePreferencesSyncScreen>
+class _KnowledgePreferencesSyncScreenBody extends StatefulWidget {
+  const _KnowledgePreferencesSyncScreenBody(
+      {required this.store, required this.uid});
+
+  final LocalStore store;
+  final String uid;
+
+  @override
+  State<_KnowledgePreferencesSyncScreenBody> createState() => _SyncState();
+}
+
+class _SyncState extends State<_KnowledgePreferencesSyncScreenBody>
     with WidgetsBindingObserver {
   late final coordinator = KnowledgePreferencesCoordinator.of(widget.store);
   bool appAuto = false;

@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -5,14 +6,26 @@ import 'foundation_institution_admin_session.dart';
 import 'foundation_report_design.dart';
 import 'widgets/foundation_backfill_plan_summary.dart';
 
-class FoundationBackfillPlanScreen extends StatefulWidget {
+class FoundationBackfillPlanScreen extends StatelessWidget {
   const FoundationBackfillPlanScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationBackfillPlanScreen> createState() => _PlanState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'خطة الترحيل للدورة والشعبة',
+      builder: (_) => _FoundationBackfillPlanScreenBody());
+}
+
+class _FoundationBackfillPlanScreenBody extends StatefulWidget {
+  const _FoundationBackfillPlanScreenBody();
+
+  @override
+  State<_FoundationBackfillPlanScreenBody> createState() => _PlanState();
 }
 
 class _PlanState
-    extends FoundationInstitutionAdminState<FoundationBackfillPlanScreen> {
+    extends FoundationInstitutionAdminState<_FoundationBackfillPlanScreenBody> {
   final course = TextEditingController(),
       cohort = TextEditingController(),
       reason = TextEditingController();

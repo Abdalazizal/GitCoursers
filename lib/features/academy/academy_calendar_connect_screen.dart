@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
@@ -18,17 +19,36 @@ import 'academy_learning_inbox_screen.dart';
 
 /// Owner-only provider calendar integration; all tokens stay encrypted on server.
 /// Incoming changes are reviewed, NEVER silently written to approved schedules.
-class AcademyCalendarConnectScreen extends StatefulWidget {
+class AcademyCalendarConnectScreen extends StatelessWidget {
   const AcademyCalendarConnectScreen(
       {super.key, required this.courseId, required this.weekId, this.cohortId});
+
   final String courseId, weekId;
   final String? cohortId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyCalendarConnectScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مزامنة التقويم والتنبيهات',
+      builder: (_) => _AcademyCalendarConnectScreenBody(
+          courseId: courseId, weekId: weekId, cohortId: cohortId));
+}
+
+class _AcademyCalendarConnectScreenBody extends StatefulWidget {
+  const _AcademyCalendarConnectScreenBody(
+      {required this.courseId, required this.weekId, required this.cohortId});
+
+  final String courseId, weekId;
+  final String? cohortId;
+
+  @override
+  State<_AcademyCalendarConnectScreenBody> createState() =>
       _AcademyCalendarConnectState();
 }
 
-class _AcademyCalendarConnectState extends State<AcademyCalendarConnectScreen> {
+class _AcademyCalendarConnectState
+    extends State<_AcademyCalendarConnectScreenBody> {
   final _cohort = TextEditingController();
   String? _inst, _uid, _role, _deviceId, _error;
   bool _busy = false, _pushEnabled = false;

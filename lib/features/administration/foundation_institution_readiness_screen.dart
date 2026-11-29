@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'widgets/foundation_metric_grid.dart';
 import 'widgets/foundation_readiness_issue_filter.dart';
 import 'foundation_dependency_panel.dart';
@@ -6,15 +7,27 @@ import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 
 /// Read-only snapshot of academic relationships. No student records or content.
-class FoundationInstitutionReadinessScreen extends StatefulWidget {
+class FoundationInstitutionReadinessScreen extends StatelessWidget {
   const FoundationInstitutionReadinessScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationInstitutionReadinessScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'جاهزية الترحيل الأكاديمي',
+      builder: (_) => _FoundationInstitutionReadinessScreenBody());
+}
+
+class _FoundationInstitutionReadinessScreenBody extends StatefulWidget {
+  const _FoundationInstitutionReadinessScreenBody();
+
+  @override
+  State<_FoundationInstitutionReadinessScreenBody> createState() =>
       _ReadinessState();
 }
 
 class _ReadinessState extends FoundationInstitutionAdminState<
-    FoundationInstitutionReadinessScreen> {
+    _FoundationInstitutionReadinessScreenBody> {
   Map<String, dynamic>? report;
   String filter = 'all', query = '';
   int scanGeneration = 0;

@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -265,7 +266,9 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
     try {
       final title = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [entry],
+              child: AlertDialog(
                   title: const Text('إضافة علامة شخصية'),
                   content: TextField(
                       controller: entry,
@@ -279,7 +282,7 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, entry.text.trim()),
                         child: const Text('إضافة'))
-                  ]));
+                  ])));
       if (!mounted || title == null || title.isEmpty) return;
       final at = _kind == 'pdf'
           ? _number(_page.text, 50000)
@@ -318,6 +321,7 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
                 'يتحقق الخادم من تسجيلك الحالي ويمنع الوصول عند قفل الدرس.'),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _kind,
                 decoration: const InputDecoration(labelText: 'نوع المحتوى'),
                 items: const [

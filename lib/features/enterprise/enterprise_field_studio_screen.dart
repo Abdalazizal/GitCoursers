@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -53,7 +54,9 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (dialog) => AlertDialog(
+          builder: (dialog) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                 title: const Text('تغيير اسم الحقل الظاهر'),
                 content: Column(mainAxisSize: MainAxisSize.min, children: [
                   Text('المفتاح التقني ثابت: ${item['key']}'),
@@ -74,7 +77,7 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
                       onPressed: () => Navigator.pop(dialog, true),
                       child: const Text('اعتماد الاسم'))
                 ],
-              ));
+              )));
       if (accepted == true && controller.text.trim().isNotEmpty && mounted) {
         setState(() => item['label'] = controller.text.trim());
       }
@@ -89,7 +92,9 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (dialog) => AlertDialog(
+          builder: (dialog) => DiscardChangesGuard(
+              controllers: [text],
+              child: AlertDialog(
                   title: const Text('لون خلفية الحقل'),
                   content: TextField(
                       controller: text,
@@ -105,7 +110,7 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(dialog, true),
                         child: const Text('تطبيق')),
-                  ]));
+                  ])));
       if (accepted == true && mounted) {
         final value = text.text.trim().replaceFirst('#', '');
         if (value.isNotEmpty && !RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(value)) {

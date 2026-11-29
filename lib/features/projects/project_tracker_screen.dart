@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -166,87 +167,94 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
     try {
       final result = await horizonShowDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, refresh) => AlertDialog(
-                    title: Text(current == null
-                        ? 'مشروع تعليمي جديد'
-                        : 'تحرير المشروع'),
-                    content: SizedBox(
-                        width: 600,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                              TextField(
-                                  controller: title,
-                                  maxLength: 200,
-                                  decoration: const InputDecoration(
-                                      labelText: 'اسم المشروع *')),
-                              TextField(
-                                  controller: description,
-                                  maxLines: 4,
-                                  maxLength: 5000,
-                                  decoration: const InputDecoration(
-                                      labelText: 'الهدف ومخرجات المشروع')),
-                              AcademySelectField<String>(
-                                  label: 'الأولوية',
-                                  value: priority,
-                                  icon: Icons.flag_outlined,
-                                  options: ProjectTracker.priorities,
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => priority = v);
-                                  }),
-                              Row(children: [
-                                Expanded(
-                                    child: Text(
-                                        'الموعد النهائي: ${_date(deadline?.toIso8601String())}')),
-                                IconButton(
-                                    tooltip: 'اختيار تاريخ',
-                                    icon: const Icon(Icons.event),
-                                    onPressed: () async {
-                                      final d = await _pickDate(ctx, deadline);
-                                      refresh(() => deadline = d);
-                                    }),
-                                IconButton(
-                                    tooltip: 'إزالة الموعد',
-                                    icon: const Icon(Icons.close),
-                                    onPressed: () =>
-                                        refresh(() => deadline = null))
-                              ]),
-                              if (validation != null)
-                                Text(validation!,
-                                    style: TextStyle(
-                                        color:
-                                            Theme.of(ctx).colorScheme.error)),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            try {
-                              final p = current == null
-                                  ? ProjectTracker.createProject(
-                                      id: _id('project'),
-                                      title: title.text,
-                                      description: description.text,
-                                      priority: priority,
-                                      deadline: deadline)
-                                  : ProjectTracker.editProject(current,
-                                      title: title.text,
-                                      description: description.text,
-                                      priority: priority,
-                                      deadline: deadline);
-                              Navigator.pop(ctx, p);
-                            } catch (e) {
-                              refresh(() => validation = e.toString());
-                            }
-                          },
-                          child: const Text('حفظ المشروع'))
-                    ],
-                  )));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, description],
+              child: StatefulBuilder(
+                  builder: (ctx, refresh) => AlertDialog(
+                        title: Text(current == null
+                            ? 'مشروع تعليمي جديد'
+                            : 'تحرير المشروع'),
+                        content: SizedBox(
+                            width: 600,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                  TextField(
+                                      controller: title,
+                                      maxLength: 200,
+                                      decoration: const InputDecoration(
+                                          labelText: 'اسم المشروع *')),
+                                  TextField(
+                                      controller: description,
+                                      maxLines: 4,
+                                      maxLength: 5000,
+                                      decoration: const InputDecoration(
+                                          labelText: 'الهدف ومخرجات المشروع')),
+                                  AcademySelectField<String>(
+                                      label: 'الأولوية',
+                                      value: priority,
+                                      icon: Icons.flag_outlined,
+                                      options: ProjectTracker.priorities,
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          refresh(() => priority = v);
+                                        }
+                                      }),
+                                  Row(children: [
+                                    Expanded(
+                                        child: Text(
+                                            'الموعد النهائي: ${_date(deadline?.toIso8601String())}')),
+                                    IconButton(
+                                        tooltip: 'اختيار تاريخ',
+                                        icon: const Icon(Icons.event),
+                                        onPressed: () async {
+                                          final d =
+                                              await _pickDate(ctx, deadline);
+                                          refresh(() => deadline = d);
+                                        }),
+                                    IconButton(
+                                        tooltip: 'إزالة الموعد',
+                                        icon: const Icon(Icons.close),
+                                        onPressed: () =>
+                                            refresh(() => deadline = null))
+                                  ]),
+                                  if (validation != null)
+                                    Text(validation!,
+                                        style: TextStyle(
+                                            color: Theme.of(ctx)
+                                                .colorScheme
+                                                .error)),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () {
+                                try {
+                                  final p = current == null
+                                      ? ProjectTracker.createProject(
+                                          id: _id('project'),
+                                          title: title.text,
+                                          description: description.text,
+                                          priority: priority,
+                                          deadline: deadline)
+                                      : ProjectTracker.editProject(current,
+                                          title: title.text,
+                                          description: description.text,
+                                          priority: priority,
+                                          deadline: deadline);
+                                  Navigator.pop(ctx, p);
+                                } catch (e) {
+                                  refresh(() => validation = e.toString());
+                                }
+                              },
+                              child: const Text('حفظ المشروع'))
+                        ],
+                      ))));
       if (result != null && mounted) {
         final next = [
           for (final p in projects)
@@ -288,140 +296,148 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
     try {
       final result = await horizonShowDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, refresh) => AlertDialog(
-                    title: Text(current == null
-                        ? 'مهمة جديدة — ${project['title']}'
-                        : 'تحرير مهمة'),
-                    content: SizedBox(
-                        width: 650,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                              TextField(
-                                  controller: title,
-                                  maxLength: 200,
-                                  decoration: const InputDecoration(
-                                      labelText: 'المهمة *')),
-                              TextField(
-                                  controller: description,
-                                  maxLines: 3,
-                                  maxLength: 5000,
-                                  decoration: const InputDecoration(
-                                      labelText: 'الخطوات ومعيار الإنجاز')),
-                              TextField(
-                                  controller: assignee,
-                                  maxLength: 120,
-                                  decoration: const InputDecoration(
-                                      labelText:
-                                          'اسم المسؤول (وسم محلي، لا صلاحية حساب)')),
-                              TextField(
-                                  controller: evidence,
-                                  maxLines: 2,
-                                  maxLength: 3000,
-                                  decoration: const InputDecoration(
-                                      labelText:
-                                          'مخرجات أو دليل التسليم النصي')),
-                              AcademySelectField<String>(
-                                  label: 'أولوية المهمة',
-                                  value: priority,
-                                  icon: Icons.flag_outlined,
-                                  options: ProjectTracker.priorities,
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => priority = v);
-                                  }),
-                              Row(children: [
-                                Expanded(
-                                    child: Text(
-                                        'الموعد النهائي: ${_date(deadline?.toIso8601String())}')),
-                                IconButton(
-                                    tooltip: 'اختيار تاريخ',
-                                    icon: const Icon(Icons.event),
-                                    onPressed: () async {
-                                      final d = await _pickDate(ctx, deadline);
-                                      refresh(() => deadline = d);
-                                    }),
-                                IconButton(
-                                    tooltip: 'إزالة الموعد',
-                                    icon: const Icon(Icons.close),
-                                    onPressed: () =>
-                                        refresh(() => deadline = null))
-                              ]),
-                              if (possible.isNotEmpty) ...[
-                                const Text(
-                                    'لا يمكن إنجاز المهمة قبل إنجاز الاعتماديات المحددة:'),
-                                Wrap(spacing: 6, children: [
-                                  for (final t in possible)
-                                    FilterChip(
-                                        label: Text(t['title'].toString()),
-                                        selected:
-                                            dependencies.contains(t['id']),
-                                        onSelected: (v) => refresh(() {
-                                              if (v) {
-                                                dependencies
-                                                    .add(t['id'] as String);
-                                              } else {
-                                                dependencies.remove(t['id']);
-                                              }
-                                            }))
-                                ]),
-                              ],
-                              if (validation != null)
-                                Text(validation!,
-                                    style: TextStyle(
-                                        color:
-                                            Theme.of(ctx).colorScheme.error)),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            try {
-                              final item = current == null
-                                  ? ProjectTracker.createTask(
-                                      id: _id('task'),
-                                      projectId: project['id'] as String,
-                                      title: title.text,
-                                      description: description.text,
-                                      assignee: assignee.text,
-                                      evidence: evidence.text,
-                                      dependsOn: dependencies.toList(),
-                                      priority: priority,
-                                      deadline: deadline)
-                                  : ProjectTracker.editTask(current,
-                                      title: title.text,
-                                      description: description.text,
-                                      assignee: assignee.text,
-                                      evidence: evidence.text,
-                                      dependsOn: dependencies.toList(),
-                                      priority: priority,
-                                      deadline: deadline);
-                              final next = [
-                                for (final t in tasks)
-                                  if (current == null ||
-                                      t['id'] != current['id'])
-                                    t
-                                  else
-                                    item,
-                                if (current == null) item
-                              ];
-                              final issues =
-                                  ProjectTracker.validateAll(projects, next);
-                              if (issues.isNotEmpty) {
-                                throw FormatException(issues.first);
-                              }
-                              Navigator.pop(ctx, item);
-                            } catch (e) {
-                              refresh(() => validation = e.toString());
-                            }
-                          },
-                          child: const Text('حفظ المهمة'))
-                    ],
-                  )));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, description, assignee, evidence],
+              child: StatefulBuilder(
+                  builder: (ctx, refresh) => AlertDialog(
+                        title: Text(current == null
+                            ? 'مهمة جديدة — ${project['title']}'
+                            : 'تحرير مهمة'),
+                        content: SizedBox(
+                            width: 650,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                  TextField(
+                                      controller: title,
+                                      maxLength: 200,
+                                      decoration: const InputDecoration(
+                                          labelText: 'المهمة *')),
+                                  TextField(
+                                      controller: description,
+                                      maxLines: 3,
+                                      maxLength: 5000,
+                                      decoration: const InputDecoration(
+                                          labelText: 'الخطوات ومعيار الإنجاز')),
+                                  TextField(
+                                      controller: assignee,
+                                      maxLength: 120,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'اسم المسؤول (وسم محلي، لا صلاحية حساب)')),
+                                  TextField(
+                                      controller: evidence,
+                                      maxLines: 2,
+                                      maxLength: 3000,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'مخرجات أو دليل التسليم النصي')),
+                                  AcademySelectField<String>(
+                                      label: 'أولوية المهمة',
+                                      value: priority,
+                                      icon: Icons.flag_outlined,
+                                      options: ProjectTracker.priorities,
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          refresh(() => priority = v);
+                                        }
+                                      }),
+                                  Row(children: [
+                                    Expanded(
+                                        child: Text(
+                                            'الموعد النهائي: ${_date(deadline?.toIso8601String())}')),
+                                    IconButton(
+                                        tooltip: 'اختيار تاريخ',
+                                        icon: const Icon(Icons.event),
+                                        onPressed: () async {
+                                          final d =
+                                              await _pickDate(ctx, deadline);
+                                          refresh(() => deadline = d);
+                                        }),
+                                    IconButton(
+                                        tooltip: 'إزالة الموعد',
+                                        icon: const Icon(Icons.close),
+                                        onPressed: () =>
+                                            refresh(() => deadline = null))
+                                  ]),
+                                  if (possible.isNotEmpty) ...[
+                                    const Text(
+                                        'لا يمكن إنجاز المهمة قبل إنجاز الاعتماديات المحددة:'),
+                                    Wrap(spacing: 6, children: [
+                                      for (final t in possible)
+                                        FilterChip(
+                                            label: Text(t['title'].toString()),
+                                            selected:
+                                                dependencies.contains(t['id']),
+                                            onSelected: (v) => refresh(() {
+                                                  if (v) {
+                                                    dependencies
+                                                        .add(t['id'] as String);
+                                                  } else {
+                                                    dependencies
+                                                        .remove(t['id']);
+                                                  }
+                                                }))
+                                    ]),
+                                  ],
+                                  if (validation != null)
+                                    Text(validation!,
+                                        style: TextStyle(
+                                            color: Theme.of(ctx)
+                                                .colorScheme
+                                                .error)),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () {
+                                try {
+                                  final item = current == null
+                                      ? ProjectTracker.createTask(
+                                          id: _id('task'),
+                                          projectId: project['id'] as String,
+                                          title: title.text,
+                                          description: description.text,
+                                          assignee: assignee.text,
+                                          evidence: evidence.text,
+                                          dependsOn: dependencies.toList(),
+                                          priority: priority,
+                                          deadline: deadline)
+                                      : ProjectTracker.editTask(current,
+                                          title: title.text,
+                                          description: description.text,
+                                          assignee: assignee.text,
+                                          evidence: evidence.text,
+                                          dependsOn: dependencies.toList(),
+                                          priority: priority,
+                                          deadline: deadline);
+                                  final next = [
+                                    for (final t in tasks)
+                                      if (current == null ||
+                                          t['id'] != current['id'])
+                                        t
+                                      else
+                                        item,
+                                    if (current == null) item
+                                  ];
+                                  final issues = ProjectTracker.validateAll(
+                                      projects, next);
+                                  if (issues.isNotEmpty) {
+                                    throw FormatException(issues.first);
+                                  }
+                                  Navigator.pop(ctx, item);
+                                } catch (e) {
+                                  refresh(() => validation = e.toString());
+                                }
+                              },
+                              child: const Text('حفظ المهمة'))
+                        ],
+                      ))));
       if (result != null && mounted) {
         final next = [
           for (final t in tasks)
@@ -547,7 +563,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
     final note = TextEditingController();
     final ok = await horizonShowDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [ref, note],
+            child: AlertDialog(
                 title: const Text('نسخة تسليم جديدة'),
                 content: Column(mainAxisSize: MainAxisSize.min, children: [
                   TextField(
@@ -571,7 +589,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('حفظ النسخة')),
-                ]));
+                ])));
     final reference = ref.text;
     final memo = note.text;
     ref.dispose();
@@ -608,7 +626,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
     ].join('\n'));
     final ok = await horizonShowDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [text],
+            child: AlertDialog(
                 title: const Text('معايير التقييم'),
                 content: SizedBox(
                     width: 480,
@@ -628,7 +648,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('حفظ المعايير')),
-                ]));
+                ])));
     final source = text.text;
     text.dispose();
     if (ok != true) return;
@@ -653,7 +673,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
     };
     final ok = await horizonShowDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [reviewer, comment],
+            child: AlertDialog(
                 title: const Text('تسجيل مراجعة المشرف'),
                 content: SingleChildScrollView(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -690,7 +712,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('حفظ المراجعة')),
-                ]));
+                ])));
     final reviewerId = reviewer.text;
     final memo = comment.text;
     final scores = <String, int>{};
@@ -720,40 +742,45 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
     var role = 'member';
     final ok = await horizonShowDialog<bool>(
         context: context,
-        builder: (ctx) => StatefulBuilder(
-            builder: (ctx, setD) => AlertDialog(
-                    title: const Text('إضافة عضو للفريق'),
-                    content: Column(mainAxisSize: MainAxisSize.min, children: [
-                      TextField(
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(TextLimits.short)
-                          ],
-                          controller: id,
-                          decoration:
-                              const InputDecoration(labelText: 'معرّف العضو')),
-                      TextField(
-                          controller: name,
-                          maxLength: 80,
-                          decoration:
-                              const InputDecoration(labelText: 'الاسم')),
-                      AcademySelectField<String>(
-                          label: 'دور العضو',
-                          icon: Icons.admin_panel_settings_outlined,
-                          value: role,
-                          options: const {
-                            'member': 'عضو',
-                            'owner': 'مالك المشروع'
-                          },
-                          onChanged: (v) => setD(() => role = v ?? 'member')),
-                    ]),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: const Text('إضافة')),
-                    ])));
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [id, name],
+            child: StatefulBuilder(
+                builder: (ctx, setD) => AlertDialog(
+                        title: const Text('إضافة عضو للفريق'),
+                        content:
+                            Column(mainAxisSize: MainAxisSize.min, children: [
+                          TextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                    TextLimits.short)
+                              ],
+                              controller: id,
+                              decoration: const InputDecoration(
+                                  labelText: 'معرّف العضو')),
+                          TextField(
+                              controller: name,
+                              maxLength: 80,
+                              decoration:
+                                  const InputDecoration(labelText: 'الاسم')),
+                          AcademySelectField<String>(
+                              label: 'دور العضو',
+                              icon: Icons.admin_panel_settings_outlined,
+                              value: role,
+                              options: const {
+                                'member': 'عضو',
+                                'owner': 'مالك المشروع'
+                              },
+                              onChanged: (v) =>
+                                  setD(() => role = v ?? 'member')),
+                        ]),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('إضافة')),
+                        ]))));
     final memberId = id.text;
     final memberName = name.text;
     id.dispose();
@@ -775,7 +802,9 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
     final due = TextEditingController();
     final ok = await horizonShowDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [id, title, due],
+            child: AlertDialog(
                 title: const Text('مرحلة جديدة'),
                 content: Column(mainAxisSize: MainAxisSize.min, children: [
                   TextField(
@@ -804,7 +833,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('إضافة')),
-                ]));
+                ])));
     final mid = id.text, mtitle = title.text, mdue = due.text;
     id.dispose();
     title.dispose();
@@ -831,43 +860,48 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
     var anonymous = true;
     final ok = await horizonShowDialog<bool>(
         context: context,
-        builder: (ctx) => StatefulBuilder(
-            builder: (ctx, setD) => AlertDialog(
-                    title: const Text('مراجعة زميل'),
-                    content: SingleChildScrollView(
-                        child:
-                            Column(mainAxisSize: MainAxisSize.min, children: [
-                      TextField(
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(TextLimits.short)
-                          ],
-                          controller: reviewer,
-                          decoration: const InputDecoration(
-                              labelText: 'معرّفك كمراجع')),
-                      for (final c in criteria)
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
-                            controller: scoreCtl[c['id']],
-                            keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                                labelText:
-                                    '${c['name']} (الوزن ${c['weight']}%) من 0 إلى 100')),
-                      SwitchListTile(
-                          contentPadding: EdgeInsets.zero,
-                          title: const Text('مراجعة مجهولة الاسم'),
-                          value: anonymous,
-                          onChanged: (v) => setD(() => anonymous = v)),
-                    ])),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: const Text('حفظ')),
-                    ])));
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [reviewer],
+            child: StatefulBuilder(
+                builder: (ctx, setD) => AlertDialog(
+                        title: const Text('مراجعة زميل'),
+                        content: SingleChildScrollView(
+                            child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                              TextField(
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                        TextLimits.short)
+                                  ],
+                                  controller: reviewer,
+                                  decoration: const InputDecoration(
+                                      labelText: 'معرّفك كمراجع')),
+                              for (final c in criteria)
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: scoreCtl[c['id']],
+                                    keyboardType: TextInputType.number,
+                                    decoration: InputDecoration(
+                                        labelText:
+                                            '${c['name']} (الوزن ${c['weight']}%) من 0 إلى 100')),
+                              SwitchListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  title: const Text('مراجعة مجهولة الاسم'),
+                                  value: anonymous,
+                                  onChanged: (v) => setD(() => anonymous = v)),
+                            ])),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('حفظ')),
+                        ]))));
     final reviewerId = reviewer.text;
     final scores = <String, int>{};
     for (final e in scoreCtl.entries) {

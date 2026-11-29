@@ -2,6 +2,7 @@
 // The Blob never leaves the device; native PDF scrolling inside an iframe is
 // not observable, so only changes made via our toolbar update the bookmark.
 // ignore_for_file: deprecated_member_use, avoid_web_libraries_in_flutter
+import '../../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import '../../../app/widgets/horizon_motion_list.dart';
@@ -85,7 +86,9 @@ class _PdfViewState extends State<_PdfView> {
     try {
       final requested = await horizonShowDialog<int>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('الانتقال إلى صفحة PDF'),
                   content: TextField(
                       inputFormatters: [
@@ -109,7 +112,7 @@ class _PdfViewState extends State<_PdfView> {
                           Navigator.pop(ctx, number - 1);
                         },
                         child: const Text('انتقال'))
-                  ]));
+                  ])));
       if (requested != null && mounted) _go(requested);
     } finally {
       controller.dispose();

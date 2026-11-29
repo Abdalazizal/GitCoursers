@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_report_design.dart';
 import '../../core/academy/academy_report_policy_revision.dart';
@@ -5,17 +6,34 @@ import '../../core/academy/academy_report_schedule.dart';
 import 'foundation_institution_admin_session.dart';
 import 'widgets/foundation_report_policy_revision_card.dart';
 
-class FoundationReportPolicyHistoryScreen extends StatefulWidget {
-  final String initialInstitution;
-  final int initialDays;
+class FoundationReportPolicyHistoryScreen extends StatelessWidget {
   const FoundationReportPolicyHistoryScreen(
       {super.key, this.initialInstitution = '', this.initialDays = 30});
+  final String initialInstitution;
+  final int initialDays;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationReportPolicyHistoryScreen> createState() => _HistoryState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مراجعات سياسة التقارير',
+      builder: (_) => _FoundationReportPolicyHistoryScreenBody(
+          initialInstitution: initialInstitution, initialDays: initialDays));
+}
+
+class _FoundationReportPolicyHistoryScreenBody extends StatefulWidget {
+  const _FoundationReportPolicyHistoryScreenBody(
+      {required this.initialInstitution, required this.initialDays});
+  final String initialInstitution;
+  final int initialDays;
+
+  @override
+  State<_FoundationReportPolicyHistoryScreenBody> createState() =>
+      _HistoryState();
 }
 
 class _HistoryState extends FoundationInstitutionAdminState<
-    FoundationReportPolicyHistoryScreen> {
+    _FoundationReportPolicyHistoryScreenBody> {
   late int _days;
   final _rows = <AcademyReportPolicyRevision>[];
   int? _next;
@@ -101,6 +119,7 @@ class _HistoryState extends FoundationInstitutionAdminState<
               : ListView(padding: const EdgeInsets.all(16), children: [
                   institutionField(),
                   DropdownButtonFormField<int>(
+                      isExpanded: true,
                       initialValue: _days,
                       items: [
                         for (final n in [7, 30, 90])

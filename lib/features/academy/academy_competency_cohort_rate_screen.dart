@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../core/export/safe_csv.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
@@ -11,19 +12,42 @@ import 'widgets/academy_program_visual_identity.dart';
 
 /// Reports are derived from the ENTIRE approved cohort roster, not a page of
 /// assessment rows. Backend suppresses all interim ratios and small groups.
-class AcademyCompetencyCohortRateScreen extends StatefulWidget {
+class AcademyCompetencyCohortRateScreen extends StatelessWidget {
   const AcademyCompetencyCohortRateScreen(
       {super.key,
       required this.institutionId,
       required this.courseId,
       required this.competencyId,
       required this.title});
+
   final String institutionId, courseId, competencyId, title;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyCompetencyCohortRateScreen> createState() => _State();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تحليل إتقان طلاب الشعبة',
+      builder: (_) => _AcademyCompetencyCohortRateScreenBody(
+          institutionId: institutionId,
+          courseId: courseId,
+          competencyId: competencyId,
+          title: title));
 }
 
-class _State extends State<AcademyCompetencyCohortRateScreen> {
+class _AcademyCompetencyCohortRateScreenBody extends StatefulWidget {
+  const _AcademyCompetencyCohortRateScreenBody(
+      {required this.institutionId,
+      required this.courseId,
+      required this.competencyId,
+      required this.title});
+
+  final String institutionId, courseId, competencyId, title;
+
+  @override
+  State<_AcademyCompetencyCohortRateScreenBody> createState() => _State();
+}
+
+class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
   Map<String, dynamic>? report;
   String? cohortId, cohortTitle, error;
   bool busy = false;

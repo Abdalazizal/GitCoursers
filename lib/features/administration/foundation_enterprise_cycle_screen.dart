@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import '../../core/administration/recovery_bundle/enterprise_cycle_audit_report.dart';
 import 'widgets/enterprise_cycle_audit_panel.dart';
@@ -11,14 +12,26 @@ import 'foundation_institution_admin_session.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'widgets/foundation_metric_grid.dart';
 
-class FoundationEnterpriseCycleScreen extends StatefulWidget {
+class FoundationEnterpriseCycleScreen extends StatelessWidget {
   const FoundationEnterpriseCycleScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationEnterpriseCycleScreen> createState() => _CycleState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'دورات التعافي المؤسسية الشاملة',
+      builder: (_) => _FoundationEnterpriseCycleScreenBody());
 }
 
-class _CycleState
-    extends FoundationInstitutionAdminState<FoundationEnterpriseCycleScreen> {
+class _FoundationEnterpriseCycleScreenBody extends StatefulWidget {
+  const _FoundationEnterpriseCycleScreenBody();
+
+  @override
+  State<_FoundationEnterpriseCycleScreenBody> createState() => _CycleState();
+}
+
+class _CycleState extends FoundationInstitutionAdminState<
+    _FoundationEnterpriseCycleScreenBody> {
   final project = TextEditingController();
   EnterpriseCycleTimeline? timeline;
   Map<String, BundleCycleReport> academic = {};
@@ -230,6 +243,7 @@ class _CycleState
                                             }))
                                 ]),
                                 DropdownButtonFormField<String>(
+                                    isExpanded: true,
                                     key: ValueKey('stage_$generation'),
                                     initialValue: stage,
                                     items: [

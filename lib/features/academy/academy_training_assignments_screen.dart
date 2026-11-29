@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -184,7 +185,9 @@ class _TrainingAssignmentsState
     try {
       return await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: Text(title),
                   content: TextField(
                       controller: controller,
@@ -200,7 +203,7 @@ class _TrainingAssignmentsState
                         onPressed: () =>
                             Navigator.pop(ctx, controller.text.trim()),
                         child: const Text('تأكيد')),
-                  ]));
+                  ])));
     } finally {
       controller.dispose();
     }

@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -5,14 +6,26 @@ import 'foundation_design.dart';
 import 'foundation_wallet_batch_dialog.dart';
 import 'foundation_institution_admin_session.dart';
 
-class FoundationWalletAuditJobScreen extends StatefulWidget {
+class FoundationWalletAuditJobScreen extends StatelessWidget {
   const FoundationWalletAuditJobScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationWalletAuditJobScreen> createState() => _AuditState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'التدقيق الممتد للمحافظ',
+      builder: (_) => _FoundationWalletAuditJobScreenBody());
 }
 
-class _AuditState
-    extends FoundationInstitutionAdminState<FoundationWalletAuditJobScreen> {
+class _FoundationWalletAuditJobScreenBody extends StatefulWidget {
+  const _FoundationWalletAuditJobScreenBody();
+
+  @override
+  State<_FoundationWalletAuditJobScreenBody> createState() => _AuditState();
+}
+
+class _AuditState extends FoundationInstitutionAdminState<
+    _FoundationWalletAuditJobScreenBody> {
   final student = TextEditingController();
   final wallets = <Map<String, dynamic>>[];
   String? cursor, jobCursor;

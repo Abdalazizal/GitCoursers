@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,14 +8,27 @@ import 'foundation_institution_admin_session.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'widgets/foundation_metric_grid.dart';
 
-class FoundationPolicyHistoryArchiveScreen extends StatefulWidget {
+class FoundationPolicyHistoryArchiveScreen extends StatelessWidget {
   const FoundationPolicyHistoryArchiveScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationPolicyHistoryArchiveScreen> createState() => _ArchiveState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'أرشيف السياسات ومراجعاتها',
+      builder: (_) => _FoundationPolicyHistoryArchiveScreenBody());
+}
+
+class _FoundationPolicyHistoryArchiveScreenBody extends StatefulWidget {
+  const _FoundationPolicyHistoryArchiveScreenBody();
+
+  @override
+  State<_FoundationPolicyHistoryArchiveScreenBody> createState() =>
+      _ArchiveState();
 }
 
 class _ArchiveState extends FoundationInstitutionAdminState<
-    FoundationPolicyHistoryArchiveScreen> {
+    _FoundationPolicyHistoryArchiveScreenBody> {
   final project = TextEditingController();
   PolicyHistoryArchiveReport? report;
   bool nonEmpty = false;

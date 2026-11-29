@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
@@ -108,7 +109,9 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (dialog) => AlertDialog(
+          builder: (dialog) => DiscardChangesGuard(
+              controllers: [prompt, answer, subject, explanation],
+              child: AlertDialog(
                 title: Text(
                     original == null ? 'إنشاء بطاقة تعلم' : 'تعديل البطاقة'),
                 content: SizedBox(
@@ -178,7 +181,7 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
                       },
                       child: const Text('حفظ البطاقة')),
                 ],
-              ));
+              )));
       if (accepted != true || !mounted) return;
       final now = DateTime.now();
       final item = <String, dynamic>{

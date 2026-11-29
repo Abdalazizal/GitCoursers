@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -226,122 +227,129 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
     try {
       await showDialog<void>(
           context: context,
-          builder: (dialog) => StatefulBuilder(
-              builder: (dialog, update) => AlertDialog(
-                    title: const Text('إشعار فتح محتوى مقفل'),
-                    content: SizedBox(
-                        width: 480,
-                        child:
-                            Column(mainAxisSize: MainAxisSize.min, children: [
-                          const Text(
-                              'تحقق من المتطلبات ثم اشترك في إشعار داخل التطبيق. '
-                              'يُعيد الخادم التحقق من تسجيلك ومن الإنجاز قبل الإشعار. '
-                              'هذه ليست رسالة SMS أو إشعارًا فوريًا خارج التطبيق.'),
-                          DropdownButtonFormField<String>(
-                            initialValue: type,
-                            items: const [
-                              DropdownMenuItem(
-                                  value: 'course', child: Text('دورة')),
-                              DropdownMenuItem(
-                                  value: 'unit', child: Text('وحدة')),
-                              DropdownMenuItem(
-                                  value: 'lesson', child: Text('درس'))
-                            ],
-                            onChanged: working
-                                ? null
-                                : (value) => update(() {
-                                      type = value ?? 'course';
-                                      if (type == 'course') {
-                                        id.text = widget.courseId;
-                                      } else {
-                                        id.clear();
-                                      }
-                                    }),
-                          ),
-                          TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(
-                                    TextLimits.short)
-                              ],
-                              controller: id,
-                              decoration: const InputDecoration(
-                                  labelText: 'المعرّف المؤسسي للعنصر المقفل')),
-                          if (message.isNotEmpty) Text(message),
-                        ])),
-                    actions: [
-                      TextButton(
-                          onPressed:
-                              working ? null : () => Navigator.pop(dialog),
-                          child: const Text('إغلاق')),
-                      FilledButton(
-                          onPressed: working
-                              ? null
-                              : () async {
-                                  update(() => working = true);
-                                  try {
-                                    await ensureAcademyAppCheck();
-                                    final core = {
-                                      'institutionId': _institution!,
-                                      'courseId': widget.courseId,
-                                      'cohortId': _cohortId!,
-                                      'targetType': type,
-                                      'targetId': id.text.trim()
-                                    };
-                                    final callable =
-                                        FirebaseFunctions.instanceFor(
-                                                region: 'us-central1')
-                                            .sessionCallable(
-                                                'academyPrerequisites');
-                                    final evaluation =
-                                        Map<String, dynamic>.from(
-                                            (await callable.call({
-                                      ...core,
-                                      'action': 'evaluate'
-                                    }))
-                                                .data as Map);
-                                    final state = Map<String, dynamic>.from(
-                                        evaluation['result'] as Map);
-                                    if (state['allowed'] == true) {
-                                      message =
-                                          'المحتوى متاح بالفعل؛ لا يحتاج إلى اشتراك.';
-                                    } else {
-                                      final prior = Map<String, dynamic>.from(
-                                          (await callable.call({
-                                        ...core,
-                                        'action': 'unlockStatus'
-                                      }))
-                                              .data as Map);
-                                      final item = prior['item'];
-                                      if (item is Map &&
-                                          item['status'] == 'armed') {
-                                        message = 'الاشتراك موجود بالفعل.';
-                                      } else {
-                                        final reply = Map<String, dynamic>.from(
-                                            (await callable.call({
+          builder: (dialog) => DiscardChangesGuard(
+              controllers: [id],
+              child: StatefulBuilder(
+                  builder: (dialog, update) => AlertDialog(
+                        title: const Text('إشعار فتح محتوى مقفل'),
+                        content: SizedBox(
+                            width: 480,
+                            child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Text(
+                                      'تحقق من المتطلبات ثم اشترك في إشعار داخل التطبيق. '
+                                      'يُعيد الخادم التحقق من تسجيلك ومن الإنجاز قبل الإشعار. '
+                                      'هذه ليست رسالة SMS أو إشعارًا فوريًا خارج التطبيق.'),
+                                  DropdownButtonFormField<String>(
+                                    isExpanded: true,
+                                    initialValue: type,
+                                    items: const [
+                                      DropdownMenuItem(
+                                          value: 'course', child: Text('دورة')),
+                                      DropdownMenuItem(
+                                          value: 'unit', child: Text('وحدة')),
+                                      DropdownMenuItem(
+                                          value: 'lesson', child: Text('درس'))
+                                    ],
+                                    onChanged: working
+                                        ? null
+                                        : (value) => update(() {
+                                              type = value ?? 'course';
+                                              if (type == 'course') {
+                                                id.text = widget.courseId;
+                                              } else {
+                                                id.clear();
+                                              }
+                                            }),
+                                  ),
+                                  TextField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      controller: id,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'المعرّف المؤسسي للعنصر المقفل')),
+                                  if (message.isNotEmpty) Text(message),
+                                ])),
+                        actions: [
+                          TextButton(
+                              onPressed:
+                                  working ? null : () => Navigator.pop(dialog),
+                              child: const Text('إغلاق')),
+                          FilledButton(
+                              onPressed: working
+                                  ? null
+                                  : () async {
+                                      update(() => working = true);
+                                      try {
+                                        await ensureAcademyAppCheck();
+                                        final core = {
+                                          'institutionId': _institution!,
+                                          'courseId': widget.courseId,
+                                          'cohortId': _cohortId!,
+                                          'targetType': type,
+                                          'targetId': id.text.trim()
+                                        };
+                                        final callable =
+                                            FirebaseFunctions.instanceFor(
+                                                    region: 'us-central1')
+                                                .sessionCallable(
+                                                    'academyPrerequisites');
+                                        final evaluation =
+                                            Map<String, dynamic>.from(
+                                                (await callable.call({
                                           ...core,
-                                          'action': 'unlockSubscribe',
-                                          'expectedRevision': item is Map
-                                              ? (item['revision'] as num)
-                                                  .toInt()
-                                              : 0,
+                                          'action': 'evaluate'
                                         }))
-                                                .data as Map);
-                                        message = reply['status'] == 'armed'
-                                            ? 'تم إنشاء الاشتراك بأمان. '
-                                                'سيظهر تنبيه في صندوق الإشعارات عند تحقق المتطلبات.'
-                                            : 'لم يبدأ الاشتراك';
+                                                    .data as Map);
+                                        final state = Map<String, dynamic>.from(
+                                            evaluation['result'] as Map);
+                                        if (state['allowed'] == true) {
+                                          message =
+                                              'المحتوى متاح بالفعل؛ لا يحتاج إلى اشتراك.';
+                                        } else {
+                                          final prior =
+                                              Map<String, dynamic>.from(
+                                                  (await callable.call({
+                                            ...core,
+                                            'action': 'unlockStatus'
+                                          }))
+                                                      .data as Map);
+                                          final item = prior['item'];
+                                          if (item is Map &&
+                                              item['status'] == 'armed') {
+                                            message = 'الاشتراك موجود بالفعل.';
+                                          } else {
+                                            final reply =
+                                                Map<String, dynamic>.from(
+                                                    (await callable.call({
+                                              ...core,
+                                              'action': 'unlockSubscribe',
+                                              'expectedRevision': item is Map
+                                                  ? (item['revision'] as num)
+                                                      .toInt()
+                                                  : 0,
+                                            }))
+                                                        .data as Map);
+                                            message = reply['status'] == 'armed'
+                                                ? 'تم إنشاء الاشتراك بأمان. '
+                                                    'سيظهر تنبيه في صندوق الإشعارات عند تحقق المتطلبات.'
+                                                : 'لم يبدأ الاشتراك';
+                                          }
+                                        }
+                                      } catch (e) {
+                                        message = 'تعذر الاشتراك: $e';
                                       }
-                                    }
-                                  } catch (e) {
-                                    message = 'تعذر الاشتراك: $e';
-                                  }
-                                  if (dialog.mounted) {
-                                    update(() => working = false);
-                                  }
-                                },
-                          child: const Text('تحقق واشترك'))
-                    ],
-                  )));
+                                      if (dialog.mounted) {
+                                        update(() => working = false);
+                                      }
+                                    },
+                              child: const Text('تحقق واشترك'))
+                        ],
+                      ))));
     } finally {
       id.dispose();
     }

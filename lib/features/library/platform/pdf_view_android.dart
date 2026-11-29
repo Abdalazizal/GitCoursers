@@ -1,3 +1,4 @@
+import '../../../app/widgets/discard_changes_guard.dart';
 import '../../../app/text_limits.dart';
 import 'dart:io';
 
@@ -155,31 +156,33 @@ class _NativeAndroidPdfViewState extends State<NativeAndroidPdfView> {
     try {
       final requested = await horizonShowDialog<int>(
         context: context,
-        builder: (ctx) => AlertDialog(
-          title: const Text('الانتقال إلى صفحة'),
-          content: TextField(
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(TextLimits.short)
-            ],
-            controller: controller,
-            autofocus: true,
-            keyboardType: TextInputType.number,
-            decoration:
-                InputDecoration(labelText: 'رقم الصفحة (1–$_pageCount)'),
-          ),
-          actions: [
-            TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('إلغاء')),
-            FilledButton(
-                onPressed: () {
-                  final page = int.tryParse(controller.text.trim());
-                  if (page == null || page < 1 || page > _pageCount) return;
-                  Navigator.pop(ctx, page - 1);
-                },
-                child: const Text('انتقال')),
-          ],
-        ),
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
+              title: const Text('الانتقال إلى صفحة'),
+              content: TextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
+                controller: controller,
+                autofocus: true,
+                keyboardType: TextInputType.number,
+                decoration:
+                    InputDecoration(labelText: 'رقم الصفحة (1–$_pageCount)'),
+              ),
+              actions: [
+                TextButton(
+                    onPressed: () => Navigator.pop(ctx),
+                    child: const Text('إلغاء')),
+                FilledButton(
+                    onPressed: () {
+                      final page = int.tryParse(controller.text.trim());
+                      if (page == null || page < 1 || page > _pageCount) return;
+                      Navigator.pop(ctx, page - 1);
+                    },
+                    child: const Text('انتقال')),
+              ],
+            )),
       );
       if (requested != null && mounted && requested != _pageIndex) {
         await _render(requested);

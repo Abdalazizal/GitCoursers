@@ -1,3 +1,4 @@
+import '../../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import '../../../core/export/safe_csv.dart';
@@ -1028,182 +1029,194 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
         '${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
     final result = await showDialog<Map<String, dynamic>>(
         context: context,
-        builder: (ctx) => StatefulBuilder(
-            builder: (ctx, update) => Directionality(
-                textDirection: TextDirection.rtl,
-                child: AlertDialog(
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(22)),
-                  title: Text(source == null
-                      ? 'إضافة موعد أكاديمي'
-                      : 'تعديل الموعد الأكاديمي'),
-                  content: SizedBox(
-                      width: 520,
-                      child: SingleChildScrollView(
-                          child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                            TextField(
-                                controller: title,
-                                maxLength: 180,
-                                decoration: const InputDecoration(
-                                    labelText: 'عنوان الموعد *',
-                                    prefixIcon: Icon(Icons.title))),
-                            const SizedBox(height: 8),
-                            DropdownButtonFormField<String>(
-                                initialValue: type,
-                                decoration: const InputDecoration(
-                                    labelText: 'نوع الموعد'),
-                                items: [
-                                  for (final e
-                                      in AcademicCalendar.types.entries)
-                                    DropdownMenuItem(
-                                        value: e.key, child: Text(e.value))
-                                ],
-                                onChanged: (v) =>
-                                    update(() => type = v ?? type)),
-                            const SizedBox(height: 8),
-                            OutlinedButton.icon(
-                                onPressed: () async {
-                                  final day = await showDatePicker(
-                                      context: ctx,
-                                      initialDate: start,
-                                      firstDate: DateTime(2000),
-                                      lastDate: DateTime(2100));
-                                  if (day == null || !ctx.mounted) return;
-                                  final time = await horizonShowTimePicker(
-                                      context: ctx,
-                                      initialTime:
-                                          TimeOfDay.fromDateTime(start));
-                                  if (time != null) {
-                                    update(() {
-                                      final duration = end.difference(start);
-                                      start = DateTime(day.year, day.month,
-                                          day.day, time.hour, time.minute);
-                                      end = start.add(duration);
-                                    });
-                                  }
-                                },
-                                icon: const Icon(Icons.event),
-                                label: Text('البداية: ${format(start)}')),
-                            OutlinedButton.icon(
-                                onPressed: () async {
-                                  final day = await showDatePicker(
-                                      context: ctx,
-                                      initialDate: end,
-                                      firstDate: DateTime(2000),
-                                      lastDate: DateTime(2100));
-                                  if (day == null || !ctx.mounted) return;
-                                  final time = await horizonShowTimePicker(
-                                      context: ctx,
-                                      initialTime: TimeOfDay.fromDateTime(end));
-                                  if (time != null) {
-                                    update(() => end = DateTime(
-                                        day.year,
-                                        day.month,
-                                        day.day,
-                                        time.hour,
-                                        time.minute));
-                                  }
-                                },
-                                icon: const Icon(Icons.schedule),
-                                label: Text('النهاية: ${format(end)}')),
-                            DropdownButtonFormField<String>(
-                                initialValue: repeat,
-                                decoration:
-                                    const InputDecoration(labelText: 'التكرار'),
-                                items: [
-                                  for (final e
-                                      in AcademicCalendar.repeats.entries)
-                                    DropdownMenuItem(
-                                        value: e.key, child: Text(e.value))
-                                ],
-                                onChanged: (v) =>
-                                    update(() => repeat = v ?? repeat)),
-                            DropdownButtonFormField<String>(
-                                initialValue: priority,
-                                decoration: const InputDecoration(
-                                    labelText: 'الأولوية'),
-                                items: [
-                                  for (final e
-                                      in AcademicCalendar.priorities.entries)
-                                    DropdownMenuItem(
-                                        value: e.key, child: Text(e.value))
-                                ],
-                                onChanged: (v) =>
-                                    update(() => priority = v ?? priority)),
-                            DropdownButtonFormField<String>(
-                                initialValue: mode,
-                                decoration: const InputDecoration(
-                                    labelText: 'طريقة الحضور'),
-                                items: [
-                                  for (final e
-                                      in AcademicCalendar.meetingModes.entries)
-                                    DropdownMenuItem(
-                                        value: e.key, child: Text(e.value))
-                                ],
-                                onChanged: (v) =>
-                                    update(() => mode = v ?? mode)),
-                            const SizedBox(height: 8),
-                            const Text('التذكيرات (حتى ثلاثة)',
-                                style: TextStyle(fontWeight: FontWeight.bold)),
-                            Wrap(spacing: 6, runSpacing: 4, children: [
-                              for (final entry
-                                  in CalendarReminderRules.choices.entries)
-                                FilterChip(
-                                    label: Text(entry.value),
-                                    selected: reminders.contains(entry.key),
-                                    onSelected: (selected) => update(() {
-                                          if (selected &&
-                                              reminders.length < 3) {
-                                            reminders.add(entry.key);
-                                          }
-                                          if (!selected) {
-                                            reminders.remove(entry.key);
-                                          }
-                                        })),
-                            ]),
-                            TextField(
-                                controller: notes,
-                                maxLength: 3000,
-                                maxLines: 3,
-                                decoration: const InputDecoration(
-                                    labelText: 'الملاحظات والتفاصيل')),
-                            if (error != null)
-                              Text(error!,
-                                  style: TextStyle(
-                                      color:
-                                          Theme.of(context).colorScheme.error)),
-                          ]))),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(ctx),
-                        child: const Text('إلغاء')),
-                    FilledButton(
-                        onPressed: () {
-                          if (title.text.trim().isEmpty ||
-                              !end.isAfter(start) ||
-                              end.difference(start) > const Duration(days: 7)) {
-                            update(() => error =
-                                'أدخل عنواناً صحيحاً، واجعل النهاية بعد البداية بمدة لا تتجاوز 7 أيام.');
-                            return;
-                          }
-                          Navigator.pop(ctx, {
-                            'title': title.text.trim(),
-                            'notes': notes.text.trim(),
-                            'start': start,
-                            'end': end,
-                            'type': type,
-                            'repeat': repeat,
-                            'priority': priority,
-                            'meetingMode': mode,
-                            'reminderMinutes': reminders.toList()..sort()
-                          });
-                        },
-                        child: const Text('حفظ الموعد'))
-                  ],
-                ))));
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [title, notes],
+            child: StatefulBuilder(
+                builder: (ctx, update) => Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: AlertDialog(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(22)),
+                      title: Text(source == null
+                          ? 'إضافة موعد أكاديمي'
+                          : 'تعديل الموعد الأكاديمي'),
+                      content: SizedBox(
+                          width: 520,
+                          child: SingleChildScrollView(
+                              child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                TextField(
+                                    controller: title,
+                                    maxLength: 180,
+                                    decoration: const InputDecoration(
+                                        labelText: 'عنوان الموعد *',
+                                        prefixIcon: Icon(Icons.title))),
+                                const SizedBox(height: 8),
+                                DropdownButtonFormField<String>(
+                                    isExpanded: true,
+                                    initialValue: type,
+                                    decoration: const InputDecoration(
+                                        labelText: 'نوع الموعد'),
+                                    items: [
+                                      for (final e
+                                          in AcademicCalendar.types.entries)
+                                        DropdownMenuItem(
+                                            value: e.key, child: Text(e.value))
+                                    ],
+                                    onChanged: (v) =>
+                                        update(() => type = v ?? type)),
+                                const SizedBox(height: 8),
+                                OutlinedButton.icon(
+                                    onPressed: () async {
+                                      final day = await showDatePicker(
+                                          context: ctx,
+                                          initialDate: start,
+                                          firstDate: DateTime(2000),
+                                          lastDate: DateTime(2100));
+                                      if (day == null || !ctx.mounted) return;
+                                      final time = await horizonShowTimePicker(
+                                          context: ctx,
+                                          initialTime:
+                                              TimeOfDay.fromDateTime(start));
+                                      if (time != null) {
+                                        update(() {
+                                          final duration =
+                                              end.difference(start);
+                                          start = DateTime(day.year, day.month,
+                                              day.day, time.hour, time.minute);
+                                          end = start.add(duration);
+                                        });
+                                      }
+                                    },
+                                    icon: const Icon(Icons.event),
+                                    label: Text('البداية: ${format(start)}')),
+                                OutlinedButton.icon(
+                                    onPressed: () async {
+                                      final day = await showDatePicker(
+                                          context: ctx,
+                                          initialDate: end,
+                                          firstDate: DateTime(2000),
+                                          lastDate: DateTime(2100));
+                                      if (day == null || !ctx.mounted) return;
+                                      final time = await horizonShowTimePicker(
+                                          context: ctx,
+                                          initialTime:
+                                              TimeOfDay.fromDateTime(end));
+                                      if (time != null) {
+                                        update(() => end = DateTime(
+                                            day.year,
+                                            day.month,
+                                            day.day,
+                                            time.hour,
+                                            time.minute));
+                                      }
+                                    },
+                                    icon: const Icon(Icons.schedule),
+                                    label: Text('النهاية: ${format(end)}')),
+                                DropdownButtonFormField<String>(
+                                    isExpanded: true,
+                                    initialValue: repeat,
+                                    decoration: const InputDecoration(
+                                        labelText: 'التكرار'),
+                                    items: [
+                                      for (final e
+                                          in AcademicCalendar.repeats.entries)
+                                        DropdownMenuItem(
+                                            value: e.key, child: Text(e.value))
+                                    ],
+                                    onChanged: (v) =>
+                                        update(() => repeat = v ?? repeat)),
+                                DropdownButtonFormField<String>(
+                                    isExpanded: true,
+                                    initialValue: priority,
+                                    decoration: const InputDecoration(
+                                        labelText: 'الأولوية'),
+                                    items: [
+                                      for (final e in AcademicCalendar
+                                          .priorities.entries)
+                                        DropdownMenuItem(
+                                            value: e.key, child: Text(e.value))
+                                    ],
+                                    onChanged: (v) =>
+                                        update(() => priority = v ?? priority)),
+                                DropdownButtonFormField<String>(
+                                    isExpanded: true,
+                                    initialValue: mode,
+                                    decoration: const InputDecoration(
+                                        labelText: 'طريقة الحضور'),
+                                    items: [
+                                      for (final e in AcademicCalendar
+                                          .meetingModes.entries)
+                                        DropdownMenuItem(
+                                            value: e.key, child: Text(e.value))
+                                    ],
+                                    onChanged: (v) =>
+                                        update(() => mode = v ?? mode)),
+                                const SizedBox(height: 8),
+                                const Text('التذكيرات (حتى ثلاثة)',
+                                    style:
+                                        TextStyle(fontWeight: FontWeight.bold)),
+                                Wrap(spacing: 6, runSpacing: 4, children: [
+                                  for (final entry
+                                      in CalendarReminderRules.choices.entries)
+                                    FilterChip(
+                                        label: Text(entry.value),
+                                        selected: reminders.contains(entry.key),
+                                        onSelected: (selected) => update(() {
+                                              if (selected &&
+                                                  reminders.length < 3) {
+                                                reminders.add(entry.key);
+                                              }
+                                              if (!selected) {
+                                                reminders.remove(entry.key);
+                                              }
+                                            })),
+                                ]),
+                                TextField(
+                                    controller: notes,
+                                    maxLength: 3000,
+                                    maxLines: 3,
+                                    decoration: const InputDecoration(
+                                        labelText: 'الملاحظات والتفاصيل')),
+                                if (error != null)
+                                  Text(error!,
+                                      style: TextStyle(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .error)),
+                              ]))),
+                      actions: [
+                        TextButton(
+                            onPressed: () => Navigator.pop(ctx),
+                            child: const Text('إلغاء')),
+                        FilledButton(
+                            onPressed: () {
+                              if (title.text.trim().isEmpty ||
+                                  !end.isAfter(start) ||
+                                  end.difference(start) >
+                                      const Duration(days: 7)) {
+                                update(() => error =
+                                    'أدخل عنواناً صحيحاً، واجعل النهاية بعد البداية بمدة لا تتجاوز 7 أيام.');
+                                return;
+                              }
+                              Navigator.pop(ctx, {
+                                'title': title.text.trim(),
+                                'notes': notes.text.trim(),
+                                'start': start,
+                                'end': end,
+                                'type': type,
+                                'repeat': repeat,
+                                'priority': priority,
+                                'meetingMode': mode,
+                                'reminderMinutes': reminders.toList()..sort()
+                              });
+                            },
+                            child: const Text('حفظ الموعد'))
+                      ],
+                    )))));
     title.dispose();
     notes.dispose();
     if (result == null) return;

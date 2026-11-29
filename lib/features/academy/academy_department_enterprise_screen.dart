@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -10,18 +11,36 @@ import 'academy_attendance_screen.dart';
 
 /// Institutional department controls. The local offline operations are never
 /// treated as approved HR, SIS, assessment or enrollment evidence.
-class AcademyDepartmentEnterpriseScreen extends StatefulWidget {
+class AcademyDepartmentEnterpriseScreen extends StatelessWidget {
   const AcademyDepartmentEnterpriseScreen(
       {super.key, required this.institutionId, required this.role});
+
   final String institutionId;
   final String role;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyDepartmentEnterpriseScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'إدارة الأقسام التعليمية المؤسسية',
+      builder: (_) => _AcademyDepartmentEnterpriseScreenBody(
+          institutionId: institutionId, role: role));
+}
+
+class _AcademyDepartmentEnterpriseScreenBody extends StatefulWidget {
+  const _AcademyDepartmentEnterpriseScreenBody(
+      {required this.institutionId, required this.role});
+
+  final String institutionId;
+  final String role;
+
+  @override
+  State<_AcademyDepartmentEnterpriseScreenBody> createState() =>
       _AcademyDepartmentEnterpriseScreenState();
 }
 
 class _AcademyDepartmentEnterpriseScreenState
-    extends State<AcademyDepartmentEnterpriseScreen> {
+    extends State<_AcademyDepartmentEnterpriseScreenBody> {
   static const labels = <String, String>{
     'staff': 'الكادر التعليمي',
     'resource': 'المرافق والموارد',
@@ -869,6 +888,7 @@ class _AcademyDepartmentEnterpriseScreenState
     if (options != null) {
       final selected = _field(name).text;
       return DropdownButtonFormField<String>(
+          isExpanded: true,
           key: ValueKey('$_type$name'),
           initialValue: options.contains(selected) ? selected : options.first,
           decoration: InputDecoration(labelText: fieldNames[name] ?? name),
@@ -990,6 +1010,7 @@ class _AcademyDepartmentEnterpriseScreenState
                 label: const Text('قراءة السجلات والصلاحيات من الخادم')),
             if (const ['edit', 'schedule', 'enroll'].any(_rights.contains)) ...[
               DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: _type,
                   decoration:
                       const InputDecoration(labelText: 'نوع السجل / المحرر'),

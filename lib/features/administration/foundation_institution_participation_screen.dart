@@ -1,18 +1,31 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 
-class FoundationInstitutionParticipationScreen extends StatefulWidget {
+class FoundationInstitutionParticipationScreen extends StatelessWidget {
   const FoundationInstitutionParticipationScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationInstitutionParticipationScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'سياسة نقاط المؤسسة',
+      builder: (_) => _FoundationInstitutionParticipationScreenBody());
+}
+
+class _FoundationInstitutionParticipationScreenBody extends StatefulWidget {
+  const _FoundationInstitutionParticipationScreenBody();
+
+  @override
+  State<_FoundationInstitutionParticipationScreenBody> createState() =>
       _ParticipationState();
 }
 
 class _ParticipationState extends FoundationInstitutionAdminState<
-    FoundationInstitutionParticipationScreen> {
+    _FoundationInstitutionParticipationScreenBody> {
   final points = TextEditingController(),
       level = TextEditingController(),
       revision = TextEditingController();

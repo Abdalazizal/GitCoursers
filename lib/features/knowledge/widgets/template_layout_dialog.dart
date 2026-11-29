@@ -1,3 +1,4 @@
+import '../../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import '../../../app/widgets/horizon_motion_list.dart';
@@ -91,20 +92,22 @@ class _LayoutState extends State<TemplateLayoutDialog> {
     try {
       final next = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => KnowledgeAccountFence(
-              account: widget.account,
-              child: AlertDialog(
-                  title: Text(b.title),
-                  content: TextField(
-                      controller: c, maxLength: widget.limit, maxLines: 8),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(ctx),
-                        child: const Text('إلغاء')),
-                    FilledButton(
-                        onPressed: () => Navigator.pop(ctx, c.text),
-                        child: const Text('حفظ القسم'))
-                  ])));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [c],
+              child: KnowledgeAccountFence(
+                  account: widget.account,
+                  child: AlertDialog(
+                      title: Text(b.title),
+                      content: TextField(
+                          controller: c, maxLength: widget.limit, maxLines: 8),
+                      actions: [
+                        TextButton(
+                            onPressed: () => Navigator.pop(ctx),
+                            child: const Text('إلغاء')),
+                        FilledButton(
+                            onPressed: () => Navigator.pop(ctx, c.text),
+                            child: const Text('حفظ القسم'))
+                      ]))));
       if (mounted && next != null && next.trim().isNotEmpty) {
         update(() => blocks[i] = TemplateLayoutBlock(b.id, b.title, next));
       }
@@ -118,19 +121,21 @@ class _LayoutState extends State<TemplateLayoutDialog> {
     try {
       final name = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => KnowledgeAccountFence(
-              account: widget.account,
-              child: AlertDialog(
-                  title: const Text('إعادة تسمية الحقل في جميع المواضع'),
-                  content: TextField(controller: c, maxLength: 60),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(ctx),
-                        child: const Text('إلغاء')),
-                    FilledButton(
-                        onPressed: () => Navigator.pop(ctx, c.text),
-                        child: const Text('تغيير'))
-                  ])));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [c],
+              child: KnowledgeAccountFence(
+                  account: widget.account,
+                  child: AlertDialog(
+                      title: const Text('إعادة تسمية الحقل في جميع المواضع'),
+                      content: TextField(controller: c, maxLength: 60),
+                      actions: [
+                        TextButton(
+                            onPressed: () => Navigator.pop(ctx),
+                            child: const Text('إلغاء')),
+                        FilledButton(
+                            onPressed: () => Navigator.pop(ctx, c.text),
+                            child: const Text('تغيير'))
+                      ]))));
       if (!mounted || name == null) return;
       try {
         final full = compose();

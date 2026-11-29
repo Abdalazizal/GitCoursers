@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -148,190 +149,222 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
     try {
       final candidate = await showSettledDialog<Map<String, dynamic>>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                    title: Text(old == null
-                        ? 'إنشاء قسم تعليمي'
-                        : 'محرر القسم التعليمي'),
-                    content: SizedBox(
-                        width: 620,
-                        child: SingleChildScrollView(
-                            child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            DropdownButtonFormField<String>(
-                                initialValue: parent,
-                                decoration: const InputDecoration(
-                                    labelText: 'المجال التعليمي الأب'),
-                                items: [
-                                  for (final f in fields)
-                                    DropdownMenuItem(
-                                        value: f['id'].toString(),
-                                        child: Text('${f['title']}'))
-                                ],
-                                onChanged: (v) => update(() => parent = v)),
-                            TextField(
-                                controller: title,
-                                maxLength: 180,
-                                decoration: const InputDecoration(
-                                    labelText: 'اسم القسم *')),
-                            TextField(
-                                controller: code,
-                                maxLength: 32,
-                                decoration: const InputDecoration(
-                                    labelText:
-                                        'الرمز الأكاديمي (حروف لاتينية وأرقام)')),
-                            TextField(
-                                controller: owner,
-                                maxLength: 180,
-                                decoration: const InputDecoration(
-                                    labelText: 'المسؤول الأكاديمي')),
-                            TextField(
-                                controller: description,
-                                maxLength: 2000,
-                                maxLines: 2,
-                                decoration: const InputDecoration(
-                                    labelText: 'وصف القسم')),
-                            TextField(
-                                controller: mission,
-                                maxLength: 2000,
-                                maxLines: 3,
-                                decoration: const InputDecoration(
-                                    labelText: 'رسالة القسم وأغراضه')),
-                            TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.long)
-                                ],
-                                controller: objectives,
-                                maxLines: 4,
-                                decoration: const InputDecoration(
-                                    labelText:
-                                        'الأهداف التعليمية (هدف في كل سطر؛ حتى 12)')),
-                            TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.short)
-                                ],
-                                controller: capacity,
-                                keyboardType: TextInputType.number,
-                                decoration: const InputDecoration(
-                                    labelText:
-                                        'السعة الطلابية التخطيطية (0–1000000)')),
-                            TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.short)
-                                ],
-                                controller: review,
-                                keyboardType: TextInputType.number,
-                                decoration: const InputDecoration(
-                                    labelText:
-                                        'دورية المراجعة بالشهور (1–36)')),
-                            DropdownButtonFormField<String>(
-                                initialValue: language,
-                                decoration: const InputDecoration(
-                                    labelText: 'لغة التعليم'),
-                                items: const [
-                                  DropdownMenuItem(
-                                      value: 'ar', child: Text('العربية')),
-                                  DropdownMenuItem(
-                                      value: 'en', child: Text('الإنجليزية')),
-                                  DropdownMenuItem(
-                                      value: 'bilingual',
-                                      child: Text('ثنائي اللغة')),
-                                ],
-                                onChanged: (v) =>
-                                    update(() => language = v ?? 'ar')),
-                            TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.short)
-                                ],
-                                controller: color,
-                                decoration: const InputDecoration(
-                                    labelText: 'لون هوية القسم (#RRGGBB)')),
-                            TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.long)
-                                ],
-                                controller: keywords,
-                                maxLines: 2,
-                                decoration: const InputDecoration(
-                                    labelText:
-                                        'كلمات مفتاحية (فواصل؛ حتى 20)')),
-                            if (error != null)
-                              Text(error!,
-                                  style: TextStyle(
-                                      color: Theme.of(ctx).colorScheme.error)),
-                          ],
-                        ))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () {
-                            final hour = int.tryParse(capacity.text.trim());
-                            final interval = int.tryParse(review.text.trim());
-                            if (title.text.trim().isEmpty ||
-                                parent == null ||
-                                hour == null ||
-                                interval == null) {
-                              update(() => error =
-                                  'أدخل اسم القسم والمجال والأعداد الصحيحة.');
-                              return;
-                            }
-                            final now = DateTime.now();
-                            final record = old == null
-                                ? AcademyCurriculum.create(
-                                    id: 'department_${now.microsecondsSinceEpoch}',
-                                    type: 'department',
-                                    title: title.text,
-                                    parentId: parent,
-                                    now: now)
-                                : <String, dynamic>{...old};
-                            final next = <String, dynamic>{
-                              ...record,
-                              'title': title.text.trim(),
-                              'parentId': parent,
-                              'description': description.text.trim(),
-                              'departmentCode': code.text.trim(),
-                              'academicOwner': owner.text.trim(),
-                              'mission': mission.text.trim(),
-                              'learningObjectives': [
-                                for (final line in objectives.text.split('\n'))
-                                  if (line.trim().isNotEmpty) line.trim()
-                              ],
-                              'studentCapacity': hour,
-                              'reviewCycleMonths': interval,
-                              'language': language,
-                              'departmentColor': color.text.trim(),
-                              'departmentKeywords': [
-                                for (final word
-                                    in keywords.text.split(RegExp(r'[,،]')))
-                                  if (word.trim().isNotEmpty) word.trim()
-                              ],
-                              'status': 'draft',
-                              'updatedAt': now.toUtc().toIso8601String(),
-                            };
-                            final proposed = [
-                              for (final node in nodes)
-                                if (node['id'] == next['id']) next else node,
-                              if (old == null) next
-                            ];
-                            final issues =
-                                AcademyCurriculum.validateAll(proposed, links);
-                            if (issues.isNotEmpty) {
-                              update(() => error = issues.first);
-                              return;
-                            }
-                            Navigator.pop(ctx, next);
-                          },
-                          child: const Text('معاينة التحقق وحفظ المسودة')),
-                    ],
-                  )));
+          builder: (ctx) => DiscardChangesGuard(
+                  controllers: [
+                    title,
+                    code,
+                    owner,
+                    description,
+                    mission,
+                    objectives,
+                    capacity,
+                    review,
+                    color,
+                    keywords
+                  ],
+                  child: StatefulBuilder(
+                      builder: (ctx, update) => AlertDialog(
+                            title: Text(old == null
+                                ? 'إنشاء قسم تعليمي'
+                                : 'محرر القسم التعليمي'),
+                            content: SizedBox(
+                                width: 620,
+                                child: SingleChildScrollView(
+                                    child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    DropdownButtonFormField<String>(
+                                        isExpanded: true,
+                                        initialValue: parent,
+                                        decoration: const InputDecoration(
+                                            labelText: 'المجال التعليمي الأب'),
+                                        items: [
+                                          for (final f in fields)
+                                            DropdownMenuItem(
+                                                value: f['id'].toString(),
+                                                child: Text('${f['title']}'))
+                                        ],
+                                        onChanged: (v) =>
+                                            update(() => parent = v)),
+                                    TextField(
+                                        controller: title,
+                                        maxLength: 180,
+                                        decoration: const InputDecoration(
+                                            labelText: 'اسم القسم *')),
+                                    TextField(
+                                        controller: code,
+                                        maxLength: 32,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'الرمز الأكاديمي (حروف لاتينية وأرقام)')),
+                                    TextField(
+                                        controller: owner,
+                                        maxLength: 180,
+                                        decoration: const InputDecoration(
+                                            labelText: 'المسؤول الأكاديمي')),
+                                    TextField(
+                                        controller: description,
+                                        maxLength: 2000,
+                                        maxLines: 2,
+                                        decoration: const InputDecoration(
+                                            labelText: 'وصف القسم')),
+                                    TextField(
+                                        controller: mission,
+                                        maxLength: 2000,
+                                        maxLines: 3,
+                                        decoration: const InputDecoration(
+                                            labelText: 'رسالة القسم وأغراضه')),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.long)
+                                        ],
+                                        controller: objectives,
+                                        maxLines: 4,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'الأهداف التعليمية (هدف في كل سطر؛ حتى 12)')),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: capacity,
+                                        keyboardType: TextInputType.number,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'السعة الطلابية التخطيطية (0–1000000)')),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: review,
+                                        keyboardType: TextInputType.number,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'دورية المراجعة بالشهور (1–36)')),
+                                    DropdownButtonFormField<String>(
+                                        isExpanded: true,
+                                        initialValue: language,
+                                        decoration: const InputDecoration(
+                                            labelText: 'لغة التعليم'),
+                                        items: const [
+                                          DropdownMenuItem(
+                                              value: 'ar',
+                                              child: Text('العربية')),
+                                          DropdownMenuItem(
+                                              value: 'en',
+                                              child: Text('الإنجليزية')),
+                                          DropdownMenuItem(
+                                              value: 'bilingual',
+                                              child: Text('ثنائي اللغة')),
+                                        ],
+                                        onChanged: (v) =>
+                                            update(() => language = v ?? 'ar')),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
+                                        controller: color,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'لون هوية القسم (#RRGGBB)')),
+                                    TextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.long)
+                                        ],
+                                        controller: keywords,
+                                        maxLines: 2,
+                                        decoration: const InputDecoration(
+                                            labelText:
+                                                'كلمات مفتاحية (فواصل؛ حتى 20)')),
+                                    if (error != null)
+                                      Text(error!,
+                                          style: TextStyle(
+                                              color: Theme.of(ctx)
+                                                  .colorScheme
+                                                  .error)),
+                                  ],
+                                ))),
+                            actions: [
+                              TextButton(
+                                  onPressed: () => Navigator.pop(ctx),
+                                  child: const Text('إلغاء')),
+                              FilledButton(
+                                  onPressed: () {
+                                    final hour =
+                                        int.tryParse(capacity.text.trim());
+                                    final interval =
+                                        int.tryParse(review.text.trim());
+                                    if (title.text.trim().isEmpty ||
+                                        parent == null ||
+                                        hour == null ||
+                                        interval == null) {
+                                      update(() => error =
+                                          'أدخل اسم القسم والمجال والأعداد الصحيحة.');
+                                      return;
+                                    }
+                                    final now = DateTime.now();
+                                    final record = old == null
+                                        ? AcademyCurriculum.create(
+                                            id: 'department_${now.microsecondsSinceEpoch}',
+                                            type: 'department',
+                                            title: title.text,
+                                            parentId: parent,
+                                            now: now)
+                                        : <String, dynamic>{...old};
+                                    final next = <String, dynamic>{
+                                      ...record,
+                                      'title': title.text.trim(),
+                                      'parentId': parent,
+                                      'description': description.text.trim(),
+                                      'departmentCode': code.text.trim(),
+                                      'academicOwner': owner.text.trim(),
+                                      'mission': mission.text.trim(),
+                                      'learningObjectives': [
+                                        for (final line
+                                            in objectives.text.split('\n'))
+                                          if (line.trim().isNotEmpty)
+                                            line.trim()
+                                      ],
+                                      'studentCapacity': hour,
+                                      'reviewCycleMonths': interval,
+                                      'language': language,
+                                      'departmentColor': color.text.trim(),
+                                      'departmentKeywords': [
+                                        for (final word in keywords.text
+                                            .split(RegExp(r'[,،]')))
+                                          if (word.trim().isNotEmpty)
+                                            word.trim()
+                                      ],
+                                      'status': 'draft',
+                                      'updatedAt':
+                                          now.toUtc().toIso8601String(),
+                                    };
+                                    final proposed = [
+                                      for (final node in nodes)
+                                        if (node['id'] == next['id'])
+                                          next
+                                        else
+                                          node,
+                                      if (old == null) next
+                                    ];
+                                    final issues =
+                                        AcademyCurriculum.validateAll(
+                                            proposed, links);
+                                    if (issues.isNotEmpty) {
+                                      update(() => error = issues.first);
+                                      return;
+                                    }
+                                    Navigator.pop(ctx, next);
+                                  },
+                                  child:
+                                      const Text('معاينة التحقق وحفظ المسودة')),
+                            ],
+                          ))));
       if (candidate != null && mounted) {
         final updated = [
           for (final node in nodes)
@@ -452,6 +485,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                       width: 500,
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
                         DropdownButtonFormField<String>(
+                            isExpanded: true,
                             initialValue: specId,
                             decoration: const InputDecoration(
                                 labelText: 'التخصص المحلي'),
@@ -466,6 +500,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                                   deptId = null;
                                 })),
                         DropdownButtonFormField<String>(
+                            isExpanded: true,
                             initialValue: deptId ?? '',
                             decoration: const InputDecoration(
                                 labelText: 'القسم تحت المجال نفسه'),
@@ -518,104 +553,111 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
     try {
       final source = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, update) => AlertDialog(
-                    title: const Text('استيراد ملفات الأقسام — مسودات فقط'),
-                    content: SizedBox(
-                        width: 610,
-                        child: SingleChildScrollView(
-                            child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                                'يُفحص الملف والعلاقات والرموز المكررة قبل الاستيراد. تُنشأ الأقسام كمسودات محلية ولا تُقبل حالة نشر أو معرّفات موجودة.'),
-                            const SizedBox(height: 8),
-                            OutlinedButton.icon(
-                                onPressed: () async {
-                                  try {
-                                    final result = await FilePicker.platform
-                                        .pickFiles(
-                                            type: FileType.custom,
-                                            allowedExtensions: ['json'],
-                                            withData: true);
-                                    if (result == null || !ctx.mounted) return;
-                                    final data = result.files.single.bytes;
-                                    if (data == null ||
-                                        data.length > 1024 * 1024) {
-                                      throw const FormatException(
-                                          'تعذر قراءة الملف أو تجاوز 1MB');
-                                    }
-                                    update(() {
-                                      controller.text = utf8.decode(data);
-                                      preview = [];
-                                      error = null;
-                                    });
-                                  } catch (e) {
-                                    if (ctx.mounted) {
-                                      update(
-                                          () => error = 'تعذر فتح الملف: $e');
-                                    }
-                                  }
-                                },
-                                icon: const Icon(Icons.upload_file_outlined),
-                                label: const Text('اختيار ملف JSON')),
-                            TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.bulk)
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: StatefulBuilder(
+                  builder: (ctx, update) => AlertDialog(
+                        title: const Text('استيراد ملفات الأقسام — مسودات فقط'),
+                        content: SizedBox(
+                            width: 610,
+                            child: SingleChildScrollView(
+                                child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                    'يُفحص الملف والعلاقات والرموز المكررة قبل الاستيراد. تُنشأ الأقسام كمسودات محلية ولا تُقبل حالة نشر أو معرّفات موجودة.'),
+                                const SizedBox(height: 8),
+                                OutlinedButton.icon(
+                                    onPressed: () async {
+                                      try {
+                                        final result = await FilePicker.platform
+                                            .pickFiles(
+                                                type: FileType.custom,
+                                                allowedExtensions: ['json'],
+                                                withData: true);
+                                        if (result == null || !ctx.mounted) {
+                                          return;
+                                        }
+                                        final data = result.files.single.bytes;
+                                        if (data == null ||
+                                            data.length > 1024 * 1024) {
+                                          throw const FormatException(
+                                              'تعذر قراءة الملف أو تجاوز 1MB');
+                                        }
+                                        update(() {
+                                          controller.text = utf8.decode(data);
+                                          preview = [];
+                                          error = null;
+                                        });
+                                      } catch (e) {
+                                        if (ctx.mounted) {
+                                          update(() =>
+                                              error = 'تعذر فتح الملف: $e');
+                                        }
+                                      }
+                                    },
+                                    icon:
+                                        const Icon(Icons.upload_file_outlined),
+                                    label: const Text('اختيار ملف JSON')),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.bulk)
+                                    ],
+                                    controller: controller,
+                                    minLines: 4,
+                                    maxLines: 10,
+                                    onChanged: (_) => update(() {
+                                          preview = [];
+                                          error = null;
+                                        }),
+                                    decoration: const InputDecoration(
+                                        labelText: 'أو الصق محتوى JSON')),
+                                if (error != null)
+                                  Text(error!,
+                                      style: TextStyle(
+                                          color:
+                                              Theme.of(ctx).colorScheme.error)),
+                                if (preview.isNotEmpty) ...[
+                                  Text(
+                                      'جاهز للاستيراد: ${preview.length} قسم/أقسام كمسودات.'),
+                                  for (final row in preview.take(8))
+                                    Text('• ${row['title']}'),
+                                  if (preview.length > 8)
+                                    Text('و${preview.length - 8} أقسام إضافية'),
                                 ],
-                                controller: controller,
-                                minLines: 4,
-                                maxLines: 10,
-                                onChanged: (_) => update(() {
-                                      preview = [];
-                                      error = null;
-                                    }),
-                                decoration: const InputDecoration(
-                                    labelText: 'أو الصق محتوى JSON')),
-                            if (error != null)
-                              Text(error!,
-                                  style: TextStyle(
-                                      color: Theme.of(ctx).colorScheme.error)),
-                            if (preview.isNotEmpty) ...[
-                              Text(
-                                  'جاهز للاستيراد: ${preview.length} قسم/أقسام كمسودات.'),
-                              for (final row in preview.take(8))
-                                Text('• ${row['title']}'),
-                              if (preview.length > 8)
-                                Text('و${preview.length - 8} أقسام إضافية'),
-                            ],
-                          ],
-                        ))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx),
-                          child: const Text('إلغاء')),
-                      OutlinedButton(
-                          onPressed: () {
-                            try {
-                              final checked = AcademyDepartmentTransfer.prepare(
-                                  controller.text, nodes, links);
-                              update(() {
-                                preview = checked;
-                                error = null;
-                              });
-                            } catch (e) {
-                              update(() {
-                                preview = [];
-                                error = '$e';
-                              });
-                            }
-                          },
-                          child: const Text('فحص ومعاينة')),
-                      FilledButton(
-                          onPressed: preview.isEmpty
-                              ? null
-                              : () => Navigator.pop(ctx, controller.text),
-                          child: const Text('استيراد المسودات')),
-                    ],
-                  )));
+                              ],
+                            ))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx),
+                              child: const Text('إلغاء')),
+                          OutlinedButton(
+                              onPressed: () {
+                                try {
+                                  final checked =
+                                      AcademyDepartmentTransfer.prepare(
+                                          controller.text, nodes, links);
+                                  update(() {
+                                    preview = checked;
+                                    error = null;
+                                  });
+                                } catch (e) {
+                                  update(() {
+                                    preview = [];
+                                    error = '$e';
+                                  });
+                                }
+                              },
+                              child: const Text('فحص ومعاينة')),
+                          FilledButton(
+                              onPressed: preview.isEmpty
+                                  ? null
+                                  : () => Navigator.pop(ctx, controller.text),
+                              child: const Text('استيراد المسودات')),
+                        ],
+                      ))));
       if (source == null || !mounted) return;
       // Revalidate after the preview, immediately before the CAS-protected batch.
       final drafts = AcademyDepartmentTransfer.prepare(source, nodes, links);
@@ -816,6 +858,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
             SizedBox(
                 width: 190,
                 child: DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: statusFilter,
                     decoration: const InputDecoration(labelText: 'الحالة'),
                     items: const [
@@ -834,6 +877,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
             SizedBox(
                 width: 240,
                 child: DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: fieldFilter,
                     decoration: const InputDecoration(labelText: 'المجال'),
                     items: [

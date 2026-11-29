@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -9,13 +10,26 @@ import '../../core/security/academy_firebase.dart';
 import 'foundation_design.dart';
 import 'foundation_recognition_board_emergency_panel.dart';
 
-class FoundationRecognitionCatalogScreen extends StatefulWidget {
+class FoundationRecognitionCatalogScreen extends StatelessWidget {
   const FoundationRecognitionCatalogScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationRecognitionCatalogScreen> createState() => _CatalogState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مصمم الرتب والشارات',
+      builder: (_) => _FoundationRecognitionCatalogScreenBody());
 }
 
-class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
+class _FoundationRecognitionCatalogScreenBody extends StatefulWidget {
+  const _FoundationRecognitionCatalogScreenBody();
+
+  @override
+  State<_FoundationRecognitionCatalogScreenBody> createState() =>
+      _CatalogState();
+}
+
+class _CatalogState extends State<_FoundationRecognitionCatalogScreenBody> {
   final _institution = TextEditingController();
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   StreamSubscription<User?>? _auth;
@@ -373,6 +387,7 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
 
     return Column(children: [
       DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: style['icon'] as String,
           decoration: const InputDecoration(labelText: 'رمز الشارة'),
           items: [
@@ -390,6 +405,7 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
                   }
                 }),
       DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: style['color'] as String,
           decoration: const InputDecoration(labelText: 'لون الشارة'),
           items: [
@@ -408,6 +424,7 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
                 }),
       if (additional.isNotEmpty)
         DropdownButtonFormField<String>(
+            isExpanded: true,
             initialValue: row['conditionMode'] as String? ?? 'all',
             decoration: const InputDecoration(labelText: 'دمج شروط المنح'),
             items: const [
@@ -423,6 +440,7 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
         Row(key: ValueKey('${row['name']}-$i-$_generation'), children: [
           Expanded(
               child: DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: additional[i]['metric'] as String,
                   items: [
                     for (final e in _metrics.entries)
@@ -512,6 +530,7 @@ class _CatalogState extends State<FoundationRecognitionCatalogScreen> {
                   onChanged: (v) => row['name'] = v),
               if (badge)
                 DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: row['metric'] as String,
                     decoration: const InputDecoration(labelText: 'شرط المنح'),
                     items: [

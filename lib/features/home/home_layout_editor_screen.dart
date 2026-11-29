@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../core/cloud/studio_remote_media.dart';
 import '../../core/home/studio_media_library.dart';
@@ -172,7 +173,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
       if (!mounted) return;
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('استيراد تصميم متحقق منه'),
                   content: SizedBox(
                       width: 440,
@@ -198,7 +201,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, true),
                         child: const Text('فحص ومراجعة'))
-                  ]));
+                  ])));
       if (accepted != true || !mounted) return;
       final incoming = StudioDesignTransfer.decode(controller.text);
       final diff = StudioDesignTransfer.preview(prefs, incoming);
@@ -795,57 +798,60 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     try {
       final result = await horizonShowDialog<bool>(
           context: context,
-          builder: (dialog) => StatefulBuilder(
-              builder: (dialog, change) => AlertDialog(
-                    title: Text('هوية بطاقة ${HomeLayout.labels[id]}'),
-                    content: SizedBox(
-                        width: 420,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              TextField(
-                                  controller: controller,
-                                  maxLength: 55,
-                                  decoration: const InputDecoration(
-                                      labelText: 'عنوان إضافي اختياري')),
-                              AcademySelectField<String>(
-                                  label: 'أيقونة البطاقة',
-                                  icon: Icons.dashboard_customize_outlined,
-                                  value: CatalogVisuals.icons.containsKey(icon)
-                                      ? icon
-                                      : 'dashboard',
-                                  options: {
-                                    for (final entry
-                                        in CatalogVisuals.icons.entries)
-                                      entry.key: entry.key
-                                  },
-                                  onChanged: (v) =>
-                                      change(() => icon = v ?? 'dashboard')),
-                              const SizedBox(height: 12),
-                              const Text('أسلوب البطاقة'),
-                              Wrap(spacing: 8, children: [
-                                for (final preset in HomeLayout.cardStyles)
-                                  ChoiceChip(
-                                      label: Text(preset == 'soft'
-                                          ? 'ناعم'
-                                          : preset == 'outlined'
-                                              ? 'محدد'
-                                              : 'ملون'),
-                                      selected: style == preset,
-                                      onSelected: (_) =>
-                                          change(() => style = preset))
-                              ]),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(dialog, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(dialog, true),
-                          child: const Text('اعتماد'))
-                    ],
-                  )));
+          builder: (dialog) => DiscardChangesGuard(
+              controllers: [controller],
+              child: StatefulBuilder(
+                  builder: (dialog, change) => AlertDialog(
+                        title: Text('هوية بطاقة ${HomeLayout.labels[id]}'),
+                        content: SizedBox(
+                            width: 420,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  TextField(
+                                      controller: controller,
+                                      maxLength: 55,
+                                      decoration: const InputDecoration(
+                                          labelText: 'عنوان إضافي اختياري')),
+                                  AcademySelectField<String>(
+                                      label: 'أيقونة البطاقة',
+                                      icon: Icons.dashboard_customize_outlined,
+                                      value:
+                                          CatalogVisuals.icons.containsKey(icon)
+                                              ? icon
+                                              : 'dashboard',
+                                      options: {
+                                        for (final entry
+                                            in CatalogVisuals.icons.entries)
+                                          entry.key: entry.key
+                                      },
+                                      onChanged: (v) => change(
+                                          () => icon = v ?? 'dashboard')),
+                                  const SizedBox(height: 12),
+                                  const Text('أسلوب البطاقة'),
+                                  Wrap(spacing: 8, children: [
+                                    for (final preset in HomeLayout.cardStyles)
+                                      ChoiceChip(
+                                          label: Text(preset == 'soft'
+                                              ? 'ناعم'
+                                              : preset == 'outlined'
+                                                  ? 'محدد'
+                                                  : 'ملون'),
+                                          selected: style == preset,
+                                          onSelected: (_) =>
+                                              change(() => style = preset))
+                                  ]),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(dialog, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(dialog, true),
+                              child: const Text('اعتماد'))
+                        ],
+                      ))));
       if (result != true || !mounted) return;
       final titles = Map<String, dynamic>.from(prefs['cardTitles'] as Map);
       if (controller.text.trim().isEmpty) {
@@ -900,7 +906,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     try {
       final name = await horizonShowDialog<String?>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('حفظ التصميم الحالي'),
                   content: TextField(
                       controller: controller,
@@ -915,7 +923,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                         onPressed: () =>
                             Navigator.pop(ctx, controller.text.trim()),
                         child: const Text('حفظ'))
-                  ]));
+                  ])));
       if (name == null || name.isEmpty || !mounted) return;
       final saved = Map<String, dynamic>.from(prefs['savedLayouts'] as Map);
       if (saved.length >= 8 && !saved.containsKey(name)) {
@@ -1176,67 +1184,71 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     try {
       final accepted = await showSettledDialog<bool>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, refresh) => AlertDialog(
-                    title: const Text('مكتبة البطاقات • مكونات قابلة للتكوين'),
-                    content: SizedBox(
-                        width: 430,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              const Text(
-                                  'اختر نوع المكوّن. تُحفظ البيانات محليًا، دون تنفيذ شيفرات أو تحميل روابط.'),
-                              DropdownButtonFormField<String>(
-                                  initialValue: kind,
-                                  decoration: const InputDecoration(
-                                      labelText: 'نوع البطاقة'),
-                                  items: const [
-                                    DropdownMenuItem(
-                                        value: 'note',
-                                        child: Text('ملاحظة ونص')),
-                                    DropdownMenuItem(
-                                        value: 'checklist',
-                                        child:
-                                            Text('قائمة تحقق (سطر لكل عنصر)')),
-                                    DropdownMenuItem(
-                                        value: 'metric',
-                                        child: Text('مؤشر وقيمة')),
-                                    DropdownMenuItem(
-                                        value: 'quote',
-                                        child: Text('اقتباس ملهم')),
-                                  ],
-                                  onChanged: (value) {
-                                    if (value != null) {
-                                      refresh(() => kind = value);
-                                    }
-                                  }),
-                              const SizedBox(height: 10),
-                              TextField(
-                                  controller: title,
-                                  maxLength: 55,
-                                  decoration: const InputDecoration(
-                                      labelText: 'عنوان البطاقة')),
-                              TextField(
-                                  controller: body,
-                                  maxLength: 1200,
-                                  maxLines: 6,
-                                  decoration: InputDecoration(
-                                      labelText: kind == 'checklist'
-                                          ? 'العناصر: عنصر في كل سطر'
-                                          : kind == 'metric'
-                                              ? 'القيمة الرئيسية (مثال: 85%)'
-                                              : 'محتوى البطاقة')),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: const Text('حفظ البطاقة'))
-                    ],
-                  )));
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, body],
+              child: StatefulBuilder(
+                  builder: (ctx, refresh) => AlertDialog(
+                        title:
+                            const Text('مكتبة البطاقات • مكونات قابلة للتكوين'),
+                        content: SizedBox(
+                            width: 430,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                  const Text(
+                                      'اختر نوع المكوّن. تُحفظ البيانات محليًا، دون تنفيذ شيفرات أو تحميل روابط.'),
+                                  DropdownButtonFormField<String>(
+                                      isExpanded: true,
+                                      initialValue: kind,
+                                      decoration: const InputDecoration(
+                                          labelText: 'نوع البطاقة'),
+                                      items: const [
+                                        DropdownMenuItem(
+                                            value: 'note',
+                                            child: Text('ملاحظة ونص')),
+                                        DropdownMenuItem(
+                                            value: 'checklist',
+                                            child: Text(
+                                                'قائمة تحقق (سطر لكل عنصر)')),
+                                        DropdownMenuItem(
+                                            value: 'metric',
+                                            child: Text('مؤشر وقيمة')),
+                                        DropdownMenuItem(
+                                            value: 'quote',
+                                            child: Text('اقتباس ملهم')),
+                                      ],
+                                      onChanged: (value) {
+                                        if (value != null) {
+                                          refresh(() => kind = value);
+                                        }
+                                      }),
+                                  const SizedBox(height: 10),
+                                  TextField(
+                                      controller: title,
+                                      maxLength: 55,
+                                      decoration: const InputDecoration(
+                                          labelText: 'عنوان البطاقة')),
+                                  TextField(
+                                      controller: body,
+                                      maxLength: 1200,
+                                      maxLines: 6,
+                                      decoration: InputDecoration(
+                                          labelText: kind == 'checklist'
+                                              ? 'العناصر: عنصر في كل سطر'
+                                              : kind == 'metric'
+                                                  ? 'القيمة الرئيسية (مثال: 85%)'
+                                                  : 'محتوى البطاقة')),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('حفظ البطاقة'))
+                        ],
+                      ))));
       if (accepted != true || !mounted || title.text.trim().isEmpty) return;
       titles[id] = title.text.trim();
       content[id] = body.text.trim();
@@ -1455,899 +1467,975 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     try {
       final ok = await showSettledDialog<bool>(
           context: context,
-          builder: (ctx) => StatefulBuilder(
-              builder: (ctx, refresh) => AlertDialog(
-                    title: Text(existing == null
-                        ? 'إنشاء بطاقة جديدة'
-                        : 'تعديل البطاقة'),
-                    content: SizedBox(
-                        width: 440,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              TextField(
-                                  controller: groupController,
-                                  maxLength: 32,
-                                  onChanged: (_) => refresh(() {}),
-                                  decoration: const InputDecoration(
-                                      labelText: 'مجموعة البطاقة (اختياري)')),
-                              SwitchListTile(
-                                  title: const Text('مفضلة'),
-                                  value: favorite,
-                                  onChanged: (v) =>
-                                      refresh(() => favorite = v)),
-                              SwitchListTile(
-                                  title: const Text(
-                                      'قفل البطاقة من العمليات الجماعية'),
-                                  value: locked,
-                                  onChanged: (v) => refresh(() => locked = v)),
-                              DropdownButtonFormField<String>(
-                                  initialValue: kind,
-                                  decoration: const InputDecoration(
-                                      labelText: 'نوع البطاقة'),
-                                  items: const [
-                                    DropdownMenuItem(
-                                        value: 'note', child: Text('نص')),
-                                    DropdownMenuItem(
-                                        value: 'checklist',
-                                        child: Text('قائمة')),
-                                    DropdownMenuItem(
-                                        value: 'metric', child: Text('مؤشر')),
-                                    DropdownMenuItem(
-                                        value: 'quote', child: Text('اقتباس')),
-                                  ],
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => kind = v);
-                                  }),
-                              TextField(
-                                  controller: title,
-                                  maxLength: 55,
-                                  onChanged: (_) => refresh(() {}),
-                                  decoration: const InputDecoration(
-                                      labelText: 'العنوان')),
-                              TextField(
-                                  controller: body,
-                                  maxLength: 2000,
-                                  maxLines: 5,
-                                  decoration: const InputDecoration(
-                                      labelText: 'المحتوى')),
-                              const SizedBox(height: 12),
-                              DropdownButtonFormField<String>(
-                                  initialValue: width,
-                                  decoration: const InputDecoration(
-                                      labelText: 'عرض البطاقة'),
-                                  items: const [
-                                    DropdownMenuItem(
-                                        value: 'full', child: Text('كامل')),
-                                    DropdownMenuItem(
-                                        value: 'half',
-                                        child: Text('نصف الشبكة')),
-                                    DropdownMenuItem(
-                                        value: 'third',
-                                        child: Text('ثلث الشبكة')),
-                                    DropdownMenuItem(
-                                        value: 'two_thirds',
-                                        child: Text('ثلثا الشبكة'))
-                                  ],
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => width = v);
-                                  }),
-                              const SizedBox(height: 8),
-                              Text(
-                                  'عرض مستقل للأجهزة اللوحية: $tabletSpan من 6 أعمدة'),
-                              Slider(
-                                  min: 1,
-                                  max: 6,
-                                  divisions: 5,
-                                  value: tabletSpan.toDouble(),
-                                  onChanged: (v) =>
-                                      refresh(() => tabletSpan = v.round())),
-                              Text(
-                                  'عرض مستقل للكمبيوتر: $desktopSpan من 6 أعمدة'),
-                              Slider(
-                                  min: 1,
-                                  max: 6,
-                                  divisions: 5,
-                                  value: desktopSpan.toDouble(),
-                                  onChanged: (v) =>
-                                      refresh(() => desktopSpan = v.round())),
-                              Text('الارتفاع الأساسي: ${height.round()} بكسل'),
-                              Slider(
-                                  min: 90,
-                                  max: 600,
-                                  divisions: 51,
-                                  value: height,
-                                  onChanged: (v) => refresh(() => height = v)),
-                              const Text(
-                                  'أبعاد مستقلة للجهاز — للحفاظ على العرض المتجاوب'),
-                              Text(
-                                  'ارتفاع الهاتف: ${phoneHeight.round()} بكسل'),
-                              Slider(
-                                  min: 90,
-                                  max: 600,
-                                  divisions: 51,
-                                  value: phoneHeight.clamp(90.0, 600.0),
-                                  onChanged: (v) =>
-                                      refresh(() => phoneHeight = v)),
-                              Text(
-                                  'ارتفاع اللوحي: ${tabletHeight.round()} بكسل'),
-                              Slider(
-                                  min: 90,
-                                  max: 600,
-                                  divisions: 51,
-                                  value: tabletHeight.clamp(90.0, 600.0),
-                                  onChanged: (v) =>
-                                      refresh(() => tabletHeight = v)),
-                              Text(
-                                  'ارتفاع الحاسوب: ${desktopHeight.round()} بكسل'),
-                              Slider(
-                                  min: 90,
-                                  max: 600,
-                                  divisions: 51,
-                                  value: desktopHeight.clamp(90.0, 600.0),
-                                  onChanged: (v) =>
-                                      refresh(() => desktopHeight = v)),
-                              Text('الظهور من الساعة $startHour حتى $endHour'),
-                              Row(children: [
-                                Expanded(
-                                    child: DropdownButtonFormField<int>(
-                                        initialValue: startHour,
-                                        decoration: const InputDecoration(
-                                            labelText: 'من'),
-                                        items: [
-                                          for (var h = 0; h < 24; h++)
-                                            DropdownMenuItem(
-                                                value: h, child: Text('$h:00'))
-                                        ],
-                                        onChanged: (v) {
-                                          if (v != null) {
-                                            refresh(() => startHour = v);
-                                          }
-                                        })),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                    child: DropdownButtonFormField<int>(
-                                        initialValue: endHour,
-                                        decoration: const InputDecoration(
-                                            labelText: 'إلى'),
-                                        items: [
-                                          for (var h = 1; h <= 24; h++)
-                                            DropdownMenuItem(
-                                                value: h, child: Text('$h:00'))
-                                        ],
-                                        onChanged: (v) {
-                                          if (v != null) {
-                                            refresh(() => endHour = v);
-                                          }
-                                        }))
-                              ]),
-                              const SizedBox(height: 8),
-                              Row(children: [
-                                Expanded(
-                                    child: DropdownButtonFormField<int>(
-                                        initialValue: startMinute,
-                                        decoration: const InputDecoration(
-                                            labelText: 'دقيقة البداية'),
-                                        items: [
-                                          for (var m = 0; m < 60; m++)
-                                            DropdownMenuItem(
-                                                value: m, child: Text('$m'))
-                                        ],
-                                        onChanged: (v) {
-                                          if (v != null) {
-                                            refresh(() => startMinute = v);
-                                          }
-                                        })),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                    child: DropdownButtonFormField<int>(
-                                        initialValue: endMinute,
-                                        decoration: const InputDecoration(
-                                            labelText: 'دقيقة النهاية'),
-                                        items: [
-                                          for (var m = 0; m < 60; m++)
-                                            DropdownMenuItem(
-                                                value: m, child: Text('$m'))
-                                        ],
-                                        onChanged: (v) {
-                                          if (v != null) {
-                                            refresh(() => endMinute = v);
-                                          }
-                                        }))
-                              ]),
-                              const SizedBox(height: 8),
-                              TextFormField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  initialValue: firstDate,
-                                  decoration: const InputDecoration(
-                                      labelText: 'تاريخ بداية الظهور (اختياري)',
-                                      hintText: '2026-11-19'),
-                                  onChanged: (v) =>
-                                      refresh(() => firstDate = v.trim())),
-                              TextFormField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  initialValue: lastDate,
-                                  decoration: const InputDecoration(
-                                      labelText: 'تاريخ نهاية الظهور (اختياري)',
-                                      hintText: '2026-12-19'),
-                                  onChanged: (v) =>
-                                      refresh(() => lastDate = v.trim())),
-                              if (!HomeDynamicCards.validDateWindow(
-                                  firstDate, lastDate))
-                                Text(
-                                    'تحقق من صيغة التاريخ YYYY-MM-DD وترتيب البداية والنهاية.',
-                                    style: TextStyle(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .error)),
-                              const SizedBox(height: 8),
-                              const Text('قوالب المظهر المهني للبطاقة',
-                                  style:
-                                      TextStyle(fontWeight: FontWeight.bold)),
-                              Wrap(spacing: 6, children: [
-                                for (final palette
-                                    in StudioAppearanceEngine.palettes.entries)
-                                  ActionChip(
-                                      label: Text(palette.key),
-                                      onPressed: () => refresh(() {
-                                            selectedPalette = palette.key;
-                                            backgroundColor = palette
-                                                .value['backgroundColor']!;
-                                            foregroundColor = palette
-                                                .value['foregroundColor']!;
-                                            gradientEndColor = palette
-                                                .value['gradientEndColor']!;
-                                            gradientStrength = 0.30;
-                                            autoContrast = true;
-                                          }))
-                              ]),
-                              Text('القالب المختار: $selectedPalette'),
-                              SwitchListTile(
-                                  title: const Text('حماية وضوح النص تلقائيًا'),
-                                  subtitle: const Text(
-                                      'اختيار لون نص واضح عند ضعف التباين'),
-                                  value: autoContrast,
-                                  onChanged: (v) =>
-                                      refresh(() => autoContrast = v)),
-                              const SizedBox(height: 12),
-                              DropdownButtonFormField<String>(
-                                  initialValue: cardContext,
-                                  decoration: const InputDecoration(
-                                      labelText: 'قاعدة الظهور حسب الدراسة'),
-                                  items: const [
-                                    DropdownMenuItem(
-                                        value: 'always', child: Text('دائمًا')),
-                                    DropdownMenuItem(
-                                        value: 'tasks',
-                                        child: Text('عند وجود مهام')),
-                                    DropdownMenuItem(
-                                        value: 'no_tasks',
-                                        child: Text('عند عدم وجود مهام')),
-                                    DropdownMenuItem(
-                                        value: 'results',
-                                        child: Text('عند وجود نتائج اختبارات')),
-                                  ],
-                                  onChanged: (v) {
-                                    if (v != null) {
-                                      refresh(() => cardContext = v);
-                                    }
-                                  }),
-                              const SizedBox(height: 8),
-                              const Text('أيام الظهور'),
-                              if (days.isEmpty)
-                                Text('اختر يومًا واحدًا على الأقل.',
-                                    style: TextStyle(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .error)),
-                              Wrap(spacing: 4, children: [
-                                for (var d = 1; d <= 7; d++)
-                                  FilterChip(
-                                      label: Text([
-                                        'الإثنين',
-                                        'الثلاثاء',
-                                        'الأربعاء',
-                                        'الخميس',
-                                        'الجمعة',
-                                        'السبت',
-                                        'الأحد'
-                                      ][d - 1]),
-                                      selected: days.contains(d),
-                                      onSelected: (v) => refresh(() {
-                                            if (v) {
-                                              days.add(d);
-                                            } else {
-                                              days.remove(d);
-                                            }
-                                          }))
-                              ]),
-                              const Divider(),
-                              Text('الحشوة الداخلية: ${padding.round()} بكسل'),
-                              Slider(
-                                  value: padding.clamp(0.0, 40.0),
-                                  min: 0,
-                                  max: 40,
-                                  divisions: 40,
-                                  onChanged: (v) => refresh(() => padding = v)),
-                              Text(
-                                  'شفافية البطاقة: ${(opacity * 100).round()}%'),
-                              Slider(
-                                  value: opacity.clamp(0.2, 1.0),
-                                  min: 0.2,
-                                  max: 1,
-                                  divisions: 16,
-                                  onChanged: (v) => refresh(() => opacity = v)),
-                              DropdownButtonFormField<String>(
-                                  initialValue: alignment,
-                                  decoration: const InputDecoration(
-                                      labelText: 'محاذاة المحتوى'),
-                                  items: const [
-                                    DropdownMenuItem(
-                                        value: 'start', child: Text('بداية')),
-                                    DropdownMenuItem(
-                                        value: 'center', child: Text('وسط')),
-                                    DropdownMenuItem(
-                                        value: 'end', child: Text('نهاية'))
-                                  ],
-                                  onChanged: (v) {
-                                    if (v != null) refresh(() => alignment = v);
-                                  }),
-                              const Text(
-                                  'ألوان البطاقة — اختر اللون من اللوحة'),
-                              for (final channel in const [
-                                'background',
-                                'foreground'
-                              ])
-                                Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [title, body, groupController],
+              child: StatefulBuilder(
+                  builder: (ctx, refresh) => AlertDialog(
+                        title: Text(existing == null
+                            ? 'إنشاء بطاقة جديدة'
+                            : 'تعديل البطاقة'),
+                        content: SizedBox(
+                            width: 440,
+                            child: SingleChildScrollView(
+                                child: Column(
+                                    mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Text(channel == 'background'
-                                          ? 'لون الخلفية'
-                                          : 'لون النص'),
-                                      Wrap(spacing: 6, children: [
-                                        for (final hex in const [
-                                          '#202C46',
-                                          '#34446B',
-                                          '#4A356E',
-                                          '#145C63',
-                                          '#23624A',
-                                          '#78462C',
-                                          '#FFFFFF',
-                                          '#F5E8CC',
-                                          '#141923',
-                                          '#202020'
-                                        ])
-                                          InkWell(
-                                              onTap: () => refresh(() {
-                                                    if (channel ==
-                                                        'background') {
-                                                      backgroundColor = hex;
-                                                    } else {
-                                                      foregroundColor = hex;
-                                                    }
-                                                  }),
-                                              child: Container(
-                                                  width: 30,
-                                                  height: 30,
-                                                  margin:
-                                                      const EdgeInsets.all(3),
-                                                  decoration: BoxDecoration(
-                                                      color: Color(int.parse(hex.substring(1), radix: 16) |
-                                                          0xFF000000),
-                                                      border: Border.all(
-                                                          color: Theme.of(ctx)
-                                                              .colorScheme
-                                                              .outline),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              8)),
-                                                  child: (channel == 'background'
-                                                              ? backgroundColor
-                                                              : foregroundColor) ==
-                                                          hex
-                                                      ? const Icon(Icons.check,
-                                                          size: 17,
-                                                          color: Colors.amber)
-                                                      : null)),
-                                      ]),
-                                    ]),
-                              const Divider(),
-                              Text('استوديو الألوان المتقدم',
-                                  style: Theme.of(ctx).textTheme.titleMedium),
-                              OutlinedButton.icon(
-                                icon: const Icon(Icons.contrast_outlined),
-                                label: const Text(
-                                    'تصحيح تباين النص تلقائيًا للخلفية والتدرج'),
-                                onPressed: () => refresh(() => foregroundColor =
-                                    StudioAppearanceEngine.bestForeground(
-                                        backgroundColor,
-                                        gradientEnd: gradientStrength > 0
-                                            ? gradientEndColor
-                                            : null)),
-                              ),
-                              for (final channel in const [
-                                'background',
-                                'foreground',
-                                'gradient'
-                              ])
-                                Builder(builder: (ctx) {
-                                  final current = channel == 'background'
-                                      ? backgroundColor
-                                      : channel == 'foreground'
-                                          ? foregroundColor
-                                          : gradientEndColor;
-                                  final hsv =
-                                      HSVColor.fromColor(decode(current));
-                                  void update(HSVColor next) => refresh(() {
-                                        if (channel == 'background') {
-                                          backgroundColor =
-                                              encode(next.toColor());
-                                        } else if (channel == 'foreground') {
-                                          foregroundColor =
-                                              encode(next.toColor());
-                                        } else {
-                                          gradientEndColor =
-                                              encode(next.toColor());
-                                        }
-                                      });
-                                  return Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(channel == 'background'
-                                            ? 'الخلفية'
-                                            : channel == 'foreground'
-                                                ? 'النص'
-                                                : 'نهاية التدرج'),
-                                        Container(
-                                            height: 16,
-                                            decoration: BoxDecoration(
-                                                color: decode(current),
-                                                borderRadius:
-                                                    BorderRadius.circular(5))),
-                                        Text('درجة اللون: ${hsv.hue.round()}°'),
-                                        Slider(
-                                            min: 0,
-                                            max: 360,
-                                            value: hsv.hue,
-                                            onChanged: (v) =>
-                                                update(hsv.withHue(v))),
-                                        Text(
-                                            'التشبع: ${(hsv.saturation * 100).round()}%'),
-                                        Slider(
-                                            min: 0,
-                                            max: 1,
-                                            value: hsv.saturation,
-                                            onChanged: (v) =>
-                                                update(hsv.withSaturation(v))),
-                                        Text(
-                                            'الإضاءة: ${(hsv.value * 100).round()}%'),
-                                        Slider(
-                                            min: 0,
-                                            max: 1,
-                                            value: hsv.value,
-                                            onChanged: (v) =>
-                                                update(hsv.withValue(v))),
-                                      ]);
-                                }),
-                              Text(
-                                  'قوة التدرج: ${(gradientStrength * 100).round()}%'),
-                              Slider(
-                                  value: gradientStrength,
-                                  min: 0,
-                                  max: 1,
-                                  onChanged: (v) =>
-                                      refresh(() => gradientStrength = v)),
-                              Text('اتجاه التدرج: ${gradientAngle.round()}°'),
-                              Slider(
-                                  value: gradientAngle,
-                                  min: 0,
-                                  max: 360,
-                                  onChanged: (v) =>
-                                      refresh(() => gradientAngle = v)),
-                              Text('استدارة الزوايا: ${cornerRadius.round()}'),
-                              Slider(
-                                  value: cornerRadius,
-                                  min: 0,
-                                  max: 40,
-                                  onChanged: (v) =>
-                                      refresh(() => cornerRadius = v)),
-                              Text(
-                                  'قوة الظل: ${(shadowStrength * 100).round()}%'),
-                              Slider(
-                                  value: shadowStrength,
-                                  min: 0,
-                                  max: 1,
-                                  onChanged: (v) =>
-                                      refresh(() => shadowStrength = v)),
-                              Builder(builder: (ctx) {
-                                final ratio = contrast(decode(backgroundColor),
-                                    decode(foregroundColor));
-                                final endRatio = contrast(
-                                    decode(gradientEndColor),
-                                    decode(foregroundColor));
-                                final safe = ratio >= 4.5 &&
-                                    (gradientStrength == 0 || endRatio >= 4.5);
-                                return Semantics(
-                                    liveRegion: true,
-                                    child: Text(
-                                        'تباين النص: ${ratio.toStringAsFixed(1)}:1${gradientStrength > 0 ? ' / نهاية التدرج ${endRatio.toStringAsFixed(1)}:1' : ''}${safe ? ' — جيد' : ' — تحذير: قد يصعب قراءة النص'}',
+                                  TextField(
+                                      controller: groupController,
+                                      maxLength: 32,
+                                      onChanged: (_) => refresh(() {}),
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'مجموعة البطاقة (اختياري)')),
+                                  SwitchListTile(
+                                      title: const Text('مفضلة'),
+                                      value: favorite,
+                                      onChanged: (v) =>
+                                          refresh(() => favorite = v)),
+                                  SwitchListTile(
+                                      title: const Text(
+                                          'قفل البطاقة من العمليات الجماعية'),
+                                      value: locked,
+                                      onChanged: (v) =>
+                                          refresh(() => locked = v)),
+                                  DropdownButtonFormField<String>(
+                                      isExpanded: true,
+                                      initialValue: kind,
+                                      decoration: const InputDecoration(
+                                          labelText: 'نوع البطاقة'),
+                                      items: const [
+                                        DropdownMenuItem(
+                                            value: 'note', child: Text('نص')),
+                                        DropdownMenuItem(
+                                            value: 'checklist',
+                                            child: Text('قائمة')),
+                                        DropdownMenuItem(
+                                            value: 'metric',
+                                            child: Text('مؤشر')),
+                                        DropdownMenuItem(
+                                            value: 'quote',
+                                            child: Text('اقتباس')),
+                                      ],
+                                      onChanged: (v) {
+                                        if (v != null) refresh(() => kind = v);
+                                      }),
+                                  TextField(
+                                      controller: title,
+                                      maxLength: 55,
+                                      onChanged: (_) => refresh(() {}),
+                                      decoration: const InputDecoration(
+                                          labelText: 'العنوان')),
+                                  TextField(
+                                      controller: body,
+                                      maxLength: 2000,
+                                      maxLines: 5,
+                                      decoration: const InputDecoration(
+                                          labelText: 'المحتوى')),
+                                  const SizedBox(height: 12),
+                                  DropdownButtonFormField<String>(
+                                      isExpanded: true,
+                                      initialValue: width,
+                                      decoration: const InputDecoration(
+                                          labelText: 'عرض البطاقة'),
+                                      items: const [
+                                        DropdownMenuItem(
+                                            value: 'full', child: Text('كامل')),
+                                        DropdownMenuItem(
+                                            value: 'half',
+                                            child: Text('نصف الشبكة')),
+                                        DropdownMenuItem(
+                                            value: 'third',
+                                            child: Text('ثلث الشبكة')),
+                                        DropdownMenuItem(
+                                            value: 'two_thirds',
+                                            child: Text('ثلثا الشبكة'))
+                                      ],
+                                      onChanged: (v) {
+                                        if (v != null) refresh(() => width = v);
+                                      }),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                      'عرض مستقل للأجهزة اللوحية: $tabletSpan من 6 أعمدة'),
+                                  Slider(
+                                      min: 1,
+                                      max: 6,
+                                      divisions: 5,
+                                      value: tabletSpan.toDouble(),
+                                      onChanged: (v) => refresh(
+                                          () => tabletSpan = v.round())),
+                                  Text(
+                                      'عرض مستقل للكمبيوتر: $desktopSpan من 6 أعمدة'),
+                                  Slider(
+                                      min: 1,
+                                      max: 6,
+                                      divisions: 5,
+                                      value: desktopSpan.toDouble(),
+                                      onChanged: (v) => refresh(
+                                          () => desktopSpan = v.round())),
+                                  Text(
+                                      'الارتفاع الأساسي: ${height.round()} بكسل'),
+                                  Slider(
+                                      min: 90,
+                                      max: 600,
+                                      divisions: 51,
+                                      value: height,
+                                      onChanged: (v) =>
+                                          refresh(() => height = v)),
+                                  const Text(
+                                      'أبعاد مستقلة للجهاز — للحفاظ على العرض المتجاوب'),
+                                  Text(
+                                      'ارتفاع الهاتف: ${phoneHeight.round()} بكسل'),
+                                  Slider(
+                                      min: 90,
+                                      max: 600,
+                                      divisions: 51,
+                                      value: phoneHeight.clamp(90.0, 600.0),
+                                      onChanged: (v) =>
+                                          refresh(() => phoneHeight = v)),
+                                  Text(
+                                      'ارتفاع اللوحي: ${tabletHeight.round()} بكسل'),
+                                  Slider(
+                                      min: 90,
+                                      max: 600,
+                                      divisions: 51,
+                                      value: tabletHeight.clamp(90.0, 600.0),
+                                      onChanged: (v) =>
+                                          refresh(() => tabletHeight = v)),
+                                  Text(
+                                      'ارتفاع الحاسوب: ${desktopHeight.round()} بكسل'),
+                                  Slider(
+                                      min: 90,
+                                      max: 600,
+                                      divisions: 51,
+                                      value: desktopHeight.clamp(90.0, 600.0),
+                                      onChanged: (v) =>
+                                          refresh(() => desktopHeight = v)),
+                                  Text(
+                                      'الظهور من الساعة $startHour حتى $endHour'),
+                                  Row(children: [
+                                    Expanded(
+                                        child: DropdownButtonFormField<int>(
+                                            isExpanded: true,
+                                            initialValue: startHour,
+                                            decoration: const InputDecoration(
+                                                labelText: 'من'),
+                                            items: [
+                                              for (var h = 0; h < 24; h++)
+                                                DropdownMenuItem(
+                                                    value: h,
+                                                    child: Text('$h:00'))
+                                            ],
+                                            onChanged: (v) {
+                                              if (v != null) {
+                                                refresh(() => startHour = v);
+                                              }
+                                            })),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                        child: DropdownButtonFormField<int>(
+                                            isExpanded: true,
+                                            initialValue: endHour,
+                                            decoration: const InputDecoration(
+                                                labelText: 'إلى'),
+                                            items: [
+                                              for (var h = 1; h <= 24; h++)
+                                                DropdownMenuItem(
+                                                    value: h,
+                                                    child: Text('$h:00'))
+                                            ],
+                                            onChanged: (v) {
+                                              if (v != null) {
+                                                refresh(() => endHour = v);
+                                              }
+                                            }))
+                                  ]),
+                                  const SizedBox(height: 8),
+                                  Row(children: [
+                                    Expanded(
+                                        child: DropdownButtonFormField<int>(
+                                            isExpanded: true,
+                                            initialValue: startMinute,
+                                            decoration: const InputDecoration(
+                                                labelText: 'دقيقة البداية'),
+                                            items: [
+                                              for (var m = 0; m < 60; m++)
+                                                DropdownMenuItem(
+                                                    value: m, child: Text('$m'))
+                                            ],
+                                            onChanged: (v) {
+                                              if (v != null) {
+                                                refresh(() => startMinute = v);
+                                              }
+                                            })),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                        child: DropdownButtonFormField<int>(
+                                            isExpanded: true,
+                                            initialValue: endMinute,
+                                            decoration: const InputDecoration(
+                                                labelText: 'دقيقة النهاية'),
+                                            items: [
+                                              for (var m = 0; m < 60; m++)
+                                                DropdownMenuItem(
+                                                    value: m, child: Text('$m'))
+                                            ],
+                                            onChanged: (v) {
+                                              if (v != null) {
+                                                refresh(() => endMinute = v);
+                                              }
+                                            }))
+                                  ]),
+                                  const SizedBox(height: 8),
+                                  TextFormField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      initialValue: firstDate,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'تاريخ بداية الظهور (اختياري)',
+                                          hintText: '2026-11-19'),
+                                      onChanged: (v) =>
+                                          refresh(() => firstDate = v.trim())),
+                                  TextFormField(
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                      initialValue: lastDate,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'تاريخ نهاية الظهور (اختياري)',
+                                          hintText: '2026-12-19'),
+                                      onChanged: (v) =>
+                                          refresh(() => lastDate = v.trim())),
+                                  if (!HomeDynamicCards.validDateWindow(
+                                      firstDate, lastDate))
+                                    Text(
+                                        'تحقق من صيغة التاريخ YYYY-MM-DD وترتيب البداية والنهاية.',
                                         style: TextStyle(
-                                            color: safe
-                                                ? Theme.of(ctx)
-                                                    .colorScheme
-                                                    .primary
-                                                : Theme.of(ctx)
-                                                    .colorScheme
-                                                    .error)));
-                              }),
-                              const Divider(),
-                              Wrap(spacing: 6, children: [
-                                for (final template in const [
-                                  'study',
-                                  'performance',
-                                  'notes',
-                                  'chart',
-                                  'live_chart'
-                                ])
-                                  OutlinedButton(
-                                      onPressed: () => refresh(() {
-                                            draftComponents = HomeDynamicCards
-                                                .starterComponents(template);
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .error)),
+                                  const SizedBox(height: 8),
+                                  const Text('قوالب المظهر المهني للبطاقة',
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.bold)),
+                                  Wrap(spacing: 6, children: [
+                                    for (final palette in StudioAppearanceEngine
+                                        .palettes.entries)
+                                      ActionChip(
+                                          label: Text(palette.key),
+                                          onPressed: () => refresh(() {
+                                                selectedPalette = palette.key;
+                                                backgroundColor = palette
+                                                    .value['backgroundColor']!;
+                                                foregroundColor = palette
+                                                    .value['foregroundColor']!;
+                                                gradientEndColor = palette
+                                                    .value['gradientEndColor']!;
+                                                gradientStrength = 0.30;
+                                                autoContrast = true;
+                                              }))
+                                  ]),
+                                  Text('القالب المختار: $selectedPalette'),
+                                  SwitchListTile(
+                                      title: const Text(
+                                          'حماية وضوح النص تلقائيًا'),
+                                      subtitle: const Text(
+                                          'اختيار لون نص واضح عند ضعف التباين'),
+                                      value: autoContrast,
+                                      onChanged: (v) =>
+                                          refresh(() => autoContrast = v)),
+                                  const SizedBox(height: 12),
+                                  DropdownButtonFormField<String>(
+                                      isExpanded: true,
+                                      initialValue: cardContext,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'قاعدة الظهور حسب الدراسة'),
+                                      items: const [
+                                        DropdownMenuItem(
+                                            value: 'always',
+                                            child: Text('دائمًا')),
+                                        DropdownMenuItem(
+                                            value: 'tasks',
+                                            child: Text('عند وجود مهام')),
+                                        DropdownMenuItem(
+                                            value: 'no_tasks',
+                                            child: Text('عند عدم وجود مهام')),
+                                        DropdownMenuItem(
+                                            value: 'results',
+                                            child: Text(
+                                                'عند وجود نتائج اختبارات')),
+                                      ],
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          refresh(() => cardContext = v);
+                                        }
+                                      }),
+                                  const SizedBox(height: 8),
+                                  const Text('أيام الظهور'),
+                                  if (days.isEmpty)
+                                    Text('اختر يومًا واحدًا على الأقل.',
+                                        style: TextStyle(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .error)),
+                                  Wrap(spacing: 4, children: [
+                                    for (var d = 1; d <= 7; d++)
+                                      FilterChip(
+                                          label: Text([
+                                            'الإثنين',
+                                            'الثلاثاء',
+                                            'الأربعاء',
+                                            'الخميس',
+                                            'الجمعة',
+                                            'السبت',
+                                            'الأحد'
+                                          ][d - 1]),
+                                          selected: days.contains(d),
+                                          onSelected: (v) => refresh(() {
+                                                if (v) {
+                                                  days.add(d);
+                                                } else {
+                                                  days.remove(d);
+                                                }
+                                              }))
+                                  ]),
+                                  const Divider(),
+                                  Text(
+                                      'الحشوة الداخلية: ${padding.round()} بكسل'),
+                                  Slider(
+                                      value: padding.clamp(0.0, 40.0),
+                                      min: 0,
+                                      max: 40,
+                                      divisions: 40,
+                                      onChanged: (v) =>
+                                          refresh(() => padding = v)),
+                                  Text(
+                                      'شفافية البطاقة: ${(opacity * 100).round()}%'),
+                                  Slider(
+                                      value: opacity.clamp(0.2, 1.0),
+                                      min: 0.2,
+                                      max: 1,
+                                      divisions: 16,
+                                      onChanged: (v) =>
+                                          refresh(() => opacity = v)),
+                                  DropdownButtonFormField<String>(
+                                      isExpanded: true,
+                                      initialValue: alignment,
+                                      decoration: const InputDecoration(
+                                          labelText: 'محاذاة المحتوى'),
+                                      items: const [
+                                        DropdownMenuItem(
+                                            value: 'start',
+                                            child: Text('بداية')),
+                                        DropdownMenuItem(
+                                            value: 'center',
+                                            child: Text('وسط')),
+                                        DropdownMenuItem(
+                                            value: 'end', child: Text('نهاية'))
+                                      ],
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          refresh(() => alignment = v);
+                                        }
+                                      }),
+                                  const Text(
+                                      'ألوان البطاقة — اختر اللون من اللوحة'),
+                                  for (final channel in const [
+                                    'background',
+                                    'foreground'
+                                  ])
+                                    Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(channel == 'background'
+                                              ? 'لون الخلفية'
+                                              : 'لون النص'),
+                                          Wrap(spacing: 6, children: [
+                                            for (final hex in const [
+                                              '#202C46',
+                                              '#34446B',
+                                              '#4A356E',
+                                              '#145C63',
+                                              '#23624A',
+                                              '#78462C',
+                                              '#FFFFFF',
+                                              '#F5E8CC',
+                                              '#141923',
+                                              '#202020'
+                                            ])
+                                              InkWell(
+                                                  onTap: () => refresh(() {
+                                                        if (channel ==
+                                                            'background') {
+                                                          backgroundColor = hex;
+                                                        } else {
+                                                          foregroundColor = hex;
+                                                        }
+                                                      }),
+                                                  child: Container(
+                                                      width: 30,
+                                                      height: 30,
+                                                      margin: const EdgeInsets.all(
+                                                          3),
+                                                      decoration: BoxDecoration(
+                                                          color: Color(
+                                                              int.parse(hex.substring(1), radix: 16) |
+                                                                  0xFF000000),
+                                                          border: Border.all(
+                                                              color: Theme.of(ctx)
+                                                                  .colorScheme
+                                                                  .outline),
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                  8)),
+                                                      child: (channel == 'background' ? backgroundColor : foregroundColor) == hex
+                                                          ? const Icon(Icons.check,
+                                                              size: 17,
+                                                              color: Colors.amber)
+                                                          : null)),
+                                          ]),
+                                        ]),
+                                  const Divider(),
+                                  Text('استوديو الألوان المتقدم',
+                                      style:
+                                          Theme.of(ctx).textTheme.titleMedium),
+                                  OutlinedButton.icon(
+                                    icon: const Icon(Icons.contrast_outlined),
+                                    label: const Text(
+                                        'تصحيح تباين النص تلقائيًا للخلفية والتدرج'),
+                                    onPressed: () => refresh(() =>
+                                        foregroundColor = StudioAppearanceEngine
+                                            .bestForeground(backgroundColor,
+                                                gradientEnd:
+                                                    gradientStrength > 0
+                                                        ? gradientEndColor
+                                                        : null)),
+                                  ),
+                                  for (final channel in const [
+                                    'background',
+                                    'foreground',
+                                    'gradient'
+                                  ])
+                                    Builder(builder: (ctx) {
+                                      final current = channel == 'background'
+                                          ? backgroundColor
+                                          : channel == 'foreground'
+                                              ? foregroundColor
+                                              : gradientEndColor;
+                                      final hsv =
+                                          HSVColor.fromColor(decode(current));
+                                      void update(HSVColor next) => refresh(() {
+                                            if (channel == 'background') {
+                                              backgroundColor =
+                                                  encode(next.toColor());
+                                            } else if (channel ==
+                                                'foreground') {
+                                              foregroundColor =
+                                                  encode(next.toColor());
+                                            } else {
+                                              gradientEndColor =
+                                                  encode(next.toColor());
+                                            }
+                                          });
+                                      return Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(channel == 'background'
+                                                ? 'الخلفية'
+                                                : channel == 'foreground'
+                                                    ? 'النص'
+                                                    : 'نهاية التدرج'),
+                                            Container(
+                                                height: 16,
+                                                decoration: BoxDecoration(
+                                                    color: decode(current),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            5))),
+                                            Text(
+                                                'درجة اللون: ${hsv.hue.round()}°'),
+                                            Slider(
+                                                min: 0,
+                                                max: 360,
+                                                value: hsv.hue,
+                                                onChanged: (v) =>
+                                                    update(hsv.withHue(v))),
+                                            Text(
+                                                'التشبع: ${(hsv.saturation * 100).round()}%'),
+                                            Slider(
+                                                min: 0,
+                                                max: 1,
+                                                value: hsv.saturation,
+                                                onChanged: (v) => update(
+                                                    hsv.withSaturation(v))),
+                                            Text(
+                                                'الإضاءة: ${(hsv.value * 100).round()}%'),
+                                            Slider(
+                                                min: 0,
+                                                max: 1,
+                                                value: hsv.value,
+                                                onChanged: (v) =>
+                                                    update(hsv.withValue(v))),
+                                          ]);
+                                    }),
+                                  Text(
+                                      'قوة التدرج: ${(gradientStrength * 100).round()}%'),
+                                  Slider(
+                                      value: gradientStrength,
+                                      min: 0,
+                                      max: 1,
+                                      onChanged: (v) =>
+                                          refresh(() => gradientStrength = v)),
+                                  Text(
+                                      'اتجاه التدرج: ${gradientAngle.round()}°'),
+                                  Slider(
+                                      value: gradientAngle,
+                                      min: 0,
+                                      max: 360,
+                                      onChanged: (v) =>
+                                          refresh(() => gradientAngle = v)),
+                                  Text(
+                                      'استدارة الزوايا: ${cornerRadius.round()}'),
+                                  Slider(
+                                      value: cornerRadius,
+                                      min: 0,
+                                      max: 40,
+                                      onChanged: (v) =>
+                                          refresh(() => cornerRadius = v)),
+                                  Text(
+                                      'قوة الظل: ${(shadowStrength * 100).round()}%'),
+                                  Slider(
+                                      value: shadowStrength,
+                                      min: 0,
+                                      max: 1,
+                                      onChanged: (v) =>
+                                          refresh(() => shadowStrength = v)),
+                                  Builder(builder: (ctx) {
+                                    final ratio = contrast(
+                                        decode(backgroundColor),
+                                        decode(foregroundColor));
+                                    final endRatio = contrast(
+                                        decode(gradientEndColor),
+                                        decode(foregroundColor));
+                                    final safe = ratio >= 4.5 &&
+                                        (gradientStrength == 0 ||
+                                            endRatio >= 4.5);
+                                    return Semantics(
+                                        liveRegion: true,
+                                        child: Text(
+                                            'تباين النص: ${ratio.toStringAsFixed(1)}:1${gradientStrength > 0 ? ' / نهاية التدرج ${endRatio.toStringAsFixed(1)}:1' : ''}${safe ? ' — جيد' : ' — تحذير: قد يصعب قراءة النص'}',
+                                            style: TextStyle(
+                                                color: safe
+                                                    ? Theme.of(ctx)
+                                                        .colorScheme
+                                                        .primary
+                                                    : Theme.of(ctx)
+                                                        .colorScheme
+                                                        .error)));
+                                  }),
+                                  const Divider(),
+                                  Wrap(spacing: 6, children: [
+                                    for (final template in const [
+                                      'study',
+                                      'performance',
+                                      'notes',
+                                      'chart',
+                                      'live_chart'
+                                    ])
+                                      OutlinedButton(
+                                          onPressed: () => refresh(() {
+                                                draftComponents =
+                                                    HomeDynamicCards
+                                                        .starterComponents(
+                                                            template);
+                                                componentCanvasLayouts =
+                                                    StudioComponentCanvas
+                                                        .clearCoordinates(
+                                                            componentCanvasLayouts);
+                                              }),
+                                          child: Text(template == 'study'
+                                              ? 'قالب دراسة'
+                                              : template == 'performance'
+                                                  ? 'قالب مؤشرات'
+                                                  : template == 'chart'
+                                                      ? 'قالب رسم بياني'
+                                                      : template == 'live_chart'
+                                                          ? 'رسم مباشر'
+                                                          : 'قالب ملاحظات')),
+                                  ]),
+                                  const SizedBox(height: 8),
+                                  DropdownButtonFormField<String>(
+                                      isExpanded: true,
+                                      initialValue: componentLayout,
+                                      decoration: const InputDecoration(
+                                          labelText: 'تخطيط مكونات البطاقة',
+                                          helperText:
+                                              'يعرض عمودًا واحدًا على الشاشات الضيقة تلقائيًا'),
+                                      items: const [
+                                        DropdownMenuItem(
+                                            value: 'vertical',
+                                            child: Text('رأسي مريح')),
+                                        DropdownMenuItem(
+                                            value: 'twoColumns',
+                                            child: Text('عمودان متجاوبان')),
+                                        DropdownMenuItem(
+                                            value: 'threeColumns',
+                                            child: Text('ثلاثة أعمدة متجاوبة')),
+                                      ],
+                                      onChanged: (value) {
+                                        if (value != null) {
+                                          refresh(
+                                              () => componentLayout = value);
+                                        }
+                                      }),
+                                  const SizedBox(height: 8),
+                                  const SizedBox(height: 10),
+                                  const Text(
+                                      'محرر التموضع الحر للمكونات • مواقع مستقلة لكل جهاز',
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.bold)),
+                                  DropdownButtonFormField<String>(
+                                      isExpanded: true,
+                                      initialValue: canvasDevice,
+                                      decoration: const InputDecoration(
+                                          labelText:
+                                              'الجهاز المستهدف للمكونات'),
+                                      items: const [
+                                        DropdownMenuItem(
+                                            value: 'phone',
+                                            child: Text('الهاتف')),
+                                        DropdownMenuItem(
+                                            value: 'tablet',
+                                            child: Text('اللوحي')),
+                                        DropdownMenuItem(
+                                            value: 'desktop',
+                                            child: Text('الكمبيوتر'))
+                                      ],
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          refresh(() => canvasDevice = v);
+                                        }
+                                      }),
+                                  SwitchListTile(
+                                      dense: true,
+                                      title: const Text(
+                                          'تفعيل التموضع الحر لهذا الجهاز'),
+                                      subtitle: const Text(
+                                          'إحداثيات قابلة للسحب وتغيير المقاس دون تداخل؛ عطلها للعودة إلى الأعمدة.'),
+                                      value: StudioComponentCanvas.enabled(
+                                          componentCanvasLayouts, canvasDevice),
+                                      onChanged: (value) => refresh(() =>
+                                          componentCanvasLayouts =
+                                              StudioComponentCanvas.toggle(
+                                                  componentCanvasLayouts,
+                                                  canvasDevice,
+                                                  value))),
+                                  if (StudioComponentCanvas.enabled(
+                                          componentCanvasLayouts,
+                                          canvasDevice) &&
+                                      draftComponents.isNotEmpty)
+                                    SizedBox(
+                                        height: 290,
+                                        child: SingleChildScrollView(
+                                            child: StudioComponentCanvasView(
+                                          components: draftComponents,
+                                          layouts: componentCanvasLayouts,
+                                          device: canvasDevice,
+                                          builder: (part) => Padding(
+                                              padding: const EdgeInsets.all(6),
+                                              child: Text(
+                                                  '${part['type']} • ${part['content']}',
+                                                  maxLines: 3,
+                                                  overflow:
+                                                      TextOverflow.ellipsis)),
+                                          onMove: (index, dx, dy) => refresh(
+                                              () => componentCanvasLayouts =
+                                                  StudioComponentCanvas.change(
+                                                      componentCanvasLayouts,
+                                                      draftComponents.length,
+                                                      canvasDevice,
+                                                      index,
+                                                      dx: dx,
+                                                      dy: dy)),
+                                          onResize: (index, dw, dh) => refresh(
+                                              () => componentCanvasLayouts =
+                                                  StudioComponentCanvas.change(
+                                                      componentCanvasLayouts,
+                                                      draftComponents.length,
+                                                      canvasDevice,
+                                                      index,
+                                                      dw: dw,
+                                                      dh: dh)),
+                                        ))),
+                                  if (StudioComponentCanvas.enabled(
+                                          componentCanvasLayouts,
+                                          canvasDevice) &&
+                                      draftComponents.isNotEmpty)
+                                    Wrap(spacing: 8, runSpacing: 8, children: [
+                                      OutlinedButton.icon(
+                                          icon: const Icon(
+                                              Icons.grid_4x4_rounded),
+                                          label: const Text(
+                                              'محاذاة إلى شبكة دقيقة'),
+                                          onPressed: locked
+                                              ? null
+                                              : () => refresh(() =>
+                                                  componentCanvasLayouts =
+                                                      StudioComponentCanvas.snap(
+                                                          componentCanvasLayouts,
+                                                          draftComponents
+                                                              .length,
+                                                          canvasDevice,
+                                                          locked: locked))),
+                                      OutlinedButton.icon(
+                                          icon: const Icon(Icons
+                                              .auto_awesome_motion_outlined),
+                                          label: const Text(
+                                              'تنظيم المكونات دون تداخل'),
+                                          onPressed: locked
+                                              ? null
+                                              : () => refresh(() =>
+                                                  componentCanvasLayouts =
+                                                      StudioComponentCanvas.pack(
+                                                          componentCanvasLayouts,
+                                                          draftComponents
+                                                              .length,
+                                                          canvasDevice,
+                                                          locked: locked))),
+                                    ]),
+                                  const Text(
+                                      'المحاذاة والتنظيم يدويان، ولا يغيران الجهاز الآخر. '
+                                      'الترتيب أو الحذف يعيدان ضبط الإحداثيات لمنع ربط الموضع بمكون خاطئ.'),
+                                  Row(children: [
+                                    Expanded(
+                                        child: Text(
+                                            'مكونات البطاقة (${draftComponents.length}/24)',
+                                            style: Theme.of(ctx)
+                                                .textTheme
+                                                .titleMedium)),
+                                    IconButton(
+                                        tooltip: 'إضافة مكون',
+                                        icon: const Icon(
+                                            Icons.add_circle_outline),
+                                        onPressed: draftComponents.length >= 24
+                                            ? null
+                                            : () => refresh(() {
+                                                  draftComponents.add({
+                                                    'type': 'text',
+                                                    'content': 'مكون جديد',
+                                                    'value': 0.0,
+                                                    'source': 'tasks_count'
+                                                  });
+                                                  componentCanvasLayouts =
+                                                      StudioComponentCanvas
+                                                          .clearCoordinates(
+                                                              componentCanvasLayouts);
+                                                }))
+                                  ]),
+                                  ReorderableListView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      buildDefaultDragHandles: false,
+                                      itemCount: draftComponents.length,
+                                      onReorderItem: (oldIndex, newIndex) =>
+                                          refresh(() {
+                                            final moved = draftComponents
+                                                .removeAt(oldIndex);
+                                            draftComponents.insert(
+                                                newIndex, moved);
                                             componentCanvasLayouts =
                                                 StudioComponentCanvas
                                                     .clearCoordinates(
                                                         componentCanvasLayouts);
                                           }),
-                                      child: Text(template == 'study'
-                                          ? 'قالب دراسة'
-                                          : template == 'performance'
-                                              ? 'قالب مؤشرات'
-                                              : template == 'chart'
-                                                  ? 'قالب رسم بياني'
-                                                  : template == 'live_chart'
-                                                      ? 'رسم مباشر'
-                                                      : 'قالب ملاحظات')),
-                              ]),
-                              const SizedBox(height: 8),
-                              DropdownButtonFormField<String>(
-                                  initialValue: componentLayout,
-                                  decoration: const InputDecoration(
-                                      labelText: 'تخطيط مكونات البطاقة',
-                                      helperText:
-                                          'يعرض عمودًا واحدًا على الشاشات الضيقة تلقائيًا'),
-                                  items: const [
-                                    DropdownMenuItem(
-                                        value: 'vertical',
-                                        child: Text('رأسي مريح')),
-                                    DropdownMenuItem(
-                                        value: 'twoColumns',
-                                        child: Text('عمودان متجاوبان')),
-                                    DropdownMenuItem(
-                                        value: 'threeColumns',
-                                        child: Text('ثلاثة أعمدة متجاوبة')),
-                                  ],
-                                  onChanged: (value) {
-                                    if (value != null) {
-                                      refresh(() => componentLayout = value);
-                                    }
-                                  }),
-                              const SizedBox(height: 8),
-                              const SizedBox(height: 10),
-                              const Text(
-                                  'محرر التموضع الحر للمكونات • مواقع مستقلة لكل جهاز',
-                                  style:
-                                      TextStyle(fontWeight: FontWeight.bold)),
-                              DropdownButtonFormField<String>(
-                                  initialValue: canvasDevice,
-                                  decoration: const InputDecoration(
-                                      labelText: 'الجهاز المستهدف للمكونات'),
-                                  items: const [
-                                    DropdownMenuItem(
-                                        value: 'phone', child: Text('الهاتف')),
-                                    DropdownMenuItem(
-                                        value: 'tablet', child: Text('اللوحي')),
-                                    DropdownMenuItem(
-                                        value: 'desktop',
-                                        child: Text('الكمبيوتر'))
-                                  ],
-                                  onChanged: (v) {
-                                    if (v != null) {
-                                      refresh(() => canvasDevice = v);
-                                    }
-                                  }),
-                              SwitchListTile(
-                                  dense: true,
-                                  title: const Text(
-                                      'تفعيل التموضع الحر لهذا الجهاز'),
-                                  subtitle: const Text(
-                                      'إحداثيات قابلة للسحب وتغيير المقاس دون تداخل؛ عطلها للعودة إلى الأعمدة.'),
-                                  value: StudioComponentCanvas.enabled(
-                                      componentCanvasLayouts, canvasDevice),
-                                  onChanged: (value) => refresh(() =>
-                                      componentCanvasLayouts =
-                                          StudioComponentCanvas.toggle(
-                                              componentCanvasLayouts,
-                                              canvasDevice,
-                                              value))),
-                              if (StudioComponentCanvas.enabled(
-                                      componentCanvasLayouts, canvasDevice) &&
-                                  draftComponents.isNotEmpty)
-                                SizedBox(
-                                    height: 290,
-                                    child: SingleChildScrollView(
-                                        child: StudioComponentCanvasView(
-                                      components: draftComponents,
-                                      layouts: componentCanvasLayouts,
-                                      device: canvasDevice,
-                                      builder: (part) => Padding(
-                                          padding: const EdgeInsets.all(6),
-                                          child: Text(
-                                              '${part['type']} • ${part['content']}',
-                                              maxLines: 3,
-                                              overflow: TextOverflow.ellipsis)),
-                                      onMove: (index, dx, dy) => refresh(() =>
-                                          componentCanvasLayouts =
-                                              StudioComponentCanvas.change(
-                                                  componentCanvasLayouts,
-                                                  draftComponents.length,
-                                                  canvasDevice,
-                                                  index,
-                                                  dx: dx,
-                                                  dy: dy)),
-                                      onResize: (index, dw, dh) => refresh(() =>
-                                          componentCanvasLayouts =
-                                              StudioComponentCanvas.change(
-                                                  componentCanvasLayouts,
-                                                  draftComponents.length,
-                                                  canvasDevice,
-                                                  index,
-                                                  dw: dw,
-                                                  dh: dh)),
-                                    ))),
-                              if (StudioComponentCanvas.enabled(
-                                      componentCanvasLayouts, canvasDevice) &&
-                                  draftComponents.isNotEmpty)
-                                Wrap(spacing: 8, runSpacing: 8, children: [
-                                  OutlinedButton.icon(
-                                      icon: const Icon(Icons.grid_4x4_rounded),
-                                      label:
-                                          const Text('محاذاة إلى شبكة دقيقة'),
-                                      onPressed: locked
-                                          ? null
-                                          : () => refresh(() =>
-                                              componentCanvasLayouts =
-                                                  StudioComponentCanvas.snap(
-                                                      componentCanvasLayouts,
-                                                      draftComponents.length,
-                                                      canvasDevice,
-                                                      locked: locked))),
-                                  OutlinedButton.icon(
-                                      icon: const Icon(
-                                          Icons.auto_awesome_motion_outlined),
-                                      label: const Text(
-                                          'تنظيم المكونات دون تداخل'),
-                                      onPressed: locked
-                                          ? null
-                                          : () => refresh(() =>
-                                              componentCanvasLayouts =
-                                                  StudioComponentCanvas.pack(
-                                                      componentCanvasLayouts,
-                                                      draftComponents.length,
-                                                      canvasDevice,
-                                                      locked: locked))),
-                                ]),
-                              const Text(
-                                  'المحاذاة والتنظيم يدويان، ولا يغيران الجهاز الآخر. '
-                                  'الترتيب أو الحذف يعيدان ضبط الإحداثيات لمنع ربط الموضع بمكون خاطئ.'),
-                              Row(children: [
-                                Expanded(
-                                    child: Text(
-                                        'مكونات البطاقة (${draftComponents.length}/24)',
-                                        style: Theme.of(ctx)
-                                            .textTheme
-                                            .titleMedium)),
-                                IconButton(
-                                    tooltip: 'إضافة مكون',
-                                    icon: const Icon(Icons.add_circle_outline),
-                                    onPressed: draftComponents.length >= 24
-                                        ? null
-                                        : () => refresh(() {
-                                              draftComponents.add({
-                                                'type': 'text',
-                                                'content': 'مكون جديد',
-                                                'value': 0.0,
-                                                'source': 'tasks_count'
-                                              });
-                                              componentCanvasLayouts =
-                                                  StudioComponentCanvas
-                                                      .clearCoordinates(
-                                                          componentCanvasLayouts);
-                                            }))
-                              ]),
-                              ReorderableListView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  buildDefaultDragHandles: false,
-                                  itemCount: draftComponents.length,
-                                  onReorderItem: (oldIndex, newIndex) =>
-                                      refresh(() {
-                                        final moved =
-                                            draftComponents.removeAt(oldIndex);
-                                        draftComponents.insert(newIndex, moved);
-                                        componentCanvasLayouts =
-                                            StudioComponentCanvas
-                                                .clearCoordinates(
-                                                    componentCanvasLayouts);
-                                      }),
-                                  itemBuilder: (ctx, i) => Card(
-                                      key: ValueKey('component_row_$i'),
-                                      child: Padding(
-                                          padding: const EdgeInsets.all(8),
-                                          child: Column(children: [
-                                            Row(children: [
-                                              ReorderableDragStartListener(
-                                                  index: i,
-                                                  child: const Padding(
-                                                      padding:
-                                                          EdgeInsets.all(8),
-                                                      child: Icon(Icons
-                                                          .drag_indicator))),
-                                              Expanded(
-                                                  child: DropdownButton<String>(
-                                                      isExpanded: true,
-                                                      value: draftComponents[i]
-                                                          ['type'] as String,
-                                                      items: [
-                                                        for (final type
-                                                            in HomeDynamicCards
-                                                                .componentKinds)
-                                                          DropdownMenuItem(
-                                                              value: type,
-                                                              child: Text(type))
-                                                      ],
-                                                      onChanged: (v) {
-                                                        if (v != null) {
-                                                          refresh(() =>
+                                      itemBuilder: (ctx, i) => Card(
+                                          key: ValueKey('component_row_$i'),
+                                          child: Padding(
+                                              padding: const EdgeInsets.all(8),
+                                              child: Column(children: [
+                                                Row(children: [
+                                                  ReorderableDragStartListener(
+                                                      index: i,
+                                                      child: const Padding(
+                                                          padding:
+                                                              EdgeInsets.all(8),
+                                                          child: Icon(Icons
+                                                              .drag_indicator))),
+                                                  Expanded(
+                                                      child: DropdownButton<
+                                                              String>(
+                                                          isExpanded: true,
+                                                          value:
                                                               draftComponents[i]
-                                                                  ['type'] = v);
-                                                        }
-                                                      })),
-                                              IconButton(
-                                                  tooltip: 'أعلى',
-                                                  icon: const Icon(
-                                                      Icons.arrow_upward),
-                                                  onPressed: i == 0
-                                                      ? null
-                                                      : () => refresh(() {
-                                                            final item =
-                                                                draftComponents
-                                                                    .removeAt(
-                                                                        i);
-                                                            draftComponents
-                                                                .insert(i - 1,
-                                                                    item);
-                                                            componentCanvasLayouts =
-                                                                StudioComponentCanvas
-                                                                    .clearCoordinates(
-                                                                        componentCanvasLayouts);
+                                                                      ['type']
+                                                                  as String,
+                                                          items: [
+                                                            for (final type
+                                                                in HomeDynamicCards
+                                                                    .componentKinds)
+                                                              DropdownMenuItem(
+                                                                  value: type,
+                                                                  child: Text(
+                                                                      type))
+                                                          ],
+                                                          onChanged: (v) {
+                                                            if (v != null) {
+                                                              refresh(() =>
+                                                                  draftComponents[
+                                                                          i][
+                                                                      'type'] = v);
+                                                            }
                                                           })),
-                                              IconButton(
-                                                  tooltip: 'أسفل',
-                                                  icon: const Icon(
-                                                      Icons.arrow_downward),
-                                                  onPressed: i ==
+                                                  IconButton(
+                                                      tooltip: 'أعلى',
+                                                      icon: const Icon(
+                                                          Icons.arrow_upward),
+                                                      onPressed: i == 0
+                                                          ? null
+                                                          : () => refresh(() {
+                                                                final item =
+                                                                    draftComponents
+                                                                        .removeAt(
+                                                                            i);
+                                                                draftComponents
+                                                                    .insert(
+                                                                        i - 1,
+                                                                        item);
+                                                                componentCanvasLayouts =
+                                                                    StudioComponentCanvas
+                                                                        .clearCoordinates(
+                                                                            componentCanvasLayouts);
+                                                              })),
+                                                  IconButton(
+                                                      tooltip: 'أسفل',
+                                                      icon: const Icon(
+                                                          Icons.arrow_downward),
+                                                      onPressed: i ==
+                                                              draftComponents
+                                                                      .length -
+                                                                  1
+                                                          ? null
+                                                          : () => refresh(() {
+                                                                final item =
+                                                                    draftComponents
+                                                                        .removeAt(
+                                                                            i);
+                                                                draftComponents
+                                                                    .insert(
+                                                                        i + 1,
+                                                                        item);
+                                                                componentCanvasLayouts =
+                                                                    StudioComponentCanvas
+                                                                        .clearCoordinates(
+                                                                            componentCanvasLayouts);
+                                                              })),
+                                                  IconButton(
+                                                      tooltip: 'نسخ المكون',
+                                                      icon: const Icon(
+                                                          Icons.copy_outlined),
+                                                      onPressed:
                                                           draftComponents
-                                                                  .length -
-                                                              1
-                                                      ? null
-                                                      : () => refresh(() {
-                                                            final item =
-                                                                draftComponents
-                                                                    .removeAt(
-                                                                        i);
+                                                                      .length >=
+                                                                  24
+                                                              ? null
+                                                              : () =>
+                                                                  refresh(() {
+                                                                    draftComponents
+                                                                        .insert(
+                                                                            i + 1,
+                                                                            {
+                                                                          ...draftComponents[
+                                                                              i]
+                                                                        });
+                                                                    componentCanvasLayouts =
+                                                                        StudioComponentCanvas.clearCoordinates(
+                                                                            componentCanvasLayouts);
+                                                                  })),
+                                                  IconButton(
+                                                      tooltip: 'حذف المكون',
+                                                      icon: const Icon(
+                                                          Icons.delete_outline),
+                                                      onPressed: () =>
+                                                          refresh(() {
                                                             draftComponents
-                                                                .insert(i + 1,
-                                                                    item);
+                                                                .removeAt(i);
                                                             componentCanvasLayouts =
                                                                 StudioComponentCanvas
                                                                     .clearCoordinates(
                                                                         componentCanvasLayouts);
                                                           })),
-                                              IconButton(
-                                                  tooltip: 'نسخ المكون',
-                                                  icon: const Icon(
-                                                      Icons.copy_outlined),
-                                                  onPressed: draftComponents
-                                                              .length >=
-                                                          24
-                                                      ? null
-                                                      : () => refresh(() {
-                                                            draftComponents
-                                                                .insert(i + 1, {
-                                                              ...draftComponents[
-                                                                  i]
-                                                            });
-                                                            componentCanvasLayouts =
-                                                                StudioComponentCanvas
-                                                                    .clearCoordinates(
-                                                                        componentCanvasLayouts);
-                                                          })),
-                                              IconButton(
-                                                  tooltip: 'حذف المكون',
-                                                  icon: const Icon(
-                                                      Icons.delete_outline),
-                                                  onPressed: () => refresh(() {
-                                                        draftComponents
-                                                            .removeAt(i);
-                                                        componentCanvasLayouts =
-                                                            StudioComponentCanvas
-                                                                .clearCoordinates(
-                                                                    componentCanvasLayouts);
-                                                      })),
-                                            ]),
-                                            TextFormField(
-                                                key: ValueKey(
-                                                    'component_${i}_${draftComponents[i]['type']}'),
-                                                initialValue: draftComponents[i]
-                                                    ['content'] as String,
-                                                maxLength: 2000,
-                                                decoration:
-                                                    const InputDecoration(
-                                                        labelText: 'نص المكون'),
-                                                onChanged: (v) =>
-                                                    draftComponents[i]
-                                                        ['content'] = v),
-                                            SwitchListTile(
-                                                dense: true,
-                                                title: const Text(
-                                                    'إظهار هذا المكون'),
-                                                value: draftComponents[i]
-                                                        ['visible'] !=
-                                                    false,
-                                                onChanged: (value) => refresh(
-                                                    () => draftComponents[i]
-                                                        ['visible'] = value)),
-                                            Text(
-                                                'مساحة المكون داخل الصف: ${StudioComponentLayout.normalizeSpan(draftComponents[i]['gridSpan'])} من 3'),
-                                            Slider(
-                                                min: 1,
-                                                max: 3,
-                                                divisions: 2,
-                                                value: StudioComponentLayout
-                                                        .normalizeSpan(
+                                                ]),
+                                                TextFormField(
+                                                    key: ValueKey(
+                                                        'component_${i}_${draftComponents[i]['type']}'),
+                                                    initialValue:
+                                                        draftComponents[i]
+                                                                ['content']
+                                                            as String,
+                                                    maxLength: 2000,
+                                                    decoration:
+                                                        const InputDecoration(
+                                                            labelText:
+                                                                'نص المكون'),
+                                                    onChanged: (v) =>
+                                                        draftComponents[i]
+                                                            ['content'] = v),
+                                                SwitchListTile(
+                                                    dense: true,
+                                                    title: const Text(
+                                                        'إظهار هذا المكون'),
+                                                    value: draftComponents[i]
+                                                            ['visible'] !=
+                                                        false,
+                                                    onChanged: (value) =>
+                                                        refresh(() =>
+                                                            draftComponents[i][
+                                                                    'visible'] =
+                                                                value)),
+                                                Text(
+                                                    'مساحة المكون داخل الصف: ${StudioComponentLayout.normalizeSpan(draftComponents[i]['gridSpan'])} من 3'),
+                                                Slider(
+                                                    min: 1,
+                                                    max: 3,
+                                                    divisions: 2,
+                                                    value: StudioComponentLayout
+                                                            .normalizeSpan(
+                                                                draftComponents[
+                                                                        i]
+                                                                    [
+                                                                    'gridSpan'])
+                                                        .toDouble(),
+                                                    onChanged: (value) =>
+                                                        refresh(() =>
                                                             draftComponents[i]
-                                                                ['gridSpan'])
-                                                    .toDouble(),
-                                                onChanged: (value) => refresh(
-                                                    () => draftComponents[i]
-                                                            ['gridSpan'] =
-                                                        value.round())),
-                                            if (draftComponents[i]['type'] ==
-                                                'image') ...[
-                                              Text(StudioCardMedia.decode(
-                                                          draftComponents[i]
-                                                              ['data']) ==
-                                                      null
-                                                  ? 'لا توجد صورة صالحة (PNG/JPEG فقط، حتى 96 كيلوبايت)'
-                                                  : 'الصورة محفوظة محليًا داخل نسخة تصميم البطاقة'),
-                                              OutlinedButton.icon(
-                                                  icon: const Icon(
-                                                      Icons.image_outlined),
-                                                  label: const Text(
-                                                      'اختيار صورة صغيرة من الجهاز'),
-                                                  onPressed: () async {
-                                                    try {
-                                                      final result =
-                                                          await FilePicker
+                                                                    [
+                                                                    'gridSpan'] =
+                                                                value.round())),
+                                                if (draftComponents[i]
+                                                        ['type'] ==
+                                                    'image') ...[
+                                                  Text(StudioCardMedia.decode(
+                                                              draftComponents[i]
+                                                                  ['data']) ==
+                                                          null
+                                                      ? 'لا توجد صورة صالحة (PNG/JPEG فقط، حتى 96 كيلوبايت)'
+                                                      : 'الصورة محفوظة محليًا داخل نسخة تصميم البطاقة'),
+                                                  OutlinedButton.icon(
+                                                      icon: const Icon(
+                                                          Icons.image_outlined),
+                                                      label: const Text(
+                                                          'اختيار صورة صغيرة من الجهاز'),
+                                                      onPressed: () async {
+                                                        try {
+                                                          final result = await FilePicker
                                                               .platform
                                                               .pickFiles(
                                                                   type: FileType
@@ -2359,405 +2447,448 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                                   ],
                                                                   withData:
                                                                       true);
-                                                      if (result == null ||
-                                                          !ctx.mounted) {
-                                                        return;
-                                                      }
-                                                      final bytes = result
-                                                          .files.single.bytes;
-                                                      final encoded = bytes ==
-                                                              null
-                                                          ? null
-                                                          : StudioCardMedia
-                                                              .encode(bytes);
-                                                      if (encoded == null) {
-                                                        if (!mounted) return;
-                                                        ScaffoldMessenger.of(
-                                                                context)
-                                                            .showSnackBar(
-                                                                const SnackBar(
-                                                                    content: Text(
-                                                                        'صورة غير صالحة أو أكبر من 96 كيلوبايت.')));
-                                                        return;
-                                                      }
-                                                      refresh(() =>
-                                                          draftComponents[i]
-                                                                  ['data'] =
-                                                              encoded);
-                                                    } catch (_) {
-                                                      if (ctx.mounted) {
-                                                        if (!mounted) return;
-                                                        ScaffoldMessenger.of(
-                                                                context)
-                                                            .showSnackBar(
-                                                                const SnackBar(
-                                                                    content: Text(
-                                                                        'تعذر قراءة الصورة من الجهاز.')));
-                                                      }
-                                                    }
-                                                  }),
-                                              OutlinedButton.icon(
-                                                  icon: const Icon(Icons
-                                                      .collections_outlined),
-                                                  label: const Text(
-                                                      'اختيار صورة محفوظة من المكتبة'),
-                                                  onPressed: () async {
-                                                    final available = _mediaListing()
-                                                        .where((row) =>
-                                                            (row['mime']
-                                                                    as String)
-                                                                .startsWith(
-                                                                    'image/') &&
-                                                            row['size']
-                                                                is int &&
-                                                            row['size'] <=
-                                                                StudioCardMedia
-                                                                    .maxBytes)
-                                                        .toList();
-                                                    if (available.isEmpty) {
-                                                      _studioMessage(
-                                                          'لا توجد صور صالحة وصغيرة بما يكفي لدمجها داخل البطاقة.');
-                                                      return;
-                                                    }
-                                                    final chosen = await horizonShowDialog<
-                                                            String>(
-                                                        context: context,
-                                                        builder: (dialog) =>
-                                                            AlertDialog(
-                                                                title: const Text(
-                                                                    'اختيار صورة من المكتبة المحلية'),
-                                                                content: SizedBox(
-                                                                    width: 400,
-                                                                    child: ListView(shrinkWrap: true, children: [
-                                                                      for (final row
-                                                                          in available)
-                                                                        ListTile(
-                                                                            title: Text(row['name']
-                                                                                as String),
-                                                                            subtitle:
-                                                                                Text('${row['size']} بايت'),
-                                                                            onTap: () => Navigator.pop(dialog, row['id'] as String))
-                                                                    ])),
-                                                                actions: [
-                                                                  TextButton(
-                                                                      onPressed: () =>
-                                                                          Navigator.pop(
+                                                          if (result == null ||
+                                                              !ctx.mounted) {
+                                                            return;
+                                                          }
+                                                          final bytes = result
+                                                              .files
+                                                              .single
+                                                              .bytes;
+                                                          final encoded = bytes ==
+                                                                  null
+                                                              ? null
+                                                              : StudioCardMedia
+                                                                  .encode(
+                                                                      bytes);
+                                                          if (encoded == null) {
+                                                            if (!mounted) {
+                                                              return;
+                                                            }
+                                                            ScaffoldMessenger
+                                                                    .of(context)
+                                                                .showSnackBar(
+                                                                    const SnackBar(
+                                                                        content:
+                                                                            Text('صورة غير صالحة أو أكبر من 96 كيلوبايت.')));
+                                                            return;
+                                                          }
+                                                          refresh(() =>
+                                                              draftComponents[i]
+                                                                      ['data'] =
+                                                                  encoded);
+                                                        } catch (_) {
+                                                          if (ctx.mounted) {
+                                                            if (!mounted) {
+                                                              return;
+                                                            }
+                                                            ScaffoldMessenger
+                                                                    .of(context)
+                                                                .showSnackBar(
+                                                                    const SnackBar(
+                                                                        content:
+                                                                            Text('تعذر قراءة الصورة من الجهاز.')));
+                                                          }
+                                                        }
+                                                      }),
+                                                  OutlinedButton.icon(
+                                                      icon: const Icon(Icons
+                                                          .collections_outlined),
+                                                      label: const Text(
+                                                          'اختيار صورة محفوظة من المكتبة'),
+                                                      onPressed: () async {
+                                                        final available = _mediaListing()
+                                                            .where((row) =>
+                                                                (row[
+                                                                            'mime']
+                                                                        as String)
+                                                                    .startsWith(
+                                                                        'image/') &&
+                                                                row['size']
+                                                                    is int &&
+                                                                row['size'] <=
+                                                                    StudioCardMedia
+                                                                        .maxBytes)
+                                                            .toList();
+                                                        if (available.isEmpty) {
+                                                          _studioMessage(
+                                                              'لا توجد صور صالحة وصغيرة بما يكفي لدمجها داخل البطاقة.');
+                                                          return;
+                                                        }
+                                                        final chosen = await horizonShowDialog<
+                                                                String>(
+                                                            context: context,
+                                                            builder: (dialog) =>
+                                                                AlertDialog(
+                                                                    title: const Text(
+                                                                        'اختيار صورة من المكتبة المحلية'),
+                                                                    content: SizedBox(
+                                                                        width: 400,
+                                                                        child: ListView(shrinkWrap: true, children: [
+                                                                          for (final row
+                                                                              in available)
+                                                                            ListTile(
+                                                                                title: Text(row['name'] as String),
+                                                                                subtitle: Text('${row['size']} بايت'),
+                                                                                onTap: () => Navigator.pop(dialog, row['id'] as String))
+                                                                        ])),
+                                                                    actions: [
+                                                                      TextButton(
+                                                                          onPressed: () => Navigator.pop(
                                                                               dialog),
-                                                                      child: const Text(
-                                                                          'إلغاء'))
-                                                                ]));
-                                                    if (chosen == null ||
-                                                        !ctx.mounted) {
-                                                      return;
-                                                    }
-                                                    try {
-                                                      final bytes =
-                                                          await StudioMediaLibrary(
-                                                                  widget.store)
-                                                              .readVerified(
-                                                                  chosen);
-                                                      final encoded =
-                                                          StudioCardMedia
-                                                              .encode(bytes);
-                                                      if (encoded == null) {
-                                                        throw const FormatException(
-                                                            'صورة غير مدعومة');
-                                                      }
-                                                      if (ctx.mounted) {
+                                                                          child:
+                                                                              const Text('إلغاء'))
+                                                                    ]));
+                                                        if (chosen == null ||
+                                                            !ctx.mounted) {
+                                                          return;
+                                                        }
+                                                        try {
+                                                          final bytes =
+                                                              await StudioMediaLibrary(
+                                                                      widget
+                                                                          .store)
+                                                                  .readVerified(
+                                                                      chosen);
+                                                          final encoded =
+                                                              StudioCardMedia
+                                                                  .encode(
+                                                                      bytes);
+                                                          if (encoded == null) {
+                                                            throw const FormatException(
+                                                                'صورة غير مدعومة');
+                                                          }
+                                                          if (ctx.mounted) {
+                                                            refresh(() =>
+                                                                draftComponents[
+                                                                            i][
+                                                                        'data'] =
+                                                                    encoded);
+                                                          }
+                                                        } catch (_) {
+                                                          _studioMessage(
+                                                              'تعذر تحميل الصورة من المكتبة المحلية.');
+                                                        }
+                                                      }),
+                                                  if (StudioCardMedia.decode(
+                                                          draftComponents[i]
+                                                              ['data']) !=
+                                                      null)
+                                                    TextButton.icon(
+                                                        icon: const Icon(Icons
+                                                            .delete_outline),
+                                                        label: const Text(
+                                                            'حذف الصورة'),
+                                                        onPressed: () =>
+                                                            refresh(() =>
+                                                                draftComponents[
+                                                                        i]
+                                                                    .remove(
+                                                                        'data'))),
+                                                ],
+                                                if (draftComponents[i]
+                                                        ['type'] ==
+                                                    'remote_media') ...[
+                                                  Text(
+                                                      'وسيط سحابي خاص بالحساب. يحتاج إنترنت ولا يُخزن الرابط الموقّع داخل البطاقة.'),
+                                                  Text(StudioRemoteMedia
+                                                          .validId(
+                                                              draftComponents[i]
+                                                                  ['assetId'])
+                                                      ? 'معرّف الوسيط: ${draftComponents[i]['assetId']}'
+                                                      : 'لم يُربط أي ملف بعد.'),
+                                                  OutlinedButton.icon(
+                                                      icon: const Icon(
+                                                          Icons.cloud_outlined),
+                                                      label: const Text(
+                                                          'اختيار صورة/صوت/فيديو/PDF من المكتبة السحابية'),
+                                                      onPressed: () async {
+                                                        final item =
+                                                            await _chooseRemoteMedia();
+                                                        if (item != null &&
+                                                            ctx.mounted) {
+                                                          refresh(() {
+                                                            draftComponents[i][
+                                                                    'assetId'] =
+                                                                item.id;
+                                                          });
+                                                        }
+                                                      }),
+                                                  if (StudioRemoteMedia.validId(
+                                                      draftComponents[i]
+                                                          ['assetId']))
+                                                    TextButton(
+                                                        onPressed: () => refresh(
+                                                            () => draftComponents[
+                                                                    i]
+                                                                .remove(
+                                                                    'assetId')),
+                                                        child: const Text(
+                                                            'إزالة الربط من المكون فقط')),
+                                                ],
+                                                SwitchListTile(
+                                                    dense: true,
+                                                    title: const Text(
+                                                        'خلفية خاصة بالمكوّن'),
+                                                    value: draftComponents[i][
+                                                            'surfaceEnabled'] ==
+                                                        true,
+                                                    onChanged: (v) => refresh(
+                                                        () => draftComponents[i]
+                                                                [
+                                                                'surfaceEnabled'] =
+                                                            v)),
+                                                if (draftComponents[i]
+                                                        ['surfaceEnabled'] ==
+                                                    true)
+                                                  Wrap(spacing: 5, children: [
+                                                    for (final hex in const [
+                                                      '#202C46',
+                                                      '#283B61',
+                                                      '#0D4036',
+                                                      '#33224C',
+                                                      '#F5F6FA'
+                                                    ])
+                                                      ActionChip(
+                                                          label: Text(hex),
+                                                          onPressed: () =>
+                                                              refresh(() =>
+                                                                  draftComponents[
+                                                                              i]
+                                                                          [
+                                                                          'surfaceColor'] =
+                                                                      hex))
+                                                  ]),
+                                                if (draftComponents[i]
+                                                        ['type'] ==
+                                                    'bar_chart')
+                                                  const Padding(
+                                                      padding:
+                                                          EdgeInsets.all(8),
+                                                      child: Text(
+                                                          'الرسم البياني: اكتب كل عنصر في سطر، مثل: رياضيات: 75 ثم علوم: 60. النسب من 0 إلى 100.')),
+                                                if (draftComponents[i]
+                                                        ['type'] ==
+                                                    'action')
+                                                  const Padding(
+                                                      padding:
+                                                          EdgeInsets.all(8),
+                                                      child: Text(
+                                                          'زر آمن لنسخ النص فقط؛ لا ينفذ روابط أو أوامر خارجية.')),
+                                                if (draftComponents[i]
+                                                        ['type'] ==
+                                                    'cloud_metric') ...[
+                                                  const Text(
+                                                      'هذا المؤشر يُقرأ من خادم مصرح به فقط؛ لا تظهر قيمة عند عدم الاتصال أو غياب البيانات. لا يمكن للطالب كتابة الأرقام.'),
+                                                  DropdownButtonFormField<
+                                                      String>(
+                                                    isExpanded: true,
+                                                    initialValue: HomeDynamicCards
+                                                            .cloudSources
+                                                            .contains(
+                                                                draftComponents[
+                                                                        i]
+                                                                    ['source'])
+                                                        ? draftComponents[i]
+                                                            ['source'] as String
+                                                        : 'cloud_tasks',
+                                                    decoration:
+                                                        const InputDecoration(
+                                                            labelText:
+                                                                'مصدر مؤسسي موثق'),
+                                                    items: const [
+                                                      DropdownMenuItem(
+                                                          value: 'cloud_tasks',
+                                                          child: Text(
+                                                              'عدد المهام المؤسسية')),
+                                                      DropdownMenuItem(
+                                                          value:
+                                                              'cloud_completed',
+                                                          child: Text(
+                                                              'المهام المنجزة المؤسسية')),
+                                                      DropdownMenuItem(
+                                                          value:
+                                                              'cloud_average_score',
+                                                          child: Text(
+                                                              'متوسط الأداء المؤسسي')),
+                                                      DropdownMenuItem(
+                                                          value:
+                                                              'cloud_courses',
+                                                          child: Text(
+                                                              'الدورات النشطة')),
+                                                    ],
+                                                    onChanged: (v) {
+                                                      if (v != null) {
                                                         refresh(() =>
                                                             draftComponents[i]
-                                                                    ['data'] =
-                                                                encoded);
+                                                                ['source'] = v);
                                                       }
-                                                    } catch (_) {
-                                                      _studioMessage(
-                                                          'تعذر تحميل الصورة من المكتبة المحلية.');
-                                                    }
-                                                  }),
-                                              if (StudioCardMedia.decode(
-                                                      draftComponents[i]
-                                                          ['data']) !=
-                                                  null)
-                                                TextButton.icon(
-                                                    icon: const Icon(
-                                                        Icons.delete_outline),
-                                                    label: const Text(
-                                                        'حذف الصورة'),
-                                                    onPressed: () => refresh(
-                                                        () => draftComponents[i]
-                                                            .remove('data'))),
-                                            ],
-                                            if (draftComponents[i]['type'] ==
-                                                'remote_media') ...[
-                                              Text(
-                                                  'وسيط سحابي خاص بالحساب. يحتاج إنترنت ولا يُخزن الرابط الموقّع داخل البطاقة.'),
-                                              Text(StudioRemoteMedia.validId(
-                                                      draftComponents[i]
-                                                          ['assetId'])
-                                                  ? 'معرّف الوسيط: ${draftComponents[i]['assetId']}'
-                                                  : 'لم يُربط أي ملف بعد.'),
-                                              OutlinedButton.icon(
-                                                  icon: const Icon(
-                                                      Icons.cloud_outlined),
-                                                  label: const Text(
-                                                      'اختيار صورة/صوت/فيديو/PDF من المكتبة السحابية'),
-                                                  onPressed: () async {
-                                                    final item =
-                                                        await _chooseRemoteMedia();
-                                                    if (item != null &&
-                                                        ctx.mounted) {
-                                                      refresh(() {
-                                                        draftComponents[i]
-                                                                ['assetId'] =
-                                                            item.id;
-                                                      });
-                                                    }
-                                                  }),
-                                              if (StudioRemoteMedia.validId(
-                                                  draftComponents[i]
-                                                      ['assetId']))
-                                                TextButton(
-                                                    onPressed: () => refresh(
-                                                        () => draftComponents[i]
-                                                            .remove('assetId')),
-                                                    child: const Text(
-                                                        'إزالة الربط من المكون فقط')),
-                                            ],
-                                            SwitchListTile(
-                                                dense: true,
-                                                title: const Text(
-                                                    'خلفية خاصة بالمكوّن'),
-                                                value: draftComponents[i]
-                                                        ['surfaceEnabled'] ==
-                                                    true,
-                                                onChanged: (v) => refresh(() =>
-                                                    draftComponents[i]
-                                                            ['surfaceEnabled'] =
-                                                        v)),
-                                            if (draftComponents[i]
-                                                    ['surfaceEnabled'] ==
-                                                true)
-                                              Wrap(spacing: 5, children: [
-                                                for (final hex in const [
-                                                  '#202C46',
-                                                  '#283B61',
-                                                  '#0D4036',
-                                                  '#33224C',
-                                                  '#F5F6FA'
-                                                ])
-                                                  ActionChip(
-                                                      label: Text(hex),
-                                                      onPressed: () => refresh(
-                                                          () => draftComponents[
-                                                                      i][
-                                                                  'surfaceColor'] =
-                                                              hex))
-                                              ]),
-                                            if (draftComponents[i]['type'] ==
-                                                'bar_chart')
-                                              const Padding(
-                                                  padding: EdgeInsets.all(8),
-                                                  child: Text(
-                                                      'الرسم البياني: اكتب كل عنصر في سطر، مثل: رياضيات: 75 ثم علوم: 60. النسب من 0 إلى 100.')),
-                                            if (draftComponents[i]['type'] ==
-                                                'action')
-                                              const Padding(
-                                                  padding: EdgeInsets.all(8),
-                                                  child: Text(
-                                                      'زر آمن لنسخ النص فقط؛ لا ينفذ روابط أو أوامر خارجية.')),
-                                            if (draftComponents[i]['type'] ==
-                                                'cloud_metric') ...[
-                                              const Text(
-                                                  'هذا المؤشر يُقرأ من خادم مصرح به فقط؛ لا تظهر قيمة عند عدم الاتصال أو غياب البيانات. لا يمكن للطالب كتابة الأرقام.'),
-                                              DropdownButtonFormField<String>(
-                                                initialValue: HomeDynamicCards
-                                                        .cloudSources
-                                                        .contains(
-                                                            draftComponents[i]
-                                                                ['source'])
-                                                    ? draftComponents[i]
-                                                        ['source'] as String
-                                                    : 'cloud_tasks',
-                                                decoration:
-                                                    const InputDecoration(
-                                                        labelText:
-                                                            'مصدر مؤسسي موثق'),
-                                                items: const [
-                                                  DropdownMenuItem(
-                                                      value: 'cloud_tasks',
-                                                      child: Text(
-                                                          'عدد المهام المؤسسية')),
-                                                  DropdownMenuItem(
-                                                      value: 'cloud_completed',
-                                                      child: Text(
-                                                          'المهام المنجزة المؤسسية')),
-                                                  DropdownMenuItem(
-                                                      value:
-                                                          'cloud_average_score',
-                                                      child: Text(
-                                                          'متوسط الأداء المؤسسي')),
-                                                  DropdownMenuItem(
-                                                      value: 'cloud_courses',
-                                                      child: Text(
-                                                          'الدورات النشطة')),
+                                                    },
+                                                  ),
                                                 ],
-                                                onChanged: (v) {
-                                                  if (v != null) {
-                                                    refresh(() =>
-                                                        draftComponents[i]
-                                                            ['source'] = v);
-                                                  }
-                                                },
-                                              ),
-                                            ],
-                                            if (draftComponents[i]['type'] ==
-                                                'live_metric')
-                                              DropdownButtonFormField<String>(
-                                                initialValue: HomeDynamicCards
-                                                        .dataSources
-                                                        .contains(
+                                                if (draftComponents[i]
+                                                        ['type'] ==
+                                                    'live_metric')
+                                                  DropdownButtonFormField<
+                                                      String>(
+                                                    isExpanded: true,
+                                                    initialValue: HomeDynamicCards
+                                                            .dataSources
+                                                            .contains(
+                                                                draftComponents[
+                                                                        i]
+                                                                    ['source'])
+                                                        ? draftComponents[i]
+                                                            ['source'] as String
+                                                        : 'tasks_count',
+                                                    decoration:
+                                                        const InputDecoration(
+                                                            labelText:
+                                                                'مصدر البيانات المحلي'),
+                                                    items: const [
+                                                      DropdownMenuItem(
+                                                          value: 'tasks_count',
+                                                          child: Text(
+                                                              'عدد مهام الطالب')),
+                                                      DropdownMenuItem(
+                                                          value:
+                                                              'results_count',
+                                                          child: Text(
+                                                              'عدد نتائج الاختبارات')),
+                                                      DropdownMenuItem(
+                                                          value:
+                                                              'completed_tasks',
+                                                          child: Text(
+                                                              'المهام المنجزة')),
+                                                      DropdownMenuItem(
+                                                          value:
+                                                              'remaining_tasks',
+                                                          child: Text(
+                                                              'المهام المتبقية')),
+                                                      DropdownMenuItem(
+                                                          value:
+                                                              'completion_rate',
+                                                          child: Text(
+                                                              'نسبة إنجاز المهام')),
+                                                      DropdownMenuItem(
+                                                          value:
+                                                              'average_score',
+                                                          child: Text(
+                                                              'متوسط نتائج الاختبارات')),
+                                                    ],
+                                                    onChanged: (v) {
+                                                      if (v != null) {
+                                                        refresh(() =>
                                                             draftComponents[i]
-                                                                ['source'])
-                                                    ? draftComponents[i]
-                                                        ['source'] as String
-                                                    : 'tasks_count',
-                                                decoration: const InputDecoration(
-                                                    labelText:
-                                                        'مصدر البيانات المحلي'),
-                                                items: const [
-                                                  DropdownMenuItem(
-                                                      value: 'tasks_count',
-                                                      child: Text(
-                                                          'عدد مهام الطالب')),
-                                                  DropdownMenuItem(
-                                                      value: 'results_count',
-                                                      child: Text(
-                                                          'عدد نتائج الاختبارات')),
-                                                  DropdownMenuItem(
-                                                      value: 'completed_tasks',
-                                                      child: Text(
-                                                          'المهام المنجزة')),
-                                                  DropdownMenuItem(
-                                                      value: 'remaining_tasks',
-                                                      child: Text(
-                                                          'المهام المتبقية')),
-                                                  DropdownMenuItem(
-                                                      value: 'completion_rate',
-                                                      child: Text(
-                                                          'نسبة إنجاز المهام')),
-                                                  DropdownMenuItem(
-                                                      value: 'average_score',
-                                                      child: Text(
-                                                          'متوسط نتائج الاختبارات')),
-                                                ],
-                                                onChanged: (v) {
-                                                  if (v != null) {
-                                                    refresh(() =>
-                                                        draftComponents[i]
-                                                            ['source'] = v);
-                                                  }
-                                                },
-                                              ),
-                                            const SizedBox(height: 6),
-                                            Text(
-                                                'حجم خط المكون: ${((draftComponents[i]['fontScale'] as num?)?.toDouble() ?? 1.0).toStringAsFixed(2)}×'),
-                                            Slider(
-                                                min: 0.75,
-                                                max: 2,
-                                                divisions: 25,
-                                                value: ((draftComponents[i][
-                                                                    'fontScale']
-                                                                as num?)
-                                                            ?.toDouble() ??
-                                                        1.0)
-                                                    .clamp(0.75, 2.0),
-                                                onChanged: (v) => refresh(() =>
-                                                    draftComponents[i]
-                                                        ['fontScale'] = v)),
-                                            SwitchListTile(
-                                                dense: true,
-                                                title: const Text(
-                                                    'لون مستقل لهذا المكون'),
-                                                value: draftComponents[i]
+                                                                ['source'] = v);
+                                                      }
+                                                    },
+                                                  ),
+                                                const SizedBox(height: 6),
+                                                Text(
+                                                    'حجم خط المكون: ${((draftComponents[i]['fontScale'] as num?)?.toDouble() ?? 1.0).toStringAsFixed(2)}×'),
+                                                Slider(
+                                                    min: 0.75,
+                                                    max: 2,
+                                                    divisions: 25,
+                                                    value: ((draftComponents[i][
+                                                                        'fontScale']
+                                                                    as num?)
+                                                                ?.toDouble() ??
+                                                            1.0)
+                                                        .clamp(0.75, 2.0),
+                                                    onChanged: (v) => refresh(
+                                                        () => draftComponents[i]
+                                                            ['fontScale'] = v)),
+                                                SwitchListTile(
+                                                    dense: true,
+                                                    title: const Text(
+                                                        'لون مستقل لهذا المكون'),
+                                                    value: draftComponents[i]
+                                                            ['customAccent'] ==
+                                                        true,
+                                                    onChanged: (v) => refresh(
+                                                        () => draftComponents[i]
+                                                                [
+                                                                'customAccent'] =
+                                                            v)),
+                                                if (draftComponents[i]
                                                         ['customAccent'] ==
-                                                    true,
-                                                onChanged: (v) => refresh(() =>
-                                                    draftComponents[i]
-                                                        ['customAccent'] = v)),
-                                            if (draftComponents[i]
-                                                    ['customAccent'] ==
-                                                true)
-                                              Wrap(spacing: 5, children: [
-                                                for (final hex in const [
-                                                  '#FFFFFF',
-                                                  '#202C46',
-                                                  '#F5D68A',
-                                                  '#67E8F9',
-                                                  '#86EFAC',
-                                                  '#FCA5A5',
-                                                  '#C4B5FD',
-                                                  '#111827'
-                                                ])
-                                                  Tooltip(
-                                                      message: hex,
-                                                      child: InkWell(
-                                                          onTap: () => refresh(() =>
-                                                              draftComponents[i]
-                                                                      ['accentColor'] =
-                                                                  hex),
-                                                          child: Container(
-                                                              width: 32,
-                                                              height: 32,
-                                                              margin:
-                                                                  const EdgeInsets.all(
-                                                                      3),
-                                                              decoration: BoxDecoration(
-                                                                  color: decode(
+                                                    true)
+                                                  Wrap(spacing: 5, children: [
+                                                    for (final hex in const [
+                                                      '#FFFFFF',
+                                                      '#202C46',
+                                                      '#F5D68A',
+                                                      '#67E8F9',
+                                                      '#86EFAC',
+                                                      '#FCA5A5',
+                                                      '#C4B5FD',
+                                                      '#111827'
+                                                    ])
+                                                      Tooltip(
+                                                          message: hex,
+                                                          child: InkWell(
+                                                              onTap: () => refresh(() =>
+                                                                  draftComponents[i]
+                                                                          ['accentColor'] =
                                                                       hex),
-                                                                  shape: BoxShape
-                                                                      .circle,
-                                                                  border: Border.all(
-                                                                      width: draftComponents[i]['accentColor'] == hex ? 3 : 1,
-                                                                      color: Theme.of(ctx).colorScheme.outline)))))
-                                              ]),
-                                            if (draftComponents[i]['type'] ==
-                                                'live_chart')
-                                              const Text(
-                                                  'يعرض أعداد المهام ونتائج الاختبارات المحلية؛ القيم ليست نسب إنجاز.'),
-                                            if (draftComponents[i]['type'] ==
-                                                'progress')
-                                              Slider(
-                                                  value: (draftComponents[i]
-                                                          ['value'] as num)
-                                                      .toDouble()
-                                                      .clamp(0, 100),
-                                                  max: 100,
-                                                  divisions: 100,
-                                                  label:
-                                                      '${(draftComponents[i]['value'] as num).round()}%',
-                                                  onChanged: (v) => refresh(
-                                                      () => draftComponents[i]
-                                                          ['value'] = v)),
-                                          ])))),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: !HomeDynamicCards.validDateWindow(
-                                      firstDate, lastDate) ||
-                                  days.isEmpty ||
-                                  title.text.trim().isEmpty ||
-                                  (groupController.text.trim().isNotEmpty &&
-                                      HomeDynamicCards.normalizeGroup(
-                                              groupController.text)
-                                          .isEmpty)
-                              ? null
-                              : () => Navigator.pop(ctx, true),
-                          child: const Text('حفظ'))
-                    ],
-                  )));
+                                                              child: Container(
+                                                                  width: 32,
+                                                                  height: 32,
+                                                                  margin:
+                                                                      const EdgeInsets.all(
+                                                                          3),
+                                                                  decoration: BoxDecoration(
+                                                                      color: decode(
+                                                                          hex),
+                                                                      shape: BoxShape
+                                                                          .circle,
+                                                                      border: Border.all(
+                                                                          width:
+                                                                              draftComponents[i]['accentColor'] == hex ? 3 : 1,
+                                                                          color: Theme.of(ctx).colorScheme.outline)))))
+                                                  ]),
+                                                if (draftComponents[i]
+                                                        ['type'] ==
+                                                    'live_chart')
+                                                  const Text(
+                                                      'يعرض أعداد المهام ونتائج الاختبارات المحلية؛ القيم ليست نسب إنجاز.'),
+                                                if (draftComponents[i]
+                                                        ['type'] ==
+                                                    'progress')
+                                                  Slider(
+                                                      value: (draftComponents[i]
+                                                              ['value'] as num)
+                                                          .toDouble()
+                                                          .clamp(0, 100),
+                                                      max: 100,
+                                                      divisions: 100,
+                                                      label:
+                                                          '${(draftComponents[i]['value'] as num).round()}%',
+                                                      onChanged: (v) => refresh(
+                                                          () => draftComponents[
+                                                              i]['value'] = v)),
+                                              ])))),
+                                ]))),
+                        actions: [
+                          TextButton(
+                              onPressed: () => Navigator.pop(ctx, false),
+                              child: const Text('إلغاء')),
+                          FilledButton(
+                              onPressed: !HomeDynamicCards.validDateWindow(
+                                          firstDate, lastDate) ||
+                                      days.isEmpty ||
+                                      title.text.trim().isEmpty ||
+                                      (groupController.text.trim().isNotEmpty &&
+                                          HomeDynamicCards.normalizeGroup(
+                                                  groupController.text)
+                                              .isEmpty)
+                                  ? null
+                                  : () => Navigator.pop(ctx, true),
+                              child: const Text('حفظ'))
+                        ],
+                      ))));
       if (ok != true || !mounted || title.text.trim().isEmpty) return;
       final images =
           draftComponents.where((c) => c['type'] == 'image').toList();
@@ -2819,7 +2950,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     try {
       final name = await horizonShowDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('حفظ نقطة استعادة للتصميم'),
                   content: SizedBox(
                       width: 420,
@@ -2841,7 +2974,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, controller.text),
                         child: const Text('حفظ نسخة')),
-                  ]));
+                  ])));
       if (name == null || !mounted) return;
       final versions = StudioDesignVersions.capture(
           prefs['studioVersions'], prefs, name, DateTime.now());
@@ -3061,7 +3194,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     try {
       final confirmed = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                 title: const Text('تعديل اسم المجموعة'),
                 content: TextField(
                     controller: controller,
@@ -3078,7 +3213,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                       onPressed: () => Navigator.pop(ctx, true),
                       child: const Text('حفظ'))
                 ],
-              ));
+              )));
       if (confirmed != true || !mounted) return;
       final newGroup = HomeDynamicCards.normalizeGroup(controller.text);
       if (controller.text.trim().isNotEmpty && newGroup.isEmpty) {
@@ -3171,7 +3306,9 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     try {
       return await horizonShowDialog<String>(
           context: context,
-          builder: (dialog) => AlertDialog(
+          builder: (dialog) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: Text(upload
                       ? 'تشفير نسخة تصميم سحابية'
                       : 'فك تشفير نسخة سحابية'),
@@ -3201,7 +3338,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                         child: Text(upload
                             ? 'متابعة تشفير النسخة'
                             : 'متابعة فك التشفير'))
-                  ]));
+                  ])));
     } finally {
       controller.dispose();
     }

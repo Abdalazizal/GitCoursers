@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'dart:convert';
@@ -10,14 +11,26 @@ import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 import 'widgets/foundation_metric_grid.dart';
 
-class FoundationBundleAuditScreen extends StatefulWidget {
+class FoundationBundleAuditScreen extends StatelessWidget {
   const FoundationBundleAuditScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationBundleAuditScreen> createState() => _BundleAuditState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مطابقة الحزم وإصلاح الفجوات',
+      builder: (_) => _FoundationBundleAuditScreenBody());
+}
+
+class _FoundationBundleAuditScreenBody extends StatefulWidget {
+  const _FoundationBundleAuditScreenBody();
+
+  @override
+  State<_FoundationBundleAuditScreenBody> createState() => _BundleAuditState();
 }
 
 class _BundleAuditState
-    extends FoundationInstitutionAdminState<FoundationBundleAuditScreen> {
+    extends FoundationInstitutionAdminState<_FoundationBundleAuditScreenBody> {
   final project = TextEditingController();
   BundleAuditReport? report;
   String status = 'all', query = '';

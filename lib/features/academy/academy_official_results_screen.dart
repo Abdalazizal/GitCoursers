@@ -1,3 +1,5 @@
+import '../../app/widgets/discard_changes_guard.dart';
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -8,15 +10,27 @@ import '../assessments/academy_exam_desk_screen.dart';
 
 /// Institution staff grade register. Approvals are deliberately server-side;
 /// this form is not a substitute for institution-issued exam source material.
-class AcademyOfficialResultsScreen extends StatefulWidget {
+class AcademyOfficialResultsScreen extends StatelessWidget {
   const AcademyOfficialResultsScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyOfficialResultsScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'سجل النتائج والاعتمادات المؤسسية',
+      builder: (_) => _AcademyOfficialResultsScreenBody());
+}
+
+class _AcademyOfficialResultsScreenBody extends StatefulWidget {
+  const _AcademyOfficialResultsScreenBody();
+
+  @override
+  State<_AcademyOfficialResultsScreenBody> createState() =>
       _AcademyOfficialResultsScreenState();
 }
 
 class _AcademyOfficialResultsScreenState
-    extends State<AcademyOfficialResultsScreen> {
+    extends State<_AcademyOfficialResultsScreenBody> {
   final AcademyOfficialResultsCloud _api = AcademyOfficialResultsCloud();
   final TextEditingController _find = TextEditingController();
   List<Map<String, dynamic>> _records = [];
@@ -188,239 +202,265 @@ class _AcademyOfficialResultsScreenState
     try {
       await showDialog<void>(
           context: context,
-          builder: (dialogContext) => StatefulBuilder(
-              builder: (dialogContext, update) => AlertDialog(
-                    title: Text(row == null
-                        ? 'إعداد نتيجة مؤسسية جديدة'
-                        : 'تصحيح أو سحب نتيجة مؤسسية'),
-                    content: SizedBox(
-                        width: 520,
-                        child: SingleChildScrollView(
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                              const Text(
-                                  'اعتماد النتيجة يتطلب معلّمًا/محررًا ثم مسؤولًا آخر. '
-                                  'السجلات المحلية ليست إثباتًا رسميًا.'),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: recordId,
-                                  readOnly: row != null,
-                                  decoration: const InputDecoration(
-                                      labelText:
-                                          'معرّف النتيجة (حروف لاتينية/أرقام/_)')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: studentUid,
-                                  readOnly: row != null,
-                                  decoration: const InputDecoration(
-                                      labelText:
-                                          'معرّف الطالب UID في Firebase')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: disciplineId,
-                                  readOnly: row != null,
-                                  decoration: const InputDecoration(
-                                      labelText:
-                                          'معرّف التخصص المنشور على الخادم')),
-                              const Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 8),
-                                  child: Text(
-                                      'لإدخال درجة، حدد القسم والشعبة والمقرر المسجل فيه الطالب. '
-                                      'يتحقق الخادم من التسجيل عند الحفظ والاعتماد.')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: departmentId,
-                                  readOnly: courseContext.isNotEmpty,
-                                  decoration: const InputDecoration(
-                                      labelText: 'القسم التعليمي')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: cohortId,
-                                  readOnly: courseContext.isNotEmpty,
-                                  decoration: const InputDecoration(
-                                      labelText: 'الشعبة')),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: trackId,
-                                  readOnly: courseContext.isNotEmpty,
-                                  decoration: const InputDecoration(
-                                      labelText: 'المقرر أو المسار المنشور')),
-                              DropdownButtonFormField<String>(
-                                  initialValue: kind,
-                                  decoration: const InputDecoration(
-                                      labelText: 'نوع السجل'),
-                                  items: const [
-                                    DropdownMenuItem(
-                                        value: 'assessment',
-                                        child: Text('تقييم بدرجة')),
-                                    DropdownMenuItem(
-                                        value: 'achievement',
-                                        child: Text('إثبات إكمال'))
-                                  ],
-                                  onChanged: row == null
-                                      ? (v) => update(() => kind = v!)
-                                      : null),
-                              if (current != null)
-                                DropdownButtonFormField<String>(
-                                    initialValue: mode,
-                                    decoration: const InputDecoration(
-                                        labelText: 'نوع الإجراء'),
-                                    items: const [
-                                      DropdownMenuItem(
-                                          value: 'correction',
-                                          child: Text('تصحيح النتيجة')),
-                                      DropdownMenuItem(
-                                          value: 'revoke',
-                                          child: Text('سحب الاعتماد'))
-                                    ],
-                                    onChanged: pending == null
-                                        ? (v) => update(() => mode = v!)
-                                        : null),
-                              if (mode != 'revoke') ...[
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: reference,
-                                    readOnly: row != null,
-                                    decoration: const InputDecoration(
-                                        labelText:
-                                            'مرجع الاختبار أو وثيقة التقييم الأصلية')),
-                                if (kind == 'assessment') ...[
-                                  TextField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
+          builder: (dialogContext) => DiscardChangesGuard(
+                  controllers: [
+                    recordId,
+                    studentUid,
+                    disciplineId,
+                    departmentId,
+                    cohortId,
+                    trackId,
+                    reference,
+                    score,
+                    completedAt,
+                    reason
+                  ],
+                  child: StatefulBuilder(
+                      builder: (dialogContext, update) => AlertDialog(
+                            title: Text(row == null
+                                ? 'إعداد نتيجة مؤسسية جديدة'
+                                : 'تصحيح أو سحب نتيجة مؤسسية'),
+                            content: SizedBox(
+                                width: 520,
+                                child: SingleChildScrollView(
+                                    child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                      const Text(
+                                          'اعتماد النتيجة يتطلب معلّمًا/محررًا ثم مسؤولًا آخر. '
+                                          'السجلات المحلية ليست إثباتًا رسميًا.'),
+                                      TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                          controller: recordId,
+                                          readOnly: row != null,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'معرّف النتيجة (حروف لاتينية/أرقام/_)')),
+                                      TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                          controller: studentUid,
+                                          readOnly: row != null,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'معرّف الطالب UID في Firebase')),
+                                      TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                          controller: disciplineId,
+                                          readOnly: row != null,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'معرّف التخصص المنشور على الخادم')),
+                                      const Padding(
+                                          padding:
+                                              EdgeInsets.symmetric(vertical: 8),
+                                          child: Text(
+                                              'لإدخال درجة، حدد القسم والشعبة والمقرر المسجل فيه الطالب. '
+                                              'يتحقق الخادم من التسجيل عند الحفظ والاعتماد.')),
+                                      TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                          controller: departmentId,
+                                          readOnly: courseContext.isNotEmpty,
+                                          decoration: const InputDecoration(
+                                              labelText: 'القسم التعليمي')),
+                                      TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                          controller: cohortId,
+                                          readOnly: courseContext.isNotEmpty,
+                                          decoration: const InputDecoration(
+                                              labelText: 'الشعبة')),
+                                      TextField(
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                          controller: trackId,
+                                          readOnly: courseContext.isNotEmpty,
+                                          decoration: const InputDecoration(
+                                              labelText:
+                                                  'المقرر أو المسار المنشور')),
+                                      DropdownButtonFormField<String>(
+                                          isExpanded: true,
+                                          initialValue: kind,
+                                          decoration: const InputDecoration(
+                                              labelText: 'نوع السجل'),
+                                          items: const [
+                                            DropdownMenuItem(
+                                                value: 'assessment',
+                                                child: Text('تقييم بدرجة')),
+                                            DropdownMenuItem(
+                                                value: 'achievement',
+                                                child: Text('إثبات إكمال'))
+                                          ],
+                                          onChanged: row == null
+                                              ? (v) => update(() => kind = v!)
+                                              : null),
+                                      if (current != null)
+                                        DropdownButtonFormField<String>(
+                                            isExpanded: true,
+                                            initialValue: mode,
+                                            decoration: const InputDecoration(
+                                                labelText: 'نوع الإجراء'),
+                                            items: const [
+                                              DropdownMenuItem(
+                                                  value: 'correction',
+                                                  child: Text('تصحيح النتيجة')),
+                                              DropdownMenuItem(
+                                                  value: 'revoke',
+                                                  child: Text('سحب الاعتماد'))
+                                            ],
+                                            onChanged: pending == null
+                                                ? (v) => update(() => mode = v!)
+                                                : null),
+                                      if (mode != 'revoke') ...[
+                                        TextField(
+                                            inputFormatters: [
+                                              LengthLimitingTextInputFormatter(
+                                                  TextLimits.short)
+                                            ],
+                                            controller: reference,
+                                            readOnly: row != null,
+                                            decoration: const InputDecoration(
+                                                labelText:
+                                                    'مرجع الاختبار أو وثيقة التقييم الأصلية')),
+                                        if (kind == 'assessment') ...[
+                                          TextField(
+                                              inputFormatters: [
+                                                LengthLimitingTextInputFormatter(
+                                                    TextLimits.short)
+                                              ],
+                                              controller: score,
+                                              keyboardType:
+                                                  TextInputType.number,
+                                              decoration: const InputDecoration(
+                                                  labelText: 'الدرجة من 100')),
+                                          DropdownButtonFormField<String>(
+                                              isExpanded: true,
+                                              initialValue: result,
+                                              decoration: const InputDecoration(
+                                                  labelText: 'قرار النجاح'),
+                                              items: const [
+                                                DropdownMenuItem(
+                                                    value: 'passed',
+                                                    child: Text('ناجح')),
+                                                DropdownMenuItem(
+                                                    value: 'failed',
+                                                    child: Text('غير ناجح'))
+                                              ],
+                                              onChanged: (v) =>
+                                                  update(() => result = v!)),
+                                        ] else
+                                          TextField(
+                                              inputFormatters: [
+                                                LengthLimitingTextInputFormatter(
+                                                    TextLimits.short)
+                                              ],
+                                              controller: completedAt,
+                                              decoration: const InputDecoration(
+                                                  labelText:
+                                                      'تاريخ الإكمال UTC (ISO 8601)')),
                                       ],
-                                      controller: score,
-                                      keyboardType: TextInputType.number,
-                                      decoration: const InputDecoration(
-                                          labelText: 'الدرجة من 100')),
-                                  DropdownButtonFormField<String>(
-                                      initialValue: result,
-                                      decoration: const InputDecoration(
-                                          labelText: 'قرار النجاح'),
-                                      items: const [
-                                        DropdownMenuItem(
-                                            value: 'passed',
-                                            child: Text('ناجح')),
-                                        DropdownMenuItem(
-                                            value: 'failed',
-                                            child: Text('غير ناجح'))
-                                      ],
-                                      onChanged: (v) =>
-                                          update(() => result = v!)),
-                                ] else
-                                  TextField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
-                                      controller: completedAt,
-                                      decoration: const InputDecoration(
-                                          labelText:
-                                              'تاريخ الإكمال UTC (ISO 8601)')),
-                              ],
-                              if (mode != 'initial')
-                                TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.long)
-                                    ],
-                                    controller: reason,
-                                    maxLines: 2,
-                                    decoration: const InputDecoration(
-                                        labelText:
-                                            'سبب التصحيح/السحب (10 أحرف على الأقل)')),
-                            ]))),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(dialogContext),
-                          child: const Text('إلغاء')),
-                      FilledButton(
-                          onPressed: _busy
-                              ? null
-                              : () async {
-                                  final fields = <String, dynamic>{
-                                    'recordId': recordId.text.trim(),
-                                    'studentUid': studentUid.text.trim(),
-                                    'disciplineId': disciplineId.text.trim(),
-                                    'kind': kind,
-                                    'mode': mode,
-                                    'expectedRevision': row?['revision'] ?? 0,
-                                  };
-                                  if (kind == 'assessment' &&
-                                      mode != 'revoke' &&
-                                      [
-                                        departmentId.text,
-                                        cohortId.text,
-                                        trackId.text
-                                      ].any((value) => value.trim().isEmpty)) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(
-                                            content: Text(
-                                                'أدخل القسم والشعبة والمقرر لحفظ درجة الطالب.')));
-                                    return;
-                                  }
-                                  if (mode != 'revoke' &&
-                                      [
-                                        departmentId.text,
-                                        cohortId.text,
-                                        trackId.text
-                                      ].any(
-                                          (value) => value.trim().isNotEmpty)) {
-                                    fields['courseContext'] = {
-                                      'departmentId': departmentId.text.trim(),
-                                      'cohortId': cohortId.text.trim(),
-                                      'trackId': trackId.text.trim(),
-                                    };
-                                  }
-                                  if (mode != 'revoke') {
-                                    fields['sourceReference'] =
-                                        reference.text.trim();
-                                    if (kind == 'assessment') {
-                                      fields['percent'] =
-                                          double.tryParse(score.text.trim());
-                                      fields['result'] = result;
-                                    } else {
-                                      fields['status'] = 'completed';
-                                      fields['completedAt'] =
-                                          completedAt.text.trim();
-                                    }
-                                  }
-                                  if (mode != 'initial') {
-                                    fields['reason'] = reason.text.trim();
-                                  }
-                                  final ok =
-                                      await _act(() => _api.saveDraft(fields));
-                                  if (ok && dialogContext.mounted) {
-                                    Navigator.pop(dialogContext);
-                                  }
-                                  if (ok) await _reload();
-                                },
-                          child: const Text('حفظ مسودة على الخادم')),
-                    ],
-                  )));
+                                      if (mode != 'initial')
+                                        TextField(
+                                            inputFormatters: [
+                                              LengthLimitingTextInputFormatter(
+                                                  TextLimits.long)
+                                            ],
+                                            controller: reason,
+                                            maxLines: 2,
+                                            decoration: const InputDecoration(
+                                                labelText:
+                                                    'سبب التصحيح/السحب (10 أحرف على الأقل)')),
+                                    ]))),
+                            actions: [
+                              TextButton(
+                                  onPressed: () => Navigator.pop(dialogContext),
+                                  child: const Text('إلغاء')),
+                              FilledButton(
+                                  onPressed: _busy
+                                      ? null
+                                      : () async {
+                                          final fields = <String, dynamic>{
+                                            'recordId': recordId.text.trim(),
+                                            'studentUid':
+                                                studentUid.text.trim(),
+                                            'disciplineId':
+                                                disciplineId.text.trim(),
+                                            'kind': kind,
+                                            'mode': mode,
+                                            'expectedRevision':
+                                                row?['revision'] ?? 0,
+                                          };
+                                          if (kind == 'assessment' &&
+                                              mode != 'revoke' &&
+                                              [
+                                                departmentId.text,
+                                                cohortId.text,
+                                                trackId.text
+                                              ].any((value) =>
+                                                  value.trim().isEmpty)) {
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(const SnackBar(
+                                                    content: Text(
+                                                        'أدخل القسم والشعبة والمقرر لحفظ درجة الطالب.')));
+                                            return;
+                                          }
+                                          if (mode != 'revoke' &&
+                                              [
+                                                departmentId.text,
+                                                cohortId.text,
+                                                trackId.text
+                                              ].any((value) =>
+                                                  value.trim().isNotEmpty)) {
+                                            fields['courseContext'] = {
+                                              'departmentId':
+                                                  departmentId.text.trim(),
+                                              'cohortId': cohortId.text.trim(),
+                                              'trackId': trackId.text.trim(),
+                                            };
+                                          }
+                                          if (mode != 'revoke') {
+                                            fields['sourceReference'] =
+                                                reference.text.trim();
+                                            if (kind == 'assessment') {
+                                              fields['percent'] =
+                                                  double.tryParse(
+                                                      score.text.trim());
+                                              fields['result'] = result;
+                                            } else {
+                                              fields['status'] = 'completed';
+                                              fields['completedAt'] =
+                                                  completedAt.text.trim();
+                                            }
+                                          }
+                                          if (mode != 'initial') {
+                                            fields['reason'] =
+                                                reason.text.trim();
+                                          }
+                                          final ok = await _act(
+                                              () => _api.saveDraft(fields));
+                                          if (ok && dialogContext.mounted) {
+                                            Navigator.pop(dialogContext);
+                                          }
+                                          if (ok) await _reload();
+                                        },
+                                  child: const Text('حفظ مسودة على الخادم')),
+                            ],
+                          ))));
     } finally {
       recordId.dispose();
       studentUid.dispose();

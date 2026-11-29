@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'foundation_report_delegation_directory_screen.dart';
@@ -9,14 +10,27 @@ import 'foundation_institution_admin_session.dart';
 import 'foundation_report_design.dart';
 
 /// Explicit, temporary report-only delegation. No role elevation.
-class FoundationReportDelegationScreen extends StatefulWidget {
+class FoundationReportDelegationScreen extends StatelessWidget {
   const FoundationReportDelegationScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationReportDelegationScreen> createState() => _DelegationState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تفويض التقارير المؤسسية',
+      builder: (_) => _FoundationReportDelegationScreenBody());
 }
 
-class _DelegationState
-    extends FoundationInstitutionAdminState<FoundationReportDelegationScreen> {
+class _FoundationReportDelegationScreenBody extends StatefulWidget {
+  const _FoundationReportDelegationScreenBody();
+
+  @override
+  State<_FoundationReportDelegationScreenBody> createState() =>
+      _DelegationState();
+}
+
+class _DelegationState extends FoundationInstitutionAdminState<
+    _FoundationReportDelegationScreenBody> {
   final target = TextEditingController();
   Map<String, dynamic>? grant;
   bool loaded = false, active = false, archiveRead = false;
@@ -204,6 +218,7 @@ class _DelegationState
                             subtitle: Text(
                                 'المراجعة: ${grant?["revision"] ?? 0}${grant == null ? "" : "\nالانتهاء: ${DateTime.fromMillisecondsSinceEpoch(grant!["expiresAtMs"] as int).toLocal()}"}'))),
                     DropdownButtonFormField<int>(
+                        isExpanded: true,
                         initialValue: days,
                         decoration:
                             const InputDecoration(labelText: 'مدة التفويض'),
@@ -232,6 +247,7 @@ class _DelegationState
                                     }
                                   })),
                     DropdownButtonFormField<int>(
+                        isExpanded: true,
                         initialValue: maxReportDays,
                         decoration: const InputDecoration(
                             labelText: 'أقصى فترة للتقرير'),

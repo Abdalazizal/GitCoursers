@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -220,7 +221,9 @@ class _AcademyUnitLessonTransfersScreenState
       try {
         final result = await showSettledDialog<String>(
             context: context,
-            builder: (context) => AlertDialog(
+            builder: (context) => DiscardChangesGuard(
+                controllers: [controller],
+                child: AlertDialog(
                   title: const Text('سبب رفض النقل'),
                   content: TextField(
                       controller: controller,
@@ -236,7 +239,7 @@ class _AcademyUnitLessonTransfersScreenState
                             Navigator.pop(context, controller.text.trim()),
                         child: const Text('رفض الطلب')),
                   ],
-                ));
+                )));
         if (result == null || result.length < 5 || !mounted) return;
         reason = result;
       } finally {

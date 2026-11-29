@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'academy_saved_recommendations_screen.dart';
 import 'academy_recommendation_automation_screen.dart';
 import 'dart:async';
@@ -13,15 +14,29 @@ import 'widgets/academy_recommendation_walk_status.dart';
 import 'widgets/academy_recommendation_walk_controls.dart';
 import 'widgets/academy_recommendation_walk_results.dart';
 
-class AcademyRecommendationWalkScreen extends StatefulWidget {
-  final String institutionId;
+class AcademyRecommendationWalkScreen extends StatelessWidget {
   const AcademyRecommendationWalkScreen(
       {super.key, required this.institutionId});
+  final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyRecommendationWalkScreen> createState() => _WalkState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'مسح توصياتي عبر التسجيلات',
+      builder: (_) =>
+          _AcademyRecommendationWalkScreenBody(institutionId: institutionId));
 }
 
-class _WalkState extends State<AcademyRecommendationWalkScreen> {
+class _AcademyRecommendationWalkScreenBody extends StatefulWidget {
+  const _AcademyRecommendationWalkScreenBody({required this.institutionId});
+  final String institutionId;
+
+  @override
+  State<_AcademyRecommendationWalkScreenBody> createState() => _WalkState();
+}
+
+class _WalkState extends State<_AcademyRecommendationWalkScreenBody> {
   final _uid = FirebaseAuth.instance.currentUser?.uid;
   StreamSubscription<User?>? _sub;
   AcademyRecommendationWalkResult? _result;

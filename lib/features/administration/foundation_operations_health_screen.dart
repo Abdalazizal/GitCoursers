@@ -1,19 +1,37 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_operations_health.dart';
 import 'foundation_institution_admin_session.dart';
 import 'foundation_report_design.dart';
 import 'widgets/foundation_health_group_card.dart';
 
-class FoundationOperationsHealthScreen extends StatefulWidget {
+class FoundationOperationsHealthScreen extends StatelessWidget {
   const FoundationOperationsHealthScreen(
       {super.key, this.delegatedInstitution});
+
   final String? delegatedInstitution;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationOperationsHealthScreen> createState() => _HealthState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'المراقبة التشغيلية الموحدة',
+      builder: (_) => _FoundationOperationsHealthScreenBody(
+          delegatedInstitution: delegatedInstitution));
 }
 
-class _HealthState
-    extends FoundationInstitutionAdminState<FoundationOperationsHealthScreen> {
+class _FoundationOperationsHealthScreenBody extends StatefulWidget {
+  const _FoundationOperationsHealthScreenBody(
+      {required this.delegatedInstitution});
+
+  final String? delegatedInstitution;
+
+  @override
+  State<_FoundationOperationsHealthScreenBody> createState() => _HealthState();
+}
+
+class _HealthState extends FoundationInstitutionAdminState<
+    _FoundationOperationsHealthScreenBody> {
   bool get delegated => widget.delegatedInstitution != null;
   @override
   void initState() {

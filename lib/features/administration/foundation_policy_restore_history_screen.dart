@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -6,20 +7,41 @@ import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 import 'widgets/foundation_metric_grid.dart';
 
-class FoundationPolicyRestoreHistoryScreen extends StatefulWidget {
+class FoundationPolicyRestoreHistoryScreen extends StatelessWidget {
   const FoundationPolicyRestoreHistoryScreen(
       {super.key,
       required this.institutionId,
       required this.targetUid,
       this.own = false});
+
   final String institutionId, targetUid;
   final bool own;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationPolicyRestoreHistoryScreen> createState() => _HistoryState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تاريخ تفويضات الاستعادة',
+      builder: (_) => _FoundationPolicyRestoreHistoryScreenBody(
+          institutionId: institutionId, targetUid: targetUid, own: own));
+}
+
+class _FoundationPolicyRestoreHistoryScreenBody extends StatefulWidget {
+  const _FoundationPolicyRestoreHistoryScreenBody(
+      {required this.institutionId,
+      required this.targetUid,
+      required this.own});
+
+  final String institutionId, targetUid;
+  final bool own;
+
+  @override
+  State<_FoundationPolicyRestoreHistoryScreenBody> createState() =>
+      _HistoryState();
 }
 
 class _HistoryState extends FoundationInstitutionAdminState<
-    FoundationPolicyRestoreHistoryScreen> {
+    _FoundationPolicyRestoreHistoryScreenBody> {
   List<PolicyRestoreEvent> rows = [];
   String? cursor;
   String filter = 'all', query = '';

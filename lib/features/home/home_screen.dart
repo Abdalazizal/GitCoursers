@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import '../../core/home/home_metrics_trends.dart';
@@ -1276,7 +1277,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final controller = TextEditingController();
     final value = await horizonShowDialog<String>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => DiscardChangesGuard(
+            controllers: [controller],
+            child: AlertDialog(
                 title: Text(heading),
                 content: TextField(
                     inputFormatters: [
@@ -1293,7 +1296,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: () =>
                           Navigator.pop(ctx, controller.text.trim()),
                       child: const Text('حفظ'))
-                ]));
+                ])));
     controller.dispose();
     return value == null || value.isEmpty ? null : value;
   }

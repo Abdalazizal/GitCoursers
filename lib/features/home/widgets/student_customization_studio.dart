@@ -1,3 +1,4 @@
+import '../../../app/widgets/discard_changes_guard.dart';
 import '../../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/services.dart';
 import '../../../core/home/student_dashboard_profile.dart';
@@ -207,7 +208,9 @@ class _StudentCustomizationStudioState
       if (!mounted) return;
       final raw = await showSettledDialog<String>(
           context: context,
-          builder: (dialogContext) => AlertDialog(
+          builder: (dialogContext) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                   title: const Text('استيراد تخصيص لوحة الطالب'),
                   content: SizedBox(
                       width: 520,
@@ -227,7 +230,7 @@ class _StudentCustomizationStudioState
                         onPressed: () =>
                             Navigator.pop(dialogContext, controller.text),
                         child: const Text('معاينة الاستيراد')),
-                  ]));
+                  ])));
       if (raw == null || !mounted) return;
       final imported = StudentDashboardProfile.parse(raw);
       final confirm = await showSettledDialog<bool>(
@@ -565,17 +568,15 @@ class _StudentCustomizationStudioState
                 style: const TextStyle(
                     fontSize: 12.5, fontWeight: FontWeight.w700))),
         if (halfAllowed)
-          Tooltip(
-              message: 'نصف العرض على الشاشات الكبيرة',
-              child: IconButton(
-                  icon: Icon(
-                      entry['width'] == 'half'
-                          ? Icons.view_column_rounded
-                          : Icons.crop_landscape_outlined,
-                      size: 17),
-                  onPressed: () => _update(() => _draft =
-                      DashboardLayout.setWidth(_draft, id,
-                          entry['width'] == 'half' ? 'full' : 'half')))),
+          IconButton(
+              tooltip: 'نصف العرض على الشاشات الكبيرة',
+              icon: Icon(
+                  entry['width'] == 'half'
+                      ? Icons.view_column_rounded
+                      : Icons.crop_landscape_outlined,
+                  size: 17),
+              onPressed: () => _update(() => _draft = DashboardLayout.setWidth(
+                  _draft, id, entry['width'] == 'half' ? 'full' : 'half'))),
         IconButton(
             tooltip: 'تحريك لأعلى',
             visualDensity: VisualDensity.compact,

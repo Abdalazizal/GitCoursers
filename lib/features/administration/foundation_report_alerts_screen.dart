@@ -1,20 +1,37 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_report_design.dart';
 import '../../core/academy/academy_report_alert.dart';
 import 'foundation_institution_admin_session.dart';
 import 'widgets/foundation_report_alert_card.dart';
 
-class FoundationReportAlertsScreen extends StatefulWidget {
-  final String initialInstitution;
-  final int initialDays;
+class FoundationReportAlertsScreen extends StatelessWidget {
   const FoundationReportAlertsScreen(
       {super.key, this.initialInstitution = '', this.initialDays = 30});
+  final String initialInstitution;
+  final int initialDays;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationReportAlertsScreen> createState() => _AlertsState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تنبيهات تشغيل التقارير',
+      builder: (_) => _FoundationReportAlertsScreenBody(
+          initialInstitution: initialInstitution, initialDays: initialDays));
+}
+
+class _FoundationReportAlertsScreenBody extends StatefulWidget {
+  const _FoundationReportAlertsScreenBody(
+      {required this.initialInstitution, required this.initialDays});
+  final String initialInstitution;
+  final int initialDays;
+
+  @override
+  State<_FoundationReportAlertsScreenBody> createState() => _AlertsState();
 }
 
 class _AlertsState
-    extends FoundationInstitutionAdminState<FoundationReportAlertsScreen> {
+    extends FoundationInstitutionAdminState<_FoundationReportAlertsScreenBody> {
   late int _days;
   bool _unread = true;
   String? _next;
@@ -95,6 +112,7 @@ class _AlertsState
               : ListView(padding: const EdgeInsets.all(16), children: [
                   institutionField(),
                   DropdownButtonFormField<int>(
+                      isExpanded: true,
                       initialValue: _days,
                       items: [
                         for (final n in [7, 30, 90])

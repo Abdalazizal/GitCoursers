@@ -177,6 +177,24 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
         }
       });
 
+  static String _statusLabel(Object? status) =>
+      const {
+        'pending': 'بانتظار المراجعة',
+        'published': 'منشورة',
+        'rejected': 'مرفوضة',
+        'hidden': 'مخفية',
+        'deleted': 'محذوفة',
+      }[status] ??
+      '$status';
+
+  /// Server times are ISO-8601 UTC; shown as local date and minute.
+  static String _stamp(Object? value) {
+    final time = DateTime.tryParse('$value')?.toLocal();
+    if (time == null) return '';
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${time.year}/${two(time.month)}/${two(time.day)} ${two(time.hour)}:${two(time.minute)}';
+  }
+
   Future<void> _action(Map<String, dynamic> item, String action,
           {String? decision}) =>
       _run(() async {
@@ -189,7 +207,8 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
           if (action != 'report') 'expectedRevision': revision,
           if (decision != null) 'decision': decision,
           if (action == 'report') 'reason': _reportReason.text.trim(),
-          if (action == 'moderate') 'reason': _reason.text.trim(),
+          if (action == 'moderate' || action == 'feature')
+            'reason': _reason.text.trim(),
         };
         await _call('academyLearningHallDiscussion', action, fields);
         if (mounted) {
@@ -390,7 +409,8 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
                   controller: _reason,
                   maxLength: 300,
                   decoration: const InputDecoration(
-                      labelText: 'سبب قرار الإشراف (8 أحرف على الأقل)')),
+                      labelText:
+                          'سبب قرار الإشراف أو التمييز (8 أحرف على الأقل)')),
             if (widget.staff)
               Wrap(spacing: 8, runSpacing: 8, children: [
                 OutlinedButton.icon(
@@ -429,15 +449,36 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
             ],
             if (_posts.isEmpty)
               const ListTile(title: Text('لا توجد مشاركات معروضة')),
-            for (final item in _posts)
+            // Teacher-featured contributions first, then server order.
+            for (final item in [
+              ..._posts.where((p) => p['featured'] == true),
+              ..._posts.where((p) => p['featured'] != true),
+            ])
               Card(
+                  shape: item['featured'] == true
+                      ? RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: BorderSide(
+                              color: Theme.of(context).colorScheme.primary,
+                              width: 1.4))
+                      : null,
                   child: Padding(
                       padding: const EdgeInsets.all(12),
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            if (item['featured'] == true)
+                              Padding(
+                                  padding: const EdgeInsets.only(bottom: 6),
+                                  child: Chip(
+                                      visualDensity: VisualDensity.compact,
+                                      avatar: const Icon(
+                                          Icons.workspace_premium_outlined,
+                                          size: 18),
+                                      label: const Text(
+                                          'مشاركة مميزة من المعلم (ليست درجة)'))),
                             Text(
-                                '${item['authorLabel']} • ${item['status']} • ${item['createdAt']}',
+                                '${item['authorLabel']} • ${_statusLabel(item['status'])} • ${_stamp(item['createdAt'])}',
                                 style: Theme.of(context).textTheme.labelMedium),
                             const SizedBox(height: 6),
                             SelectableText('${item['text']}'),
@@ -491,6 +532,20 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
                                         : () => _action(item, 'moderate',
                                             decision: 'hide'),
                                     child: const Text('إخفاء')),
+                              if (widget.staff && item['status'] == 'published')
+                                TextButton.icon(
+                                    onPressed: _busy
+                                        ? null
+                                        : () => _action(item, 'feature',
+                                            decision: item['featured'] == true
+                                                ? 'unfeature'
+                                                : 'feature'),
+                                    icon: Icon(item['featured'] == true
+                                        ? Icons.star_outline_rounded
+                                        : Icons.star_rounded),
+                                    label: Text(item['featured'] == true
+                                        ? 'إلغاء التمييز'
+                                        : 'تمييز المشاركة')),
                             ]),
                           ]))),
             if (!widget.staff)

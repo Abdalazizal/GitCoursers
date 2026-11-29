@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -7,17 +8,34 @@ import 'foundation_institution_admin_session.dart';
 import 'foundation_backup_grant_history_screen.dart';
 import 'widgets/foundation_metric_grid.dart';
 
-class FoundationBackupGrantDirectoryScreen extends StatefulWidget {
+class FoundationBackupGrantDirectoryScreen extends StatelessWidget {
   const FoundationBackupGrantDirectoryScreen(
       {super.key, required this.institutionId});
+
   final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationBackupGrantDirectoryScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'سجل تفويضات النسخ',
+      builder: (_) => _FoundationBackupGrantDirectoryScreenBody(
+          institutionId: institutionId));
+}
+
+class _FoundationBackupGrantDirectoryScreenBody extends StatefulWidget {
+  const _FoundationBackupGrantDirectoryScreenBody(
+      {required this.institutionId});
+
+  final String institutionId;
+
+  @override
+  State<_FoundationBackupGrantDirectoryScreenBody> createState() =>
       _DirectoryState();
 }
 
 class _DirectoryState extends FoundationInstitutionAdminState<
-    FoundationBackupGrantDirectoryScreen> {
+    _FoundationBackupGrantDirectoryScreenBody> {
   final rows = <BackupGrantRow>[];
   String? cursor;
   String filter = 'all', query = '';

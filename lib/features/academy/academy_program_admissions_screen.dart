@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -570,7 +571,9 @@ class _AcademyProgramAdmissionsViewState
     try {
       final confirmed = await showSettledDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [reasonController],
+              child: AlertDialog(
                   title: Text(stage
                       ? 'ترحيل طلب الشعبة إلى القسم'
                       : 'الاعتذار عن طلب الشعبة'),
@@ -599,7 +602,7 @@ class _AcademyProgramAdmissionsViewState
                         onPressed: () => Navigator.pop(ctx, true),
                         child: Text(
                             stage ? 'إنشاء مسودة القسم' : 'تأكيد الاعتذار')),
-                  ]));
+                  ])));
       if (confirmed != true || !mounted || _busy) return;
       setState(() => _busy = true);
       try {
@@ -1012,7 +1015,9 @@ class _AcademyProgramAdmissionsViewState
     try {
       return await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
                 title: Text(label),
                 content: TextField(
                     controller: controller,
@@ -1031,7 +1036,7 @@ class _AcademyProgramAdmissionsViewState
                       },
                       child: const Text('تأكيد القرار')),
                 ],
-              ));
+              )));
     } finally {
       controller.dispose();
     }

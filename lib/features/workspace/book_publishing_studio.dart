@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -97,7 +98,9 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
     try {
       final accepted = await horizonShowDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [heading, body],
+              child: AlertDialog(
                   title: const Text('تحرير الفصل'),
                   content: SizedBox(
                       width: 650,
@@ -129,7 +132,7 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, true),
                         child: const Text('اعتماد'))
-                  ]));
+                  ])));
       if (accepted == true && heading.text.trim().isNotEmpty && mounted) {
         setState(() => chapters[index] =
             BookChapter(heading: heading.text.trim(), body: body.text));

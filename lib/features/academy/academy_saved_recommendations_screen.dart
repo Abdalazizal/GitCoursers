@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import '../../core/academy/academy_recommendation_archive_cloud.dart';
 import 'academy_recommendation_archive_screen.dart';
 import 'package:flutter/material.dart';
@@ -10,16 +11,30 @@ import 'widgets/academy_recommendation_quota_panel.dart';
 import 'widgets/academy_saved_recommendation_card.dart';
 import 'widgets/academy_saved_recommendation_filter.dart';
 
-class AcademySavedRecommendationsScreen extends StatefulWidget {
-  final String institutionId;
+class AcademySavedRecommendationsScreen extends StatelessWidget {
   const AcademySavedRecommendationsScreen(
       {super.key, required this.institutionId});
+  final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademySavedRecommendationsScreen> createState() => _SavedState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'خطة متابعتي المحفوظة',
+      builder: (_) =>
+          _AcademySavedRecommendationsScreenBody(institutionId: institutionId));
 }
 
-class _SavedState
-    extends AcademyRecommendationSession<AcademySavedRecommendationsScreen> {
+class _AcademySavedRecommendationsScreenBody extends StatefulWidget {
+  const _AcademySavedRecommendationsScreenBody({required this.institutionId});
+  final String institutionId;
+
+  @override
+  State<_AcademySavedRecommendationsScreenBody> createState() => _SavedState();
+}
+
+class _SavedState extends AcademyRecommendationSession<
+    _AcademySavedRecommendationsScreenBody> {
   AcademySavedRecommendationResponse? _data;
   String _filter = 'open';
   String? _notice;

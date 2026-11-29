@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -9,14 +10,27 @@ import '../../core/security/academy_firebase.dart';
 import 'foundation_design.dart';
 
 /// Root-only aggregate reconciliation. Never edits the underlying receipts.
-class FoundationWalletReconciliationScreen extends StatefulWidget {
+class FoundationWalletReconciliationScreen extends StatelessWidget {
   const FoundationWalletReconciliationScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationWalletReconciliationScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'تدقيق محافظ الإنجازات',
+      builder: (_) => _FoundationWalletReconciliationScreenBody());
+}
+
+class _FoundationWalletReconciliationScreenBody extends StatefulWidget {
+  const _FoundationWalletReconciliationScreenBody();
+
+  @override
+  State<_FoundationWalletReconciliationScreenBody> createState() =>
       _ReconciliationState();
 }
 
-class _ReconciliationState extends State<FoundationWalletReconciliationScreen> {
+class _ReconciliationState
+    extends State<_FoundationWalletReconciliationScreenBody> {
   final _institution = TextEditingController(),
       _student = TextEditingController(),
       _reason = TextEditingController();

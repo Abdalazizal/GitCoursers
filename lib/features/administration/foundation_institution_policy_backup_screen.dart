@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'foundation_policy_restore_delegation_screen.dart';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -8,15 +9,27 @@ import 'package:flutter/material.dart';
 import 'foundation_design.dart';
 import 'foundation_institution_admin_session.dart';
 
-class FoundationInstitutionPolicyBackupScreen extends StatefulWidget {
+class FoundationInstitutionPolicyBackupScreen extends StatelessWidget {
   const FoundationInstitutionPolicyBackupScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationInstitutionPolicyBackupScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'النسخ الاحتياطي لسياسات المؤسسة',
+      builder: (_) => _FoundationInstitutionPolicyBackupScreenBody());
+}
+
+class _FoundationInstitutionPolicyBackupScreenBody extends StatefulWidget {
+  const _FoundationInstitutionPolicyBackupScreenBody();
+
+  @override
+  State<_FoundationInstitutionPolicyBackupScreenBody> createState() =>
       _BackupState();
 }
 
 class _BackupState extends FoundationInstitutionAdminState<
-    FoundationInstitutionPolicyBackupScreen> {
+    _FoundationInstitutionPolicyBackupScreenBody> {
   final items = <Map<String, dynamic>>[];
   String? cursor;
   Map<String, dynamic>? preview;

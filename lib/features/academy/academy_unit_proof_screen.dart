@@ -254,6 +254,7 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
               if (widget.units.isNotEmpty &&
                   (_ownUnit || widget.units.length > 1))
                 DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _unit,
                     decoration: InputDecoration(
                         labelText: _ownUnit

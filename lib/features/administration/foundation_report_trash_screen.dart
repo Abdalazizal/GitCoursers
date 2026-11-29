@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_report_design.dart';
 import '../../core/academy/academy_report_trash.dart';
@@ -7,17 +8,33 @@ import 'foundation_institution_admin_session.dart';
 import 'widgets/foundation_report_trash_card.dart';
 import 'widgets/foundation_enterprise_report_panel.dart';
 
-class FoundationReportTrashScreen extends StatefulWidget {
-  final String initialInstitution;
-  final int initialDays;
+class FoundationReportTrashScreen extends StatelessWidget {
   const FoundationReportTrashScreen(
       {super.key, this.initialInstitution = '', this.initialDays = 30});
+  final String initialInstitution;
+  final int initialDays;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationReportTrashScreen> createState() => _TrashState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'سلة استعادة التقارير',
+      builder: (_) => _FoundationReportTrashScreenBody(
+          initialInstitution: initialInstitution, initialDays: initialDays));
+}
+
+class _FoundationReportTrashScreenBody extends StatefulWidget {
+  const _FoundationReportTrashScreenBody(
+      {required this.initialInstitution, required this.initialDays});
+  final String initialInstitution;
+  final int initialDays;
+
+  @override
+  State<_FoundationReportTrashScreenBody> createState() => _TrashState();
 }
 
 class _TrashState
-    extends FoundationInstitutionAdminState<FoundationReportTrashScreen> {
+    extends FoundationInstitutionAdminState<_FoundationReportTrashScreenBody> {
   late int _days;
   final _rows = <AcademyReportTrashEntry>[];
   String? _next;
@@ -130,6 +147,7 @@ class _TrashState
               : ListView(padding: const EdgeInsets.all(16), children: [
                   institutionField(),
                   DropdownButtonFormField<int>(
+                      isExpanded: true,
                       initialValue: _days,
                       items: [
                         for (final n in [7, 30, 90])

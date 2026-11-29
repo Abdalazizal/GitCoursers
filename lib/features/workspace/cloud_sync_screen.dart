@@ -384,7 +384,8 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
                 label: const Text('استعراض واستعادة نسخة سحابية')),
             const SizedBox(height: 20),
             if (busy) const LinearProgressIndicator(),
-            SelectableText(status),
+            // A live region: screen readers announce each new sync status.
+            Semantics(liveRegion: true, child: Text(status)),
             const SizedBox(height: 20),
             const Text(
                 'تنبيه: ملفات الصوت والفيديو الأصلية ليست ضمن النسخة. عند استخدام جهاز آخر، سجّل الدخول بالحساب نفسه ثم اختر الاستعادة يدوياً.'),

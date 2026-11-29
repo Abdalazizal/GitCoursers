@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_recommendation_archive_cloud.dart';
 import '../../core/academy/academy_recommendation_archive_entry.dart';
@@ -9,16 +10,31 @@ import 'widgets/academy_recommendation_archive_entry_card.dart';
 import 'widgets/academy_recommendation_archive_comparison_panel.dart';
 import 'widgets/academy_recommendation_archive_snapshot_panel.dart';
 
-class AcademyRecommendationArchiveScreen extends StatefulWidget {
-  final String institutionId;
+class AcademyRecommendationArchiveScreen extends StatelessWidget {
   const AcademyRecommendationArchiveScreen(
       {super.key, required this.institutionId});
+  final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyRecommendationArchiveScreen> createState() => _ArchiveState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'أرشيف جولاتي التعليمية',
+      builder: (_) => _AcademyRecommendationArchiveScreenBody(
+          institutionId: institutionId));
 }
 
-class _ArchiveState
-    extends AcademyRecommendationSession<AcademyRecommendationArchiveScreen> {
+class _AcademyRecommendationArchiveScreenBody extends StatefulWidget {
+  const _AcademyRecommendationArchiveScreenBody({required this.institutionId});
+  final String institutionId;
+
+  @override
+  State<_AcademyRecommendationArchiveScreenBody> createState() =>
+      _ArchiveState();
+}
+
+class _ArchiveState extends AcademyRecommendationSession<
+    _AcademyRecommendationArchiveScreenBody> {
   List<AcademyRecommendationArchiveEntry> _rows = [];
   AcademySavedRecommendationSnapshot? _snapshot;
   AcademyRecommendationArchiveComparison? _comparison;

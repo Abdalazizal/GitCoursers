@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:convert';
@@ -9,14 +10,27 @@ import 'foundation_institution_admin_session.dart';
 import 'widgets/bounded_report_picker.dart';
 import 'widgets/foundation_metric_grid.dart';
 
-class FoundationBundleRetentionScreen extends StatefulWidget {
+class FoundationBundleRetentionScreen extends StatelessWidget {
   const FoundationBundleRetentionScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationBundleRetentionScreen> createState() => _RetentionState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'سياسة الاحتفاظ بالحزم الموحدة',
+      builder: (_) => _FoundationBundleRetentionScreenBody());
 }
 
-class _RetentionState
-    extends FoundationInstitutionAdminState<FoundationBundleRetentionScreen> {
+class _FoundationBundleRetentionScreenBody extends StatefulWidget {
+  const _FoundationBundleRetentionScreenBody();
+
+  @override
+  State<_FoundationBundleRetentionScreenBody> createState() =>
+      _RetentionState();
+}
+
+class _RetentionState extends FoundationInstitutionAdminState<
+    _FoundationBundleRetentionScreenBody> {
   final project = TextEditingController();
   BundleRetentionReport? report;
   String decision = 'all', query = '';

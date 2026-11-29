@@ -15,6 +15,9 @@ const ALLOWED={
   reports:['institutionId','courseId','lessonId','cohortId','action'],
   resolveReport:['institutionId','courseId','lessonId','cohortId','action','reportId','expectedRevision','decision','reason'],
   moderate:['institutionId','courseId','lessonId','cohortId','action','postId','expectedRevision','decision','reason'],
+  // V6.207: a teacher features a helpful published contribution (or removes
+  // the mark). It highlights the post for the cohort; it is not a grade.
+  feature:['institutionId','courseId','lessonId','cohortId','action','postId','expectedRevision','decision','reason'],
 };
 const PUBLIC_SCOPE='moderated_discussion_not_official_evidence';
 function validReason(reason){return typeof reason==='string'&&reason.trim().length>=8&&reason.length<=300&&
@@ -26,9 +29,9 @@ function request(value){
   for(const name of ['institutionId','courseId','lessonId','cohortId']){
     if(typeof value[name]!=='string'||!ID.test(value[name]))throw Error('invalid_discussion_scope');
   }
-  if(['edit','remove','report','moderate'].includes(value.action)&&
+  if(['edit','remove','report','moderate','feature'].includes(value.action)&&
     (typeof value.postId!=='string'||!ID.test(value.postId)))throw Error('invalid_discussion_post_id');
-  if(['edit','remove','moderate'].includes(value.action)&&
+  if(['edit','remove','moderate','feature'].includes(value.action)&&
     (!Number.isSafeInteger(value.expectedRevision)||value.expectedRevision<1||value.expectedRevision>100000))
     throw Error('invalid_discussion_revision');
   if(['post','edit'].includes(value.action))validateText(value.text);
@@ -37,6 +40,9 @@ function request(value){
       !validReason(value.reason))
       throw Error('invalid_discussion_moderation');
   }
+  if(value.action==='feature'&&
+    (!['feature','unfeature'].includes(value.decision)||!validReason(value.reason)))
+    throw Error('invalid_discussion_feature');
   if(value.action==='resolveReport'){
     if(typeof value.reportId!=='string'||!ID.test(value.reportId)||
       !Number.isSafeInteger(value.expectedRevision)||value.expectedRevision<1||value.expectedRevision>100000||
@@ -74,14 +80,17 @@ function validatePost(row,id,r){
     typeof row.text!=='string'||row.text.length>1500||
     typeof row.createdAt!=='string'||!Number.isFinite(Date.parse(row.createdAt))||
     typeof row.updatedAt!=='string'||!Number.isFinite(Date.parse(row.updatedAt))||
-    typeof row.enrollmentRecordId!=='string'||row.enrollmentRecordId.length>160)
+    typeof row.enrollmentRecordId!=='string'||row.enrollmentRecordId.length>160||
+    (row.featured!==undefined&&typeof row.featured!=='boolean'))
     throw Error('discussion_record_integrity_failed');
   return row;
 }
 function publicPost(row,staff,uid){return {
   id:row.id,status:row.status,revision:row.revision,text:row.text,
   own:row.ownerUid===uid,authorLabel:row.ownerUid===uid?'أنا':'مشارك',
+  featured:row.featured===true&&row.status==='published',
   createdAt:row.createdAt,updatedAt:row.updatedAt,
-  ...(staff?{ownerUid:row.ownerUid,reviewedBy:row.reviewedBy||'',moderationReason:row.moderationReason||''}:{})
+  ...(staff?{ownerUid:row.ownerUid,reviewedBy:row.reviewedBy||'',moderationReason:row.moderationReason||'',
+    featuredBy:row.featuredBy||'',featureReason:row.featureReason||''}:{})
 };}
 module.exports={ID,PUBLIC_SCOPE,request,validateText,threadId,digest,validatePost,publicPost,hash};

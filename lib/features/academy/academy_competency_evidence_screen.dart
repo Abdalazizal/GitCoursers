@@ -1,3 +1,5 @@
+import '../../app/widgets/discard_changes_guard.dart';
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -17,7 +19,7 @@ import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
 
 /// Private performance portfolio. A file alone never increases a mastery score.
-class AcademyCompetencyEvidenceScreen extends StatefulWidget {
+class AcademyCompetencyEvidenceScreen extends StatelessWidget {
   const AcademyCompetencyEvidenceScreen(
       {super.key,
       required this.institutionId,
@@ -25,14 +27,41 @@ class AcademyCompetencyEvidenceScreen extends StatefulWidget {
       required this.competency,
       required this.role,
       this.studentCohortId});
+
   final String institutionId, courseId, role;
   final Map<String, dynamic> competency;
   final String? studentCohortId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<AcademyCompetencyEvidenceScreen> createState() => _EvidenceState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'محفظة أدلة المهارات والكفاءات',
+      builder: (_) => _AcademyCompetencyEvidenceScreenBody(
+          institutionId: institutionId,
+          courseId: courseId,
+          role: role,
+          competency: competency,
+          studentCohortId: studentCohortId));
 }
 
-class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
+class _AcademyCompetencyEvidenceScreenBody extends StatefulWidget {
+  const _AcademyCompetencyEvidenceScreenBody(
+      {required this.institutionId,
+      required this.courseId,
+      required this.role,
+      required this.competency,
+      required this.studentCohortId});
+
+  final String institutionId, courseId, role;
+  final Map<String, dynamic> competency;
+  final String? studentCohortId;
+
+  @override
+  State<_AcademyCompetencyEvidenceScreenBody> createState() => _EvidenceState();
+}
+
+class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
   final _description = TextEditingController();
   String? _cohortId, _cohortName, _cursor, _error;
   String? _criterionId;
@@ -414,7 +443,9 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
       try {
         reason = await showSettledDialog<String>(
             context: context,
-            builder: (ctx) => AlertDialog(
+            builder: (ctx) => DiscardChangesGuard(
+                controllers: [c],
+                child: AlertDialog(
                     title: const Text('سبب رفض الدليل'),
                     content:
                         TextField(controller: c, maxLength: 400, maxLines: 3),
@@ -425,7 +456,7 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
                       FilledButton(
                           onPressed: () => Navigator.pop(ctx, c.text.trim()),
                           child: const Text('تأكيد'))
-                    ]));
+                    ])));
       } finally {
         c.dispose();
       }
@@ -495,7 +526,9 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
     try {
       final entered = await showSettledDialog<String>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [ctrl],
+              child: AlertDialog(
                   title: Text(action == 'evidenceRetentionApprove'
                       ? 'موافقة إدارية مستقلة على الحذف'
                       : action == 'evidenceRetentionRequest'
@@ -523,7 +556,7 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
                         child: const Text('إرسال للمراجعة على الخادم'))
-                  ]));
+                  ])));
       if (entered == null || entered.trim().length < 20 || !mounted) return;
       setState(() {
         _busy = true;
@@ -758,6 +791,7 @@ class _EvidenceState extends State<AcademyCompetencyEvidenceScreen> {
                                       style: TextStyle(
                                           fontWeight: FontWeight.w800)),
                                   DropdownButtonFormField<String>(
+                                      isExpanded: true,
                                       initialValue: _criterionId,
                                       decoration: const InputDecoration(
                                           labelText: 'معيار الأداء'),

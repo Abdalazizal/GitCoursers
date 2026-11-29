@@ -1,19 +1,37 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_enterprise_report.dart';
 import 'foundation_institution_admin_session.dart';
 import 'foundation_report_design.dart';
 
-class FoundationReportDelegationDirectoryScreen extends StatefulWidget {
+class FoundationReportDelegationDirectoryScreen extends StatelessWidget {
   const FoundationReportDelegationDirectoryScreen(
       {super.key, required this.institutionId});
+
   final String institutionId;
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationReportDelegationDirectoryScreen> createState() =>
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'دليل التفويضات',
+      builder: (_) => _FoundationReportDelegationDirectoryScreenBody(
+          institutionId: institutionId));
+}
+
+class _FoundationReportDelegationDirectoryScreenBody extends StatefulWidget {
+  const _FoundationReportDelegationDirectoryScreenBody(
+      {required this.institutionId});
+
+  final String institutionId;
+
+  @override
+  State<_FoundationReportDelegationDirectoryScreenBody> createState() =>
       _DirectoryState();
 }
 
 class _DirectoryState extends FoundationInstitutionAdminState<
-    FoundationReportDelegationDirectoryScreen> {
+    _FoundationReportDelegationDirectoryScreenBody> {
   final rows = <Map<String, dynamic>>[];
   String? cursor;
   String filter = 'all';
@@ -84,6 +102,7 @@ class _DirectoryState extends FoundationInstitutionAdminState<
                   const Text(
                       'اختر حسابًا لفحص صلاحياته الحالية. الحالة هنا مخزنة، وليست تحققًا مباشرًا من حساب المدير. التصفية على الصفحات المحملة فقط.'),
                   DropdownButtonFormField<String>(
+                      isExpanded: true,
                       initialValue: filter,
                       items: const [
                         DropdownMenuItem(value: 'all', child: Text('الكل')),

@@ -1,3 +1,4 @@
+import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_report_design.dart';
 import 'foundation_report_alerts_screen.dart';
@@ -15,14 +16,26 @@ import 'widgets/foundation_report_schedule_status_panel.dart';
 import 'widgets/foundation_report_schedule_history_panel.dart';
 import 'widgets/foundation_report_retention_panel.dart';
 
-class FoundationReportScheduleScreen extends StatefulWidget {
+class FoundationReportScheduleScreen extends StatelessWidget {
   const FoundationReportScheduleScreen({super.key});
+
+  /// Without cloud services the screen explains why instead of
+  /// building a state that calls Firebase (V6.207 screen review).
   @override
-  State<FoundationReportScheduleScreen> createState() => _ScheduleState();
+  Widget build(BuildContext context) => CloudRequired(
+      title: 'جدولة التقارير والاحتفاظ',
+      builder: (_) => _FoundationReportScheduleScreenBody());
 }
 
-class _ScheduleState
-    extends FoundationInstitutionAdminState<FoundationReportScheduleScreen> {
+class _FoundationReportScheduleScreenBody extends StatefulWidget {
+  const _FoundationReportScheduleScreenBody();
+
+  @override
+  State<_FoundationReportScheduleScreenBody> createState() => _ScheduleState();
+}
+
+class _ScheduleState extends FoundationInstitutionAdminState<
+    _FoundationReportScheduleScreenBody> {
   int _days = 30, _interval = 7, _retention = 0;
   int? _minute;
   bool _enabled = false, _historyLoaded = false;
@@ -228,6 +241,7 @@ class _ScheduleState
                     institutionField(),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<int>(
+                        isExpanded: true,
                         initialValue: _days,
                         decoration:
                             const InputDecoration(labelText: 'فترة التقرير'),

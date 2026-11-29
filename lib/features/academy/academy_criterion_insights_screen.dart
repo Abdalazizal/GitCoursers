@@ -1,3 +1,4 @@
+import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../app/institution_visual_theme.dart';
@@ -130,7 +131,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
     try {
       final updated = await showSettledDialog<bool>(
           context: context,
-          builder: (ctx) => AlertDialog(
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [assignments, questions, examRefs],
+              child: AlertDialog(
                   title: Text('مصادر المعيار: ${link['criterionId']}'),
                   content: SizedBox(
                       width: 510,
@@ -175,7 +178,7 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                     FilledButton(
                         onPressed: () => Navigator.pop(ctx, true),
                         child: const Text('تحديث الربط'))
-                  ]));
+                  ])));
       if (updated != true || !mounted) return;
       List<String> split(String text) => text
           .split(',')
@@ -218,7 +221,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
       try {
         reason = await showSettledDialog<String>(
             context: context,
-            builder: (ctx) => AlertDialog(
+            builder: (ctx) => DiscardChangesGuard(
+                controllers: [c],
+                child: AlertDialog(
                     title: const Text('سبب رفض ربط المعايير'),
                     content: TextField(inputFormatters: [
                       LengthLimitingTextInputFormatter(TextLimits.long)
@@ -230,7 +235,7 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                       FilledButton(
                           onPressed: () => Navigator.pop(ctx, c.text),
                           child: const Text('رفض'))
-                    ]));
+                    ])));
       } finally {
         c.dispose();
       }
