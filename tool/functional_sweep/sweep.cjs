@@ -2,6 +2,8 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const { sleep, labels, tap, enableSemantics } = require('./lib_sweep.cjs');
 const OUT = process.argv[2];
+// Optional: SWEEP_ONLY=section_06_item_03,section_11_item_02 sweeps only those entries.
+const ONLY = process.env.SWEEP_ONLY ? new Set(process.env.SWEEP_ONLY.split(',')) : null;
 const sections = JSON.parse(fs.readFileSync(__dirname + '/sections.json', 'utf8'));
 const ERR = /تعذر|خطأ|غير صالح|Exception|Error|فشل/;
 const CLOUD = /سجّل الدخول|تسجيل الدخول|يتطلب حساب|تحتاج إلى تفعيل|السحابة غير|غير متاح في الوضع المحلي|خدمة الحسابات|Firebase|المصادقة/;
@@ -21,6 +23,7 @@ const CLOUD = /سجّل الدخول|تسجيل الدخول|يتطلب حساب
   await fresh();
   for (const s of sections) {
     for (const c of s.children) {
+      if (ONLY && !ONLY.has(c.id)) continue;
       consoleErrors = [];
       const rec = { section: s.section, child: c.title, opened: false };
       try {

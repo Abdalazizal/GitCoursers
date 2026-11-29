@@ -1,0 +1,9 @@
+e85762a3bf0499621e010a776a47c1f3d762d3fe6f09bfacdb09c844a40b844f  app-release.apk
+174e04ea02d18071d40163fd8fae5f0cfb31faa72396fadd23cb2a5b614c4d8f  app-arm64-v8a-release.apk
+59da2c120008da1d38ea28ecbe2395b7a5b0922abd13ff9314eb3d2b2adb0515  app-armeabi-v7a-release.apk
+ea570ad8c69efb3355b0ac370f2cc27203c316d5f6d3637a07c21a099ba9ea96  app-x86_64-release.apk
+40019K app-arm64-v8a-release.apk
+39322K app-armeabi-v7a-release.apk
+114387K app-release.apk
+41987K app-x86_64-release.apk
+315149ec7e4eb9a2fe89883f2f02afecd1e10d24ba856f0aebb77f5595329bea  web (tar of build/web)

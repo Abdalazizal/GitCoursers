@@ -1,0 +1,2 @@
+{"kind":"local_cpu_only","runs":30,"events":4200,"jobs":1320,"milliseconds":251,"eventsPerSecond":16733,"firestoreEmulatorUsed":false,"realApiUsed":false}
+{"type":"local_cpu_only","pages":100,"rows":5000,"studentEntries":250000,"milliseconds":181,"firestoreRead":false,"emulatorRun":false,"liveDeviceRun":false}

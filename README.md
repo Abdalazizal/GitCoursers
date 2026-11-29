@@ -2,23 +2,24 @@
 
 **Smart Horizons Comprehensive Academy** · تطبيق Flutter (Android وWeb) مع خادم Firebase Cloud Functions (Node.js).
 
-> الإصدار الحالي: **6.206.0+412**. التقرير الهندسي لهذا الإصدار مع أدلة التحقق:
-> [`docs/V6_206_ENGINEERING_REPORT_AR.md`](docs/V6_206_ENGINEERING_REPORT_AR.md)
+> الإصدار الحالي: **6.206.0+412** (الأمر التنفيذي الأول ثم الثاني).
+> - التقرير الهندسي للأمر الثاني ومصفوفاته: [`docs/execution/FINAL_ENGINEERING_REPORT_AR.md`](docs/execution/FINAL_ENGINEERING_REPORT_AR.md).
+> - تقرير الأمر الأول: [`docs/V6_206_ENGINEERING_REPORT_AR.md`](docs/V6_206_ENGINEERING_REPORT_AR.md).
 
-## حالة التحقق (تشغيل فعلي، V6.206)
+## حالة التحقق (تشغيل فعلي على الكود النهائي)
 
 | الفحص | النتيجة |
 |---|---|
 | `flutter analyze` (مع قواعد `flutter_lints` القياسية) | **لا توجد مشكلات** |
 | `dart format --set-exit-if-changed lib test integration_test` | **ناجح** |
-| `flutter test` | **2624 ناجحًا، صفر فاشل** |
-| اختبارات الخادم `node --test backend/test/*.test.cjs` | **2624 ناجحًا، صفر فاشل** |
-| قواعد Firestore وStorage على المحاكي (`npm run test:rules`) | **45/45** (مع اختبار تزامن متقطع موثق) |
+| `flutter test` | **2670 ناجحًا، صفر فاشل** |
+| اختبارات الخادم `node --test backend/test/*.test.cjs` | **2628 ناجحًا، صفر فاشل** |
+| قواعد Firestore وStorage على المحاكي (`npm run test:rules`) | **45/45 في تشغيلين**؛ أُصلح سبب الإخفاق المتقطع في الخادم |
 | `flutter build web --release` | **ناجح** |
-| `flutter build apk --debug` / `--release` / `--split-per-abi` | **ناجح** |
-| تفقّد الأنظمة الـ134 في المتصفح | **134/134 تُفتح، صفر أخطاء**؛ 89 بشاشة مخصصة و45 بالقالب العام ([التفاصيل](docs/V6_206_FUNCTIONAL_SWEEP_AR.md)) |
+| `flutter build apk --release` / `--split-per-abi` | **ناجح** |
+| تفقّد عناصر القائمة الـ134 في المتصفح | **134/134 تُفتح، صفر أخطاء**: 115 بوظيفتها الحقيقية، و19 بمدير السجلات الموحد |
 
-السجلات الكاملة في `delivery/v6206/`.
+السجلات الكاملة في `delivery/v6206/` (الأمر الأول) و`delivery/v6206/phase2/` (الأمر الثاني). المصفوفات المطلوبة في `docs/execution/`.
 
 ## التشغيل
 

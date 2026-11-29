@@ -1,0 +1,475 @@
+[
+ {
+  "axis": 4,
+  "title": "الهوية والحسابات والمصادقة",
+  "ui": 16,
+  "backend": 12,
+  "tests": 19,
+  "ui_sample": [
+   "home_device_identity.dart",
+   "sync_session_lease.dart",
+   "calendar_session_query.dart",
+   "plan_session_sync.dart"
+  ],
+  "backend_sample": [
+   "academy_calendar_oauth.cjs",
+   "academy_external_identity_logic.cjs",
+   "academy_external_identity_transaction.cjs"
+  ]
+ },
+ {
+  "axis": 5,
+  "title": "الأدوار والصلاحيات",
+  "ui": 14,
+  "backend": 13,
+  "tests": 13,
+  "ui_sample": [
+   "academy_certificate_grant_payload.dart",
+   "grant_history.dart",
+   "grant_registry.dart",
+   "policy_restore_delegation.dart"
+  ],
+  "backend_sample": [
+   "academy_backup_write_grant_callable.cjs",
+   "academy_backup_write_grant_contract.cjs",
+   "academy_backup_write_grant_registry.cjs"
+  ]
+ },
+ {
+  "axis": 6,
+  "title": "المؤسسة والهيكل الأكاديمي",
+  "ui": 30,
+  "backend": 21,
+  "tests": 12,
+  "ui_sample": [
+   "institution_snow_components.dart",
+   "institution_surface_metrics.dart",
+   "institution_visual_merge.dart",
+   "institution_visual_options.dart"
+  ],
+  "backend_sample": [
+   "academy_department_backup.cjs",
+   "academy_department_backup_logic.cjs",
+   "academy_department_enterprise.cjs"
+  ]
+ },
+ {
+  "axis": 7,
+  "title": "الطلاب",
+  "ui": 26,
+  "backend": 17,
+  "tests": 15,
+  "ui_sample": [
+   "academy_recommendation_student_cloud.dart",
+   "learner_motivation.dart",
+   "student_dashboard_brief.dart",
+   "student_dashboard_integrity.dart"
+  ],
+  "backend_sample": [
+   "academy_competency_cohort_gaps_background.cjs",
+   "academy_competency_cohort_gaps_background_callable.cjs",
+   "academy_competency_cohort_gaps_logic.cjs"
+  ]
+ },
+ {
+  "axis": 8,
+  "title": "المعلمون والموظفون",
+  "ui": 0,
+  "backend": 0,
+  "tests": 0,
+  "ui_sample": [],
+  "backend_sample": []
+ },
+ {
+  "axis": 9,
+  "title": "القبول والتسجيل",
+  "ui": 2,
+  "backend": 5,
+  "tests": 2,
+  "ui_sample": [
+   "academy_program_admissions.dart",
+   "academy_program_admissions_screen.dart"
+  ],
+  "backend_sample": [
+   "academy_discovery_enrollment.cjs",
+   "academy_program_admissions.cjs",
+   "academy_program_admissions_logic.cjs"
+  ]
+ },
+ {
+  "axis": 10,
+  "title": "البرامج والمقررات والمناهج",
+  "ui": 34,
+  "backend": 30,
+  "tests": 42,
+  "ui_sample": [
+   "academy_course.dart",
+   "academy_course_cloud.dart",
+   "academy_course_progress_cloud.dart",
+   "academy_cross_course_recommendation.dart"
+  ],
+  "backend_sample": [
+   "academy_course_progress.cjs",
+   "academy_course_progress_logic.cjs",
+   "academy_course_progress_transaction.cjs"
+  ]
+ },
+ {
+  "axis": 11,
+  "title": "الوحدات والأسابيع والدروس",
+  "ui": 31,
+  "backend": 38,
+  "tests": 49,
+  "ui_sample": [
+   "academy_lesson_assets_cloud.dart",
+   "academy_lesson_cloud.dart",
+   "academy_lessons.dart",
+   "academy_units.dart"
+  ],
+  "backend_sample": [
+   "academy_lesson_access_logic.cjs",
+   "academy_lesson_access_transaction.cjs",
+   "academy_lesson_assets.cjs"
+  ]
+ },
+ {
+  "axis": 12,
+  "title": "المتطلبات السابقة",
+  "ui": 3,
+  "backend": 19,
+  "tests": 10,
+  "ui_sample": [
+   "curriculum_prerequisite_governance.dart",
+   "academy_prerequisite_graph.dart",
+   "academy_prerequisites_screen.dart"
+  ],
+  "backend_sample": [
+   "academy_prerequisite_access.cjs",
+   "academy_prerequisite_background.cjs",
+   "academy_prerequisite_background_callable.cjs"
+  ]
+ },
+ {
+  "axis": 13,
+  "title": "الجداول والتقويم والتخطيط",
+  "ui": 56,
+  "backend": 31,
+  "tests": 69,
+  "ui_sample": [
+   "institution_visual_prune_plan.dart",
+   "academy_report_schedule.dart",
+   "academy_report_schedule_history.dart",
+   "academy_report_scheduler_monitor.dart"
+  ],
+  "backend_sample": [
+   "academy_backfill_plan_advance.cjs",
+   "academy_backfill_plan_contract.cjs",
+   "academy_backfill_plan_service.cjs"
+  ]
+ },
+ {
+  "axis": 14,
+  "title": "الواجبات والأنشطة والمشاريع",
+  "ui": 17,
+  "backend": 6,
+  "tests": 24,
+  "ui_sample": [
+   "academy_learning_activity_cloud.dart",
+   "project_board.dart",
+   "home_activity_chronology.dart",
+   "home_activity_export.dart"
+  ],
+  "backend_sample": [
+   "academy_learning_activity.cjs",
+   "academy_learning_activity_logic.cjs",
+   "academy_learning_activity_transaction.cjs"
+  ]
+ },
+ {
+  "axis": 15,
+  "title": "الاختبارات وبنوك الأسئلة",
+  "ui": 19,
+  "backend": 20,
+  "tests": 31,
+  "ui_sample": [
+   "academy_exam_desk_cloud.dart",
+   "academy_practice_quiz_cloud.dart",
+   "objective_quiz.dart",
+   "quiz_practice.dart"
+  ],
+  "backend_sample": [
+   "academy_exam_coverage.cjs",
+   "academy_exam_desk.cjs",
+   "academy_exam_directory.cjs"
+  ]
+ },
+ {
+  "axis": 16,
+  "title": "الدرجات والنتائج والشهادات",
+  "ui": 24,
+  "backend": 23,
+  "tests": 15,
+  "ui_sample": [
+   "academy_certificate_grant_payload.dart",
+   "academy_certificate_print.dart",
+   "academy_official_results_cloud.dart",
+   "academy_recommendation_walk_result.dart"
+  ],
+  "backend_sample": [
+   "academy_award_revocation_workflow.cjs",
+   "academy_certificate_emergency.cjs",
+   "academy_certificate_key_codec.cjs"
+  ]
+ },
+ {
+  "axis": 17,
+  "title": "المهارات والكفاءات",
+  "ui": 10,
+  "backend": 25,
+  "tests": 17,
+  "ui_sample": [
+   "academy_skills.dart",
+   "curriculum_skill_evidence.dart",
+   "performance_skill_evidence.dart",
+   "performance_skill_guidance.dart"
+  ],
+  "backend_sample": [
+   "academy_competencies.cjs",
+   "academy_competencies_logic.cjs",
+   "academy_competencies_transaction.cjs"
+  ]
+ },
+ {
+  "axis": 18,
+  "title": "الحضور وقاعات التعلم",
+  "ui": 29,
+  "backend": 41,
+  "tests": 27,
+  "ui_sample": [
+   "academy_learning_hall_assets_cloud.dart",
+   "academy_learning_hall_journal_cloud.dart",
+   "learning_hall_index.dart",
+   "learning_hall_offline_media.dart"
+  ],
+  "backend_sample": [
+   "academy_attendance.cjs",
+   "academy_attendance_insights.cjs",
+   "academy_attendance_insights_logic.cjs"
+  ]
+ },
+ {
+  "axis": 19,
+  "title": "التعلم دون اتصال وحماية المحتوى",
+  "ui": 7,
+  "backend": 6,
+  "tests": 7,
+  "ui_sample": [
+   "curriculum_review_packet.dart",
+   "learning_hall_offline_media.dart",
+   "offline_study_packs.dart",
+   "template_pack.dart"
+  ],
+  "backend_sample": [
+   "academy_learning_hall_offline_entitlement.cjs",
+   "academy_learning_hall_offline_entitlement_callable.cjs",
+   "academy_learning_hall_offline_lease_logic.cjs"
+  ]
+ },
+ {
+  "axis": 20,
+  "title": "استوديو المعرفة والمحررات",
+  "ui": 85,
+  "backend": 24,
+  "tests": 63,
+  "ui_sample": [
+   "academy_domain_schema_editor.dart",
+   "studio_section_prefs.dart",
+   "studio_cloud_metrics.dart",
+   "studio_encrypted_design_backup.dart"
+  ],
+  "backend_sample": [
+   "academy_exam_studio.cjs",
+   "academy_lesson_studio.cjs",
+   "academy_lesson_studio_logic.cjs"
+  ]
+ },
+ {
+  "axis": 21,
+  "title": "مصمم القوالب",
+  "ui": 27,
+  "backend": 2,
+  "tests": 22,
+  "ui_sample": [
+   "studio_template_collections.dart",
+   "template_bulk_fields.dart",
+   "template_dependency_graph.dart",
+   "template_field_inspection.dart"
+  ],
+  "backend_sample": [
+   "lab_template_delete.cjs",
+   "lab_template_delete.test.cjs"
+  ]
+ },
+ {
+  "axis": 22,
+  "title": "مركز التصميم والتحكم المؤسسي",
+  "ui": 33,
+  "backend": 4,
+  "tests": 32,
+  "ui_sample": [
+   "appearance.dart",
+   "design_tokens.dart",
+   "institution_visual_merge.dart",
+   "institution_visual_options.dart"
+  ],
+  "backend_sample": [
+   "institution_visual_profile_callable.cjs",
+   "institution_visual_profile_logic.cjs",
+   "institution_visual_profile_prune.cjs"
+  ]
+ },
+ {
+  "axis": 24,
+  "title": "التقارير والتحليلات",
+  "ui": 109,
+  "backend": 59,
+  "tests": 92,
+  "ui_sample": [
+   "institution_surface_metrics.dart",
+   "academy_design_metrics.dart",
+   "dashboard_visual_scope.dart",
+   "premium_analytics.dart"
+  ],
+  "backend_sample": [
+   "academy_attendance_insights.cjs",
+   "academy_attendance_insights_logic.cjs",
+   "academy_attendance_insights_transaction.cjs"
+  ]
+ },
+ {
+  "axis": 25,
+  "title": "الإشعارات والتواصل",
+  "ui": 21,
+  "backend": 23,
+  "tests": 15,
+  "ui_sample": [
+   "calendar_reminder_rules.dart",
+   "local_reminders.dart",
+   "notification_policy.dart",
+   "notification_preferences.dart"
+  ],
+  "backend_sample": [
+   "academy_calendar_delivery_monitor.cjs",
+   "academy_calendar_inbox_bridge.cjs",
+   "academy_foundation_incident_notifications.cjs"
+  ]
+ },
+ {
+  "axis": 26,
+  "title": "الذكاء الاصطناعي والأتمتة",
+  "ui": 15,
+  "backend": 10,
+  "tests": 4,
+  "ui_sample": [
+   "academy_recommendation_automation.dart",
+   "academy_recommendation_automation_cloud.dart",
+   "home_shortcut_automation.dart",
+   "academy_recommendation_automation_screen.dart"
+  ],
+  "backend_sample": [
+   "academy_assistant_budget.cjs",
+   "academy_assistant_control_callable.cjs",
+   "academy_assistant_policy.cjs"
+  ]
+ },
+ {
+  "axis": 27,
+  "title": "الملفات والمرفقات",
+  "ui": 27,
+  "backend": 9,
+  "tests": 30,
+  "ui_sample": [
+   "institution_visual_profile.dart",
+   "institution_visual_profile_client.dart",
+   "performance_profile.dart",
+   "learning_hall_offline_media.dart"
+  ],
+  "backend_sample": [
+   "academy_curriculum_storage.cjs",
+   "academy_curriculum_storage_logic.cjs",
+   "academy_curriculum_storage_recovery.cjs"
+  ]
+ },
+ {
+  "axis": 28,
+  "title": "النسخ الاحتياطي والتعافي",
+  "ui": 36,
+  "backend": 15,
+  "tests": 56,
+  "ui_sample": [
+   "curriculum_restore_guard.dart",
+   "policy_restore_delegation.dart",
+   "policy_restore_registry.dart",
+   "cloud_backup_service.dart"
+  ],
+  "backend_sample": [
+   "academy_backup_write_grant_callable.cjs",
+   "academy_backup_write_grant_contract.cjs",
+   "academy_backup_write_grant_registry.cjs"
+  ]
+ },
+ {
+  "axis": 29,
+  "title": "الحوكمة والسياسات",
+  "ui": 57,
+  "backend": 44,
+  "tests": 45,
+  "ui_sample": [
+   "academy_domain_governance.dart",
+   "academy_dual_governance.dart",
+   "academy_recommendation_policy.dart",
+   "academy_recommendation_policy_history.dart"
+  ],
+  "backend_sample": [
+   "academy_assistant_policy.cjs",
+   "academy_assistant_retention.cjs",
+   "academy_calendar_push_policy.cjs"
+  ]
+ },
+ {
+  "axis": 31,
+  "title": "دورات العمل والاعتمادات",
+  "ui": 32,
+  "backend": 8,
+  "tests": 30,
+  "ui_sample": [
+   "institution_visual_control_preview.dart",
+   "institution_visual_preview.dart",
+   "academy_backfill_cleanup_preview.dart",
+   "curriculum_document_review.dart"
+  ],
+  "backend_sample": [
+   "academy_award_revocation_workflow.cjs",
+   "academy_completion_review_queue.cjs",
+   "academy_enterprise_report_approvals.cjs"
+  ]
+ },
+ {
+  "axis": 33,
+  "title": "المزامنة والتعارضات",
+  "ui": 28,
+  "backend": 11,
+  "tests": 29,
+  "ui_sample": [
+   "institution_visual_merge.dart",
+   "institution_visual_merge_dialog.dart",
+   "institution_visual_sync_card.dart",
+   "curriculum_workspace_merge.dart"
+  ],
+  "backend_sample": [
+   "academy_calendar_sync_logic.cjs",
+   "academy_calendar_sync_transaction.cjs",
+   "academy_certificate_emergency.cjs"
+  ]
+ }
+]
