@@ -2,6 +2,7 @@ import '../../core/security/session_bound_callable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_core/firebase_core.dart';
 
 class InstitutionLabScreen extends StatefulWidget {
   const InstitutionLabScreen({super.key});
@@ -10,7 +11,10 @@ class InstitutionLabScreen extends StatefulWidget {
 }
 
 class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
-  final api = FirebaseFunctions.instanceFor(region: 'us-central1');
+  // Lazy: FirebaseFunctions throws when the cloud is not configured; created
+  // eagerly, opening this screen in local mode showed a grey error box.
+  late final api = FirebaseFunctions.instanceFor(region: 'us-central1');
+  bool get cloudReady => Firebase.apps.isNotEmpty;
   List<Map<String, dynamic>> items = [];
   bool busy = false;
   String message = '';
@@ -50,6 +54,11 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
   @override
   void initState() {
     super.initState();
+    if (!cloudReady) {
+      message =
+          'المختبرات المؤسسية تتطلب خدمة الحسابات، وهي غير مهيأة أو أن التطبيق في الوضع المحلي. مختبراتك المحلية لم تتأثر.';
+      return;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) run(load);
     });
@@ -389,26 +398,27 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
   Widget build(BuildContext context) => Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-          backgroundColor: const Color(0xFFF0F7FC),
-          appBar: AppBar(
-              backgroundColor: const Color(0xFFE4F1FA),
-              foregroundColor: const Color(0xFF173A56),
-              title: const Text('مركز المختبرات المؤسسية'),
-              actions: [
-                IconButton(
-                    onPressed: busy ? null : () => run(load),
-                    icon: const Icon(Icons.refresh))
-              ]),
+          // Colours come from the app theme (appearance engine), not
+          // hard-coded values that ignored the user's design settings.
+          appBar:
+              AppBar(title: const Text('مركز المختبرات المؤسسية'), actions: [
+            IconButton(
+                tooltip: 'تحديث',
+                onPressed: busy || !cloudReady ? null : () => run(load),
+                icon: const Icon(Icons.refresh))
+          ]),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             if (busy) const LinearProgressIndicator(),
             if (message.isNotEmpty)
-              Text(message, style: const TextStyle(color: Color(0xFF173A56))),
+              Text(message,
+                  style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface)),
             FilledButton.icon(
-                onPressed: busy ? null : () => design(),
+                onPressed: busy || !cloudReady ? null : () => design(),
                 icon: const Icon(Icons.add),
                 label: const Text('تصميم مختبر (للمعلم المخول)')),
             OutlinedButton.icon(
-                onPressed: busy ? null : templates,
+                onPressed: busy || !cloudReady ? null : templates,
                 icon: const Icon(Icons.folder_copy_outlined),
                 label: const Text('القوالب الخاصة (للمعلم)')),
             for (final row in items)
@@ -420,25 +430,31 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('${row['title']}',
-                                style: const TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFF173A56))),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleLarge
+                                    ?.copyWith(fontWeight: FontWeight.bold)),
                             if (row['isOwner'] == true)
                               Text(row['answerKey'] == null
                                   ? 'التقييم: يدوي'
                                   : 'التقييم: مطابقة نصية آلية'),
                             Text('${row['description']}',
-                                style:
-                                    const TextStyle(color: Color(0xFF345B75))),
+                                style: TextStyle(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant)),
                             Text(
                                 'المدة: ${row['timeSeconds']} ثانية • المحاولات: ${row['attemptLimit']}',
-                                style:
-                                    const TextStyle(color: Color(0xFF345B75))),
+                                style: TextStyle(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant)),
                             for (final step in row['steps'] as List)
                               Text('• $step',
-                                  style: const TextStyle(
-                                      color: Color(0xFF173A56))),
+                                  style: TextStyle(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurface)),
                             Wrap(spacing: 8, children: [
                               if (row['isOwner'] == true) ...[
                                 TextButton(
