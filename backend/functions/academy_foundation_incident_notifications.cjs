@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const {createHash}=require('node:crypto');
 const {assertRoot}=require('./academy_foundation_admin_logic.cjs');
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -26,7 +27,7 @@ async function list({db,auth,input}){
  if(cursor){const snap=await col.doc(cursor).get();if(!snap.exists)throw Error('invalid_incident_notification_cursor');const item=publicRow(snap.data(),cursor,uid);if(status&&item.status!==status)throw Error('invalid_incident_notification_cursor');query=query.startAfter(snap);}
  const result=await query.get(),docs=result.docs.slice(0,limit);
  const response={notifications:docs.map(d=>publicRow(d.data(),d.id,uid)),nextCursor:result.size>limit?docs.at(-1).id:null};
- if(input.summary===true){const [all,unread]=await Promise.all([col.count().get(),col.where('status','==','unread').count().get()]);response.summary={total:all.data().count,unread:unread.data().count,scope:'whole_inbox_non_atomic_counts'};}
+ if(input.summary===true){const [all,unread]=await txAll([col.count().get(),col.where('status','==','unread').count().get()]);response.summary={total:all.data().count,unread:unread.data().count,scope:'whole_inbox_non_atomic_counts'};}
  return response;
 }
 async function markRead({db,auth,input,now=Date.now,timestamp}){

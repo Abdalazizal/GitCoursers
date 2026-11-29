@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 
 const D = require('./academy_department_enterprise_logic.cjs');
 const E = require('./academy_examination_logic.cjs');
@@ -229,7 +230,9 @@ async function suggestMarks(ctx, row, student) {
 async function markBatch(ctx, students) {
   const {tx, root, auth, exam, input, at} = ctx;
   // No mutation until every candidate's enrollment, submitted answers and official record are verified.
-  const pending = await Promise.all(input.rows.map(async proposal => {
+  // txAll, not Promise.all: when one row fails, the other rows' transactional reads must finish before
+  // the callback rejects, or they land after the rollback and hold locks (see tx_all.cjs).
+  const pending = await txAll(input.rows.map(async proposal => {
     const studentUid = proposal.studentUid;
     const attempt = await readAttempt(tx, root, exam, studentUid);
     const row = attempt.row;
@@ -326,7 +329,7 @@ async function runExamDesk({db, auth, input, now, getUser}) {
     if (staff) await assertExamStaff({tx, root, auth, exam,
       right: action === 'view' ? 'view' : ['mark', 'suggest'].includes(action) ? 'edit' : 'approve'});
     if (action === 'mark') {
-      const students = new Map(await Promise.all(input.rows.map(async ({studentUid}) =>
+      const students = new Map(await txAll(input.rows.map(async ({studentUid}) =>
         [studentUid, await getUser(studentUid)])));
       await markBatch(ctx, students);
     } else {

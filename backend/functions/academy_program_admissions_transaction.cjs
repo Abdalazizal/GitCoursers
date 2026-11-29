@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 /** Only Admin SDK functions may create, approve or cancel program applications.
  * Counters, application revision and an immutable audit are one transaction. */
 const L=require('./academy_program_admissions_logic.cjs');
@@ -350,7 +351,7 @@ async function runProgramAdmissions({db,auth,input,getUser,now,serverTimestamp})
   return db.runTransaction(async tx=>{
     if(role==='admin')await assertProgramManagerGrant(tx,p,auth,'approve');
     const applicationRef=p.applications.doc(studentUid);
-    const [applicationSnap,counterSnap]=await Promise.all([
+    const [applicationSnap,counterSnap]=await txAll([
       tx.get(applicationRef),tx.get(p.admissions)]);
     const previous=applicationSnap.exists?applicationSnap.data():null;
     if(previous&&(previous.studentUid!==studentUid||

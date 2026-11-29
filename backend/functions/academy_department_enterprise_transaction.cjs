@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 /** All operational decisions run in Admin-SDK transactions. No client writes. */
 const {createHash}=require('node:crypto');
 const L=require('./academy_department_enterprise_logic.cjs');
@@ -243,7 +244,7 @@ async function assertLiveProgramRequest(tx,p,before,now){
     .digest('hex').slice(0,48);
   if(before.recordId!==expectedId)throw new Error('cohort_request_integrity_failed');
   const requests=p.root.collection('academy_program_admissions').doc(programId);
-  const [requestSnap,admissionSnap,programSnap]=await Promise.all([
+  const [requestSnap,admissionSnap,programSnap]=await txAll([
     tx.get(requests.collection('cohort_requests').doc(studentUid)),
     tx.get(requests.collection('applications').doc(studentUid)),
     tx.get(p.root.collection('academy_catalog').doc(programId)),
@@ -261,7 +262,7 @@ async function assertLiveProgramRequest(tx,p,before,now){
     throw new Error('program_admission_required');
   const PL=require('./academy_program_admissions_logic.cjs');
   const C=require('./academy_program_cohort_requests.cjs');
-  const [requestAudit,admissionAudit]=await Promise.all([
+  const [requestAudit,admissionAudit]=await txAll([
     tx.get(requests.collection('cohort_request_audit')
       .doc(`${studentUid}_r${request.revision}`)),
     tx.get(requests.collection('audit')

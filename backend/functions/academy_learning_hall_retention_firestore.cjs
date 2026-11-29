@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 // Firestore adapter for private learning journal records. Intentionally excludes
 // Cloud Storage and other categories until their separate retention contracts exist.
 const {decide}=require('./academy_learning_hall_retention_logic.cjs');
@@ -25,7 +26,7 @@ function adapterFor(db,institutionId){
   async deleteIfVersion(s){scope(s);if(!ID.test(s.id)||!ID.test(s.auditReceiptId))throw Error('retention_identity_invalid');
    return db.runTransaction(async tx=>{
     const ref=records.doc(s.id),intentRef=audit.doc(s.auditReceiptId),tombRef=tombstones.doc(s.id);
-    const [snap,intentSnap,tombSnap]=await Promise.all([tx.get(ref),tx.get(intentRef),tx.get(tombRef)]);
+    const [snap,intentSnap,tombSnap]=await txAll([tx.get(ref),tx.get(intentRef),tx.get(tombRef)]);
     const intent=intentSnap.exists?intentSnap.data():null;
     if(!intent||intent.action!=='delete_intent'||intent.institutionId!==institutionId||intent.category!==category||intent.id!==s.id||intent.version!==s.version||intent.state!=='pending')throw Error('retention_audit_integrity_failed');
     if(tombSnap.exists||!snap.exists)return false;

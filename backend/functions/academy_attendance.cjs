@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const {checkInstitutionSession}=require('./academy_institution_live_session.cjs');
 const {onCall,HttpsError}=require('firebase-functions/v2/https');
 const {getAuth}=require('firebase-admin/auth');
@@ -51,7 +52,7 @@ async function verifiedList(p,input){
   if(rows.some(r=>r.institutionId!==input.institutionId||
     r.departmentId!==input.departmentId||r.recordId==null))
     throw new Error('attendance_scope_mismatch');
-  await Promise.all(rows.map(async row=>{
+  await txAll(rows.map(async row=>{
     const evidence=await refs.audit.doc(`${row.recordId}_r${row.revision}`).get();
     if(!evidence.exists||!D.auditMatches(row,evidence.data()))
       throw new Error('attendance_audit_integrity_failed');
@@ -153,7 +154,7 @@ exports.academyDepartmentAttendanceCoverage=onCall(OPTIONS,async request=>{
     D.assertNoScheduleConflict(occurrences);
     const refs=S.collections(p);
     const withIds=occurrences.map(e=>({...e,departmentId:input.departmentId}));
-    const sheets=(await Promise.all(withIds.map(async e=>{
+    const sheets=(await txAll(withIds.map(async e=>{
       const id=A.attendanceId(e.departmentId,e.sessionId,e.originalDate||e.date);
       const snap=await refs.sheets.doc(id).get();
       if(!snap.exists)return null;
@@ -181,7 +182,7 @@ exports.academyDepartmentAttendanceAudit=onCall(OPTIONS,async request=>{
     const after=input.afterRevision===undefined?0:A.revision(input.afterRevision);
     if(after>row.revision)throw new Error('invalid_cursor');
     const end=Math.min(row.revision,after+30);
-    const events=await Promise.all(Array.from({length:end-after},(_,i)=>after+i+1)
+    const events=await txAll(Array.from({length:end-after},(_,i)=>after+i+1)
       .map(async revision=>{
         const snap=await refs.audit.doc(`${id}_r${revision}`).get();
         return snap.exists?snap.data():null;

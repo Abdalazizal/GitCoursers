@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 // Administrative, aggregate-only, non-official playback analytics.
 const {summarize}=require('./academy_learning_hall_cohort_analytics_logic.cjs');
 const {member}=require('./academy_training_assignments_logic.cjs');
@@ -25,7 +26,7 @@ async function runCohortAnalytics({db,auth,input}){
   cohort.current?.trackId!==anc.track.recordId||cohort.current?.active!==true)
   throw Error('cohort_lesson_mismatch');
  // Bounded reads: fail closed rather than publish partial population percentages.
- const [members,playbacks]=await Promise.all([
+ const [members,playbacks]=await txAll([
   root.collection('academy_department_memberships').where('departmentId','==',anc.department.recordId)
    .where('cohortId','==',r.cohortId).where('active','==',true).limit(5001).get(),
   root.collection('academy_learning_hall_playback_private').where('cohortId','==',r.cohortId)

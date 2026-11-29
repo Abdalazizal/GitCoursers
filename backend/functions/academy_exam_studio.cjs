@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const {outcomeCoverage} = require('./academy_exam_coverage.cjs');
 const {examQuality} = require('./academy_exam_quality.cjs');
 
@@ -42,7 +43,7 @@ async function page(tx, q, cursor, map) {
   if (cursor != null) query = query.startAfter(D.assertId(cursor));
   const snap = await tx.get(query.limit(PAGE+1));
   const docs = snap.docs.slice(0,PAGE);
-  const rows = await Promise.all(docs.map(map));
+  const rows = await txAll(docs.map(map));
   return {items:rows.filter(Boolean),nextCursor:snap.size > PAGE ? docs.at(-1).id : null};
 }
 
@@ -121,7 +122,7 @@ async function publishedCourse(tx, p, department, cohort) {
   const catalog = p.root.collection('academy_catalog');
   const ids = [trackId,specializationId,department.parentId];
   if (ids.some(id => typeof id !== 'string')) return false;
-  const [track,discipline,field] = (await Promise.all(ids.map(id => tx.get(catalog.doc(D.assertId(id)))))).map(s => s.data());
+  const [track,discipline,field] = (await txAll(ids.map(id => tx.get(catalog.doc(D.assertId(id)))))).map(s => s.data());
   return [track,discipline,field].every((row,i) => row && row.institutionId === p.root.id &&
     row.recordId === ids[i] && row.status === 'published') &&
     track.type === 'track' && track.parentId === specializationId &&
@@ -133,13 +134,13 @@ async function resources(tx, p, department, getUser) {
   const rows = await T.departmentRows(tx,p);
   const relevant = rows.filter(r => r.current?.active === true &&
     (['term','cohort','staff'].includes(r.type) || assignableRoom(r)));
-  await Promise.all(relevant.map(r => T.assertLatestAudit(tx,p,r)));
+  await txAll(relevant.map(r => T.assertLatestAudit(tx,p,r)));
   const terms = new Set(relevant.filter(r => r.type === 'term').map(r => r.recordId));
-  const cohorts = await Promise.all(relevant.filter(r => r.type === 'cohort' && terms.has(r.current.termId))
+  const cohorts = await txAll(relevant.filter(r => r.type === 'cohort' && terms.has(r.current.termId))
     .map(async row => await publishedCourse(tx,p,department,row) ?
       {id:row.recordId,title:row.current.title,courseId:row.current.trackId} : null));
   const staff = new Map(relevant.filter(r => r.type === 'staff').map(r => [r.current.userUid,r]));
-  const proctors = await Promise.all([...staff.values()].map(async row =>
+  const proctors = await txAll([...staff.values()].map(async row =>
     await availableStaff(getUser,row.current.userUid,p.root.id) ?
       {uid:row.current.userUid,title:row.current.title} : null));
   return {cohorts:cohorts.filter(Boolean),proctors:proctors.filter(Boolean),
@@ -218,7 +219,7 @@ async function slots(tx, p, department, input) {
       throw new Error('exam_slot_dependency_invalid');
     deps.add(room);deps.add(staff);
   }
-  await Promise.all([...deps].map(r=>T.assertLatestAudit(tx,p,r)));
+  await txAll([...deps].map(r=>T.assertLatestAudit(tx,p,r)));
   return {timeZone:term.current.timeZone,items:utcSlots(events,term.current.timeZone,from,to)};
 }
 
@@ -228,7 +229,7 @@ async function scheduling(tx, p, department, exam, getUser) {
   const {cohort,resource,rows} = await resolveExamOccurrence(tx,p.root,exam);
   if (!assignableRoom(resource)) throw new Error('exam_room_unavailable');
   if (!await publishedCourse(tx,p,department,cohort)) throw new Error('course_not_published');
-  await Promise.all(exam.proctorUids.map(async uid => {
+  await txAll(exam.proctorUids.map(async uid => {
     const staff = rows.find(r => r.type === 'staff' && r.current?.active === true && r.current.userUid === uid);
     if (!staff || !await availableStaff(getUser,uid,p.root.id)) throw new Error('exam_proctor_unavailable');
     await T.assertLatestAudit(tx,p,staff);
@@ -335,7 +336,7 @@ async function readFences(tx, root, exam) {
   // Two simultaneous approvals for different exams must contend on at least
   // one common document, even when the schedule query originally found neither.
   const days = new Set([exam.startAt.slice(0,10),new Date(Date.parse(exam.endAt)-1).toISOString().slice(0,10)]);
-  return Promise.all([...days].sort().map(async day => {
+  return txAll([...days].sort().map(async day => {
     const ref = root.collection('academy_exam_schedule_fences').doc(day);
     const snap = await tx.get(ref);
     const version = snap.exists ? snap.data().version : 0;

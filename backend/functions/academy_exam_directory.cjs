@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const D = require('./academy_department_enterprise_logic.cjs');
 const E = require('./academy_examination_logic.cjs');
 const {assertExamStaff, readExam, examWindow} = require('./academy_exam_eligibility.cjs');
@@ -26,7 +27,7 @@ async function page(tx, query, cursor, project) {
   if (cursor != null) ordered = ordered.startAfter(cursor);
   const snap = await tx.get(ordered.limit(PAGE_SIZE + 1));
   const docs = snap.docs.slice(0, PAGE_SIZE);
-  const rows = await Promise.all(docs.map(project));
+  const rows = await txAll(docs.map(project));
   return {items: rows.filter(row => row !== null),
     nextCursor: snap.size > PAGE_SIZE ? docs.at(-1).id : null};
 }
@@ -58,7 +59,7 @@ async function cohortRegistration(tx, root, auth, cohortId) {
         'specialization_not_published','field_not_published'].includes(err.message)) return null;
     throw err;
   }
-  const [term,enrollment] = await Promise.all([
+  const [term,enrollment] = await txAll([
     tx.get(records.doc(cohort.current.termId)),tx.get(records.doc(proof.enrollmentRecordId))]);
   return {cohort,term:term.data().current,enrolledOn:enrollment.data().current.enrolledOn};
 }

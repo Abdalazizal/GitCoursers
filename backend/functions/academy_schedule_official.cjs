@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 /** V6.42: read-only reconciliation with APPROVED department sessions.
  * This never writes attendance or modifies the authoritative weekly sessions.
  * All four official record types and their latest revision receipts are checked
@@ -36,7 +37,7 @@ async function check(tx,root,departmentId,plan,week,courseId,weekId){
   const targetId=new Set(claims.map(c=>c.sessionId).filter(Boolean));
   const byKind={cohort:new Set(),staff:new Set(),resource:new Set()};
   claims.forEach(c=>byKind[c.kind].add(c.id));
-  const [rawSessions,rawTerms,rawHolidays,rawExceptions]=await Promise.all([
+  const [rawSessions,rawTerms,rawHolidays,rawExceptions]=await txAll([
     records(tx,root,departmentId,'session'),records(tx,root,departmentId,'term'),
     records(tx,root,departmentId,'holiday'),records(tx,root,departmentId,'exception')]);
   const selected=rawSessions.filter(r=>targetId.has(r.recordId)||
@@ -47,11 +48,11 @@ async function check(tx,root,departmentId,plan,week,courseId,weekId){
   const selectedSessionsIds=new Set(selected.map(r=>r.recordId));
   const selectedExceptions=rawExceptions.filter(r=>selectedSessionsIds.has(r.current.sessionId));
   const selectedHolidays=rawHolidays.filter(r=>termIds.has(r.current.termId));
-  const [sessions,terms,holidays,exceptions]=await Promise.all([
-    Promise.all(selected.map(row=>audited(tx,root,departmentId,row))),
-    Promise.all(selectedTerms.map(row=>audited(tx,root,departmentId,row))),
-    Promise.all(selectedHolidays.map(row=>audited(tx,root,departmentId,row))),
-    Promise.all(selectedExceptions.map(row=>audited(tx,root,departmentId,row))),
+  const [sessions,terms,holidays,exceptions]=await txAll([
+    txAll(selected.map(row=>audited(tx,root,departmentId,row))),
+    txAll(selectedTerms.map(row=>audited(tx,root,departmentId,row))),
+    txAll(selectedHolidays.map(row=>audited(tx,root,departmentId,row))),
+    txAll(selectedExceptions.map(row=>audited(tx,root,departmentId,row))),
   ]);
   // A date-scoped lookup also captures sessions moved into a date from earlier
   // days, via the exception records in the independently approved source.

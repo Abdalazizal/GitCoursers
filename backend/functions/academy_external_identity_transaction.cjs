@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const D=require('./academy_department_enterprise_logic.cjs');
 const T=require('./academy_department_enterprise_transaction.cjs');
 const P=require('./academy_external_provenance_logic.cjs');
@@ -80,7 +81,7 @@ async function propose({db,auth,input,manifest,now,serverTimestamp}){
     await T.publishedDepartment(tx,p.catalog,input.institutionId,input.departmentId);
     await T.accessFor(tx,p,auth,'approve');
     await requireSource(tx,db,input,policy);
-    const [snapshot,person]=await Promise.all([tx.get(r.link),tx.get(r.person)]);
+    const [snapshot,person]=await txAll([tx.get(r.link),tx.get(r.person)]);
     const before=snapshot.exists?snapshot.data():null;
     const audit=await previousAudit(tx,r,before);
     const next=I.planProposal({input,auth,policy,previous:before});
@@ -104,7 +105,7 @@ async function decide({db,auth,input,manifest,now,serverTimestamp}){
     await T.publishedDepartment(tx,p.catalog,input.institutionId,input.departmentId);
     await T.accessFor(tx,p,auth,'approve');
     await requireSource(tx,db,input,policy);
-    const [snapshot,person]=await Promise.all([tx.get(r.link),tx.get(r.person)]);
+    const [snapshot,person]=await txAll([tx.get(r.link),tx.get(r.person)]);
     if(!snapshot.exists)throw new Error('identity_mapping_not_found');
     const before=snapshot.data();
     const audit=await previousAudit(tx,r,before);
@@ -124,7 +125,7 @@ async function decide({db,auth,input,manifest,now,serverTimestamp}){
 /** Evaluate identity, its one-to-one index, and latest audited approval. */
 async function assertMapping(reader,db,statement,policy){
   const r=refs(db,statement);
-  const [snap,person]=await Promise.all([reader.get(r.link),reader.get(r.person)]);
+  const [snap,person]=await txAll([reader.get(r.link),reader.get(r.person)]);
   I.assertEffective(snap.exists?snap.data():null,statement,policy);
   if(!person.exists||person.data().status!=='active')
     throw new Error('identity_mapping_index_missing');

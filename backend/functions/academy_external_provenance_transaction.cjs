@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 /** Atomic append-only signed events + current source binding + uniqueness. */
 const D=require('./academy_department_enterprise_logic.cjs');
 const T=require('./academy_department_enterprise_transaction.cjs');
@@ -63,7 +64,7 @@ async function commit({db,auth,envelope,manifest,now,serverTimestamp}){
     const internal=recordSnap.data();
     const match=P.matchInternal(internal,s);
     if(match.status==='identity_mismatch')throw new Error('signed_subject_identity_mismatch');
-    const [priorEvent,priorBinding,priorUnique]=await Promise.all([
+    const [priorEvent,priorBinding,priorUnique]=await txAll([
       tx.get(event),tx.get(bound),tx.get(unique)]);
     const prior=priorBinding.exists?priorBinding.data():null;
     if(prior){

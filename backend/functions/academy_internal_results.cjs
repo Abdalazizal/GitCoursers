@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const {checkInstitutionSession}=require('./academy_institution_live_session.cjs');
 const {onCall,HttpsError}=require('firebase-functions/v2/https');
 const {getAuth}=require('firebase-admin/auth');
@@ -84,7 +85,7 @@ exports.academyOfficialQueue=onCall(OPTIONS,async request=>{
       if(snap.size>50) throw new HttpsError('resource-exhausted',
         'Review queue exceeds safe page; open the examination desk or use the result ID');
       const allowed=officialReadScope(tx,root,request.auth);
-      const rows=await Promise.all(snap.docs.map(async doc=>
+      const rows=await txAll(snap.docs.map(async doc=>
         await allowed(doc.data())?{...doc.data(),recordId:doc.id}:null));
       return {institutionId:input.institutionId,records:rows.filter(Boolean),asOf:new Date().toISOString()};
     });

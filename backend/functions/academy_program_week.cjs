@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 /** Verified, READ-ONLY seven-day academic calendar and own attendance snapshot.
  * All sources are internally approved; neither SIS data nor exam eligibility.
  * A missing/unaudited dependency fails closed. */
@@ -62,7 +63,7 @@ async function cohortWeek({tx,p,auth,role,input,getUser,registrationContext}){
       cohortId:input.cohortId,trackId},disciplineId,studentUid:uid,
     right:role==='admin'?'approve':'self'});
   const operations=p.root.collection('academy_department_records');
-  const [enrollmentSnap,cohortSnap]=await Promise.all([
+  const [enrollmentSnap,cohortSnap]=await txAll([
     tx.get(operations.doc(proof.enrollmentRecordId)),tx.get(operations.doc(input.cohortId)),
   ]);
   const enrollment=enrollmentSnap.data(),cohort=cohortSnap.data();
@@ -75,7 +76,7 @@ async function cohortWeek({tx,p,auth,role,input,getUser,registrationContext}){
   if(!term||term.type!=='term'||term.departmentId!==departmentId)
     throw new Error('course_term_or_enrollment_invalid');
   await auditOne(tx,p.root,term,p.root.id,departmentId);
-  const [sessions,holidays,exceptions]=await Promise.all([
+  const [sessions,holidays,exceptions]=await txAll([
     fetchType(tx,p.root,departmentId,'session'),
     fetchType(tx,p.root,departmentId,'holiday'),
     fetchType(tx,p.root,departmentId,'exception'),
@@ -97,7 +98,7 @@ async function cohortWeek({tx,p,auth,role,input,getUser,registrationContext}){
     dependencies.set(resourceId,'resource');
   }
   if(dependencies.size>100)throw new Error('cohort_schedule_limit');
-  await Promise.all([...dependencies].map(async ([id,type])=>{
+  await txAll([...dependencies].map(async ([id,type])=>{
     const snap=await tx.get(operations.doc(id));
     const row=snap.exists?snap.data():null;
     if(!row||row.recordId!==id||row.type!==type)
@@ -109,7 +110,7 @@ async function cohortWeek({tx,p,auth,role,input,getUser,registrationContext}){
   const selectedExceptions=exceptions.filter(row=>row.current?.active===true&&
     sessionIds.has(row.current.sessionId));
   const records=[...selectedSessions,...selectedHolidays,...selectedExceptions];
-  const approved=await Promise.all(records.map(row=>
+  const approved=await txAll(records.map(row=>
     auditOne(tx,p.root,row,p.root.id,departmentId)));
   const byType=type=>approved.filter(row=>row.type===type);
   const events=D.calendar({from:input.fromDate,to:endDate,

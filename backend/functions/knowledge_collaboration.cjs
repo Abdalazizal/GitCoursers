@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const {onCall,HttpsError}=require('firebase-functions/v2/https');
 const {getFirestore,FieldValue}=require('firebase-admin/firestore');
 const {verifyLiveAuth}=require('./academy_foundation_live_auth.cjs');
@@ -13,7 +14,7 @@ const wrap=fn=>onCall({region:'us-central1',enforceAppCheck:true,maxInstances:10
 });
 const collection=db=>db.collection('knowledge_collaboration');
 exports.knowledgeCreateShare=wrap(async(db,uid,data,auth)=>{const row=L.create(data,uid);const recipient=await getAuth().getUser(row.recipient).catch(()=>null);if(!recipient||recipient.disabled||!recipient.emailVerified)throw Error('invalid');const ref=collection(db).doc();await verifyLiveAuth(auth).catch(()=>{throw Error('denied');});await ref.create({...row,updatedAt:FieldValue.serverTimestamp()});return {id:ref.id,revision:1};});
-exports.knowledgeListShares=wrap(async(db,uid)=>{const c=collection(db);const lists=await Promise.all(['owner','recipient'].map(k=>c.where(k,'==',uid).limit(101).get()));return {truncated:lists.some(s=>s.docs.length>100),items:lists.flatMap(s=>s.docs.slice(0,100).map(d=>{const r=d.data();return {id:d.id,title:r.revoked?'':r.title,owner:r.owner,recipient:r.recipient,role:r.role,canEdit:!r.revoked&&(r.owner===uid||W.recipientCanEdit(r)),editExpiresAtMs:r.editExpiresAtMs??null,revision:r.revision,revoked:r.revoked};}).filter(r=>!r.revoked||r.owner===uid))};});
+exports.knowledgeListShares=wrap(async(db,uid)=>{const c=collection(db);const lists=await txAll(['owner','recipient'].map(k=>c.where(k,'==',uid).limit(101).get()));return {truncated:lists.some(s=>s.docs.length>100),items:lists.flatMap(s=>s.docs.slice(0,100).map(d=>{const r=d.data();return {id:d.id,title:r.revoked?'':r.title,owner:r.owner,recipient:r.recipient,role:r.role,canEdit:!r.revoked&&(r.owner===uid||W.recipientCanEdit(r)),editExpiresAtMs:r.editExpiresAtMs??null,revision:r.revision,revoked:r.revoked};}).filter(r=>!r.revoked||r.owner===uid))};});
 exports.knowledgeReadShare=wrap(async(db,uid,data)=>{const s=await collection(db).doc(L.identifier(data.id)).get();return R.view(s.data(),uid);});
 const T=require('./knowledge_sync_transactions.cjs');
 exports.knowledgePreviewShareEdit=wrap(async(db,uid,data)=>require('./knowledge_collaboration_preview.cjs').preview({db,ref:collection(db).doc(L.identifier(data.id)),uid,data}));

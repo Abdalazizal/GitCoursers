@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 /** Pure Admin-SDK adapter: every state change and immutable audit event are in
  * one Firestore transaction. This module can be tested with a fake Firestore. */
 const {assertManualRoute,planDraft,planDecision,assertStudent,makeAudit}=
@@ -42,7 +43,7 @@ function officialReadScope(tx,root,auth) {
     const dept=D.assertId(row.courseContext?.departmentId);
     if(!grants.has(dept)){
       const key=T.accessKey(dept,auth.uid);
-      grants.set(dept,Promise.all([
+      grants.set(dept,txAll([
         tx.get(root.collection('academy_department_access').doc(key)),
         tx.get(root.collection('academy_catalog').doc(dept)),
       ]).then(([grantSnap,catalogSnap])=>{

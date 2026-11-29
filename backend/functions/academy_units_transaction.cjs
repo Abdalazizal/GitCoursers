@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const U=require('./academy_units_logic.cjs');
 const Batch=require('./academy_completion_batch_logic.cjs');
 const {publishedParent}=require('./academy_workflow_transaction.cjs');
@@ -33,7 +34,7 @@ async function decideUnitPlan({db,input,auth,serverTimestamp}){
   const ctx=context(db,input?.institutionId);
   return db.runTransaction(async tx=>{
     const ref=ctx.requests.doc(input.requestId),courseRef=ctx.catalog.doc(input.courseId);
-    const [snap,courseSnap]=await Promise.all([tx.get(ref),tx.get(courseRef)]);
+    const [snap,courseSnap]=await txAll([tx.get(ref),tx.get(courseRef)]);
     if(!snap.exists)throw new Error('unit_request_not_found');
     const request=snap.data();
     const {actor,action,decisionReason}=U.checkDecision({input,auth,request});

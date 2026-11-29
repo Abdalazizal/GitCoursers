@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const {validateRequest,storagePath,verifyUploaded,actor,decision,MAX_BYTES}=
   require('./academy_lesson_assets_logic.cjs');
 const {auditEvent}=require('./academy_workflow_logic.cjs');
@@ -36,7 +37,7 @@ async function prepareAsset({db,input,auth,serverTimestamp}) {
   const ownerUid=actor(auth,profile.institutionId,'edit');
   const {root,record}=refs(db,profile.institutionId,profile.recordId);
   return db.runTransaction(async tx=>{
-    const [existing,lesson]=await Promise.all([
+    const [existing,lesson]=await txAll([
       tx.get(record),tx.get(root.collection('academy_catalog').doc(profile.lessonId)),
     ]);
     if(existing.exists)throw new Error('asset_already_reserved');

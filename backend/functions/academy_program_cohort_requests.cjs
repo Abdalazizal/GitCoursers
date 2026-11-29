@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 /** Student-initiated cohort preferences. These are NOT memberships.
  * A manager may create an independently reviewable department draft, but
  * only the department approval endpoint can activate a membership. */
@@ -78,7 +79,7 @@ async function verifiedCohort(tx,p,context,cohortId,day){
      row.current.trackId!==context.trackId)
     throw new Error('course_cohort_mismatch');
   const termId=D.assertId(row.current.termId);
-  const [termSnap,cohortAudit,counterSnap]=await Promise.all([
+  const [termSnap,cohortAudit,counterSnap]=await txAll([
     tx.get(records.doc(termId)),
     tx.get(p.root.collection('academy_department_audit')
       .doc(`${cohortId}_r${row.revision}`)),

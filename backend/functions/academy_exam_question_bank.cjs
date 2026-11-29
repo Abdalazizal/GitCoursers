@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 
 const D = require('./academy_department_enterprise_logic.cjs');
 const T = require('./academy_department_enterprise_transaction.cjs');
@@ -98,7 +99,7 @@ async function verifyRow(ctx, doc) {
       !Number.isSafeInteger(row.revision) || row.revision < 1 || !STATUS.has(row.status)) {
     throw new Error('bank_integrity_failed');
   }
-  const receipts = await Promise.all([row.revision, ...(row.revision > 1 ? [row.revision - 1] : [])]
+  const receipts = await txAll([row.revision, ...(row.revision > 1 ? [row.revision - 1] : [])]
     .map(revision => ctx.tx.get(ctx.audit.doc(doc.id + '_r' + revision))));
   const latest = receipts[0].data();
   if (!latest?.snapshot || latest.digest !== D.digestState(row) ||
@@ -130,7 +131,7 @@ async function list(ctx, input) {
   if (input.cursor != null) query = query.startAfter(docId(departmentId, input.cursor));
   const snap = await ctx.tx.get(query.limit(PAGE_SIZE + 1));
   const docs = snap.docs.slice(0, PAGE_SIZE);
-  const rows = await Promise.all(docs.map(doc => verifyRow(ctx, doc)));
+  const rows = await txAll(docs.map(doc => verifyRow(ctx, doc)));
   const needle = searchText(input.search ?? '');
   const matches = rows.filter(({question}) => [question.id, question.stem, ...question.outcomeIds]
     .some(value => searchText(value).includes(needle)));
@@ -142,7 +143,7 @@ async function get(ctx, questionId) {
 }
 
 async function pick(ctx, rows) {
-  const items = await Promise.all(rows.map(async ({questionId, expectedRevision}) => {
+  const items = await txAll(rows.map(async ({questionId, expectedRevision}) => {
     const row = await get(ctx, questionId);
     if (row.revision !== expectedRevision) throw new Error('revision_conflict');
     if (row.status !== 'active') throw new Error('question_archived');

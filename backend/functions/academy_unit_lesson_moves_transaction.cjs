@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const M=require('./academy_unit_lesson_moves_logic.cjs');
 const U=require('./academy_units_logic.cjs');
 const Batch=require('./academy_completion_batch_logic.cjs');
@@ -19,7 +20,7 @@ async function propose({db,input,auth,serverTimestamp}){
   const ctx=context(db,input?.institutionId);
   U.identifier(input?.courseId);U.identifier(input?.lessonId);
   return db.runTransaction(async tx=>{
-    const [c,l]=await Promise.all([
+    const [c,l]=await txAll([
       tx.get(ctx.catalog.doc(input.courseId)),tx.get(ctx.catalog.doc(input.lessonId))]);
     const plan=M.propose(input,auth,c.exists?c.data():null,l.exists?l.data():null);
     const ref=ctx.moves.doc();
@@ -43,7 +44,7 @@ async function decide({db,input,auth,serverTimestamp}){
     let lesson=null,after=null,epoch=null,oldKey=null,newKey=null;
     let oldRef=null,newRef=null,oldSnap=null,newSnap=null;
     if(action==='approve'){
-      const [c,l]=await Promise.all([
+      const [c,l]=await txAll([
         tx.get(ctx.catalog.doc(row.courseId)),tx.get(ctx.catalog.doc(row.lessonId))]);
       const course=U.checkCourse(c.exists?c.data():null,row.institutionId,row.courseId);
       lesson=M.checkLesson(l.exists?l.data():null,row.institutionId,row.courseId,row.lessonId);
@@ -65,7 +66,7 @@ async function decide({db,input,auth,serverTimestamp}){
       newKey=uniqueKey(row.courseId,row.toUnitId,row.toSequence);
       oldRef=ctx.root.collection('academy_lesson_unique_keys').doc(oldKey);
       newRef=ctx.root.collection('academy_lesson_unique_keys').doc(newKey);
-      [oldSnap,newSnap]=await Promise.all([tx.get(oldRef),tx.get(newRef)]);
+      [oldSnap,newSnap]=await txAll([tx.get(oldRef),tx.get(newRef)]);
       if(newSnap.exists&&newSnap.data()?.recordId!==row.lessonId)
         throw Error('duplicate_lesson_sequence');
       if(oldSnap.exists&&oldSnap.data()?.recordId!==row.lessonId)

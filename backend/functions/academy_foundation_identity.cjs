@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const {onCall,HttpsError}=require('firebase-functions/v2/https');
 const {getAuth}=require('firebase-admin/auth');
 const {getFirestore,FieldValue}=require('firebase-admin/firestore');
@@ -10,7 +11,7 @@ function call(fn){return onCall({region:'us-central1',enforceAppCheck:true,maxIn
 });}
 exports.foundationIdentityStatus=call(async(data,auth)=>{
  const uid=validateEmpty(data,auth),db=getFirestore();
- const [user,devices]=await Promise.all([getAuth().getUser(uid),db.collection('foundation_device_inventory').doc(uid).get()]);
+ const [user,devices]=await txAll([getAuth().getUser(uid),db.collection('foundation_device_inventory').doc(uid).get()]);
  return {emailVerified:user.emailVerified,providers:user.providerData.map(p=>p.providerId),factors:(user.multiFactor?.enrolledFactors||[]).map(f=>({factorId:f.factorId,displayName:f.displayName||null})),devices:devices.data()?.items||[],scope:'registered_inventory_not_active_sessions'};
 });
 function mutate(mode){return call(async(data,auth)=>{

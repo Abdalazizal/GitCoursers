@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const {verifyLiveAuth}=require('./academy_foundation_live_auth.cjs');
 const {onCall,HttpsError}=require('firebase-functions/v2/https');
 const {getAuth}=require('firebase-admin/auth');
@@ -16,7 +17,7 @@ function callable(fn){return onCall({region:'us-central1',enforceAppCheck:true,m
 async function audit(uid,action){await getFirestore().collection('foundation_audit').add({actor:uid,action,target:uid,createdAt:FieldValue.serverTimestamp()});}
 exports.foundationGetMySecurity=callable(async(_data,auth)=>{
  const uid=L.assertSignedIn(auth);
- const [user,snap]=await Promise.all([getAuth().getUser(uid),getFirestore().collection('foundation_user_security').doc(uid).get()]);
+ const [user,snap]=await txAll([getAuth().getUser(uid),getFirestore().collection('foundation_user_security').doc(uid).get()]);
  return {emailVerified:user.emailVerified,disabled:user.disabled,createdAt:user.metadata.creationTime||null,
   lastSignInAt:user.metadata.lastSignInTime||null,preferences:L.safePreferences(snap.exists?snap.data():null),
   sessionRevokedAfter:user.tokensValidAfterTime||null};

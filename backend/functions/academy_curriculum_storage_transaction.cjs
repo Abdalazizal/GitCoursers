@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const crypto=require('node:crypto');
 const Base=require('./academy_curriculum_workspace_logic.cjs');
 const L=require('./academy_curriculum_storage_logic.cjs');
@@ -18,7 +19,7 @@ async function run({db,bucket,auth,input,now=()=>Date.now(),serverTimestamp=()=>
   const assets=root.collection('academy_curriculum_storage_assets');
   const stamp=()=>serverTimestamp();
   const getState=async tx=>{
-    const [h,o]=await Promise.all([tx.get(v2),tx.get(legacy)]);
+    const [h,o]=await txAll([tx.get(v2),tx.get(legacy)]);
     if(h.exists){L.assertOwner(h.data(),uid,inst);return {row:h.data(),revision:h.data().revision,legacy:null};}
     if(o.exists){L.assertOwner(o.data(),uid,inst);
       if(Base.digest(o.data().bundle)!==o.data().digest)throw Error('workspace_integrity_failed');
@@ -72,7 +73,7 @@ async function run({db,bucket,auth,input,now=()=>Date.now(),serverTimestamp=()=>
       assetId:reserved.kind==='asset'?id:null,unchanged:true,workspaceOnly:true};
     if(reserved.status!=='reserved'||L.epoch(reserved.expiresAt)<now())throw Error('sync_upload_expired');
     const object=bucket.file(reserved.objectPath);
-    const [metaResult,dataResult]=await Promise.all([object.getMetadata(),object.download()]);
+    const [metaResult,dataResult]=await txAll([object.getMetadata(),object.download()]);
     const metadata=metaResult[0],data=dataResult[0];
     const content=L.verifyObject({metadata,data,reservation:reserved});
     // Asset manifests are immutable and must belong to this same employee.
@@ -106,7 +107,7 @@ async function run({db,bucket,auth,input,now=()=>Date.now(),serverTimestamp=()=>
       });
     }
     return db.runTransaction(async tx=>{
-      const [latest,state]=await Promise.all([tx.get(ref),getState(tx)]);
+      const [latest,state]=await txAll([tx.get(ref),getState(tx)]);
       if(!latest.exists)throw Error('sync_upload_missing');
       const row=latest.data();L.assertOwner(row,uid,inst);
       if(row.status!=='reserved'||L.epoch(row.expiresAt)<now())throw Error('sync_upload_expired');
@@ -130,7 +131,7 @@ async function run({db,bucket,auth,input,now=()=>Date.now(),serverTimestamp=()=>
     return db.runTransaction(async tx=>{
       const state=await getState(tx);
       if(expected!==state.revision)throw Error('revision_conflict');
-      const [saved,old]=await Promise.all([
+      const [saved,old]=await txAll([
         tx.get(backups.doc(`${uid}_r${target}`)),tx.get(oldBackups.doc(`${uid}_r${target}`))]);
       let original;
       if(saved.exists){original=saved.data();L.assertOwner(original,uid,inst);}

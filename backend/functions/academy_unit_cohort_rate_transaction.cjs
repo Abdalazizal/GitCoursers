@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 /** V6.39: Institution-only, unique-student, enrollment-backed completion rate.
  * Each transaction reads <= 2 current membership candidates. A final result
  * exists only after the complete bounded roster is scanned under stable epochs.
@@ -22,7 +23,7 @@ async function readGuards(tx,root,anc,cohortId){
   const cRef=root.collection('academy_department_cohort_counters').doc(cohortId);
   const aRef=root.collection('academy_program_admissions').doc(anc.program.recordId);
   const operational=root.collection('academy_department_records');
-  const [counterSnap,admissionSnap,cohortSnap]=await Promise.all([
+  const [counterSnap,admissionSnap,cohortSnap]=await txAll([
     tx.get(cRef),tx.get(aRef),tx.get(operational.doc(cohortId)),
   ]);
   const count=counterSnap.exists?counterSnap.data():{};
@@ -40,7 +41,7 @@ async function readGuards(tx,root,anc,cohortId){
     term.institutionId!==root.id||term.current?.active!==true||
     term.departmentId!==anc.department.recordId)
     throw Error('unit_rate_term_not_active');
-  const [catalogEpoch,completionEpoch]=await Promise.all([
+  const [catalogEpoch,completionEpoch]=await txAll([
     B.getEpoch(tx,root,anc.course.recordId),
     B.getEpoch(tx,root,anc.course.recordId,R.cohortEpochId(anc.course.recordId,cohortId)),
   ]);

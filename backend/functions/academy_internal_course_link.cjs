@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 /** Bind internally approved results to one independently approved enrollment.
  * This proves internal institutional linkage, NOT LMS/SIS provenance. */
 const D=require('./academy_department_enterprise_logic.cjs');
@@ -34,7 +35,7 @@ async function verifyCourseEnrollment({tx,root,auth,institutionId,courseContext,
   }else D.assertActor(auth,institutionId,right==='approve'?'admin':undefined);
   D.assertId(disciplineId);D.assertUid(studentUid);
   const catalog=root.collection('academy_catalog');
-  const [departmentSnap,specSnap,trackSnap]=await Promise.all([
+  const [departmentSnap,specSnap,trackSnap]=await txAll([
     tx.get(catalog.doc(link.departmentId)),tx.get(catalog.doc(disciplineId)),
     tx.get(catalog.doc(link.trackId)),
   ]);
@@ -62,7 +63,7 @@ async function verifyCourseEnrollment({tx,root,auth,institutionId,courseContext,
     membership.cohortId!==link.cohortId||membership.studentUid!==studentUid||
     !membership.recordId)throw new Error('active_course_enrollment_required');
   D.assertId(membership.recordId);
-  const [cohortSnap,enrollmentSnap]=await Promise.all([
+  const [cohortSnap,enrollmentSnap]=await txAll([
     tx.get(operations.doc(link.cohortId)),tx.get(operations.doc(membership.recordId)),
   ]);
   const cohort=cohortSnap.exists?cohortSnap.data():null;
@@ -78,7 +79,7 @@ async function verifyCourseEnrollment({tx,root,auth,institutionId,courseContext,
     enrollment.current?.active!==true||enrollment.current.studentUid!==studentUid||
     enrollment.current.cohortId!==link.cohortId)
     throw new Error('active_course_enrollment_required');
-  const [termSnap,cohortAuditSnap,enrollmentAuditSnap]=await Promise.all([
+  const [termSnap,cohortAuditSnap,enrollmentAuditSnap]=await txAll([
     tx.get(operations.doc(D.assertId(cohort.current.termId))),
     tx.get(root.collection('academy_department_audit').doc(
       `${link.cohortId}_r${cohort.revision}`)),

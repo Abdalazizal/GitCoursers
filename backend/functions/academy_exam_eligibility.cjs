@@ -1,4 +1,5 @@
 'use strict';
+const {txAll}=require('./tx_all.cjs');
 const D=require('./academy_department_enterprise_logic.cjs');
 const T=require('./academy_department_enterprise_transaction.cjs');
 const A=require('./academy_attendance_logic.cjs');
@@ -121,7 +122,7 @@ async function resolveExamOccurrence(tx,root,exam){
  const resource=activeRecord(rows,occurrence.resourceId,'resource');
  const exception=rows.filter(r=>r.type==='exception'&&r.current?.active===true&&
   r.current.sessionId===occurrence.sessionId&&r.current.date===(occurrence.originalDate||occurrence.date));
- await Promise.all([cohort,term,session,staff,resource,...exception].map(row=>T.assertLatestAudit(tx,p,row)));
+ await txAll([cohort,term,session,staff,resource,...exception].map(row=>T.assertLatestAudit(tx,p,row)));
  return {occurrence,window,disciplineId,cohort,resource,rows};
 }
 async function loadOccurrence(tx,root,exam){
