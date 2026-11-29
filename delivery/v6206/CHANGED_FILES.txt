@@ -11,26 +11,41 @@ M	android/settings.gradle
 D	delivery/continuation_01/Smart_Horizons_270_Full_Capabilities_V3_82.csv
 D	delivery/continuation_01/Smart_Horizons_Master_Blueprint_270_V3_82_AR.md
 D	delivery/continuation_01/Smart_Horizons_Remaining_Work_270_V3_82.csv
+A	delivery/v6206/CHANGED_FILES.txt
 A	delivery/v6206/analyze_after_fix.txt
 A	delivery/v6206/analyze_baseline.txt
+A	delivery/v6206/analyze_context_sites_before_fix.txt
 A	delivery/v6206/analyze_lints_baseline.txt
 A	delivery/v6206/backend_check.txt
-A	delivery/v6206/backend_rules_emulator.txt
+A	delivery/v6206/backend_rules_emulator_after_fix_run1.txt
+A	delivery/v6206/backend_rules_emulator_flaky_run.txt
+A	delivery/v6206/backend_rules_emulator_pass.txt
 A	delivery/v6206/backend_tests.txt
 A	delivery/v6206/build_apk_debug.txt
 A	delivery/v6206/build_apk_release.txt
 A	delivery/v6206/build_apk_split.txt
 A	delivery/v6206/build_web.txt
-A	delivery/v6206/ctx.txt
 A	delivery/v6206/flutter_test_baseline.txt
 A	delivery/v6206/flutter_test_final.txt
 A	delivery/v6206/flutter_test_run2.txt
+A	delivery/v6206/functional_sweep/log.txt
+A	delivery/v6206/functional_sweep/results.json
+A	delivery/v6206/functional_sweep/sheet_01.jpg
+A	delivery/v6206/functional_sweep/sheet_02.jpg
+A	delivery/v6206/functional_sweep/sheet_03.jpg
+A	delivery/v6206/functional_sweep/sheet_04.jpg
+A	delivery/v6206/functional_sweep/sheet_05.jpg
+A	delivery/v6206/functional_sweep/sheet_06.jpg
+A	delivery/v6206/functional_sweep/sheet_07.jpg
+A	delivery/v6206/functional_sweep/sheet_08.jpg
+A	delivery/v6206/functional_sweep/sheet_09.jpg
 A	delivery/v6206/screenshots/desktop.png
 A	delivery/v6206/screenshots/home.png
 A	delivery/v6206/screenshots/phone.png
 A	docs/DEDUPLICATION_V6206_AR.md
 D	docs/ENTERPRISE_MASTER_2026_11_15/REFERENCE_ORIGINAL_ENCYCLOPEDIA_2026_11_14_AR.txt
 A	docs/V6_206_ENGINEERING_REPORT_AR.md
+A	docs/V6_206_FUNCTIONAL_SWEEP_AR.md
 R100	ACADEMY_INTERNAL_ASSESSMENT_GUIDE_AR.md	docs/guides/ACADEMY_INTERNAL_ASSESSMENT_GUIDE_AR.md
 R100	ACADEMY_VERIFIED_EVIDENCE_GUIDE_AR.md	docs/guides/ACADEMY_VERIFIED_EVIDENCE_GUIDE_AR.md
 R100	README_ATTENDANCE_INSIGHTS_AR.md	docs/guides/README_ATTENDANCE_INSIGHTS_AR.md
@@ -1301,6 +1316,7 @@ M	lib/features/home/home_layout_editor_screen.dart
 M	lib/features/home/home_module_screen.dart
 M	lib/features/home/home_resume_screen.dart
 M	lib/features/home/home_screen.dart
+A	lib/features/home/home_section_links.dart
 M	lib/features/home/learner_dashboard_screen.dart
 M	lib/features/home/navigation/home_navigation_policy.dart
 M	lib/features/home/performance_indicators_screen.dart
@@ -2053,7 +2069,9 @@ M	test/v6202_table_analysis_test.dart
 M	test/v6203_analyzer_regression_test.dart
 M	test/v6204_enterprise_shell_test.dart
 M	test/v6205_catalog_history_test.dart
+A	test/v6206_cloud_sync_offline_test.dart
 A	test/v6206_daily_goal_regression_test.dart
+A	test/v6206_section_links_test.dart
 M	test/v626_practice_quiz_cloud_test.dart
 M	test/v627_learning_activity_cloud_test.dart
 M	test/v628_course_progress_contract_test.dart
@@ -2067,3 +2085,7 @@ M	test/weak_threshold_and_report_test.dart
 M	test/week_comparison_and_progress_test.dart
 M	test/weekly_plan_report_test.dart
 M	test/widget_test.dart
+A	tool/functional_sweep/README_AR.md
+A	tool/functional_sweep/lib_sweep.cjs
+A	tool/functional_sweep/sections.json
+A	tool/functional_sweep/sweep.cjs

@@ -1,0 +1,56 @@
+const { chromium } = require('playwright');
+const fs = require('fs');
+const { sleep, labels, tap, enableSemantics } = require('./lib_sweep.cjs');
+const OUT = process.argv[2];
+const sections = JSON.parse(fs.readFileSync(__dirname + '/sections.json', 'utf8'));
+const ERR = /تعذر|خطأ|غير صالح|Exception|Error|فشل/;
+const CLOUD = /سجّل الدخول|تسجيل الدخول|يتطلب حساب|تحتاج إلى تفعيل|السحابة غير|غير متاح في الوضع المحلي|خدمة الحسابات|Firebase|المصادقة/;
+(async () => {
+  const browser = await chromium.launch();
+  const results = [];
+  let page, consoleErrors = [];
+  async function fresh() {
+    if (page) await page.close();
+    page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+    page.on('pageerror', e => consoleErrors.push('PAGEERROR ' + e.message.slice(0, 200)));
+    page.on('console', m => { const t = m.text(); if (m.type() === 'error' || /Exception|Another exception|Error:/.test(t)) consoleErrors.push(m.type() + ' ' + t.slice(0, 200)); });
+    await page.goto('http://localhost:8765/', { waitUntil: 'load' });
+    await sleep(6000); await enableSemantics(page);
+    await tap(page, 'متابعة محلية دون حساب'); await sleep(4000);
+  }
+  await fresh();
+  for (const s of sections) {
+    for (const c of s.children) {
+      consoleErrors = [];
+      const rec = { section: s.section, child: c.title, opened: false };
+      try {
+        if (!(await tap(page, 'البحث الشامل في الأقسام والأنظمة'))) { await fresh(); await tap(page, 'البحث الشامل في الأقسام والأنظمة'); }
+        await sleep(900);
+        await page.keyboard.type(c.title, { delay: 10 }); await sleep(900);
+        const t0 = Date.now();
+        rec.opened = await tap(page, `${c.title}\n${s.section}`);
+        if (!rec.opened) rec.opened = await tap(page, c.title, { exact: false, last: true });
+        await sleep(2500);
+        rec.ms = Date.now() - t0;
+        const L = await labels(page);
+        rec.labelCount = L.length;
+        rec.errorTexts = [...new Set(L.filter(x => ERR.test(x)).map(x => x.slice(0, 120)))].slice(0, 5);
+        rec.cloudTexts = [...new Set(L.filter(x => CLOUD.test(x)).map(x => x.slice(0, 120)))].slice(0, 3);
+        rec.sample = L.slice(0, 40).filter(x => x.length > 3).slice(0, 8).map(x => x.slice(0, 60));
+        rec.consoleErrors = [...new Set(consoleErrors)].slice(0, 5);
+        await page.screenshot({ path: `${OUT}/${s.id}_${c.id || c.title}.jpg`, type: 'jpeg', quality: 55 });
+        // Return to the shell: close dialogs / pop routes until the global search is reachable again.
+        for (let i = 0; i < 4; i++) {
+          const L2 = await labels(page);
+          if (L2.includes('البحث الشامل في الأقسام والأنظمة') && !L2.includes('مربع حوار')) break;
+          if (!(await tap(page, 'رجوع')) && !(await tap(page, 'إغلاق')) && !(await tap(page, 'Back'))) await page.keyboard.press('Escape');
+          await sleep(900);
+        }
+      } catch (e) { rec.exception = String(e).slice(0, 200); await fresh(); }
+      results.push(rec);
+      console.log(JSON.stringify({ c: rec.child, s: rec.section, opened: rec.opened, ms: rec.ms, n: rec.labelCount, err: rec.errorTexts?.length, cloud: rec.cloudTexts?.length, con: rec.consoleErrors?.length }));
+      fs.writeFileSync(`${OUT}/results.json`, JSON.stringify(results, null, 1));
+    }
+  }
+  await browser.close();
+})();

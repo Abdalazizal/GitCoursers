@@ -11,11 +11,12 @@
 |---|---|
 | `flutter analyze` (مع قواعد `flutter_lints` القياسية) | **لا توجد مشكلات** |
 | `dart format --set-exit-if-changed lib test integration_test` | **ناجح** |
-| `flutter test` (653 ملفًا) | **2618 ناجحًا، صفر فاشل** |
+| `flutter test` | **2624 ناجحًا، صفر فاشل** |
 | اختبارات الخادم `node --test backend/test/*.test.cjs` | **2624 ناجحًا، صفر فاشل** |
 | قواعد Firestore وStorage على المحاكي (`npm run test:rules`) | **45/45** (مع اختبار تزامن متقطع موثق) |
 | `flutter build web --release` | **ناجح** |
 | `flutter build apk --debug` / `--release` / `--split-per-abi` | **ناجح** |
+| تفقّد الأنظمة الـ134 في المتصفح | **134/134 تُفتح، صفر أخطاء**؛ 89 بشاشة مخصصة و45 بالقالب العام ([التفاصيل](docs/V6_206_FUNCTIONAL_SWEEP_AR.md)) |
 
 السجلات الكاملة في `delivery/v6206/`.
 
