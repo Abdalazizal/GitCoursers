@@ -1481,8 +1481,9 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                           Icon(Icons.travel_explore_rounded,
                                               color: scheme.primary),
                                           const SizedBox(width: 9),
-                                          const Text(
-                                              'البحث في المواعيد والملاحظات')
+                                          const Expanded(
+                                              child: Text(
+                                                  'البحث في المواعيد والملاحظات'))
                                         ]),
                                         const SizedBox(height: 9),
                                         TextField(

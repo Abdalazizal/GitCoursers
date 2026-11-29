@@ -379,7 +379,12 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                         'حساب نسبة إنجاز جميع الطلاب المسجلين المعتمدين')),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                  initialValue: _dataset,
+                  isExpanded: true,
+                  // Admin-only datasets appear once the role is known; until
+                  // then a non-listed value would crash the field.
+                  key: ValueKey('dataset_${_isAdmin}_$_dataset'),
+                  initialValue:
+                      _isAdmin || _dataset == 'workload' ? _dataset : null,
                   decoration: const InputDecoration(labelText: 'نوع التحليل'),
                   items: [
                     if (_isAdmin)
@@ -411,6 +416,7 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                         }),
               if (_units.isNotEmpty)
                 DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _unit,
                     decoration: const InputDecoration(labelText: 'الوحدة'),
                     items: [
@@ -436,6 +442,7 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                         labelText: 'معرّف الشعبة المعتمدة')),
               if (!_isWorkload)
                 DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _status,
                     decoration: const InputDecoration(labelText: 'حالة الدليل'),
                     items: [
@@ -462,6 +469,7 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                     decoration: const InputDecoration(
                         labelText: 'معرّف الدرس (اختياري)')),
                 DropdownButtonFormField<String>(
+                    isExpanded: true,
                     initialValue: _freshness,
                     decoration: const InputDecoration(
                         labelText: 'صلاحية إثبات الإنجاز'),

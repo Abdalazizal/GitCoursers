@@ -181,8 +181,8 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
             ? Center(
                 child: Padding(
                     padding: const EdgeInsets.all(20), child: Text(error!)))
-            : Column(children: [
-                Padding(
+            : HorizonReorderableListView.builder(
+                header: Padding(
                     padding: const EdgeInsets.all(16),
                     child: ReferenceHeroDeck(
                       title: 'استوديو تصميم الحقول',
@@ -209,104 +209,100 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
                             icon: Icons.check_circle_outline),
                       ],
                     )),
-                Expanded(
-                    child: HorizonReorderableListView.builder(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
-                  buildDefaultDragHandles: false,
-                  itemCount: fields.length,
-                  onReorder: (oldIndex, newIndex) => setState(() {
-                    if (newIndex > oldIndex) newIndex--;
-                    fields.insert(newIndex, fields.removeAt(oldIndex));
-                  }),
-                  itemBuilder: (context, index) {
-                    final entry = fields[index];
-                    return HorizonPanel(
-                        padding: EdgeInsets.zero,
-                        key: ValueKey(entry['key']),
-                        child: Column(children: [
-                          HorizonListRow(
-                              leading: ReorderableDragStartListener(
-                                  index: index,
-                                  child:
-                                      const Icon(Icons.drag_indicator_rounded)),
-                              title: Text(entry['label']?.toString() ??
-                                  entry['key'].toString()),
-                              subtitle:
-                                  Text('${entry['key']}  ·  ${entry['type']}'),
-                              trailing: IconButton(
-                                  tooltip: 'تغيير الاسم الظاهر',
-                                  onPressed: () => _rename(entry),
-                                  icon: const Icon(Icons.edit_outlined))),
-                          Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 14),
-                              child: Row(children: [
-                                Expanded(
-                                    child: SwitchListTile.adaptive(
-                                        contentPadding: EdgeInsets.zero,
-                                        title: const Text('إظهار'),
-                                        value: entry['visible'] != false,
-                                        onChanged: (value) => setState(() {
-                                              entry['visible'] = value;
-                                              if (!value) {
-                                                entry['required'] = false;
-                                              }
-                                            }))),
-                                const SizedBox(width: 16),
-                                Expanded(
-                                    child: SwitchListTile.adaptive(
-                                        contentPadding: EdgeInsets.zero,
-                                        title: const Text('مطلوب'),
-                                        value: entry['required'] == true,
-                                        onChanged: entry['visible'] == false
-                                            ? null
-                                            : (value) => setState(() =>
-                                                entry['required'] = value))),
-                              ])),
-                          Padding(
-                              padding: const EdgeInsetsDirectional.fromSTEB(
-                                  14, 0, 14, 12),
-                              child: Wrap(
-                                  alignment: WrapAlignment.start,
-                                  spacing: 8,
-                                  crossAxisAlignment: WrapCrossAlignment.center,
-                                  children: [
-                                    OutlinedButton.icon(
-                                        onPressed: () => _color(entry),
-                                        icon: const Icon(
-                                            Icons.color_lens_outlined),
-                                        label: Text(entry['fillColor']
-                                                    ?.toString()
-                                                    .isEmpty ==
-                                                true
-                                            ? 'خلفية افتراضية'
-                                            : '#${entry['fillColor']}')),
-                                    SizedBox(
-                                        width: 178,
-                                        child: AcademySelectField<int>(
-                                            label: 'استدارة الزوايا',
-                                            icon: Icons.rounded_corner,
-                                            value:
-                                                entry['cornerRadius'] as int? ??
-                                                    12,
-                                            options: {
-                                              for (final value in const [
-                                                8,
-                                                12,
-                                                16,
-                                                20,
-                                                24,
-                                                32
-                                              ])
-                                                value: '$value بكسل'
-                                            },
-                                            onChanged: (value) => setState(() =>
-                                                entry['cornerRadius'] =
-                                                    value ?? 12))),
-                                  ])),
-                        ]));
-                  },
-                )),
-              ]),
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
+                buildDefaultDragHandles: false,
+                itemCount: fields.length,
+                onReorder: (oldIndex, newIndex) => setState(() {
+                  if (newIndex > oldIndex) newIndex--;
+                  fields.insert(newIndex, fields.removeAt(oldIndex));
+                }),
+                itemBuilder: (context, index) {
+                  final entry = fields[index];
+                  return HorizonPanel(
+                      padding: EdgeInsets.zero,
+                      key: ValueKey(entry['key']),
+                      child: Column(children: [
+                        HorizonListRow(
+                            leading: ReorderableDragStartListener(
+                                index: index,
+                                child:
+                                    const Icon(Icons.drag_indicator_rounded)),
+                            title: Text(entry['label']?.toString() ??
+                                entry['key'].toString()),
+                            subtitle:
+                                Text('${entry['key']}  ·  ${entry['type']}'),
+                            trailing: IconButton(
+                                tooltip: 'تغيير الاسم الظاهر',
+                                onPressed: () => _rename(entry),
+                                icon: const Icon(Icons.edit_outlined))),
+                        Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            child: Row(children: [
+                              Expanded(
+                                  child: SwitchListTile.adaptive(
+                                      contentPadding: EdgeInsets.zero,
+                                      title: const Text('إظهار'),
+                                      value: entry['visible'] != false,
+                                      onChanged: (value) => setState(() {
+                                            entry['visible'] = value;
+                                            if (!value) {
+                                              entry['required'] = false;
+                                            }
+                                          }))),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                  child: SwitchListTile.adaptive(
+                                      contentPadding: EdgeInsets.zero,
+                                      title: const Text('مطلوب'),
+                                      value: entry['required'] == true,
+                                      onChanged: entry['visible'] == false
+                                          ? null
+                                          : (value) => setState(() =>
+                                              entry['required'] = value))),
+                            ])),
+                        Padding(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
+                                14, 0, 14, 12),
+                            child: Wrap(
+                                alignment: WrapAlignment.start,
+                                spacing: 8,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  OutlinedButton.icon(
+                                      onPressed: () => _color(entry),
+                                      icon:
+                                          const Icon(Icons.color_lens_outlined),
+                                      label: Text(entry['fillColor']
+                                                  ?.toString()
+                                                  .isEmpty ==
+                                              true
+                                          ? 'خلفية افتراضية'
+                                          : '#${entry['fillColor']}')),
+                                  SizedBox(
+                                      width: 178,
+                                      child: AcademySelectField<int>(
+                                          label: 'استدارة الزوايا',
+                                          icon: Icons.rounded_corner,
+                                          value:
+                                              entry['cornerRadius'] as int? ??
+                                                  12,
+                                          options: {
+                                            for (final value in const [
+                                              8,
+                                              12,
+                                              16,
+                                              20,
+                                              24,
+                                              32
+                                            ])
+                                              value: '$value بكسل'
+                                          },
+                                          onChanged: (value) => setState(() =>
+                                              entry['cornerRadius'] =
+                                                  value ?? 12))),
+                                ])),
+                      ]));
+                },
+              ),
       );
 }

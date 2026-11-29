@@ -1532,9 +1532,15 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(icon),
             const SizedBox(width: 10),
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title),
-              Text(value, style: Theme.of(context).textTheme.titleLarge)
-            ])
+            Flexible(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                  Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
+                  Text(value,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleLarge)
+                ]))
           ])));
 }

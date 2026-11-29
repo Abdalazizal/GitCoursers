@@ -1253,23 +1253,6 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
       bottomNavigationBar: selecting ? _bulkBar(visible) : null,
       body: Column(children: [
         if (busy) const LinearProgressIndicator(minHeight: 2),
-        if (viewError != null)
-          MaterialBanner(
-              content: Text(viewError!),
-              leading: const Icon(Icons.palette_outlined),
-              actions: [
-                TextButton(
-                    onPressed: () => setState(_readView),
-                    child: const Text('إعادة تحميل التخطيط')),
-              ]),
-        if (loadError != null)
-          MaterialBanner(
-              content: Text(loadError!),
-              leading: const Icon(Icons.warning_amber_rounded),
-              actions: [
-                TextButton(
-                    onPressed: _reload, child: const Text('إعادة المحاولة')),
-              ]),
         ConstrainedBox(
             constraints: BoxConstraints(
                 maxHeight: MediaQuery.sizeOf(context).height * .50),
@@ -1277,6 +1260,28 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
                 child: Padding(
                     padding: const EdgeInsets.all(12),
                     child: Column(children: [
+                      // Inside the scrollable panel: long messages on a
+                      // narrow phone scroll instead of overflowing the page.
+                      if (viewError != null)
+                        MaterialBanner(
+                            forceActionsBelow: true,
+                            content: Text(viewError!),
+                            leading: const Icon(Icons.palette_outlined),
+                            actions: [
+                              TextButton(
+                                  onPressed: () => setState(_readView),
+                                  child: const Text('إعادة تحميل التخطيط')),
+                            ]),
+                      if (loadError != null)
+                        MaterialBanner(
+                            forceActionsBelow: true,
+                            content: Text(loadError!),
+                            leading: const Icon(Icons.warning_amber_rounded),
+                            actions: [
+                              TextButton(
+                                  onPressed: _reload,
+                                  child: const Text('إعادة المحاولة')),
+                            ]),
                       if (widget.sectionId == 'section_06' &&
                           widget.childId == 'section_06_item_03')
                         ListTile(

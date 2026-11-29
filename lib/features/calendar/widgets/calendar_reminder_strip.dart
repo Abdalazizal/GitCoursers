@@ -32,18 +32,28 @@ class CalendarReminderStrip extends StatelessWidget {
         child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(children: [
-          Icon(Icons.notifications_active_outlined, color: color),
-          const SizedBox(width: 8),
-          Expanded(
-              child: Text('تذكيرات التقويم',
-                  style: theme.textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w800))),
-          TextButton.icon(
-              onPressed: onShowAll,
-              icon: const Icon(Icons.open_in_new_rounded, size: 17),
-              label: const Text('مركز التنبيهات')),
-        ]),
+        // Wraps on narrow phones / large text instead of overflowing.
+        Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(Icons.notifications_active_outlined, color: color),
+                const SizedBox(width: 8),
+                Flexible(
+                    child: Text('تذكيرات التقويم',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w800))),
+              ]),
+              TextButton.icon(
+                  onPressed: onShowAll,
+                  icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                  label: const Text('مركز التنبيهات')),
+            ]),
         const SizedBox(height: 5),
         Text(
             'التذكيرات خلال $horizonDays يومًا · ${reminders.length} تنبيه مجدول للعرض (بحد أقصى 40)',

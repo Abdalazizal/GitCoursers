@@ -623,6 +623,7 @@ class _PerformanceIndicatorsScreenState
                       SizedBox(
                           width: 120,
                           child: DropdownButtonFormField<int>(
+                            isExpanded: true,
                             initialValue: days,
                             decoration:
                                 const InputDecoration(labelText: 'الأيام'),
@@ -640,6 +641,7 @@ class _PerformanceIndicatorsScreenState
                       SizedBox(
                           width: 120,
                           child: DropdownButtonFormField<int>(
+                            isExpanded: true,
                             initialValue: hours,
                             decoration:
                                 const InputDecoration(labelText: 'الساعات'),
@@ -657,6 +659,7 @@ class _PerformanceIndicatorsScreenState
                       SizedBox(
                           width: 120,
                           child: DropdownButtonFormField<int>(
+                            isExpanded: true,
                             initialValue: minutes,
                             decoration:
                                 const InputDecoration(labelText: 'الدقائق'),

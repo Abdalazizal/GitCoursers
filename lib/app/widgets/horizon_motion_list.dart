@@ -251,7 +251,8 @@ class HorizonReorderableListView extends StatelessWidget {
       required this.onReorder,
       this.padding,
       this.physics,
-      this.buildDefaultDragHandles = true});
+      this.buildDefaultDragHandles = true,
+      this.header});
   final int itemCount;
   final IndexedWidgetBuilder itemBuilder;
   final ReorderCallback onReorder;
@@ -259,9 +260,14 @@ class HorizonReorderableListView extends StatelessWidget {
   final ScrollPhysics? physics;
   final bool buildDefaultDragHandles;
 
+  /// Non-reorderable content scrolled with the list (e.g. a summary card),
+  /// so it never pushes the list off a short phone screen.
+  final Widget? header;
+
   @override
   Widget build(BuildContext context) => ReorderableListView.builder(
       buildDefaultDragHandles: buildDefaultDragHandles,
+      header: header,
       padding: padding?.resolve(Directionality.of(context)),
       physics: physics,
       itemCount: itemCount,
