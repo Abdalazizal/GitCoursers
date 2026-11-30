@@ -278,14 +278,14 @@
  {
   "axis": 20,
   "title": "استوديو المعرفة والمحررات",
-  "ui": 85,
+  "ui": 86,
   "backend": 24,
   "tests": 63,
   "ui_sample": [
+   "component_studio.dart",
    "academy_domain_schema_editor.dart",
    "studio_section_prefs.dart",
-   "studio_cloud_metrics.dart",
-   "studio_encrypted_design_backup.dart"
+   "studio_cloud_metrics.dart"
   ],
   "backend_sample": [
    "academy_exam_studio.cjs",

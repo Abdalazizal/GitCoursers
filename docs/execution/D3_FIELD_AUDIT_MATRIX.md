@@ -4,14 +4,14 @@
 
 | المؤشر | العدد |
 |---|---:|
-| حقول نص (TextField/TextFormField) | 670 |
-| منها مقيّدة الطول أو للقراءة فقط | 670 |
+| حقول نص (TextField/TextFormField) | 671 |
+| منها مقيّدة الطول أو للقراءة فقط | 671 |
 | حقول بنوع لوحة مفاتيح محدد (رقمي، بريد، رابط…) | 100 |
 | حقول اختيار موحّدة `AcademySelectField` (بحث تلقائي فوق 18 خيارًا، حماية القيمة المحذوفة) | 120 |
 | قوائم `DropdownButtonFormField` (كلها `isExpanded` لمنع الفيضان) | 2 |
 | قوائم `DropdownButton` خام (داخل صفوف أدوات) | 1 |
 | منتقيات تاريخ ووقت | 27 |
-| مفاتيح واختيارات (Switch/Checkbox/Segmented/Chip) | 392 |
+| مفاتيح واختيارات (Switch/Checkbox/Segmented/Chip) | 396 |
 | قواعد تحقق `validator` | 12 |
 | نماذج `Form` | 3 |
 
@@ -75,7 +75,7 @@
 | features/assessments/objective_quiz_screen.dart | 4 | 4 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
 | features/community/private_messages_screen.dart | 4 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | features/knowledge/widgets/document_table_batch_dialog.dart | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 6 | 0 |
-| app/appearance.dart | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 12 | 0 |
+| app/appearance.dart | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
 | features/academy/academy_competencies_screen.dart | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 | features/academy/academy_competency_evidence_screen.dart | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | features/academy/academy_imported_corrections_screen.dart | 3 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -127,6 +127,7 @@
 | features/knowledge/widgets/template_sample_preview_dialog.dart | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | features/workspace/workspace_backup_password_dialog.dart | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | app/widgets/academy_search_select_dialog.dart | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| app/widgets/component_studio.dart | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
 | app/widgets/horizon_color_picker.dart | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | app/widgets/institution_visual_control_preview.dart | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | features/academy/academy_calendar_connect_screen.dart | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

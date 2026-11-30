@@ -1043,10 +1043,13 @@ class Appearance extends ChangeNotifier {
                       : components.buttonBorder(radius)))),
       listTileTheme: ListTileThemeData(
           // Title/subtitle hierarchy shared by every list row.
-          titleTextStyle: typography.titleSmall
-              ?.copyWith(fontWeight: FontWeight.w600, color: foreground),
-          subtitleTextStyle:
-              typography.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          // Sizes are explicit: the theme's base text styles carry no size
+          // (Material adds it per script later), so a style without one would
+          // fall back to 14.
+          titleTextStyle: typography.titleSmall?.copyWith(
+              fontSize: 16, fontWeight: FontWeight.w600, color: foreground),
+          subtitleTextStyle: typography.bodySmall
+              ?.copyWith(fontSize: 14, color: scheme.onSurfaceVariant),
           iconColor: scheme.primary,
           selectedColor: scheme.secondary,
           selectedTileColor: scheme.primary.withValues(alpha: .13),
@@ -1168,6 +1171,7 @@ class Appearance extends ChangeNotifier {
           elevation: 0,
           // One title weight and size for every top bar (V6.207 phase 6).
           titleTextStyle: typography.titleLarge?.copyWith(
+              fontSize: 22,
               fontWeight: FontWeight.w700,
               color: headerTextColor == null
                   ? contrastOn(headerColor == null ? bg : Color(headerColor!))
@@ -1276,8 +1280,8 @@ class Appearance extends ChangeNotifier {
       dialogTheme: DialogThemeData(
           backgroundColor: surfaceColor,
           surfaceTintColor: Colors.transparent,
-          titleTextStyle: typography.titleLarge
-              ?.copyWith(fontWeight: FontWeight.w700, color: heading),
+          titleTextStyle: typography.titleLarge?.copyWith(
+              fontSize: 22, fontWeight: FontWeight.w700, color: heading),
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radius + 6))),
       datePickerTheme: DatePickerThemeData(

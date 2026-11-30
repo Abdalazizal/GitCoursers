@@ -56,6 +56,12 @@ void main() {
     var t = a.theme(Brightness.light);
     expect(t.textTheme.bodyMedium?.fontFamily, Appearance.fontFamily);
     expect(t.filledButtonTheme.style?.minimumSize?.resolve({})?.height, 48);
+    // Titles keep Material's sizes (the base text styles carry none, so the
+    // theme must state them, or titles fall back to 14).
+    expect(t.appBarTheme.titleTextStyle?.fontSize, 22);
+    expect(t.dialogTheme.titleTextStyle?.fontSize, 22);
+    expect(t.listTileTheme.titleTextStyle?.fontSize, 16);
+    expect(t.listTileTheme.subtitleTextStyle?.fontSize, 14);
 
     await tester.runAsync(() => a.updateComponents(const ComponentStyle(
         buttonShape: ButtonShape.pill,

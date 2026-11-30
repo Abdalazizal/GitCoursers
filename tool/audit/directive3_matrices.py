@@ -142,10 +142,12 @@ def button_metrics(src):
 review = {r['file']: r['findings'] for r in json.load(open(os.path.join(OUT, 'screen_review.json'), encoding='utf-8'))}
 
 # ------------------------------------------------------------ screen matrix --
+# Named like screens but panels inside a screen (see gen_screen_smoke.SKIP).
+NOT_SCREENS = {'ComponentStudio'}
 screens = []
 for f in UI:
     for m in SCREEN_RE.finditer(SRC[f]):
-        if not m.group(1).startswith('_'):
+        if not m.group(1).startswith('_') and m.group(1) not in NOT_SCREENS:
             screens.append((m.group(1), f))
 screens.sort(key=lambda x: (x[1], x[0]))
 srows = []

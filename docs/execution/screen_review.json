@@ -16,6 +16,10 @@
   "findings": []
  },
  {
+  "file": "lib/app/component_style.dart",
+  "findings": []
+ },
+ {
   "file": "lib/app/design_tokens.dart",
   "findings": []
  },
@@ -121,6 +125,10 @@
  },
  {
   "file": "lib/app/widgets/cloud_required.dart",
+  "findings": []
+ },
+ {
+  "file": "lib/app/widgets/component_studio.dart",
   "findings": []
  },
  {

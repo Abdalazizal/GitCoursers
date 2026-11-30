@@ -44,8 +44,8 @@ FIELD_VALUES = {
     ('AcademyProgramWeekScreen', 'onRequest'): '(a, v) async => <String, dynamic>{}',
     ('AcademyLessonEditorScreen', 'send'): '(a, v) async => <String, dynamic>{}',
 }
-# Screens needing a hand-written value or skipped with a reason.
-SKIP = {}
+# Classes whose names end like screens but are panels inside a screen.
+SKIP = {'ComponentStudio'}  # a tab inside AppearanceScreen (tested on its own)
 
 
 def screens():

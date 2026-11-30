@@ -1,8 +1,8 @@
 # مصفوفة اكتمال الشاشات
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `8779ad8`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `8b3a3ff`. أعد تشغيله بعد أي تعديل.
 
-- الشاشات المكتشفة: **203**.
-- عليها اختبار آلي يذكرها بالاسم: **194**.
+- الشاشات المكتشفة: **204**.
+- عليها اختبار آلي يذكرها بالاسم: **195**.
 - غير مرتبطة بأي مسار: **0**.
 
 «مختبرة» تعني أن اسم الشاشة مذكور في اختبار آلي واحد على الأقل، ولا تعني تغطية كل أزرارها.
@@ -10,7 +10,8 @@
 
 | الشاشة | الملف | الأسطر | البيانات | عدد من يفتحها | اختبار | الحالة |
 |---|---|---|---|---|---|---|
-| AppearanceScreen | app/appearance.dart | 2435 | محلي | 3 | نعم | مختبرة |
+| AppearanceScreen | app/appearance.dart | 2496 | محلي | 4 | نعم | مختبرة |
+| ComponentStudio | app/widgets/component_studio.dart | 154 | — | 1 | نعم | مختبرة |
 | PerformanceDiagnosticsScreen | app/widgets/performance_diagnostics_screen.dart | 235 | — | 2 | نعم | مختبرة |
 | AcademyAttendanceInsightsScreen | features/academy/academy_attendance_insights_screen.dart | 332 | سحابي | 2 | نعم | مختبرة |
 | AcademyAttendanceScreen | features/academy/academy_attendance_screen.dart | 492 | سحابي | 3 | نعم | مختبرة |
@@ -201,7 +202,7 @@
 | ProjectTrackerScreen | features/projects/project_tracker_screen.dart | 1497 | محلي | 3 | نعم | مختبرة |
 | AppLockScreen | features/security/app_lock_screen.dart | 165 | محلي | 3 | نعم | مختبرة |
 | AppInfoScreen | features/settings/app_info_screen.dart | 158 | محلي | 3 | نعم | مختبرة |
-| PreferencesHubScreen | features/settings/preferences_hub_screen.dart | 95 | محلي | 2 | نعم | مختبرة |
+| PreferencesHubScreen | features/settings/preferences_hub_screen.dart | 101 | محلي | 2 | نعم | مختبرة |
 | AssessmentInsightsScreen | features/workspace/assessment_insights_screen.dart | 561 | محلي | 5 | نعم | مختبرة |
 | AssessmentScreen | features/workspace/assessment_screen.dart | 322 | محلي | 2 | نعم | مختبرة |
 | BookPublishingStudio | features/workspace/book_publishing_studio.dart | 381 | محلي | 3 | نعم | مختبرة |

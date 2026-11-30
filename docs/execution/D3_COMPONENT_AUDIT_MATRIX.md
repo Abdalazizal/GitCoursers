@@ -2,7 +2,7 @@
 
 > مولَّدة من `lib/app/widgets`. «ملفات تستخدمه» عدد ملفات `lib` التي تذكر أحد أصناف المكوّن؛ «مختبر» وجود اسمه في `test/`.
 
-- المكونات المشتركة: **33** ملفًا، منها **24** مذكورة في الاختبارات.
+- المكونات المشتركة: **34** ملفًا، منها **25** مذكورة في الاختبارات.
 - مكونات غير مستخدمة خارج ملفها: **0**.
 
 | الملف | الأصناف/الدوال | ملفات تستخدمه | مختبر |
@@ -18,6 +18,7 @@
 | academy_select_field.dart | AcademySelectField | 38 | نعم |
 | academy_ui_kit.dart | AcademySectionHeader، AcademyTableViewport، AcademyStatusBadge | 3 | نعم |
 | cloud_required.dart | CloudRequired، InstitutionScoped | 79 | نعم |
+| component_studio.dart | ComponentStudio | 1 | نعم |
 | dashboard_visual_scope.dart | DashboardVisualOptions، DashboardVisualPrefs، DashboardVisualScope | 10 | نعم |
 | discard_changes_guard.dart | DiscardChangesGuard | 55 | نعم |
 | friendly_error_widget.dart | FriendlyErrorWidget | 1 | نعم |
@@ -27,7 +28,7 @@
 | horizon_motion_list.dart | MotionScope، HorizonPageTransitionsBuilder، HorizonGridView، HorizonStaggerIn… | 57 | نعم |
 | horizon_motion_surface.dart | HorizonMotionSurface | 3 | نعم |
 | horizon_mountain_art.dart | HorizonMountainPainter | 5 | — |
-| horizon_surfaces.dart | HorizonHero، HorizonPanel، HorizonSectionHeader، HorizonStatTile… | 139 | نعم |
+| horizon_surfaces.dart | HorizonIconBadge، HorizonHero، HorizonPanel، HorizonSectionHeader… | 140 | نعم |
 | institution_visual_control_preview.dart | InstitutionVisualControlPreview | 1 | — |
 | institution_visual_merge_dialog.dart | InstitutionVisualMergeDialog | 2 | نعم |
 | institution_visual_options_card.dart | InstitutionVisualOptionsCard | 1 | — |

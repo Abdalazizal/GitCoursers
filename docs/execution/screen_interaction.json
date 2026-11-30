@@ -265,7 +265,7 @@
   "errors": []
  },
  "AssistantHubScreen": {
-  "presses": 1,
+  "presses": 2,
   "status": "ok",
   "errors": []
  },
@@ -595,7 +595,7 @@
   "errors": []
  },
  "FoundationRecoveryOperationsScreen": {
-  "presses": 3,
+  "presses": 5,
   "status": "ok",
   "errors": []
  },
@@ -835,7 +835,7 @@
   "errors": []
  },
  "LabWorkspaceScreen": {
-  "presses": 6,
+  "presses": 5,
   "status": "ok",
   "errors": []
  },
@@ -865,7 +865,7 @@
   "errors": []
  },
  "LearningGraphScreen": {
-  "presses": 3,
+  "presses": 2,
   "status": "ok",
   "errors": []
  },
@@ -945,7 +945,7 @@
   "errors": []
  },
  "StudyPlannerScreen": {
-  "presses": 9,
+  "presses": 10,
   "status": "ok",
   "errors": []
  },

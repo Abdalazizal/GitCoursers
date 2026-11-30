@@ -4,11 +4,11 @@
 
 | المؤشر | العدد |
 |---|---:|
-| أزرار أساسية FilledButton | 822 |
-| أزرار ثانوية OutlinedButton | 840 |
-| أزرار نصية TextButton | 863 |
-| أزرار أيقونة | 474 |
-| منها بوصف (tooltip) يقرؤه قارئ الشاشة | 474 |
+| أزرار أساسية FilledButton | 823 |
+| أزرار ثانوية OutlinedButton | 842 |
+| أزرار نصية TextButton | 864 |
+| أزرار أيقونة | 475 |
+| منها بوصف (tooltip) يقرؤه قارئ الشاشة | 475 |
 | قوائم إجراءات (Popup/Menu) | 55 |
 | أزرار تتعطل أثناء التنفيذ (`busy ? null`) | 733 |
 | حوارات ونوافذ سفلية | 538 |
@@ -158,6 +158,7 @@
 | features/knowledge/widgets/template_field_rules_dialog.dart | 1 | 1 | 3 | 2/2 | 0 | 0 | 0/2 | 0 |
 | features/knowledge/widgets/template_fill_dialog.dart | 1 | 1 | 3 | 2/2 | 0 | 0 | 0/1 | 0 |
 | features/knowledge/widgets/template_pack_import_dialog.dart | 1 | 0 | 4 | 0/0 | 0 | 0 | 0/0 | 0 |
+| app/widgets/component_studio.dart | 1 | 2 | 1 | 1/1 | 0 | 0 | 0/0 | 0 |
 | app/widgets/institution_visual_portable_card.dart | 1 | 2 | 1 | 0/0 | 0 | 2 | 0/2 | 0 |
 | features/academy/academy_attendance_insights_screen.dart | 2 | 2 | 0 | 1/1 | 0 | 3 | 0/0 | 0 |
 | features/academy/academy_competency_history_screen.dart | 1 | 3 | 0 | 0/0 | 0 | 3 | 0/0 | 0 |

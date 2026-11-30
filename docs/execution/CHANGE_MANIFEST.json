@@ -3,7 +3,7 @@
   "commit": "a56709e",
   "description": "SHCA V6.205 FULL كما استُلم (نقطة الاستعادة)"
  },
- "head": "8779ad8",
+ "head": "8b3a3ff",
  "phases": [
   {
    "name": "الأمر التنفيذي الأول (V6.206)",
@@ -15981,9 +15981,26 @@
     {
      "commit": "8779ad8",
      "subject": "One typeface, corners that follow the user, and every screen's buttons pressed"
+    },
+    {
+     "commit": "0f1b2f7",
+     "subject": "Phase 5 evidence; title matches stay first in the search palette"
+    },
+    {
+     "commit": "7238de7",
+     "subject": "Component studio: full control of every button, card, row, field and badge"
+    },
+    {
+     "commit": "8b3a3ff",
+     "subject": "Intent model learns the component studio and preferences hub phrases"
     }
    ],
    "files": [
+    {
+     "path": "CHANGELOG_AR.md",
+     "status": "modified",
+     "area": "root"
+    },
     {
      "path": "assets/ai/intent_model.json",
      "status": "added",
@@ -16015,8 +16032,263 @@
      "area": "assets"
     },
     {
+     "path": "delivery/v6206/phase5/README_AR.md",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/backend_check_p5.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/backend_test_p5.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/build_apk_p5.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/build_web_p5.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/emulator_rules_p5.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/flutter_test_p5.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/functional_sweep_p5/desktop/results.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/functional_sweep_p5/desktop/sweep_stdout.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/functional_sweep_p5/phone/results.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/functional_sweep_p5/phone/sweep_stdout.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/before_after_01.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/before_after_02.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/changes.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_01.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_02.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_03.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_04.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_05.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_06.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_07.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_08.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_09.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_10.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_11.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase5/visual/phone_sheet_12.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
      "path": "docs/execution/AI_MODEL_REPORT.md",
      "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/CHANGE_MANIFEST.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_ACCESSIBILITY_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_AXES_STATUS.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_BUTTON_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_COMPONENT_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_FIELD_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_NAVIGATION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_SCREEN_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_TECHNOLOGY_EVALUATION.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DATABASE_RELATIONS_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DESIGN_COVERAGE_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/EXECUTION_STATE.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/FINAL_ENGINEERING_REPORT_AR.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/INTEGRATION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/PERFORMANCE_VERIFICATION.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/PERMISSIONS_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SCREEN_COMPLETION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SCREEN_REVIEW.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SYSTEMS_COMPLETION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/TEST_RESULTS.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/audit_data.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/axis_evidence.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_interaction.json",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_review.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_smoke.json",
+     "status": "modified",
      "area": "docs"
     },
     {
@@ -16028,6 +16300,16 @@
      "path": "lib/app/appearance.dart",
      "status": "modified",
      "area": "lib/app/appearance.dart"
+    },
+    {
+     "path": "lib/app/component_style.dart",
+     "status": "added",
+     "area": "lib/app/component_style.dart"
+    },
+    {
+     "path": "lib/app/horizon_theme_extension.dart",
+     "status": "modified",
+     "area": "lib/app/horizon_theme_extension.dart"
     },
     {
      "path": "lib/app/widgets/academy_design_metrics.dart",
@@ -16042,6 +16324,11 @@
     {
      "path": "lib/app/widgets/academy_search_select_dialog.dart",
      "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/component_studio.dart",
+     "status": "added",
      "area": "lib/app/widgets"
     },
     {
@@ -16915,6 +17202,11 @@
      "area": "lib/features/security"
     },
     {
+     "path": "lib/features/settings/preferences_hub_screen.dart",
+     "status": "modified",
+     "area": "lib/features/settings"
+    },
+    {
      "path": "lib/features/workspace/assessment_insights_screen.dart",
      "status": "modified",
      "area": "lib/features/workspace"
@@ -16970,6 +17262,11 @@
      "area": "test"
     },
     {
+     "path": "test/v6207_component_style_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
      "path": "test/v6207_design_scale_test.dart",
      "status": "added",
      "area": "test"
@@ -16977,6 +17274,11 @@
     {
      "path": "test/v6207_intent_model_test.dart",
      "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_preferences_hub_test.dart",
+     "status": "modified",
      "area": "test"
     },
     {
@@ -17038,11 +17340,16 @@
      "path": "tool/audit/gen_screen_smoke.py",
      "status": "modified",
      "area": "tool"
+    },
+    {
+     "path": "tool/audit/generate_matrices.py",
+     "status": "modified",
+     "area": "tool"
     }
    ],
    "summary": {
-    "added": 21,
-    "modified": 190
+    "modified": 219,
+    "added": 51
    }
   }
  ]
