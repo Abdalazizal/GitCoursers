@@ -1,3 +1,5 @@
+import 'widgets/component_studio.dart';
+import 'component_style.dart';
 import 'dart:convert';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -272,6 +274,10 @@ class Appearance extends ChangeNotifier {
   double radius = 18;
   double fontScale = 1;
 
+  /// Button shape and size, card style, density, typeface and icon badges
+  /// for every screen (component studio, V6.207 phase 6).
+  ComponentStyle components = ComponentStyle.defaults;
+
   /// Up to eight complete user-owned color/typography designs, portable via
   /// HomeThemeBackup together with the active palette.
   Map<String, Map<String, dynamic>> savedThemes = {};
@@ -487,6 +493,7 @@ class Appearance extends ChangeNotifier {
           PerformanceProfileDetails.fromStored(data['performanceProfile']);
       radius = (data['radius'] as num?)?.toDouble() ?? 18;
       fontScale = (data['fontScale'] as num?)?.toDouble() ?? 1;
+      components = ComponentStyle.fromJson(data['components']);
       savedThemes = normalizeSavedThemes(data['savedThemes']);
       final active = data['activeDesignName'];
       activeDesignName =
@@ -568,8 +575,15 @@ class Appearance extends ChangeNotifier {
       'headerColor': headerColor,
       'headerTextColor': headerTextColor,
       'savedThemes': savedThemes,
+      'components': components.toJson(),
     };
     await store.writeAppearanceSnapshot(data);
+  }
+
+  /// Changes the component style of the whole app and saves it.
+  Future<void> updateComponents(ComponentStyle next) async {
+    components = next;
+    await _persist();
   }
 
   Future<void> updateInstitutionVisualMode(String mode) async {
@@ -771,6 +785,7 @@ class Appearance extends ChangeNotifier {
 
   Future<void> reset() async {
     // Reset to the snow identity. Existing saved user themes stay untouched.
+    components = ComponentStyle.defaults;
     accent = 0xFF236781;
     background = 0xFFF0F7FC;
     surface = 0xFFFFFFFF;
@@ -824,7 +839,8 @@ class Appearance extends ChangeNotifier {
       institutionVisualMode,
       institutionOptions.palette,
       institutionOptions.spacing,
-      institutionOptions.radius
+      institutionOptions.radius,
+      components
     );
     final cached = _themes[brightness];
     if (cached != null && cached.$1 == signature) return cached.$2;
@@ -872,7 +888,9 @@ class Appearance extends ChangeNotifier {
     final baseText = ThemeData(
             useMaterial3: true,
             brightness: brightness,
-            fontFamily: Appearance.fontFamily)
+            fontFamily: components.typeface == Typeface.plex
+                ? Appearance.fontFamily
+                : null)
         .textTheme;
     final typography =
         baseText.apply(bodyColor: foreground, displayColor: heading).copyWith(
@@ -889,13 +907,14 @@ class Appearance extends ChangeNotifier {
         : Color(buttonColor!);
     return ThemeData(
       useMaterial3: true, brightness: brightness, colorScheme: scheme,
-      fontFamily: Appearance.fontFamily,
+      fontFamily:
+          components.typeface == Typeface.plex ? Appearance.fontFamily : null,
       scaffoldBackgroundColor: bg,
       // V4.33: shared comfortable hit targets, keyboard focus and calm
       // scrolling feedback on desktop, tablet and mobile. Each reads the
       // active color palette rather than a hard-coded page identity.
       materialTapTargetSize: MaterialTapTargetSize.padded,
-      visualDensity: VisualDensity.standard,
+      visualDensity: components.visualDensity,
       focusColor: scheme.primary.withValues(alpha: .15),
       hoverColor: scheme.primary.withValues(alpha: .07),
       splashColor: scheme.secondary.withValues(alpha: .14),
@@ -1018,34 +1037,42 @@ class Appearance extends ChangeNotifier {
                           : scheme.primary),
               overlayColor:
                   WidgetStatePropertyAll(scheme.primary.withValues(alpha: .10)),
-              shape: WidgetStatePropertyAll(RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(radius))))),
+              shape: WidgetStatePropertyAll(
+                  components.buttonShape == ButtonShape.pill
+                      ? const CircleBorder()
+                      : components.buttonBorder(radius)))),
       listTileTheme: ListTileThemeData(
+          // Title/subtitle hierarchy shared by every list row.
+          titleTextStyle: typography.titleSmall
+              ?.copyWith(fontWeight: FontWeight.w600, color: foreground),
+          subtitleTextStyle:
+              typography.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           iconColor: scheme.primary,
           selectedColor: scheme.secondary,
           selectedTileColor: scheme.primary.withValues(alpha: .13),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+          minVerticalPadding: components.listVerticalPadding,
           contentPadding: const EdgeInsetsDirectional.only(start: 14, end: 12)),
       textButtonTheme: TextButtonThemeData(
           style: TextButton.styleFrom(
               foregroundColor: dark ? scheme.secondary : scheme.primary,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(radius)))),
+              minimumSize: Size(48, components.controlHeight),
+              shape: components.buttonBorder(radius))),
       elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
               backgroundColor: surfaceColor,
               foregroundColor: foreground,
               elevation: glass ? performanceProfile.panelElevationCap : 0,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(radius),
+              minimumSize: Size(48, components.controlHeight),
+              padding: components.buttonPadding,
+              shape: components.buttonBorder(radius).copyWith(
                   side: BorderSide(
                       color: scheme.outlineVariant.withValues(alpha: .5))))),
       segmentedButtonTheme: SegmentedButtonThemeData(
           style: ButtonStyle(
               visualDensity: VisualDensity.comfortable,
-              shape: WidgetStatePropertyAll(RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(radius))),
+              shape: WidgetStatePropertyAll(components.buttonBorder(radius)),
               backgroundColor: WidgetStateProperty.resolveWith((states) =>
                   states.contains(WidgetState.selected)
                       ? scheme.primary.withValues(alpha: .22)
@@ -1116,10 +1143,10 @@ class Appearance extends ChangeNotifier {
       outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
               foregroundColor: scheme.onSurface,
-              minimumSize: const Size(48, 48),
+              minimumSize: Size(48, components.controlHeight),
+              padding: components.buttonPadding,
               side: BorderSide(color: scheme.secondary.withValues(alpha: .40)),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(radius)))),
+              shape: components.buttonBorder(radius))),
       bottomSheetTheme: BottomSheetThemeData(
           backgroundColor: surfaceColor,
           shape: const RoundedRectangleBorder(
@@ -1138,21 +1165,38 @@ class Appearance extends ChangeNotifier {
               : Color(headerTextColor!),
           centerTitle: false,
           scrolledUnderElevation: 0,
-          elevation: 0),
+          elevation: 0,
+          // One title weight and size for every top bar (V6.207 phase 6).
+          titleTextStyle: typography.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: headerTextColor == null
+                  ? contrastOn(headerColor == null ? bg : Color(headerColor!))
+                  : Color(headerTextColor!))),
       dividerColor: borderColor == null ? null : Color(borderColor!),
       cardTheme: CardThemeData(
-          elevation: glass ? performanceProfile.panelElevationCap : 0,
-          color: surfaceColor,
+          elevation: components.cardStyle == CardStyle.soft && glass
+              ? performanceProfile.panelElevationCap
+              : 0,
+          color: components.cardStyle == CardStyle.flat
+              ? Color.lerp(surfaceColor, scheme.primary, dark ? .07 : .035)
+              : surfaceColor,
           surfaceTintColor: Colors.transparent,
           shadowColor: scheme.primary.withValues(alpha: .18),
           margin: const EdgeInsets.symmetric(vertical: 6),
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radius),
-              side: BorderSide(
-                  color: borderColor == null
-                      ? scheme.outlineVariant.withValues(alpha: .6)
-                      : Color(borderColor!)))),
+              side: components.cardStyle == CardStyle.flat
+                  ? BorderSide.none
+                  : BorderSide(
+                      width:
+                          components.cardStyle == CardStyle.outlined ? 1.3 : 1,
+                      color: borderColor == null
+                          ? scheme.outlineVariant.withValues(
+                              alpha: components.cardStyle == CardStyle.outlined
+                                  ? 1
+                                  : .6)
+                          : Color(borderColor!)))),
       progressIndicatorTheme: ProgressIndicatorThemeData(
           color: progressColor == null ? scheme.primary : Color(progressColor!),
           linearTrackColor: scheme.primary.withValues(alpha: .14),
@@ -1201,14 +1245,15 @@ class Appearance extends ChangeNotifier {
           selectedColor: scheme.primary.withValues(alpha: .25),
           checkmarkColor: scheme.primary,
           side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .7)),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
+          shape: components.buttonShape == ButtonShape.rounded
+              ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))
+              : components.buttonBorder(radius)),
       inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor:
               Color.lerp(surfaceColor, scheme.primary, dark ? .09 : .035),
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
+          contentPadding: EdgeInsets.symmetric(
+              horizontal: 16, vertical: components.fieldVerticalPadding),
           prefixIconColor: scheme.primary,
           border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(radius),
@@ -1231,6 +1276,8 @@ class Appearance extends ChangeNotifier {
       dialogTheme: DialogThemeData(
           backgroundColor: surfaceColor,
           surfaceTintColor: Colors.transparent,
+          titleTextStyle: typography.titleLarge
+              ?.copyWith(fontWeight: FontWeight.w700, color: heading),
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radius + 6))),
       datePickerTheme: DatePickerThemeData(
@@ -1249,10 +1296,9 @@ class Appearance extends ChangeNotifier {
           style: FilledButton.styleFrom(
               backgroundColor: action,
               foregroundColor: contrastOn(action),
-              minimumSize: const Size(48, 48),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(radius)))),
+              minimumSize: Size(48, components.controlHeight),
+              padding: components.buttonPadding,
+              shape: components.buttonBorder(radius))),
       extensions: [
         InstitutionVisualTheme(institutionVisualMode, radius,
             options: institutionOptions),
@@ -1262,21 +1308,26 @@ class Appearance extends ChangeNotifier {
             heroStart: Color.lerp(bg, Color(seed), dark ? .17 : .48)!,
             heroEnd: Color.lerp(bg, Color(seed), dark ? .38 : .65)!,
             accent: scheme.secondary,
-            cardBorder: scheme.outlineVariant)
+            cardBorder: scheme.outlineVariant,
+            badgeStyle: components.badgeStyle)
       ],
     );
   }
 }
 
 class AppearanceScreen extends StatefulWidget {
-  const AppearanceScreen({super.key, required this.appearance});
+  const AppearanceScreen(
+      {super.key, required this.appearance, this.initialTab = 0});
   final Appearance appearance;
+
+  /// 0 library, 1 colours, 2 navigation and preview, 3 components.
+  final int initialTab;
   @override
   State<AppearanceScreen> createState() => _AppearanceScreenState();
 }
 
 class _AppearanceScreenState extends State<AppearanceScreen> {
-  int _studioTab = 0; // 0 library, 1 color editor, 2 navigation and preview
+  late int _studioTab = widget.initialTab.clamp(0, 3); // see initialTab
 
   final hex = TextEditingController();
   final accentHex = TextEditingController();
@@ -1612,7 +1663,13 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
                             const Icon(Icons.view_sidebar_outlined, size: 18),
                         selected: _studioTab == 2,
                         onSelected: (_) => setState(() => _studioTab = 2)),
+                    ChoiceChip(
+                        label: const Text('المكونات والأزرار'),
+                        avatar: const Icon(Icons.widgets_outlined, size: 18),
+                        selected: _studioTab == 3,
+                        onSelected: (_) => setState(() => _studioTab = 3)),
                   ]),
+                  if (_studioTab == 3) ComponentStudio(appearance: a),
                   const SizedBox(height: 18),
                   if (_studioTab == 2) ...[
                     // Full widget gallery, not a background screenshot: changes in the

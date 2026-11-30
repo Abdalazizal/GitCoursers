@@ -4,7 +4,7 @@
 The test builds every screen whose constructor can be satisfied with test
 values (LocalStore, Appearance, ids, flags, empty collections), renders it in three
 passes (phone with enlarged text, dark tablet, phone with tap-target and
-label guidelines), and records every error Flutter reports
+label guidelines, phone with the largest component studio settings), and records every error Flutter reports
 (layout overflow, exceptions, error widgets). Results go to
 build/screen_smoke.json; the test fails on any accessibility finding and on any error that is not the
 documented "cloud not configured" or "native plugin absent in tests" case.
@@ -101,6 +101,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:smart_horizons_academy/app/appearance.dart';
+import 'package:smart_horizons_academy/app/component_style.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
 {imports}
 
@@ -134,12 +135,15 @@ String classify(String text) {{
 /// One configuration every screen is rendered in.
 class Pass {{
   const Pass(this.id, this.size, this.textScale, this.brightness,
-      {{this.accessibility = false}});
+      {{this.accessibility = false, this.components}});
   final String id;
   final Size size;
   final double textScale;
   final Brightness brightness;
   final bool accessibility;
+
+  /// Component studio settings to apply first (null keeps the defaults).
+  final ComponentStyle? components;
 }}
 
 const passes = [
@@ -147,6 +151,15 @@ const passes = [
   Pass('tablet_dark', Size(1024, 768), 1.0, Brightness.dark),
   Pass('phone_a11y', Size(390, 844), 1.0, Brightness.light,
       accessibility: true),
+  // The largest component settings a user can pick in the component studio.
+  Pass('phone_large_components', Size(360, 740), 1.15, Brightness.light,
+      components: ComponentStyle(
+          buttonShape: ButtonShape.pill,
+          controlSize: ControlSize.large,
+          cardStyle: CardStyle.outlined,
+          density: UiDensity.comfortable,
+          typeface: Typeface.system,
+          badgeStyle: BadgeStyle.solid)),
 ];
 
 void main() {{
@@ -160,6 +173,10 @@ void main() {{
         return LocalStore.fromBox(await Hive.openBox<String>('screen_smoke'));
       }}))!;
       final appearance = Appearance(store);
+      // Applied in memory only: the theme reads it, and no store write runs
+      // alongside the screens under test.
+      final components = pass.components;
+      if (components != null) appearance.components = components;
       tester.view.physicalSize = pass.size * 3;
       tester.view.devicePixelRatio = 3;
       tester.platformDispatcher.textScaleFactorTestValue = pass.textScale;

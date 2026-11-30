@@ -70,6 +70,12 @@ class PreferencesHubScreen extends StatelessWidget {
             'الوضع الليلي، والألوان، وحجم الخط، والتباين',
             () => open(AppearanceScreen(appearance: appearance))),
         row(
+            Icons.widgets_outlined,
+            'المكونات والأزرار',
+            'شكل الأزرار وحجمها، والبطاقات، والكثافة، والشارات، والخط في كل الشاشات',
+            () =>
+                open(AppearanceScreen(appearance: appearance, initialTab: 3))),
+        row(
             Icons.notifications_outlined,
             'الإشعارات والتنبيهات',
             'التذكيرات، وأوقات الهدوء، وقنوات الإرسال',

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import '../design_tokens.dart';
+import '../component_style.dart';
 import '../horizon_theme_extension.dart';
 import '../performance_profile.dart';
 import '../institution_surface_metrics.dart';
@@ -8,6 +9,56 @@ import '../institution_surface_metrics.dart';
 /// Shared surfaces used across sections so headers, cards, stats and empty
 /// states look and space the same everywhere. Colors come from the theme
 /// extension, so the user's chosen design applies to every section at once.
+
+/// The small icon square used by rows, headers, notices and empty states.
+/// Its look follows the badge style chosen in the component studio
+/// (tinted, outlined or solid), so every badge in the app changes together.
+class HorizonIconBadge extends StatelessWidget {
+  const HorizonIconBadge(
+      {super.key,
+      required this.child,
+      this.tone,
+      this.size = 40,
+      this.iconSize = 22,
+      this.circle = false});
+  final Widget child;
+  final Color? tone;
+  final double size, iconSize;
+  final bool circle;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final color = tone ?? scheme.primary;
+    final style = HorizonThemeExtension.of(context).badgeStyle;
+    final metrics = InstitutionSurfaceMetrics.of(context,
+        legacyRadius: DesignTokens.radiusSmall);
+    final radius = BorderRadius.circular(
+        metrics.snow ? metrics.iconRadius : DesignTokens.radiusSmall);
+    final onSolid =
+        color.computeLuminance() > .45 ? Colors.black87 : Colors.white;
+    return Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+            shape: circle ? BoxShape.circle : BoxShape.rectangle,
+            borderRadius: circle ? null : radius,
+            color: switch (style) {
+              BadgeStyle.tinted => color.withValues(alpha: .12),
+              BadgeStyle.outlined => Colors.transparent,
+              BadgeStyle.solid => color,
+            },
+            border: style == BadgeStyle.outlined
+                ? Border.all(color: color.withValues(alpha: .55), width: 1.4)
+                : null),
+        child: IconTheme(
+            data: IconThemeData(
+                color: style == BadgeStyle.solid ? onSolid : color,
+                size: iconSize),
+            child: child));
+  }
+}
 
 /// Gradient hero for the top of a section. Text color is chosen from the
 /// middle of the gradient so both ends stay readable under any palette.
@@ -365,21 +416,11 @@ class HorizonSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final metrics = InstitutionSurfaceMetrics.of(context,
         legacyRadius: DesignTokens.radiusSmall);
     final heading = Row(children: [
       if (icon != null) ...[
-        Container(
-            width: 36,
-            height: 36,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-                color: scheme.primary.withValues(alpha: .12),
-                borderRadius: BorderRadius.circular(metrics.snow
-                    ? metrics.iconRadius
-                    : DesignTokens.radiusSmall)),
-            child: Icon(icon, color: scheme.primary, size: 20)),
+        HorizonIconBadge(size: 36, iconSize: 20, child: Icon(icon)),
         const SizedBox(width: DesignTokens.space3),
       ],
       Expanded(
@@ -390,6 +431,19 @@ class HorizonSectionHeader extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.titleMedium
                 ?.copyWith(fontWeight: FontWeight.w800)),
+        // Short accent line in the design's identity colours under every
+        // section title (V6.207 phase 6).
+        Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 2),
+            child: Container(
+                width: 28,
+                height: 3,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(2),
+                    gradient: LinearGradient(colors: [
+                      HorizonThemeExtension.of(context).heroStart,
+                      HorizonThemeExtension.of(context).accent
+                    ])))),
         if (subtitle != null)
           Text(subtitle!,
               maxLines: 4,
@@ -446,7 +500,7 @@ class HorizonStatTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-          Icon(icon, color: theme.colorScheme.primary),
+          HorizonIconBadge(size: 36, iconSize: 20, child: Icon(icon)),
           const SizedBox(height: DesignTokens.space2),
           Text(value,
               style: theme.textTheme.headlineSmall
@@ -506,14 +560,7 @@ class HorizonEmptyState extends StatelessWidget {
     final theme = Theme.of(context);
     return HorizonPanel(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-      Container(
-          width: 52,
-          height: 52,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withValues(alpha: .10),
-              shape: BoxShape.circle),
-          child: Icon(icon, color: theme.colorScheme.primary)),
+      HorizonIconBadge(size: 52, iconSize: 24, circle: true, child: Icon(icon)),
       const SizedBox(height: DesignTokens.space3),
       Text(title,
           textAlign: TextAlign.center,
@@ -550,20 +597,9 @@ class HorizonNotice extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tone = isError ? theme.colorScheme.error : theme.colorScheme.primary;
-    final metrics = InstitutionSurfaceMetrics.of(context,
-        legacyRadius: DesignTokens.radiusSmall);
     return HorizonPanel(
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Container(
-          width: 36,
-          height: 36,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-              color: tone.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(metrics.snow
-                  ? metrics.iconRadius
-                  : DesignTokens.radiusSmall)),
-          child: Icon(icon, color: tone, size: 20)),
+      HorizonIconBadge(tone: tone, size: 36, iconSize: 20, child: Icon(icon)),
       const SizedBox(width: DesignTokens.space3),
       Expanded(
           child:
@@ -615,7 +651,6 @@ class HorizonListRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final metrics = InstitutionSurfaceMetrics.of(context,
         legacyRadius: DesignTokens.radiusSmall);
     // Compact screens cannot fit a full title and a wide trailing selector
@@ -633,21 +668,8 @@ class HorizonListRow extends StatelessWidget {
                     const EdgeInsetsDirectional.only(start: 14, end: 10),
                 minVerticalPadding:
                     minVerticalPadding ?? (metrics.snow ? metrics.gap / 2 : 10),
-                leading: leading == null
-                    ? null
-                    : Container(
-                        width: 40,
-                        height: 40,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                            color: scheme.primary.withValues(alpha: .10),
-                            borderRadius: BorderRadius.circular(metrics.snow
-                                ? metrics.iconRadius
-                                : DesignTokens.radiusSmall)),
-                        child: IconTheme(
-                            data:
-                                IconThemeData(color: scheme.primary, size: 22),
-                            child: leading!)),
+                leading:
+                    leading == null ? null : HorizonIconBadge(child: leading!),
                 title: title,
                 subtitle: subtitle,
                 trailing: stackAction ? null : trailing,

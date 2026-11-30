@@ -23,12 +23,15 @@ void main() {
       return LocalStore.fromBox(await Hive.openBox<String>('prefs_hub'));
     }))!;
     final appearance = Appearance(store);
+    await tester.binding.setSurfaceSize(const Size(900, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(MaterialApp(
         home: PreferencesHubScreen(store: store, appearance: appearance)));
     await tester.pumpAndSettle();
     for (final title in [
       'الدراسة والوقت',
       'المظهر والألوان',
+      'المكونات والأزرار',
       'الإشعارات والتنبيهات',
       'قفل التطبيق',
       'الخصوصية والموافقات',
@@ -36,6 +39,13 @@ void main() {
     ]) {
       expect(find.text(title), findsOneWidget, reason: title);
     }
+
+    // The component studio opens straight on its own tab.
+    await tester.tap(find.text('المكونات والأزرار'));
+    await tester.pumpAndSettle();
+    expect(find.text('شكل الأزرار'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('الدراسة والوقت'));
     await tester.pumpAndSettle();

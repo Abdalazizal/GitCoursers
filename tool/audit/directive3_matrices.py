@@ -83,7 +83,7 @@ def interaction_cell(name):
     if not row:
         return '—'
     return f"{row['presses']} · {'سليم' if row['status'] == 'ok' else row['status']}"
-PASS_AR = {'phone_light_large_text': 'هاتف 360 · نص 130%', 'tablet_dark': 'لوحي 1024 · داكن', 'phone_a11y': 'هاتف · إتاحة'}
+PASS_AR = {'phone_light_large_text': 'هاتف 360 · نص 130%', 'tablet_dark': 'لوحي 1024 · داكن', 'phone_a11y': 'هاتف · إتاحة', 'phone_large_components': 'هاتف · أكبر مكونات'}
 
 
 def smoke_cell(name, p):
