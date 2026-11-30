@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_enterprise_report.dart';
@@ -101,7 +102,7 @@ class _DirectoryState extends FoundationInstitutionAdminState<
                   Text('المؤسسة: ${widget.institutionId}'),
                   const Text(
                       'اختر حسابًا لفحص صلاحياته الحالية. الحالة هنا مخزنة، وليست تحققًا مباشرًا من حساب المدير. التصفية على الصفحات المحملة فقط.'),
-                  DropdownButtonFormField<String>(
+                  AcademyDropdownFormField<String>(
                       isExpanded: true,
                       initialValue: filter,
                       items: const [

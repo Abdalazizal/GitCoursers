@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -45,7 +46,7 @@ class _ReconciliationState extends State<BundleReconciliationPanel> {
                         label: Text(
                             'تحتاج مراجعة ${widget.rows.length - matches}'))
                   ]),
-                  DropdownButtonFormField<String>(
+                  AcademyDropdownFormField<String>(
                       initialValue: filter,
                       isExpanded: true,
                       decoration:

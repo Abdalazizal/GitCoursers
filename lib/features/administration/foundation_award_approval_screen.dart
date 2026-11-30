@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -134,7 +135,7 @@ class _ApprovalState extends FoundationInstitutionAdminState<
               institutionField(),
               const Text(
                   'لا يملك مقدم الطلب اعتماد إلغائه بنفسه. الموافقة من مدير منصة آخر مؤهل خلال سبعة أيام؛ انتهاء الطلب لا يلغي الجائزة.'),
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                   isExpanded: true,
                   initialValue: status,
                   items: const [

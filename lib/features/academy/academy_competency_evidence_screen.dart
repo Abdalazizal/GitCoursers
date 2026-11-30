@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -790,7 +791,7 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
                                   const Text('أضف دليلًا لمعيار أداء',
                                       style: TextStyle(
                                           fontWeight: FontWeight.w800)),
-                                  DropdownButtonFormField<String>(
+                                  AcademyDropdownFormField<String>(
                                       isExpanded: true,
                                       initialValue: _criterionId,
                                       decoration: const InputDecoration(

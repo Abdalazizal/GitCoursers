@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -538,7 +539,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                                         'السياسة الحالية: ${current['mode']} • المراجعة ${data['gateRevision']}'),
                                     const Text(
                                         'سياسة الوحدة لها الأولوية؛ فتح درس لا يفتح وحدة مخفية.'),
-                                    DropdownButtonFormField<String>(
+                                    AcademyDropdownFormField<String>(
                                         isExpanded: true,
                                         initialValue: mode,
                                         decoration: const InputDecoration(
@@ -1368,7 +1369,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                   Wrap(spacing: 8, children: [
                     SizedBox(
                         width: 195,
-                        child: DropdownButtonFormField<String>(
+                        child: AcademyDropdownFormField<String>(
                             isExpanded: true,
                             initialValue: _selectedUnit,
                             decoration:
@@ -1385,7 +1386,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                                 setState(() => _selectedUnit = v))),
                     SizedBox(
                         width: 195,
-                        child: DropdownButtonFormField<String>(
+                        child: AcademyDropdownFormField<String>(
                             isExpanded: true,
                             initialValue: _status,
                             decoration:
@@ -1767,7 +1768,7 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                                 maxLines: 3,
                                 decoration: const InputDecoration(
                                     labelText: 'وصف ومخرجات الدرس')),
-                            DropdownButtonFormField<String>(
+                            AcademyDropdownFormField<String>(
                                 isExpanded: true,
                                 initialValue: _unit,
                                 decoration:
@@ -1840,7 +1841,7 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                                       child: Column(children: [
                                         Row(children: [
                                           Expanded(
-                                              child: DropdownButtonFormField<
+                                              child: AcademyDropdownFormField<
                                                       String>(
                                                   isExpanded: true,
                                                   initialValue: _blocks[i].kind,

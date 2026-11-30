@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import '../../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
@@ -1055,7 +1056,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                                         labelText: 'عنوان الموعد *',
                                         prefixIcon: Icon(Icons.title))),
                                 const SizedBox(height: 8),
-                                DropdownButtonFormField<String>(
+                                AcademyDropdownFormField<String>(
                                     isExpanded: true,
                                     initialValue: type,
                                     decoration: const InputDecoration(
@@ -1116,7 +1117,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                                     },
                                     icon: const Icon(Icons.schedule),
                                     label: Text('النهاية: ${format(end)}')),
-                                DropdownButtonFormField<String>(
+                                AcademyDropdownFormField<String>(
                                     isExpanded: true,
                                     initialValue: repeat,
                                     decoration: const InputDecoration(
@@ -1129,7 +1130,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                                     ],
                                     onChanged: (v) =>
                                         update(() => repeat = v ?? repeat)),
-                                DropdownButtonFormField<String>(
+                                AcademyDropdownFormField<String>(
                                     isExpanded: true,
                                     initialValue: priority,
                                     decoration: const InputDecoration(
@@ -1142,7 +1143,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                                     ],
                                     onChanged: (v) =>
                                         update(() => priority = v ?? priority)),
-                                DropdownButtonFormField<String>(
+                                AcademyDropdownFormField<String>(
                                     isExpanded: true,
                                     initialValue: mode,
                                     decoration: const InputDecoration(

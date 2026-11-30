@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -659,7 +660,7 @@ class _QuizEditorDialogState extends State<_QuizEditorDialog> {
                       decoration: const InputDecoration(
                           labelText: 'آخر موعد UTC (YYYY-MM-DD) أو فارغ',
                           border: OutlineInputBorder())),
-                  DropdownButtonFormField<int>(
+                  AcademyDropdownFormField<int>(
                       isExpanded: true,
                       initialValue: maxAttempts,
                       decoration: const InputDecoration(
@@ -746,7 +747,7 @@ class _QuizEditorDialogState extends State<_QuizEditorDialog> {
                                               Icons.add_circle_outline),
                                           label: const Text('إضافة خيار')),
                                   ]),
-                                  DropdownButtonFormField<int>(
+                                  AcademyDropdownFormField<int>(
                                       isExpanded: true,
                                       key: ValueKey(
                                           'choice_${index}_${questions[index].options.length}'),

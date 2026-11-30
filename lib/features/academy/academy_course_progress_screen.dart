@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -241,7 +242,7 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
                                       'تحقق من المتطلبات ثم اشترك في إشعار داخل التطبيق. '
                                       'يُعيد الخادم التحقق من تسجيلك ومن الإنجاز قبل الإشعار. '
                                       'هذه ليست رسالة SMS أو إشعارًا فوريًا خارج التطبيق.'),
-                                  DropdownButtonFormField<String>(
+                                  AcademyDropdownFormField<String>(
                                     isExpanded: true,
                                     initialValue: type,
                                     items: const [

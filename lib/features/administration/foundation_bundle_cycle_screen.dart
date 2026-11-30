@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
@@ -223,7 +224,7 @@ class _BundleCycleState
                                               shown = 20;
                                             }))
                                 ]),
-                                DropdownButtonFormField<String>(
+                                AcademyDropdownFormField<String>(
                                     isExpanded: true,
                                     key: ValueKey('stage_$generation'),
                                     initialValue: stage,

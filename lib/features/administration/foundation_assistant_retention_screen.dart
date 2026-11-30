@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -162,7 +163,7 @@ class _RetentionState extends State<_FoundationAssistantRetentionScreenBody> {
                       onChanged: (_) => setState(() => _preview = null),
                       decoration:
                           const InputDecoration(labelText: 'معرف المؤسسة')),
-                  DropdownButtonFormField<String>(
+                  AcademyDropdownFormField<String>(
                       isExpanded: true,
                       initialValue: _collection,
                       items: [

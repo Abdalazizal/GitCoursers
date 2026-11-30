@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -136,7 +137,7 @@ class _StudentDashboardTaskQueueState extends State<StudentDashboardTaskQueue> {
                   runSpacing: 8,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    DropdownButton<String>(
+                    AcademyDropdown<String>(
                         value: priority,
                         hint: const Text('الأولوية'),
                         items: const [
@@ -151,7 +152,7 @@ class _StudentDashboardTaskQueueState extends State<StudentDashboardTaskQueue> {
                             .toList(),
                         onChanged: (value) =>
                             setState(() => priority = value ?? 'all')),
-                    DropdownButton<String>(
+                    AcademyDropdown<String>(
                         value: order,
                         items: const [
                           ('smart', 'ترتيب ذكي'),

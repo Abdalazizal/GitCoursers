@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -272,7 +273,7 @@ class _AcademyUnitAvailabilityState
               Padding(
                   padding: const EdgeInsets.all(12), child: Text(_message!)),
             if (_units.isNotEmpty) ...[
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                   isExpanded: true,
                   initialValue: _selectedUnit,
                   decoration: const InputDecoration(
@@ -308,7 +309,7 @@ class _AcademyUnitAvailabilityState
                         subtitle: Text(
                             'متطلب سابق: ${_current?['requiresPrevious'] == true ? 'نعم' : 'لا'} • إخفاء الاسم: ${_current?['hideTitle'] == true ? 'نعم' : 'لا'} • الفترة: ${_current?['startOn']} — ${_current?['endOn']} '
                             '• مراجعة الإتاحة ${_current?['revision']}'))),
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                   isExpanded: true,
                   initialValue: _mode,
                   decoration:

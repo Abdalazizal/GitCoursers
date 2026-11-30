@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -360,7 +361,8 @@ class _FoundationAdminScreenState extends State<_FoundationAdminScreenBody> {
                                                         label: const Text(
                                                             'بحث مطابق في جميع حسابات النظام'))),
                                                 const SizedBox(height: 8),
-                                                DropdownButtonFormField<String>(
+                                                AcademyDropdownFormField<
+                                                        String>(
                                                     isExpanded: true,
                                                     initialValue: _filter,
                                                     decoration:
@@ -452,7 +454,7 @@ class _FoundationAdminScreenState extends State<_FoundationAdminScreenBody> {
                                                           color:
                                                               Colors.white70)),
                                                   const SizedBox(height: 12),
-                                                  DropdownButtonFormField<
+                                                  AcademyDropdownFormField<
                                                           String>(
                                                       isExpanded: true,
                                                       initialValue: _role,

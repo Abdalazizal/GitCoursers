@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/text_limits.dart';
 import '../../core/export/safe_csv.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -378,7 +379,7 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                     label: const Text(
                         'حساب نسبة إنجاز جميع الطلاب المسجلين المعتمدين')),
               const SizedBox(height: 12),
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                   isExpanded: true,
                   // Admin-only datasets appear once the role is known; until
                   // then a non-listed value would crash the field.
@@ -415,7 +416,7 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                           }
                         }),
               if (_units.isNotEmpty)
-                DropdownButtonFormField<String>(
+                AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: _unit,
                     decoration: const InputDecoration(labelText: 'الوحدة'),
@@ -441,7 +442,7 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                     decoration: const InputDecoration(
                         labelText: 'معرّف الشعبة المعتمدة')),
               if (!_isWorkload)
-                DropdownButtonFormField<String>(
+                AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: _status,
                     decoration: const InputDecoration(labelText: 'حالة الدليل'),
@@ -468,7 +469,7 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                     enabled: !_busy && !_exporting,
                     decoration: const InputDecoration(
                         labelText: 'معرّف الدرس (اختياري)')),
-                DropdownButtonFormField<String>(
+                AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: _freshness,
                     decoration: const InputDecoration(

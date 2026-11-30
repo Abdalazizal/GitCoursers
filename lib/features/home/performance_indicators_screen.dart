@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'dart:math' as math;
@@ -622,7 +623,7 @@ class _PerformanceIndicatorsScreenState
                     Wrap(spacing: 12, runSpacing: 8, children: [
                       SizedBox(
                           width: 120,
-                          child: DropdownButtonFormField<int>(
+                          child: AcademyDropdownFormField<int>(
                             isExpanded: true,
                             initialValue: days,
                             decoration:
@@ -640,7 +641,7 @@ class _PerformanceIndicatorsScreenState
                           )),
                       SizedBox(
                           width: 120,
-                          child: DropdownButtonFormField<int>(
+                          child: AcademyDropdownFormField<int>(
                             isExpanded: true,
                             initialValue: hours,
                             decoration:
@@ -658,7 +659,7 @@ class _PerformanceIndicatorsScreenState
                           )),
                       SizedBox(
                           width: 120,
-                          child: DropdownButtonFormField<int>(
+                          child: AcademyDropdownFormField<int>(
                             isExpanded: true,
                             initialValue: minutes,
                             decoration:

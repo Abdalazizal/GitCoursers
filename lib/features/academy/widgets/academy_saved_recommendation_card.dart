@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/material.dart';
 import '../../../core/academy/academy_saved_recommendation_item.dart';
 
@@ -22,7 +23,7 @@ class AcademySavedRecommendationCard extends StatelessWidget {
                 'أنشطة متبقية وقت الرصد: ${item.remaining} | واجبات معادة: ${item.returned}'),
             Text(
                 'رصد: ${DateTime.fromMillisecondsSinceEpoch(item.observedAtMs).toLocal()}'),
-            DropdownButton<String>(
+            AcademyDropdown<String>(
                 value: item.state,
                 isExpanded: true,
                 items: [

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -173,7 +174,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                                     child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    DropdownButtonFormField<String>(
+                                    AcademyDropdownFormField<String>(
                                         isExpanded: true,
                                         initialValue: parent,
                                         decoration: const InputDecoration(
@@ -244,7 +245,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                                         decoration: const InputDecoration(
                                             labelText:
                                                 'دورية المراجعة بالشهور (1–36)')),
-                                    DropdownButtonFormField<String>(
+                                    AcademyDropdownFormField<String>(
                                         isExpanded: true,
                                         initialValue: language,
                                         decoration: const InputDecoration(
@@ -484,7 +485,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                   content: SizedBox(
                       width: 500,
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        DropdownButtonFormField<String>(
+                        AcademyDropdownFormField<String>(
                             isExpanded: true,
                             initialValue: specId,
                             decoration: const InputDecoration(
@@ -499,7 +500,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                                   specId = v!;
                                   deptId = null;
                                 })),
-                        DropdownButtonFormField<String>(
+                        AcademyDropdownFormField<String>(
                             isExpanded: true,
                             initialValue: deptId ?? '',
                             decoration: const InputDecoration(
@@ -857,7 +858,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
           Wrap(spacing: 12, runSpacing: 8, children: [
             SizedBox(
                 width: 190,
-                child: DropdownButtonFormField<String>(
+                child: AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: statusFilter,
                     decoration: const InputDecoration(labelText: 'الحالة'),
@@ -876,7 +877,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                         setState(() => statusFilter = v ?? 'all'))),
             SizedBox(
                 width: 240,
-                child: DropdownButtonFormField<String>(
+                child: AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: fieldFilter,
                     decoration: const InputDecoration(labelText: 'المجال'),

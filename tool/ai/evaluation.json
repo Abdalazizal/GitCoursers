@@ -1,0 +1,620 @@
+{
+ "metrics": {
+  "test_sentences": 54,
+  "in_scope": 50,
+  "top1_accuracy": 0.84,
+  "top3_accuracy": 0.98,
+  "answered_correctly": 0.8,
+  "answered_wrongly": 0.06,
+  "out_of_scope": 4,
+  "out_of_scope_rejected": 1.0,
+  "tuning_set": {
+   "test_sentences": 80,
+   "in_scope": 76,
+   "top1_accuracy": 0.961,
+   "top3_accuracy": 0.987,
+   "answered_correctly": 0.895,
+   "answered_wrongly": 0.013,
+   "out_of_scope": 4,
+   "out_of_scope_rejected": 1.0
+  },
+  "train_accuracy_sample": 1.0,
+  "threshold": 0.35
+ },
+ "rows": [
+  {
+   "text": "رجعني للوحة حقتي",
+   "label": "section_01_item_01",
+   "top3": [
+    "section_01_item_01",
+    "section_15_item_07",
+    "section_11_item_06"
+   ],
+   "confidence": 0.466,
+   "answer": "section_01_item_01"
+  },
+  {
+   "text": "ايش جدولي لليوم",
+   "label": "section_01_item_04",
+   "top3": [
+    "section_01_item_04",
+    "__none__",
+    "section_01_item_01"
+   ],
+   "confidence": 0.862,
+   "answer": "section_01_item_04"
+  },
+  {
+   "text": "عندي شي لازم اخلصه بسرعة",
+   "label": "section_01_item_05",
+   "top3": [
+    "section_03_item_08",
+    "section_01_item_05",
+    "section_15_item_09"
+   ],
+   "confidence": 0.071,
+   "answer": null
+  },
+  {
+   "text": "وش المواد اللي مسجل فيها",
+   "label": "section_02_item_05",
+   "top3": [
+    "section_02_item_05",
+    "section_03_item_01",
+    "section_08_item_05"
+   ],
+   "confidence": 0.089,
+   "answer": null
+  },
+  {
+   "text": "افتح الدرس الجاي",
+   "label": "section_02_item_08",
+   "top3": [
+    "section_02_item_08",
+    "section_03_item_01",
+    "section_03_item_07"
+   ],
+   "confidence": 0.551,
+   "answer": "section_02_item_08"
+  },
+  {
+   "text": "ليش الدرس مقفل علي",
+   "label": "section_02_item_10",
+   "top3": [
+    "section_03_item_01",
+    "section_02_item_08",
+    "section_02_item_10"
+   ],
+   "confidence": 0.239,
+   "answer": null
+  },
+  {
+   "text": "ابي اتابع المحاضرة فيديو",
+   "label": "section_03_item_01",
+   "top3": [
+    "section_03_item_01",
+    "section_07_item_02",
+    "section_03_item_05"
+   ],
+   "confidence": 0.958,
+   "answer": "section_03_item_01"
+  },
+  {
+   "text": "اقرأ ملف الدرس pdf",
+   "label": "section_03_item_03",
+   "top3": [
+    "section_03_item_03",
+    "section_03_item_05",
+    "section_02_item_08"
+   ],
+   "confidence": 0.891,
+   "answer": "section_03_item_03"
+  },
+  {
+   "text": "ابي اكتب ملاحظة وانا اتابع الدرس",
+   "label": "section_03_item_07",
+   "top3": [
+    "section_03_item_07",
+    "section_02_item_08",
+    "section_07_item_01"
+   ],
+   "confidence": 0.552,
+   "answer": "section_03_item_07"
+  },
+  {
+   "text": "افتح ملخصاتي",
+   "label": "section_04_item_01",
+   "top3": [
+    "section_04_item_01",
+    "section_04_item_07",
+    "section_14_item_07"
+   ],
+   "confidence": 0.968,
+   "answer": "section_04_item_01"
+  },
+  {
+   "text": "ابي اكتب ملخص جديد بتنسيق",
+   "label": "section_04_item_02",
+   "top3": [
+    "section_04_item_02",
+    "section_05_item_01",
+    "section_10_item_03"
+   ],
+   "confidence": 0.452,
+   "answer": "section_04_item_02"
+  },
+  {
+   "text": "رتب ملخصاتي في مجلدات",
+   "label": "section_04_item_06",
+   "top3": [
+    "section_04_item_06",
+    "section_04_item_01",
+    "section_04_item_07"
+   ],
+   "confidence": 0.791,
+   "answer": "section_04_item_06"
+  },
+  {
+   "text": "شارك ملخصي مع صاحبي",
+   "label": "section_04_item_08",
+   "top3": [
+    "section_04_item_08",
+    "__none__",
+    "section_04_item_01"
+   ],
+   "confidence": 0.914,
+   "answer": "section_04_item_08"
+  },
+  {
+   "text": "ابي اجرب كود",
+   "label": "section_05_item_01",
+   "top3": [
+    "section_05_item_01",
+    "section_04_item_04",
+    "__none__"
+   ],
+   "confidence": 0.318,
+   "answer": null
+  },
+  {
+   "text": "عطني تحدي برمجة",
+   "label": "section_05_item_04",
+   "top3": [
+    "section_05_item_04",
+    "section_05_item_01",
+    "section_04_item_04"
+   ],
+   "confidence": 0.881,
+   "answer": "section_05_item_04"
+  },
+  {
+   "text": "محاولاتي السابقة في المختبر",
+   "label": "section_05_item_08",
+   "top3": [
+    "section_05_item_08",
+    "section_02_item_10",
+    "section_05_item_07"
+   ],
+   "confidence": 0.934,
+   "answer": "section_05_item_08"
+  },
+  {
+   "text": "سوي لي كويز",
+   "label": "section_06_item_02",
+   "top3": [
+    "section_06_item_02",
+    "section_15_item_01",
+    "__none__"
+   ],
+   "confidence": 0.954,
+   "answer": "section_06_item_02"
+  },
+  {
+   "text": "الاختبار النهائي للمادة",
+   "label": "section_06_item_03",
+   "top3": [
+    "section_06_item_03",
+    "section_06_item_06",
+    "section_06_item_08"
+   ],
+   "confidence": 0.849,
+   "answer": "section_06_item_03"
+  },
+  {
+   "text": "اسئلة عشوائية للتدريب",
+   "label": "section_06_item_04",
+   "top3": [
+    "section_06_item_04",
+    "section_10_item_04",
+    "section_05_item_05"
+   ],
+   "confidence": 0.931,
+   "answer": "section_06_item_04"
+  },
+  {
+   "text": "طلعت النتائج؟",
+   "label": "section_06_item_06",
+   "top3": [
+    "section_06_item_06",
+    "section_04_item_02",
+    "__none__"
+   ],
+   "confidence": 0.957,
+   "answer": "section_06_item_06"
+  },
+  {
+   "text": "ابي احاول مرة ثانية في الاسئلة اللي غلطت فيها",
+   "label": "section_06_item_08",
+   "top3": [
+    "section_06_item_07",
+    "section_06_item_08",
+    "section_06_item_01"
+   ],
+   "confidence": 0.2,
+   "answer": null
+  },
+  {
+   "text": "وين كتب المكتبة",
+   "label": "section_07_item_01",
+   "top3": [
+    "section_07_item_01",
+    "__none__",
+    "section_11_item_08"
+   ],
+   "confidence": 0.994,
+   "answer": "section_07_item_01"
+  },
+  {
+   "text": "الملفات اللي نزلتها",
+   "label": "section_07_item_06",
+   "top3": [
+    "section_07_item_04",
+    "section_07_item_06",
+    "section_03_item_05"
+   ],
+   "confidence": 0.633,
+   "answer": "section_07_item_04"
+  },
+  {
+   "text": "وش مواعيدي اليوم",
+   "label": "section_08_item_01",
+   "top3": [
+    "section_08_item_01",
+    "section_01_item_04",
+    "section_08_item_05"
+   ],
+   "confidence": 0.554,
+   "answer": "section_08_item_01"
+  },
+  {
+   "text": "سجل موعد مع المرشد",
+   "label": "section_08_item_05",
+   "top3": [
+    "section_08_item_09",
+    "section_08_item_05",
+    "section_08_item_06"
+   ],
+   "confidence": 0.294,
+   "answer": null
+  },
+  {
+   "text": "متى اختباراتي",
+   "label": "section_08_item_07",
+   "top3": [
+    "section_08_item_07",
+    "section_06_item_02",
+    "section_02_item_09"
+   ],
+   "confidence": 0.69,
+   "answer": "section_08_item_07"
+  },
+  {
+   "text": "افتح الاشعارات",
+   "label": "section_09_item_01",
+   "top3": [
+    "section_09_item_01",
+    "section_15_item_08",
+    "section_09_item_10"
+   ],
+   "confidence": 0.898,
+   "answer": "section_09_item_01"
+  },
+  {
+   "text": "حط تذكير قبل الاختبار",
+   "label": "section_09_item_02",
+   "top3": [
+    "section_09_item_02",
+    "section_08_item_07",
+    "section_06_item_02"
+   ],
+   "confidence": 0.411,
+   "answer": "section_09_item_02"
+  },
+  {
+   "text": "ابي التنبيهات توصلني واتساب",
+   "label": "section_09_item_07",
+   "top3": [
+    "section_09_item_07",
+    "section_09_item_01",
+    "section_09_item_10"
+   ],
+   "confidence": 0.705,
+   "answer": "section_09_item_07"
+  },
+  {
+   "text": "ابي اسأل المساعد سؤال",
+   "label": "section_10_item_01",
+   "top3": [
+    "section_10_item_01",
+    "section_06_item_01",
+    "section_10_item_08"
+   ],
+   "confidence": 0.83,
+   "answer": "section_10_item_01"
+  },
+  {
+   "text": "سو لي ملخص للدرس",
+   "label": "section_10_item_03",
+   "top3": [
+    "section_10_item_03",
+    "section_04_item_01",
+    "section_01_item_01"
+   ],
+   "confidence": 0.513,
+   "answer": "section_10_item_03"
+  },
+  {
+   "text": "ابغى اسئلة اتدرب عليها من الدرس",
+   "label": "section_10_item_04",
+   "top3": [
+    "section_10_item_04",
+    "section_06_item_05",
+    "section_02_item_08"
+   ],
+   "confidence": 0.58,
+   "answer": "section_10_item_04"
+  },
+  {
+   "text": "نظم لي وقت المذاكرة",
+   "label": "section_10_item_05",
+   "top3": [
+    "section_10_item_05",
+    "section_11_item_04",
+    "section_03_item_08"
+   ],
+   "confidence": 0.885,
+   "answer": "section_10_item_05"
+  },
+  {
+   "text": "شاراتي",
+   "label": "section_11_item_02",
+   "top3": [
+    "section_11_item_02",
+    "section_02_item_09",
+    "section_02_item_05"
+   ],
+   "confidence": 0.991,
+   "answer": "section_11_item_02"
+  },
+  {
+   "text": "وين شهادتي",
+   "label": "section_11_item_05",
+   "top3": [
+    "section_11_item_05",
+    "__none__",
+    "section_15_item_01"
+   ],
+   "confidence": 0.978,
+   "answer": "section_11_item_05"
+  },
+  {
+   "text": "خريطة مهاراتي",
+   "label": "section_11_item_08",
+   "top3": [
+    "section_11_item_08",
+    "section_02_item_09",
+    "section_11_item_02"
+   ],
+   "confidence": 0.902,
+   "answer": "section_11_item_08"
+  },
+  {
+   "text": "كلم المعلم برسالة",
+   "label": "section_12_item_03",
+   "top3": [
+    "section_12_item_03",
+    "section_01_item_05",
+    "section_14_item_04"
+   ],
+   "confidence": 0.901,
+   "answer": "section_12_item_03"
+  },
+  {
+   "text": "في محاضرة لايف اليوم؟",
+   "label": "section_12_item_05",
+   "top3": [
+    "section_12_item_05",
+    "section_01_item_04",
+    "section_08_item_01"
+   ],
+   "confidence": 0.821,
+   "answer": "section_12_item_05"
+  },
+  {
+   "text": "وين مشاريعي",
+   "label": "section_13_item_01",
+   "top3": [
+    "section_13_item_01",
+    "__none__",
+    "section_13_item_08"
+   ],
+   "confidence": 0.981,
+   "answer": "section_13_item_01"
+  },
+  {
+   "text": "مهامي في المشروع",
+   "label": "section_13_item_02",
+   "top3": [
+    "section_13_item_02",
+    "section_13_item_07",
+    "section_13_item_04"
+   ],
+   "confidence": 0.767,
+   "answer": "section_13_item_02"
+  },
+  {
+   "text": "وش قال المشرف عن مشروعي",
+   "label": "section_13_item_06",
+   "top3": [
+    "section_13_item_06",
+    "section_13_item_07",
+    "section_13_item_01"
+   ],
+   "confidence": 0.397,
+   "answer": "section_13_item_06"
+  },
+  {
+   "text": "سجل خروج من الجوال الثاني",
+   "label": "section_14_item_03",
+   "top3": [
+    "__none__",
+    "section_09_item_08",
+    "section_01_item_06"
+   ],
+   "confidence": 0.319,
+   "answer": null
+  },
+  {
+   "text": "ابي احمي حسابي",
+   "label": "section_14_item_04",
+   "top3": [
+    "section_14_item_01",
+    "section_14_item_04",
+    "__none__"
+   ],
+   "confidence": 0.946,
+   "answer": "section_14_item_01"
+  },
+  {
+   "text": "افتح التطبيق بالوجه",
+   "label": "section_14_item_06",
+   "top3": [
+    "section_14_item_06",
+    "section_15_item_10",
+    "section_15_item_04"
+   ],
+   "confidence": 0.738,
+   "answer": "section_14_item_06"
+  },
+  {
+   "text": "غير الألوان",
+   "label": "section_15_item_01",
+   "top3": [
+    "section_15_item_01",
+    "section_15_item_03",
+    "section_14_item_04"
+   ],
+   "confidence": 0.884,
+   "answer": "section_15_item_01"
+  },
+  {
+   "text": "ابي اغير لغة التطبيق",
+   "label": "section_15_item_02",
+   "top3": [
+    "section_15_item_10",
+    "section_15_item_02",
+    "section_15_item_04"
+   ],
+   "confidence": 0.468,
+   "answer": "section_15_item_10"
+  },
+  {
+   "text": "بياناتي ما تزامنت",
+   "label": "section_15_item_05",
+   "top3": [
+    "section_15_item_05",
+    "section_14_item_07",
+    "section_14_item_01"
+   ],
+   "confidence": 0.56,
+   "answer": "section_15_item_05"
+  },
+  {
+   "text": "سو باك اب",
+   "label": "section_15_item_06",
+   "top3": [
+    "section_15_item_06",
+    "__none__",
+    "section_05_item_01"
+   ],
+   "confidence": 0.973,
+   "answer": "section_15_item_06"
+  },
+  {
+   "text": "ابي اكلم الدعم",
+   "label": "section_15_item_09",
+   "top3": [
+    "section_15_item_09",
+    "section_15_item_01",
+    "section_06_item_06"
+   ],
+   "confidence": 0.944,
+   "answer": "section_15_item_09"
+  },
+  {
+   "text": "معلومات عن التطبيق",
+   "label": "section_15_item_10",
+   "top3": [
+    "section_15_item_10",
+    "section_15_item_04",
+    "section_14_item_07"
+   ],
+   "confidence": 0.968,
+   "answer": "section_15_item_10"
+  },
+  {
+   "text": "مين فاز بالدوري",
+   "label": null,
+   "top3": [
+    "section_15_item_01",
+    "__none__",
+    "section_02_item_05"
+   ],
+   "confidence": 0.067,
+   "answer": null
+  },
+  {
+   "text": "اكتب لي قصيدة",
+   "label": null,
+   "top3": [
+    "section_05_item_01",
+    "section_07_item_01",
+    "section_06_item_02"
+   ],
+   "confidence": 0.299,
+   "answer": null
+  },
+  {
+   "text": "وش افضل جوال",
+   "label": null,
+   "top3": [
+    "__none__",
+    "section_11_item_06",
+    "section_09_item_01"
+   ],
+   "confidence": 0.216,
+   "answer": null
+  },
+  {
+   "text": "الله يعطيك العافية",
+   "label": null,
+   "top3": [
+    "__none__",
+    "section_15_item_02",
+    "section_11_item_04"
+   ],
+   "confidence": 0.286,
+   "answer": null
+  }
+ ]
+}

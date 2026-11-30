@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -191,7 +192,7 @@ class _LearningInboxState extends State<_AcademyLearningInboxScreenBody> {
                           child: Padding(
                               padding: const EdgeInsets.all(12),
                               child: Column(children: [
-                                DropdownButtonFormField<String>(
+                                AcademyDropdownFormField<String>(
                                     initialValue: _status ?? 'all',
                                     isExpanded: true,
                                     decoration: const InputDecoration(
@@ -213,7 +214,7 @@ class _LearningInboxState extends State<_AcademyLearningInboxScreenBody> {
                                             _load(reset: true);
                                           }),
                                 const SizedBox(height: 10),
-                                DropdownButtonFormField<String>(
+                                AcademyDropdownFormField<String>(
                                     initialValue: _event ?? 'all',
                                     isExpanded: true,
                                     decoration: const InputDecoration(

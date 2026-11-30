@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -295,7 +296,7 @@ class _AcademyUnitLessonTransfersScreenState
                         padding: EdgeInsets.all(12),
                         child: Text('النتائج أكبر من حد القراءة الآمن. '
                             'سيمنع الخادم اعتماد النقل قبل فحص جميع الروابط المطلوبة.'))),
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                   initialValue: _selectedLesson,
                   isExpanded: true,
                   decoration: const InputDecoration(
@@ -313,7 +314,7 @@ class _AcademyUnitLessonTransfersScreenState
                       ? null
                       : (value) => setState(() => _selectedLesson = value)),
               const SizedBox(height: 10),
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                   initialValue: _target,
                   isExpanded: true,
                   decoration:

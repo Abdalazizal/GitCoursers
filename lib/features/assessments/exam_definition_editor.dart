@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -442,7 +443,7 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
   Widget _selectResource(String label, String? value, List<_Row> rows,
       ValueChanged<String> onPick) {
     final existing = rows.any((r) => r['id'] == value);
-    return DropdownButtonFormField<String>(
+    return AcademyDropdownFormField<String>(
       key: ValueKey('$label:$value'),
       initialValue: value,
       isExpanded: true,
@@ -481,7 +482,7 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
           maxLength: 240,
           decoration: const InputDecoration(labelText: 'عنوان الاختبار'),
           onChanged: (_) => _change()),
-      DropdownButtonFormField<String>(
+      AcademyDropdownFormField<String>(
           initialValue: _kind,
           isExpanded: true,
           decoration: const InputDecoration(labelText: 'نوع الاختبار'),
@@ -659,7 +660,7 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
                       maxLines: 3, overflow: TextOverflow.ellipsis),
                   Text('${examQuestionKinds[q['kind']]} • ${q['points']} درجة'),
                   if (_keyed && isObjectiveExamQuestion(q))
-                    DropdownButtonFormField<String>(
+                    AcademyDropdownFormField<String>(
                         key: ObjectKey(q),
                         initialValue: _answerKeys[q['id']],
                         isExpanded: true,

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -130,7 +131,7 @@ class _FoundationMySecurityScreenState
                 title: const Text('طلب متعلق ببياناتي'),
                 content: SingleChildScrollView(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  DropdownButtonFormField<String>(
+                  AcademyDropdownFormField<String>(
                       isExpanded: true,
                       initialValue: kind,
                       decoration: const InputDecoration(labelText: 'نوع الطلب'),

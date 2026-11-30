@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -247,7 +248,7 @@ class _AssistantControlState
                           child: const Text('استعادة كمراجعة جديدة'))
                     ],
                     const Divider(),
-                    DropdownButton<int>(
+                    AcademyDropdown<int>(
                         value: _days,
                         items: [
                           for (final d in [7, 14, 30])

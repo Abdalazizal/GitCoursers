@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ class FoundationReadinessIssueFilter extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text('تفاصيل المشكلات', style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 12),
-      DropdownButtonFormField<String>(
+      AcademyDropdownFormField<String>(
           isExpanded: true,
           key: ValueKey(section),
           initialValue: section,

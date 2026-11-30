@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/document_table.dart';
 import '../../../core/knowledge/editor/document_table_analysis.dart';
@@ -57,7 +58,7 @@ class _AnalysisState extends State<DocumentTableAnalysisDialog> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                  DropdownButtonFormField<int>(
+                  AcademyDropdownFormField<int>(
                       isExpanded: true,
                       initialValue: column,
                       decoration:

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -955,7 +956,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                   border: OutlineInputBorder())),
           const SizedBox(height: 8),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            DropdownButton<String>(
+            AcademyDropdown<String>(
                 value: calendarStatus,
                 items: const [
                   DropdownMenuItem(value: 'all', child: Text('جميع الحالات')),
@@ -966,7 +967,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                 ],
                 onChanged: (value) =>
                     setState(() => calendarStatus = value ?? 'all')),
-            DropdownButton<String>(
+            AcademyDropdown<String>(
                 value: calendarPriority,
                 items: const [
                   DropdownMenuItem(value: 'all', child: Text('جميع الأولويات')),
@@ -977,7 +978,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                 ],
                 onChanged: (value) =>
                     setState(() => calendarPriority = value ?? 'all')),
-            DropdownButton<String>(
+            AcademyDropdown<String>(
                 value: calendarOrder,
                 items: const [
                   DropdownMenuItem(value: 'date', child: Text('حسب التاريخ')),

@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import 'knowledge_editor_design.dart';
@@ -38,7 +39,7 @@ class _FillState extends State<TemplateFillDialog> {
     final rule = ruleMap[name],
         label = required.contains(name) ? '$name *' : name;
     if (rule?.kind == 'choice') {
-      return DropdownButtonFormField<String>(
+      return AcademyDropdownFormField<String>(
           key: ValueKey(name),
           initialValue: values[name]?.isEmpty == false ? values[name] : null,
           decoration:

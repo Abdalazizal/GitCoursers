@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
@@ -281,7 +282,7 @@ class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
                       child: Padding(
                           padding: const EdgeInsets.all(14),
                           child: Column(children: [
-                            DropdownButtonFormField<String>(
+                            AcademyDropdownFormField<String>(
                                 initialValue: _left,
                                 isExpanded: true,
                                 decoration: const InputDecoration(
@@ -296,7 +297,7 @@ class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
                                     ? null
                                     : (v) => setState(() => _left = v)),
                             const SizedBox(height: 9),
-                            DropdownButtonFormField<String>(
+                            AcademyDropdownFormField<String>(
                                 initialValue: _right,
                                 isExpanded: true,
                                 decoration: const InputDecoration(

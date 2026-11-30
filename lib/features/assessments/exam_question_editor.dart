@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:math';
@@ -275,7 +276,7 @@ class _QuestionEditorState extends State<_QuestionEditor> {
                       child: ListView(
                           padding: const EdgeInsets.all(16),
                           children: [
-                            DropdownButtonFormField<String>(
+                            AcademyDropdownFormField<String>(
                               initialValue: _kind,
                               isExpanded: true,
                               decoration: const InputDecoration(

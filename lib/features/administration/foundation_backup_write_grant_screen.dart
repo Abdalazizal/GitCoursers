@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -182,7 +183,7 @@ class _GrantState extends FoundationInstitutionAdminState<
                                               targetUid: target.text.trim()))),
                           icon: const Icon(Icons.history),
                           label: const Text('تاريخ المراجعات')),
-                    DropdownButtonFormField<int>(
+                    AcademyDropdownFormField<int>(
                         isExpanded: true,
                         initialValue: days,
                         decoration:

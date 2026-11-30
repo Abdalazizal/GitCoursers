@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../core/academy/academy_curriculum.dart';
@@ -262,7 +263,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
                     title: const Text('ربط الرحلة بخطة دراسية'),
                     content: SizedBox(
                         width: 430,
-                        child: DropdownButtonFormField<String>(
+                        child: AcademyDropdownFormField<String>(
                             isExpanded: true,
                             initialValue: selected ?? '',
                             decoration: const InputDecoration(

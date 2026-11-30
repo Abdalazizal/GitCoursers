@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -1175,7 +1176,7 @@ class _AcademyProgramAdmissionsViewState
           return Wrap(spacing: 10, runSpacing: 10, children: [
             SizedBox(
                 width: width,
-                child: DropdownButtonFormField<String>(
+                child: AcademyDropdownFormField<String>(
                   key: ValueKey('v619_program_mode_$_mode'),
                   initialValue: _mode,
                   isExpanded: true,
@@ -1194,7 +1195,7 @@ class _AcademyProgramAdmissionsViewState
                 )),
             SizedBox(
                 width: width,
-                child: DropdownButtonFormField<String>(
+                child: AcademyDropdownFormField<String>(
                   key: ValueKey('v619_program_state_$_state'),
                   initialValue: _state,
                   isExpanded: true,
@@ -1213,7 +1214,7 @@ class _AcademyProgramAdmissionsViewState
                 )),
             SizedBox(
                 width: width,
-                child: DropdownButtonFormField<String>(
+                child: AcademyDropdownFormField<String>(
                   key: ValueKey('v619_program_sort_$_sort'),
                   initialValue: _sort,
                   isExpanded: true,
@@ -1710,7 +1711,7 @@ class _AcademyProgramAdmissionsViewState
                     border: OutlineInputBorder()),
               ),
               const SizedBox(height: 8),
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                 key: ValueKey('v619_roster_$_rosterStatus'),
                 initialValue: _rosterStatus,
                 isExpanded: true,

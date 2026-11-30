@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -545,7 +546,7 @@ class _AcademyCloudGovernanceScreenState
                       onChanged: (_) => setState(() {}),
                       decoration: const InputDecoration(
                           labelText: 'معرف السجل (لاتيني)')),
-                  DropdownButton<String>(
+                  AcademyDropdown<String>(
                       value: _kind,
                       items: const [
                         DropdownMenuItem(value: 'field', child: Text('مجال')),
@@ -732,7 +733,7 @@ class _AcademyCloudGovernanceScreenState
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
                             labelText: 'المراجعة الدورية (1–36 شهرًا)')),
-                    DropdownButtonFormField<String>(
+                    AcademyDropdownFormField<String>(
                         isExpanded: true,
                         initialValue: _language,
                         decoration:
@@ -790,7 +791,7 @@ class _AcademyCloudGovernanceScreenState
                         decoration: const InputDecoration(
                             labelText:
                                 'الساعات المخططة (1–2000 عند الاعتماد)')),
-                    DropdownButtonFormField<String>(
+                    AcademyDropdownFormField<String>(
                         isExpanded: true,
                         key: ValueKey('level-$_level'),
                         initialValue: _level,
@@ -805,7 +806,7 @@ class _AcademyCloudGovernanceScreenState
                         ],
                         onChanged:
                             _busy ? null : (v) => setState(() => _level = v!)),
-                    DropdownButtonFormField<String>(
+                    AcademyDropdownFormField<String>(
                         isExpanded: true,
                         key: ValueKey('mode-$_deliveryMode'),
                         initialValue: _deliveryMode,
@@ -837,7 +838,7 @@ class _AcademyCloudGovernanceScreenState
                         maxLines: 2,
                         decoration: const InputDecoration(
                             labelText: 'المدرّسون (مفصولون بفواصل، حتى 10)')),
-                    DropdownButtonFormField<String>(
+                    AcademyDropdownFormField<String>(
                         isExpanded: true,
                         initialValue: _programMode,
                         decoration:
@@ -913,7 +914,7 @@ class _AcademyCloudGovernanceScreenState
                         maxLines: 2,
                         decoration: const InputDecoration(
                             labelText: 'المدرّسون (بفواصل، حتى 10)')),
-                    DropdownButtonFormField<String>(
+                    AcademyDropdownFormField<String>(
                         isExpanded: true,
                         key: ValueKey('course-level-$_courseLevel'),
                         initialValue: _courseLevel,
@@ -929,7 +930,7 @@ class _AcademyCloudGovernanceScreenState
                             ? null
                             : (v) =>
                                 setState(() => _courseLevel = v ?? 'beginner')),
-                    DropdownButtonFormField<String>(
+                    AcademyDropdownFormField<String>(
                         isExpanded: true,
                         key: ValueKey('course-mode-$_courseMode'),
                         initialValue: _courseMode,
@@ -1091,7 +1092,7 @@ class _AcademyCloudGovernanceScreenState
                 Wrap(spacing: 10, runSpacing: 10, children: [
                   SizedBox(
                       width: 180,
-                      child: DropdownButtonFormField<String>(
+                      child: AcademyDropdownFormField<String>(
                           isExpanded: true,
                           initialValue: _listType,
                           decoration:
@@ -1117,7 +1118,7 @@ class _AcademyCloudGovernanceScreenState
                               setState(() => _listType = v ?? 'all'))),
                   SizedBox(
                       width: 175,
-                      child: DropdownButtonFormField<String>(
+                      child: AcademyDropdownFormField<String>(
                           isExpanded: true,
                           initialValue: _listStatus,
                           decoration:

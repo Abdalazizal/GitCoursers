@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'package:flutter/material.dart';
@@ -191,7 +192,7 @@ class _AcademyDepartmentOperationsScreenState
     Widget choose(String label, String current, List<String> values,
             void Function(String) onChange,
             {Map<String, String> names = const {}}) =>
-        DropdownButtonFormField<String>(
+        AcademyDropdownFormField<String>(
             initialValue: current,
             decoration: InputDecoration(labelText: label),
             isExpanded: true,

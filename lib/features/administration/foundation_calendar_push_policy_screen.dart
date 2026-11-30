@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_institution_admin_session.dart';
@@ -88,7 +89,7 @@ class _PolicyState extends FoundationInstitutionAdminState<
                       toggle('allowAdmin', 'الإدارة'),
                       ListTile(
                           title: const Text('سقف تسجيل الأجهزة الجديدة'),
-                          trailing: DropdownButton<int>(
+                          trailing: AcademyDropdown<int>(
                               value: policy!['maxDevices'] as int,
                               items: [
                                 for (var i = 1; i <= 5; i++)

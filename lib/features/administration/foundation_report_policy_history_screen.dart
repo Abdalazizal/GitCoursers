@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_report_design.dart';
@@ -118,7 +119,7 @@ class _HistoryState extends FoundationInstitutionAdminState<
               ? const Center(child: Text('أعد تسجيل الدخول.'))
               : ListView(padding: const EdgeInsets.all(16), children: [
                   institutionField(),
-                  DropdownButtonFormField<int>(
+                  AcademyDropdownFormField<int>(
                       isExpanded: true,
                       initialValue: _days,
                       items: [

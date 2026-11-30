@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -408,7 +409,7 @@ class _SyncState extends State<_KnowledgePreferencesSyncScreenBody>
                           const Text(
                               'معاينة يدوية تحفظ القالب السحابي بمعرفه الأصلي، وتحتفظ بالمحلي المختلف بمعرف جديد. قد يظهر قالبان بالعنوان نفسه. لن تُحذف أي نسخة.'),
                           const SizedBox(height: 12),
-                          DropdownButton<String>(
+                          AcademyDropdown<String>(
                               value: viewChoice,
                               isExpanded: true,
                               onChanged: !same || busy

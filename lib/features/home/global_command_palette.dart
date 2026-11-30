@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
+import '../../core/ai/intent_model.dart';
 import '../../core/catalog/catalog_search.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/catalog/catalog_visuals.dart';
@@ -21,10 +22,60 @@ class GlobalCommandPalette extends StatefulWidget {
 
 class _GlobalCommandPaletteState extends State<GlobalCommandPalette> {
   String query = '';
+  IntentModel? _model;
+
+  @override
+  void initState() {
+    super.initState();
+    // The on-device model is optional: without it the palette is the plain
+    // title search it always was.
+    _model = IntentModel.cached;
+    if (_model != null) return;
+    IntentModel.load().then((m) {
+      if (mounted) setState(() => _model = m);
+    }, onError: (_) {});
+  }
+
+  /// Entries the model suggests for a sentence, limited to the sections this
+  /// user can see (hidden or disabled entries are never suggested).
+  List<(CatalogMatch, double)> _understood(String text) {
+    final model = _model;
+    if (model == null || IntentModel.normalize(text).isEmpty) return const [];
+    final confident = model.answer(text);
+    final out = <(CatalogMatch, double)>[];
+    for (final guess in model.rank(text)) {
+      if (guess.confidence < (confident == null ? .2 : .08)) continue;
+      for (final section in widget.sections) {
+        if (section['enabled'] == false || section['children'] is! List) {
+          continue;
+        }
+        for (final child in section['children'] as List) {
+          if (child is Map &&
+              child['enabled'] != false &&
+              child['id'] == guess.id) {
+            out.add((
+              CatalogMatch(
+                  section: section,
+                  child: Map<String, dynamic>.from(child),
+                  score: (guess.confidence * 100).round()),
+              guess.confidence
+            ));
+          }
+        }
+      }
+    }
+    return out;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final results = CatalogSearch.find(widget.sections, query);
+    final understood = _understood(query);
+    final understoodIds = {for (final u in understood) u.$1.childId};
+    final results = [
+      for (final r in CatalogSearch.find(widget.sections, query))
+        if (r.childId == null || !understoodIds.contains(r.childId)) r
+    ];
     final keyboard = MediaQuery.viewInsetsOf(context).bottom;
     return SafeArea(
         child: Padding(
@@ -67,9 +118,9 @@ class _GlobalCommandPaletteState extends State<GlobalCommandPalette> {
                                           prefixIcon: Icon(
                                               Icons.travel_explore_rounded),
                                           hintText:
-                                              'ابحث في 15 قسمًا و134 نظامًا فرعيًا',
+                                              'ابحث أو اكتب ما تريد: «بدي أشوف علاماتي»',
                                           helperText:
-                                              'البحث في عناوين الأنظمة ووصفها، وليس بياناتك الخاصة'),
+                                              'يفهم الجملة نموذج ذكاء اصطناعي يعمل على جهازك؛ لا يُرسل ما تكتبه'),
                                       onChanged: (text) =>
                                           setState(() => query = text)),
                                   const SizedBox(height: 14),
@@ -90,17 +141,35 @@ class _GlobalCommandPaletteState extends State<GlobalCommandPalette> {
                                                   const Text(
                                                       'ابدأ بكتابة درس، مختبر، ملخص، مشروع أو قسم'),
                                                 ]))
-                                          : results.isEmpty
+                                          : results.isEmpty &&
+                                                  understood.isEmpty
                                               ? const Center(
                                                   child: Text(
                                                       'لا توجد نتائج. جرّب كلمات أخرى.'))
                                               : ListView.separated(
-                                                  itemCount: results.length,
+                                                  itemCount: results.length +
+                                                      understood.length,
                                                   separatorBuilder: (_, __) =>
                                                       const Divider(height: 1),
                                                   itemBuilder:
                                                       (context, index) {
-                                                    final item = results[index];
+                                                    if (index <
+                                                        understood.length) {
+                                                      final (item, confidence) =
+                                                          understood[index];
+                                                      return _UnderstoodRow(
+                                                          match: item,
+                                                          confidence:
+                                                              confidence,
+                                                          onTap: () {
+                                                            Navigator.pop(
+                                                                context);
+                                                            widget
+                                                                .onSelect(item);
+                                                          });
+                                                    }
+                                                    final item = results[index -
+                                                        understood.length];
                                                     final entry = item.child ??
                                                         item.section;
                                                     return HorizonListRow(
@@ -129,5 +198,30 @@ class _GlobalCommandPaletteState extends State<GlobalCommandPalette> {
                                                         });
                                                   })),
                                 ])))))));
+  }
+}
+
+/// A suggestion from the on-device intent model, with its confidence.
+class _UnderstoodRow extends StatelessWidget {
+  const _UnderstoodRow(
+      {required this.match, required this.confidence, required this.onTap});
+  final CatalogMatch match;
+  final double confidence;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final percent = (confidence * 100).round();
+    return HorizonListRow(
+        leading: CircleAvatar(
+            backgroundColor: scheme.tertiaryContainer,
+            child: Icon(Icons.auto_awesome_rounded,
+                color: scheme.onTertiaryContainer)),
+        title: Text(match.title),
+        subtitle: Text(
+            'فهمتُ أنك تقصد هذا · ${match.section['title']} · ثقة $percent%'),
+        trailing: const Icon(Icons.arrow_back_ios_new_rounded, size: 16),
+        onTap: onTap);
   }
 }

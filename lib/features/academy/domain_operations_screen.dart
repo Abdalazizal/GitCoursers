@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'dart:convert';
@@ -427,7 +428,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
               controller: fieldLabel,
               enabled: widget.canEdit,
               decoration: const InputDecoration(labelText: 'اسم الحقل')),
-          DropdownButtonFormField<String>(
+          AcademyDropdownFormField<String>(
               isExpanded: true,
               initialValue: fieldType,
               items: const [
@@ -523,7 +524,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
             }
           }),
           const SizedBox(height: 12),
-          DropdownButtonFormField<String>(
+          AcademyDropdownFormField<String>(
               isExpanded: true,
               initialValue: status,
               decoration: const InputDecoration(

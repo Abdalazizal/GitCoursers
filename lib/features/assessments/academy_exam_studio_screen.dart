@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/academy/academy_exam_desk_cloud.dart';
@@ -291,7 +292,7 @@ class _DepartmentState extends State<_Department> {
                   ]),
                   if (_busy) const LinearProgressIndicator(),
                   if (_error != null) _ErrorText(_error!),
-                  DropdownButtonFormField<String>(
+                  AcademyDropdownFormField<String>(
                       isExpanded: true,
                       initialValue: _status ?? 'all',
                       decoration:

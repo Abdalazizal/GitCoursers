@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -1067,7 +1068,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                           const Text(
                               'الاعتراف يمنح استيفاء شرط محدد فقط. لا ينشئ شهادة رسمية أو درجة امتحان. '
                               'تتطلب الموافقة مسؤولًا آخر غير مقدم الطلب، وتُوثق بصمة دليل SHA-256.'),
-                          DropdownButtonFormField<String>(
+                          AcademyDropdownFormField<String>(
                               isExpanded: true,
                               initialValue: type,
                               items: const [
@@ -1079,7 +1080,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                               onChanged: working
                                   ? null
                                   : (v) => update(() => type = v ?? type)),
-                          DropdownButtonFormField<String>(
+                          AcademyDropdownFormField<String>(
                               isExpanded: true,
                               initialValue: decision,
                               items: const [
@@ -2070,7 +2071,7 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
               labelText: label, border: const OutlineInputBorder()));
   Widget _selector(String value, Map<String, String> choices,
           ValueChanged<String?> onChanged) =>
-      DropdownButtonFormField<String>(
+      AcademyDropdownFormField<String>(
           initialValue: value,
           isExpanded: true,
           decoration: const InputDecoration(border: OutlineInputBorder()),
@@ -2151,7 +2152,7 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
                           width: 520,
                           child:
                               Column(mainAxisSize: MainAxisSize.min, children: [
-                            DropdownButtonFormField<String>(
+                            AcademyDropdownFormField<String>(
                                 initialValue: type,
                                 isExpanded: true,
                                 decoration: const InputDecoration(
@@ -2166,7 +2167,7 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
                                     update(() => type = v ?? type)),
                             const SizedBox(height: 10),
                             if (type == 'lesson' && widget.lessons.isNotEmpty)
-                              DropdownButtonFormField<String>(
+                              AcademyDropdownFormField<String>(
                                   initialValue: widget.lessons
                                           .any((x) => _id(x) == id.text)
                                       ? id.text
@@ -2183,7 +2184,7 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
                                   onChanged: (v) =>
                                       update(() => id.text = v ?? id.text)),
                             if (type == 'unit' && widget.units.isNotEmpty)
-                              DropdownButtonFormField<String>(
+                              AcademyDropdownFormField<String>(
                                   initialValue:
                                       widget.units.any((x) => _id(x) == id.text)
                                           ? id.text
@@ -2257,7 +2258,7 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
                     })),
             const SizedBox(height: 9),
             if (_targetType == 'lesson' && widget.lessons.isNotEmpty)
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                   initialValue:
                       widget.lessons.any((r) => _id(r) == _target.text)
                           ? _target.text
@@ -2272,7 +2273,7 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
                   ],
                   onChanged: (v) => setState(() => _target.text = v ?? '')),
             if (_targetType == 'unit' && widget.units.isNotEmpty)
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                   initialValue: widget.units.any((r) => _id(r) == _target.text)
                       ? _target.text
                       : null,

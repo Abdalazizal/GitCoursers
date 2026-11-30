@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_recommendation_archive_cloud.dart';
@@ -106,7 +107,7 @@ class _ArchiveState extends AcademyRecommendationSession<
         if (mounted && same) setState(() => _comparison = r);
       });
   Widget _selector(String label, String? value, ValueChanged<String?> set) =>
-      DropdownButtonFormField<String>(
+      AcademyDropdownFormField<String>(
           initialValue: value,
           key: ValueKey('$label/$value'),
           isExpanded: true,

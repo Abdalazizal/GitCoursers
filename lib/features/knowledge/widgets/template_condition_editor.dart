@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/template_field_rules.dart';
 import '../../../core/knowledge/editor/template_required_condition.dart';
@@ -71,7 +72,7 @@ class TemplateConditionEditor extends StatelessWidget {
                 icon: const Icon(Icons.remove_circle_outline))
           ]),
           if (c.composite) ...[
-            DropdownButtonFormField<String>(
+            AcademyDropdownFormField<String>(
                 isExpanded: true,
                 key: ValueKey('$path:mode:${c.mode}'),
                 initialValue: c.mode,
@@ -98,7 +99,7 @@ class TemplateConditionEditor extends StatelessWidget {
                 icon: const Icon(Icons.add),
                 label: const Text('إضافة شرط للمجموعة')),
           ] else ...[
-            DropdownButtonFormField<String>(
+            AcademyDropdownFormField<String>(
                 key: ValueKey('$path:field:${c.field}'),
                 initialValue:
                     available.any((s) => s.name == c.field) ? c.field : null,
@@ -115,7 +116,7 @@ class TemplateConditionEditor extends StatelessWidget {
                     change(atom(sources.firstWhere((s) => s.name == v)));
                   }
                 }),
-            DropdownButtonFormField<String>(
+            AcademyDropdownFormField<String>(
                 key: ValueKey('$path:value:${c.field}:${c.equals}'),
                 initialValue: options.contains(c.equals) ? c.equals : null,
                 isExpanded: true,

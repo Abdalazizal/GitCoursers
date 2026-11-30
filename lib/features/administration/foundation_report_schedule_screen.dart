@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_report_design.dart';
@@ -240,7 +241,7 @@ class _ScheduleState extends FoundationInstitutionAdminState<
                 : ListView(padding: const EdgeInsets.all(16), children: [
                     institutionField(),
                     const SizedBox(height: 12),
-                    DropdownButtonFormField<int>(
+                    AcademyDropdownFormField<int>(
                         isExpanded: true,
                         initialValue: _days,
                         decoration:

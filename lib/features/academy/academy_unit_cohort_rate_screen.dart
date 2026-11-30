@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/text_limits.dart';
 import '../../core/export/safe_csv.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -234,7 +235,7 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
                   'بنفس التسجيل الحالي. لا تعني هذه النسبة نجاحًا في درجات رسمية.'),
               const SizedBox(height: 12),
               if (widget.units.isNotEmpty)
-                DropdownButtonFormField<String>(
+                AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: _unit,
                     decoration: const InputDecoration(labelText: 'الوحدة'),

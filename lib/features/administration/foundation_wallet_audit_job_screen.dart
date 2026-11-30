@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -307,7 +308,7 @@ class _AuditState extends FoundationInstitutionAdminState<
                               : 'آخر تشغيل: ${DateTime.fromMillisecondsSinceEpoch(worker!['lastRunAtMs'] as int).toLocal()}'),
                           subtitle: Text(
                               'فُحصت ${worker!['scanned'] ?? 0} • تقدمت ${worker!['advanced'] ?? 0} • اكتملت ${worker!['complete'] ?? 0} • توقفت ${worker!['paused'] ?? 0} • مؤسسات متوقفة ${worker!['institutionPaused'] ?? 0} • فشلت ${worker!['failed'] ?? 0}'))),
-                DropdownButton<String>(
+                AcademyDropdown<String>(
                     value: jobFilter,
                     isExpanded: true,
                     items: [

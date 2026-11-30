@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../core/cloud/studio_remote_media.dart';
@@ -1198,7 +1199,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                     children: [
                                   const Text(
                                       'اختر نوع المكوّن. تُحفظ البيانات محليًا، دون تنفيذ شيفرات أو تحميل روابط.'),
-                                  DropdownButtonFormField<String>(
+                                  AcademyDropdownFormField<String>(
                                       isExpanded: true,
                                       initialValue: kind,
                                       decoration: const InputDecoration(
@@ -1498,7 +1499,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                       value: locked,
                                       onChanged: (v) =>
                                           refresh(() => locked = v)),
-                                  DropdownButtonFormField<String>(
+                                  AcademyDropdownFormField<String>(
                                       isExpanded: true,
                                       initialValue: kind,
                                       decoration: const InputDecoration(
@@ -1532,7 +1533,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                       decoration: const InputDecoration(
                                           labelText: 'المحتوى')),
                                   const SizedBox(height: 12),
-                                  DropdownButtonFormField<String>(
+                                  AcademyDropdownFormField<String>(
                                       isExpanded: true,
                                       initialValue: width,
                                       decoration: const InputDecoration(
@@ -1614,7 +1615,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                       'الظهور من الساعة $startHour حتى $endHour'),
                                   Row(children: [
                                     Expanded(
-                                        child: DropdownButtonFormField<int>(
+                                        child: AcademyDropdownFormField<int>(
                                             isExpanded: true,
                                             initialValue: startHour,
                                             decoration: const InputDecoration(
@@ -1632,7 +1633,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                             })),
                                     const SizedBox(width: 12),
                                     Expanded(
-                                        child: DropdownButtonFormField<int>(
+                                        child: AcademyDropdownFormField<int>(
                                             isExpanded: true,
                                             initialValue: endHour,
                                             decoration: const InputDecoration(
@@ -1652,7 +1653,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                   const SizedBox(height: 8),
                                   Row(children: [
                                     Expanded(
-                                        child: DropdownButtonFormField<int>(
+                                        child: AcademyDropdownFormField<int>(
                                             isExpanded: true,
                                             initialValue: startMinute,
                                             decoration: const InputDecoration(
@@ -1669,7 +1670,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                             })),
                                     const SizedBox(width: 8),
                                     Expanded(
-                                        child: DropdownButtonFormField<int>(
+                                        child: AcademyDropdownFormField<int>(
                                             isExpanded: true,
                                             initialValue: endMinute,
                                             decoration: const InputDecoration(
@@ -1749,7 +1750,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                       onChanged: (v) =>
                                           refresh(() => autoContrast = v)),
                                   const SizedBox(height: 12),
-                                  DropdownButtonFormField<String>(
+                                  AcademyDropdownFormField<String>(
                                       isExpanded: true,
                                       initialValue: cardContext,
                                       decoration: const InputDecoration(
@@ -1823,7 +1824,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                       divisions: 16,
                                       onChanged: (v) =>
                                           refresh(() => opacity = v)),
-                                  DropdownButtonFormField<String>(
+                                  AcademyDropdownFormField<String>(
                                       isExpanded: true,
                                       initialValue: alignment,
                                       decoration: const InputDecoration(
@@ -2071,7 +2072,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                           : 'قالب ملاحظات')),
                                   ]),
                                   const SizedBox(height: 8),
-                                  DropdownButtonFormField<String>(
+                                  AcademyDropdownFormField<String>(
                                       isExpanded: true,
                                       initialValue: componentLayout,
                                       decoration: const InputDecoration(
@@ -2101,7 +2102,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                       'محرر التموضع الحر للمكونات • مواقع مستقلة لكل جهاز',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold)),
-                                  DropdownButtonFormField<String>(
+                                  AcademyDropdownFormField<String>(
                                       isExpanded: true,
                                       initialValue: canvasDevice,
                                       decoration: const InputDecoration(
@@ -2270,7 +2271,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                           child: Icon(Icons
                                                               .drag_indicator))),
                                                   Expanded(
-                                                      child: DropdownButton<
+                                                      child: AcademyDropdown<
                                                               String>(
                                                           isExpanded: true,
                                                           value:
@@ -2680,7 +2681,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                     'cloud_metric') ...[
                                                   const Text(
                                                       'هذا المؤشر يُقرأ من خادم مصرح به فقط؛ لا تظهر قيمة عند عدم الاتصال أو غياب البيانات. لا يمكن للطالب كتابة الأرقام.'),
-                                                  DropdownButtonFormField<
+                                                  AcademyDropdownFormField<
                                                       String>(
                                                     isExpanded: true,
                                                     initialValue: HomeDynamicCards
@@ -2729,7 +2730,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                 if (draftComponents[i]
                                                         ['type'] ==
                                                     'live_metric')
-                                                  DropdownButtonFormField<
+                                                  AcademyDropdownFormField<
                                                       String>(
                                                     isExpanded: true,
                                                     initialValue: HomeDynamicCards

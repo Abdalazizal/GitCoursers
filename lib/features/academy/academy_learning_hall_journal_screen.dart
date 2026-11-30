@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -320,7 +321,7 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
                 'الإدخال يدوي، ولا يؤكد مشاهدة الفيديو أو استماع الصوت أو اجتياز الدرس. '
                 'يتحقق الخادم من تسجيلك الحالي ويمنع الوصول عند قفل الدرس.'),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
+            AcademyDropdownFormField<String>(
                 isExpanded: true,
                 initialValue: _kind,
                 decoration: const InputDecoration(labelText: 'نوع المحتوى'),

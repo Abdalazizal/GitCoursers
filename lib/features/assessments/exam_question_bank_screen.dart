@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
@@ -363,7 +364,7 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
                           Expanded(
                               child:
                                   Text('${labels[k]} (${available[k]} متاح)')),
-                          DropdownButton<int>(
+                          AcademyDropdown<int>(
                               value: quotas[k],
                               items: [
                                 for (var n = 0;
@@ -509,7 +510,7 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
                     icon: const Icon(Icons.search))),
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => _applySearch()),
-        DropdownButtonFormField<String>(
+        AcademyDropdownFormField<String>(
             initialValue: _kind,
             isExpanded: true,
             decoration: const InputDecoration(labelText: 'نوع السؤال'),

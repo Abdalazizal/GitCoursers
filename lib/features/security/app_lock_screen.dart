@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -140,7 +141,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
                       needsCheck: true)),
           ListTile(
             title: const Text('متى يُطلب التحقق مجددًا'),
-            trailing: DropdownButton<int>(
+            trailing: AcademyDropdown<int>(
                 value: _settings.lockAfterSeconds,
                 items: [
                   for (final e in AppLockSettings.delays.entries)

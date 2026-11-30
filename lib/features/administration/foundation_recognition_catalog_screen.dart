@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -386,7 +387,7 @@ class _CatalogState extends State<_FoundationRecognitionCatalogScreenBody> {
     }
 
     return Column(children: [
-      DropdownButtonFormField<String>(
+      AcademyDropdownFormField<String>(
           isExpanded: true,
           initialValue: style['icon'] as String,
           decoration: const InputDecoration(labelText: 'رمز الشارة'),
@@ -404,7 +405,7 @@ class _CatalogState extends State<_FoundationRecognitionCatalogScreenBody> {
                     });
                   }
                 }),
-      DropdownButtonFormField<String>(
+      AcademyDropdownFormField<String>(
           isExpanded: true,
           initialValue: style['color'] as String,
           decoration: const InputDecoration(labelText: 'لون الشارة'),
@@ -423,7 +424,7 @@ class _CatalogState extends State<_FoundationRecognitionCatalogScreenBody> {
                   }
                 }),
       if (additional.isNotEmpty)
-        DropdownButtonFormField<String>(
+        AcademyDropdownFormField<String>(
             isExpanded: true,
             initialValue: row['conditionMode'] as String? ?? 'all',
             decoration: const InputDecoration(labelText: 'دمج شروط المنح'),
@@ -439,7 +440,7 @@ class _CatalogState extends State<_FoundationRecognitionCatalogScreenBody> {
       for (var i = 0; i < additional.length; i++)
         Row(key: ValueKey('${row['name']}-$i-$_generation'), children: [
           Expanded(
-              child: DropdownButtonFormField<String>(
+              child: AcademyDropdownFormField<String>(
                   isExpanded: true,
                   initialValue: additional[i]['metric'] as String,
                   items: [
@@ -529,7 +530,7 @@ class _CatalogState extends State<_FoundationRecognitionCatalogScreenBody> {
                   decoration: const InputDecoration(labelText: 'الاسم'),
                   onChanged: (v) => row['name'] = v),
               if (badge)
-                DropdownButtonFormField<String>(
+                AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: row['metric'] as String,
                     decoration: const InputDecoration(labelText: 'شرط المنح'),

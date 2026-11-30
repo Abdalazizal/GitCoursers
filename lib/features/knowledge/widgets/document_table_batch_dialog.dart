@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import '../../../app/text_limits.dart';
 import '../../../core/knowledge/editor/document_table_analysis.dart';
 import 'package:flutter/material.dart';
@@ -84,7 +85,7 @@ class _State extends State<DocumentTableBatchDialog> {
                     children: [
                   Text(
                       'الصفوف المحددة ${selected.length} من ${t.bodyRows} • لا يتغير رأس الجدول'),
-                  DropdownButtonFormField<int>(
+                  AcademyDropdownFormField<int>(
                       isExpanded: true,
                       initialValue: column,
                       decoration: const InputDecoration(labelText: 'العمود'),
@@ -100,7 +101,7 @@ class _State extends State<DocumentTableBatchDialog> {
                             page = 0;
                             invalidate();
                           })),
-                  DropdownButtonFormField<String>(
+                  AcademyDropdownFormField<String>(
                       isExpanded: true,
                       initialValue: action,
                       decoration:

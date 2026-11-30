@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/template_field_rules.dart';
 import '../../../core/knowledge/editor/template_required_condition.dart';
@@ -82,7 +83,7 @@ class _RuleState extends State<TemplateFieldRuleDialog> {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                    DropdownButtonFormField<String>(
+                    AcademyDropdownFormField<String>(
                         isExpanded: true,
                         initialValue: kind,
                         decoration:

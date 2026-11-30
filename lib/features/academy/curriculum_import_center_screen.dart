@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -908,7 +909,7 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                                     'أفهم أن العناصر المستثناة لن تُنشأ في هذه الدفعة')),
                           ],
                           if (count > 1)
-                            DropdownButtonFormField<int>(
+                            AcademyDropdownFormField<int>(
                                 isExpanded: true,
                                 initialValue: _page,
                                 decoration: const InputDecoration(

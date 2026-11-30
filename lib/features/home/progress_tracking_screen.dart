@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../core/home/home_progress_coordinator.dart';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -408,7 +409,7 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
                       : 'الإنجاز الإجمالي: ${insight['percent']}٪'),
                   const SizedBox(height: 10),
                   Wrap(spacing: 12, children: [
-                    DropdownButton<int>(
+                    AcademyDropdown<int>(
                         value: _insightDays,
                         items: const [7, 30, 90, 365]
                             .map((v) => DropdownMenuItem(
@@ -418,7 +419,7 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
                               if (v != null) _insightDays = v;
                               _selectedBucket = null;
                             })),
-                    DropdownButton<int>(
+                    AcademyDropdown<int>(
                         value: _insightBuckets,
                         items: const [4, 8, 12, 24]
                             .map((v) => DropdownMenuItem(
@@ -527,7 +528,7 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                  DropdownButton<int>(
+                  AcademyDropdown<int>(
                       value: _comparisonLevel,
                       isExpanded: true,
                       items: const [

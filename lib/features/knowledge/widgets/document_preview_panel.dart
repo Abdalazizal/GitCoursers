@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import '../../../core/knowledge/editor/document_preview_settings.dart';
 import 'document_preview_controls.dart';
 import 'package:flutter/material.dart';
@@ -131,7 +132,7 @@ class _DocumentPreviewPanelState extends State<DocumentPreviewPanel> {
                     }))
         ]),
         if (headings.isNotEmpty)
-          DropdownButtonFormField<int>(
+          AcademyDropdownFormField<int>(
               key: ValueKey('jump:$index:$kind:$query'),
               isExpanded: true,
               initialValue: null,

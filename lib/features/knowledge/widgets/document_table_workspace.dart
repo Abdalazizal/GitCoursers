@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import 'document_table_analysis_dialog.dart';
 import 'package:flutter/services.dart';
 import 'document_table_batch_dialog.dart';
@@ -221,7 +222,7 @@ class _TableState extends State<DocumentTableWorkspace> {
                             label: const Text('نسخ TSV آمن'))
                       ]),
                   const Divider(),
-                  DropdownButtonFormField<int>(
+                  AcademyDropdownFormField<int>(
                       key: ValueKey('column:${t.columns}:$column'),
                       initialValue: column,
                       isExpanded: true,
@@ -237,7 +238,7 @@ class _TableState extends State<DocumentTableWorkspace> {
                       onChanged: (v) {
                         if (v != null) setState(() => column = v);
                       }),
-                  DropdownButtonFormField<String>(
+                  AcademyDropdownFormField<String>(
                       isExpanded: true,
                       key: ValueKey('alignment:$column:${t.alignment[column]}'),
                       initialValue: t.alignment[column],

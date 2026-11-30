@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import 'widgets/studio_remote_media_player.dart';
@@ -2682,7 +2683,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                 border: OutlineInputBorder())),
         const SizedBox(height: 9),
         Wrap(spacing: 10, runSpacing: 8, children: [
-          DropdownButton<String>(
+          AcademyDropdown<String>(
               value: _todayPriority,
               items: const [
                 DropdownMenuItem(value: 'all', child: Text('جميع الأولويات')),
@@ -2693,7 +2694,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
               ],
               onChanged: (value) =>
                   setState(() => _todayPriority = value ?? 'all')),
-          DropdownButton<String>(
+          AcademyDropdown<String>(
               value: _todayOrder,
               items: const [
                 DropdownMenuItem(
@@ -4239,7 +4240,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           children: [
             ListTile(
                 title: const Text('نافذة الدراسة اليومية'),
-                trailing: DropdownButton<String>(
+                trailing: AcademyDropdown<String>(
                     value: (preferences['recommendationOpeningHour'] == 6)
                         ? 'early'
                         : 'regular',
@@ -5123,7 +5124,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                     content: SingleChildScrollView(
                         child:
                             Column(mainAxisSize: MainAxisSize.min, children: [
-                      DropdownButton<String>(
+                      AcademyDropdown<String>(
                           value: id,
                           isExpanded: true,
                           items: [
@@ -5134,7 +5135,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                           onChanged: (v) {
                             if (v != null) update(() => id = v);
                           }),
-                      DropdownButton<int>(
+                      AcademyDropdown<int>(
                           value: weekday,
                           isExpanded: true,
                           items: [
@@ -5147,7 +5148,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                           onChanged: (v) {
                             if (v != null) update(() => weekday = v);
                           }),
-                      DropdownButton<String>(
+                      AcademyDropdown<String>(
                           value: mode,
                           isExpanded: true,
                           items: [

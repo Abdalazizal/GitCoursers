@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -643,7 +644,7 @@ class _CertificateState extends State<_AcademyCompletionCertificateScreenBody> {
                         }),
                     decoration:
                         const InputDecoration(labelText: 'معرف المؤسسة')),
-                DropdownButtonFormField<String>(
+                AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: _registryStatus,
                     decoration: const InputDecoration(

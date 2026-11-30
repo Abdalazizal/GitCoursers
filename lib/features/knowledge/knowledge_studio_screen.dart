@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import 'widgets/share_restore_dialog.dart';
@@ -3563,7 +3564,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                           children: [
                                         const Text(
                                             'تُشارك العنوان والمحتوى فقط مع معرف حساب محدد. لا تتزامن النسخة مع الأصل المحلي.'),
-                                        DropdownButton<Map<String, dynamic>>(
+                                        AcademyDropdown<Map<String, dynamic>>(
                                             isExpanded: true,
                                             value: selected,
                                             hint: const Text('اختر الملخص'),
@@ -3587,7 +3588,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                             decoration: const InputDecoration(
                                                 labelText:
                                                     'معرف حساب المستلم UID')),
-                                        DropdownButton<String>(
+                                        AcademyDropdown<String>(
                                             value: role,
                                             items: const [
                                               DropdownMenuItem(
@@ -3600,7 +3601,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                             onChanged: (v) => update(
                                                 () => role = v ?? 'read')),
                                         if (role == 'edit')
-                                          DropdownButton<int>(
+                                          AcademyDropdown<int>(
                                               isExpanded: true,
                                               value: editDays ?? 0,
                                               items: const [
@@ -5002,7 +5003,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                               })),
                                                     SizedBox(
                                                         width: 170,
-                                                        child: DropdownButtonFormField<
+                                                        child: AcademyDropdownFormField<
                                                                 String>(
                                                             isExpanded: true,
                                                             initialValue:
@@ -5034,7 +5035,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                                 }))),
                                                     SizedBox(
                                                         width: 180,
-                                                        child: DropdownButtonFormField<
+                                                        child: AcademyDropdownFormField<
                                                                 String>(
                                                             isExpanded: true,
                                                             initialValue:
@@ -5078,7 +5079,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                                 }))),
                                                     SizedBox(
                                                         width: 180,
-                                                        child: DropdownButtonFormField<
+                                                        child: AcademyDropdownFormField<
                                                                 String>(
                                                             isExpanded: true,
                                                             initialValue:

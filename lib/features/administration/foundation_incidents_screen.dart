@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -103,7 +104,7 @@ class _FoundationIncidentsScreenState
                             child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                              DropdownButtonFormField<int>(
+                              AcademyDropdownFormField<int>(
                                   isExpanded: true,
                                   initialValue: stages,
                                   decoration: const InputDecoration(
@@ -153,7 +154,7 @@ class _FoundationIncidentsScreenState
                                         for (var c = 0; c < 5; c++)
                                           SizedBox(
                                               width: 75,
-                                              child: DropdownButton<int>(
+                                              child: AcademyDropdown<int>(
                                                   isExpanded: true,
                                                   value: matrix[r * 5 + c],
                                                   items: [
@@ -429,7 +430,7 @@ class _FoundationIncidentsScreenState
                             child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                              DropdownButtonFormField<String>(
+                              AcademyDropdownFormField<String>(
                                   isExpanded: true,
                                   initialValue: type,
                                   decoration: const InputDecoration(
@@ -442,7 +443,7 @@ class _FoundationIncidentsScreenState
                                     if (v != null) update(() => type = v);
                                   }),
                               const SizedBox(height: 12),
-                              DropdownButtonFormField<String>(
+                              AcademyDropdownFormField<String>(
                                   isExpanded: true,
                                   initialValue: severity,
                                   decoration: const InputDecoration(
@@ -733,7 +734,7 @@ class _FoundationIncidentsScreenState
                                     child: const Text('إزالة الموعد'))
                               ]),
                               if (row['type'] == 'risk')
-                                DropdownButtonFormField<int>(
+                                AcademyDropdownFormField<int>(
                                     isExpanded: true,
                                     initialValue: likelihood ?? 0,
                                     decoration: const InputDecoration(
@@ -880,7 +881,7 @@ class _FoundationIncidentsScreenState
                         icon: Icons.assignment_outlined)
                 ]),
                 const Text('الأعداد والتصفية تخص السجلات المحمّلة فقط.'),
-                DropdownButtonFormField<String>(
+                AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: _filter,
                     decoration: const InputDecoration(
@@ -904,7 +905,7 @@ class _FoundationIncidentsScreenState
                             }
                           }),
                 const SizedBox(height: 8),
-                DropdownButtonFormField<String>(
+                AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: _typeFilter,
                     decoration: const InputDecoration(labelText: 'نوع السجل'),
@@ -927,7 +928,7 @@ class _FoundationIncidentsScreenState
                             }
                           }),
                 const SizedBox(height: 8),
-                DropdownButtonFormField<String>(
+                AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: _severityFilter,
                     decoration: const InputDecoration(labelText: 'الأهمية'),

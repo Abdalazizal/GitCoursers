@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -887,7 +888,7 @@ class _AcademyDepartmentEnterpriseScreenState
         .toList();
     if (options != null) {
       final selected = _field(name).text;
-      return DropdownButtonFormField<String>(
+      return AcademyDropdownFormField<String>(
           isExpanded: true,
           key: ValueKey('$_type$name'),
           initialValue: options.contains(selected) ? selected : options.first,
@@ -1009,7 +1010,7 @@ class _AcademyDepartmentEnterpriseScreenState
                 icon: const Icon(Icons.cloud_download),
                 label: const Text('قراءة السجلات والصلاحيات من الخادم')),
             if (const ['edit', 'schedule', 'enroll'].any(_rights.contains)) ...[
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                   isExpanded: true,
                   initialValue: _type,
                   decoration:

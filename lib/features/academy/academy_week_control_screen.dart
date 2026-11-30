@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -237,7 +238,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                                   maxLines: 2,
                                   decoration: const InputDecoration(
                                       labelText: 'مخرج التعلم المستهدف')),
-                              DropdownButtonFormField<String>(
+                              AcademyDropdownFormField<String>(
                                   isExpanded: true,
                                   initialValue: unit,
                                   decoration: const InputDecoration(
@@ -250,7 +251,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                                   ],
                                   onChanged: (v) => refresh(() => unit = v)),
                               const SizedBox(height: 8),
-                              DropdownButtonFormField<String>(
+                              AcademyDropdownFormField<String>(
                                   isExpanded: true,
                                   initialValue: mode,
                                   decoration: const InputDecoration(
@@ -280,7 +281,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                                   onChanged: (v) =>
                                       refresh(() => requiresPreviousWeek = v)),
                               if (requiresPreviousWeek)
-                                DropdownButtonFormField<String>(
+                                AcademyDropdownFormField<String>(
                                     isExpanded: true,
                                     initialValue: previousWeekId,
                                     decoration: const InputDecoration(
@@ -875,7 +876,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                       Wrap(spacing: 12, runSpacing: 8, children: [
                         SizedBox(
                             width: 230,
-                            child: DropdownButtonFormField<String>(
+                            child: AcademyDropdownFormField<String>(
                                 isExpanded: true,
                                 initialValue: _filterUnit,
                                 decoration:
@@ -892,7 +893,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                                     setState(() => _filterUnit = v))),
                         SizedBox(
                             width: 190,
-                            child: DropdownButtonFormField<String>(
+                            child: AcademyDropdownFormField<String>(
                                 isExpanded: true,
                                 initialValue: _filterMode,
                                 decoration: const InputDecoration(

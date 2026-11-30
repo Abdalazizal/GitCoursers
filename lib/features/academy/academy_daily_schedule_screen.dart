@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -322,7 +323,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                                       decoration: const InputDecoration(
                                           labelText:
                                               'المنطقة الزمنية IANA (مثل Asia/Aden)')),
-                                  DropdownButtonFormField<String>(
+                                  AcademyDropdownFormField<String>(
                                       isExpanded: true,
                                       initialValue: mode,
                                       items: [
@@ -494,7 +495,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                                           decoration: const InputDecoration(
                                               labelText:
                                                   'اسم الحصة أو النشاط')),
-                                      DropdownButtonFormField<String>(
+                                      AcademyDropdownFormField<String>(
                                           isExpanded: true,
                                           initialValue: type,
                                           decoration: const InputDecoration(
@@ -549,7 +550,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                                                                 'المسار / المجموعة'))),
                                           ]),
                                       if (widget.weekLessonIds.isNotEmpty)
-                                        DropdownButtonFormField<String>(
+                                        AcademyDropdownFormField<String>(
                                             isExpanded: true,
                                             initialValue: widget.weekLessonIds
                                                     .contains(lessonId)
@@ -626,7 +627,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                                                             labelText:
                                                                 'ربط حصة رسمية (اختياري)'))),
                                           ]),
-                                      DropdownButtonFormField<String>(
+                                      AcademyDropdownFormField<String>(
                                           isExpanded: true,
                                           initialValue: color,
                                           decoration: const InputDecoration(
@@ -1835,7 +1836,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                                                 WrapCrossAlignment.center,
                                             children: [
                                               const Text('دقة شبكة الإسقاط:'),
-                                              DropdownButton<int>(
+                                              AcademyDropdown<int>(
                                                   value: _gridStepSeconds,
                                                   items: const [
                                                     300,

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -2588,7 +2589,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                           title: const Text(
                                               'اختر الدورة المنشورة على الخادم'),
                                           content:
-                                              DropdownButtonFormField<String>(
+                                              AcademyDropdownFormField<String>(
                                                   initialValue: selected,
                                                   isExpanded: true,
                                                   items: [

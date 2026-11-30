@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/material.dart';
 import '../../../core/academy/academy_report_schedule.dart';
 
@@ -31,7 +32,7 @@ class FoundationReportSchedulePolicyPanel extends StatelessWidget {
                 title: const Text('التقاط التقارير تلقائيًا'),
                 value: enabled,
                 onChanged: busy ? null : onEnabled),
-            DropdownButtonFormField<int>(
+            AcademyDropdownFormField<int>(
                 isExpanded: true,
                 key: ValueKey('interval-$interval'),
                 initialValue: interval,
@@ -43,7 +44,7 @@ class FoundationReportSchedulePolicyPanel extends StatelessWidget {
                 ],
                 onChanged: busy ? null : (n) => onInterval(n!)),
             const SizedBox(height: 12),
-            DropdownButtonFormField<int>(
+            AcademyDropdownFormField<int>(
                 isExpanded: true,
                 key: ValueKey('retention-$retention'),
                 initialValue: retention,

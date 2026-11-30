@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -217,7 +218,7 @@ class _DelegationState extends FoundationInstitutionAdminState<
                                 : 'لا يوجد تفويض سارٍ'),
                             subtitle: Text(
                                 'المراجعة: ${grant?["revision"] ?? 0}${grant == null ? "" : "\nالانتهاء: ${DateTime.fromMillisecondsSinceEpoch(grant!["expiresAtMs"] as int).toLocal()}"}'))),
-                    DropdownButtonFormField<int>(
+                    AcademyDropdownFormField<int>(
                         isExpanded: true,
                         initialValue: days,
                         decoration:
@@ -246,7 +247,7 @@ class _DelegationState extends FoundationInstitutionAdminState<
                                       groups.remove(entry.key);
                                     }
                                   })),
-                    DropdownButtonFormField<int>(
+                    AcademyDropdownFormField<int>(
                         isExpanded: true,
                         initialValue: maxReportDays,
                         decoration: const InputDecoration(

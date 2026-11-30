@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -572,7 +573,7 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
                           decoration: const InputDecoration(
                               labelText: 'درجة المعيار 0–100')),
                       const SizedBox(height: 8),
-                      DropdownButtonFormField<String>(
+                      AcademyDropdownFormField<String>(
                           isExpanded: true,
                           initialValue: quizIds.contains(quizzes['${c['id']}'])
                               ? quizzes['${c['id']}']

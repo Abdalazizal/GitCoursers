@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -358,7 +359,7 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
                               _days.text = '0';
                             }
                           })),
-            DropdownButtonFormField<double>(
+            AcademyDropdownFormField<double>(
               isExpanded: true,
               initialValue: (_values['maxPlaybackSpeed'] as num).toDouble(),
               decoration: const InputDecoration(

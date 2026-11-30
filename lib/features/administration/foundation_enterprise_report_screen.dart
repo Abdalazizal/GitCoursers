@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'foundation_operations_health_screen.dart';
 import 'package:flutter/material.dart';
@@ -176,7 +177,7 @@ class _ReportState extends FoundationInstitutionAdminState<
                     else
                       institutionField(),
                     const SizedBox(height: 12),
-                    DropdownButtonFormField<int>(
+                    AcademyDropdownFormField<int>(
                         isExpanded: true,
                         key: ValueKey('$_days:$_maxDays'),
                         initialValue: _days,
@@ -216,7 +217,7 @@ class _ReportState extends FoundationInstitutionAdminState<
                       if (r.partial)
                         const Text(
                             'التقرير جزئي؛ راجع الأقسام غير المتاحة أو المتعارضة.'),
-                      DropdownButtonFormField<String>(
+                      AcademyDropdownFormField<String>(
                           isExpanded: true,
                           initialValue: _group,
                           decoration:

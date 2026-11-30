@@ -52,5 +52,6 @@ flutter:
     - assets/data/enterprise_extension_catalog.json
     - assets/data/official_system_order.json
     - assets/data/project_scope.json
+    - assets/ai/intent_model.json
     - assets/branding/smart_horizons_mark.svg
     - assets/branding/smart_horizons_icon_512.png

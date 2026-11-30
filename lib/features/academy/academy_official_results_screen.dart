@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -293,7 +294,7 @@ class _AcademyOfficialResultsScreenState
                                           decoration: const InputDecoration(
                                               labelText:
                                                   'المقرر أو المسار المنشور')),
-                                      DropdownButtonFormField<String>(
+                                      AcademyDropdownFormField<String>(
                                           isExpanded: true,
                                           initialValue: kind,
                                           decoration: const InputDecoration(
@@ -310,7 +311,7 @@ class _AcademyOfficialResultsScreenState
                                               ? (v) => update(() => kind = v!)
                                               : null),
                                       if (current != null)
-                                        DropdownButtonFormField<String>(
+                                        AcademyDropdownFormField<String>(
                                             isExpanded: true,
                                             initialValue: mode,
                                             decoration: const InputDecoration(
@@ -348,7 +349,7 @@ class _AcademyOfficialResultsScreenState
                                                   TextInputType.number,
                                               decoration: const InputDecoration(
                                                   labelText: 'الدرجة من 100')),
-                                          DropdownButtonFormField<String>(
+                                          AcademyDropdownFormField<String>(
                                               isExpanded: true,
                                               initialValue: result,
                                               decoration: const InputDecoration(

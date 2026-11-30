@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -113,7 +114,7 @@ class _DomainValuesEditorState extends State<DomainValuesEditor> {
             onChanged: (value) => setState(() => values[key] = value));
       case 'choice':
         final options = (field['options'] as List).cast<String>();
-        return DropdownButtonFormField<String>(
+        return AcademyDropdownFormField<String>(
           isExpanded: true,
           initialValue:
               options.contains(values[key]) ? values[key] as String? : null,

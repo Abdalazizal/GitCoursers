@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -976,7 +977,7 @@ class _FoundationOperationsConsoleState
                                     tooltip: 'تعديل السياسة'))),
                       Padding(
                           padding: const EdgeInsets.all(12),
-                          child: DropdownButtonFormField<String>(
+                          child: AcademyDropdownFormField<String>(
                               isExpanded: true,
                               initialValue: _operationStatus,
                               decoration: const InputDecoration(
@@ -1107,7 +1108,7 @@ class _FoundationOperationsConsoleState
                               'مفاتيح الخدمات السرية غير متاحة من هذه الواجهة.')),
                     ]),
                     ListView(padding: const EdgeInsets.all(12), children: [
-                      DropdownButtonFormField<String>(
+                      AcademyDropdownFormField<String>(
                           isExpanded: true,
                           initialValue: _releaseChannel,
                           decoration:

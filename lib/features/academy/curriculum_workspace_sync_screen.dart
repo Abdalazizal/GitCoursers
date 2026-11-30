@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -272,7 +273,7 @@ class _CurriculumWorkspaceSyncScreenState
           for (final key in _result!.conflicts)
             Padding(
                 padding: const EdgeInsets.symmetric(vertical: 5),
-                child: DropdownButtonFormField<String>(
+                child: AcademyDropdownFormField<String>(
                     isExpanded: true,
                     key: ValueKey(key),
                     initialValue: _decisions[key],
@@ -297,7 +298,7 @@ class _CurriculumWorkspaceSyncScreenState
           const Divider(),
           Text('إصدارات النسخ السحابية الخاصة',
               style: Theme.of(context).textTheme.titleMedium),
-          DropdownButtonFormField<int>(
+          AcademyDropdownFormField<int>(
               isExpanded: true,
               initialValue: _restoreVersion,
               items: [

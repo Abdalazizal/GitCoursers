@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -322,7 +323,7 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
             if (_recordId != null)
               Text('معرّف الكشف: $_recordId • المراجعة $_revision • $_status'),
             if (_revision > 0)
-              DropdownButtonFormField<String>(
+              AcademyDropdownFormField<String>(
                   isExpanded: true,
                   initialValue: _mode,
                   decoration: const InputDecoration(labelText: 'نوع الطلب'),
@@ -350,7 +351,7 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
                 Card(
                     child: ListTile(
                         title: Text('الطالب: $uid'),
-                        trailing: DropdownButton<String>(
+                        trailing: AcademyDropdown<String>(
                             value: _attendance[uid],
                             items: [
                               for (final entry in _statuses.entries)

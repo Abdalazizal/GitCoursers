@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../core/knowledge/sync_run_monitor.dart';
@@ -109,7 +110,7 @@ class _MonitorState extends State<SyncRunMonitorCard> {
                   ])),
               Padding(
                   padding: const EdgeInsets.all(12),
-                  child: DropdownButtonFormField<String>(
+                  child: AcademyDropdownFormField<String>(
                       initialValue: filter,
                       isExpanded: true,
                       decoration:

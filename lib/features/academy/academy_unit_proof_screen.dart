@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -253,7 +254,7 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
                       Text(_cohortTitle ?? 'اختر الشعبة ذات التسجيل المعتمد')),
               if (widget.units.isNotEmpty &&
                   (_ownUnit || widget.units.length > 1))
-                DropdownButtonFormField<String>(
+                AcademyDropdownFormField<String>(
                     isExpanded: true,
                     initialValue: _unit,
                     decoration: InputDecoration(

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -229,7 +230,7 @@ class _State extends FoundationInstitutionAdminState<
                         icon: const Icon(Icons.history),
                         label: const Text('تاريخ التفويضات')),
                   if (widget.backupId != null) ...[
-                    DropdownButtonFormField<int>(
+                    AcademyDropdownFormField<int>(
                         isExpanded: true,
                         initialValue: minutes,
                         decoration: const InputDecoration(

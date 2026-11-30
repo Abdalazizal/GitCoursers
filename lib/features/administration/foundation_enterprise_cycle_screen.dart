@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import '../../core/administration/recovery_bundle/enterprise_cycle_audit_report.dart';
@@ -242,7 +243,7 @@ class _CycleState extends FoundationInstitutionAdminState<
                                               shown = 20;
                                             }))
                                 ]),
-                                DropdownButtonFormField<String>(
+                                AcademyDropdownFormField<String>(
                                     isExpanded: true,
                                     key: ValueKey('stage_$generation'),
                                     initialValue: stage,
