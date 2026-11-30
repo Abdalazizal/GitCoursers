@@ -2,8 +2,8 @@
  "metrics": {
   "test_sentences": 54,
   "in_scope": 50,
-  "top1_accuracy": 0.84,
-  "top3_accuracy": 0.98,
+  "top1_accuracy": 0.86,
+  "top3_accuracy": 0.96,
   "answered_correctly": 0.8,
   "answered_wrongly": 0.06,
   "out_of_scope": 4,
@@ -11,7 +11,7 @@
   "tuning_set": {
    "test_sentences": 80,
    "in_scope": 76,
-   "top1_accuracy": 0.961,
+   "top1_accuracy": 0.974,
    "top3_accuracy": 0.987,
    "answered_correctly": 0.895,
    "answered_wrongly": 0.013,
@@ -30,7 +30,7 @@
     "section_15_item_07",
     "section_11_item_06"
    ],
-   "confidence": 0.466,
+   "confidence": 0.479,
    "answer": "section_01_item_01"
   },
   {
@@ -41,7 +41,7 @@
     "__none__",
     "section_01_item_01"
    ],
-   "confidence": 0.862,
+   "confidence": 0.859,
    "answer": "section_01_item_04"
   },
   {
@@ -50,9 +50,9 @@
    "top3": [
     "section_03_item_08",
     "section_01_item_05",
-    "section_15_item_09"
+    "section_01_item_06"
    ],
-   "confidence": 0.071,
+   "confidence": 0.069,
    "answer": null
   },
   {
@@ -63,7 +63,7 @@
     "section_03_item_01",
     "section_08_item_05"
    ],
-   "confidence": 0.089,
+   "confidence": 0.093,
    "answer": null
   },
   {
@@ -74,7 +74,7 @@
     "section_03_item_01",
     "section_03_item_07"
    ],
-   "confidence": 0.551,
+   "confidence": 0.578,
    "answer": "section_02_item_08"
   },
   {
@@ -85,7 +85,7 @@
     "section_02_item_08",
     "section_02_item_10"
    ],
-   "confidence": 0.239,
+   "confidence": 0.279,
    "answer": null
   },
   {
@@ -94,9 +94,9 @@
    "top3": [
     "section_03_item_01",
     "section_07_item_02",
-    "section_03_item_05"
+    "section_15_item_01"
    ],
-   "confidence": 0.958,
+   "confidence": 0.967,
    "answer": "section_03_item_01"
   },
   {
@@ -107,7 +107,7 @@
     "section_03_item_05",
     "section_02_item_08"
    ],
-   "confidence": 0.891,
+   "confidence": 0.879,
    "answer": "section_03_item_03"
   },
   {
@@ -118,7 +118,7 @@
     "section_02_item_08",
     "section_07_item_01"
    ],
-   "confidence": 0.552,
+   "confidence": 0.526,
    "answer": "section_03_item_07"
   },
   {
@@ -129,7 +129,7 @@
     "section_04_item_07",
     "section_14_item_07"
    ],
-   "confidence": 0.968,
+   "confidence": 0.971,
    "answer": "section_04_item_01"
   },
   {
@@ -138,9 +138,9 @@
    "top3": [
     "section_04_item_02",
     "section_05_item_01",
-    "section_10_item_03"
+    "section_08_item_05"
    ],
-   "confidence": 0.452,
+   "confidence": 0.443,
    "answer": "section_04_item_02"
   },
   {
@@ -151,7 +151,7 @@
     "section_04_item_01",
     "section_04_item_07"
    ],
-   "confidence": 0.791,
+   "confidence": 0.802,
    "answer": "section_04_item_06"
   },
   {
@@ -162,7 +162,7 @@
     "__none__",
     "section_04_item_01"
    ],
-   "confidence": 0.914,
+   "confidence": 0.896,
    "answer": "section_04_item_08"
   },
   {
@@ -173,7 +173,7 @@
     "section_04_item_04",
     "__none__"
    ],
-   "confidence": 0.318,
+   "confidence": 0.336,
    "answer": null
   },
   {
@@ -184,7 +184,7 @@
     "section_05_item_01",
     "section_04_item_04"
    ],
-   "confidence": 0.881,
+   "confidence": 0.822,
    "answer": "section_05_item_04"
   },
   {
@@ -195,7 +195,7 @@
     "section_02_item_10",
     "section_05_item_07"
    ],
-   "confidence": 0.934,
+   "confidence": 0.925,
    "answer": "section_05_item_08"
   },
   {
@@ -204,7 +204,7 @@
    "top3": [
     "section_06_item_02",
     "section_15_item_01",
-    "__none__"
+    "section_04_item_04"
    ],
    "confidence": 0.954,
    "answer": "section_06_item_02"
@@ -217,7 +217,7 @@
     "section_06_item_06",
     "section_06_item_08"
    ],
-   "confidence": 0.849,
+   "confidence": 0.852,
    "answer": "section_06_item_03"
   },
   {
@@ -228,7 +228,7 @@
     "section_10_item_04",
     "section_05_item_05"
    ],
-   "confidence": 0.931,
+   "confidence": 0.924,
    "answer": "section_06_item_04"
   },
   {
@@ -239,18 +239,18 @@
     "section_04_item_02",
     "__none__"
    ],
-   "confidence": 0.957,
+   "confidence": 0.955,
    "answer": "section_06_item_06"
   },
   {
    "text": "ابي احاول مرة ثانية في الاسئلة اللي غلطت فيها",
    "label": "section_06_item_08",
    "top3": [
-    "section_06_item_07",
     "section_06_item_08",
+    "section_06_item_07",
     "section_06_item_01"
    ],
-   "confidence": 0.2,
+   "confidence": 0.197,
    "answer": null
   },
   {
@@ -261,7 +261,7 @@
     "__none__",
     "section_11_item_08"
    ],
-   "confidence": 0.994,
+   "confidence": 0.995,
    "answer": "section_07_item_01"
   },
   {
@@ -270,9 +270,9 @@
    "top3": [
     "section_07_item_04",
     "section_07_item_06",
-    "section_03_item_05"
+    "section_15_item_01"
    ],
-   "confidence": 0.633,
+   "confidence": 0.618,
    "answer": "section_07_item_04"
   },
   {
@@ -283,7 +283,7 @@
     "section_01_item_04",
     "section_08_item_05"
    ],
-   "confidence": 0.554,
+   "confidence": 0.584,
    "answer": "section_08_item_01"
   },
   {
@@ -294,7 +294,7 @@
     "section_08_item_05",
     "section_08_item_06"
    ],
-   "confidence": 0.294,
+   "confidence": 0.287,
    "answer": null
   },
   {
@@ -305,7 +305,7 @@
     "section_06_item_02",
     "section_02_item_09"
    ],
-   "confidence": 0.69,
+   "confidence": 0.73,
    "answer": "section_08_item_07"
   },
   {
@@ -316,7 +316,7 @@
     "section_15_item_08",
     "section_09_item_10"
    ],
-   "confidence": 0.898,
+   "confidence": 0.823,
    "answer": "section_09_item_01"
   },
   {
@@ -327,7 +327,7 @@
     "section_08_item_07",
     "section_06_item_02"
    ],
-   "confidence": 0.411,
+   "confidence": 0.441,
    "answer": "section_09_item_02"
   },
   {
@@ -338,7 +338,7 @@
     "section_09_item_01",
     "section_09_item_10"
    ],
-   "confidence": 0.705,
+   "confidence": 0.703,
    "answer": "section_09_item_07"
   },
   {
@@ -347,9 +347,9 @@
    "top3": [
     "section_10_item_01",
     "section_06_item_01",
-    "section_10_item_08"
+    "section_12_item_04"
    ],
-   "confidence": 0.83,
+   "confidence": 0.837,
    "answer": "section_10_item_01"
   },
   {
@@ -360,7 +360,7 @@
     "section_04_item_01",
     "section_01_item_01"
    ],
-   "confidence": 0.513,
+   "confidence": 0.49,
    "answer": "section_10_item_03"
   },
   {
@@ -369,9 +369,9 @@
    "top3": [
     "section_10_item_04",
     "section_06_item_05",
-    "section_02_item_08"
+    "__none__"
    ],
-   "confidence": 0.58,
+   "confidence": 0.552,
    "answer": "section_10_item_04"
   },
   {
@@ -382,7 +382,7 @@
     "section_11_item_04",
     "section_03_item_08"
    ],
-   "confidence": 0.885,
+   "confidence": 0.88,
    "answer": "section_10_item_05"
   },
   {
@@ -393,7 +393,7 @@
     "section_02_item_09",
     "section_02_item_05"
    ],
-   "confidence": 0.991,
+   "confidence": 0.993,
    "answer": "section_11_item_02"
   },
   {
@@ -401,10 +401,10 @@
    "label": "section_11_item_05",
    "top3": [
     "section_11_item_05",
-    "__none__",
-    "section_15_item_01"
+    "section_15_item_01",
+    "section_01_item_06"
    ],
-   "confidence": 0.978,
+   "confidence": 0.977,
    "answer": "section_11_item_05"
   },
   {
@@ -415,7 +415,7 @@
     "section_02_item_09",
     "section_11_item_02"
    ],
-   "confidence": 0.902,
+   "confidence": 0.871,
    "answer": "section_11_item_08"
   },
   {
@@ -426,7 +426,7 @@
     "section_01_item_05",
     "section_14_item_04"
    ],
-   "confidence": 0.901,
+   "confidence": 0.883,
    "answer": "section_12_item_03"
   },
   {
@@ -437,7 +437,7 @@
     "section_01_item_04",
     "section_08_item_01"
    ],
-   "confidence": 0.821,
+   "confidence": 0.791,
    "answer": "section_12_item_05"
   },
   {
@@ -445,10 +445,10 @@
    "label": "section_13_item_01",
    "top3": [
     "section_13_item_01",
-    "__none__",
-    "section_13_item_08"
+    "section_13_item_08",
+    "section_12_item_07"
    ],
-   "confidence": 0.981,
+   "confidence": 0.976,
    "answer": "section_13_item_01"
   },
   {
@@ -459,7 +459,7 @@
     "section_13_item_07",
     "section_13_item_04"
    ],
-   "confidence": 0.767,
+   "confidence": 0.796,
    "answer": "section_13_item_02"
   },
   {
@@ -470,7 +470,7 @@
     "section_13_item_07",
     "section_13_item_01"
    ],
-   "confidence": 0.397,
+   "confidence": 0.418,
    "answer": "section_13_item_06"
   },
   {
@@ -481,7 +481,7 @@
     "section_09_item_08",
     "section_01_item_06"
    ],
-   "confidence": 0.319,
+   "confidence": 0.318,
    "answer": null
   },
   {
@@ -489,10 +489,10 @@
    "label": "section_14_item_04",
    "top3": [
     "section_14_item_01",
-    "section_14_item_04",
-    "__none__"
+    "__none__",
+    "section_15_item_06"
    ],
-   "confidence": 0.946,
+   "confidence": 0.945,
    "answer": "section_14_item_01"
   },
   {
@@ -503,7 +503,7 @@
     "section_15_item_10",
     "section_15_item_04"
    ],
-   "confidence": 0.738,
+   "confidence": 0.693,
    "answer": "section_14_item_06"
   },
   {
@@ -514,7 +514,7 @@
     "section_15_item_03",
     "section_14_item_04"
    ],
-   "confidence": 0.884,
+   "confidence": 0.948,
    "answer": "section_15_item_01"
   },
   {
@@ -522,10 +522,10 @@
    "label": "section_15_item_02",
    "top3": [
     "section_15_item_10",
-    "section_15_item_02",
-    "section_15_item_04"
+    "section_15_item_04",
+    "section_15_item_02"
    ],
-   "confidence": 0.468,
+   "confidence": 0.497,
    "answer": "section_15_item_10"
   },
   {
@@ -536,7 +536,7 @@
     "section_14_item_07",
     "section_14_item_01"
    ],
-   "confidence": 0.56,
+   "confidence": 0.622,
    "answer": "section_15_item_05"
   },
   {
@@ -547,7 +547,7 @@
     "__none__",
     "section_05_item_01"
    ],
-   "confidence": 0.973,
+   "confidence": 0.975,
    "answer": "section_15_item_06"
   },
   {
@@ -558,7 +558,7 @@
     "section_15_item_01",
     "section_06_item_06"
    ],
-   "confidence": 0.944,
+   "confidence": 0.945,
    "answer": "section_15_item_09"
   },
   {
@@ -569,18 +569,18 @@
     "section_15_item_04",
     "section_14_item_07"
    ],
-   "confidence": 0.968,
+   "confidence": 0.973,
    "answer": "section_15_item_10"
   },
   {
    "text": "مين فاز بالدوري",
    "label": null,
    "top3": [
-    "section_15_item_01",
+    "section_02_item_05",
     "__none__",
-    "section_02_item_05"
+    "section_01_item_01"
    ],
-   "confidence": 0.067,
+   "confidence": 0.056,
    "answer": null
   },
   {
@@ -591,7 +591,7 @@
     "section_07_item_01",
     "section_06_item_02"
    ],
-   "confidence": 0.299,
+   "confidence": 0.313,
    "answer": null
   },
   {
@@ -600,9 +600,9 @@
    "top3": [
     "__none__",
     "section_11_item_06",
-    "section_09_item_01"
+    "section_12_item_04"
    ],
-   "confidence": 0.216,
+   "confidence": 0.178,
    "answer": null
   },
   {
@@ -613,7 +613,7 @@
     "section_15_item_02",
     "section_11_item_04"
    ],
-   "confidence": 0.286,
+   "confidence": 0.289,
    "answer": null
   }
  ]
