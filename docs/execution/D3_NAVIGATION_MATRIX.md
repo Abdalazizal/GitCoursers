@@ -102,7 +102,7 @@
 
 | الشاشة | الملف | ملفات تذكرها | في الاختبارات |
 |---|---|---|---|
-| AcademyLessonEditorScreen | features/academy/academy_lesson_studio_screen.dart | 0 | — |
+| AcademyLessonEditorScreen | features/academy/academy_lesson_studio_screen.dart | 0 | نعم |
 | CurriculumStudioScreen | features/academy/curriculum_studio_screen.dart | 1 | نعم |
 | EnterpriseWorkbenchScreen | features/enterprise/enterprise_workbench_screen.dart | 1 | نعم |
 | HomeAlertsScreen | features/home/home_alerts_screen.dart | 1 | نعم |

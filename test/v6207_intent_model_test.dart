@@ -74,6 +74,8 @@ void main() {
     IntentModel.preload(model);
     Future<void> open(ValueChanged<String?> onSelect) async {
       await tester.pumpWidget(MaterialApp(
+          // A fresh app each time, so a sheet left open is gone.
+          key: UniqueKey(),
           home: Builder(
               builder: (context) => Scaffold(
                   body: TextButton(
@@ -95,6 +97,18 @@ void main() {
     await tester.tap(find.text('النتائج'));
     await tester.pumpAndSettle();
     expect(chosen, 'section_06_item_06');
+
+    // An exact title stays the ordinary first result, never duplicated.
+    await open((_) {});
+    await tester.enterText(find.byType(TextField), 'النتائج');
+    await tester.pumpAndSettle();
+    expect(
+        find.descendant(
+            of: find.byType(ListView), matching: find.text('النتائج')),
+        findsOneWidget);
+    expect(find.text('الاختبارات'), findsOneWidget);
+    expect(
+        find.textContaining('فهمتُ أنك تقصد هذا · الاختبارات'), findsNothing);
 
     // A hidden entry is never suggested, even when the model is sure.
     await open((_) {});

@@ -4,14 +4,14 @@
 
 | المؤشر | العدد |
 |---|---:|
-| أزرار أساسية FilledButton | 824 |
+| أزرار أساسية FilledButton | 822 |
 | أزرار ثانوية OutlinedButton | 840 |
 | أزرار نصية TextButton | 863 |
 | أزرار أيقونة | 474 |
 | منها بوصف (tooltip) يقرؤه قارئ الشاشة | 474 |
 | قوائم إجراءات (Popup/Menu) | 55 |
 | أزرار تتعطل أثناء التنفيذ (`busy ? null`) | 733 |
-| حوارات ونوافذ سفلية | 537 |
+| حوارات ونوافذ سفلية | 538 |
 | منها محمية من فقد التغييرات غير المحفوظة | 123 |
 | عناصر تحكم لا تفعل شيئًا (`() {}`) | 0 |
 
@@ -282,14 +282,12 @@
 | features/administration/foundation_backup_grant_directory_screen.dart | 0 | 1 | 0 | 2/2 | 0 | 2 | 0/0 | 0 |
 | features/administration/foundation_backup_grant_history_screen.dart | 0 | 1 | 0 | 1/1 | 0 | 2 | 0/0 | 0 |
 | features/administration/foundation_calendar_delivery_monitor_screen.dart | 1 | 0 | 0 | 0/0 | 0 | 1 | 0/0 | 0 |
-| features/administration/foundation_design.dart | 1 | 0 | 0 | 0/0 | 0 | 0 | 0/0 | 0 |
 | features/administration/foundation_institution_readiness_screen.dart | 1 | 0 | 0 | 0/0 | 0 | 1 | 0/0 | 0 |
 | features/administration/foundation_operations_health_screen.dart | 1 | 0 | 0 | 1/1 | 0 | 2 | 0/0 | 0 |
 | features/administration/foundation_policy_restore_directory_screen.dart | 0 | 1 | 0 | 2/2 | 0 | 2 | 0/0 | 0 |
 | features/administration/foundation_policy_restore_history_screen.dart | 0 | 1 | 0 | 1/1 | 0 | 2 | 0/0 | 0 |
 | features/administration/foundation_report_delegation_directory_screen.dart | 0 | 1 | 0 | 1/1 | 0 | 2 | 0/0 | 0 |
 | features/administration/foundation_report_delegation_history_screen.dart | 0 | 1 | 0 | 1/1 | 0 | 2 | 0/0 | 0 |
-| features/administration/foundation_report_design.dart | 1 | 0 | 0 | 0/0 | 0 | 0 | 0/0 | 0 |
 | features/administration/widgets/foundation_backfill_directory_panel.dart | 0 | 1 | 0 | 0/0 | 0 | 1 | 0/0 | 0 |
 | features/administration/widgets/foundation_recommendation_policy_editor.dart | 1 | 0 | 0 | 0/0 | 0 | 0 | 0/0 | 0 |
 | features/administration/widgets/foundation_recommendation_policy_revision_card.dart | 0 | 1 | 0 | 0/0 | 0 | 0 | 0/0 | 0 |

@@ -1,0 +1,543 @@
+{
+ "before": "/tmp/claude-0/-home-user-GitCoursers/65608d3f-7226-5091-8a1e-c6de5141c530/scratchpad/sweep4",
+ "after": "/tmp/claude-0/-home-user-GitCoursers/65608d3f-7226-5091-8a1e-c6de5141c530/scratchpad/sweep6",
+ "entries": {
+  "section_01_section_01_item_01": {
+   "mean_difference": 2.23,
+   "changed_share": 0.0232
+  },
+  "section_01_section_01_item_02": {
+   "mean_difference": 2.39,
+   "changed_share": 0.0229
+  },
+  "section_01_section_01_item_03": {
+   "mean_difference": 1.11,
+   "changed_share": 0.0111
+  },
+  "section_01_section_01_item_04": {
+   "mean_difference": 2.63,
+   "changed_share": 0.0254
+  },
+  "section_01_section_01_item_05": {
+   "mean_difference": 2.27,
+   "changed_share": 0.0226
+  },
+  "section_01_section_01_item_06": {
+   "mean_difference": 1.98,
+   "changed_share": 0.0204
+  },
+  "section_01_section_01_item_07": {
+   "mean_difference": 2.77,
+   "changed_share": 0.0272
+  },
+  "section_01_section_01_item_08": {
+   "mean_difference": 2.53,
+   "changed_share": 0.0246
+  },
+  "section_02_section_02_item_01": {
+   "mean_difference": 2.03,
+   "changed_share": 0.021
+  },
+  "section_02_section_02_item_02": {
+   "mean_difference": 2.03,
+   "changed_share": 0.021
+  },
+  "section_02_section_02_item_03": {
+   "mean_difference": 2.03,
+   "changed_share": 0.021
+  },
+  "section_02_section_02_item_04": {
+   "mean_difference": 2.03,
+   "changed_share": 0.021
+  },
+  "section_02_section_02_item_05": {
+   "mean_difference": 2.05,
+   "changed_share": 0.0213
+  },
+  "section_02_section_02_item_06": {
+   "mean_difference": 2.05,
+   "changed_share": 0.0213
+  },
+  "section_02_section_02_item_07": {
+   "mean_difference": 2.05,
+   "changed_share": 0.0213
+  },
+  "section_02_section_02_item_08": {
+   "mean_difference": 2.05,
+   "changed_share": 0.0213
+  },
+  "section_02_section_02_item_09": {
+   "mean_difference": 2.05,
+   "changed_share": 0.0213
+  },
+  "section_02_section_02_item_10": {
+   "mean_difference": 2.05,
+   "changed_share": 0.0213
+  },
+  "section_02_section_02_item_11": {
+   "mean_difference": 2.05,
+   "changed_share": 0.0213
+  },
+  "section_03_section_03_item_01": {
+   "mean_difference": 2.39,
+   "changed_share": 0.0241
+  },
+  "section_03_section_03_item_02": {
+   "mean_difference": 2.39,
+   "changed_share": 0.0241
+  },
+  "section_03_section_03_item_03": {
+   "mean_difference": 0.54,
+   "changed_share": 0.0051
+  },
+  "section_03_section_03_item_04": {
+   "mean_difference": 0.37,
+   "changed_share": 0.0036
+  },
+  "section_03_section_03_item_05": {
+   "mean_difference": 0.89,
+   "changed_share": 0.008
+  },
+  "section_03_section_03_item_06": {
+   "mean_difference": 1.38,
+   "changed_share": 0.0129
+  },
+  "section_03_section_03_item_07": {
+   "mean_difference": 2.31,
+   "changed_share": 0.0222
+  },
+  "section_03_section_03_item_08": {
+   "mean_difference": 3.04,
+   "changed_share": 0.0346
+  },
+  "section_04_section_04_item_01": {
+   "mean_difference": 1.78,
+   "changed_share": 0.0183
+  },
+  "section_04_section_04_item_02": {
+   "mean_difference": 1.78,
+   "changed_share": 0.0183
+  },
+  "section_04_section_04_item_03": {
+   "mean_difference": 1.78,
+   "changed_share": 0.0183
+  },
+  "section_04_section_04_item_04": {
+   "mean_difference": 1.78,
+   "changed_share": 0.0183
+  },
+  "section_04_section_04_item_05": {
+   "mean_difference": 1.78,
+   "changed_share": 0.0183
+  },
+  "section_04_section_04_item_06": {
+   "mean_difference": 1.78,
+   "changed_share": 0.0183
+  },
+  "section_04_section_04_item_07": {
+   "mean_difference": 1.78,
+   "changed_share": 0.0183
+  },
+  "section_04_section_04_item_08": {
+   "mean_difference": 1.78,
+   "changed_share": 0.0183
+  },
+  "section_04_section_04_item_09": {
+   "mean_difference": 1.78,
+   "changed_share": 0.0183
+  },
+  "section_04_section_04_item_10": {
+   "mean_difference": 1.78,
+   "changed_share": 0.0183
+  },
+  "section_05_section_05_item_01": {
+   "mean_difference": 1.58,
+   "changed_share": 0.0158
+  },
+  "section_05_section_05_item_02": {
+   "mean_difference": 2.14,
+   "changed_share": 0.0197
+  },
+  "section_05_section_05_item_03": {
+   "mean_difference": 0.66,
+   "changed_share": 0.0063
+  },
+  "section_05_section_05_item_04": {
+   "mean_difference": 1.12,
+   "changed_share": 0.0112
+  },
+  "section_05_section_05_item_05": {
+   "mean_difference": 0.68,
+   "changed_share": 0.0066
+  },
+  "section_05_section_05_item_06": {
+   "mean_difference": 1.12,
+   "changed_share": 0.0112
+  },
+  "section_05_section_05_item_07": {
+   "mean_difference": 0.39,
+   "changed_share": 0.0038
+  },
+  "section_05_section_05_item_08": {
+   "mean_difference": 0.46,
+   "changed_share": 0.0046
+  },
+  "section_06_section_06_item_01": {
+   "mean_difference": 2.15,
+   "changed_share": 0.021
+  },
+  "section_06_section_06_item_02": {
+   "mean_difference": 2.12,
+   "changed_share": 0.0207
+  },
+  "section_06_section_06_item_03": {
+   "mean_difference": 0.81,
+   "changed_share": 0.0073
+  },
+  "section_06_section_06_item_04": {
+   "mean_difference": 2.1,
+   "changed_share": 0.0206
+  },
+  "section_06_section_06_item_05": {
+   "mean_difference": 2.09,
+   "changed_share": 0.0205
+  },
+  "section_06_section_06_item_06": {
+   "mean_difference": 2.12,
+   "changed_share": 0.0207
+  },
+  "section_06_section_06_item_07": {
+   "mean_difference": 2.07,
+   "changed_share": 0.0203
+  },
+  "section_06_section_06_item_08": {
+   "mean_difference": 2.06,
+   "changed_share": 0.0203
+  },
+  "section_07_section_07_item_01": {
+   "mean_difference": 2.09,
+   "changed_share": 0.0223
+  },
+  "section_07_section_07_item_02": {
+   "mean_difference": 2.09,
+   "changed_share": 0.0224
+  },
+  "section_07_section_07_item_03": {
+   "mean_difference": 2.09,
+   "changed_share": 0.0225
+  },
+  "section_07_section_07_item_04": {
+   "mean_difference": 2.1,
+   "changed_share": 0.0227
+  },
+  "section_07_section_07_item_05": {
+   "mean_difference": 2.1,
+   "changed_share": 0.0227
+  },
+  "section_07_section_07_item_06": {
+   "mean_difference": 2.11,
+   "changed_share": 0.0226
+  },
+  "section_07_section_07_item_07": {
+   "mean_difference": 2.24,
+   "changed_share": 0.0237
+  },
+  "section_07_section_07_item_08": {
+   "mean_difference": 2.1,
+   "changed_share": 0.0229
+  },
+  "section_07_section_07_item_09": {
+   "mean_difference": 2.1,
+   "changed_share": 0.0229
+  },
+  "section_08_section_08_item_01": {
+   "mean_difference": 5.83,
+   "changed_share": 0.0565
+  },
+  "section_08_section_08_item_02": {
+   "mean_difference": 5.84,
+   "changed_share": 0.0567
+  },
+  "section_08_section_08_item_03": {
+   "mean_difference": 5.83,
+   "changed_share": 0.0565
+  },
+  "section_08_section_08_item_04": {
+   "mean_difference": 5.95,
+   "changed_share": 0.0582
+  },
+  "section_08_section_08_item_05": {
+   "mean_difference": 5.95,
+   "changed_share": 0.0582
+  },
+  "section_08_section_08_item_06": {
+   "mean_difference": 6.02,
+   "changed_share": 0.0584
+  },
+  "section_08_section_08_item_07": {
+   "mean_difference": 6.01,
+   "changed_share": 0.0579
+  },
+  "section_08_section_08_item_08": {
+   "mean_difference": 6.01,
+   "changed_share": 0.0577
+  },
+  "section_08_section_08_item_09": {
+   "mean_difference": 6.02,
+   "changed_share": 0.0584
+  },
+  "section_08_section_08_item_10": {
+   "mean_difference": 6.21,
+   "changed_share": 0.0601
+  },
+  "section_09_section_09_item_01": {
+   "mean_difference": 0.41,
+   "changed_share": 0.0039
+  },
+  "section_09_section_09_item_02": {
+   "mean_difference": 0.41,
+   "changed_share": 0.0039
+  },
+  "section_09_section_09_item_03": {
+   "mean_difference": 0.41,
+   "changed_share": 0.0039
+  },
+  "section_09_section_09_item_04": {
+   "mean_difference": 0.41,
+   "changed_share": 0.0039
+  },
+  "section_09_section_09_item_05": {
+   "mean_difference": 1.0,
+   "changed_share": 0.0098
+  },
+  "section_09_section_09_item_06": {
+   "mean_difference": 1.0,
+   "changed_share": 0.0098
+  },
+  "section_09_section_09_item_07": {
+   "mean_difference": 1.0,
+   "changed_share": 0.0098
+  },
+  "section_09_section_09_item_08": {
+   "mean_difference": 0.41,
+   "changed_share": 0.0039
+  },
+  "section_09_section_09_item_09": {
+   "mean_difference": 0.41,
+   "changed_share": 0.0039
+  },
+  "section_09_section_09_item_10": {
+   "mean_difference": 0.41,
+   "changed_share": 0.0039
+  },
+  "section_10_section_10_item_01": {
+   "mean_difference": 1.25,
+   "changed_share": 0.0121
+  },
+  "section_10_section_10_item_02": {
+   "mean_difference": 1.29,
+   "changed_share": 0.0123
+  },
+  "section_10_section_10_item_03": {
+   "mean_difference": 7.07,
+   "changed_share": 0.0567
+  },
+  "section_10_section_10_item_04": {
+   "mean_difference": 1.1,
+   "changed_share": 0.0106
+  },
+  "section_10_section_10_item_05": {
+   "mean_difference": 2.41,
+   "changed_share": 0.0227
+  },
+  "section_10_section_10_item_06": {
+   "mean_difference": 0.95,
+   "changed_share": 0.009
+  },
+  "section_10_section_10_item_07": {
+   "mean_difference": 0.92,
+   "changed_share": 0.0087
+  },
+  "section_10_section_10_item_08": {
+   "mean_difference": 1.31,
+   "changed_share": 0.0127
+  },
+  "section_10_section_10_item_09": {
+   "mean_difference": 0.94,
+   "changed_share": 0.0089
+  },
+  "section_11_section_11_item_01": {
+   "mean_difference": 0.73,
+   "changed_share": 0.0067
+  },
+  "section_11_section_11_item_02": {
+   "mean_difference": 0.68,
+   "changed_share": 0.0063
+  },
+  "section_11_section_11_item_03": {
+   "mean_difference": 0.7,
+   "changed_share": 0.0065
+  },
+  "section_11_section_11_item_04": {
+   "mean_difference": 2.01,
+   "changed_share": 0.0207
+  },
+  "section_11_section_11_item_05": {
+   "mean_difference": 0.7,
+   "changed_share": 0.0064
+  },
+  "section_11_section_11_item_06": {
+   "mean_difference": 0.71,
+   "changed_share": 0.0066
+  },
+  "section_11_section_11_item_07": {
+   "mean_difference": 1.99,
+   "changed_share": 0.0206
+  },
+  "section_11_section_11_item_08": {
+   "mean_difference": 1.79,
+   "changed_share": 0.0184
+  },
+  "section_12_section_12_item_01": {
+   "mean_difference": 0.78,
+   "changed_share": 0.0076
+  },
+  "section_12_section_12_item_02": {
+   "mean_difference": 0.49,
+   "changed_share": 0.0048
+  },
+  "section_12_section_12_item_03": {
+   "mean_difference": 0.38,
+   "changed_share": 0.0036
+  },
+  "section_12_section_12_item_04": {
+   "mean_difference": 0.73,
+   "changed_share": 0.0071
+  },
+  "section_12_section_12_item_05": {
+   "mean_difference": 0.75,
+   "changed_share": 0.0075
+  },
+  "section_12_section_12_item_06": {
+   "mean_difference": 0.62,
+   "changed_share": 0.0059
+  },
+  "section_12_section_12_item_07": {
+   "mean_difference": 0.43,
+   "changed_share": 0.0041
+  },
+  "section_12_section_12_item_08": {
+   "mean_difference": 0.45,
+   "changed_share": 0.0044
+  },
+  "section_13_section_13_item_01": {
+   "mean_difference": 1.37,
+   "changed_share": 0.0131
+  },
+  "section_13_section_13_item_02": {
+   "mean_difference": 1.36,
+   "changed_share": 0.013
+  },
+  "section_13_section_13_item_03": {
+   "mean_difference": 1.82,
+   "changed_share": 0.0174
+  },
+  "section_13_section_13_item_04": {
+   "mean_difference": 1.8,
+   "changed_share": 0.0173
+  },
+  "section_13_section_13_item_05": {
+   "mean_difference": 1.82,
+   "changed_share": 0.0173
+  },
+  "section_13_section_13_item_06": {
+   "mean_difference": 1.83,
+   "changed_share": 0.0176
+  },
+  "section_13_section_13_item_07": {
+   "mean_difference": 1.36,
+   "changed_share": 0.013
+  },
+  "section_13_section_13_item_08": {
+   "mean_difference": 1.96,
+   "changed_share": 0.0183
+  },
+  "section_14_section_14_item_01": {
+   "mean_difference": 0.75,
+   "changed_share": 0.0069
+  },
+  "section_14_section_14_item_02": {
+   "mean_difference": 0.63,
+   "changed_share": 0.0059
+  },
+  "section_14_section_14_item_03": {
+   "mean_difference": 0.67,
+   "changed_share": 0.0063
+  },
+  "section_14_section_14_item_04": {
+   "mean_difference": 0.67,
+   "changed_share": 0.0062
+  },
+  "section_14_section_14_item_05": {
+   "mean_difference": 0.82,
+   "changed_share": 0.0077
+  },
+  "section_14_section_14_item_06": {
+   "mean_difference": 0.8,
+   "changed_share": 0.0076
+  },
+  "section_14_section_14_item_07": {
+   "mean_difference": 0.7,
+   "changed_share": 0.0065
+  },
+  "section_14_section_14_item_08": {
+   "mean_difference": 0.71,
+   "changed_share": 0.0066
+  },
+  "section_14_section_14_item_09": {
+   "mean_difference": 1.04,
+   "changed_share": 0.0102
+  },
+  "section_15_section_15_item_01": {
+   "mean_difference": 7.22,
+   "changed_share": 0.0687
+  },
+  "section_15_section_15_item_02": {
+   "mean_difference": 0.91,
+   "changed_share": 0.0089
+  },
+  "section_15_section_15_item_03": {
+   "mean_difference": 7.22,
+   "changed_share": 0.0687
+  },
+  "section_15_section_15_item_04": {
+   "mean_difference": 2.24,
+   "changed_share": 0.0237
+  },
+  "section_15_section_15_item_05": {
+   "mean_difference": 1.54,
+   "changed_share": 0.0149
+  },
+  "section_15_section_15_item_06": {
+   "mean_difference": 5.82,
+   "changed_share": 0.0565
+  },
+  "section_15_section_15_item_07": {
+   "mean_difference": 1.91,
+   "changed_share": 0.0228
+  },
+  "section_15_section_15_item_08": {
+   "mean_difference": 0.41,
+   "changed_share": 0.0039
+  },
+  "section_15_section_15_item_09": {
+   "mean_difference": 1.43,
+   "changed_share": 0.0138
+  },
+  "section_15_section_15_item_10": {
+   "mean_difference": 1.0,
+   "changed_share": 0.009
+  }
+ },
+ "only_after": []
+}

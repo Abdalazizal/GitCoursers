@@ -390,6 +390,9 @@ write('D3_TECHNOLOGY_EVALUATION.md', f"""# مصفوفة تقييم التقني�
 | Node 22 للدوال | `npm run check` واختبارات `node --test` | إبقاء |
 | Hive للتخزين المحلي | مختبر بكثافة | إبقاء؛ لا عائق يبرر نقل البيانات |
 | Material 3 + نظام التصميم الثلجي (`horizon_*`) | موحّد عبر الشاشات | إبقاء وتوسيع المكونات المشتركة |
+| الخط IBM Plex Sans Arabic (SIL OFL 1.1) | مدمج منذ المرحلة 5 (نحو 1 م.ب لأربعة أوزان) | خط عربي واحد على الهاتف والويب بدل خط النظام المتغير |
+| نموذج فهم الطلب على الجهاز (`assets/ai/intent_model.json`) | مُدرَّب بـ numpy، ويعمل في Dart دون مكتبات (نحو 740 ك.ب) | يغني عن مكتبة تعلم آلي ثقيلة أو خدمة سحابية؛ الدقة في `AI_MODEL_REPORT.md` |
+| مكوّنات موحدة: `AcademyDropdownFormField`، `HorizonInlineEmpty`، `DiscardChangesGuard`، `AcademyDesignMetrics.scaled` | مطبّقة بأدوات تحويل آلية في `tool/audit/` | توحيد السلوك والشكل دون إعادة كتابة الشاشات |
 
 ## حزم التطبيق
 

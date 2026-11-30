@@ -88,6 +88,10 @@
   "findings": []
  },
  {
+  "file": "lib/app/widgets/academy_dropdown.dart",
+  "findings": []
+ },
+ {
   "file": "lib/app/widgets/academy_filter_menu.dart",
   "findings": []
  },

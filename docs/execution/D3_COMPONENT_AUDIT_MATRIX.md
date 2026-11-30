@@ -2,18 +2,19 @@
 
 > مولَّدة من `lib/app/widgets`. «ملفات تستخدمه» عدد ملفات `lib` التي تذكر أحد أصناف المكوّن؛ «مختبر» وجود اسمه في `test/`.
 
-- المكونات المشتركة: **32** ملفًا، منها **22** مذكورة في الاختبارات.
+- المكونات المشتركة: **33** ملفًا، منها **24** مذكورة في الاختبارات.
 - مكونات غير مستخدمة خارج ملفها: **0**.
 
 | الملف | الأصناف/الدوال | ملفات تستخدمه | مختبر |
 |---|---|---|---|
 | academy_action_toolbar.dart | AcademyActionToolbar | 2 | نعم |
 | academy_card.dart | AcademyCard | 13 | نعم |
-| academy_design_metrics.dart | AcademyDesignMetrics | 8 | — |
+| academy_design_metrics.dart | AcademyDesignMetrics | 73 | نعم |
+| academy_dropdown.dart | AcademyDropdownFormField، AcademyDropdown | 80 | نعم |
 | academy_filter_menu.dart | AcademyFilterMenu | 2 | نعم |
 | academy_premium_menu.dart | AcademyPremiumMenu | 21 | نعم |
 | academy_scroll_behavior.dart | AcademyScrollBehavior | 1 | — |
-| academy_search_select_dialog.dart | AcademySearchSelectDialog | 1 | نعم |
+| academy_search_select_dialog.dart | AcademySearchSelectDialog | 2 | نعم |
 | academy_select_field.dart | AcademySelectField | 38 | نعم |
 | academy_ui_kit.dart | AcademySectionHeader، AcademyTableViewport، AcademyStatusBadge | 3 | نعم |
 | cloud_required.dart | CloudRequired، InstitutionScoped | 79 | نعم |
@@ -26,7 +27,7 @@
 | horizon_motion_list.dart | MotionScope، HorizonPageTransitionsBuilder، HorizonGridView، HorizonStaggerIn… | 57 | نعم |
 | horizon_motion_surface.dart | HorizonMotionSurface | 3 | نعم |
 | horizon_mountain_art.dart | HorizonMountainPainter | 5 | — |
-| horizon_surfaces.dart | HorizonHero، HorizonPanel، HorizonSectionHeader، HorizonStatTile… | 91 | نعم |
+| horizon_surfaces.dart | HorizonHero، HorizonPanel، HorizonSectionHeader، HorizonStatTile… | 139 | نعم |
 | institution_visual_control_preview.dart | InstitutionVisualControlPreview | 1 | — |
 | institution_visual_merge_dialog.dart | InstitutionVisualMergeDialog | 2 | نعم |
 | institution_visual_options_card.dart | InstitutionVisualOptionsCard | 1 | — |

@@ -70,11 +70,18 @@ class _GlobalCommandPaletteState extends State<GlobalCommandPalette> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final understood = _understood(query);
-    final understoodIds = {for (final u in understood) u.$1.childId};
-    final results = [
-      for (final r in CatalogSearch.find(widget.sections, query))
-        if (r.childId == null || !understoodIds.contains(r.childId)) r
+    final results = CatalogSearch.find(widget.sections, query);
+    final found = {for (final r in results) r.childId};
+    // The model only adds entries the title search did not find; a title
+    // the user typed exactly (or its beginning) always stays on top.
+    final understood = [
+      for (final u in _understood(query))
+        if (!found.contains(u.$1.childId)) u
+    ];
+    final rows = <Object>[
+      ...results.where((r) => r.score >= 80),
+      ...understood,
+      ...results.where((r) => r.score < 80),
     ];
     final keyboard = MediaQuery.viewInsetsOf(context).bottom;
     return SafeArea(
@@ -147,16 +154,18 @@ class _GlobalCommandPaletteState extends State<GlobalCommandPalette> {
                                                   child: HorizonInlineEmpty(
                                                       'لا توجد نتائج. جرّب كلمات أخرى.'))
                                               : ListView.separated(
-                                                  itemCount: results.length +
-                                                      understood.length,
+                                                  itemCount: rows.length,
                                                   separatorBuilder: (_, __) =>
                                                       const Divider(height: 1),
                                                   itemBuilder:
                                                       (context, index) {
-                                                    if (index <
-                                                        understood.length) {
+                                                    final row = rows[index];
+                                                    if (row is (
+                                                      CatalogMatch,
+                                                      double
+                                                    )) {
                                                       final (item, confidence) =
-                                                          understood[index];
+                                                          row;
                                                       return _UnderstoodRow(
                                                           match: item,
                                                           confidence:
@@ -168,8 +177,8 @@ class _GlobalCommandPaletteState extends State<GlobalCommandPalette> {
                                                                 .onSelect(item);
                                                           });
                                                     }
-                                                    final item = results[index -
-                                                        understood.length];
+                                                    final item =
+                                                        row as CatalogMatch;
                                                     final entry = item.child ??
                                                         item.section;
                                                     return HorizonListRow(
