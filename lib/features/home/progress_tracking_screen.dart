@@ -232,7 +232,7 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
             width: double.maxFinite,
             child: HorizonListView.children(shrinkWrap: true, children: [
               if (lessons.isEmpty)
-                const Text('لا توجد دروس أخرى لاختيارها كمتطلب.'),
+                const HorizonInlineEmpty('لا توجد دروس أخرى لاختيارها كمتطلب.'),
               for (final candidate in lessons)
                 Builder(builder: (_) {
                   final id = candidate['id']?.toString() ?? '';
@@ -284,7 +284,8 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
               Text('اختر درساً لتحرير متطلباته السابقة',
                   style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 8),
-              if (lessons.isEmpty) const Text('لا توجد دروس في مخطط التعلم.'),
+              if (lessons.isEmpty)
+                const HorizonInlineEmpty('لا توجد دروس في مخطط التعلم.'),
               for (final lesson in lessons)
                 ListTile(
                   leading: const Icon(Icons.account_tree_outlined),
@@ -540,7 +541,7 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
                             if (v != null) _comparisonLevel = v;
                           })),
                   if (comparisonGroups.isEmpty)
-                    const Text('لا توجد مجموعات قابلة للمقارنة'),
+                    const HorizonInlineEmpty('لا توجد مجموعات قابلة للمقارنة'),
                   for (final row in comparisonGroups) ...[
                     Text(
                         '${row['name']} • ${row['done']}/${row['total']} مكتمل • ${row['percent']}٪'),
@@ -598,7 +599,8 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
                     Text('مقارنة هرم المناهج (المسارات / الدورات / الوحدات)',
                         style: theme.textTheme.titleSmall),
                     if ((enterprise['groups'] as List).isEmpty)
-                      const Text('لا توجد علاقات منهجية صالحة للمقارنة.'),
+                      const HorizonInlineEmpty(
+                          'لا توجد علاقات منهجية صالحة للمقارنة.'),
                     for (final group
                         in (enterprise['groups'] as List).take(24)) ...[
                       Text(
@@ -611,7 +613,8 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
                     Text('مهام تحتاج تدخلًا مع دليل الخطة',
                         style: theme.textTheme.titleSmall),
                     if ((enterprise['actionable'] as List).isEmpty)
-                      const Text('لا توجد مهام مستحقة غير منجزة ضمن الفترة.'),
+                      const HorizonInlineEmpty(
+                          'لا توجد مهام مستحقة غير منجزة ضمن الفترة.'),
                     for (final task
                         in (enterprise['actionable'] as List).take(12))
                       Text(
@@ -620,7 +623,7 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
                     Text('آخر انتقالات حالة الدروس المسجلة',
                         style: theme.textTheme.titleSmall),
                     if ((enterprise['history'] as List).isEmpty)
-                      const Text(
+                      const HorizonInlineEmpty(
                           'لا توجد انتقالات محفوظة في الفترة. لا يمكن استنتاج تاريخ سابق من الحالة الحالية.'),
                     for (final item in (enterprise['history'] as List).take(8))
                       Text(

@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import 'document_conflict_detail.dart';
@@ -96,7 +97,8 @@ class _DocumentSyncPreviewState extends State<DocumentSyncPreview> {
                           OutlinedButton(
                               onPressed: () => setState(() => limit += 20),
                               child: const Text('عرض المزيد')),
-                        if (items.isEmpty) const Text('لا توجد نتائج مطابقة.'),
+                        if (items.isEmpty)
+                          const HorizonInlineEmpty('لا توجد نتائج مطابقة.'),
                         const Text(
                             'التصفية تخص العرض فقط؛ سيشمل الاعتماد جميع التعارضات.'),
                       ],

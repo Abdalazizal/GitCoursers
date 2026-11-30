@@ -280,8 +280,10 @@ class _FoundationAdminScreenState extends State<_FoundationAdminScreenBody> {
                                       _countsPartial
                                           ? 'المؤشرات جزئية: تجاوز عدد الحسابات حد المسح الآمن، وليست إجمالي النظام'
                                           : 'مؤشرات الحسابات المسجلة',
-                                      style: const TextStyle(
-                                          color: Colors.white70)),
+                                      style: TextStyle(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSurfaceVariant)),
                                   const SizedBox(height: 12),
                                   Wrap(spacing: 10, runSpacing: 10, children: [
                                     SizedBox(
@@ -401,15 +403,19 @@ class _FoundationAdminScreenState extends State<_FoundationAdminScreenBody> {
                                                 const SizedBox(height: 8),
                                                 Text(
                                                     'عرض ${filtered.length} من ${_users.length} حسابًا محملًا. البحث والتصفية محليان حتى تحميل بقية الصفحات.',
-                                                    style: const TextStyle(
-                                                        color: Colors.white70)),
+                                                    style: TextStyle(
+                                                        color: Theme.of(context)
+                                                            .colorScheme
+                                                            .onSurfaceVariant)),
                                                 ...filtered.map((user) => ListTile(
                                                     selected: _selectedUid ==
                                                         user['uid'],
                                                     selectedTileColor:
-                                                        FoundationDesign.violet
+                                                        Theme.of(context)
+                                                            .colorScheme
+                                                            .primary
                                                             .withValues(
-                                                                alpha: .16),
+                                                                alpha: .12),
                                                     leading: Icon(
                                                         user['disabled'] == true
                                                             ? Icons.person_off
@@ -450,9 +456,11 @@ class _FoundationAdminScreenState extends State<_FoundationAdminScreenBody> {
                                                   SelectableText(
                                                       _selectedEmail),
                                                   SelectableText(_selectedUid!,
-                                                      style: const TextStyle(
-                                                          color:
-                                                              Colors.white70)),
+                                                      style: TextStyle(
+                                                          color: Theme.of(
+                                                                  context)
+                                                              .colorScheme
+                                                              .onSurfaceVariant)),
                                                   const SizedBox(height: 12),
                                                   AcademyDropdownFormField<
                                                           String>(

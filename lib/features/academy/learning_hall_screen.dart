@@ -429,7 +429,8 @@ class _LearningHallScreenState extends State<LearningHallScreen> {
         .toList();
     if (available.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('لا توجد دروس متاحة بعد التحقق من المتطلبات.')));
+          content: HorizonInlineEmpty(
+              'لا توجد دروس متاحة بعد التحقق من المتطلبات.')));
       return;
     }
     final chosen = await showDialog<LearningHallLesson>(

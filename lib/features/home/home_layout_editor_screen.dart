@@ -1075,7 +1075,8 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                         update(() => visible.removeAt(index))),
                               ])),
                         if (visible.isEmpty)
-                          const Text('لا توجد بطاقات ظاهرة لهذا المقاس.'),
+                          const HorizonInlineEmpty(
+                              'لا توجد بطاقات ظاهرة لهذا المقاس.'),
                         const SizedBox(height: 8),
                         const Text('البطاقات المخفية'),
                         Wrap(spacing: 6, runSpacing: 6, children: [

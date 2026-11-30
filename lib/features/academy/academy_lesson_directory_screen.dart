@@ -363,7 +363,8 @@ class _LessonDirectoryState extends State<AcademyLessonDirectoryScreen> {
               ],
             ],
             if (_lessons.isEmpty && !_loading && _institution != null)
-              const Text('لا توجد دروس منشورة ضمن الصفحة المحمّلة.'),
+              const HorizonInlineEmpty(
+                  'لا توجد دروس منشورة ضمن الصفحة المحمّلة.'),
             if (_loading) const LinearProgressIndicator(),
             if (_hasMore && _institution != null)
               OutlinedButton.icon(

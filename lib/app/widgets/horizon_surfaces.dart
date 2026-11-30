@@ -457,6 +457,36 @@ class HorizonStatTile extends StatelessWidget {
   }
 }
 
+/// A short "nothing here" line inside a panel or list (V6.207 unification):
+/// a muted icon followed by the message, in one text run so it fits any
+/// layout (rows, columns, dialogs) exactly like a plain [Text].
+class HorizonInlineEmpty extends StatelessWidget {
+  const HorizonInlineEmpty(this.message,
+      {super.key, this.icon = Icons.inbox_outlined, this.textAlign});
+  final String message;
+  final IconData icon;
+  final TextAlign? textAlign;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
+    return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Text.rich(
+            TextSpan(children: [
+              WidgetSpan(
+                  alignment: PlaceholderAlignment.middle,
+                  child: Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 6),
+                      child: Icon(icon, size: 18, color: muted))),
+              TextSpan(text: message),
+            ]),
+            textAlign: textAlign,
+            style: theme.textTheme.bodyMedium?.copyWith(color: muted)));
+  }
+}
+
 /// Empty state with an icon, a clear title, an explanation, and an optional
 /// next step. Used instead of bare "no data" text.
 class HorizonEmptyState extends StatelessWidget {

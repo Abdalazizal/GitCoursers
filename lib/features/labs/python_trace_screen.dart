@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_card.dart';
 import 'package:flutter/material.dart';
 import '../../core/labs/py_trace.dart';
@@ -152,8 +153,7 @@ class _PythonTraceScreenState extends State<PythonTraceScreen> {
       ),
       const SizedBox(height: 12),
       const Text('الذاكرة: المتغيرات بعد هذه الخطوة'),
-      if (step.vars.isEmpty)
-        const Text('لا توجد متغيرات بعد.', key: ValueKey('no_vars')),
+      if (step.vars.isEmpty) const HorizonInlineEmpty('لا توجد متغيرات بعد.'),
       for (final e in step.vars.entries)
         ListTile(
           key: ValueKey('var_${e.key}'),

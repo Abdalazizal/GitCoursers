@@ -52,7 +52,8 @@ void main() {
         MaterialApp(home: LabWorkspaceScreen(store: store, initialTab: 4)));
     await tester.pumpAndSettle();
 
-    expect(find.text('لا توجد حلول بانتظار المراجعة.'), findsOneWidget);
+    expect(
+        find.textContaining('لا توجد حلول بانتظار المراجعة.'), findsOneWidget);
   });
 
   testWidgets('saving the editor draft writes a write-only draft record',

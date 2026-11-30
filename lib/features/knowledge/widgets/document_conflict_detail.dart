@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/document_line_difference.dart';
 
@@ -35,7 +36,7 @@ class _DocumentConflictDetailState extends State<DocumentConflictDetail> {
       Text(
           'أسطر متطابقة في البداية: ${diff.commonPrefix}، وفي النهاية: ${diff.commonSuffix}'),
       if (diff.changes.isEmpty)
-        const Text(
+        const HorizonInlineEmpty(
             'لا يوجد اختلاف في نص المستند؛ قد تختلف البيانات أو المراجعات.'),
       for (final c in diff.changes.take(limit))
         Container(

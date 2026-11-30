@@ -13,25 +13,9 @@ class FoundationReportDesign {
         base.extension<InstitutionVisualTheme>()?.mode != 'legacy') {
       return InstitutionVisualTheme.resolve(context, legacySnow: true);
     }
-    return base.copyWith(
-      brightness: Brightness.light,
-      textTheme: base.textTheme.apply(bodyColor: ink, displayColor: ink),
-      colorScheme:
-          ColorScheme.fromSeed(seedColor: accent, brightness: Brightness.light),
-      scaffoldBackgroundColor: snow,
-      cardTheme: const CardThemeData(
-          color: Colors.white,
-          elevation: 0,
-          margin: EdgeInsets.symmetric(vertical: 6)),
-      appBarTheme: const AppBarTheme(
-          backgroundColor: snow, foregroundColor: ink, elevation: 0),
-      inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: Colors.white,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
-      filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-              backgroundColor: accent, foregroundColor: Colors.white)),
-    );
+    // V6.207 unification: administration screens follow the app's own
+    // theme (the user's colours, light or dark mode, radii and fonts) instead
+    // of a separate fixed palette. The constants above stay for callers.
+    return base;
   }
 }

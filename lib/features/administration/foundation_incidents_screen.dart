@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/cloud_required.dart';
@@ -1021,7 +1022,7 @@ class _FoundationIncidentsScreenState
                     ]),
                 if (!_busy && _error == null && _filtered.isEmpty)
                   const ListTile(
-                      title: Text(
+                      title: HorizonInlineEmpty(
                           'لا توجد نتائج في الدفعة الحالية؛ تابع البحث إن توفر المزيد')),
                 for (final row in _filtered)
                   Card(
@@ -1242,7 +1243,8 @@ class _IncidentHistoryState extends State<_IncidentHistoryScreen> {
             if (_error != null) Text(_error!),
             if (!_busy && _error == null && _events.isEmpty)
               const ListTile(
-                  title: Text('لا توجد أحداث محفوظة في التاريخ الجديد')),
+                  title: HorizonInlineEmpty(
+                      'لا توجد أحداث محفوظة في التاريخ الجديد')),
             for (final row in _events)
               Card(
                   child: Padding(

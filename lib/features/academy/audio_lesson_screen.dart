@@ -332,7 +332,8 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
               ]),
           const SizedBox(height: 14),
           Text('العلامات', style: theme.textTheme.titleSmall),
-          if (bookmarks.isEmpty) const Text('لا توجد علامات بعد.'),
+          if (bookmarks.isEmpty)
+            const HorizonInlineEmpty('لا توجد علامات بعد.'),
           for (var i = 0; i < bookmarks.length; i++)
             ListTile(
               contentPadding: EdgeInsets.zero,

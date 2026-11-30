@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
@@ -293,7 +294,7 @@ class _InboxState extends State<_FoundationIncidentInboxScreenBody> {
                   _rows
                       .where((r) => !_unreadOnly || r['status'] == 'unread')
                       .isEmpty)
-                const Text('لا توجد إشعارات مطابقة ضمن المحمّل.'),
+                const HorizonInlineEmpty('لا توجد إشعارات مطابقة ضمن المحمّل.'),
               if (_cursor != null)
                 OutlinedButton(
                     onPressed: _busy ? null : () => _load(false),

@@ -89,7 +89,7 @@ class _ContentLinksScreenState extends State<ContentLinksScreen> {
                       ),
                       const SizedBox(height: 12),
                       if (records.isEmpty)
-                        const Text(
+                        const HorizonInlineEmpty(
                             'لا توجد سجلات في هذا القسم. أنشئ المحتوى أولاً.'),
                       if (records.isNotEmpty)
                         AcademySelectField<String>(

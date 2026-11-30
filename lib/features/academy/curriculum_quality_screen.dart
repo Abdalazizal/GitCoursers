@@ -211,7 +211,7 @@ class _CurriculumQualityScreenState extends State<CurriculumQualityScreen> {
                     title: Text(
                         'تأثير تغيير المتطلبات: ${affected.length} عنصر تابع'),
                     subtitle: affected.isEmpty
-                        ? const Text('لا توجد تبعيات لاحقة')
+                        ? const HorizonInlineEmpty('لا توجد تبعيات لاحقة')
                         : Text(affected.join('، '))),
                 if (missing.isNotEmpty)
                   HorizonListRow(

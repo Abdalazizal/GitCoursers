@@ -1670,7 +1670,7 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
               content: SizedBox(
                   width: double.maxFinite,
                   child: sources.isEmpty
-                      ? const Text(
+                      ? const HorizonInlineEmpty(
                           'لا توجد جلسات تركيز مسجلة لهذه المهمة اليوم.')
                       : HorizonListView.children(shrinkWrap: true, children: [
                           for (final r in sources)

@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import 'document_batch_replace_dialog.dart';
@@ -255,7 +256,8 @@ class _DocumentToolsDialogState extends State<DocumentToolsDialog> {
                           })),
                   Text(
                       'عرض ${headings.length < headingLimit ? headings.length : headingLimit} من ${headings.length} عنوانًا'),
-                  if (headings.isEmpty) const Text('لا توجد عناوين مطابقة.'),
+                  if (headings.isEmpty)
+                    const HorizonInlineEmpty('لا توجد عناوين مطابقة.'),
                   for (final h in headings.take(headingLimit))
                     ListTile(
                         dense: true,

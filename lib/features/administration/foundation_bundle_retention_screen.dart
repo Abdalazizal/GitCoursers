@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -178,7 +179,8 @@ class _RetentionState extends FoundationInstitutionAdminState<
                                             setState(() => decision = e.key))
                                 ]),
                                 if (rows.isEmpty)
-                                  const Text('لا توجد نتائج مطابقة'),
+                                  const HorizonInlineEmpty(
+                                      'لا توجد نتائج مطابقة'),
                                 for (final row in rows)
                                   Card(
                                       child: ExpansionTile(

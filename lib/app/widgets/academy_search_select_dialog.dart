@@ -1,3 +1,4 @@
+import 'horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../text_limits.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +80,8 @@ class _AcademySearchSelectDialogState<T>
               const SizedBox(height: 4),
               Expanded(
                   child: matches.isEmpty
-                      ? const Center(child: Text('لا توجد نتائج مطابقة'))
+                      ? const Center(
+                          child: HorizonInlineEmpty('لا توجد نتائج مطابقة'))
                       : ListView.builder(
                           itemCount: matches.length,
                           itemBuilder: (context, index) {

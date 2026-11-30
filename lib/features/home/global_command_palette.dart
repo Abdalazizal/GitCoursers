@@ -144,7 +144,7 @@ class _GlobalCommandPaletteState extends State<GlobalCommandPalette> {
                                           : results.isEmpty &&
                                                   understood.isEmpty
                                               ? const Center(
-                                                  child: Text(
+                                                  child: HorizonInlineEmpty(
                                                       'لا توجد نتائج. جرّب كلمات أخرى.'))
                                               : ListView.separated(
                                                   itemCount: results.length +

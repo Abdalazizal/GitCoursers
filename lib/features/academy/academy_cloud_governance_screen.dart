@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -621,7 +622,7 @@ class _AcademyCloudGovernanceScreenState
                                   (doc) => doc.data()['status'] == 'published')
                               .toList();
                           if (parents.isEmpty) {
-                            return const Text(
+                            return const HorizonInlineEmpty(
                                 'لا توجد مستويات عليا منشورة. يجب اعتماد الأب أولاً.');
                           }
                           return Wrap(spacing: 6, runSpacing: 6, children: [
@@ -667,7 +668,7 @@ class _AcademyCloudGovernanceScreenState
                                   doc.data()['parentId'] == _parent.text.trim())
                               .toList();
                           if (available.isEmpty) {
-                            return const Text(
+                            return const HorizonInlineEmpty(
                                 'لا يوجد قسم منشور في المجال المحدد. الربط اختياري للتخصص القديم.');
                           }
                           return Wrap(spacing: 6, runSpacing: 6, children: [
@@ -1179,7 +1180,8 @@ class _AcademyCloudGovernanceScreenState
                     }).toList();
                     if (snapshot.data!.docs.isEmpty) {
                       return Column(children: [
-                        const Text('لا توجد سجلات في هذه الصفحة.'),
+                        const HorizonInlineEmpty(
+                            'لا توجد سجلات في هذه الصفحة.'),
                         if (_pageAfter != null)
                           TextButton(
                               onPressed: () => setState(() {
@@ -1194,7 +1196,7 @@ class _AcademyCloudGovernanceScreenState
                       Text(
                           'الصفحة ${_previousPages.length + 1} • النتائج المطابقة هنا ${docs.length} • البحث والفرز المعروضان ضمن هذه الصفحة فقط'),
                       if (docs.isEmpty)
-                        const Text(
+                        const HorizonInlineEmpty(
                             'لا توجد عناصر مطابقة لهذه التصفية؛ جرّب صفحة أخرى.'),
                       for (final doc in docs)
                         Builder(builder: (context) {

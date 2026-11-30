@@ -544,7 +544,8 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
               ]),
               Text('الدروس المطابقة: ${recommendations.length}'),
               if (recommendations.isEmpty)
-                const Text('لا توجد توصيات مطابقة ضمن الدروس المحمّلة.'),
+                const HorizonInlineEmpty(
+                    'لا توجد توصيات مطابقة ضمن الدروس المحمّلة.'),
               for (final recommendation in recommendations
                   .take(_showAllRecommendations ? recommendations.length : 5))
                 ListTile(
@@ -772,7 +773,7 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
                               label: const Text(
                                   'تحميل المزيد من الدروس والتقدم الموثق'))
                           : _lessons.isEmpty && _pages.isNotEmpty
-                              ? const Text(
+                              ? const HorizonInlineEmpty(
                                   'لا توجد دروس منشورة متاحة لك ضمن هذا التقرير حاليًا.')
                               : const SizedBox(height: 24));
                 },

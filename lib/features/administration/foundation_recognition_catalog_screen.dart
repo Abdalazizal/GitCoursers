@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -638,7 +639,7 @@ class _CatalogState extends State<_FoundationRecognitionCatalogScreenBody> {
                     icon: const Icon(Icons.history),
                     label: const Text('تاريخ سياسات المؤسسة')),
                 if (_historyLoaded && _history.isEmpty)
-                  const Text('لا توجد مراجعات محفوظة.'),
+                  const HorizonInlineEmpty('لا توجد مراجعات محفوظة.'),
                 for (final entry in _history)
                   Card(
                       child: ListTile(
@@ -663,7 +664,7 @@ class _CatalogState extends State<_FoundationRecognitionCatalogScreenBody> {
                     onPressed: _busy ? null : () => _backupAction('list'),
                     child: const Text('عرض النسخ الاحتياطية')),
                 if (_backupsLoaded && _backups.isEmpty)
-                  const Text('لا توجد نسخ محفوظة.'),
+                  const HorizonInlineEmpty('لا توجد نسخ محفوظة.'),
                 for (final b in _backups)
                   Card(
                       child: ListTile(

@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/cloud_required.dart';
@@ -203,7 +204,7 @@ class _FoundationMySecurityScreenState
                 content: SizedBox(
                     width: 450,
                     child: requests.isEmpty
-                        ? const Text('لا توجد طلبات مسجلة')
+                        ? const HorizonInlineEmpty('لا توجد طلبات مسجلة')
                         : ListView(
                             shrinkWrap: true,
                             children: requests.map((item) {
@@ -237,7 +238,8 @@ class _FoundationMySecurityScreenState
                 content: SizedBox(
                     width: 480,
                     child: events.isEmpty
-                        ? const Text('لا توجد تغييرات مسجلة حتى الآن')
+                        ? const HorizonInlineEmpty(
+                            'لا توجد تغييرات مسجلة حتى الآن')
                         : ListView(
                             shrinkWrap: true,
                             children: events.map((item) {
@@ -349,7 +351,7 @@ class _FoundationMySecurityScreenState
                                 onPressed: () => load(refresh, dialogContext),
                                 child: const Text('تحميل المزيد')),
                           if (!loading && !more && events.isEmpty)
-                            const Text('لا توجد عمليات مسجلة'),
+                            const HorizonInlineEmpty('لا توجد عمليات مسجلة'),
                         ])),
                     actions: [
                       TextButton(

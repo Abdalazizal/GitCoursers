@@ -524,7 +524,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
                               ? const Text(
                                   'اختر تسجيل شعبة معتمدًا لعرض الاختبارات')
                               : _items.isEmpty
-                                  ? const Text(
+                                  ? const HorizonInlineEmpty(
                                       'لا توجد اختبارات قصيرة متاحة الآن')
                                   : TextButton.icon(
                                       onPressed: _busy ? null : _refresh,

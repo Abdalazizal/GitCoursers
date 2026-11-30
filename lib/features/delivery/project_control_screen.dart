@@ -385,7 +385,8 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
               label: Text('إضافة $kind · ${filtered.length} نتيجة'))),
       Expanded(
           child: filtered.isEmpty
-              ? const Center(child: Text('لا توجد سجلات تطابق المرشحات'))
+              ? const Center(
+                  child: HorizonInlineEmpty('لا توجد سجلات تطابق المرشحات'))
               : HorizonListView.builder(
                   itemCount: filtered.length,
                   itemBuilder: (ctx, i) {

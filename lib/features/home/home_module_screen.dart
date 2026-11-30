@@ -1264,7 +1264,8 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                         appearance: widget.appearance,
                         moduleId: 'section_01_item_04',
                         title: 'خطة اليوم'))),
-                if (due.isEmpty) const Text('لا توجد مهام اليوم.'),
+                if (due.isEmpty)
+                  const HorizonInlineEmpty('لا توجد مهام اليوم.'),
                 for (final task in due.take(3))
                   CheckboxListTile(
                       dense: true,
@@ -1338,7 +1339,8 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                     'التذكيرات القادمة', Icons.notifications_active_outlined,
                     onTap: () => _open(HomeAlertsScreen(store: widget.store))),
                 if (alerts.isEmpty)
-                  const Text('لا توجد تذكيرات في الأيام السبعة القادمة.'),
+                  const HorizonInlineEmpty(
+                      'لا توجد تذكيرات في الأيام السبعة القادمة.'),
                 for (final alert in alerts.take(3))
                   HorizonListRow(
                       contentPadding: EdgeInsets.zero,
@@ -1370,7 +1372,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                     onTap: () =>
                         _open(StudyPlannerScreen(store: widget.store))),
                 if (upcoming.isEmpty && upcomingAcademic.isEmpty)
-                  const Text(
+                  const HorizonInlineEmpty(
                       'لا توجد جلسات أو مواعيد أكاديمية خلال سبعة أيام.'),
                 for (final event in upcomingAcademic)
                   HorizonListRow(
@@ -1398,7 +1400,8 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                         appearance: widget.appearance,
                         moduleId: 'section_01_item_06',
                         title: 'آخر نشاط'))),
-                if (events.isEmpty) const Text('لا توجد أحداث حديثة مؤرخة.'),
+                if (events.isEmpty)
+                  const HorizonInlineEmpty('لا توجد أحداث حديثة مؤرخة.'),
                 for (final event in events)
                   HorizonListRow(
                       contentPadding: EdgeInsets.zero,
@@ -2802,7 +2805,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                   'المدة المخططة: ${StudyDuration.label(metrics['plannedSeconds']!)} • المنجزة: ${StudyDuration.label(metrics['completedSeconds']!)}'),
               const SizedBox(height: 8),
               if (timed.isEmpty)
-                const Text(
+                const HorizonInlineEmpty(
                     'لا توجد مهام بساعة محددة لهذا اليوم؛ يمكنك تعيين ساعة ودقيقة لكل مهمة.'),
               for (final task in timed)
                 ListTile(
@@ -3637,7 +3640,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                   final gaps = HomeActivityInsights.gaps(filtered, limit: 8);
                   return gaps.isEmpty
                       ? <Widget>[
-                          const Text(
+                          const HorizonInlineEmpty(
                               'لا توجد فجوات بين أيام النشاط المسجلة في النتائج الحالية.')
                         ]
                       : gaps

@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:async';
@@ -234,7 +235,8 @@ class _PendingState extends State<KnowledgePendingOperationsScreen> {
                   Expanded(
                       child: filtered.isEmpty
                           ? const Center(
-                              child: Text('لا توجد علامات انتظار مطابقة.'))
+                              child: HorizonInlineEmpty(
+                                  'لا توجد علامات انتظار مطابقة.'))
                           : ListView.builder(
                               itemCount:
                                   filtered.skip(index * 20).take(20).length,

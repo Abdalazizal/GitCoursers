@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/cloud_required.dart';
@@ -1004,7 +1005,8 @@ class _FoundationOperationsConsoleState
                                       _refresh();
                                     })),
                       if (!_busy && _operations.isEmpty && _error == null)
-                        const ListTile(title: Text('لا توجد عمليات مطابقة')),
+                        const ListTile(
+                            title: HorizonInlineEmpty('لا توجد عمليات مطابقة')),
                       const Divider(),
                       ..._operations.map((o) => ListTile(
                           title: Text(

@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -149,7 +150,7 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
                                       const Text(
                                           'تعذر قراءة مصادر هذا القسم. لم تُحذف بيانات.'),
                                     if (sources.isEmpty)
-                                      const Text(
+                                      const HorizonInlineEmpty(
                                           'لا توجد عناصر محفوظة من هذا النوع حتى الآن.'),
                                     if (sources.isNotEmpty)
                                       AcademySelectField<String>(

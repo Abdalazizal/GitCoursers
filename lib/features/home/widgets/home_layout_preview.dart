@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../core/home/home_card_palette.dart';
 import 'package:flutter/material.dart';
 import '../../../core/home/home_layout.dart';
@@ -71,7 +72,8 @@ class HomeLayoutPreview extends StatelessWidget {
                         style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 10),
                     if (cards.isEmpty)
-                      const Text('لا توجد بطاقات ظاهرة في هذا التخطيط.'),
+                      const HorizonInlineEmpty(
+                          'لا توجد بطاقات ظاهرة في هذا التخطيط.'),
                     Wrap(spacing: gap, runSpacing: gap, children: [
                       for (final id in cards)
                         SizedBox(

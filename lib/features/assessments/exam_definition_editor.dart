@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -512,7 +513,8 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
               })),
       const SizedBox(height: 12),
       Text('المراقبون', style: Theme.of(context).textTheme.titleMedium),
-      if (staff.isEmpty) const Text('لا يوجد مراقبون متاحون في هذا القسم.'),
+      if (staff.isEmpty)
+        const HorizonInlineEmpty('لا يوجد مراقبون متاحون في هذا القسم.'),
       Wrap(spacing: 6, children: [
         for (final entry in staff.entries)
           FilterChip(

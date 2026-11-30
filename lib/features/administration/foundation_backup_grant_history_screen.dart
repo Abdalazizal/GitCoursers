@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/administration/backup_grants/grant_history.dart';
@@ -94,7 +95,7 @@ class _HistoryState extends FoundationInstitutionAdminState<
                   if (busy) const LinearProgressIndicator(),
                   if (message != null) Text(message!),
                   if (loaded && rows.isEmpty)
-                    const Text('لا توجد مراجعات محفوظة.'),
+                    const HorizonInlineEmpty('لا توجد مراجعات محفوظة.'),
                   if (current != null) Text('المراجعة الحالية: $current'),
                   for (final r in rows)
                     Card(

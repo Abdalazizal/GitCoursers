@@ -546,7 +546,8 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
               content: SizedBox(
                   width: 520,
                   child: history.isEmpty
-                      ? const Text('لا توجد إصدارات سابقة لهذا السجل بعد.')
+                      ? const HorizonInlineEmpty(
+                          'لا توجد إصدارات سابقة لهذا السجل بعد.')
                       : ListView(shrinkWrap: true, children: [
                           for (var i = 0; i < history.length; i++)
                             ListTile(

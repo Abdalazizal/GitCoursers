@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'widgets/academy_wallet_self_audit_panel.dart';
@@ -280,7 +281,7 @@ class _WalletState extends State<_AcademyParticipationWalletScreenBody> {
                 Text('سجل منح النقاط',
                     style: Theme.of(context).textTheme.titleLarge),
                 if (_events.isEmpty)
-                  const Text('لا توجد مشاركات مسجلة حتى الآن.'),
+                  const HorizonInlineEmpty('لا توجد مشاركات مسجلة حتى الآن.'),
                 for (final e in _events)
                   Card(
                       child: ListTile(

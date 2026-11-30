@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -711,13 +712,14 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                       const SizedBox(height: 8),
                       const Text('التخصصات المرتبطة:'),
                       if (linked.isEmpty)
-                        const Text('لا توجد تخصصات مرتبطة بعد.'),
+                        const HorizonInlineEmpty('لا توجد تخصصات مرتبطة بعد.'),
                       for (final spec in linked)
                         Text('• ${spec['title']} (${spec['status']})'),
                       const SizedBox(height: 8),
                       const Text('فحص الجاهزية:'),
                       if ((stats['warnings'] as List).isEmpty)
-                        const Text('لا توجد نواقص في الملف المحلي.'),
+                        const HorizonInlineEmpty(
+                            'لا توجد نواقص في الملف المحلي.'),
                       for (final warning in stats['warnings'] as List)
                         Text('• $warning'),
                       const Text(
@@ -892,7 +894,8 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                     onChanged: (v) =>
                         setState(() => fieldFilter = v ?? 'all'))),
           ]),
-          if (rows.isEmpty) const ListTile(title: Text('لا توجد أقسام مطابقة')),
+          if (rows.isEmpty)
+            const ListTile(title: HorizonInlineEmpty('لا توجد أقسام مطابقة')),
           for (final row in rows)
             Card(
                 child: ListTile(

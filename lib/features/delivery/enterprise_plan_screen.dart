@@ -241,7 +241,8 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                     width: 700,
                     height: 480,
                     child: history.isEmpty
-                        ? const Center(child: Text('لا توجد تغييرات محفوظة بعد'))
+                        ? const Center(
+                            child: HorizonInlineEmpty('لا توجد تغييرات محفوظة بعد'))
                         : HorizonListView.children(
                             children: history.reversed
                                 .map((h) => HorizonListRow(

@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/knowledge_collaboration_client.dart';
 import '../../../core/knowledge/knowledge_receipt_history.dart';
@@ -89,7 +90,8 @@ class _HistoryState extends State<ShareReceiptHistoryDialog> {
                             .toDouble(),
                         child: ListView(children: [
                           if (page?.items.isEmpty == true)
-                            const Text('لا توجد إيصالات في هذه الصفحة.'),
+                            const HorizonInlineEmpty(
+                                'لا توجد إيصالات في هذه الصفحة.'),
                           ...?(page?.items.map(_row))
                         ])),
                     Row(

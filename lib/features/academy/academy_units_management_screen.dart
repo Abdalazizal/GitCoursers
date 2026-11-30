@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -495,7 +496,7 @@ class _AcademyUnitsManagementScreenState
                 Text('طلبات تعديل الوحدات — آخر صفحة متاحة (حتى 30 طلبًا)',
                     style: Theme.of(context).textTheme.titleMedium),
                 if (docs.isEmpty)
-                  const Text('لا توجد طلبات تعديل لهذه الدورة.'),
+                  const HorizonInlineEmpty('لا توجد طلبات تعديل لهذه الدورة.'),
                 for (final doc in docs)
                   Builder(builder: (context) {
                     final row = doc.data(),

@@ -835,7 +835,9 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
                           ])),
                       Expanded(
                           child: filtered.isEmpty
-                              ? const Center(child: Text('لا توجد نتائج بحث'))
+                              ? const Center(
+                                  child:
+                                      HorizonInlineEmpty('لا توجد نتائج بحث'))
                               : q.isNotEmpty || !showHidden
                                   ? HorizonListView.builder(
                                       padding: const EdgeInsets.all(12),

@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
@@ -77,7 +78,8 @@ class _ReconciliationState extends State<BundleReconciliationPanel> {
                             query = v;
                             shown = 20;
                           })),
-                  if (visible.isEmpty) const Text('لا توجد نتائج ضمن التصفية.'),
+                  if (visible.isEmpty)
+                    const HorizonInlineEmpty('لا توجد نتائج ضمن التصفية.'),
                   for (final r in visible.take(shown))
                     ExpansionTile(
                         leading: Icon(r.status == 'matched'

@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
@@ -241,7 +242,8 @@ class _BundleCycleState
                                         })),
                                 Text('النتائج: ${visible.length}'),
                                 if (visible.isEmpty)
-                                  const Text('لا توجد نتائج مطابقة'),
+                                  const HorizonInlineEmpty(
+                                      'لا توجد نتائج مطابقة'),
                                 for (final r in visible.take(shown))
                                   Card(
                                       child: ExpansionTile(

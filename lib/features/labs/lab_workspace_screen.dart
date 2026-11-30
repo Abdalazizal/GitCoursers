@@ -1001,7 +1001,7 @@ class _ChallengesTabState extends State<_ChallengesTab> {
           ]),
           Text('عدد النتائج: ${visible.length}'),
           if (visible.isEmpty)
-            const Text(
+            const HorizonInlineEmpty(
                 'لا توجد تحديات تطابق البحث أو المستوى. جرّب كلمة أخرى أو اختر «الكل».'),
           // RadioGroup owns selection for all radios, preserving one-choice UX.
           RadioGroup<String>(
@@ -1139,7 +1139,7 @@ class _ReviewTabState extends State<_ReviewTab> {
           const SizedBox(height: 8),
           if (rows == null) const Text(_readError),
           if (rows != null && pending.isEmpty)
-            const Text('لا توجد حلول بانتظار المراجعة.'),
+            const HorizonInlineEmpty('لا توجد حلول بانتظار المراجعة.'),
           for (final row in pending)
             HorizonPanel(
                 padding: EdgeInsets.zero,
@@ -1232,7 +1232,7 @@ class _AttemptsTabState extends State<_AttemptsTab> {
           child: const Text('تسجيل محاولة')),
       if (rows == null) const Text(_readError),
       if (rows != null && rows.isEmpty)
-        const Text('لا توجد محاولات مسجلة بعد.'),
+        const HorizonInlineEmpty('لا توجد محاولات مسجلة بعد.'),
       for (final row in (rows ?? const <Map<String, dynamic>>[]).reversed)
         HorizonListRow(
             title: Text('${row['stepId']} — ${row['outcome']}'),

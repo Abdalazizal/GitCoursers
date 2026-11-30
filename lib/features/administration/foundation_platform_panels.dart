@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -177,7 +178,8 @@ class _AdminApprovalsPanelState extends State<AdminApprovalsPanel> {
                         ClipboardData(text: _issuedTicket!)))),
           const Divider(height: 28),
           Text('الطلبات القائمة', style: theme.textTheme.titleMedium),
-          if (_loaded && _queue.isEmpty) const Text('لا توجد طلبات قائمة.'),
+          if (_loaded && _queue.isEmpty)
+            const HorizonInlineEmpty('لا توجد طلبات قائمة.'),
           for (final row in _queue)
             ListTile(
               leading: Icon(row['status'] == 'approved'

@@ -70,7 +70,7 @@ class CalendarReminderStrip extends StatelessWidget {
         ]),
         const SizedBox(height: 9),
         if (reminders.isEmpty)
-          const Text(
+          const HorizonInlineEmpty(
               'لا توجد تذكيرات قادمة. أضف موعدًا واختر موعد التنبيه من محرر المواعيد.'),
         for (final alarm in reminders.take(3))
           Padding(

@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 import '../../../core/academy/academy_report_schedule.dart';
 import '../../../core/academy/academy_report_schedule_history.dart';
@@ -25,7 +26,7 @@ class FoundationReportScheduleHistoryPanel extends StatelessWidget {
                 onPressed: busy ? null : onLoad,
                 child: const Text('تحميل السجل')),
             if (loaded && items.isEmpty)
-              const Text('لا توجد نتائج تشغيل مسجلة.'),
+              const HorizonInlineEmpty('لا توجد نتائج تشغيل مسجلة.'),
             for (final r in items)
               ListTile(
                   leading: Icon(r.status == 'failed'

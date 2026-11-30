@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -115,7 +116,8 @@ class _DirectoryState extends State<KnowledgeShareDirectoryDialog> {
                                     }
                                   }),
                       if (loaded && rows.isEmpty && cursor == null)
-                        const ListTile(title: Text('لا توجد مشاركات.')),
+                        const ListTile(
+                            title: HorizonInlineEmpty('لا توجد مشاركات.')),
                     ])),
                     if (cursor != null || !loaded)
                       OutlinedButton(

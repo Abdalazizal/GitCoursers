@@ -73,7 +73,8 @@ void main() {
                     width: 370,
                     child: PremiumLearningAnalytics(data: data))))));
     expect(find.text('مؤشرات رحلتك التعليمية'), findsOneWidget);
-    expect(find.text('لا توجد مهام أُكملت خلال هذا الأسبوع'), findsOneWidget);
+    expect(find.textContaining('لا توجد مهام أُكملت خلال هذا الأسبوع'),
+        findsOneWidget);
     expect(find.text('لا توجد سجلات بعد'), findsOneWidget);
     expect(find.text('0٪'), findsNothing);
   });

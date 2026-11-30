@@ -192,7 +192,7 @@ class _UnifiedProgressScreenState extends State<UnifiedProgressScreen> {
         Text(
             'عدد الاختبارات: ${periodHistory.length} — المتوسط: ${periodAverage == null ? 'لا توجد نتائج' : '${periodAverage.toStringAsFixed(1)}%'}'),
         if (periodSubjects.isEmpty)
-          const Text('لا توجد بيانات مواد في الفترة المحددة.'),
+          const HorizonInlineEmpty('لا توجد بيانات مواد في الفترة المحددة.'),
         for (final item in periodSubjects.entries) ...[
           Text('${item.key}: ${item.value.toStringAsFixed(1)}%'),
           LinearProgressIndicator(value: (item.value / 100).clamp(0.0, 1.0)),
@@ -202,7 +202,8 @@ class _UnifiedProgressScreenState extends State<UnifiedProgressScreen> {
         Text('اقتراحات للمراجعة',
             style: Theme.of(context).textTheme.titleLarge),
         if (recommendations.isEmpty)
-          const Text('لا توجد توصيات حالياً؛ تابع إضافة نتائجك ومراجعاتك.'),
+          const HorizonInlineEmpty(
+              'لا توجد توصيات حالياً؛ تابع إضافة نتائجك ومراجعاتك.'),
         for (final recommendation in recommendations)
           HorizonListRow(
               leading: const Icon(Icons.tips_and_updates_outlined),

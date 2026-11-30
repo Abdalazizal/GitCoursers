@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -710,7 +711,8 @@ class _AcademyDepartmentOperationsScreenState
                   onSelected: (_) => setState(() => typeFilter = type)),
           ]),
           if (rows.isEmpty)
-            const ListTile(title: Text('لا توجد سجلات تشغيل مطابقة بعد.')),
+            const ListTile(
+                title: HorizonInlineEmpty('لا توجد سجلات تشغيل مطابقة بعد.')),
           for (final row in rows)
             Card(
                 child: ListTile(

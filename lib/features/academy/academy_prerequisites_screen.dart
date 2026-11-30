@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -452,7 +453,8 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                               subtitle: Text('السياسة: ${a['policyId']}')),
                         if (affected.isEmpty)
                           const ListTile(
-                              title: Text('لا توجد علاقات لاحقة معتمدة')),
+                              title: HorizonInlineEmpty(
+                                  'لا توجد علاقات لاحقة معتمدة')),
                       ])),
                   actions: [
                     TextButton(
@@ -1712,7 +1714,8 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                       _policyCard(row),
                     if (filtered.isEmpty)
                       const ListTile(
-                          title: Text('لا توجد سياسات ضمن هذا العرض')),
+                          title: HorizonInlineEmpty(
+                              'لا توجد سياسات ضمن هذا العرض')),
                     if (_hasMore)
                       OutlinedButton.icon(
                           onPressed: _busy ? null : () => _load(),

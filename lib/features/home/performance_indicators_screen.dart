@@ -1158,7 +1158,7 @@ class _PerformanceIndicatorsScreenState
                   Text('نتائج المواد داخل الفترة المختارة',
                       style: theme.textTheme.titleMedium),
                   if (learningSubjects.isEmpty)
-                    const Text(
+                    const HorizonInlineEmpty(
                         'لا توجد درجات تفصيلية صالحة للمواد في هذه الفترة.'),
                   for (final row in learningSubjects)
                     Padding(
@@ -1709,7 +1709,8 @@ class _PerformanceIndicatorsScreenState
                   Text('الأسئلة ذات الأخطاء المتكررة',
                       style: theme.textTheme.titleMedium),
                   if (repeatedErrors.isEmpty)
-                    const Text('لا توجد أسئلة موثقة أُخطئ فيها مرتين أو أكثر.'),
+                    const HorizonInlineEmpty(
+                        'لا توجد أسئلة موثقة أُخطئ فيها مرتين أو أكثر.'),
                   for (final error in repeatedErrors.take(12))
                     ListTile(
                         dense: true,

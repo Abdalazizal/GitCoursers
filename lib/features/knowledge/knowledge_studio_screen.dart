@@ -489,7 +489,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                               if (savedSearches.isEmpty)
-                                const Text('لا توجد بحوث محفوظة بعد.'),
+                                const HorizonInlineEmpty(
+                                    'لا توجد بحوث محفوظة بعد.'),
                               for (final r in savedSearches)
                                 ListTile(
                                     title: Text(r['name'] as String),
@@ -1595,7 +1596,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                       child: SingleChildScrollView(
                           child:
                               Column(mainAxisSize: MainAxisSize.min, children: [
-                        if (tree.isEmpty) const Text('لا توجد مجلدات بعد'),
+                        if (tree.isEmpty)
+                          const HorizonInlineEmpty('لا توجد مجلدات بعد'),
                         for (final e in tree) _folderTile(ctx, e, setDialog),
                         const Divider(),
                         TextButton.icon(
@@ -1843,7 +1845,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                           if (groups.isEmpty)
-                            const Text(
+                            const HorizonInlineEmpty(
                                 'لا توجد ملخصات نشطة بالعنوان نفسه داخل المجلد نفسه.'),
                           for (final g in groups)
                             ListTile(
@@ -1947,7 +1949,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                           if (entries.isEmpty)
-                            const Text('لا توجد تغييرات مسجلة'),
+                            const HorizonInlineEmpty('لا توجد تغييرات مسجلة'),
                           for (final e in entries)
                             Padding(
                                 padding: const EdgeInsets.only(bottom: 10),
@@ -3108,7 +3110,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: rows.isEmpty
                                 ? [
-                                    const Text(
+                                    const HorizonInlineEmpty(
                                         'لا توجد مراجعات سابقة لهذا المقتطف؛ لم يتغير نصه بعد.')
                                   ]
                                 : rows))),
@@ -3969,7 +3971,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                         child: ListView(shrinkWrap: true, children: [
                           const Text(
                               'الاستعادة تستبدل النسخة السحابية فقط وتحفظ الحالية في السجل.'),
-                          if (items.isEmpty) const Text('لا توجد نسخ سابقة'),
+                          if (items.isEmpty)
+                            const HorizonInlineEmpty('لا توجد نسخ سابقة'),
                           for (final item in items)
                             ListTile(
                                 title: Text('المراجعة ${item['revision']}'),
@@ -4244,7 +4247,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
               content: SizedBox(
                   width: 420,
                   child: items.isEmpty
-                      ? const Text('لا توجد نسخ سابقة بعد')
+                      ? const HorizonInlineEmpty('لا توجد نسخ سابقة بعد')
                       : ListView(shrinkWrap: true, children: [
                           for (final item in items)
                             ListTile(
@@ -5164,7 +5167,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                               'إلغاء التحديد')),
                                                     ]),
                                               if (filtered.isEmpty)
-                                                const Text(
+                                                const HorizonInlineEmpty(
                                                     'لا توجد قوالب مطابقة'),
                                               if (templateView['layout'] ==
                                                   'cards')

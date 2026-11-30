@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -373,7 +374,8 @@ class _AcademyUnitAvailabilityState
               const Divider(),
               Text('طلبات الإتاحة (حتى 30 طلبًا لكل دورة)',
                   style: Theme.of(context).textTheme.titleMedium),
-              if (_requests.isEmpty) const Text('لا توجد طلبات مراجعة.'),
+              if (_requests.isEmpty)
+                const HorizonInlineEmpty('لا توجد طلبات مراجعة.'),
               for (final row in _requests)
                 Card(
                     child: Padding(

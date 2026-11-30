@@ -1554,7 +1554,7 @@ class _AcademyProgramAdmissionsViewState
                   ?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 6),
           if (_messages.isEmpty)
-            const Text('لا توجد أحداث محفوظة لهذا البرنامج.'),
+            const HorizonInlineEmpty('لا توجد أحداث محفوظة لهذا البرنامج.'),
           if (_messages.isNotEmpty)
             SizedBox(
               height: (_messages.length * 82.0).clamp(90, 330).toDouble(),
@@ -1621,7 +1621,7 @@ class _AcademyProgramAdmissionsViewState
               const Text('قائمة الشعب غير متاحة لهذا الحساب أو تعذر تحميلها؛ '
                   'يمكنك متابعة إدارة قبول البرامج بشكل مستقل.')
             else if (_cohortRequests.isEmpty)
-              const Text('لا توجد طلبات شعب في الصفحة المحمّلة.')
+              const HorizonInlineEmpty('لا توجد طلبات شعب في الصفحة المحمّلة.')
             else
               SizedBox(
                   height: (_cohortRequests.length * 112.0)
@@ -1697,7 +1697,7 @@ class _AcademyProgramAdmissionsViewState
                     ?.copyWith(fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
             if (_roster.isEmpty)
-              const Text('لا توجد طلبات في الصفحة المحمّلة.'),
+              const HorizonInlineEmpty('لا توجد طلبات في الصفحة المحمّلة.'),
             if (_roster.isNotEmpty) ...[
               TextField(
                 inputFormatters: [

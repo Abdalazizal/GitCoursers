@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_recommendation_policy.dart';
@@ -159,7 +160,7 @@ class _HistoryState extends FoundationInstitutionAdminState<
                   if (_current != null)
                     Text('المراجعة الحالية: ${_current!.revision}'),
                   if (_current != null && _rows.isEmpty)
-                    const Text(
+                    const HorizonInlineEmpty(
                         'لا توجد مراجعات مؤرشفة بعد. تُحفظ السياسة السابقة عند أول تعديل جديد.'),
                   for (final row in _rows)
                     FoundationRecommendationPolicyRevisionCard(

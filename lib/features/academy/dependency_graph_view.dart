@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/academy/academy_graph_layout.dart';
@@ -20,7 +21,8 @@ class DependencyGraphView extends StatelessWidget {
   Widget build(BuildContext context) {
     final placed = AcademyGraphLayout.place(nodes, links);
     if (placed.isEmpty) {
-      return const Center(child: Text('لا توجد تبعيات بين العناصر بعد.'));
+      return const Center(
+          child: HorizonInlineEmpty('لا توجد تبعيات بين العناصر بعد.'));
     }
     final titles = {
       for (final n in nodes) n['id'].toString(): n['title']?.toString() ?? ''

@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import '../../../core/knowledge/knowledge_collaboration_client.dart';
@@ -232,7 +233,8 @@ class _ShareResolutionState extends State<ShareResolutionDialog> {
                                         'المتبقي: ${ShareResolutionConflictCard.labels[side]}'))
                             ]),
                           if (filtered.isEmpty)
-                            const Text('لا توجد تعارضات ضمن التصفية.'),
+                            const HorizonInlineEmpty(
+                                'لا توجد تعارضات ضمن التصفية.'),
                         ],
                         for (final conflict in filtered.skip(index * 8).take(8))
                           ShareResolutionConflictCard(

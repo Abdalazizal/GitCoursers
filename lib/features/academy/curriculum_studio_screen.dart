@@ -1634,7 +1634,8 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                       height: 390,
                       child: rows.isEmpty
                           ? const Center(
-                              child: Text('لا توجد عمليات استيراد محلية'))
+                              child: HorizonInlineEmpty(
+                                  'لا توجد عمليات استيراد محلية'))
                           : ListView(children: [
                               for (final row in rows.reversed)
                                 ListTile(
@@ -1881,7 +1882,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                 content: SizedBox(
                     width: 520,
                     child: rows.isEmpty
-                        ? const Text('لا توجد سجلات مطابقة الآن.')
+                        ? const HorizonInlineEmpty('لا توجد سجلات مطابقة الآن.')
                         : HorizonListView.children(shrinkWrap: true, children: [
                             for (final r in rows)
                               ListTile(
@@ -2743,7 +2744,8 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                     width: 660,
                     height: 400,
                     child: revisions.isEmpty
-                        ? const Center(child: Text('لا توجد إصدارات محفوظة بعد'))
+                        ? const Center(
+                            child: HorizonInlineEmpty('لا توجد إصدارات محفوظة بعد'))
                         : HorizonListView.children(children: [
                             for (final row in revisions.reversed)
                               HorizonListRow(
@@ -3371,7 +3373,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                       label: const Text('تصدير تقرير مشترك')),
                 ]),
                 if (specializations.isEmpty)
-                  const Text('لا توجد تخصصات مسجلة.'),
+                  const HorizonInlineEmpty('لا توجد تخصصات مسجلة.'),
                 for (final row in specializations)
                   ListTile(
                     leading: Icon(row['severity'] == 'ok'

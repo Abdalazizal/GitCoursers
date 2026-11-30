@@ -881,7 +881,8 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
           HorizonSectionHeader(
               title: 'تنبيهات حالية (${due.length})',
               icon: Icons.notifications_outlined),
-          if (due.isEmpty) const Text('لا توجد جلسات تستدعي التذكير الآن.'),
+          if (due.isEmpty)
+            const HorizonInlineEmpty('لا توجد جلسات تستدعي التذكير الآن.'),
           for (final item in due)
             HorizonListRow(
                 leading: const Icon(Icons.notifications_active),

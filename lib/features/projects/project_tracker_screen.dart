@@ -1222,7 +1222,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                           ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   if (filtered.isEmpty)
-                    const Text('لا توجد مهام في هذه الحالة'),
+                    const HorizonInlineEmpty('لا توجد مهام في هذه الحالة'),
                   if (filtered.length > 100)
                     const Text('تُعرض أول 100 مهمة لتقليل ازدحام الشاشة.'),
                   for (final t in filtered.take(100))

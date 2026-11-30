@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:convert';
@@ -105,7 +106,8 @@ class _OfficialSystemOrderScreenState extends State<OfficialSystemOrderScreen> {
                           Expanded(
                               child: matches.isEmpty
                                   ? const Center(
-                                      child: Text('لا توجد وظائف مطابقة.'))
+                                      child: HorizonInlineEmpty(
+                                          'لا توجد وظائف مطابقة.'))
                                   : ListView(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 16),

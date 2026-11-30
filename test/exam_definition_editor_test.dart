@@ -291,7 +291,8 @@ void main() {
       };
     });
     await _tap(tester, find.text('اختيار حصة من الجدول'));
-    expect(find.text('لا توجد حصص متاحة في هذه الفترة.'), findsOneWidget);
+    expect(find.textContaining('لا توجد حصص متاحة في هذه الفترة.'),
+        findsOneWidget);
     await _tap(tester, find.byTooltip('سبعة أيام تالية'));
     expect(
         DateTime.parse(ranges.last)

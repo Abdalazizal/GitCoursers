@@ -425,7 +425,7 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
               ]),
             if (widget.staff && _showReports) ...[
               if (_reports.isEmpty)
-                const ListTile(title: Text('لا توجد بلاغات')),
+                const ListTile(title: HorizonInlineEmpty('لا توجد بلاغات')),
               for (final report in _reports)
                 Card(
                     child: ListTile(
@@ -609,7 +609,9 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
                       labelText: 'سبب الإلغاء (8 أحرف على الأقل)')),
             ],
             if (_sessions.isEmpty)
-              const ListTile(title: Text('لا توجد حصص ضمن هذا الدرس والشعبة')),
+              const ListTile(
+                  title:
+                      HorizonInlineEmpty('لا توجد حصص ضمن هذا الدرس والشعبة')),
             for (final session in _sessions)
               Card(
                   child: ListTile(

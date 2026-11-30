@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -267,7 +268,7 @@ class _RecommendationState
                                 ? 'دروس متاحة في الدفعة: ${c['scannedLessons']}${c['hasMore'] == true ? ' • توجد صفحات أخرى' : ''}'
                                 : 'تعذر الوصول أو التحقق من هذه الدورة.')),
                       if (r.items.isEmpty)
-                        const Text(
+                        const HorizonInlineEmpty(
                             'لا توجد توصيات في هذه الدفعة؛ لا يعني ذلك إكمال جميع الدورات.'),
                       for (final item in r.items)
                         AcademyRecommendationItem(row: item),

@@ -375,7 +375,7 @@ class _CourseDirectoryViewState extends State<_CourseDirectoryView> {
               child: Padding(
                   padding: const EdgeInsets.all(16), child: Text(_error!))),
         if (_institution != null && _courses.isEmpty && !_loading)
-          const Text('لا توجد دورات منشورة ضمن الصفحة المحمّلة.'),
+          const HorizonInlineEmpty('لا توجد دورات منشورة ضمن الصفحة المحمّلة.'),
         Text('المحمّل: ${_courses.length} • المطابق للبحث: ${visible.length}'),
         for (final course in visible) _courseCard(course),
         if (_loading) const LinearProgressIndicator(),

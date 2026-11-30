@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import '../../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -647,7 +648,8 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
           Text('${entries.length} موعد', style: const TextStyle(color: violet))
         ]),
         const SizedBox(height: 8),
-        if (entries.isEmpty) const Text('لا توجد مواعيد مطابقة في هذا الشهر.'),
+        if (entries.isEmpty)
+          const HorizonInlineEmpty('لا توجد مواعيد مطابقة في هذا الشهر.'),
         if (entries.isNotEmpty)
           SingleChildScrollView(
               scrollDirection: Axis.horizontal,

@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
@@ -192,7 +193,8 @@ class _BundleAuditState
                                             setState(() => status = e.key))
                                 ]),
                                 if (visible.isEmpty)
-                                  const Text('لا توجد نتائج مطابقة'),
+                                  const HorizonInlineEmpty(
+                                      'لا توجد نتائج مطابقة'),
                                 for (final row in visible)
                                   Card(
                                       child: ExpansionTile(

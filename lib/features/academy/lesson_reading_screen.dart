@@ -379,7 +379,8 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
                       style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: 6),
                   if (related.isEmpty)
-                    const Text('لا يوجد ملخص مرتبط بهذا الدرس بعد.'),
+                    const HorizonInlineEmpty(
+                        'لا يوجد ملخص مرتبط بهذا الدرس بعد.'),
                   for (final doc in related)
                     HorizonListRow(
                         leading: const Icon(Icons.note_alt_outlined),

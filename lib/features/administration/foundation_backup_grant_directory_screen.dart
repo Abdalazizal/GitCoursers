@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -134,7 +135,8 @@ class _DirectoryState extends FoundationInstitutionAdminState<
                     if (busy) const LinearProgressIndicator(),
                     if (message != null) Text(message!),
                     if (loaded && visible.isEmpty)
-                      const Text('لا توجد نتائج في الصفحات المحملة.'),
+                      const HorizonInlineEmpty(
+                          'لا توجد نتائج في الصفحات المحملة.'),
                     for (final r in visible)
                       Card(
                           child: Column(children: [

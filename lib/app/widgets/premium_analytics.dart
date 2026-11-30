@@ -1,3 +1,4 @@
+import 'horizon_surfaces.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../performance_profile.dart';
@@ -371,7 +372,8 @@ class _WeekLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (values.isEmpty || values.every((v) => v == 0)) {
-      return const Center(child: Text('لا توجد مهام أُكملت خلال هذا الأسبوع'));
+      return const Center(
+          child: HorizonInlineEmpty('لا توجد مهام أُكملت خلال هذا الأسبوع'));
     }
     return Semantics(
         label: 'المهام المكتملة من الإثنين إلى الأحد: ${values.join('، ')}',

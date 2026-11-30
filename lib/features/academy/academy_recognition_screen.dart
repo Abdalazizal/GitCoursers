@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'widgets/academy_wallet_verification_panel.dart';
@@ -298,7 +299,7 @@ class _RecognitionState extends State<_AcademyRecognitionScreenBody> {
                   const Text(
                       'أعلى 50 لقطة مرشحة لهذا الأسبوع، بعد استبعاد الحسابات غير المؤهلة. ليست ترتيبًا شاملًا لكل الطلاب.'),
                   if ((_board!['entries'] as List).isEmpty)
-                    const Text('لا توجد مشاركات متاحة.'),
+                    const HorizonInlineEmpty('لا توجد مشاركات متاحة.'),
                   for (final e in _board!['entries'] as List)
                     Card(
                         child: ListTile(

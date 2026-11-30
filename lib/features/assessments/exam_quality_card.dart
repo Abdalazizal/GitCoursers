@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 
 /// Advisory metrics returned by the exam preview; never gates publication.
@@ -87,7 +88,7 @@ class ExamQualityCard extends StatelessWidget {
                               title: Text(_issue(issue)))
                       ]),
                 if (raw is List && issues.isEmpty)
-                  const Text('لا توجد تنبيهات جودة مسجلة.'),
+                  const HorizonInlineEmpty('لا توجد تنبيهات جودة مسجلة.'),
               ],
             )));
   }

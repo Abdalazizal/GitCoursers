@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_operations_health.dart';
@@ -104,7 +105,7 @@ class _HealthState extends FoundationInstitutionAdminState<
                               e.value.attention! > 0)
                           .toList();
                       if (entries.isEmpty) {
-                        return const Text(
+                        return const HorizonInlineEmpty(
                             'لا توجد مجموعات تحتاج مراجعة وفق العدادات الحالية.');
                       }
                       final width = c.maxWidth >= 760

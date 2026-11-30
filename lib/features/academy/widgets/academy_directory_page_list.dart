@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 
 class AcademyDirectoryPageList extends StatelessWidget {
@@ -16,7 +17,8 @@ class AcademyDirectoryPageList extends StatelessWidget {
   Widget build(BuildContext context) => Column(children: [
         if (rows.isEmpty && !busy)
           const ListTile(
-              title: Text('لا توجد نتائج مؤهلة في الصفحات المفحوصة.')),
+              title: HorizonInlineEmpty(
+                  'لا توجد نتائج مؤهلة في الصفحات المفحوصة.')),
         for (final row in rows)
           Card(
               child: ListTile(

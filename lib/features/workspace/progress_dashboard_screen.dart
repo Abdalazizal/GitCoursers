@@ -166,7 +166,8 @@ class _ProgressDashboardScreenState extends State<ProgressDashboardScreen> {
         Text('نتائج الاختبارات الأخيرة',
             style: Theme.of(context).textTheme.titleLarge),
         if (recent.isEmpty)
-          const Text('لا توجد نتائج بعد. أكمل تقييماً لعرض التقدم.'),
+          const HorizonInlineEmpty(
+              'لا توجد نتائج بعد. أكمل تقييماً لعرض التقدم.'),
         for (final entry in recent)
           HorizonListRow(
               leading: const Icon(Icons.assessment_outlined),

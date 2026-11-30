@@ -229,7 +229,7 @@ class _AssessmentInsightsScreenState extends State<AssessmentInsightsScreen> {
             Text(objectiveError!,
                 style: TextStyle(color: theme.colorScheme.error)),
           if (objectiveAttempts.isEmpty && objectiveError == null)
-            const Text('لا توجد محاولات موضوعية مصححة حتى الآن.'),
+            const HorizonInlineEmpty('لا توجد محاولات موضوعية مصححة حتى الآن.'),
           if (objectiveAttempts.isNotEmpty) ...[
             Row(children: [
               Expanded(

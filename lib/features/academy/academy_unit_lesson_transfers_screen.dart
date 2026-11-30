@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -360,7 +361,7 @@ class _AcademyUnitLessonTransfersScreenState
               Text('طلبات النقل والمراجعة',
                   style: Theme.of(context).textTheme.titleMedium),
               if (_requests.isEmpty)
-                const Text('لا توجد طلبات في الصفحة الحالية.'),
+                const HorizonInlineEmpty('لا توجد طلبات في الصفحة الحالية.'),
               for (final request in _requests)
                 Card(
                     child: Padding(

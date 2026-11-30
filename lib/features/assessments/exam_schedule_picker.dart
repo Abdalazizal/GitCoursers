@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 
 typedef ExamSlotLoader = Future<Map<String, dynamic>> Function(
@@ -163,7 +164,8 @@ class _ExamSchedulePickerState extends State<ExamSchedulePicker> {
                         child: const Text('إعادة المحاولة')),
                   ],
                   if (!_loading && _error == null && _items.isEmpty)
-                    const Text('لا توجد حصص متاحة في هذه الفترة.'),
+                    const HorizonInlineEmpty(
+                        'لا توجد حصص متاحة في هذه الفترة.'),
                   for (final row in _items)
                     ListTile(
                         title: Text(

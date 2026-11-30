@@ -15,38 +15,10 @@ class FoundationDesign {
         base.extension<InstitutionVisualTheme>()?.mode != 'legacy') {
       return InstitutionVisualTheme.resolve(context, legacySnow: false);
     }
-    return base.copyWith(
-      brightness: Brightness.dark,
-      textTheme: base.textTheme.apply(bodyColor: ivory, displayColor: ivory),
-      scaffoldBackgroundColor: navy,
-      colorScheme: const ColorScheme.dark(
-          primary: gold,
-          secondary: violet,
-          surface: surface,
-          onSurface: ivory,
-          onPrimary: navy),
-      appBarTheme: const AppBarTheme(
-          backgroundColor: navy,
-          foregroundColor: ivory,
-          centerTitle: false,
-          elevation: 0),
-      cardTheme: const CardThemeData(
-          color: surface,
-          elevation: 0,
-          margin: EdgeInsets.symmetric(vertical: 6)),
-      inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: surface,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 14, vertical: 14)),
-      filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-              backgroundColor: gold,
-              foregroundColor: navy,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)))),
-    );
+    // V6.207 unification: administration screens follow the app's own
+    // theme (the user's colours, light or dark mode, radii and fonts) instead
+    // of a separate fixed palette. The constants above stay for callers.
+    return base;
   }
 }
 

@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import '../../../core/knowledge/editor/document_preview_settings.dart';
 import 'document_preview_controls.dart';
@@ -54,7 +55,9 @@ class _DocumentPreviewPanelState extends State<DocumentPreviewPanel> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    if (blocks.isEmpty) return const Text('لا يوجد محتوى للمعاينة.');
+    if (blocks.isEmpty) {
+      return const HorizonInlineEmpty('لا يوجد محتوى للمعاينة.');
+    }
     final matches = DocumentPreviewIndex.find(blocks, query, kind),
         count = matches.isEmpty ? 1 : (matches.length + size - 1) ~/ size,
         index = page.clamp(0, count - 1).toInt();
@@ -157,7 +160,7 @@ class _DocumentPreviewPanelState extends State<DocumentPreviewPanel> {
               }),
         Text('النتائج: ${matches.length} من ${blocks.length} كتلة'),
       ],
-      if (matches.isEmpty) const Text('لا توجد نتائج مطابقة.'),
+      if (matches.isEmpty) const HorizonInlineEmpty('لا توجد نتائج مطابقة.'),
       for (final i in matches.skip(index * size).take(size))
         Padding(
             padding: EdgeInsets.symmetric(
