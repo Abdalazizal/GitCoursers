@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 
 /// Display-only, accessible snapshot from validated, stored event rows.
@@ -61,9 +62,9 @@ class CalendarInsightStrip extends StatelessWidget {
               width: width,
               child: Material(
                 color: item.color.withValues(alpha: .07),
-                borderRadius: BorderRadius.circular(17),
+                borderRadius: AcademyDesignMetrics.scaled(context, 17),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(17),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 17),
                   onTap: item.action,
                   child: Semantics(
                       button: true,
@@ -74,7 +75,8 @@ class CalendarInsightStrip extends StatelessWidget {
                           decoration: BoxDecoration(
                               border: Border.all(
                                   color: item.color.withValues(alpha: .22)),
-                              borderRadius: BorderRadius.circular(17)),
+                              borderRadius:
+                                  AcademyDesignMetrics.scaled(context, 17)),
                           child: Row(children: [
                             Icon(item.icon, color: item.color),
                             const SizedBox(width: 12),

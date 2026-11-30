@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../security/app_lock_gate.dart';
@@ -346,7 +347,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     padding: EdgeInsets.zero,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30)),
+                        borderRadius: AcademyDesignMetrics.scaled(context, 30)),
                     child: Padding(
                         padding: EdgeInsets.all(compact ? 23 : 34),
                         child: AutofillGroup(

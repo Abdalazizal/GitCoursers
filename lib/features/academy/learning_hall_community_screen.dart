@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -463,7 +464,8 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
               Card(
                   shape: item['featured'] == true
                       ? RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius:
+                              AcademyDesignMetrics.scaled(context, 12),
                           side: BorderSide(
                               color: Theme.of(context).colorScheme.primary,
                               width: 1.4))

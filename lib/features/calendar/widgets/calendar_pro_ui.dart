@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/horizon_theme_extension.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
@@ -22,7 +23,7 @@ class CalendarProHero extends StatelessWidget {
     return Container(
         padding: const EdgeInsets.all(22),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: AcademyDesignMetrics.scaled(context, 24),
             gradient: LinearGradient(
                 begin: Alignment.topRight,
                 end: Alignment.bottomLeft,
@@ -179,12 +180,13 @@ class CalendarProMonth extends StatelessWidget {
                   message: 'يوم $d · ${counts[d] ?? 0} موعد',
                   child: InkWell(
                       onTap: () => onSelect(date),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: AcademyDesignMetrics.scaled(context, 10),
                       child: Container(
                           height: 42,
                           margin: const EdgeInsets.all(2),
                           decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius:
+                                  AcademyDesignMetrics.scaled(context, 10),
                               color: current
                                   ? theme.colorScheme.primary
                                   : today
@@ -350,11 +352,11 @@ class _CalendarEventTile extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: AcademyDesignMetrics.scaled(context, 15),
           child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 12),
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 15),
                   color: accent.withValues(alpha: .08),
                   border: BorderDirectional(
                       end: BorderSide(color: accent, width: 3.5))),
@@ -365,7 +367,7 @@ class _CalendarEventTile extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 7),
                     decoration: BoxDecoration(
                         color: theme.colorScheme.surface,
-                        borderRadius: BorderRadius.circular(10)),
+                        borderRadius: AcademyDesignMetrics.scaled(context, 10)),
                     child: Text(time,
                         textAlign: TextAlign.center,
                         style: theme.textTheme.labelSmall

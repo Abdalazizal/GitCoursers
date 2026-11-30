@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -2020,16 +2021,20 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                               onChanged: (v) => setSheet(() =>
                                   draft = draft.copyWith(showArchived: v))),
                           const SizedBox(height: 8),
-                          Row(children: [
-                            OutlinedButton(
-                                onPressed: () => setSheet(
-                                    () => draft = StudioSectionPrefs.defaults),
-                                child: const Text('استعادة الافتراضي')),
-                            const Spacer(),
-                            FilledButton(
-                                onPressed: () => Navigator.pop(ctx, draft),
-                                child: const Text('حفظ')),
-                          ]),
+                          // Wraps on narrow phones instead of overflowing.
+                          Wrap(
+                              alignment: WrapAlignment.spaceBetween,
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                OutlinedButton(
+                                    onPressed: () => setSheet(() =>
+                                        draft = StudioSectionPrefs.defaults),
+                                    child: const Text('استعادة الافتراضي')),
+                                FilledButton(
+                                    onPressed: () => Navigator.pop(ctx, draft),
+                                    child: const Text('حفظ')),
+                              ]),
                         ])))));
     if (saved == null || !mounted) return;
     await _saveSectionSettings(saved);
@@ -2071,7 +2076,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                   child: LinearProgressIndicator(
                       value: counts[kind]! / maxCount,
                       minHeight: 8,
-                      borderRadius: BorderRadius.circular(8))),
+                      borderRadius: AcademyDesignMetrics.scaled(context, 8))),
               const SizedBox(width: 10),
               Text('${counts[kind]}'),
             ])),

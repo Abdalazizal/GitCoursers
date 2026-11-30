@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -1024,7 +1025,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
               color: theme.colorScheme.primary.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(12)),
+              borderRadius: AcademyDesignMetrics.scaled(context, 12)),
           child: Icon(icon, color: theme.colorScheme.primary, size: 20)),
       const SizedBox(width: 10),
       Expanded(
@@ -2413,7 +2414,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                     color: scheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(14)),
+                    borderRadius: AcademyDesignMetrics.scaled(context, 14)),
                 child: Icon(icon, color: scheme.onPrimaryContainer)),
             const SizedBox(width: 10),
             Expanded(
@@ -2456,7 +2457,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 14),
         decoration: BoxDecoration(
             color: scheme.primary.withValues(alpha: .045),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: AcademyDesignMetrics.scaled(context, 18),
             border: Border.all(
                 color: scheme.outlineVariant.withValues(alpha: .65))),
         child: Column(children: [
@@ -2488,7 +2489,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
             ? scheme.primary.withValues(alpha: .06)
             : scheme.surfaceContainerLow,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: AcademyDesignMetrics.scaled(context, 17),
             side: BorderSide(
                 color: done
                     ? scheme.primary.withValues(alpha: .25)
@@ -2638,7 +2639,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         ]),
         const SizedBox(height: 8),
         ClipRRect(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: AcademyDesignMetrics.scaled(context, 12),
             child: LinearProgressIndicator(
                 minHeight: 10,
                 value: records.isEmpty
@@ -5769,7 +5770,7 @@ class _CompactMetric extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
               color: theme.colorScheme.primary.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(14)),
+              borderRadius: AcademyDesignMetrics.scaled(context, 14)),
           child: Icon(icon, color: theme.colorScheme.primary)),
       const SizedBox(width: 12),
       Expanded(

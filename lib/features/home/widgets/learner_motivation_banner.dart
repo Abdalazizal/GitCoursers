@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../app/horizon_theme_extension.dart';
 import '../../../core/home/learner_motivation.dart';
@@ -24,7 +25,7 @@ class LearnerMotivationBanner extends StatelessWidget {
         container: true,
         child: Container(
           decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: AcademyDesignMetrics.scaled(context, 20),
               gradient: LinearGradient(
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,

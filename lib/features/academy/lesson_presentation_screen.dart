@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../app/widgets/academy_ui_kit.dart';
 import '../../app/widgets/academy_select_field.dart';
@@ -170,7 +171,8 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
                           Semantics(
                               label: 'الشريحة ${index + 1} من ${slides.length}',
                               child: ClipRRect(
-                                borderRadius: BorderRadius.circular(26),
+                                borderRadius:
+                                    AcademyDesignMetrics.scaled(context, 26),
                                 child: Container(
                                   constraints:
                                       const BoxConstraints(minHeight: 250),
@@ -219,7 +221,8 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
                           LinearProgressIndicator(
                               value: (index + 1) / slides.length,
                               minHeight: 8,
-                              borderRadius: BorderRadius.circular(12)),
+                              borderRadius:
+                                  AcademyDesignMetrics.scaled(context, 12)),
                           const SizedBox(height: 12),
                           Row(children: [
                             Expanded(

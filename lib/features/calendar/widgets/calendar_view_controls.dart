@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/academy_select_field.dart';
 import 'package:flutter/material.dart';
 import '../../../core/calendar/calendar_view_preferences.dart';
@@ -21,7 +22,7 @@ class CalendarViewControls extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: AcademyDesignMetrics.scaled(context, 20),
         border:
             Border.all(color: theme.colorScheme.primary.withValues(alpha: .25)),
         gradient: LinearGradient(colors: [

@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../core/calendar/calendar_reminder_rules.dart';
@@ -79,7 +80,7 @@ class CalendarReminderStrip extends StatelessWidget {
                   onTap: onOpenReminder == null
                       ? null
                       : () => onOpenReminder!(alarm),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 12),
                   child: Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 5, horizontal: 3),

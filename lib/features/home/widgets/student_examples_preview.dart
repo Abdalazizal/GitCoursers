@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/academy_card.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
@@ -72,7 +73,7 @@ class _ExampleTile extends StatelessWidget {
           border: Border.all(
               color:
                   Theme.of(context).colorScheme.primary.withValues(alpha: .27)),
-          borderRadius: BorderRadius.circular(14)),
+          borderRadius: AcademyDesignMetrics.scaled(context, 14)),
       child: Row(children: [
         Icon(icon, color: Theme.of(context).colorScheme.primary),
         const SizedBox(width: 10),

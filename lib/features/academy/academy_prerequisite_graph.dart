@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
@@ -287,7 +288,7 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
               decoration: BoxDecoration(
                   color: scheme.surfaceContainerLowest,
                   border: Border.all(color: scheme.outlineVariant),
-                  borderRadius: BorderRadius.circular(16)),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 16)),
               child: InteractiveViewer(
                   transformationController: _transform,
                   minScale: 0.22,
@@ -340,7 +341,8 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
                                                   ? scheme.primaryContainer
                                                   : scheme.surface,
                                               borderRadius:
-                                                  BorderRadius.circular(12),
+                                                  AcademyDesignMetrics.scaled(
+                                                      context, 12),
                                               border: Border.all(
                                                   color: scheme.primary,
                                                   width: 1.6),
@@ -356,8 +358,7 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
                                               textAlign: TextAlign.center,
                                               style: TextStyle(
                                                   color: node == _source
-                                                      ? scheme
-                                                          .onPrimaryContainer
+                                                      ? scheme.onPrimaryContainer
                                                       : scheme.onSurface,
                                                   fontWeight: FontWeight.bold))))))
                       ]))))),

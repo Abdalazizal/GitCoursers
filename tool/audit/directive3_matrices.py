@@ -72,6 +72,17 @@ smoke = json.load(open(smoke_path, encoding='utf-8')) if os.path.exists(smoke_pa
 if smoke:
     json.dump(smoke, open(os.path.join(OUT, 'screen_smoke.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 PASSES = list(smoke)
+inter_path = os.path.join(ROOT, 'build', 'screen_interaction.json')
+interaction = json.load(open(inter_path, encoding='utf-8')) if os.path.exists(inter_path) else {}
+if interaction:
+    json.dump(interaction, open(os.path.join(OUT, 'screen_interaction.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+def interaction_cell(name):
+    row = interaction.get(name)
+    if not row:
+        return '—'
+    return f"{row['presses']} · {'سليم' if row['status'] == 'ok' else row['status']}"
 PASS_AR = {'phone_light_large_text': 'هاتف 360 · نص 130%', 'tablet_dark': 'لوحي 1024 · داكن', 'phone_a11y': 'هاتف · إتاحة'}
 
 
@@ -148,7 +159,7 @@ for name, f in screens:
     tot['gated'] += gated
     tot['in_smoke'] += in_smoke
     srows.append([name, f.replace('lib/', ''), 'نعم' if gated else '—'] +
-                 [smoke_cell(name, p) for p in PASSES] +
+                 [smoke_cell(name, p) for p in PASSES] + [interaction_cell(name)] +
                  [fm['text_fields'], fm['select_fields'] + fm['dropdown_form'] + fm['raw_dropdown'],
                   bm['filled'] + bm['outlined'] + bm['text'] + bm['icon'], f"{bm['guarded_dialogs']}/{bm['dialogs']}",
                   len(review.get(f, []))])
@@ -162,9 +173,11 @@ write('D3_SCREEN_AUDIT_MATRIX.md', f"""# مصفوفة تدقيق الشاشات 
 - شاشات خلف بوابة السحابة (`CloudRequired`/`InstitutionScoped`): **{tot['gated']}** — بلا Firebase تشرح السبب بدل الانهيار.
 """ + '\n'.join(f'- {PASS_AR.get(p, p)}: **{smoke_ok[p]} / {len(smoke[p])}** سليمة بلا خطأ تخطيط أو استثناء{" أو ملاحظة إتاحة" if p == "phone_a11y" else ""}.' for p in PASSES) + f"""
 
-الأعمدة: «حقول» حقول نص في ملف الشاشة · «منسدلة» كل أنواع القوائم المنسدلة · «أزرار» كل الأزرار · «حوارات محمية» حوارات عليها حارس التغييرات غير المحفوظة من إجمالي الحوارات · «ملاحظات» ما بقي من المراجعة الثابتة (`SCREEN_REVIEW.md`).
+اختبار ضغط الأزرار (`test/v6207_screen_interaction_test.dart`): """ + (f"{sum(1 for v in interaction.values() if v['status'] != 'fail')} / {len(interaction)} شاشة بلا خطأ بعد ضغط {sum(v['presses'] for v in interaction.values())} زرًا (حتى 10 أزرار ظاهرة في كل شاشة، مع إغلاق ما يفتحه كل زر)" if interaction else 'لم يُشغَّل') + """
 
-""" + table(['الشاشة', 'الملف', 'بوابة سحابية'] + [PASS_AR.get(p, p) for p in PASSES] + ['حقول', 'منسدلة', 'أزرار', 'حوارات محمية', 'ملاحظات'], srows))
+الأعمدة: «ضغط الأزرار» عدد الأزرار التي ضُغطت والنتيجة · «حقول» حقول نص في ملف الشاشة · «منسدلة» كل أنواع القوائم المنسدلة · «أزرار» كل الأزرار · «حوارات محمية» حوارات عليها حارس التغييرات غير المحفوظة من إجمالي الحوارات · «ملاحظات» ما بقي من المراجعة الثابتة (`SCREEN_REVIEW.md`).
+
+""" + table(['الشاشة', 'الملف', 'بوابة سحابية'] + [PASS_AR.get(p, p) for p in PASSES] + ['ضغط الأزرار', 'حقول', 'منسدلة', 'أزرار', 'حوارات محمية', 'ملاحظات'], srows))
 
 # --------------------------------------------------------- component matrix --
 crows = []

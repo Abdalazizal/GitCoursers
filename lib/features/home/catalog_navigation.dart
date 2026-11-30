@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:async';
@@ -117,7 +118,7 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
       margin: const EdgeInsets.fromLTRB(10, 12, 10, 6),
       padding: const EdgeInsets.fromLTRB(12, 12, 4, 12),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: AcademyDesignMetrics.scaled(context, 18),
         gradient: _variant == 'minimal'
             ? null
             : LinearGradient(
@@ -144,7 +145,7 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                   color: ink.withValues(alpha: .16),
-                  borderRadius: BorderRadius.circular(12)),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 12)),
               child: const AcademyBrandMark(size: 34, showBackground: false)),
           const SizedBox(width: 10),
           Expanded(
@@ -181,7 +182,7 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
                 prefixIcon: const Icon(Icons.search_rounded),
                 hintText: 'ابحث عن قسم أو نظام فرعي',
                 border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: AcademyDesignMetrics.scaled(context, 14),
                     borderSide: BorderSide.none),
                 suffixIcon: query.isEmpty
                     ? null
@@ -242,16 +243,19 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
                                     color: active
                                         ? color.withValues(alpha: .18)
                                         : Colors.transparent,
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: AcademyDesignMetrics.scaled(
+                                        context, 16),
                                     child: InkWell(
-                                      borderRadius: BorderRadius.circular(16),
+                                      borderRadius: AcademyDesignMetrics.scaled(
+                                          context, 16),
                                       onTap: () => widget.onSelected(id),
                                       child: Container(
                                           height: 55,
                                           alignment: Alignment.center,
                                           decoration: BoxDecoration(
                                               borderRadius:
-                                                  BorderRadius.circular(16),
+                                                  AcademyDesignMetrics.scaled(
+                                                      context, 16),
                                               border: Border.all(
                                                   color: active
                                                       ? color.withValues(
@@ -417,7 +421,8 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
                                                               alpha: .06)
                                                           : Colors.transparent,
                                                   borderRadius:
-                                                      BorderRadius.circular(14),
+                                                      AcademyDesignMetrics
+                                                          .scaled(context, 14),
                                                   border: Border.all(
                                                       color: active
                                                           ? HorizonThemeExtension

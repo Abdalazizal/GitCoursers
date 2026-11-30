@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
@@ -1121,7 +1122,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
         padding: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AcademyDesignMetrics.scaled(context, 20),
             side: BorderSide(
                 color: active
                     ? theme.colorScheme.primary
@@ -1350,7 +1351,8 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                               theme.colorScheme.primaryContainer,
                               theme.colorScheme.surfaceContainerHigh
                             ]),
-                            borderRadius: BorderRadius.circular(22)),
+                            borderRadius:
+                                AcademyDesignMetrics.scaled(context, 22)),
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [

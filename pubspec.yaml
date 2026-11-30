@@ -44,6 +44,19 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 flutter:
   uses-material-design: true
+  # One Arabic typeface for every screen on phone and web (V6.207).
+  # IBM Plex Sans Arabic, SIL Open Font License 1.1 (assets/fonts/.../OFL.txt).
+  fonts:
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Bold.ttf
+          weight: 700
   assets:
     - assets/data/curriculum.json
     - assets/data/resources.json
@@ -53,5 +66,6 @@ flutter:
     - assets/data/official_system_order.json
     - assets/data/project_scope.json
     - assets/ai/intent_model.json
+    - assets/fonts/ibm_plex_sans_arabic/OFL.txt
     - assets/branding/smart_horizons_mark.svg
     - assets/branding/smart_horizons_icon_512.png

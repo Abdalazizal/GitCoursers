@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -410,7 +411,8 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
                                       alignment: Alignment.center,
                                       decoration: BoxDecoration(
                                           borderRadius:
-                                              BorderRadius.circular(16),
+                                              AcademyDesignMetrics.scaled(
+                                                  context, 16),
                                           gradient: LinearGradient(colors: [
                                             CatalogVisuals.color(
                                                     item['color']) ??

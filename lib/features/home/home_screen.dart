@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
@@ -714,9 +715,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                 message: 'البحث الشامل • Ctrl+K',
                                 child: Material(
                                   color: Theme.of(context).colorScheme.surface,
-                                  borderRadius: BorderRadius.circular(17),
+                                  borderRadius:
+                                      AcademyDesignMetrics.scaled(context, 17),
                                   child: InkWell(
-                                    borderRadius: BorderRadius.circular(17),
+                                    borderRadius: AcademyDesignMetrics.scaled(
+                                        context, 17),
                                     onTap: () => _showGlobalSearch(sections),
                                     child: Container(
                                       constraints:
@@ -726,7 +729,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                           horizontal: 14),
                                       decoration: BoxDecoration(
                                           borderRadius:
-                                              BorderRadius.circular(17),
+                                              AcademyDesignMetrics.scaled(
+                                                  context, 17),
                                           border: Border.all(
                                               color: Theme.of(context)
                                                   .colorScheme
@@ -1860,7 +1864,8 @@ class _SectionDetailsState extends State<_SectionDetails> {
                                                   color: color.withValues(
                                                       alpha: .25)),
                                               borderRadius:
-                                                  BorderRadius.circular(14)),
+                                                  AcademyDesignMetrics.scaled(
+                                                      context, 14)),
                                           child: Icon(icon,
                                               color: color,
                                               size:
@@ -2192,7 +2197,7 @@ class _WeeklyEvidenceChart extends StatelessWidget {
               width: 124, child: Text(title, style: theme.textTheme.bodySmall)),
           Expanded(
               child: ClipRRect(
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 9),
                   child: LinearProgressIndicator(
                       value: peak == 0 ? 0 : count / peak,
                       minHeight: 9,

@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../core/catalog/section_view_preferences.dart';
 
@@ -95,7 +96,7 @@ class _SectionViewDesignerState extends State<SectionViewDesigner> {
               blue.withValues(alpha: .15),
               theme.colorScheme.secondary.withValues(alpha: .07)
             ]),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AcademyDesignMetrics.scaled(context, 20),
             border: Border.all(color: blue.withValues(alpha: .35))),
         child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -264,7 +265,8 @@ class _SectionViewDesignerState extends State<SectionViewDesigner> {
     return Dialog(
       insetPadding:
           EdgeInsets.symmetric(horizontal: narrow ? 10 : 26, vertical: 18),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+      shape: RoundedRectangleBorder(
+          borderRadius: AcademyDesignMetrics.scaled(context, 26)),
       child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 960, maxHeight: 780),
           child: Column(mainAxisSize: MainAxisSize.min, children: [

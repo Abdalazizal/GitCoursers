@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/text_limits.dart';
 import '../../../app/widgets/horizon_datetime_control.dart';
 import '../../../app/widgets/academy_card.dart';
@@ -160,7 +161,8 @@ class _PremiumTaskDialogState extends State<PremiumTaskDialog> {
       insetPadding:
           EdgeInsets.symmetric(horizontal: narrow ? 10 : 28, vertical: 18),
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+      shape: RoundedRectangleBorder(
+          borderRadius: AcademyDesignMetrics.scaled(context, 26)),
       child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 650),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -183,7 +185,8 @@ class _PremiumTaskDialogState extends State<PremiumTaskDialog> {
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: .17),
-                            borderRadius: BorderRadius.circular(14)),
+                            borderRadius:
+                                AcademyDesignMetrics.scaled(context, 14)),
                         child: const Icon(Icons.task_alt_rounded,
                             color: Colors.white, size: 28)),
                     const SizedBox(width: 12),
@@ -534,7 +537,8 @@ class _PremiumTaskDialogState extends State<PremiumTaskDialog> {
                                         scheme.primary.withValues(alpha: .12),
                                         scheme.secondary.withValues(alpha: .10)
                                       ]),
-                                      borderRadius: BorderRadius.circular(17),
+                                      borderRadius: AcademyDesignMetrics.scaled(
+                                          context, 17),
                                       border: Border.all(
                                           color: scheme.primary
                                               .withValues(alpha: .22))),

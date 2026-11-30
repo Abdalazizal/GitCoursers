@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 
 /// V4.38: scoped visual system for the approved Today Plan design.
@@ -33,10 +34,10 @@ class DayPlanDesign {
             backgroundColor: const Color(0xFFF4F9FF),
             headerBackgroundColor: navy,
             headerForegroundColor: Colors.white,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+            shape: RoundedRectangleBorder(
+                borderRadius: AcademyDesignMetrics.scaled(context, 26)),
             dayShape: WidgetStatePropertyAll(RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12))),
+                borderRadius: AcademyDesignMetrics.scaled(context, 12))),
             todayBorder: const BorderSide(color: cyan, width: 2),
             cancelButtonStyle: TextButton.styleFrom(foregroundColor: ink),
             confirmButtonStyle: TextButton.styleFrom(foregroundColor: blue),

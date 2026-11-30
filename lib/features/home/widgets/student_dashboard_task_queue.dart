@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import '../../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -192,7 +193,8 @@ class _StudentDashboardTaskQueueState extends State<StudentDashboardTaskQueue> {
                       tileColor:
                           colors.surfaceContainerHighest.withValues(alpha: .35),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14)),
+                          borderRadius:
+                              AcademyDesignMetrics.scaled(context, 14)),
                       leading: Icon(
                           task['priority'] == 'urgent'
                               ? Icons.priority_high_rounded

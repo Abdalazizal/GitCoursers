@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -1617,7 +1618,8 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                       decoration: BoxDecoration(
                           gradient: AcademyProgramVisualIdentity.navigationFor(
                               Theme.of(context)),
-                          borderRadius: BorderRadius.circular(20)),
+                          borderRadius:
+                              AcademyDesignMetrics.scaled(context, 20)),
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

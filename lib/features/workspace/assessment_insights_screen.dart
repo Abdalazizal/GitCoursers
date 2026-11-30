@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/learning/assessment_engine.dart';
@@ -190,7 +191,7 @@ class _AssessmentInsightsScreenState extends State<AssessmentInsightsScreen> {
       );
 
   Widget _bar(double value) => ClipRRect(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: AcademyDesignMetrics.scaled(context, 8),
       child: LinearProgressIndicator(
           value: value.clamp(0, 1).toDouble(), minHeight: 9));
 

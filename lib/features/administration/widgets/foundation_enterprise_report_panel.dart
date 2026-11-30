@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../core/academy/academy_enterprise_report.dart';
 
@@ -41,7 +42,8 @@ class FoundationEnterpriseReportPanel extends StatelessWidget {
                                       color: Theme.of(context)
                                           .colorScheme
                                           .surfaceContainerLow,
-                                      borderRadius: BorderRadius.circular(12),
+                                      borderRadius: AcademyDesignMetrics.scaled(
+                                          context, 12),
                                       border: Border.all(
                                           color:
                                               Theme.of(context).dividerColor)),

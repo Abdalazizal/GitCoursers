@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -702,7 +703,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                     Theme.of(context).colorScheme.primaryContainer,
                     Theme.of(context).colorScheme.tertiaryContainer
                   ]),
-                  borderRadius: BorderRadius.circular(24)),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 24)),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

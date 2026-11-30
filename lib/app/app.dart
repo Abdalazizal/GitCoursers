@@ -227,12 +227,12 @@ class _SmartHorizonsAppState extends State<SmartHorizonsApp>
               ThemeData(
                   useMaterial3: true,
                   brightness: Brightness.light,
-                  fontFamily: null),
+                  fontFamily: Appearance.fontFamily),
           darkTheme: _appearance?.theme(Brightness.dark) ??
               ThemeData(
                   useMaterial3: true,
                   brightness: Brightness.dark,
-                  fontFamily: null),
+                  fontFamily: Appearance.fontFamily),
           themeMode: _appearance?.mode ?? ThemeMode.system,
           themeAnimationDuration:
               _appearance?.performanceProfile == PerformanceProfile.smooth

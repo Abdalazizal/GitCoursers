@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -429,7 +430,8 @@ class _AcademyCalendarConnectState
                             Container(
                                 padding: const EdgeInsets.all(18),
                                 decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
+                                    borderRadius: AcademyDesignMetrics.scaled(
+                                        context, 20),
                                     gradient: AcademyProgramVisualIdentity
                                         .navigationFor(Theme.of(context))),
                                 child: const Column(

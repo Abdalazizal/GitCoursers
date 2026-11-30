@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/academy_card.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -37,7 +38,7 @@ class StudentDashboardHero extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: 138),
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: AcademyDesignMetrics.scaled(context, 24),
                 gradient: LinearGradient(
                     begin: Alignment.topRight,
                     end: Alignment.bottomLeft,
@@ -121,7 +122,8 @@ class StudentDashboardHero extends StatelessWidget {
                                 decoration: BoxDecoration(
                                     color: const Color(0xFF001A32)
                                         .withValues(alpha: .52),
-                                    borderRadius: BorderRadius.circular(18),
+                                    borderRadius: AcademyDesignMetrics.scaled(
+                                        context, 18),
                                     border: Border.all(
                                         color: ink.withValues(alpha: .36))),
                                 child: Column(
@@ -150,7 +152,8 @@ class StudentDashboardHero extends StatelessWidget {
                                                   milliseconds: 340),
                                           builder: (ctx, value, _) => ClipRRect(
                                               borderRadius:
-                                                  BorderRadius.circular(7),
+                                                  AcademyDesignMetrics.scaled(
+                                                      context, 7),
                                               child: LinearProgressIndicator(
                                                   value: value,
                                                   backgroundColor:
@@ -321,7 +324,7 @@ class _StudentMetricTileState extends State<_StudentMetricTile> {
                 child: Material(
                     color: Colors.transparent,
                     child: InkWell(
-                        borderRadius: BorderRadius.circular(17),
+                        borderRadius: AcademyDesignMetrics.scaled(context, 17),
                         onTap: item.onTap,
                         child: AnimatedContainer(
                             duration: disable
@@ -333,7 +336,8 @@ class _StudentMetricTileState extends State<_StudentMetricTile> {
                             constraints: BoxConstraints(
                                 minHeight: widget.compact ? 86 : 104),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(17),
+                              borderRadius:
+                                  AcademyDesignMetrics.scaled(context, 17),
                               gradient: LinearGradient(
                                   begin: Alignment.topRight,
                                   end: Alignment.bottomLeft,
@@ -473,7 +477,7 @@ class _StudentShortcutTileState extends State<_StudentShortcutTile> {
                 color: Colors.transparent,
                 child: InkWell(
                   onTap: widget.onTap,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 14),
                   child: AnimatedContainer(
                       duration: MediaQuery.disableAnimationsOf(context)
                           ? Duration.zero
@@ -483,7 +487,8 @@ class _StudentShortcutTileState extends State<_StudentShortcutTile> {
                       padding: EdgeInsets.symmetric(
                           horizontal: 8, vertical: widget.compact ? 12 : 17),
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius:
+                              AcademyDesignMetrics.scaled(context, 14),
                           gradient: LinearGradient(colors: [
                             widget.color
                                 .withValues(alpha: hovered ? .18 : .095),

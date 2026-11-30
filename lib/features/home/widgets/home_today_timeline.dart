@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../core/learning/study_duration.dart';
 
@@ -23,7 +24,7 @@ class HomeTodayTimeline extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
             color: colors.surface,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: AcademyDesignMetrics.scaled(context, 22),
             border: Border.all(color: colors.primary.withValues(alpha: .17)),
             boxShadow: [
               BoxShadow(
@@ -58,7 +59,7 @@ class HomeTodayTimeline extends StatelessWidget {
           ]),
           const SizedBox(height: 10),
           ClipRRect(
-              borderRadius: BorderRadius.circular(9),
+              borderRadius: AcademyDesignMetrics.scaled(context, 9),
               child: LinearProgressIndicator(
                   value: ratio,
                   minHeight: 8,
@@ -86,12 +87,13 @@ class HomeTodayTimeline extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: InkWell(
                     onTap: onManage,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: AcademyDesignMetrics.scaled(context, 12),
                     child: Container(
                         padding: const EdgeInsets.all(11),
                         decoration: BoxDecoration(
                             color: colors.primary.withValues(alpha: .06),
-                            borderRadius: BorderRadius.circular(12)),
+                            borderRadius:
+                                AcademyDesignMetrics.scaled(context, 12)),
                         child: Row(children: [
                           Icon(
                               tasks[i]['done'] == true

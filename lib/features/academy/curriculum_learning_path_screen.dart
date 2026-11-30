@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -99,7 +100,7 @@ class _CurriculumLearningPathScreenState
               Container(
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(25),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 25),
                   gradient: LinearGradient(colors: [
                     theme.colorScheme.primary,
                     theme.colorScheme.tertiary,

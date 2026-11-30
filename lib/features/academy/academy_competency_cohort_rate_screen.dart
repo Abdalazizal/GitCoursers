@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/export/safe_csv.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -268,7 +269,7 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: AcademyDesignMetrics.scaled(context, 18),
           border: Border.all(
               color: AcademyProgramVisualIdentity.token(
                   context, AcademyProgramVisualIdentity.stroke))),
@@ -308,7 +309,8 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
                       decoration: BoxDecoration(
                           gradient: AcademyProgramVisualIdentity.navigationFor(
                               Theme.of(context)),
-                          borderRadius: BorderRadius.circular(24)),
+                          borderRadius:
+                              AcademyDesignMetrics.scaled(context, 24)),
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 
 /// Interactive, local-only time canvas: dragging creates a candidate position.
@@ -69,10 +70,10 @@ class AcademyTimetableGrid extends StatelessWidget {
           child: Container(
             height: 480,
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: AcademyDesignMetrics.scaled(context, 14),
                 border: Border.all(color: Theme.of(context).dividerColor)),
             child: ClipRRect(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: AcademyDesignMetrics.scaled(context, 14),
                 child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: SizedBox(
@@ -214,13 +215,13 @@ class AcademyTimetableGrid extends StatelessWidget {
     final color = _tints['${slot['color']}'] ?? _tints['navy']!;
     return Material(
       elevation: dragging ? 6 : 1,
-      borderRadius: BorderRadius.circular(9),
+      borderRadius: AcademyDesignMetrics.scaled(context, 9),
       color: color.withValues(alpha: .95),
       child: Directionality(
           textDirection: TextDirection.rtl,
           child: InkWell(
               onTap: editable ? () => onEdit(slot) : null,
-              borderRadius: BorderRadius.circular(9),
+              borderRadius: AcademyDesignMetrics.scaled(context, 9),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                 child: Column(

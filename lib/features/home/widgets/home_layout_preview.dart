@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../core/home/home_card_palette.dart';
 import 'package:flutter/material.dart';
@@ -63,7 +64,7 @@ class HomeLayoutPreview extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                   color: scheme.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 20),
                   border: Border.all(color: scheme.outlineVariant)),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -117,7 +118,7 @@ class HomeLayoutPreview extends StatelessWidget {
                   tint: tint,
                   customized: HomeCardPalette.customColor(rawHex) != null,
                   style: style?.toString() ?? 'soft')),
-          borderRadius: BorderRadius.circular(14)),
+          borderRadius: AcademyDesignMetrics.scaled(context, 14)),
       child: Padding(
           padding: EdgeInsets.all(12 * scale),
           child: Row(children: [

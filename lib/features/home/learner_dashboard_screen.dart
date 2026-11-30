@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../core/home/student_dashboard_operations.dart';
 import 'widgets/student_dashboard_operations_panel.dart';
 import 'home_goals_screen.dart';
@@ -1325,16 +1326,20 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
                         ],
                       ])),
                       const SizedBox(height: 8),
-                      Row(children: [
-                        TextButton(
-                            onPressed: () =>
-                                setD(() => draft = DashboardLayout.defaults()),
-                            child: const Text('استعادة الترتيب الأصلي')),
-                        const Spacer(),
-                        FilledButton(
-                            onPressed: () => Navigator.pop(ctx, true),
-                            child: const Text('حفظ التخصيص')),
-                      ]),
+                      // Wraps on narrow phones instead of overflowing.
+                      Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            TextButton(
+                                onPressed: () => setD(
+                                    () => draft = DashboardLayout.defaults()),
+                                child: const Text('استعادة الترتيب الأصلي')),
+                            FilledButton(
+                                onPressed: () => Navigator.pop(ctx, true),
+                                child: const Text('حفظ التخصيص')),
+                          ]),
                     ]),
               ))),
     );
@@ -1446,7 +1451,7 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         InkWell(
             onTap: () => _showPlannedSources(dayAgenda),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: AcademyDesignMetrics.scaled(context, 8),
             child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
@@ -2192,7 +2197,7 @@ class _MovableSessionRowState extends State<_MovableSessionRow> {
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
                         color: scheme.primaryContainer,
-                        borderRadius: BorderRadius.circular(8)),
+                        borderRadius: AcademyDesignMetrics.scaled(context, 8)),
                     child: Text(
                         '${steps > 0 ? '+' : ''}${steps * DayTimeline.stepMinutes} د',
                         style: TextStyle(

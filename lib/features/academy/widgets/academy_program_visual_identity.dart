@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app/horizon_theme_extension.dart';
@@ -298,7 +299,7 @@ class AcademyProgramMetricTile extends StatelessWidget {
                   padding: const EdgeInsets.all(9),
                   decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: .80),
-                      borderRadius: BorderRadius.circular(13)),
+                      borderRadius: AcademyDesignMetrics.scaled(context, 13)),
                   child: Icon(icon, size: 22, color: accent),
                 ),
                 const SizedBox(width: 9),

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -1266,7 +1267,7 @@ class _AcademyProgramAdmissionsViewState
           onTap: _busy ? null : () => _select(program),
           padding: const EdgeInsets.all(16),
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(19),
+              borderRadius: AcademyDesignMetrics.scaled(context, 19),
               side: BorderSide(
                   color: selected
                       ? AcademyProgramVisualIdentity.token(
@@ -1282,7 +1283,7 @@ class _AcademyProgramAdmissionsViewState
                       color: AcademyProgramVisualIdentity.token(
                               context, AcademyProgramVisualIdentity.royalBlue)
                           .withValues(alpha: .10),
-                      borderRadius: BorderRadius.circular(14)),
+                      borderRadius: AcademyDesignMetrics.scaled(context, 14)),
                   child: Icon(Icons.school_outlined,
                       color: AcademyProgramVisualIdentity.token(
                           context, AcademyProgramVisualIdentity.royalBlue))),
@@ -1344,7 +1345,7 @@ class _AcademyProgramAdmissionsViewState
                       .clamp(0, 1)
                       .toDouble(),
                   minHeight: 4,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 10),
                   backgroundColor: scheme.surfaceContainerHighest),
             ],
           ]),
@@ -1434,7 +1435,7 @@ class _AcademyProgramAdmissionsViewState
                   color: AcademyProgramVisualIdentity.token(
                           context, AcademyProgramVisualIdentity.royalBlue)
                       .withValues(alpha: .10),
-                  borderRadius: BorderRadius.circular(15)),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 15)),
               child: Icon(Icons.workspace_premium_outlined, color: ext.accent)),
           const SizedBox(width: 10),
           Expanded(

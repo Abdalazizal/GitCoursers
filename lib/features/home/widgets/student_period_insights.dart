@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/academy_card.dart';
 import '../../../app/widgets/academy_premium_menu.dart';
 import 'dart:convert';
@@ -453,7 +454,7 @@ class _StudentPeriodInsightsState extends State<StudentPeriodInsights> {
                                                                               ratio,
                                                                               chart),
                                                                           decoration: BoxDecoration(
-                                                                              borderRadius: BorderRadius.circular(9),
+                                                                              borderRadius: AcademyDesignMetrics.scaled(context, 9),
                                                                               gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [
                                                                                 accent.withValues(alpha: .9),
                                                                                 Color.lerp(accent, scheme.tertiary, .6)!.withValues(alpha: .68),

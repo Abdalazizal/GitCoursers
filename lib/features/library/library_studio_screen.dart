@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_action_toolbar.dart';
@@ -730,7 +731,7 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
             clipBehavior: Clip.antiAlias,
             elevation: 0,
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: AcademyDesignMetrics.scaled(context, 20),
                 side: BorderSide(color: theme.colorScheme.outlineVariant)),
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -750,7 +751,8 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                                   padding: const EdgeInsets.all(10),
                                   decoration: BoxDecoration(
                                       color: color.withValues(alpha: .12),
-                                      borderRadius: BorderRadius.circular(14)),
+                                      borderRadius: AcademyDesignMetrics.scaled(
+                                          context, 14)),
                                   child: Icon(
                                       _icons[item['type']] ??
                                           Icons.book_outlined,

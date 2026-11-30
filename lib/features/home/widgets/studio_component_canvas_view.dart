@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../core/home/studio_component_canvas.dart';
 
@@ -45,7 +46,8 @@ class StudioComponentCanvasView extends StatelessWidget {
                     child: Padding(
                         padding: const EdgeInsets.all(2),
                         child: ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius:
+                                AcademyDesignMetrics.scaled(context, 8),
                             child: Material(
                               color: onMove == null
                                   ? Colors.transparent

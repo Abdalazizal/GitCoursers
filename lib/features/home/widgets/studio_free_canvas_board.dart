@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../core/home/studio_free_canvas.dart';
 
@@ -167,7 +168,8 @@ class _StudioFreeCanvasBoardState extends State<StudioFreeCanvasBoard> {
                           child: Stack(children: [
                         Positioned.fill(
                             child: ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius:
+                                    AcademyDesignMetrics.scaled(context, 12),
                                 child: SingleChildScrollView(
                                     child: widget.tileBuilder(card)))),
                         if (canEdit && widget.onResize != null)
@@ -204,7 +206,8 @@ class _StudioFreeCanvasBoardState extends State<StudioFreeCanvasBoard> {
                                                 .colorScheme
                                                 .surfaceContainerHigh,
                                             borderRadius:
-                                                BorderRadius.circular(8)),
+                                                AcademyDesignMetrics.scaled(
+                                                    context, 8)),
                                         child: const Icon(Icons.open_in_full,
                                             size: 20)),
                                   ))),

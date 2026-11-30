@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -317,7 +318,8 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                                 value: (counts['total'] ?? 0) == 0
                                     ? 0
                                     : manuallyReviewed / counts['total']!,
-                                borderRadius: BorderRadius.circular(12)),
+                                borderRadius:
+                                    AcademyDesignMetrics.scaled(context, 12)),
                             const SizedBox(height: 10),
                             Wrap(spacing: 8, runSpacing: 7, children: [
                               Chip(
@@ -411,7 +413,7 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                     Theme.of(context).colorScheme.primaryContainer,
                     Theme.of(context).colorScheme.surfaceContainerHighest,
                   ]),
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 22),
                 ),
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -470,7 +472,7 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                             ? 0
                             : (batchCounts['user_verified'] ?? 0) /
                                 batchCounts['total']!,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AcademyDesignMetrics.scaled(context, 12),
                       ),
                       const SizedBox(height: 6),
                       Text(

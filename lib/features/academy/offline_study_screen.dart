@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -251,7 +252,7 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 24),
                   gradient: LinearGradient(colors: [
                     theme.colorScheme.primary,
                     theme.colorScheme.tertiary,

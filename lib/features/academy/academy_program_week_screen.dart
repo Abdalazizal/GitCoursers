@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'package:flutter/material.dart';
 
@@ -287,7 +288,8 @@ class _AcademyProgramWeekScreenState extends State<AcademyProgramWeekScreen> {
                             gradient:
                                 AcademyProgramVisualIdentity.navigationFor(
                                     Theme.of(context)),
-                            borderRadius: BorderRadius.circular(23)),
+                            borderRadius:
+                                AcademyDesignMetrics.scaled(context, 23)),
                         padding: const EdgeInsets.all(20),
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,

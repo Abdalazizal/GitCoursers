@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/academy_card.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
@@ -98,7 +99,8 @@ class StudentJourneyPanel extends StatelessWidget {
                           const SizedBox(height: 11),
                           InkWell(
                               onTap: onAssessments,
-                              borderRadius: BorderRadius.circular(13),
+                              borderRadius:
+                                  AcademyDesignMetrics.scaled(context, 13),
                               child: Padding(
                                   padding: const EdgeInsets.all(9),
                                   child: Row(children: [
@@ -140,7 +142,8 @@ class StudentJourneyPanel extends StatelessWidget {
                                       style: theme.textTheme.labelSmall),
                                   const SizedBox(height: 5),
                                   ClipRRect(
-                                      borderRadius: BorderRadius.circular(6),
+                                      borderRadius: AcademyDesignMetrics.scaled(
+                                          context, 6),
                                       child: LinearProgressIndicator(
                                           value: metrics.weeklyCompletions
                                                   .every((v) => v == 0)
@@ -177,7 +180,7 @@ class _ProgressLink extends StatelessWidget {
         progress = total <= 0 ? null : done / total;
     return InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AcademyDesignMetrics.scaled(context, 14),
         child: Padding(
             padding: const EdgeInsets.all(9),
             child: Column(
@@ -195,7 +198,7 @@ class _ProgressLink extends StatelessWidget {
                   ]),
                   const SizedBox(height: 7),
                   ClipRRect(
-                      borderRadius: BorderRadius.circular(9),
+                      borderRadius: AcademyDesignMetrics.scaled(context, 9),
                       child: LinearProgressIndicator(
                           value: progress ?? 0,
                           minHeight: 11,

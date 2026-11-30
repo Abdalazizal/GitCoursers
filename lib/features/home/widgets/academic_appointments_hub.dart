@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import '../../../app/widgets/discard_changes_guard.dart';
@@ -191,7 +192,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                     Color(0xFFE7ECFF),
                     Color(0xFFF8FBFF)
                   ]),
-              borderRadius: BorderRadius.circular(25),
+              borderRadius: AcademyDesignMetrics.scaled(context, 25),
               border:
                   Border.all(color: cyan.withValues(alpha: .65), width: 1.4),
               boxShadow: [
@@ -207,7 +208,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                 decoration: BoxDecoration(
                     gradient:
                         const LinearGradient(colors: [navy, blue, violet]),
-                    borderRadius: BorderRadius.circular(20)),
+                    borderRadius: AcademyDesignMetrics.scaled(context, 20)),
                 child: Wrap(
                     crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: 12,
@@ -260,7 +261,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                     filled: true,
                     fillColor: Colors.white,
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(15),
+                        borderRadius: AcademyDesignMetrics.scaled(context, 15),
                         borderSide: BorderSide.none))),
             const SizedBox(height: 10),
             _typeFilters(),
@@ -343,13 +344,13 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
               foregroundColor: navy,
               side: const BorderSide(color: Color(0xFF9AD9FF)),
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14))));
+                  borderRadius: AcademyDesignMetrics.scaled(context, 14))));
 
   Widget _typeFilters() => Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: .84),
-          borderRadius: BorderRadius.circular(16)),
+          borderRadius: AcademyDesignMetrics.scaled(context, 16)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Row(children: [
           Icon(Icons.filter_alt_outlined, color: blue),
@@ -573,7 +574,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: .94),
-            borderRadius: BorderRadius.circular(18)),
+            borderRadius: AcademyDesignMetrics.scaled(context, 18)),
         child:
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const Text('الجدول الأسبوعي',
@@ -619,16 +620,18 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                                                   color:
                                                       const Color(0xFFD6ECFF),
                                                   borderRadius:
-                                                      BorderRadius.circular(8)),
-                                              child: Text('${e['title']}',
-                                                  maxLines: 2,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  style: const TextStyle(
-                                                      fontSize: 10,
-                                                      color: navy,
-                                                      fontWeight:
-                                                          FontWeight.w700)))),
+                                                      AcademyDesignMetrics
+                                                          .scaled(context, 8)),
+                                              child:
+                                                  Text('${e['title']}',
+                                                      maxLines: 2,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      style: const TextStyle(
+                                                          fontSize: 10,
+                                                          color: navy,
+                                                          fontWeight: FontWeight
+                                                              .w700)))),
                                   ]))),
                       ]))),
         ]));
@@ -638,7 +641,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: .94),
-          borderRadius: BorderRadius.circular(18)),
+          borderRadius: AcademyDesignMetrics.scaled(context, 18)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           const Expanded(
@@ -711,7 +714,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: .91),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: AcademyDesignMetrics.scaled(context, 16),
               border: Border.all(color: color.withValues(alpha: .27))),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(icon, color: color),
@@ -758,7 +761,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: .88),
-            borderRadius: BorderRadius.circular(20)),
+            borderRadius: AcademyDesignMetrics.scaled(context, 20)),
         child: Column(children: [
           Row(children: [
             IconButton(
@@ -810,12 +813,13 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                     return InkWell(
                         onTap: () => widget.onDateChanged(
                             DateTime(first.year, first.month, number)),
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: AcademyDesignMetrics.scaled(context, 10),
                         child: Container(
                             decoration: BoxDecoration(
                                 color:
                                     selected ? blue : const Color(0xFFF0F7FF),
-                                borderRadius: BorderRadius.circular(10)),
+                                borderRadius:
+                                    AcademyDesignMetrics.scaled(context, 10)),
                             child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
@@ -844,7 +848,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: .90),
-              borderRadius: BorderRadius.circular(18)),
+              borderRadius: AcademyDesignMetrics.scaled(context, 18)),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
@@ -888,7 +892,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
         padding: const EdgeInsets.only(bottom: 6),
         child: Material(
             color: color.withValues(alpha: .075),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: AcademyDesignMetrics.scaled(context, 12),
             child: ListTile(
                 dense: true,
                 onTap: () => _edit(e),
@@ -1039,7 +1043,8 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                     textDirection: TextDirection.rtl,
                     child: AlertDialog(
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(22)),
+                          borderRadius:
+                              AcademyDesignMetrics.scaled(context, 22)),
                       title: Text(source == null
                           ? 'إضافة موعد أكاديمي'
                           : 'تعديل الموعد الأكاديمي'),

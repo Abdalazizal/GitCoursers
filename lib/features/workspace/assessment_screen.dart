@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/learning/assessment_engine.dart';
@@ -95,7 +96,7 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
     final explanation = item['field3']?.toString() ?? '';
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       ClipRRect(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: AcademyDesignMetrics.scaled(context, 8),
           child: LinearProgressIndicator(
               value: (position + 1) / questions.length, minHeight: 8)),
       const SizedBox(height: 12),
@@ -251,7 +252,8 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           color: scheme.primary.withValues(alpha: .12),
-                          borderRadius: BorderRadius.circular(14)),
+                          borderRadius:
+                              AcademyDesignMetrics.scaled(context, 14)),
                       child: Text('${item['percent']}٪',
                           style: theme.textTheme.labelLarge?.copyWith(
                               color: scheme.primary,

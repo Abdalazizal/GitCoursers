@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../core/home/student_dashboard_brief.dart';
@@ -25,7 +26,7 @@ class StudentDashboardCommand extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
                 color: colors.surfaceContainerHighest.withValues(alpha: .48),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: AcademyDesignMetrics.scaled(context, 16),
                 border: Border.all(color: colors.outlineVariant)),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(icon, color: colors.primary),

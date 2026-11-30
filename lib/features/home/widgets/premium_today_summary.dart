@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../core/learning/study_duration.dart';
 import '../../../app/widgets/horizon_mountain_art.dart';
@@ -34,7 +35,7 @@ class PremiumTodaySummary extends StatelessWidget {
         '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
     return Container(
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: AcademyDesignMetrics.scaled(context, 24),
             gradient: LinearGradient(
                 begin: AlignmentDirectional.topStart,
                 end: AlignmentDirectional.bottomEnd,
@@ -82,7 +83,7 @@ class PremiumTodaySummary extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                 decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: .14),
-                    borderRadius: BorderRadius.circular(18)),
+                    borderRadius: AcademyDesignMetrics.scaled(context, 18)),
                 child: Row(children: [
                   IconButton(
                       tooltip: 'اليوم السابق',
@@ -148,7 +149,7 @@ class PremiumTodaySummary extends StatelessWidget {
             }),
             const SizedBox(height: 15),
             ClipRRect(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: AcademyDesignMetrics.scaled(context, 14),
                 child: LinearProgressIndicator(
                     value: ratio,
                     minHeight: 10,
@@ -233,7 +234,7 @@ class _DayPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shape = RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: AcademyDesignMetrics.scaled(context, 13),
         side: BorderSide(color: Colors.white.withValues(alpha: .35)));
     return Semantics(
       button: true,

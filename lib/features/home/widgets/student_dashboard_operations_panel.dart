@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 
@@ -77,7 +78,7 @@ class StudentDashboardOperationsPanel extends StatelessWidget {
                 width: cardWidth,
                 child: Card(
                   child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AcademyDesignMetrics.scaled(context, 12),
                       onTap: tile.action,
                       child: Padding(
                           padding: const EdgeInsets.all(14),

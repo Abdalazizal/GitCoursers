@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/labs/network_link_model.dart';
@@ -147,7 +148,7 @@ class _NetworkLinkLabScreenState extends State<NetworkLinkLabScreen> {
             Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: AcademyDesignMetrics.scaled(context, 22),
                     gradient: LinearGradient(colors: [
                       theme.colorScheme.primary,
                       theme.colorScheme.tertiary

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -706,7 +707,7 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
               ),
             ),
             ClipRRect(
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: AcademyDesignMetrics.scaled(context, 15),
                 child: AspectRatio(
                     aspectRatio: ratio, child: _videoWithCaptions(controller))),
             if (!kIsWeb && _offlineUid != null)

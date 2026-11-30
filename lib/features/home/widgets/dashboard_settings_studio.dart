@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import '../../../app/widgets/academy_card.dart';
@@ -160,7 +161,8 @@ class _DashboardSettingsStudioState extends State<DashboardSettingsStudio> {
                         helperText:
                             'من ${info.$2} إلى ${info.$3} • خطوة ${info.$4}',
                         border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(13))),
+                            borderRadius:
+                                AcademyDesignMetrics.scaled(context, 13))),
                     onChanged: (_) => setState(() => _validation = null))),
             const SizedBox(width: 8),
             IconButton.filledTonal(

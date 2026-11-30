@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import '../../app/widgets/academy_ui_kit.dart';
@@ -950,7 +951,8 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
                               const SizedBox(width: 8),
                               Expanded(
                                   child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(9),
+                                      borderRadius: AcademyDesignMetrics.scaled(
+                                          context, 9),
                                       child: LinearProgressIndicator(
                                           value: current.isEmpty
                                               ? 0

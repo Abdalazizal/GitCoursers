@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -519,7 +520,7 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
                         blurRadius: 22,
                         offset: const Offset(0, 8))
                   ],
-                  borderRadius: BorderRadius.circular(25)),
+                  borderRadius: AcademyDesignMetrics.scaled(context, 25)),
               child: Stack(children: [
                 const Positioned.fill(
                     child: IgnorePointer(

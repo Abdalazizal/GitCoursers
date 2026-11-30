@@ -21,6 +21,9 @@ import 'widgets/reference_analytics.dart';
 import 'widgets/academy_premium_menu.dart';
 
 class Appearance extends ChangeNotifier {
+  /// The app's bundled Arabic typeface (pubspec `fonts`), V6.207.
+  static const fontFamily = 'IBMPlexSansArabic';
+
   Appearance(this.store) {
     _restore();
   }
@@ -866,9 +869,11 @@ class Appearance extends ChangeNotifier {
     );
     final foreground = textColor == null ? contrastOn(bg) : Color(textColor!);
     final heading = headingColor == null ? foreground : Color(headingColor!);
-    final baseText =
-        ThemeData(useMaterial3: true, brightness: brightness, fontFamily: null)
-            .textTheme;
+    final baseText = ThemeData(
+            useMaterial3: true,
+            brightness: brightness,
+            fontFamily: Appearance.fontFamily)
+        .textTheme;
     final typography =
         baseText.apply(bodyColor: foreground, displayColor: heading).copyWith(
               titleLarge: baseText.titleLarge?.copyWith(color: heading),
@@ -884,7 +889,7 @@ class Appearance extends ChangeNotifier {
         : Color(buttonColor!);
     return ThemeData(
       useMaterial3: true, brightness: brightness, colorScheme: scheme,
-      fontFamily: null,
+      fontFamily: Appearance.fontFamily,
       scaffoldBackgroundColor: bg,
       // V4.33: shared comfortable hit targets, keyboard focus and calm
       // scrolling feedback on desktop, tablet and mobile. Each reads the

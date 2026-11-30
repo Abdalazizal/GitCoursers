@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -192,7 +193,8 @@ class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
       child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-              color: Colors.white, borderRadius: BorderRadius.circular(14)),
+              color: Colors.white,
+              borderRadius: AcademyDesignMetrics.scaled(context, 14)),
           child: Column(children: [
             Text(name,
                 style: TextStyle(
@@ -248,7 +250,7 @@ class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
                     decoration: BoxDecoration(
                         gradient: AcademyProgramVisualIdentity.navigationFor(
                             Theme.of(context)),
-                        borderRadius: BorderRadius.circular(22)),
+                        borderRadius: AcademyDesignMetrics.scaled(context, 22)),
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

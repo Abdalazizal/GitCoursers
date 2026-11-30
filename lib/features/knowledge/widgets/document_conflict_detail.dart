@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/document_line_difference.dart';
@@ -48,7 +49,7 @@ class _DocumentConflictDetailState extends State<DocumentConflictDetail> {
                     : c.kind == 'local'
                         ? scheme.secondaryContainer
                         : scheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(6)),
+                borderRadius: AcademyDesignMetrics.scaled(context, 6)),
             child: Text(
                 '${c.kind == 'cloud' ? 'سحابي' : c.kind == 'local' ? 'محلي' : 'مشترك'}: ${c.text.isEmpty ? 'سطر فارغ' : c.text.length > 500 ? '${c.text.substring(0, 500)}…' : c.text}',
                 style: TextStyle(

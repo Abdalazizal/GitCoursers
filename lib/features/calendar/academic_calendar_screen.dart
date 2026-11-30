@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
@@ -488,7 +489,8 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                         insetPadding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 20),
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(25)),
+                            borderRadius:
+                                AcademyDesignMetrics.scaled(context, 25)),
                         titlePadding: EdgeInsets.zero,
                         title: Container(
                             padding: const EdgeInsets.symmetric(
@@ -672,10 +674,12 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                       const Icon(Icons.attach_file_rounded,
                                           color: Color(0xFF126CE6)),
                                       const SizedBox(width: 8),
-                                      Text('مرفقات من المكتبة المحلية',
-                                          style: Theme.of(ctx)
-                                              .textTheme
-                                              .titleMedium)
+                                      Expanded(
+                                          child: Text(
+                                              'مرفقات من المكتبة المحلية',
+                                              style: Theme.of(ctx)
+                                                  .textTheme
+                                                  .titleMedium))
                                     ]),
                                     if (attachmentError != null)
                                       Text(
@@ -872,7 +876,8 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                                 .primaryContainer
                                                 .withValues(alpha: .40),
                                             borderRadius:
-                                                BorderRadius.circular(16)),
+                                                AcademyDesignMetrics.scaled(
+                                                    context, 16)),
                                         child: Column(
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
@@ -1110,7 +1115,7 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: scheme.primaryContainer.withValues(alpha: .38),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AcademyDesignMetrics.scaled(context, 16),
         border: Border.all(color: scheme.primary.withValues(alpha: .15)),
       ),
       child: Padding(
@@ -1507,7 +1512,8 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                   decoration: BoxDecoration(
                                       color: scheme.primary
                                           .withValues(alpha: .055),
-                                      borderRadius: BorderRadius.circular(18),
+                                      borderRadius: AcademyDesignMetrics.scaled(
+                                          context, 18),
                                       border: Border.all(
                                           color: scheme.primary
                                               .withValues(alpha: .19))),

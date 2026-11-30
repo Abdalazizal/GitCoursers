@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import '../../../app/widgets/academy_card.dart';
@@ -85,7 +86,8 @@ class StudentRecentActivity extends StatelessWidget {
                         child: Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(13),
+                                borderRadius:
+                                    AcademyDesignMetrics.scaled(context, 13),
                                 color: scheme.primary.withValues(alpha: .045),
                                 border: Border.all(
                                     color:
@@ -96,7 +98,8 @@ class StudentRecentActivity extends StatelessWidget {
                                   height: 36,
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(11),
+                                      borderRadius: AcademyDesignMetrics.scaled(
+                                          context, 11),
                                       color: scheme.primary
                                           .withValues(alpha: .14)),
                                   child: Icon(icon(item['kind']),

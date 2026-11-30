@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -333,7 +334,8 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                             height: 76,
                             decoration: BoxDecoration(
                                 color: color,
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius:
+                                    AcademyDesignMetrics.scaled(context, 16),
                                 gradient: HomeCardPalette.advancedGradient(
                                     start: color,
                                     end: channels['end']!.toColor(),
@@ -1099,7 +1101,8 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                     color: Theme.of(dialog)
                                         .colorScheme
                                         .primaryContainer,
-                                    borderRadius: BorderRadius.circular(11)),
+                                    borderRadius: AcademyDesignMetrics.scaled(
+                                        context, 11)),
                                 child: Text(HomeLayout.labels[id] ?? id,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis)),
@@ -1391,7 +1394,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                     padding: const EdgeInsets.all(9),
                     decoration: BoxDecoration(
                         color: Theme.of(context).colorScheme.primaryContainer,
-                        borderRadius: BorderRadius.circular(10)),
+                        borderRadius: AcademyDesignMetrics.scaled(context, 10)),
                     child: const Icon(Icons.open_in_full, size: 20)),
               )))
     ]);
@@ -4912,7 +4915,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                 decoration: BoxDecoration(
                     border: Border.all(
                         color: Theme.of(context).colorScheme.outlineVariant),
-                    borderRadius: BorderRadius.circular(20)),
+                    borderRadius: AcademyDesignMetrics.scaled(context, 20)),
                 child: Wrap(spacing: gap, runSpacing: gap, children: [
                   for (final id in shown)
                     SizedBox(

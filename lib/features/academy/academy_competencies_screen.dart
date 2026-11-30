@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -521,7 +522,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: AcademyDesignMetrics.scaled(context, 18),
             border: Border.all(
                 color: AcademyProgramVisualIdentity.token(
                     context, AcademyProgramVisualIdentity.stroke))),
@@ -608,7 +609,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                   LinearProgressIndicator(
                       value: score / 100,
                       minHeight: 8,
-                      borderRadius: BorderRadius.circular(10))
+                      borderRadius: AcademyDesignMetrics.scaled(context, 10))
                 ],
                 const SizedBox(height: 6),
                 Text(
@@ -799,7 +800,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                   decoration: BoxDecoration(
                       gradient: AcademyProgramVisualIdentity.navigationFor(
                           Theme.of(context)),
-                      borderRadius: BorderRadius.circular(24)),
+                      borderRadius: AcademyDesignMetrics.scaled(context, 24)),
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -1090,7 +1091,7 @@ class _CompetencyEditorState extends State<_CompetencyEditor> {
                 decoration: BoxDecoration(
                     gradient: AcademyProgramVisualIdentity.navigationFor(
                         Theme.of(context)),
-                    borderRadius: BorderRadius.circular(20)),
+                    borderRadius: AcademyDesignMetrics.scaled(context, 20)),
                 child: const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

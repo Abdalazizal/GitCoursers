@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/discard_changes_guard.dart';
 import '../../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/services.dart';
@@ -366,7 +367,7 @@ class _StudentCustomizationStudioState
             Container(
                 padding: const EdgeInsets.all(9),
                 decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: AcademyDesignMetrics.scaled(context, 14),
                     gradient: LinearGradient(colors: [_cyan, _blue])),
                 child: const Icon(Icons.dashboard_customize_rounded,
                     color: Colors.white, size: 30)),
@@ -468,7 +469,7 @@ class _StudentCustomizationStudioState
                   Theme.of(context).colorScheme.surface,
                   Theme.of(context).colorScheme.surfaceContainerLow
                 ]),
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: AcademyDesignMetrics.scaled(context, 22),
             border:
                 Border.all(color: Theme.of(context).colorScheme.outlineVariant),
             boxShadow: [
@@ -547,7 +548,7 @@ class _StudentCustomizationStudioState
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
           color: visible ? const Color(0xFFEFF6FF) : const Color(0xFFF4F5F9),
-          borderRadius: BorderRadius.circular(12)),
+          borderRadius: AcademyDesignMetrics.scaled(context, 12)),
       child: Row(children: [
         ReorderableDragStartListener(
             index: index,
@@ -776,7 +777,7 @@ class _StudentCustomizationStudioState
                   decoration: BoxDecoration(
                       color: const Color(0xFFE9F4FF),
                       border: Border.all(color: const Color(0xFF92BEEB)),
-                      borderRadius: BorderRadius.circular(18)),
+                      borderRadius: AcademyDesignMetrics.scaled(context, 18)),
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -784,7 +785,8 @@ class _StudentCustomizationStudioState
                             height: 66,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius:
+                                    AcademyDesignMetrics.scaled(context, 12),
                                 gradient: LinearGradient(colors: [
                                   _navy,
                                   _visual.accent == 'violet'
@@ -888,7 +890,7 @@ class _StudentCustomizationStudioState
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: AcademyDesignMetrics.scaled(context, 12),
           border: Border.all(color: color.withValues(alpha: .23))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
@@ -910,7 +912,7 @@ class _StudentCustomizationStudioState
             {'progress', 'week', 'summary'}.contains(id)) ...[
           const SizedBox(height: 7),
           ClipRRect(
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: AcademyDesignMetrics.scaled(context, 6),
               child: LinearProgressIndicator(
                   value: 0,
                   minHeight: 5,

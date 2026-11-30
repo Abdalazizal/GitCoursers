@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 
@@ -22,7 +23,7 @@ class EducationalToolsHeader extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: AcademyDesignMetrics.scaled(context, 22),
         gradient: LinearGradient(colors: [
           colors.primaryContainer.withValues(alpha: .72),
           colors.surfaceContainerHighest.withValues(alpha: .48),
@@ -78,7 +79,7 @@ class EducationalToolsEmptyState extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AcademyDesignMetrics.scaled(context, 20),
             color: theme.colorScheme.surfaceContainerLow,
             border: Border.all(color: theme.colorScheme.outlineVariant),
           ),
@@ -192,7 +193,7 @@ class EducationalToolsDialog extends StatelessWidget {
       backgroundColor: scheme.surface,
       surfaceTintColor: scheme.surfaceTint,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: AcademyDesignMetrics.scaled(context, 22),
         side: BorderSide(color: scheme.outlineVariant),
       ),
       actionsPadding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 14),

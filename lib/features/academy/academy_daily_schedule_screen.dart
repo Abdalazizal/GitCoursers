@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -1582,7 +1583,8 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                             gradient:
                                 AcademyProgramVisualIdentity.navigationFor(
                                     Theme.of(context)),
-                            borderRadius: BorderRadius.circular(20)),
+                            borderRadius:
+                                AcademyDesignMetrics.scaled(context, 20)),
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
