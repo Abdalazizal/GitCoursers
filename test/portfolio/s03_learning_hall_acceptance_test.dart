@@ -15,6 +15,7 @@ import 'package:smart_horizons_academy/core/academy/lesson_attachments.dart';
 import 'package:smart_horizons_academy/core/academy/offline_study_packs.dart';
 import 'package:smart_horizons_academy/core/storage/backup_codec.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
+import 'package:smart_horizons_academy/features/academy/lesson_attachments_hub_screen.dart';
 import 'package:smart_horizons_academy/features/academy/lesson_attachments_screen.dart';
 
 import '../support/widget_hive.dart';
@@ -300,6 +301,31 @@ void main() {
         return store;
       }))!;
     }
+
+    testWidgets(
+        'the portfolio entry lists each lesson with how many attachments learners can open',
+        (tester) async {
+      final store = await openStore(tester, [
+        file(id: 'open'),
+        file(id: 'unlicensed', license: 'unknown'),
+        LessonAttachments.block(file(id: 'blocked'), reason: 'حقوق نشر'),
+      ]);
+      await tester.pumpWidget(MaterialApp(
+          home: LessonAttachmentsHubScreen(store: store, canManage: true)));
+      await tester.pumpAndSettle();
+      expect(find.text('المرفقات: 3 · يفتحها الطلاب: 1'), findsOneWidget);
+
+      await tester.tap(find.text('درس الشبكات'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LessonAttachmentsScreen), findsOneWidget);
+      expect(find.textContaining('يفتحها الطلاب: 1 من 3'), findsOneWidget);
+
+      await tester.pumpWidget(MaterialApp(
+          home: LessonAttachmentsHubScreen(store: store),
+          key: const ValueKey('learner')));
+      await tester.pumpAndSettle();
+      expect(find.text('مرفقات يمكنك فتحها: 1'), findsOneWidget);
+    });
 
     testWidgets(
         'a learner sees why a blocked or unlicensed file is closed and gets no open button for it',

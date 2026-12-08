@@ -21,6 +21,7 @@ import '../academy/learning_hall_screen.dart';
 import '../academy/offline_study_screen.dart';
 import '../academy/media_viewing_history_screen.dart';
 import '../academy/lesson_presentation_screen.dart';
+import '../academy/lesson_attachments_hub_screen.dart';
 import '../workspace/media_studio.dart';
 import '../library/local_files_screen.dart';
 import '../notifications/notification_center.dart';
@@ -526,7 +527,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   : child['id'] == 'section_03_item_03'
                                       ? LocalFilesScreen(store: widget.store, pdfOnly: true)
                                       : child['id'] == 'section_03_item_05'
-                                          ? LocalFilesScreen(store: widget.store)
+                                          ? LessonAttachmentsHubScreen(store: widget.store, canManage: _mayEditCatalog)
                                           : child['id'] == 'section_03_item_04'
                                               ? LessonPresentationScreen(store: widget.store)
                                               : section['id'] == HomeHub.sectionId && RegExp(r'^section_01_item_0[1-8]$').hasMatch(child['id'].toString())
