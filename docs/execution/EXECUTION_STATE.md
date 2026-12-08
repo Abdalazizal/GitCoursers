@@ -17,9 +17,9 @@
 | المراجعة الثابتة | 0 ملاحظة في كل القواعد |
 | تغطية الخط | كل رمز ظاهر في الخط المضمَّن، عدا عشرة استثناءات مسماة (`tool/audit/glyph_coverage.py`) |
 | أدلة قبول المحفظة | 50 نظامًا، و157 مرجع اختبار في 64 ملفًا، يحرسها `test/portfolio/acceptance_registry_test.dart` |
-| بناء الويب | ناجح (المرحلة 7) |
-| بناء لينكس سطح المكتب | ناجح هنا، وشُغّل على شاشة افتراضية حتى الرئيسية وقسم «الاختبارات» |
-| بناء أندرويد | ناجح في المرحلة 7 (42.6 / 41.9 / 44.6 م.ب)، موقّع بمفتاح التصحيح للتجربة. صار المشروع يقرأ مفتاح النشر من `android/key.properties` أو من أسرار GitHub متى وُجد |
+| بناء الويب | ناجح (المرحلة 8) |
+| بناء لينكس سطح المكتب | ناجح هنا في المرحلة 8، وشُغّل على شاشة افتراضية حتى الرئيسية |
+| بناء أندرويد | ناجح في المرحلة 8 (43.0 / 42.3 / 44.9 م.ب)، موقّع بمفتاح التصحيح للتجربة. صار المشروع يقرأ مفتاح النشر من `android/key.properties` أو من أسرار GitHub متى وُجد |
 | تفقد المتصفح | 134/134 بالمقاسين بلا خطأ: `delivery/v6206/phase7/functional_sweep_p7/` |
 | القائمة | 134/134 تفتح وظيفة أو مدخلًا حقيقيًا |
 | المنصات الأخرى | في GitHub على `9e8ad31` نجح كل شيء: ويندوز، ولينكس، والويب، وأندرويد، وmacOS، وiOS دون توقيع، والتحليل والاختبارات (`TEST_RESULTS.md`) |
@@ -66,7 +66,7 @@
 10. شاشة جديدة: تُضاف آليًا إلى اختباري العرض والضغط إذا كانت معاملاتها من الأنواع المعروفة في `tool/audit/gen_screen_smoke.py` (أضف نوعًا جديدًا إلى `VALUES` أو `FIELD_VALUES`). قائمة منسدلة جديدة: `AcademyDropdownFormField`. حالة فارغة: `HorizonInlineEmpty`. استدارة: `AcademyDesignMetrics.scaled(context, N)`.
 11. لون أو شكل جديد لمكوّن: أضِفه إلى `ComponentStyle` (`lib/app/component_style.dart`) واقرأه في `_buildTheme` داخل `appearance.dart`، ثم أضف اختياره في `ComponentStudio`. شارات الأيقونات كلها عبر `HorizonIconBadge`.
 12. لتحسين نموذج الذكاء الاصطناعي: أضف عبارات إلى `tool/ai/intent_data.py` (التدريب في `TRAIN`، ولا تلمس `FINAL_TEST`) ثم `python3 tool/ai/train_intent_model.py`، ثم `flutter test test/v6207_intent_model_test.dart`.
-13. لبناء أندرويد في بيئة لا يصل فيها Gradle إلى Maven Central مباشرة: سكربت تهيئة في `~/.gradle/init.d/` يضيف مرآة Google لكل المشاريع عدا `flutter_tools` (انظر `TEST_RESULTS.md`). لا يُضاف إلى المستودع.
+13. لبناء أندرويد في بيئة لا يصل فيها Gradle إلى Maven Central مباشرة: سكربت تهيئة في `~/.gradle/init.d/` يضيف مرآة Google لكل المشاريع عدا `flutter_tools` (انظر `TEST_RESULTS.md`). لا يُضاف إلى المستودع. وإن رد Maven Central برمز 429 (تجاوز حد الطلبات) فأعد البناء بعد قليل دون تغيير شيء، كما حدث في المرحلة 8.
 14. **شريط عنوان جديد:** `AcademyAppBar` بدل `AppBar`، بالمعاملات نفسها. الأيقونة التي يمكن نقلها إلى «المزيد» تحتاج `tooltip`، لأنه يصير نص العنصر في القائمة.
 15. **قائمة جديدة فيها زر عائم:** `floatingActionButton: autoHideFab(...)`. وصف أزرار أو بطاقات: `HorizonFlow`، وبطاقة معلومة: `HorizonInfoChip`. شاشة قديمة: `python3 tool/audit/apply_phase7_layout.py`.
 16. **خطأ يُعرض للمستخدم:** `describeError(e)` من `lib/core/errors/academy_error_text.dart`، لا `'$e'`. شاشة قديمة: `python3 tool/audit/apply_error_text.py` ثم `--whole`. اختبار العرض يفشل إن ظهر نص تقني.

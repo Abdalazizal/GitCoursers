@@ -1,6 +1,6 @@
 {
  "summary": {
-  "head": "31813ab",
+  "head": "e4adb3e",
   "dart_lib_files": 902,
   "dart_test_files": 698,
   "screens": 205,
@@ -873,7 +873,7 @@
   {
    "name": "CurriculumStudioScreen",
    "file": "lib/features/academy/curriculum_studio_screen.dart",
-   "lines": 3808,
+   "lines": 3829,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1128,7 +1128,7 @@
   {
    "name": "OfflineStudyScreen",
    "file": "lib/features/academy/offline_study_screen.dart",
-   "lines": 586,
+   "lines": 599,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2271,7 +2271,7 @@
   {
    "name": "HomeModuleScreen",
    "file": "lib/features/home/home_module_screen.dart",
-   "lines": 5838,
+   "lines": 5844,
    "cloud": false,
    "local": true,
    "callers": [

@@ -1,5 +1,5 @@
 # مصفوفة اكتمال الشاشات
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `31813ab`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `e4adb3e`. أعد تشغيله بعد أي تعديل.
 
 - الشاشات المكتشفة: **205**.
 - عليها اختبار آلي يذكرها بالاسم: **196**.
@@ -69,7 +69,7 @@
 | CurriculumImportCenterScreen | features/academy/curriculum_import_center_screen.dart | 1194 | سحابي | 2 | نعم | مختبرة |
 | CurriculumLearningPathScreen | features/academy/curriculum_learning_path_screen.dart | 269 | محلي | 2 | نعم | مختبرة |
 | CurriculumQualityScreen | features/academy/curriculum_quality_screen.dart | 272 | محلي | 2 | نعم | مختبرة |
-| CurriculumStudioScreen | features/academy/curriculum_studio_screen.dart | 3808 | محلي | 2 | نعم | مختبرة |
+| CurriculumStudioScreen | features/academy/curriculum_studio_screen.dart | 3829 | محلي | 2 | نعم | مختبرة |
 | CurriculumWorkspaceSyncScreen | features/academy/curriculum_workspace_sync_screen.dart | 389 | محلي | 1 | نعم | مختبرة |
 | DomainOperationsScreen | features/academy/domain_operations_screen.dart | 670 | محلي | 2 | نعم | مختبرة |
 | LearningHallAssistantScreen | features/academy/learning_hall_assistant_screen.dart | 326 | سحابي | 2 | نعم | مختبرة |
@@ -87,7 +87,7 @@
 | LessonPresentationScreen | features/academy/lesson_presentation_screen.dart | 434 | محلي | 2 | نعم | مختبرة |
 | LessonReadingScreen | features/academy/lesson_reading_screen.dart | 724 | محلي | 9 | نعم | مختبرة |
 | MediaViewingHistoryScreen | features/academy/media_viewing_history_screen.dart | 356 | محلي | 2 | نعم | مختبرة |
-| OfflineStudyScreen | features/academy/offline_study_screen.dart | 586 | محلي | 2 | نعم | مختبرة |
+| OfflineStudyScreen | features/academy/offline_study_screen.dart | 599 | محلي | 2 | نعم | مختبرة |
 | DelegatedPolicyBackupScreen | features/administration/delegated_policy_backup_screen.dart | 126 | — | 1 | نعم | مختبرة |
 | DelegatedPolicyRestoreScreen | features/administration/delegated_policy_restore_screen.dart | 144 | — | 1 | نعم | مختبرة |
 | FoundationAdminScreen | features/administration/foundation_admin_screen.dart | 586 | سحابي | 1 | نعم | مختبرة |
@@ -170,7 +170,7 @@
 | HomeGoalsScreen | features/home/home_goals_screen.dart | 478 | محلي | 4 | نعم | مختبرة |
 | HomeJourneyScreen | features/home/home_journey_screen.dart | 848 | محلي | 3 | نعم | مختبرة |
 | HomeLayoutEditorScreen | features/home/home_layout_editor_screen.dart | 4992 | محلي | 2 | نعم | مختبرة |
-| HomeModuleScreen | features/home/home_module_screen.dart | 5838 | محلي | 2 | نعم | مختبرة |
+| HomeModuleScreen | features/home/home_module_screen.dart | 5844 | محلي | 2 | نعم | مختبرة |
 | HomeResumeScreen | features/home/home_resume_screen.dart | 412 | محلي | 2 | نعم | مختبرة |
 | HomeScreen | features/home/home_screen.dart | 2247 | محلي | 3 | نعم | مختبرة |
 | LearnerDashboardScreen | features/home/learner_dashboard_screen.dart | 2220 | محلي | 2 | نعم | مختبرة |

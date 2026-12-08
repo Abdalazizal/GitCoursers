@@ -3,7 +3,7 @@
   "commit": "a56709e",
   "description": "SHCA V6.205 FULL كما استُلم (نقطة الاستعادة)"
  },
- "head": "31813ab",
+ "head": "e4adb3e",
  "phases": [
   {
    "name": "الأمر التنفيذي الأول (V6.206)",
@@ -20112,13 +20112,171 @@
     {
      "commit": "31813ab",
      "subject": "محفظة الأنظمة: عرض أدلة القبول الآلية منفصلة عن القبول البشري"
+    },
+    {
+     "commit": "4227ce8",
+     "subject": "Phase 8: font-safe marks, glyph audit, docs and matrices"
+    },
+    {
+     "commit": "e4adb3e",
+     "subject": "Phase 8: wait for the portfolio screen to load, final test evidence"
     }
    ],
    "files": [
     {
+     "path": "CHANGELOG_AR.md",
+     "status": "modified",
+     "area": "root"
+    },
+    {
      "path": "assets/data/portfolio_acceptance_first50.json",
      "status": "added",
      "area": "assets"
+    },
+    {
+     "path": "delivery/v6206/phase8/README_AR.md",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase8/backend_test_p8.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase8/flutter_test_p8.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase8/visual/phase8_screens_phone.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "docs/execution/CHANGE_MANIFEST.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_ACCESSIBILITY_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_BUTTON_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_COMPONENT_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_FIELD_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_NAVIGATION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_SCREEN_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_TECHNOLOGY_EVALUATION.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DATABASE_RELATIONS_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DESIGN_COVERAGE_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/EXECUTION_STATE.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/FINAL_ENGINEERING_REPORT_AR.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/INTEGRATION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/PERMISSIONS_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/PORTFOLIO_FIRST50_ACCEPTANCE.csv",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/PORTFOLIO_FIRST50_ACCEPTANCE_AR.md",
+     "status": "added",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SCREEN_COMPLETION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SCREEN_REVIEW.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SYSTEMS_COMPLETION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/TEST_RESULTS.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/audit_data.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/axis_evidence.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_interaction.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_review.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_smoke.json",
+     "status": "modified",
+     "area": "docs"
     },
     {
      "path": "lib/core/academy/lesson_attachments.dart",
@@ -20161,6 +20319,11 @@
      "area": "lib/core/enterprise"
     },
     {
+     "path": "lib/core/enterprise/requirement_tracker.dart",
+     "status": "modified",
+     "area": "lib/core/enterprise"
+    },
+    {
      "path": "lib/core/home/home_hub.dart",
      "status": "modified",
      "area": "lib/core/home"
@@ -20182,6 +20345,11 @@
     },
     {
      "path": "lib/features/academy/academy_prerequisites_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/curriculum_studio_screen.dart",
      "status": "modified",
      "area": "lib/features/academy"
     },
@@ -20296,6 +20464,11 @@
      "area": "test"
     },
     {
+     "path": "test/support/widget_hive.dart",
+     "status": "modified",
+     "area": "test"
+    },
+    {
      "path": "test/v6207_screen_smoke_test.dart",
      "status": "modified",
      "area": "test"
@@ -20304,11 +20477,21 @@
      "path": "tool/audit/build_portfolio_acceptance.py",
      "status": "added",
      "area": "tool"
+    },
+    {
+     "path": "tool/audit/generate_matrices.py",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/glyph_coverage.py",
+     "status": "added",
+     "area": "tool"
     }
    ],
    "summary": {
-    "added": 18,
-    "modified": 20
+    "modified": 48,
+    "added": 25
    }
   }
  ]
