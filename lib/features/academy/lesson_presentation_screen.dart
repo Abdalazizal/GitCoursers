@@ -7,6 +7,9 @@ import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/academy/academy_curriculum.dart';
 import '../../core/academy/lesson_presentation.dart';
+import '../../core/academy/presentation_activities.dart';
+import '../../core/assessments/objective_quiz.dart';
+import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/storage/local_store.dart';
 import '../../app/widgets/horizon_motion_surface.dart';
 import 'lesson_reading_screen.dart';
@@ -27,6 +30,8 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
   String? selectedId, error;
   int index = 0;
   bool showOverview = true;
+  int? chosen;
+  String? _lastViewed;
   @override
   void initState() {
     super.initState();
@@ -60,8 +65,112 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
     }
   }
 
-  void _move(int delta, int length) =>
-      setState(() => index = LessonPresentation.move(index, delta, length));
+  void _move(int delta, int length) => setState(() {
+        index = LessonPresentation.move(index, delta, length);
+        chosen = null;
+      });
+
+  List<Map<String, dynamic>> _records() {
+    try {
+      return widget.store.readRecords(PresentationActivities.key);
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// Records that the shown slide was viewed, once per slide and lesson
+  /// version. Viewing never writes an activity result.
+  void _markViewed(Map<String, dynamic> lesson, int slides) {
+    final mark = '${lesson['id']}@${lesson['updatedAt']}#$index';
+    if (_lastViewed == mark) return;
+    _lastViewed = mark;
+    final shown = index;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        final records = widget.store.readRecords(PresentationActivities.key);
+        final record =
+            PresentationActivities.recordFor(records, lesson, slides);
+        if ((record['viewed'] as List).contains(shown)) return;
+        await widget.store.writeRecords(
+            PresentationActivities.key,
+            PresentationActivities.save(
+                records,
+                PresentationActivities.markViewed(record, shown,
+                    at: DateTime.now())));
+      } catch (_) {
+        // Viewing marks are a convenience; a failed write changes nothing.
+      }
+    });
+  }
+
+  Future<void> _answer(Map<String, dynamic> lesson, int slides,
+      Map<String, dynamic> question) async {
+    final pick = chosen;
+    if (pick == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('اختر إجابة قبل التحقق.')));
+      return;
+    }
+    try {
+      final records = widget.store.readRecords(PresentationActivities.key);
+      final record = PresentationActivities.recordFor(records, lesson, slides);
+      await widget.store.writeRecords(
+          PresentationActivities.key,
+          PresentationActivities.save(
+              records,
+              PresentationActivities.answer(record,
+                  slide: index,
+                  question: question,
+                  chosen: pick,
+                  at: DateTime.now())));
+      if (mounted) setState(() => chosen = null);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(e is StateError
+              ? e.message
+              : 'تعذر حفظ نتيجة النشاط: ${describeError(e)}')));
+    }
+  }
+
+  Widget _activityPanel(ThemeData theme, Map<String, dynamic> lesson,
+      int slides, Map<String, dynamic> question, Map<String, dynamic> record) {
+    final result = PresentationActivities.resultFor(record, question['id']);
+    final options = (question['options'] as List).cast<String>();
+    return HorizonPanel(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('نشاط هذه الشريحة', style: theme.textTheme.titleMedium),
+      const SizedBox(height: 6),
+      Text(question['prompt'].toString()),
+      const SizedBox(height: 6),
+      if (result == null) ...[
+        RadioGroup<int>(
+            groupValue: chosen,
+            onChanged: (v) => setState(() => chosen = v),
+            child: Column(children: [
+              for (var i = 0; i < options.length; i++)
+                RadioListTile<int>(
+                    contentPadding: EdgeInsets.zero,
+                    value: i,
+                    title: Text(options[i])),
+            ])),
+        FilledButton.icon(
+            onPressed: () => _answer(lesson, slides, question),
+            icon: const Icon(Icons.fact_check_outlined),
+            label: const Text('تحقق من الإجابة')),
+        Text('تُسجل النتيجة الأولى فقط، ولا تغيّر تقدم الدرس أو إتقان المهارة.',
+            style: theme.textTheme.bodySmall),
+      ] else ...[
+        Text(
+            result['correct'] == true
+                ? 'إجابتك صحيحة: ${options[result['chosen'] as int]}'
+                : 'إجابتك غير صحيحة. الإجابة المرجعية: ${options[question['correctIndex'] as int]}',
+            style: theme.textTheme.bodyLarge),
+        if ((question['explanation'] ?? '').toString().isNotEmpty)
+          Text('التفسير: ${question['explanation']}'),
+      ],
+    ]));
+  }
 
   @override
   Widget build(BuildContext context) =>
@@ -73,6 +182,8 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
     List<Map<String, dynamic>> available;
     List<String> slides = const [];
     Map<String, dynamic>? selected;
+    var activities = const <int, Map<String, dynamic>>{};
+    Map<String, dynamic>? record;
     try {
       final nodes = widget.store.readRecords(AcademyCurriculum.nodesKey);
       final issues = AcademyCurriculum.validateNodes(nodes);
@@ -88,6 +199,25 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
         slides = LessonPresentation.slides(selectedId!, nodes);
       }
       if (index >= slides.length) index = 0;
+      if (selected != null && slides.isNotEmpty) {
+        List<Map<String, dynamic>> read(String key) {
+          try {
+            return widget.store.readRecords(key);
+          } catch (_) {
+            return const [];
+          }
+        }
+
+        activities = PresentationActivities.forSlides(
+            lessonId: selectedId!,
+            slideCount: slides.length,
+            nodes: nodes,
+            links: read(AcademyCurriculum.linksKey),
+            bank: read(ObjectiveQuiz.questionsKey));
+        record = PresentationActivities.recordFor(
+            _records(), selected, slides.length);
+        _markViewed(selected, slides.length);
+      }
       error = null;
     } catch (e) {
       error = 'تعذّر قراءة المحتوى دون تغييره: ${describeError(e)}';
@@ -142,6 +272,7 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
                                     onChanged: (id) => setState(() {
                                           selectedId = id;
                                           index = 0;
+                                          chosen = null;
                                         }))),
                             const SizedBox(height: 12),
                             OutlinedButton.icon(
@@ -165,12 +296,23 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
                               onChanged: (id) => setState(() {
                                     selectedId = id;
                                     index = 0;
+                                    chosen = null;
                                   })),
                           const SizedBox(height: 12),
                           Text(
                               'محتوى أصلي نصي محفوظ محلياً، يُعرض على هيئة شرائح تفاعلية. '
                               'لا تدعم هذه القاعة استيراد PowerPoint أو فيديو مولد.',
                               style: theme.textTheme.bodySmall),
+                          if (record != null) ...[
+                            const SizedBox(height: 8),
+                            Builder(builder: (context) {
+                              final sum = PresentationActivities.summary(
+                                  record!,
+                                  activityCount: activities.length);
+                              return Text('${sum.viewing}\n${sum.activities}',
+                                  style: theme.textTheme.bodyMedium);
+                            }),
+                          ],
                           const SizedBox(height: 14),
                           Semantics(
                               label: 'الشريحة ${index + 1} من ${slides.length}',
@@ -221,6 +363,13 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
                                           ])),
                                 ),
                               )),
+                          if (activities[index] != null &&
+                              record != null &&
+                              current != null) ...[
+                            const SizedBox(height: 12),
+                            _activityPanel(theme, current, slides.length,
+                                activities[index]!, record),
+                          ],
                           const SizedBox(height: 12),
                           LinearProgressIndicator(
                               value: (index + 1) / slides.length,
@@ -260,8 +409,10 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
                                     child: ChoiceChip(
                                         label: Text('${i + 1}'),
                                         selected: index == i,
-                                        onSelected: (_) =>
-                                            setState(() => index = i))),
+                                        onSelected: (_) => setState(() {
+                                              index = i;
+                                              chosen = null;
+                                            }))),
                             ]),
                           ],
                           const SizedBox(height: 12),

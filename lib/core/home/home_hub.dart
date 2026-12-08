@@ -498,17 +498,23 @@ class HomeHub {
       for (final node in nodes)
         node['id']?.toString(): node['title']?.toString() ?? 'عنصر تعليمي'
     };
+    // 'timestamp' is when the record was written; 'practiceAt', when known,
+    // is when the practice itself began (section_01_item_06). Only a focus
+    // session knows it; other events say so rather than guess.
     void add(String type, String title, Object? when, String detail,
-        {String? entityId}) {
+        {String? entityId, Object? practiceAt}) {
       final timestamp = DateTime.tryParse(when?.toString() ?? '');
       if (timestamp == null) return;
+      final practice = DateTime.tryParse(practiceAt?.toString() ?? '');
       entries.add({
         'type': type,
         'title': title,
         'timestamp': timestamp.toIso8601String(),
         'detail': detail,
         'sortTime': timestamp.microsecondsSinceEpoch,
-        if (entityId != null && entityId.isNotEmpty) 'entityId': entityId
+        if (entityId != null && entityId.isNotEmpty) 'entityId': entityId,
+        if (practice != null && !practice.isAfter(timestamp))
+          'practiceAt': practice.toIso8601String(),
       });
     }
 
@@ -547,11 +553,28 @@ class HomeHub {
           session['title']?.toString() ?? 'جلسة تركيز',
           session['endedAt'],
           'وقت مسجل: ${seconds is int ? (seconds / 60).toStringAsFixed(1) : '?'} دقيقة',
-          entityId: session['id']?.toString());
+          entityId: session['id']?.toString(),
+          practiceAt: session['startedAt']);
     }
     entries
         .sort((a, b) => (b['sortTime'] as int).compareTo(a['sortTime'] as int));
     return entries.take(limit < 0 ? 0 : limit).toList();
+  }
+
+  /// How long after the practice began its record was written, or null when
+  /// the practice time is not known.
+  static String? recordingGap(Map<String, dynamic> event) {
+    final recorded = DateTime.tryParse(event['timestamp']?.toString() ?? '');
+    final practised = DateTime.tryParse(event['practiceAt']?.toString() ?? '');
+    if (recorded == null || practised == null || practised.isAfter(recorded)) {
+      return null;
+    }
+    final minutes = recorded.difference(practised).inMinutes;
+    if (minutes < 1) return 'سُجّل فور بدء الممارسة';
+    if (minutes < 120) return 'سُجّل بعد بدء الممارسة بـ $minutes دقيقة';
+    final hours = minutes ~/ 60;
+    if (hours < 48) return 'سُجّل بعد بدء الممارسة بـ $hours ساعة';
+    return 'سُجّل بعد بدء الممارسة بـ ${hours ~/ 24} يوم';
   }
 
   /// Rule-based priorities from the user's actual data, without remote AI.

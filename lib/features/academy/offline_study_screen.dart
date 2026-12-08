@@ -83,7 +83,10 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
         bytes: bytes,
       );
       if (path != null) {
-        _message('حُفظت الحزمة دون ملاحظاتك الخاصة أو نتائج الاختبارات.');
+        final left = OfflineStudyPacks.excludedAttachments(
+            Set<String>.from(selected), attachments);
+        _message('حُفظت الحزمة دون ملاحظاتك الخاصة أو نتائج الاختبارات.'
+            '${left == 0 ? '' : ' لم يُضمَّن $left مرفق لأنه محجوب أو بلا ترخيص محدد أو للمعاينة فقط.'}');
       }
     } catch (e) {
       _message('لم تُصدَّر أي بيانات: ${describeError(e)}');
@@ -283,6 +286,20 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: 16),
+              HorizonPanel(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Text('يعمل دون اتصال', style: theme.textTheme.titleSmall),
+                    for (final line in OfflineStudyPacks.worksOffline)
+                      Text('✓ $line'),
+                    const SizedBox(height: 8),
+                    Text('يحتاج اتصالًا بالإنترنت',
+                        style: theme.textTheme.titleSmall),
+                    for (final line in OfflineStudyPacks.needsConnection)
+                      Text('⨯ $line'),
+                  ])),
               const SizedBox(height: 16),
               HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 HorizonInfoChip(

@@ -3742,7 +3742,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
             title: Text(event['title'].toString()),
             subtitle: Text(
                 '${event['detail']}\nوقت التسجيل: ${HomeHub.localTimestamp(event['timestamp'])}'
-                '${event['practiceAt'] == null ? ' • وقت الممارسة الفعلي غير موثق' : ' • وقت الممارسة: ${HomeHub.localTimestamp(event['practiceAt'])}'}'
+                '${event['practiceAt'] == null ? ' • وقت الممارسة الفعلي غير موثق' : ' • وقت الممارسة: ${HomeHub.localTimestamp(event['practiceAt'])} (${HomeHub.recordingGap(event) ?? ''})'}'
                 '${event['deviceLabel'] == null ? '' : '\n${event['deviceLabel']}'}',
                 maxLines: 4),
             isThreeLine: true,

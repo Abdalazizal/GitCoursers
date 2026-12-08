@@ -16,6 +16,34 @@ class OfflineStudyPacks {
   static const schema = 1;
   static const maxLessons = 24;
 
+  /// What this device can do without a connection and what needs one
+  /// (section_03_item_08). Shown as-is on the offline screen.
+  static const worksOffline = <String>[
+    'قراءة الدروس المنشورة المحفوظة على هذا الجهاز',
+    'مرفقات الدروس المحلية المرخّصة وغير المحجوبة',
+    'حزم الدراسة المستوردة (قراءة فقط)',
+    'التمارين والاختبارات المحلية وملاحظاتك',
+  ];
+  static const needsConnection = <String>[
+    'الفيديوهات والملفات المؤسسية المخزنة سحابيًا (لا تُنزّل تلقائيًا)',
+    'الاختبارات الرسمية للمؤسسة وتسليمها',
+    'المزامنة والنسخ الاحتياطي السحابي',
+    'التسجيل في البرامج وطلبات القبول',
+  ];
+
+  /// Live attachments of [lessonIds] that a pack leaves out because a
+  /// learner may not export them (blocked, no licence, or preview only).
+  static int excludedAttachments(
+          Set<String> lessonIds, List<Map<String, dynamic>> attachments) =>
+      attachments
+          .where((row) =>
+              lessonIds.contains(row['lessonId']) &&
+              row['archived'] != true &&
+              LessonAttachments.accessIssue(row,
+                      editor: false, action: LessonAttachments.download) !=
+                  null)
+          .length;
+
   /// The fields an attachment carries inside a pack.
   static const packAttachmentKeys = <String>{
     'id',
