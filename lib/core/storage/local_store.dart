@@ -4,7 +4,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'knowledge_account_scope.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:path_provider/path_provider.dart';
 import 'plan_storage.dart';
 import '../learning/duration_migration.dart';
 import 'duration_storage_upgrade.dart';
@@ -45,7 +47,7 @@ class LocalStore implements PlanStorage {
   /// Local changes only; not a cloud synchronization signal.
   final ValueNotifier<int> revision = ValueNotifier<int>(0);
   static Future<LocalStore> open() async {
-    await Hive.initFlutter();
+    await _initHive();
     final box = await Hive.openBox<String>('smart_horizons_v2');
     await BatchRecoveryJournal.recover(box);
     await DurationStorageUpgrade.run(box);
@@ -55,6 +57,29 @@ class LocalStore implements PlanStorage {
             ? null
             : FirebaseAuth.instance.currentUser?.uid);
   }
+
+  /// Where the boxes live. Phones and the web keep Hive's default place, so
+  /// existing data stays where it is. Desktop builds (new in V6.207 phase 7)
+  /// use the per-user application data folder instead of Documents: on Linux
+  /// Documents is found through the xdg-user-dir tool, which many systems
+  /// lack (the app then could not start), and on Windows it is often a
+  /// cloud-synced folder the user browses.
+  static Future<void> _initHive() async {
+    if (!kIsWeb && desktopStorage(defaultTargetPlatform)) {
+      WidgetsFlutterBinding.ensureInitialized();
+      final dir = await getApplicationSupportDirectory();
+      Hive.init(dir.path);
+      return;
+    }
+    await Hive.initFlutter();
+  }
+
+  /// Whether [platform] keeps its boxes in the application data folder.
+  @visibleForTesting
+  static bool desktopStorage(TargetPlatform platform) =>
+      platform == TargetPlatform.linux ||
+      platform == TargetPlatform.windows ||
+      platform == TargetPlatform.macOS;
 
   /// Test seam: wraps an already-open Hive box without Flutter path lookup.
   @visibleForTesting

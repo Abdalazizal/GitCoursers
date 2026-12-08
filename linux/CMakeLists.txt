@@ -39,9 +39,20 @@ endif()
 # Be cautious about adding new options here, as plugins use this function by
 # default. In most cases, you should add new options to specific targets instead
 # of modifying this function.
+include(CheckCXXCompilerFlag)
+check_cxx_compiler_flag(-Wdeprecated-literal-operator
+  HAVE_WDEPRECATED_LITERAL_OPERATOR)
+
 function(APPLY_STANDARD_SETTINGS TARGET)
   target_compile_features(${TARGET} PUBLIC cxx_std_14)
   target_compile_options(${TARGET} PRIVATE -Wall -Werror)
+  # flutter_secure_storage_linux bundles an older nlohmann/json header that
+  # newer clang flags as deprecated syntax. Only that third-party plugin is
+  # exempted from this one warning; every other warning stays an error.
+  if(HAVE_WDEPRECATED_LITERAL_OPERATOR AND
+     "${TARGET}" STREQUAL "flutter_secure_storage_linux_plugin")
+    target_compile_options(${TARGET} PRIVATE -Wno-deprecated-literal-operator)
+  endif()
   target_compile_options(${TARGET} PRIVATE "$<$<NOT:$<CONFIG:Debug>>:-O3>")
   target_compile_definitions(${TARGET} PRIVATE "$<$<NOT:$<CONFIG:Debug>>:NDEBUG>")
 endfunction()

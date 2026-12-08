@@ -10,6 +10,11 @@ set(BINARY_NAME "smart_horizons_academy")
 # versions of CMake.
 cmake_policy(VERSION 3.14...3.25)
 
+# The Firebase C++ SDK that firebase_core downloads still declares
+# cmake_minimum_required below 3.5, which CMake 4 refuses. This lets the
+# bundled SDK configure with the oldest policies CMake 4 still supports.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+
 # Define build configuration option.
 get_property(IS_MULTICONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
 if(IS_MULTICONFIG)

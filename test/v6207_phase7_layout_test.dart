@@ -7,6 +7,7 @@ import 'package:smart_horizons_academy/app/widgets/horizon_flow.dart';
 import 'package:smart_horizons_academy/app/widgets/horizon_info_chip.dart';
 import 'package:smart_horizons_academy/app/widgets/horizon_surfaces.dart';
 import 'package:smart_horizons_academy/core/security/academy_firebase.dart';
+import 'package:smart_horizons_academy/core/storage/local_store.dart';
 import 'package:smart_horizons_academy/features/auth/auth_gate.dart';
 
 /// Phase 7: the layout problems seen on phone screenshots.
@@ -101,6 +102,63 @@ void main() {
               IconButton(onPressed: () {}, icon: const Icon(Icons.add))),
           isFalse);
     });
+
+    testWidgets('moved actions join the page ⋮ menu instead of a second menu',
+        (tester) async {
+      await phone(tester);
+      final pressed = <String>[];
+      final chosen = <String>[];
+      await tester.pumpWidget(rtl(Scaffold(
+          appBar: AcademyAppBar(title: const Text('السجلات'), actions: [
+            ...sevenActions(pressed).take(5),
+            PopupMenuButton<String>(
+                tooltip: 'خيارات الصفحة',
+                onSelected: chosen.add,
+                itemBuilder: (_) => const [
+                      PopupMenuItem(value: 'csv', child: Text('تصدير CSV')),
+                    ]),
+          ]),
+          body: const SizedBox())));
+      // One menu button only, carrying the page menu's own tooltip.
+      expect(
+          find.byWidgetPredicate((w) => w is PopupMenuButton), findsOneWidget);
+      expect(find.byTooltip('المزيد'), findsNothing);
+
+      await tester.tap(find.byTooltip('خيارات الصفحة'));
+      await tester.pumpAndSettle();
+      expect(find.text('طباعة'), findsOneWidget, reason: 'a moved action');
+      expect(find.text('تصدير CSV'), findsOneWidget, reason: 'the page entry');
+      await tester.tap(find.text('تصدير CSV'));
+      await tester.pumpAndSettle();
+      expect(chosen, ['csv'], reason: 'the page handler gets its own value');
+
+      await tester.tap(find.byTooltip('خيارات الصفحة'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('طباعة'));
+      await tester.pumpAndSettle();
+      expect(pressed, ['طباعة']);
+      expect(chosen, ['csv'], reason: 'a moved action is not a page value');
+    });
+
+    testWidgets('a long title steps down to 15 before it is cut; short stays',
+        (tester) async {
+      await phone(tester);
+      const long = 'سجل إفادات إكمال الدورات والبرامج التدريبية في الأقسام';
+      await tester.pumpWidget(rtl(Scaffold(
+          appBar: AcademyAppBar(title: const Text(long), actions: const []),
+          body: const SizedBox())));
+      final cut = tester.widget<Text>(find.text(long));
+      expect(cut.style?.fontSize, 15);
+      expect(cut.maxLines, 1);
+      expect(cut.overflow, TextOverflow.ellipsis);
+
+      const short = 'المهام';
+      await tester.pumpWidget(rtl(Scaffold(
+          appBar: AcademyAppBar(title: const Text(short), actions: const []),
+          body: const SizedBox())));
+      expect(tester.widget<Text>(find.text(short)).style?.fontSize, isNull,
+          reason: 'a title that fits keeps the bar style untouched');
+    });
   });
 
   group('HorizonFlow', () {
@@ -193,6 +251,27 @@ void main() {
     expect(find.text('لا توجد بيانات للرسم بعد'), findsOneWidget);
     expect(find.text('لا توجد سجلات بعد'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  test('desktop data lives in the app data folder; phones keep their place',
+      () {
+    // Linux finds Documents through xdg-user-dir, absent on many systems:
+    // the Linux build could not start there. Phones and the web keep
+    // Hive's default folder, so data already on a device stays reachable.
+    for (final p in [
+      TargetPlatform.linux,
+      TargetPlatform.windows,
+      TargetPlatform.macOS
+    ]) {
+      expect(LocalStore.desktopStorage(p), isTrue, reason: '$p');
+    }
+    for (final p in [
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+      TargetPlatform.fuchsia
+    ]) {
+      expect(LocalStore.desktopStorage(p), isFalse, reason: '$p');
+    }
   });
 
   group('sign in without a working accounts service', () {
