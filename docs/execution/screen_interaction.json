@@ -290,7 +290,7 @@
   "errors": []
  },
  "CurriculumStudioScreen": {
-  "presses": 10,
+  "presses": 7,
   "status": "ok",
   "errors": []
  },
@@ -340,7 +340,7 @@
   "errors": []
  },
  "LearningHallScreen": {
-  "presses": 7,
+  "presses": 8,
   "status": "ok",
   "errors": []
  },
@@ -715,7 +715,7 @@
   "errors": []
  },
  "EnterpriseWorkbenchScreen": {
-  "presses": 10,
+  "presses": 7,
   "status": "ok",
   "errors": []
  },
@@ -725,7 +725,7 @@
   "errors": []
  },
  "CatalogManagerScreen": {
-  "presses": 5,
+  "presses": 8,
   "status": "ok",
   "errors": []
  },
@@ -870,7 +870,7 @@
   "errors": []
  },
  "LibraryStudioScreen": {
-  "presses": 10,
+  "presses": 7,
   "status": "ok",
   "errors": []
  },
@@ -885,7 +885,7 @@
   "errors": []
  },
  "ProjectTrackerScreen": {
-  "presses": 8,
+  "presses": 7,
   "status": "ok",
   "errors": []
  },
@@ -945,12 +945,12 @@
   "errors": []
  },
  "StudyPlannerScreen": {
-  "presses": 10,
+  "presses": 9,
   "status": "ok",
   "errors": []
  },
  "StudyWorkspace": {
-  "presses": 8,
+  "presses": 6,
   "status": "ok",
   "errors": []
  },

@@ -1,8 +1,8 @@
 {
  "summary": {
-  "head": "8b3a3ff",
-  "dart_lib_files": 889,
-  "dart_test_files": 686,
+  "head": "9e8ad31",
+  "dart_lib_files": 895,
+  "dart_test_files": 689,
   "screens": 204,
   "screens_tested": 195,
   "screens_unreachable": [],
@@ -34,7 +34,7 @@
   {
    "name": "AppearanceScreen",
    "file": "lib/app/appearance.dart",
-   "lines": 2496,
+   "lines": 2500,
    "cloud": false,
    "local": true,
    "callers": [
@@ -63,7 +63,7 @@
   {
    "name": "PerformanceDiagnosticsScreen",
    "file": "lib/app/widgets/performance_diagnostics_screen.dart",
-   "lines": 235,
+   "lines": 239,
    "cloud": false,
    "local": false,
    "callers": [
@@ -77,7 +77,7 @@
   {
    "name": "AcademyAttendanceInsightsScreen",
    "file": "lib/features/academy/academy_attendance_insights_screen.dart",
-   "lines": 332,
+   "lines": 339,
    "cloud": true,
    "local": false,
    "callers": [
@@ -91,7 +91,7 @@
   {
    "name": "AcademyAttendanceScreen",
    "file": "lib/features/academy/academy_attendance_screen.dart",
-   "lines": 492,
+   "lines": 498,
    "cloud": true,
    "local": false,
    "callers": [
@@ -106,7 +106,7 @@
   {
    "name": "AcademyCalendarConnectScreen",
    "file": "lib/features/academy/academy_calendar_connect_screen.dart",
-   "lines": 675,
+   "lines": 685,
    "cloud": true,
    "local": false,
    "callers": [
@@ -120,7 +120,7 @@
   {
    "name": "AcademyCloudGovernanceScreen",
    "file": "lib/features/academy/academy_cloud_governance_screen.dart",
-   "lines": 1313,
+   "lines": 1324,
    "cloud": true,
    "local": false,
    "callers": [
@@ -134,7 +134,7 @@
   {
    "name": "AcademyCohortCompletionReportScreen",
    "file": "lib/features/academy/academy_cohort_completion_report_screen.dart",
-   "lines": 196,
+   "lines": 201,
    "cloud": true,
    "local": false,
    "callers": [
@@ -148,7 +148,7 @@
   {
    "name": "AcademyCompetenciesScreen",
    "file": "lib/features/academy/academy_competencies_screen.dart",
-   "lines": 1173,
+   "lines": 1200,
    "cloud": true,
    "local": false,
    "callers": [
@@ -162,7 +162,7 @@
   {
    "name": "AcademyCompetencyAssessmentScreen",
    "file": "lib/features/academy/academy_competency_assessment_screen.dart",
-   "lines": 797,
+   "lines": 818,
    "cloud": true,
    "local": false,
    "callers": [
@@ -176,7 +176,7 @@
   {
    "name": "AcademyCompetencyCohortRateScreen",
    "file": "lib/features/academy/academy_competency_cohort_rate_screen.dart",
-   "lines": 478,
+   "lines": 496,
    "cloud": true,
    "local": false,
    "callers": [
@@ -190,7 +190,7 @@
   {
    "name": "AcademyCompetencyEvidenceScreen",
    "file": "lib/features/academy/academy_competency_evidence_screen.dart",
-   "lines": 887,
+   "lines": 909,
    "cloud": true,
    "local": false,
    "callers": [
@@ -204,7 +204,7 @@
   {
    "name": "AcademyCompetencyHistoryScreen",
    "file": "lib/features/academy/academy_competency_history_screen.dart",
-   "lines": 358,
+   "lines": 368,
    "cloud": true,
    "local": false,
    "callers": [
@@ -218,7 +218,7 @@
   {
    "name": "AcademyCompletionCertificateScreen",
    "file": "lib/features/academy/academy_completion_certificate_screen.dart",
-   "lines": 800,
+   "lines": 801,
    "cloud": true,
    "local": false,
    "callers": [
@@ -235,7 +235,7 @@
   {
    "name": "AcademyCompletionReviewQueueScreen",
    "file": "lib/features/academy/academy_completion_review_queue_screen.dart",
-   "lines": 202,
+   "lines": 207,
    "cloud": true,
    "local": false,
    "callers": [
@@ -249,7 +249,7 @@
   {
    "name": "AcademyCourseDirectoryScreen",
    "file": "lib/features/academy/academy_course_directory_screen.dart",
-   "lines": 391,
+   "lines": 398,
    "cloud": true,
    "local": false,
    "callers": [
@@ -262,7 +262,7 @@
   {
    "name": "AcademyCourseProgressScreen",
    "file": "lib/features/academy/academy_course_progress_screen.dart",
-   "lines": 784,
+   "lines": 792,
    "cloud": true,
    "local": false,
    "callers": [
@@ -277,7 +277,7 @@
   {
    "name": "AcademyCriterionInsightsScreen",
    "file": "lib/features/academy/academy_criterion_insights_screen.dart",
-   "lines": 717,
+   "lines": 743,
    "cloud": true,
    "local": false,
    "callers": [
@@ -291,7 +291,7 @@
   {
    "name": "AcademyCrossCourseRecommendationScreen",
    "file": "lib/features/academy/academy_cross_course_recommendation_screen.dart",
-   "lines": 284,
+   "lines": 289,
    "cloud": true,
    "local": false,
    "callers": [
@@ -305,7 +305,7 @@
   {
    "name": "AcademyDailyScheduleScreen",
    "file": "lib/features/academy/academy_daily_schedule_screen.dart",
-   "lines": 1936,
+   "lines": 1959,
    "cloud": true,
    "local": false,
    "callers": [
@@ -319,7 +319,7 @@
   {
    "name": "AcademyDepartmentEnterpriseScreen",
    "file": "lib/features/academy/academy_department_enterprise_screen.dart",
-   "lines": 1743,
+   "lines": 1751,
    "cloud": true,
    "local": false,
    "callers": [
@@ -333,7 +333,7 @@
   {
    "name": "AcademyDepartmentOperationsScreen",
    "file": "lib/features/academy/academy_department_operations_screen.dart",
-   "lines": 803,
+   "lines": 813,
    "cloud": false,
    "local": true,
    "callers": [
@@ -347,7 +347,7 @@
   {
    "name": "AcademyDepartmentsScreen",
    "file": "lib/features/academy/academy_departments_screen.dart",
-   "lines": 951,
+   "lines": 957,
    "cloud": false,
    "local": true,
    "callers": [
@@ -361,7 +361,7 @@
   {
    "name": "AcademyImportedCorrectionsScreen",
    "file": "lib/features/academy/academy_imported_corrections_screen.dart",
-   "lines": 381,
+   "lines": 385,
    "cloud": false,
    "local": false,
    "callers": [
@@ -374,7 +374,7 @@
   {
    "name": "AcademyLearningActivityScreen",
    "file": "lib/features/academy/academy_learning_activity_screen.dart",
-   "lines": 465,
+   "lines": 475,
    "cloud": true,
    "local": false,
    "callers": [
@@ -389,7 +389,7 @@
   {
    "name": "AcademyLearningCompletionScreen",
    "file": "lib/features/academy/academy_learning_completion_screen.dart",
-   "lines": 638,
+   "lines": 648,
    "cloud": true,
    "local": false,
    "callers": [
@@ -405,7 +405,7 @@
   {
    "name": "AcademyLearningDeliverySettingsScreen",
    "file": "lib/features/academy/academy_learning_delivery_settings_screen.dart",
-   "lines": 206,
+   "lines": 209,
    "cloud": true,
    "local": false,
    "callers": [
@@ -418,7 +418,7 @@
   {
    "name": "AcademyLearningDirectoryScreen",
    "file": "lib/features/academy/academy_learning_directory_screen.dart",
-   "lines": 176,
+   "lines": 177,
    "cloud": true,
    "local": false,
    "callers": [
@@ -432,7 +432,7 @@
   {
    "name": "AcademyLearningHallAssetsScreen",
    "file": "lib/features/academy/academy_learning_hall_assets_screen.dart",
-   "lines": 253,
+   "lines": 260,
    "cloud": true,
    "local": true,
    "callers": [
@@ -446,7 +446,7 @@
   {
    "name": "AcademyLearningHallJournalScreen",
    "file": "lib/features/academy/academy_learning_hall_journal_screen.dart",
-   "lines": 447,
+   "lines": 456,
    "cloud": true,
    "local": false,
    "callers": [
@@ -460,7 +460,7 @@
   {
    "name": "AcademyLearningInboxScreen",
    "file": "lib/features/academy/academy_learning_inbox_screen.dart",
-   "lines": 300,
+   "lines": 306,
    "cloud": true,
    "local": false,
    "callers": [
@@ -474,7 +474,7 @@
   {
    "name": "AcademyLessonAssetsScreen",
    "file": "lib/features/academy/academy_lesson_assets_screen.dart",
-   "lines": 531,
+   "lines": 538,
    "cloud": true,
    "local": false,
    "callers": [
@@ -490,7 +490,7 @@
   {
    "name": "AcademyLessonDirectoryScreen",
    "file": "lib/features/academy/academy_lesson_directory_screen.dart",
-   "lines": 378,
+   "lines": 384,
    "cloud": true,
    "local": false,
    "callers": [
@@ -504,7 +504,7 @@
   {
    "name": "AcademyLessonStudioScreen",
    "file": "lib/features/academy/academy_lesson_studio_screen.dart",
-   "lines": 1951,
+   "lines": 1992,
    "cloud": true,
    "local": false,
    "callers": [
@@ -518,7 +518,7 @@
   {
    "name": "AcademyLessonEditorScreen",
    "file": "lib/features/academy/academy_lesson_studio_screen.dart",
-   "lines": 1951,
+   "lines": 1992,
    "cloud": true,
    "local": false,
    "callers": [
@@ -531,7 +531,7 @@
   {
    "name": "AcademyOfficialResultsScreen",
    "file": "lib/features/academy/academy_official_results_screen.dart",
-   "lines": 628,
+   "lines": 633,
    "cloud": false,
    "local": false,
    "callers": [
@@ -544,7 +544,7 @@
   {
    "name": "AcademyParticipationWalletScreen",
    "file": "lib/features/academy/academy_participation_wallet_screen.dart",
-   "lines": 305,
+   "lines": 307,
    "cloud": true,
    "local": false,
    "callers": [
@@ -559,7 +559,7 @@
   {
    "name": "AcademyPracticeQuizzesScreen",
    "file": "lib/features/academy/academy_practice_quizzes_screen.dart",
-   "lines": 787,
+   "lines": 796,
    "cloud": true,
    "local": false,
    "callers": [
@@ -575,7 +575,7 @@
   {
    "name": "AcademyPrerequisitesScreen",
    "file": "lib/features/academy/academy_prerequisites_screen.dart",
-   "lines": 2363,
+   "lines": 2388,
    "cloud": true,
    "local": false,
    "callers": [
@@ -590,7 +590,7 @@
   {
    "name": "AcademyProgramAdmissionsScreen",
    "file": "lib/features/academy/academy_program_admissions_screen.dart",
-   "lines": 1994,
+   "lines": 2012,
    "cloud": true,
    "local": false,
    "callers": [
@@ -606,7 +606,7 @@
   {
    "name": "AcademyProgramWeekScreen",
    "file": "lib/features/academy/academy_program_week_screen.dart",
-   "lines": 401,
+   "lines": 404,
    "cloud": false,
    "local": false,
    "callers": [
@@ -620,7 +620,7 @@
   {
    "name": "AcademyRecognitionScreen",
    "file": "lib/features/academy/academy_recognition_screen.dart",
-   "lines": 315,
+   "lines": 317,
    "cloud": true,
    "local": false,
    "callers": [
@@ -634,7 +634,7 @@
   {
    "name": "AcademyRecommendationArchiveScreen",
    "file": "lib/features/academy/academy_recommendation_archive_screen.dart",
-   "lines": 187,
+   "lines": 190,
    "cloud": false,
    "local": false,
    "callers": [
@@ -648,7 +648,7 @@
   {
    "name": "AcademyRecommendationAutomationScreen",
    "file": "lib/features/academy/academy_recommendation_automation_screen.dart",
-   "lines": 75,
+   "lines": 76,
    "cloud": false,
    "local": false,
    "callers": [
@@ -662,7 +662,7 @@
   {
    "name": "AcademyRecommendationWalkScreen",
    "file": "lib/features/academy/academy_recommendation_walk_screen.dart",
-   "lines": 212,
+   "lines": 213,
    "cloud": true,
    "local": false,
    "callers": [
@@ -676,7 +676,7 @@
   {
    "name": "AcademySavedRecommendationsScreen",
    "file": "lib/features/academy/academy_saved_recommendations_screen.dart",
-   "lines": 141,
+   "lines": 142,
    "cloud": false,
    "local": false,
    "callers": [
@@ -690,7 +690,7 @@
   {
    "name": "AcademyTrainingAssignmentsScreen",
    "file": "lib/features/academy/academy_training_assignments_screen.dart",
-   "lines": 664,
+   "lines": 674,
    "cloud": true,
    "local": false,
    "callers": [
@@ -706,7 +706,7 @@
   {
    "name": "AcademyUnitAvailabilityScreen",
    "file": "lib/features/academy/academy_unit_availability_screen.dart",
-   "lines": 428,
+   "lines": 438,
    "cloud": true,
    "local": false,
    "callers": [
@@ -719,7 +719,7 @@
   {
    "name": "AcademyUnitCohortRateScreen",
    "file": "lib/features/academy/academy_unit_cohort_rate_screen.dart",
-   "lines": 338,
+   "lines": 342,
    "cloud": true,
    "local": false,
    "callers": [
@@ -733,7 +733,7 @@
   {
    "name": "AcademyUnitLessonTransfersScreen",
    "file": "lib/features/academy/academy_unit_lesson_transfers_screen.dart",
-   "lines": 415,
+   "lines": 428,
    "cloud": true,
    "local": false,
    "callers": [
@@ -747,7 +747,7 @@
   {
    "name": "AcademyUnitProofScreen",
    "file": "lib/features/academy/academy_unit_proof_screen.dart",
-   "lines": 314,
+   "lines": 325,
    "cloud": true,
    "local": false,
    "callers": [
@@ -761,7 +761,7 @@
   {
    "name": "AcademyUnitReportScreen",
    "file": "lib/features/academy/academy_unit_report_screen.dart",
-   "lines": 578,
+   "lines": 586,
    "cloud": true,
    "local": false,
    "callers": [
@@ -774,7 +774,7 @@
   {
    "name": "AcademyUnitsManagementScreen",
    "file": "lib/features/academy/academy_units_management_screen.dart",
-   "lines": 784,
+   "lines": 796,
    "cloud": true,
    "local": false,
    "callers": [
@@ -788,7 +788,7 @@
   {
    "name": "AcademyWeekControlScreen",
    "file": "lib/features/academy/academy_week_control_screen.dart",
-   "lines": 1049,
+   "lines": 1064,
    "cloud": true,
    "local": false,
    "callers": [
@@ -802,7 +802,7 @@
   {
    "name": "AssistantHubScreen",
    "file": "lib/features/academy/assistant/assistant_hub_screen.dart",
-   "lines": 156,
+   "lines": 157,
    "cloud": false,
    "local": true,
    "callers": [
@@ -816,7 +816,7 @@
   {
    "name": "AudioLessonScreen",
    "file": "lib/features/academy/audio_lesson_screen.dart",
-   "lines": 364,
+   "lines": 367,
    "cloud": false,
    "local": true,
    "callers": [
@@ -831,7 +831,7 @@
   {
    "name": "CurriculumImportCenterScreen",
    "file": "lib/features/academy/curriculum_import_center_screen.dart",
-   "lines": 1183,
+   "lines": 1194,
    "cloud": true,
    "local": true,
    "callers": [
@@ -845,7 +845,7 @@
   {
    "name": "CurriculumLearningPathScreen",
    "file": "lib/features/academy/curriculum_learning_path_screen.dart",
-   "lines": 264,
+   "lines": 269,
    "cloud": false,
    "local": true,
    "callers": [
@@ -859,7 +859,7 @@
   {
    "name": "CurriculumQualityScreen",
    "file": "lib/features/academy/curriculum_quality_screen.dart",
-   "lines": 261,
+   "lines": 272,
    "cloud": false,
    "local": true,
    "callers": [
@@ -873,7 +873,7 @@
   {
    "name": "CurriculumStudioScreen",
    "file": "lib/features/academy/curriculum_studio_screen.dart",
-   "lines": 3781,
+   "lines": 3808,
    "cloud": false,
    "local": true,
    "callers": [
@@ -887,7 +887,7 @@
   {
    "name": "CurriculumWorkspaceSyncScreen",
    "file": "lib/features/academy/curriculum_workspace_sync_screen.dart",
-   "lines": 381,
+   "lines": 389,
    "cloud": false,
    "local": true,
    "callers": [
@@ -900,7 +900,7 @@
   {
    "name": "DomainOperationsScreen",
    "file": "lib/features/academy/domain_operations_screen.dart",
-   "lines": 654,
+   "lines": 670,
    "cloud": false,
    "local": true,
    "callers": [
@@ -914,7 +914,7 @@
   {
    "name": "LearningHallAssistantScreen",
    "file": "lib/features/academy/learning_hall_assistant_screen.dart",
-   "lines": 324,
+   "lines": 326,
    "cloud": true,
    "local": false,
    "callers": [
@@ -928,7 +928,7 @@
   {
    "name": "LearningHallCommunityScreen",
    "file": "lib/features/academy/learning_hall_community_screen.dart",
-   "lines": 666,
+   "lines": 675,
    "cloud": true,
    "local": false,
    "callers": [
@@ -943,7 +943,7 @@
   {
    "name": "LearningHallControlCenterScreen",
    "file": "lib/features/academy/learning_hall_control_center_screen.dart",
-   "lines": 466,
+   "lines": 476,
    "cloud": true,
    "local": false,
    "callers": [
@@ -956,7 +956,7 @@
   {
    "name": "LearningHallInsightsScreen",
    "file": "lib/features/academy/learning_hall_insights_screen.dart",
-   "lines": 274,
+   "lines": 279,
    "cloud": true,
    "local": false,
    "callers": [
@@ -969,7 +969,7 @@
   {
    "name": "LearningHallPdfReaderScreen",
    "file": "lib/features/academy/learning_hall_pdf_reader_screen.dart",
-   "lines": 328,
+   "lines": 345,
    "cloud": false,
    "local": true,
    "callers": [
@@ -983,7 +983,7 @@
   {
    "name": "LearningHallPrivacyScreen",
    "file": "lib/features/academy/learning_hall_privacy_screen.dart",
-   "lines": 223,
+   "lines": 229,
    "cloud": false,
    "local": true,
    "callers": [
@@ -996,7 +996,7 @@
   {
    "name": "LearningHallRetentionScreen",
    "file": "lib/features/academy/learning_hall_retention_screen.dart",
-   "lines": 215,
+   "lines": 218,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1010,7 +1010,7 @@
   {
    "name": "LearningHallScreen",
    "file": "lib/features/academy/learning_hall_screen.dart",
-   "lines": 464,
+   "lines": 469,
    "cloud": true,
    "local": true,
    "callers": [
@@ -1023,7 +1023,7 @@
   {
    "name": "LearningHallStudentRightsScreen",
    "file": "lib/features/academy/learning_hall_student_rights_screen.dart",
-   "lines": 121,
+   "lines": 126,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1037,7 +1037,7 @@
   {
    "name": "LearningHallStudyGuideScreen",
    "file": "lib/features/academy/learning_hall_study_guide_screen.dart",
-   "lines": 211,
+   "lines": 218,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1050,7 +1050,7 @@
   {
    "name": "LessonAttachmentsScreen",
    "file": "lib/features/academy/lesson_attachments_screen.dart",
-   "lines": 299,
+   "lines": 303,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1064,7 +1064,7 @@
   {
    "name": "LessonPresentationScreen",
    "file": "lib/features/academy/lesson_presentation_screen.dart",
-   "lines": 279,
+   "lines": 283,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1078,7 +1078,7 @@
   {
    "name": "LessonReadingScreen",
    "file": "lib/features/academy/lesson_reading_screen.dart",
-   "lines": 718,
+   "lines": 724,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1099,7 +1099,7 @@
   {
    "name": "MediaViewingHistoryScreen",
    "file": "lib/features/academy/media_viewing_history_screen.dart",
-   "lines": 350,
+   "lines": 356,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1113,7 +1113,7 @@
   {
    "name": "OfflineStudyScreen",
    "file": "lib/features/academy/offline_study_screen.dart",
-   "lines": 562,
+   "lines": 569,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1127,7 +1127,7 @@
   {
    "name": "DelegatedPolicyBackupScreen",
    "file": "lib/features/administration/delegated_policy_backup_screen.dart",
-   "lines": 125,
+   "lines": 126,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1140,7 +1140,7 @@
   {
    "name": "DelegatedPolicyRestoreScreen",
    "file": "lib/features/administration/delegated_policy_restore_screen.dart",
-   "lines": 143,
+   "lines": 144,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1153,7 +1153,7 @@
   {
    "name": "FoundationAdminScreen",
    "file": "lib/features/administration/foundation_admin_screen.dart",
-   "lines": 584,
+   "lines": 586,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1166,7 +1166,7 @@
   {
    "name": "FoundationAssistantControlScreen",
    "file": "lib/features/administration/foundation_assistant_control_screen.dart",
-   "lines": 272,
+   "lines": 273,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1180,7 +1180,7 @@
   {
    "name": "FoundationAssistantRetentionScreen",
    "file": "lib/features/administration/foundation_assistant_retention_screen.dart",
-   "lines": 213,
+   "lines": 214,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1193,7 +1193,7 @@
   {
    "name": "FoundationAwardApprovalScreen",
    "file": "lib/features/administration/foundation_award_approval_screen.dart",
-   "lines": 234,
+   "lines": 235,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1207,7 +1207,7 @@
   {
    "name": "FoundationBackfillCleanupScreen",
    "file": "lib/features/administration/foundation_backfill_cleanup_screen.dart",
-   "lines": 108,
+   "lines": 109,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1220,7 +1220,7 @@
   {
    "name": "FoundationBackfillPlanScreen",
    "file": "lib/features/administration/foundation_backfill_plan_screen.dart",
-   "lines": 217,
+   "lines": 218,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1233,7 +1233,7 @@
   {
    "name": "FoundationBackupGrantDirectoryScreen",
    "file": "lib/features/administration/foundation_backup_grant_directory_screen.dart",
-   "lines": 171,
+   "lines": 173,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1247,7 +1247,7 @@
   {
    "name": "FoundationBackupGrantHistoryScreen",
    "file": "lib/features/administration/foundation_backup_grant_history_screen.dart",
-   "lines": 116,
+   "lines": 118,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1262,7 +1262,7 @@
   {
    "name": "FoundationBackupWriteGrantScreen",
    "file": "lib/features/administration/foundation_backup_write_grant_screen.dart",
-   "lines": 208,
+   "lines": 210,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1275,7 +1275,7 @@
   {
    "name": "FoundationBundleAuditScreen",
    "file": "lib/features/administration/foundation_bundle_audit_screen.dart",
-   "lines": 238,
+   "lines": 241,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1289,7 +1289,7 @@
   {
    "name": "FoundationBundleCycleScreen",
    "file": "lib/features/administration/foundation_bundle_cycle_screen.dart",
-   "lines": 323,
+   "lines": 325,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1303,7 +1303,7 @@
   {
    "name": "FoundationBundleMigrationScreen",
    "file": "lib/features/administration/foundation_bundle_migration_screen.dart",
-   "lines": 213,
+   "lines": 214,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1317,7 +1317,7 @@
   {
    "name": "FoundationBundleRehearsalScreen",
    "file": "lib/features/administration/foundation_bundle_rehearsal_screen.dart",
-   "lines": 164,
+   "lines": 165,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1330,7 +1330,7 @@
   {
    "name": "FoundationBundleRetentionScreen",
    "file": "lib/features/administration/foundation_bundle_retention_screen.dart",
-   "lines": 217,
+   "lines": 219,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1344,7 +1344,7 @@
   {
    "name": "FoundationCalendarDeliveryMonitorScreen",
    "file": "lib/features/administration/foundation_calendar_delivery_monitor_screen.dart",
-   "lines": 194,
+   "lines": 196,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1357,7 +1357,7 @@
   {
    "name": "FoundationCalendarPushPolicyScreen",
    "file": "lib/features/administration/foundation_calendar_push_policy_screen.dart",
-   "lines": 116,
+   "lines": 119,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1370,7 +1370,7 @@
   {
    "name": "FoundationCertificateEmergencyScreen",
    "file": "lib/features/administration/foundation_certificate_emergency_screen.dart",
-   "lines": 114,
+   "lines": 117,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1383,7 +1383,7 @@
   {
    "name": "FoundationCertificateKeyRingScreen",
    "file": "lib/features/administration/foundation_certificate_key_ring_screen.dart",
-   "lines": 232,
+   "lines": 234,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1396,7 +1396,7 @@
   {
    "name": "FoundationEnterpriseCycleScreen",
    "file": "lib/features/administration/foundation_enterprise_cycle_screen.dart",
-   "lines": 326,
+   "lines": 328,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1410,7 +1410,7 @@
   {
    "name": "FoundationEnterpriseReportScreen",
    "file": "lib/features/administration/foundation_enterprise_report_screen.dart",
-   "lines": 246,
+   "lines": 247,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1425,7 +1425,7 @@
   {
    "name": "FoundationIdentityScreen",
    "file": "lib/features/administration/foundation_identity_screen.dart",
-   "lines": 194,
+   "lines": 196,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1438,7 +1438,7 @@
   {
    "name": "FoundationIncidentInboxScreen",
    "file": "lib/features/administration/foundation_incident_inbox_screen.dart",
-   "lines": 306,
+   "lines": 308,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1451,7 +1451,7 @@
   {
    "name": "FoundationIncidentsScreen",
    "file": "lib/features/administration/foundation_incidents_screen.dart",
-   "lines": 1281,
+   "lines": 1288,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1464,7 +1464,7 @@
   {
    "name": "_IncidentHistoryScreen",
    "file": "lib/features/administration/foundation_incidents_screen.dart",
-   "lines": 1281,
+   "lines": 1288,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1477,7 +1477,7 @@
   {
    "name": "FoundationInstitutionParticipationScreen",
    "file": "lib/features/administration/foundation_institution_participation_screen.dart",
-   "lines": 223,
+   "lines": 225,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1490,7 +1490,7 @@
   {
    "name": "FoundationInstitutionPolicyBackupScreen",
    "file": "lib/features/administration/foundation_institution_policy_backup_screen.dart",
-   "lines": 304,
+   "lines": 306,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1503,7 +1503,7 @@
   {
    "name": "FoundationInstitutionReadinessScreen",
    "file": "lib/features/administration/foundation_institution_readiness_screen.dart",
-   "lines": 143,
+   "lines": 144,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1517,7 +1517,7 @@
   {
    "name": "FoundationLearningDeliveryScreen",
    "file": "lib/features/administration/foundation_learning_delivery_screen.dart",
-   "lines": 208,
+   "lines": 210,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1530,7 +1530,7 @@
   {
    "name": "FoundationMySecurityScreen",
    "file": "lib/features/administration/foundation_my_security_screen.dart",
-   "lines": 440,
+   "lines": 441,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1546,7 +1546,7 @@
   {
    "name": "FoundationOperationsConsole",
    "file": "lib/features/administration/foundation_operations_console.dart",
-   "lines": 1156,
+   "lines": 1158,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1559,7 +1559,7 @@
   {
    "name": "FoundationOperationsHealthScreen",
    "file": "lib/features/administration/foundation_operations_health_screen.dart",
-   "lines": 126,
+   "lines": 128,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1574,7 +1574,7 @@
   {
    "name": "FoundationPolicyHistoryArchiveScreen",
    "file": "lib/features/administration/foundation_policy_history_archive_screen.dart",
-   "lines": 185,
+   "lines": 186,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1587,7 +1587,7 @@
   {
    "name": "FoundationPolicyRestoreDelegationScreen",
    "file": "lib/features/administration/foundation_policy_restore_delegation_screen.dart",
-   "lines": 268,
+   "lines": 271,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1601,7 +1601,7 @@
   {
    "name": "FoundationPolicyRestoreDirectoryScreen",
    "file": "lib/features/administration/foundation_policy_restore_directory_screen.dart",
-   "lines": 178,
+   "lines": 180,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1615,7 +1615,7 @@
   {
    "name": "FoundationPolicyRestoreHistoryScreen",
    "file": "lib/features/administration/foundation_policy_restore_history_screen.dart",
-   "lines": 197,
+   "lines": 199,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1631,7 +1631,7 @@
   {
    "name": "FoundationRecognitionCatalogScreen",
    "file": "lib/features/administration/foundation_recognition_catalog_screen.dart",
-   "lines": 690,
+   "lines": 691,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1644,7 +1644,7 @@
   {
    "name": "FoundationRecognitionSecurityScreen",
    "file": "lib/features/administration/foundation_recognition_security_screen.dart",
-   "lines": 482,
+   "lines": 483,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1657,7 +1657,7 @@
   {
    "name": "FoundationRecommendationControlScreen",
    "file": "lib/features/administration/foundation_recommendation_control_screen.dart",
-   "lines": 172,
+   "lines": 174,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1670,7 +1670,7 @@
   {
    "name": "FoundationRecommendationHistoryScreen",
    "file": "lib/features/administration/foundation_recommendation_history_screen.dart",
-   "lines": 189,
+   "lines": 191,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1684,7 +1684,7 @@
   {
    "name": "FoundationRecoveryBundleScreen",
    "file": "lib/features/administration/foundation_recovery_bundle_screen.dart",
-   "lines": 222,
+   "lines": 225,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1697,7 +1697,7 @@
   {
    "name": "FoundationRecoveryCycleScreen",
    "file": "lib/features/administration/foundation_recovery_cycle_screen.dart",
-   "lines": 288,
+   "lines": 290,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1710,7 +1710,7 @@
   {
    "name": "FoundationRecoveryInventoryScreen",
    "file": "lib/features/administration/foundation_recovery_inventory_screen.dart",
-   "lines": 131,
+   "lines": 132,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1723,7 +1723,7 @@
   {
    "name": "FoundationRecoveryOperationsScreen",
    "file": "lib/features/administration/foundation_recovery_operations_screen.dart",
-   "lines": 515,
+   "lines": 516,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1736,7 +1736,7 @@
   {
    "name": "FoundationRecoveryReplicaScreen",
    "file": "lib/features/administration/foundation_recovery_replica_screen.dart",
-   "lines": 169,
+   "lines": 170,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1749,7 +1749,7 @@
   {
    "name": "FoundationReportAlertsScreen",
    "file": "lib/features/administration/foundation_report_alerts_screen.dart",
-   "lines": 153,
+   "lines": 154,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1763,7 +1763,7 @@
   {
    "name": "FoundationReportArchiveScreen",
    "file": "lib/features/administration/foundation_report_archive_screen.dart",
-   "lines": 291,
+   "lines": 294,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1777,7 +1777,7 @@
   {
    "name": "FoundationReportDelegationDirectoryScreen",
    "file": "lib/features/administration/foundation_report_delegation_directory_screen.dart",
-   "lines": 137,
+   "lines": 138,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1791,7 +1791,7 @@
   {
    "name": "FoundationReportDelegationHistoryScreen",
    "file": "lib/features/administration/foundation_report_delegation_history_screen.dart",
-   "lines": 123,
+   "lines": 124,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1805,7 +1805,7 @@
   {
    "name": "FoundationReportDelegationScreen",
    "file": "lib/features/administration/foundation_report_delegation_screen.dart",
-   "lines": 297,
+   "lines": 299,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1818,7 +1818,7 @@
   {
    "name": "FoundationReportPolicyHistoryScreen",
    "file": "lib/features/administration/foundation_report_policy_history_screen.dart",
-   "lines": 153,
+   "lines": 154,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1832,7 +1832,7 @@
   {
    "name": "FoundationReportScheduleScreen",
    "file": "lib/features/administration/foundation_report_schedule_screen.dart",
-   "lines": 303,
+   "lines": 307,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1845,7 +1845,7 @@
   {
    "name": "FoundationReportTrashScreen",
    "file": "lib/features/administration/foundation_report_trash_screen.dart",
-   "lines": 195,
+   "lines": 196,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1860,7 +1860,7 @@
   {
    "name": "FoundationWalletAuditJobScreen",
    "file": "lib/features/administration/foundation_wallet_audit_job_screen.dart",
-   "lines": 481,
+   "lines": 482,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1873,7 +1873,7 @@
   {
    "name": "FoundationWalletBackfillScreen",
    "file": "lib/features/administration/foundation_wallet_backfill_screen.dart",
-   "lines": 404,
+   "lines": 407,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1886,7 +1886,7 @@
   {
    "name": "FoundationWalletReconciliationScreen",
    "file": "lib/features/administration/foundation_wallet_reconciliation_screen.dart",
-   "lines": 221,
+   "lines": 222,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1899,7 +1899,7 @@
   {
    "name": "AcademyExamDeskScreen",
    "file": "lib/features/assessments/academy_exam_desk_screen.dart",
-   "lines": 1103,
+   "lines": 1109,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1916,7 +1916,7 @@
   {
    "name": "AcademyExamStudioScreen",
    "file": "lib/features/assessments/academy_exam_studio_screen.dart",
-   "lines": 893,
+   "lines": 896,
    "cloud": false,
    "local": false,
    "callers": [
@@ -1930,7 +1930,7 @@
   {
    "name": "ExamQuestionBankScreen",
    "file": "lib/features/assessments/exam_question_bank_screen.dart",
-   "lines": 707,
+   "lines": 709,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1943,7 +1943,7 @@
   {
    "name": "ObjectiveQuizScreen",
    "file": "lib/features/assessments/objective_quiz_screen.dart",
-   "lines": 872,
+   "lines": 882,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1960,7 +1960,7 @@
   {
    "name": "SignInScreen",
    "file": "lib/features/auth/auth_gate.dart",
-   "lines": 515,
+   "lines": 620,
    "cloud": true,
    "local": true,
    "callers": [
@@ -1974,7 +1974,7 @@
   {
    "name": "AcademicCalendarScreen",
    "file": "lib/features/calendar/academic_calendar_screen.dart",
-   "lines": 1928,
+   "lines": 1940,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1991,7 +1991,7 @@
   {
    "name": "CommunityHubScreen",
    "file": "lib/features/community/community_hub_screen.dart",
-   "lines": 147,
+   "lines": 148,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2005,7 +2005,7 @@
   {
    "name": "PrivateMessagesScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "lines": 493,
+   "lines": 496,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2019,7 +2019,7 @@
   {
    "name": "_ThreadScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "lines": 493,
+   "lines": 496,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2032,7 +2032,7 @@
   {
    "name": "_ReportsScreen",
    "file": "lib/features/community/private_messages_screen.dart",
-   "lines": 493,
+   "lines": 496,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2045,7 +2045,7 @@
   {
    "name": "EnterprisePlanScreen",
    "file": "lib/features/delivery/enterprise_plan_screen.dart",
-   "lines": 378,
+   "lines": 383,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2058,7 +2058,7 @@
   {
    "name": "OfficialSystemOrderScreen",
    "file": "lib/features/delivery/official_system_order_screen.dart",
-   "lines": 120,
+   "lines": 121,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2071,7 +2071,7 @@
   {
    "name": "ProjectControlScreen",
    "file": "lib/features/delivery/project_control_screen.dart",
-   "lines": 691,
+   "lines": 695,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2084,7 +2084,7 @@
   {
    "name": "EnterpriseFieldStudioScreen",
    "file": "lib/features/enterprise/enterprise_field_studio_screen.dart",
-   "lines": 314,
+   "lines": 318,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2098,7 +2098,7 @@
   {
    "name": "EnterprisePortfolioScreen",
    "file": "lib/features/enterprise/enterprise_portfolio_screen.dart",
-   "lines": 564,
+   "lines": 573,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2112,7 +2112,7 @@
   {
    "name": "EnterpriseWorkbenchScreen",
    "file": "lib/features/enterprise/enterprise_workbench_screen.dart",
-   "lines": 1216,
+   "lines": 1232,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2125,7 +2125,7 @@
   {
    "name": "CatalogInsightsScreen",
    "file": "lib/features/home/catalog_insights_screen.dart",
-   "lines": 565,
+   "lines": 570,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2138,7 +2138,7 @@
   {
    "name": "CatalogManagerScreen",
    "file": "lib/features/home/catalog_manager_screen.dart",
-   "lines": 863,
+   "lines": 867,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2151,7 +2151,7 @@
   {
    "name": "HomeAlertsScreen",
    "file": "lib/features/home/home_alerts_screen.dart",
-   "lines": 252,
+   "lines": 256,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2164,7 +2164,7 @@
   {
    "name": "HomeCoachScreen",
    "file": "lib/features/home/home_coach_screen.dart",
-   "lines": 512,
+   "lines": 520,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2178,7 +2178,7 @@
   {
    "name": "HomeDoctorScreen",
    "file": "lib/features/home/home_doctor_screen.dart",
-   "lines": 159,
+   "lines": 161,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2193,7 +2193,7 @@
   {
    "name": "HomeFocusScreen",
    "file": "lib/features/home/home_focus_screen.dart",
-   "lines": 674,
+   "lines": 679,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2211,7 +2211,7 @@
   {
    "name": "HomeGoalsScreen",
    "file": "lib/features/home/home_goals_screen.dart",
-   "lines": 473,
+   "lines": 478,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2227,7 +2227,7 @@
   {
    "name": "HomeJourneyScreen",
    "file": "lib/features/home/home_journey_screen.dart",
-   "lines": 844,
+   "lines": 848,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2242,7 +2242,7 @@
   {
    "name": "HomeLayoutEditorScreen",
    "file": "lib/features/home/home_layout_editor_screen.dart",
-   "lines": 4983,
+   "lines": 4992,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2256,7 +2256,7 @@
   {
    "name": "HomeModuleScreen",
    "file": "lib/features/home/home_module_screen.dart",
-   "lines": 5796,
+   "lines": 5820,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2270,7 +2270,7 @@
   {
    "name": "HomeResumeScreen",
    "file": "lib/features/home/home_resume_screen.dart",
-   "lines": 408,
+   "lines": 412,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2284,7 +2284,7 @@
   {
    "name": "HomeScreen",
    "file": "lib/features/home/home_screen.dart",
-   "lines": 2241,
+   "lines": 2246,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2299,7 +2299,7 @@
   {
    "name": "LearnerDashboardScreen",
    "file": "lib/features/home/learner_dashboard_screen.dart",
-   "lines": 2211,
+   "lines": 2220,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2313,7 +2313,7 @@
   {
    "name": "PerformanceIndicatorsScreen",
    "file": "lib/features/home/performance_indicators_screen.dart",
-   "lines": 2000,
+   "lines": 2016,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2326,7 +2326,7 @@
   {
    "name": "ProgressTrackingScreen",
    "file": "lib/features/home/progress_tracking_screen.dart",
-   "lines": 928,
+   "lines": 930,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2339,7 +2339,7 @@
   {
    "name": "SectionContentScreen",
    "file": "lib/features/home/section_content_screen.dart",
-   "lines": 1532,
+   "lines": 1537,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2354,7 +2354,7 @@
   {
    "name": "DashboardSettingsStudio",
    "file": "lib/features/home/widgets/dashboard_settings_studio.dart",
-   "lines": 332,
+   "lines": 334,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2368,7 +2368,7 @@
   {
    "name": "StudentCustomizationStudio",
    "file": "lib/features/home/widgets/student_customization_studio.dart",
-   "lines": 999,
+   "lines": 1003,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2382,7 +2382,7 @@
   {
    "name": "StudentActivityLogScreen",
    "file": "lib/features/home/widgets/student_recent_activity.dart",
-   "lines": 286,
+   "lines": 287,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2395,7 +2395,7 @@
   {
    "name": "KnowledgeLocalDraftDirectoryScreen",
    "file": "lib/features/knowledge/knowledge_local_draft_directory_screen.dart",
-   "lines": 152,
+   "lines": 153,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2409,7 +2409,7 @@
   {
    "name": "KnowledgePendingOperationsScreen",
    "file": "lib/features/knowledge/knowledge_pending_operations_screen.dart",
-   "lines": 294,
+   "lines": 295,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2423,7 +2423,7 @@
   {
    "name": "KnowledgePreferencesSyncScreen",
    "file": "lib/features/knowledge/knowledge_preferences_sync_screen.dart",
-   "lines": 494,
+   "lines": 496,
    "cloud": true,
    "local": true,
    "callers": [
@@ -2437,7 +2437,7 @@
   {
    "name": "KnowledgePrivateDraftsScreen",
    "file": "lib/features/knowledge/knowledge_private_drafts_screen.dart",
-   "lines": 203,
+   "lines": 204,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2451,7 +2451,7 @@
   {
    "name": "KnowledgeSharedEditorScreen",
    "file": "lib/features/knowledge/knowledge_shared_editor_screen.dart",
-   "lines": 1516,
+   "lines": 1531,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2467,7 +2467,7 @@
   {
    "name": "KnowledgeStudioScreen",
    "file": "lib/features/knowledge/knowledge_studio_screen.dart",
-   "lines": 5593,
+   "lines": 5648,
    "cloud": true,
    "local": true,
    "callers": [
@@ -2486,7 +2486,7 @@
   {
    "name": "_KnowledgeAccountScreen",
    "file": "lib/features/knowledge/knowledge_studio_screen.dart",
-   "lines": 5593,
+   "lines": 5648,
    "cloud": true,
    "local": true,
    "callers": [
@@ -2499,7 +2499,7 @@
   {
    "name": "DocumentSectionsWorkspace",
    "file": "lib/features/knowledge/widgets/document_sections_workspace.dart",
-   "lines": 216,
+   "lines": 217,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2513,7 +2513,7 @@
   {
    "name": "DocumentTableWorkspace",
    "file": "lib/features/knowledge/widgets/document_table_workspace.dart",
-   "lines": 393,
+   "lines": 394,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2527,7 +2527,7 @@
   {
    "name": "InstitutionLabScreen",
    "file": "lib/features/labs/institution_lab_screen.dart",
-   "lines": 649,
+   "lines": 651,
    "cloud": true,
    "local": false,
    "callers": [
@@ -2540,7 +2540,7 @@
   {
    "name": "LabWorkspaceScreen",
    "file": "lib/features/labs/lab_workspace_screen.dart",
-   "lines": 1243,
+   "lines": 1246,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2555,7 +2555,7 @@
   {
    "name": "NetworkLinkLabScreen",
    "file": "lib/features/labs/network_link_lab_screen.dart",
-   "lines": 267,
+   "lines": 270,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2568,7 +2568,7 @@
   {
    "name": "NetworkTopologyScreen",
    "file": "lib/features/labs/network_topology_screen.dart",
-   "lines": 285,
+   "lines": 288,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2582,7 +2582,7 @@
   {
    "name": "PythonTraceScreen",
    "file": "lib/features/labs/python_trace_screen.dart",
-   "lines": 186,
+   "lines": 187,
    "cloud": false,
    "local": false,
    "callers": [
@@ -2595,7 +2595,7 @@
   {
    "name": "ScienceLabScreen",
    "file": "lib/features/labs/science_lab_screen.dart",
-   "lines": 554,
+   "lines": 559,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2609,7 +2609,7 @@
   {
    "name": "ContentLinksScreen",
    "file": "lib/features/learning/content_links_screen.dart",
-   "lines": 246,
+   "lines": 251,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2622,7 +2622,7 @@
   {
    "name": "LearningGraphScreen",
    "file": "lib/features/learning/learning_graph_screen.dart",
-   "lines": 850,
+   "lines": 865,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2639,7 +2639,7 @@
   {
    "name": "LibraryStudioScreen",
    "file": "lib/features/library/library_studio_screen.dart",
-   "lines": 1223,
+   "lines": 1231,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2654,7 +2654,7 @@
   {
    "name": "LocalFilesScreen",
    "file": "lib/features/library/local_files_screen.dart",
-   "lines": 359,
+   "lines": 363,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2672,7 +2672,7 @@
   {
    "name": "NotificationCenter",
    "file": "lib/features/notifications/notification_center.dart",
-   "lines": 320,
+   "lines": 323,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2688,7 +2688,7 @@
   {
    "name": "ProjectTrackerScreen",
    "file": "lib/features/projects/project_tracker_screen.dart",
-   "lines": 1497,
+   "lines": 1506,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2703,7 +2703,7 @@
   {
    "name": "AppLockScreen",
    "file": "lib/features/security/app_lock_screen.dart",
-   "lines": 165,
+   "lines": 166,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2718,7 +2718,7 @@
   {
    "name": "AppInfoScreen",
    "file": "lib/features/settings/app_info_screen.dart",
-   "lines": 158,
+   "lines": 160,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2733,7 +2733,7 @@
   {
    "name": "PreferencesHubScreen",
    "file": "lib/features/settings/preferences_hub_screen.dart",
-   "lines": 101,
+   "lines": 104,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2747,7 +2747,7 @@
   {
    "name": "AssessmentInsightsScreen",
    "file": "lib/features/workspace/assessment_insights_screen.dart",
-   "lines": 561,
+   "lines": 562,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2764,7 +2764,7 @@
   {
    "name": "AssessmentScreen",
    "file": "lib/features/workspace/assessment_screen.dart",
-   "lines": 322,
+   "lines": 324,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2778,7 +2778,7 @@
   {
    "name": "BookPublishingStudio",
    "file": "lib/features/workspace/book_publishing_studio.dart",
-   "lines": 381,
+   "lines": 385,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2793,7 +2793,7 @@
   {
    "name": "BookReaderScreen",
    "file": "lib/features/workspace/book_reader_screen.dart",
-   "lines": 175,
+   "lines": 178,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2808,7 +2808,7 @@
   {
    "name": "CloudSyncScreen",
    "file": "lib/features/workspace/cloud_sync_screen.dart",
-   "lines": 394,
+   "lines": 399,
    "cloud": true,
    "local": true,
    "callers": [
@@ -2821,7 +2821,7 @@
   {
    "name": "MediaStudio",
    "file": "lib/features/workspace/media_studio.dart",
-   "lines": 1189,
+   "lines": 1197,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2840,7 +2840,7 @@
   {
    "name": "ProgressDashboardScreen",
    "file": "lib/features/workspace/progress_dashboard_screen.dart",
-   "lines": 196,
+   "lines": 201,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2853,7 +2853,7 @@
   {
    "name": "SpacedReviewScreen",
    "file": "lib/features/workspace/spaced_review_screen.dart",
-   "lines": 529,
+   "lines": 537,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2868,7 +2868,7 @@
   {
    "name": "StudyPlannerScreen",
    "file": "lib/features/workspace/study_planner_screen.dart",
-   "lines": 1090,
+   "lines": 1098,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2885,7 +2885,7 @@
   {
    "name": "StudyWorkspace",
    "file": "lib/features/workspace/study_workspace.dart",
-   "lines": 1554,
+   "lines": 1559,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2902,7 +2902,7 @@
   {
    "name": "UnifiedProgressScreen",
    "file": "lib/features/workspace/unified_progress_screen.dart",
-   "lines": 218,
+   "lines": 223,
    "cloud": false,
    "local": true,
    "callers": [

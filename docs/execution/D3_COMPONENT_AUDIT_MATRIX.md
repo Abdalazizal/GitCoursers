@@ -2,14 +2,15 @@
 
 > مولَّدة من `lib/app/widgets`. «ملفات تستخدمه» عدد ملفات `lib` التي تذكر أحد أصناف المكوّن؛ «مختبر» وجود اسمه في `test/`.
 
-- المكونات المشتركة: **34** ملفًا، منها **25** مذكورة في الاختبارات.
-- مكونات غير مستخدمة خارج ملفها: **0**.
+- المكونات المشتركة: **39** ملفًا، منها **29** مذكورة في الاختبارات.
+- مكونات غير مستخدمة خارج ملفها: **1**.
 
 | الملف | الأصناف/الدوال | ملفات تستخدمه | مختبر |
 |---|---|---|---|
 | academy_action_toolbar.dart | AcademyActionToolbar | 2 | نعم |
+| academy_app_bar.dart | AcademyAppBar | 201 | نعم |
 | academy_card.dart | AcademyCard | 13 | نعم |
-| academy_design_metrics.dart | AcademyDesignMetrics | 73 | نعم |
+| academy_design_metrics.dart | AcademyDesignMetrics | 75 | نعم |
 | academy_dropdown.dart | AcademyDropdownFormField، AcademyDropdown | 80 | نعم |
 | academy_filter_menu.dart | AcademyFilterMenu | 2 | نعم |
 | academy_premium_menu.dart | AcademyPremiumMenu | 21 | نعم |
@@ -22,13 +23,17 @@
 | dashboard_visual_scope.dart | DashboardVisualOptions، DashboardVisualPrefs، DashboardVisualScope | 10 | نعم |
 | discard_changes_guard.dart | DiscardChangesGuard | 55 | نعم |
 | friendly_error_widget.dart | FriendlyErrorWidget | 1 | نعم |
+| horizon_auto_hide_fab.dart | HorizonAutoHideFab | 0 | نعم |
 | horizon_charts.dart | HorizonBarItem، HorizonBarChart | 4 | نعم |
 | horizon_color_picker.dart | HorizonColorPicker، horizonPickColor | 1 | نعم |
+| horizon_controls.dart | HorizonMenuFace، HorizonMoreFiltersButton | 1 | — |
 | horizon_datetime_control.dart | HorizonDateTimeControl | 3 | — |
-| horizon_motion_list.dart | MotionScope، HorizonPageTransitionsBuilder، HorizonGridView، HorizonStaggerIn… | 57 | نعم |
+| horizon_flow.dart | HorizonFlow، RenderHorizonFlow | 115 | نعم |
+| horizon_info_chip.dart | HorizonInfoChip | 41 | نعم |
+| horizon_motion_list.dart | MotionScope، HorizonPageTransitionsBuilder، HorizonGridView، HorizonStaggerIn… | 58 | نعم |
 | horizon_motion_surface.dart | HorizonMotionSurface | 3 | نعم |
 | horizon_mountain_art.dart | HorizonMountainPainter | 5 | — |
-| horizon_surfaces.dart | HorizonIconBadge، HorizonHero، HorizonPanel، HorizonSectionHeader… | 140 | نعم |
+| horizon_surfaces.dart | HorizonIconBadge، HorizonHero، HorizonPanel، HorizonSectionHeader… | 141 | نعم |
 | institution_visual_control_preview.dart | InstitutionVisualControlPreview | 1 | — |
 | institution_visual_merge_dialog.dart | InstitutionVisualMergeDialog | 2 | نعم |
 | institution_visual_options_card.dart | InstitutionVisualOptionsCard | 1 | — |

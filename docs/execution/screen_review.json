@@ -84,6 +84,10 @@
   "findings": []
  },
  {
+  "file": "lib/app/widgets/academy_app_bar.dart",
+  "findings": []
+ },
+ {
   "file": "lib/app/widgets/academy_card.dart",
   "findings": []
  },
@@ -144,6 +148,10 @@
   "findings": []
  },
  {
+  "file": "lib/app/widgets/horizon_auto_hide_fab.dart",
+  "findings": []
+ },
+ {
   "file": "lib/app/widgets/horizon_charts.dart",
   "findings": []
  },
@@ -152,7 +160,19 @@
   "findings": []
  },
  {
+  "file": "lib/app/widgets/horizon_controls.dart",
+  "findings": []
+ },
+ {
   "file": "lib/app/widgets/horizon_datetime_control.dart",
+  "findings": []
+ },
+ {
+  "file": "lib/app/widgets/horizon_flow.dart",
+  "findings": []
+ },
+ {
+  "file": "lib/app/widgets/horizon_info_chip.dart",
   "findings": []
  },
  {

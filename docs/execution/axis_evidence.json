@@ -315,7 +315,7 @@
   "title": "مركز التصميم والتحكم المؤسسي",
   "ui": 33,
   "backend": 4,
-  "tests": 33,
+  "tests": 34,
   "ui_sample": [
    "appearance.dart",
    "design_tokens.dart",

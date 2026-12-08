@@ -3,7 +3,7 @@
   "commit": "a56709e",
   "description": "SHCA V6.205 FULL كما استُلم (نقطة الاستعادة)"
  },
- "head": "8b3a3ff",
+ "head": "9e8ad31",
  "phases": [
   {
    "name": "الأمر التنفيذي الأول (V6.206)",
@@ -15968,7 +15968,7 @@
   {
    "name": "التوحيد والذكاء الاصطناعي المدرَّب واختبار الضغط (V6.207 المرحلة 5)",
    "from": "3173f70",
-   "to": "HEAD",
+   "to": "0f1b2f7",
    "commits": [
     {
      "commit": "6807b77",
@@ -15985,14 +15985,6 @@
     {
      "commit": "0f1b2f7",
      "subject": "Phase 5 evidence; title matches stay first in the search palette"
-    },
-    {
-     "commit": "7238de7",
-     "subject": "Component studio: full control of every button, card, row, field and badge"
-    },
-    {
-     "commit": "8b3a3ff",
-     "subject": "Intent model learns the component studio and preferences hub phrases"
     }
    ],
    "files": [
@@ -16302,16 +16294,6 @@
      "area": "lib/app/appearance.dart"
     },
     {
-     "path": "lib/app/component_style.dart",
-     "status": "added",
-     "area": "lib/app/component_style.dart"
-    },
-    {
-     "path": "lib/app/horizon_theme_extension.dart",
-     "status": "modified",
-     "area": "lib/app/horizon_theme_extension.dart"
-    },
-    {
      "path": "lib/app/widgets/academy_design_metrics.dart",
      "status": "modified",
      "area": "lib/app/widgets"
@@ -16324,11 +16306,6 @@
     {
      "path": "lib/app/widgets/academy_search_select_dialog.dart",
      "status": "modified",
-     "area": "lib/app/widgets"
-    },
-    {
-     "path": "lib/app/widgets/component_studio.dart",
-     "status": "added",
      "area": "lib/app/widgets"
     },
     {
@@ -17202,11 +17179,6 @@
      "area": "lib/features/security"
     },
     {
-     "path": "lib/features/settings/preferences_hub_screen.dart",
-     "status": "modified",
-     "area": "lib/features/settings"
-    },
-    {
      "path": "lib/features/workspace/assessment_insights_screen.dart",
      "status": "modified",
      "area": "lib/features/workspace"
@@ -17262,11 +17234,6 @@
      "area": "test"
     },
     {
-     "path": "test/v6207_component_style_test.dart",
-     "status": "added",
-     "area": "test"
-    },
-    {
      "path": "test/v6207_design_scale_test.dart",
      "status": "added",
      "area": "test"
@@ -17274,11 +17241,6 @@
     {
      "path": "test/v6207_intent_model_test.dart",
      "status": "added",
-     "area": "test"
-    },
-    {
-     "path": "test/v6207_preferences_hub_test.dart",
-     "status": "modified",
      "area": "test"
     },
     {
@@ -17348,8 +17310,2542 @@
     }
    ],
    "summary": {
-    "modified": 219,
-    "added": 51
+    "modified": 216,
+    "added": 48
+   }
+  },
+  {
+   "name": "استوديو المكونات (المرحلة 6)",
+   "from": "0f1b2f7",
+   "to": "891753d",
+   "commits": [
+    {
+     "commit": "7238de7",
+     "subject": "Component studio: full control of every button, card, row, field and badge"
+    },
+    {
+     "commit": "8b3a3ff",
+     "subject": "Intent model learns the component studio and preferences hub phrases"
+    },
+    {
+     "commit": "891753d",
+     "subject": "Title sizes stated explicitly; phase 6 evidence and documents"
+    }
+   ],
+   "files": [
+    {
+     "path": "CHANGELOG_AR.md",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "assets/ai/intent_model.json",
+     "status": "modified",
+     "area": "assets"
+    },
+    {
+     "path": "delivery/v6206/phase6/README_AR.md",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/backend_check_p6.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/backend_test_p6.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/build_apk_p6.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/build_web_p6.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/emulator_rules_p6.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/flutter_test_p6.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/functional_sweep_p6/desktop/results.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/functional_sweep_p6/desktop/sweep_stdout.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/functional_sweep_p6/phone/results.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/functional_sweep_p6/phone/sweep_stdout.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/before_after_01.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/before_after_02.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/changes.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_01.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_02.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_03.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_04.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_05.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_06.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_07.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_08.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_09.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_10.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_11.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase6/visual/phone_sheet_12.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "docs/execution/AI_MODEL_REPORT.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/CHANGE_MANIFEST.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_ACCESSIBILITY_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_AXES_STATUS.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_BUTTON_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_COMPONENT_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_FIELD_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_SCREEN_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DATABASE_RELATIONS_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DESIGN_COVERAGE_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/EXECUTION_STATE.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/FINAL_ENGINEERING_REPORT_AR.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/INTEGRATION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/PERMISSIONS_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SCREEN_COMPLETION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SCREEN_REVIEW.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SYSTEMS_COMPLETION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/TEST_RESULTS.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/audit_data.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/axis_evidence.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_interaction.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_review.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_smoke.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "lib/app/appearance.dart",
+     "status": "modified",
+     "area": "lib/app/appearance.dart"
+    },
+    {
+     "path": "lib/app/component_style.dart",
+     "status": "added",
+     "area": "lib/app/component_style.dart"
+    },
+    {
+     "path": "lib/app/horizon_theme_extension.dart",
+     "status": "modified",
+     "area": "lib/app/horizon_theme_extension.dart"
+    },
+    {
+     "path": "lib/app/widgets/component_studio.dart",
+     "status": "added",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/horizon_surfaces.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/features/settings/preferences_hub_screen.dart",
+     "status": "modified",
+     "area": "lib/features/settings"
+    },
+    {
+     "path": "test/v6207_component_style_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_preferences_hub_test.dart",
+     "status": "modified",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_screen_smoke_test.dart",
+     "status": "modified",
+     "area": "test"
+    },
+    {
+     "path": "tool/ai/evaluation.json",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
+     "path": "tool/ai/intent_data.py",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/directive3_matrices.py",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/gen_screen_smoke.py",
+     "status": "modified",
+     "area": "tool"
+    }
+   ],
+   "summary": {
+    "modified": 35,
+    "added": 29
+   }
+  },
+  {
+   "name": "راحة العين على الهاتف وكل المنصات وتسجيل الدخول (المرحلة 7)",
+   "from": "891753d",
+   "to": "HEAD",
+   "commits": [
+    {
+     "commit": "ed0787d",
+     "subject": "Phase 7: phone eye comfort, every platform, sign-in states"
+    },
+    {
+     "commit": "8521181",
+     "subject": "CI: remove duplicate flutter-version key; pin every workflow to 3.47.9"
+    },
+    {
+     "commit": "caa0559",
+     "subject": "Desktop: app data folder for storage; Windows and Linux CI builds"
+    },
+    {
+     "commit": "9e8ad31",
+     "subject": "Windows: let two third-party plugins compile on the newest MSVC"
+    }
+   ],
+   "files": [
+    {
+     "path": ".github/workflows/academy-calendar-integration-ci.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-competency-v652-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-curriculum-import-v657-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-curriculum-import-v658-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-curriculum-ocr-sync-v659-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-curriculum-v660-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-learning-hall-v661-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-learning-hall-v662-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-learning-hall-v663-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-learning-hall-v664-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-prerequisites-v653-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-prerequisites-v655-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/academy-prerequisites-v656-quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/shca_multiplatform_builds.yml",
+     "status": "added",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/shca_v6184_quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/shca_v6192_recovery_quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/shca_v6200_quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/studio_v574_quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/studio_v575_quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/studio_v576_quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/studio_v577_quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".github/workflows/studio_v578_quality.yml",
+     "status": "modified",
+     "area": ".github"
+    },
+    {
+     "path": ".gitignore",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "CHANGELOG_AR.md",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "analysis_options.yaml",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "android/app/build.gradle",
+     "status": "modified",
+     "area": "android"
+    },
+    {
+     "path": "config/README_AR.md",
+     "status": "added",
+     "area": "config"
+    },
+    {
+     "path": "config/firebase.example.json",
+     "status": "added",
+     "area": "config"
+    },
+    {
+     "path": "delivery/v6206/phase7/backend_check_p7.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/backend_test_p7.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/emulator_rules_p7.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_00.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_01.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_02.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_03.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_04.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_05.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_06.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_07.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_08.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_09.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_10.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_11.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_12.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_13.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_14.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_15.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_16.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_17.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_18.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_19.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_20.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_21.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_22.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_23.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_24.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_25.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_26.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_27.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_28.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_29.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_30.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_31.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/all_screens_phone/sheet_32.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/errors_before_after_01.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/errors_before_after_02.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/layout_before_after.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/titles_before_after.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "ios/.gitignore",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Flutter/AppFrameworkInfo.plist",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Flutter/Debug.xcconfig",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Flutter/Release.xcconfig",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Podfile",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner.xcodeproj/project.pbxproj",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner.xcworkspace/contents.xcworkspacedata",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/AppDelegate.swift",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Base.lproj/LaunchScreen.storyboard",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Base.lproj/Main.storyboard",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Info.plist",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/Runner-Bridging-Header.h",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/Runner/SceneDelegate.swift",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "ios/RunnerTests/RunnerTests.swift",
+     "status": "added",
+     "area": "ios"
+    },
+    {
+     "path": "lib/app/app.dart",
+     "status": "modified",
+     "area": "lib/app/app.dart"
+    },
+    {
+     "path": "lib/app/appearance.dart",
+     "status": "modified",
+     "area": "lib/app/appearance.dart"
+    },
+    {
+     "path": "lib/app/widgets/academy_app_bar.dart",
+     "status": "added",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/academy_dropdown.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/academy_select_field.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/cloud_required.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/dashboard_visual_scope.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/horizon_auto_hide_fab.dart",
+     "status": "added",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/horizon_controls.dart",
+     "status": "added",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/horizon_flow.dart",
+     "status": "added",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/horizon_info_chip.dart",
+     "status": "added",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/horizon_motion_list.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/horizon_surfaces.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/institution_visual_control_preview.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/institution_visual_portable_card.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/institution_visual_sync_card.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/performance_diagnostics_screen.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/premium_analytics.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/app/widgets/reference_analytics.dart",
+     "status": "modified",
+     "area": "lib/app/widgets"
+    },
+    {
+     "path": "lib/core/academy/learning_hall_overview.dart",
+     "status": "modified",
+     "area": "lib/core/academy"
+    },
+    {
+     "path": "lib/core/errors/academy_error_text.dart",
+     "status": "added",
+     "area": "lib/core/errors"
+    },
+    {
+     "path": "lib/core/learning/performance_filter_assurance.dart",
+     "status": "modified",
+     "area": "lib/core/learning"
+    },
+    {
+     "path": "lib/core/security/academy_firebase.dart",
+     "status": "modified",
+     "area": "lib/core/security"
+    },
+    {
+     "path": "lib/core/storage/local_store.dart",
+     "status": "modified",
+     "area": "lib/core/storage"
+    },
+    {
+     "path": "lib/features/academy/academy_attendance_insights_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_attendance_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_calendar_connect_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_cloud_governance_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_cohort_completion_report_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_competencies_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_competency_assessment_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_competency_cohort_rate_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_competency_evidence_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_competency_history_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_completion_certificate_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_completion_review_queue_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_course_directory_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_course_progress_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_criterion_insights_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_cross_course_recommendation_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_daily_schedule_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_department_enterprise_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_department_operations_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_departments_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_imported_corrections_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_learning_activity_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_learning_completion_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_learning_delivery_settings_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_learning_directory_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_learning_hall_assets_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_learning_hall_journal_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_learning_inbox_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_lesson_assets_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_lesson_directory_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_lesson_studio_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_official_results_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_participation_wallet_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_practice_quizzes_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_prerequisite_graph.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_prerequisites_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_program_admissions_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_program_week_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_recognition_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_recommendation_archive_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_recommendation_automation_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_recommendation_walk_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_saved_recommendations_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_training_assignments_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_unit_availability_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_unit_cohort_rate_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_unit_lesson_transfers_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_unit_proof_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_unit_report_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_units_management_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/academy_week_control_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/assistant/assistant_hub_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/audio_lesson_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/curriculum_import_center_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/curriculum_learning_path_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/curriculum_quality_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/curriculum_studio_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/curriculum_workspace_sync_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/domain_operations_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_assistant_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_community_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_control_center_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_insights_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_pdf_reader_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_privacy_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_retention_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_student_rights_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/learning_hall_study_guide_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/lesson_attachments_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/lesson_presentation_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/lesson_reading_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/lesson_video_panel.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/media_viewing_history_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/offline_study_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/widgets/academy_recommendation_item.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/administration/delegated_policy_backup_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/delegated_policy_restore_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_admin_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_assistant_control_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_assistant_retention_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_award_approval_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_backfill_cleanup_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_backfill_plan_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_backup_grant_directory_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_backup_grant_history_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_backup_write_grant_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_bundle_audit_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_bundle_cycle_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_bundle_migration_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_bundle_rehearsal_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_bundle_retention_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_calendar_delivery_monitor_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_calendar_push_policy_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_certificate_emergency_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_certificate_key_ring_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_enterprise_cycle_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_enterprise_report_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_identity_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_incident_inbox_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_incidents_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_institution_participation_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_institution_policy_backup_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_institution_readiness_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_learning_delivery_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_my_security_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_operations_console.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_operations_health_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_policy_history_archive_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_policy_restore_delegation_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_policy_restore_directory_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_policy_restore_history_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recognition_board_emergency_panel.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recognition_catalog_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recognition_security_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recommendation_control_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recommendation_history_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recovery_bundle_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recovery_cycle_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recovery_inventory_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recovery_operations_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_recovery_replica_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_alerts_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_archive_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_delegation_directory_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_delegation_history_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_delegation_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_policy_history_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_schedule_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_report_trash_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_wallet_audit_job_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_wallet_backfill_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/foundation_wallet_reconciliation_screen.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/widgets/bundle_reconciliation_panel.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/administration/widgets/bundle_stage_report_card.dart",
+     "status": "modified",
+     "area": "lib/features/administration"
+    },
+    {
+     "path": "lib/features/assessments/academy_exam_desk_screen.dart",
+     "status": "modified",
+     "area": "lib/features/assessments"
+    },
+    {
+     "path": "lib/features/assessments/academy_exam_studio_screen.dart",
+     "status": "modified",
+     "area": "lib/features/assessments"
+    },
+    {
+     "path": "lib/features/assessments/exam_definition_editor.dart",
+     "status": "modified",
+     "area": "lib/features/assessments"
+    },
+    {
+     "path": "lib/features/assessments/exam_quality_card.dart",
+     "status": "modified",
+     "area": "lib/features/assessments"
+    },
+    {
+     "path": "lib/features/assessments/exam_question_bank_screen.dart",
+     "status": "modified",
+     "area": "lib/features/assessments"
+    },
+    {
+     "path": "lib/features/assessments/exam_question_editor.dart",
+     "status": "modified",
+     "area": "lib/features/assessments"
+    },
+    {
+     "path": "lib/features/assessments/exam_schedule_picker.dart",
+     "status": "modified",
+     "area": "lib/features/assessments"
+    },
+    {
+     "path": "lib/features/assessments/objective_quiz_screen.dart",
+     "status": "modified",
+     "area": "lib/features/assessments"
+    },
+    {
+     "path": "lib/features/auth/auth_gate.dart",
+     "status": "modified",
+     "area": "lib/features/auth"
+    },
+    {
+     "path": "lib/features/calendar/academic_calendar_screen.dart",
+     "status": "modified",
+     "area": "lib/features/calendar"
+    },
+    {
+     "path": "lib/features/calendar/widgets/calendar_pro_ui.dart",
+     "status": "modified",
+     "area": "lib/features/calendar"
+    },
+    {
+     "path": "lib/features/community/community_hub_screen.dart",
+     "status": "modified",
+     "area": "lib/features/community"
+    },
+    {
+     "path": "lib/features/community/private_messages_screen.dart",
+     "status": "modified",
+     "area": "lib/features/community"
+    },
+    {
+     "path": "lib/features/delivery/enterprise_plan_screen.dart",
+     "status": "modified",
+     "area": "lib/features/delivery"
+    },
+    {
+     "path": "lib/features/delivery/official_system_order_screen.dart",
+     "status": "modified",
+     "area": "lib/features/delivery"
+    },
+    {
+     "path": "lib/features/delivery/project_control_screen.dart",
+     "status": "modified",
+     "area": "lib/features/delivery"
+    },
+    {
+     "path": "lib/features/enterprise/enterprise_field_studio_screen.dart",
+     "status": "modified",
+     "area": "lib/features/enterprise"
+    },
+    {
+     "path": "lib/features/enterprise/enterprise_portfolio_screen.dart",
+     "status": "modified",
+     "area": "lib/features/enterprise"
+    },
+    {
+     "path": "lib/features/enterprise/enterprise_workbench_screen.dart",
+     "status": "modified",
+     "area": "lib/features/enterprise"
+    },
+    {
+     "path": "lib/features/home/catalog_insights_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/catalog_manager_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_alerts_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_coach_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_doctor_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_focus_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_goals_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_journey_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_layout_editor_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_module_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_resume_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/learner_dashboard_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/performance_indicators_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/progress_tracking_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/section_content_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/academic_appointments_hub.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/dashboard_settings_studio.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/persistent_study_timer.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/premium_today_summary.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/section_view_designer.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/student_customization_studio.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/student_dashboard_command.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/student_dashboard_integrity_panel.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/student_dashboard_task_queue.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/student_period_insights.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/widgets/student_recent_activity.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/knowledge/knowledge_editor_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/knowledge_local_draft_directory_screen.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/knowledge_pending_operations_screen.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/knowledge_preferences_sync_screen.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/knowledge_private_drafts_screen.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/knowledge_shared_editor_screen.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/knowledge_studio_screen.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/document_batch_replace_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/document_health_panel.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/document_sections_workspace.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/document_table_analysis_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/document_table_batch_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/document_table_workspace.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/document_tools_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/private_share_draft_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/share_editor_status_panel.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/share_resolution_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/sync_run_monitor_card.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/template_layout_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/knowledge/widgets/template_pack_import_dialog.dart",
+     "status": "modified",
+     "area": "lib/features/knowledge"
+    },
+    {
+     "path": "lib/features/labs/institution_lab_screen.dart",
+     "status": "modified",
+     "area": "lib/features/labs"
+    },
+    {
+     "path": "lib/features/labs/lab_overview_banner.dart",
+     "status": "modified",
+     "area": "lib/features/labs"
+    },
+    {
+     "path": "lib/features/labs/lab_workspace_screen.dart",
+     "status": "modified",
+     "area": "lib/features/labs"
+    },
+    {
+     "path": "lib/features/labs/network_link_lab_screen.dart",
+     "status": "modified",
+     "area": "lib/features/labs"
+    },
+    {
+     "path": "lib/features/labs/network_topology_screen.dart",
+     "status": "modified",
+     "area": "lib/features/labs"
+    },
+    {
+     "path": "lib/features/labs/python_trace_screen.dart",
+     "status": "modified",
+     "area": "lib/features/labs"
+    },
+    {
+     "path": "lib/features/labs/science_lab_screen.dart",
+     "status": "modified",
+     "area": "lib/features/labs"
+    },
+    {
+     "path": "lib/features/learning/content_links_screen.dart",
+     "status": "modified",
+     "area": "lib/features/learning"
+    },
+    {
+     "path": "lib/features/learning/learning_graph_screen.dart",
+     "status": "modified",
+     "area": "lib/features/learning"
+    },
+    {
+     "path": "lib/features/library/library_studio_screen.dart",
+     "status": "modified",
+     "area": "lib/features/library"
+    },
+    {
+     "path": "lib/features/library/local_files_screen.dart",
+     "status": "modified",
+     "area": "lib/features/library"
+    },
+    {
+     "path": "lib/features/library/platform/pdf_view_android.dart",
+     "status": "modified",
+     "area": "lib/features/library"
+    },
+    {
+     "path": "lib/features/notifications/notification_center.dart",
+     "status": "modified",
+     "area": "lib/features/notifications"
+    },
+    {
+     "path": "lib/features/projects/project_tracker_screen.dart",
+     "status": "modified",
+     "area": "lib/features/projects"
+    },
+    {
+     "path": "lib/features/security/app_lock_screen.dart",
+     "status": "modified",
+     "area": "lib/features/security"
+    },
+    {
+     "path": "lib/features/settings/app_info_screen.dart",
+     "status": "modified",
+     "area": "lib/features/settings"
+    },
+    {
+     "path": "lib/features/settings/preferences_hub_screen.dart",
+     "status": "modified",
+     "area": "lib/features/settings"
+    },
+    {
+     "path": "lib/features/workspace/assessment_insights_screen.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "lib/features/workspace/assessment_screen.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "lib/features/workspace/book_publishing_studio.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "lib/features/workspace/book_reader_screen.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "lib/features/workspace/cloud_sync_screen.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "lib/features/workspace/media_studio.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "lib/features/workspace/progress_dashboard_screen.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "lib/features/workspace/spaced_review_screen.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "lib/features/workspace/study_planner_screen.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "lib/features/workspace/study_workspace.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "lib/features/workspace/unified_progress_screen.dart",
+     "status": "modified",
+     "area": "lib/features/workspace"
+    },
+    {
+     "path": "linux/.gitignore",
+     "status": "added",
+     "area": "linux"
+    },
+    {
+     "path": "linux/CMakeLists.txt",
+     "status": "added",
+     "area": "linux"
+    },
+    {
+     "path": "linux/flutter/CMakeLists.txt",
+     "status": "added",
+     "area": "linux"
+    },
+    {
+     "path": "linux/flutter/generated_plugin_registrant.cc",
+     "status": "added",
+     "area": "linux"
+    },
+    {
+     "path": "linux/flutter/generated_plugin_registrant.h",
+     "status": "added",
+     "area": "linux"
+    },
+    {
+     "path": "linux/flutter/generated_plugins.cmake",
+     "status": "added",
+     "area": "linux"
+    },
+    {
+     "path": "linux/runner/CMakeLists.txt",
+     "status": "added",
+     "area": "linux"
+    },
+    {
+     "path": "linux/runner/main.cc",
+     "status": "added",
+     "area": "linux"
+    },
+    {
+     "path": "linux/runner/my_application.cc",
+     "status": "added",
+     "area": "linux"
+    },
+    {
+     "path": "linux/runner/my_application.h",
+     "status": "added",
+     "area": "linux"
+    },
+    {
+     "path": "macos/.gitignore",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Flutter/Flutter-Debug.xcconfig",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Flutter/Flutter-Release.xcconfig",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Flutter/GeneratedPluginRegistrant.swift",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Podfile",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner.xcodeproj/project.pbxproj",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner.xcworkspace/contents.xcworkspacedata",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/AppDelegate.swift",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Base.lproj/MainMenu.xib",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Configs/AppInfo.xcconfig",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Configs/Debug.xcconfig",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Configs/Release.xcconfig",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Configs/Warnings.xcconfig",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/DebugProfile.entitlements",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Info.plist",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/MainFlutterWindow.swift",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/Runner/Release.entitlements",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "macos/RunnerTests/RunnerTests.swift",
+     "status": "added",
+     "area": "macos"
+    },
+    {
+     "path": "pubspec.lock",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "pubspec.yaml",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "test/v6207_error_text_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_phase7_layout_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_screen_smoke_test.dart",
+     "status": "modified",
+     "area": "test"
+    },
+    {
+     "path": "test/visual_shots_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "tool/audit/apply_error_text.py",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/apply_phase7_layout.py",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/gen_screen_smoke.py",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/generate_matrices.py",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
+     "path": "tool/audit/shots_sheet.py",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/ci/write_android_signing.sh",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/ci/write_firebase_config.sh",
+     "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "windows/.gitignore",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/CMakeLists.txt",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/flutter/CMakeLists.txt",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/flutter/generated_plugin_registrant.cc",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/flutter/generated_plugin_registrant.h",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/flutter/generated_plugins.cmake",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/CMakeLists.txt",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/Runner.rc",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/flutter_window.cpp",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/flutter_window.h",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/main.cpp",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/resource.h",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/resources/app_icon.ico",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/runner.exe.manifest",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/utils.cpp",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/utils.h",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/win32_window.cpp",
+     "status": "added",
+     "area": "windows"
+    },
+    {
+     "path": "windows/runner/win32_window.h",
+     "status": "added",
+     "area": "windows"
+    }
+   ],
+   "summary": {
+    "modified": 277,
+    "added": 155
    }
   }
  ]

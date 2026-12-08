@@ -39,7 +39,12 @@ const CLOUD = /سجّل الدخول|تسجيل الدخول|يتطلب حساب
         rec.ms = Date.now() - t0;
         const L = await labels(page);
         rec.labelCount = L.length;
-        rec.errorTexts = [...new Set(L.filter(x => ERR.test(x)).map(x => x.slice(0, 120)))].slice(0, 5);
+        // Keep the words around the match, not the start of a long block: a
+        // merged block can put the matching words past any fixed prefix.
+        rec.errorTexts = [...new Set(L.filter(x => ERR.test(x)).map(x => {
+          const at = Math.max(0, x.search(ERR) - 60);
+          return x.slice(at, at + 160);
+        }))].slice(0, 5);
         rec.cloudTexts = [...new Set(L.filter(x => CLOUD.test(x)).map(x => x.slice(0, 120)))].slice(0, 3);
         rec.sample = L.slice(0, 40).filter(x => x.length > 3).slice(0, 8).map(x => x.slice(0, 60));
         rec.consoleErrors = [...new Set(consoleErrors)].slice(0, 5);

@@ -11,7 +11,7 @@
 | قوائم `DropdownButtonFormField` (كلها `isExpanded` لمنع الفيضان) | 2 |
 | قوائم `DropdownButton` خام (داخل صفوف أدوات) | 1 |
 | منتقيات تاريخ ووقت | 27 |
-| مفاتيح واختيارات (Switch/Checkbox/Segmented/Chip) | 396 |
+| مفاتيح واختيارات (Switch/Checkbox/Segmented/Chip) | 394 |
 | قواعد تحقق `validator` | 12 |
 | نماذج `Form` | 3 |
 
@@ -28,7 +28,7 @@
 | features/academy/academy_lesson_studio_screen.dart | 15 | 15 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | features/home/home_layout_editor_screen.dart | 15 | 15 | 0 | 1 | 0 | 0 | 4 | 23 | 0 |
 | features/academy/academy_department_enterprise_screen.dart | 14 | 14 | 1 | 0 | 0 | 0 | 0 | 3 | 0 |
-| features/knowledge/knowledge_studio_screen.dart | 14 | 14 | 0 | 11 | 0 | 0 | 0 | 20 | 0 |
+| features/knowledge/knowledge_studio_screen.dart | 14 | 14 | 0 | 11 | 0 | 0 | 0 | 19 | 0 |
 | features/academy/academy_week_control_screen.dart | 13 | 13 | 3 | 0 | 0 | 0 | 0 | 1 | 0 |
 | features/academy/academy_departments_screen.dart | 12 | 12 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | features/library/library_studio_screen.dart | 12 | 12 | 1 | 3 | 0 | 0 | 0 | 3 | 0 |
@@ -62,7 +62,7 @@
 | features/calendar/academic_calendar_screen.dart | 5 | 5 | 0 | 1 | 0 | 0 | 0 | 9 | 0 |
 | features/enterprise/enterprise_workbench_screen.dart | 5 | 5 | 1 | 1 | 0 | 0 | 0 | 3 | 3 |
 | features/home/widgets/premium_task_dialog.dart | 5 | 5 | 3 | 0 | 0 | 0 | 0 | 3 | 3 |
-| features/knowledge/knowledge_editor_dialog.dart | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| features/knowledge/knowledge_editor_dialog.dart | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | features/labs/network_topology_screen.dart | 5 | 5 | 1 | 5 | 0 | 0 | 0 | 1 | 0 |
 | features/workspace/book_publishing_studio.dart | 5 | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | features/workspace/spaced_review_screen.dart | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 1 | 2 |

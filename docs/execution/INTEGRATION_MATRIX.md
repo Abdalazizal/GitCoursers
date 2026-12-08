@@ -1,5 +1,5 @@
 # مصفوفة التكامل
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `8b3a3ff`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `9e8ad31`. أعد تشغيله بعد أي تعديل.
 
 ## 1. التكامل بين الواجهة والخادم (دوال Firebase)
 
@@ -418,6 +418,7 @@
 | features/knowledge | core/knowledge | 119 |
 | features/home | core/learning | 96 |
 | features/academy | core/security | 86 |
+| features/academy | core/errors | 60 |
 | core/home | core/learning | 57 |
 | features/administration | core/academy | 49 |
 | features/administration | core/administration | 43 |
@@ -426,6 +427,7 @@
 | features/academy | core/storage | 21 |
 | features/administration | core/security | 21 |
 | features/home | core/storage | 20 |
+| features/home | core/errors | 19 |
 | features/home | features/workspace | 19 |
 | features/workspace | core/home | 19 |
 | features/workspace | core/storage | 16 |
@@ -437,6 +439,7 @@
 | core/knowledge | core/catalog | 11 |
 | features/enterprise | core/enterprise | 10 |
 | features/home | features/academy | 10 |
+| features/workspace | core/errors | 9 |
 | features/academy | core/learning | 8 |
 | core/storage | core/academy | 7 |
 | features/academy | core/assessments | 7 |
@@ -463,6 +466,7 @@
 | core/notifications | core/learning | 4 |
 | features/academy | core/export | 4 |
 | features/assessments | core/academy | 4 |
+| features/assessments | core/errors | 4 |
 | features/auth | features/administration | 4 |
 | features/home | core/cloud | 4 |
 | features/home | features/assessments | 4 |
@@ -478,21 +482,17 @@
 | core/storage | core/knowledge | 3 |
 | features/academy | features/assessments | 3 |
 | features/delivery | core/delivery | 3 |
+| features/enterprise | core/errors | 3 |
 | features/enterprise | core/storage | 3 |
 | features/home | core/assessments | 3 |
 | features/home | features/knowledge | 3 |
 | features/home | features/labs | 3 |
 | features/knowledge | core/storage | 3 |
+| features/labs | core/errors | 3 |
 | features/projects | core/projects | 3 |
 | features/workspace | core/knowledge | 3 |
 | core/administration | core/serialization | 2 |
 | core/enterprise | core/storage | 2 |
-| core/notifications | core/calendar | 2 |
-| core/notifications | core/projects | 2 |
-| core/storage | core/enterprise | 2 |
-| core/storage | core/labs | 2 |
-| core/storage | core/library | 2 |
-| core/storage | core/projects | 2 |
 
 ## 3. ربط القائمة بالوظائف الموجودة
 
