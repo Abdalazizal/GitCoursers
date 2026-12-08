@@ -1,0 +1,1413 @@
+{
+ "schema": 1,
+ "scope": "أول 50 نظامًا في المحفظة (section_01_item_01 حتى section_06_item_05)",
+ "source": "assets/data/enterprise_requirements.json",
+ "evidence": "لكل نظام سطر القبول القابل لإعادة الاختبار، وملفات التنفيذ، واختبارات آلية بأسمائها الحرفية. اختبار test/portfolio/acceptance_registry_test.dart يتحقق من وجود كل ملف وكل اسم.",
+ "limits": "الأدلة اختبارات Unit وWidget (Flutter) واختبارات خادم (Node). لم تُشغّل لكل نظام اختبارات Integration على جهاز Android أو متصفح حقيقي، ولا تغني عن قبول بشري مؤسسي.",
+ "systems": [
+  {
+   "id": "section_01_item_01",
+   "title": "لوحة الطالب",
+   "acceptance": "لوحة شخصية تتحدث بعد تعديل أي مهمة دون إعادة تشغيل",
+   "implementation": [
+    "lib/features/home/learner_dashboard_screen.dart",
+    "lib/core/home/home_hub.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/learner_dashboard_live_update_test.dart",
+     "name": "task counts update live after the task is completed",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/learner_dashboard_live_update_test.dart",
+     "name": "the dashboard shows the same counts after being closed and reopened",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/learner_dashboard_live_update_test.dart",
+     "name": "a corrupt plan record shows a recovery message and is not overwritten",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/learner_dashboard_live_update_test.dart",
+     "name": "a missing plan record opens without an error message",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_01_item_02",
+   "title": "مؤشرات الأداء",
+   "acceptance": "إظهار مصدر كل مؤشر وعدم نسبة التقييم الذاتي إلى إتقان مؤكد",
+   "implementation": [
+    "lib/features/home/home_module_screen.dart",
+    "lib/core/home/home_hub.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/home_metric_evidence_edges_test.dart",
+     "name": "an empty source shows 0 / 0 and no percentage instead of a fake score",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_metric_evidence_edges_test.dart",
+     "name": "an unreadable lesson graph makes the lessons metric unavailable",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_phase01_metrics_test.dart",
+     "name": "provenance is explicit; completion is not objective mastery",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_phase01_metrics_test.dart",
+     "name": "a corrupt source is never displayed as trustworthy zero",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_01_item_03",
+   "title": "متابعة التقدم",
+   "acceptance": "إكمال النشاط لا يغيّر إتقان مهارة دون قاعدة تقييم واضحة",
+   "implementation": [
+    "lib/features/home/home_module_screen.dart",
+    "lib/core/academy/curriculum_skill_evidence.dart",
+    "lib/core/learning/lesson_progress.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/home_phase01_metrics_test.dart",
+     "name": "provenance is explicit; completion is not objective mastery",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_reading_revisions_test.dart",
+     "name": "prerequisites include transitive unmet lessons and never invent skill mastery",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_reading_revisions_test.dart",
+     "name": "checkpoint preserves notes and validates paragraph boundaries without awarding completion",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/curriculum_skill_evidence_v375_test.dart",
+     "name": "legacy and inconsistent attempts cannot assert skill completion",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_01_item_04",
+   "title": "خطة اليوم",
+   "acceptance": "تظل المواعيد متسقة مع التقويم والإشعارات بعد التعديل",
+   "implementation": [
+    "lib/features/home/home_module_screen.dart",
+    "lib/core/home/home_hub.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/home_plan_calendar_sync_test.dart",
+     "name": "completion updates linked calendar but not unrelated sessions",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_plan_calendar_sync_test.dart",
+     "name": "rescheduling preserves calendar hour and custom edits",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/v404_calendar_reminders_test.dart",
+     "name": "Reminder times are deterministic, ordered, and cancel when archived",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "أوقات التذكير محسوبة ومختبرة آليًا؛ وصول إشعار النظام الفعلي إلى الهاتف لم يُختبر آليًا."
+  },
+  {
+   "id": "section_01_item_05",
+   "title": "المهام العاجلة",
+   "acceptance": "لا تتكرر المهمة ولا تضيع بعد التأجيل أو تغيير الأولوية",
+   "implementation": [
+    "lib/features/home/home_module_screen.dart",
+    "lib/core/home/home_urgency.dart",
+    "lib/core/home/urgent_priority_engine.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/home_urgent_postpone_test.dart",
+     "name": "postpones an overdue task keeping its ID and recording the reason",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_urgent_postpone_test.dart",
+     "name": "a second postponement keeps the original date as postponedFrom",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_urgent_postpone_test.dart",
+     "name": "invalid postponements are rejected without changing the source",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_urgent_tasks_edges_test.dart",
+     "name": "a non-boolean done value stays visible as unfinished, so an overdue task is never hidden",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_01_item_06",
+   "title": "آخر نشاط",
+   "acceptance": "إظهار الفرق بين وقت تسجيل الإنجاز ووقت الممارسة الفعلي",
+   "implementation": [
+    "lib/features/home/home_module_screen.dart",
+    "lib/core/home/home_hub.dart",
+    "lib/core/home/home_activity_reference.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s01_home_acceptance_test.dart",
+     "name": "a focus session carries both its practice start and its record time",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s01_home_acceptance_test.dart",
+     "name": "an event without a known practice time does not invent one",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s01_home_acceptance_test.dart",
+     "name": "a practice time after the record time is dropped as invalid",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s01_home_acceptance_test.dart",
+     "name": "the focus event opens its original session through the practice time",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "وقت الممارسة معروف لجلسات التركيز؛ المهام لا تحمل وقت ممارسة فلا يُختلق لها."
+  },
+  {
+   "id": "section_01_item_07",
+   "title": "توصيات التعلم",
+   "acceptance": "كل توصية تحمل سببها ومصدرها ولا تغيّر البيانات دون موافقة",
+   "implementation": [
+    "lib/features/home/home_module_screen.dart",
+    "lib/core/home/home_recommendation_actions.dart",
+    "lib/core/home/home_recommendation_controls.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/home_recommendation_actions_test.dart",
+     "name": "each suggestion type names its evidence",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_recommendation_actions_test.dart",
+     "name": "accepting a lesson adds one linked task for today with its source",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_recommendation_actions_test.dart",
+     "name": "accepting refuses a lesson that already has an unfinished task",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_recommendation_controls_phase01_test.dart",
+     "name": "dismissal lasts one day and never mutates a learning record",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_01_item_08",
+   "title": "اختصارات مخصصة",
+   "acceptance": "لا يظهر إجراء غير مصرح؛ يعمل الاختصار ويعرض حالة النجاح/الفشل",
+   "implementation": [
+    "lib/features/home/home_module_screen.dart",
+    "lib/core/home/home_launch_shortcut.dart",
+    "lib/core/home/home_shortcut_context.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s01_home_acceptance_test.dart",
+     "name": "the launcher can start only its four known actions",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s01_home_acceptance_test.dart",
+     "name": "a launcher shortcut that cannot run says why",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s01_home_acceptance_test.dart",
+     "name": "a launcher shortcut that can run opens its action",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s01_home_acceptance_test.dart",
+     "name": "in the list an unavailable shortcut is disabled with its reason and an available one opens",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/home_launch_shortcut_test.dart",
+     "name": "unknown, non-string and non-launchable values are refused",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/v544_shortcut_advanced_test.dart",
+     "name": "workflow rejects arbitrary code-like ids",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "الاختصارات إجراءات الطالب نفسه؛ لا توجد صلاحيات أدوار أخرى داخل هذا النظام."
+  },
+  {
+   "id": "section_02_item_01",
+   "title": "المجالات",
+   "acceptance": "لا يتكرر معرّف أو مجال بتصنيف متعارض",
+   "implementation": [
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/core/academy/academy_domains.dart",
+    "lib/core/academy/academy_curriculum.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/academy_domains_owner_test.dart",
+     "name": "a new field with the same normalised title under the same parent is refused",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_departments_v598_test.dart",
+     "name": "department transfer refuses duplicate codes within the same field",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_departments_v598_test.dart",
+     "name": "department identity collisions under same field reject, not across fields",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_curriculum_test.dart",
+     "name": "يرفض التبعية الخاطئة والمعرّفات المكررة والمفقودة",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_02_item_02",
+   "title": "الأقسام التعليمية",
+   "acceptance": "نقل الفرع لا يكسر روابط الدورات والطلاب",
+   "implementation": [
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/core/academy/academy_tree.dart",
+    "lib/core/academy/academy_domains.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s02_curriculum_acceptance_test.dart",
+     "name": "moving a discipline keeps its courses, lessons, prerequisites and learner progress linked",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s02_curriculum_acceptance_test.dart",
+     "name": "a published branch is not moved, so its learners are never re-parented",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_tree_test.dart",
+     "name": "moving an item above one of its ancestors is refused as a cycle",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_domains_test.dart",
+     "name": "merging keeps the oldest field, moves children and archives the rest",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_02_item_03",
+   "title": "المسارات",
+   "acceptance": "لا يُنشر مسار يفتقر إلى متطلبات أساسية معرَّفة",
+   "implementation": [
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/core/academy/academy_track.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/academy_track_test.dart",
+     "name": "a track needs entry requirements and at least one lesson before publishing",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_track_test.dart",
+     "name": "publication of a track reports the missing entry requirements",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_track_hierarchy_edges_test.dart",
+     "name": "a track cannot be published while its discipline is still a draft",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_02_item_04",
+   "title": "البرامج",
+   "acceptance": "تتبع إنجاز البرنامج من إنجاز وحداته الفعلية",
+   "implementation": [
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/core/academy/academy_program.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/academy_program_edges_test.dart",
+     "name": "progress rounds down, ignores archived lessons, and a program with no lessons shows zero",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_program_edges_test.dart",
+     "name": "reaching the threshold exactly qualifies, and a blank title is reported first",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_02_item_05",
+   "title": "الدورات",
+   "acceptance": "تغيير دورة منشورة لا يفسد سجلات تقدم المسجلين",
+   "implementation": [
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/core/academy/academy_course.dart",
+    "lib/core/academy/lesson_reading.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/academy_reading_revisions_test.dart",
+     "name": "published edits rejected and approved edits return to draft preserving identity",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_course_test.dart",
+     "name": "progress rows for an existing lesson are not orphaned, but a missing lesson is reported",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_course_test.dart",
+     "name": "archiving a lesson keeps its progress record valid",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/curriculum_restore_guard_v382_test.dart",
+     "name": "منع حذف درس مع تقدم دراسة مرتبط به",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_02_item_06",
+   "title": "الوحدات",
+   "acceptance": "تحتفظ الوحدة بترتيبها وروابطها عند نقلها",
+   "implementation": [
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/core/academy/academy_units.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/academy_units_test.dart",
+     "name": "a moved unit keeps its position and its lessons links",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_units_test.dart",
+     "name": "moving a unit up renumbers its siblings and keeps the others in order",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_02_item_07",
+   "title": "الأسابيع",
+   "acceptance": "مسار بلا أسابيع يظل صالحاً إذا كان التصميم غير أسبوعي",
+   "implementation": [
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/core/academy/academy_weeks.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/academy_weeks_test.dart",
+     "name": "weeks are optional: a unit with lessons directly under it stays valid",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_weeks_test.dart",
+     "name": "a delayed week hands its unfinished lessons to the next week, keeping their IDs",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_02_item_08",
+   "title": "الدروس",
+   "acceptance": "يمكن دراسة درس وتسجيل تقدم ثم استعادته بعد الإغلاق",
+   "implementation": [
+    "lib/features/academy/lesson_reading_screen.dart",
+    "lib/core/academy/lesson_reading.dart",
+    "lib/core/learning/lesson_progress.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/lesson_progress_test.dart",
+     "name": "progress update preserves unrelated records",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/lesson_reading_widget_test.dart",
+     "name": "reader stores a sourced note and checkpoint without awarding progress; withdrawal hides content",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/position_and_prerequisite_editing_test.dart",
+     "name": "is saved for a lesson in progress without changing updatedAt or the percentage",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_02_item_09",
+   "title": "المهارات",
+   "acceptance": "لا تمنح كفاءة اعتماداً على مدة مشاهدة فقط",
+   "implementation": [
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/core/academy/curriculum_skill_evidence.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/curriculum_skill_evidence_v375_test.dart",
+     "name": "two questions cannot pass; three of four is below 80 percent",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/curriculum_skill_evidence_v375_test.dart",
+     "name": "unpublished skill cannot be unblocked by a locally graded attempt",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/media_viewing_history_v378_test.dart",
+     "name": "replays increase observed time; position is not declared completion",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_02_item_10",
+   "title": "المتطلبات السابقة",
+   "acceptance": "يكتشف المحرك دائرة الاعتماد قبل حفظها",
+   "implementation": [
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/core/academy/academy_curriculum.dart",
+    "lib/core/academy/curriculum_prerequisite_governance.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/academy_prerequisite_links_edges_test.dart",
+     "name": "a three step loop is a cycle; a chain is not",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_prerequisite_links_edges_test.dart",
+     "name": "the same pair under another id is a duplicate; the reverse pair is a cycle",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_curriculum_test.dart",
+     "name": "روابط المتطلبات تمنع التكرار والدورات الدائرية",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_02_item_11",
+   "title": "استيراد المناهج",
+   "acceptance": "استيراد خاطئ لا يزيل منهج الشبكات والأمن السابق",
+   "implementation": [
+    "lib/features/academy/curriculum_studio_screen.dart",
+    "lib/core/academy/curriculum_import_governance.dart",
+    "lib/core/academy/academy_csv_import.dart",
+    "lib/core/academy/curriculum_restore_guard.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/curriculum_import_governance_v657_test.dart",
+     "name": "add-only never overwrites existing ID",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_csv_import_test.dart",
+     "name": "imported rows are always drafts, even when the file says published",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/academy_csv_import_test.dart",
+     "name": "bad rows are skipped with a warning naming the line, and the good rows stay",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/curriculum_restore_guard_v382_test.dart",
+     "name": "يرفض نسخة منهج غير سليمة قبل السماح بإجرائها",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_03_item_01",
+   "title": "مشغل الفيديو",
+   "acceptance": "يستأنف الفيديو من الموضع المحفوظ عندما يتوفر المصدر",
+   "implementation": [
+    "lib/features/workspace/media_studio.dart",
+    "lib/features/academy/lesson_video_panel.dart",
+    "lib/core/academy/media_viewing_history.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/media_resume_position_test.dart",
+     "name": "a saved position in the middle of the file is resumed exactly",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/media_resume_position_test.dart",
+     "name": "a missing record, another file or an invalid identity starts from the beginning",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "يُستأنف الموضع عند اختيار الملف المحلي المطابق نفسه؛ بايتات الوسائط لا تُحفظ في التطبيق."
+  },
+  {
+   "id": "section_03_item_02",
+   "title": "مشغل الصوت",
+   "acceptance": "يحفظ موضع الاستماع ويُظهر حالات عدم دعم الترميز",
+   "implementation": [
+    "lib/features/workspace/media_studio.dart",
+    "lib/features/academy/audio_lesson_screen.dart",
+    "lib/core/academy/audio_listening.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/audio_listening_test.dart",
+     "name": "supported formats are case-insensitive; others get a clear message",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/audio_listening_test.dart",
+     "name": "saving the position records completion only when the end is reached, and keeps the first completion time",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/audio_listening_edges_test.dart",
+     "name": "an unknown duration stores the position but gives no percent and no completion",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "مدخل المحفظة يفتح استوديو الوسائط؛ مشغل صوت الدرس يُفتح من شاشة قراءة الدرس."
+  },
+  {
+   "id": "section_03_item_03",
+   "title": "قارئ PDF",
+   "acceptance": "يميز PDF المصور عن النصي ولا يعد باستخراج غير موجود",
+   "implementation": [
+    "lib/features/library/local_files_screen.dart",
+    "lib/core/content/book_file_importer.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s03_media_offline_acceptance_test.dart",
+     "name": "a PDF with a text layer gives its text with honest warnings",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s03_media_offline_acceptance_test.dart",
+     "name": "an image-only PDF is refused with the OCR explanation, no fake text",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "التطبيق لا يجري OCR؛ الملف المصور يُرفض استخراج نصه مع ذكر السبب."
+  },
+  {
+   "id": "section_03_item_04",
+   "title": "العروض التفاعلية",
+   "acceptance": "تسجل نتيجة نشاط تفاعلي منفصلة عن مشاهدة الشريحة",
+   "implementation": [
+    "lib/features/academy/lesson_presentation_screen.dart",
+    "lib/core/academy/presentation_activities.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s03_media_offline_acceptance_test.dart",
+     "name": "activities come only from published questions of a linked skill",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s03_media_offline_acceptance_test.dart",
+     "name": "viewing and answering are separate; the first answer is the result",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s03_media_offline_acceptance_test.dart",
+     "name": "a new lesson version starts a new record and keeps the old one",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s03_media_offline_acceptance_test.dart",
+     "name": "on screen: answering a slide activity is stored apart from viewing, and lesson progress is untouched",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_03_item_05",
+   "title": "مرفقات الدروس",
+   "acceptance": "لا يفتح الطالب مرفقاً محجوباً أو غير مرخص",
+   "implementation": [
+    "lib/features/academy/lesson_attachments_hub_screen.dart",
+    "lib/features/academy/lesson_attachments_screen.dart",
+    "lib/core/academy/lesson_attachments.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s03_learning_hall_acceptance_test.dart",
+     "name": "an attachment without a declared licence is refused to learners",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s03_learning_hall_acceptance_test.dart",
+     "name": "a blocked attachment is refused to learners and exported by no one",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s03_learning_hall_acceptance_test.dart",
+     "name": "archived attachments and replaced versions are refused to learners",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s03_learning_hall_acceptance_test.dart",
+     "name": "the portfolio entry lists each lesson with how many attachments learners can open",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s03_learning_hall_acceptance_test.dart",
+     "name": "a learner sees why a blocked or unlicensed file is closed and gets no open button for it",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s03_learning_hall_acceptance_test.dart",
+     "name": "an editor declares the licence and blocks a file; the records change accordingly",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "منع التصدير يخفي زر الحفظ فقط؛ لا يمنع تصوير الشاشة وليس حماية تقنية من النسخ (ليس DRM)."
+  },
+  {
+   "id": "section_03_item_06",
+   "title": "تتبع المشاهدة",
+   "acceptance": "لا يُحسب تشغيل الملف الخلفي وحده فهماً أو إتقاناً",
+   "implementation": [
+    "lib/features/academy/media_viewing_history_screen.dart",
+    "lib/features/academy/lesson_video_panel.dart",
+    "lib/core/academy/media_viewing_history.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/learning_hall_v661_test.dart",
+     "name": "seek and pause do not accrue viewing time",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/learning_hall_v661_test.dart",
+     "name": "playing interval is bounded by actual elapsed wall time",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/media_player_watch_edges_test.dart",
+     "name": "no movement, backward movement, a pause or zero elapsed time earns nothing",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/learning_hall_v662_test.dart",
+     "name": "PDF chapter position, bookmarks and notes do not alter lesson status",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "مشغل فيديو الدرس يتوقف عند انتقال التطبيق إلى الخلفية، فلا يُحتسب وقت خلفي."
+  },
+  {
+   "id": "section_03_item_07",
+   "title": "الملاحظات الجانبية",
+   "acceptance": "تعود الملاحظة إلى مصدرها الدقيق عند فتحه",
+   "implementation": [
+    "lib/features/academy/learning_hall_screen.dart",
+    "lib/features/academy/lesson_reading_screen.dart",
+    "lib/core/academy/lesson_summary_bridge.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/lesson_summary_links_v374_test.dart",
+     "name": "source anchor round-trips to lesson ID, version and paragraph",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/lesson_notes_lifecycle_v376_test.dart",
+     "name": "add, revise, archive, restore preserve source and stable identity",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_03_item_08",
+   "title": "التعلم دون اتصال",
+   "acceptance": "يظهر بوضوح ما هو متاح دون إنترنت وما يحتاج اتصالاً",
+   "implementation": [
+    "lib/features/academy/offline_study_screen.dart",
+    "lib/core/academy/offline_study_packs.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s03_media_offline_acceptance_test.dart",
+     "name": "the offline screen lists what works offline and what needs a connection",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s03_media_offline_acceptance_test.dart",
+     "name": "the export says how many attachments a pack leaves out",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/offline_study_packs_v377_test.dart",
+     "name": "published local lesson and attachment survive a portable round-trip",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_04_item_01",
+   "title": "ملخصاتي",
+   "acceptance": "الملخص محفوظ ومستعاد ويرتبط بدرسه الأصلي",
+   "implementation": [
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/core/knowledge/knowledge_studio.dart",
+    "lib/core/academy/lesson_summary_bridge.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/lesson_summary_links_v374_test.dart",
+     "name": "only active summaries attached to the same lesson are returned",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/lesson_summary_bridge_v373_test.dart",
+     "name": "الاقتباس يحتفظ بمعرّف المصدر ونسخته والفقرة دون تعديل المصدر",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_studio_test.dart",
+     "name": "النسخة الاحتياطية تتحقق من محتوى الملخصات الجديدة",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_04_item_02",
+   "title": "المحرر الغني",
+   "acceptance": "لا يُفقد التنسيق العربي أو جزء من النص عند التصدير",
+   "implementation": [
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/core/knowledge/knowledge_export.dart",
+    "lib/core/knowledge/markdown_preview.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/knowledge_export_test.dart",
+     "name": "the Word package holds the required parts and the Arabic text survives unzipping",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_export_test.dart",
+     "name": "the Word body escapes markup and marks paragraphs right-to-left",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_export_test.dart",
+     "name": "control characters are removed so the Word body stays valid XML",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_04_item_03",
+   "title": "القوالب",
+   "acceptance": "القالب يغيّر بنية العرض دون إتلاف محتوى الملخص",
+   "implementation": [
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/core/knowledge/knowledge_templates.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/knowledge_templates_spec_test.dart",
+     "name": "applying a template to a summary keeps the whole existing text",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_templates_spec_test.dart",
+     "name": "applying a template to an empty summary gives just the template",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_04_item_04",
+   "title": "مقتطفات الأكواد",
+   "acceptance": "عرض النص البرمجي آمن ولا ينفذ تلقائياً",
+   "implementation": [
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/core/knowledge/code_snippets.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/code_snippets_spec_test.dart",
+     "name": "safe copy removes invisible characters and turns Windows line breaks into plain ones",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/code_snippets_spec_test.dart",
+     "name": "dart code gets keyword, string and comment tokens",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "المقتطفات تُعرض وتُلوّن نصًا فقط؛ لا يوجد مسار تنفيذ للكود داخل الاستوديو."
+  },
+  {
+   "id": "section_04_item_05",
+   "title": "الوسوم",
+   "acceptance": "تغيير الوسم لا يقطع ارتباط الملخص بالدروس",
+   "implementation": [
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/core/knowledge/knowledge_tags.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s04_knowledge_acceptance_test.dart",
+     "name": "merging a tag keeps the summary linked to its lesson and paragraph",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_tags_test.dart",
+     "name": "a merge changes only the summaries it touches: their update time moves, versions do not",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_04_item_06",
+   "title": "المجلدات",
+   "acceptance": "نقل ملخص لا يحذفه من البحث العالمي",
+   "implementation": [
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/core/knowledge/knowledge_folders.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/knowledge_folders_test.dart",
+     "name": "moving keeps the summary searchable globally and creates no version",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_04_item_07",
+   "title": "البحث",
+   "acceptance": "تُرجع النتائج سجلات المستخدم المصرح بها فقط",
+   "implementation": [
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/core/knowledge/knowledge_search.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/knowledge_account_scope_test.dart",
+     "name": "all nine knowledge keys are isolated from legacy and other accounts",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_account_scope_test.dart",
+     "name": "guest namespace cannot collide with account named guest",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "البحث يجري على سجلات الحساب المفتوح على الجهاز فقط."
+  },
+  {
+   "id": "section_04_item_08",
+   "title": "المشاركة",
+   "acceptance": "لا ينشر ملخص خاص دون تأكيد صريح",
+   "implementation": [
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/core/knowledge/knowledge_share.dart",
+    "lib/core/knowledge/knowledge_studio.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/knowledge_lifecycle_test.dart",
+     "name": "a skipped step, the same state, an unknown state and an archived summary are refused",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_lifecycle_test.dart",
+     "name": "the full path draft, saved, review, shared, saved is accepted step by step",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_share_test.dart",
+     "name": "the JSON copy is read-only, omits the internal id, and applies the same redaction",
+     "runner": "flutter"
+    },
+    {
+     "file": "backend/test/knowledge_collaboration.test.cjs",
+     "name": "outsider denied",
+     "runner": "node"
+    },
+    {
+     "file": "backend/test/knowledge_collaboration.test.cjs",
+     "name": "recipient read only",
+     "runner": "node"
+    }
+   ],
+   "limits": "نسخة العرض محلية ولا تُرسل لأي جهة؛ المشاركة مع شخص آخر تمر بنافذة «مشاركة نسخة مستقلة» بمستلم محدد وتحقق الخادم."
+  },
+  {
+   "id": "section_04_item_09",
+   "title": "الإصدارات",
+   "acceptance": "استعادة نسخة قديمة لا تحذف النسخة الحديثة بلا نسخة احتياطية",
+   "implementation": [
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/core/knowledge/knowledge_versions.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/knowledge_studio_test.dart",
+     "name": "تحرير واستعادة الإصدار القديم دون إتلاف الحالي",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_versions_test.dart",
+     "name": "timeline lists every version newest first, with the current one flagged",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_04_item_10",
+   "title": "التصدير",
+   "acceptance": "النص العربي قابل للقراءة ولا يُفسد التنسيق",
+   "implementation": [
+    "lib/features/knowledge/knowledge_studio_screen.dart",
+    "lib/core/knowledge/knowledge_export.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/knowledge_export_test.dart",
+     "name": "the Word package holds the required parts and the Arabic text survives unzipping",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_export_test.dart",
+     "name": "bundled Markdown keeps the order and separates the summaries",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_05_item_01",
+   "title": "محرر الأكواد",
+   "acceptance": "لا ينفذ كود الطلاب في خادم غير معزول",
+   "implementation": [
+    "lib/features/labs/lab_workspace_screen.dart",
+    "lib/features/labs/python_trace_screen.dart",
+    "lib/core/labs/py_trace.dart",
+    "lib/core/labs/code_solutions.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "the tracer never imports a module and stops an endless loop",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "a saved solution is validated, kept, and never deleted while active",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "no lab module can reach the host: no files, sockets or processes",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "التنفيذ محاكاة داخل التطبيق (متتبع بايثون تعليمي)؛ لا يوجد خادم تنفيذ."
+  },
+  {
+   "id": "section_05_item_02",
+   "title": "مختبر الشبكات",
+   "acceptance": "المحاكاة التعليمية مفصولة عن شبكات الإنتاج",
+   "implementation": [
+    "lib/features/labs/network_link_lab_screen.dart",
+    "lib/core/labs/network_topology.dart",
+    "lib/core/labs/network_link_model.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "invalid addresses are refused and delivery follows the topology",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "no lab module can reach the host: no files, sockets or processes",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_05_item_03",
+   "title": "محاكي الطرفية",
+   "acceptance": "لا تسمح الطرفية بالوصول إلى ملفات المضيف أو أسراره",
+   "implementation": [
+    "lib/features/labs/lab_workspace_screen.dart",
+    "lib/core/labs/terminal_simulator.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "host paths and unknown commands are refused; the budget is enforced",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "no lab module can reach the host: no files, sockets or processes",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_05_item_04",
+   "title": "التحديات",
+   "acceptance": "تفسير نتيجة التحدي مع دليل قابل للمراجعة",
+   "implementation": [
+    "lib/features/labs/lab_workspace_screen.dart",
+    "lib/features/labs/lab_practice_tabs.dart",
+    "lib/core/labs/lab_challenges.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "an authored challenge keeps its lesson, skill and rubric",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "the self-check explains what is open and never claims a pass",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "section_05_item_04 + _06: a challenge written on screen takes a fingerprinted submission and refuses a second one while pending",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_05_item_05",
+   "title": "خطوات التدريب",
+   "acceptance": "يرتبط كل تنفيذ بالدرس والكفاءة المستهدفة",
+   "implementation": [
+    "lib/features/labs/lab_workspace_screen.dart",
+    "lib/features/labs/lab_practice_tabs.dart",
+    "lib/core/labs/lab_practice.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "a plan without a lesson, a skill or a success criterion is refused",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "every execution carries the plan lesson and skill to the log",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "without lessons and skills no plan can be created",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "a plan created on screen is tied to a lesson and skill, and its execution is logged with them",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_05_item_06",
+   "title": "رفع الحلول",
+   "acceptance": "يمكن إثبات وقت التسليم دون كشف ملفات طالب لآخر",
+   "implementation": [
+    "lib/features/labs/lab_workspace_screen.dart",
+    "lib/features/labs/lab_practice_tabs.dart",
+    "lib/core/labs/lab_workflow.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "the fingerprint proves the time and content and detects tampering",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "the receipt proves the submission without the solution or the file",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "resubmission: refused while pending, versioned after a revision",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "البصمة SHA-256 محلية وتثبت سلامة المحتوى ووقت التسجيل على الجهاز، وليست ختمًا زمنيًا من جهة خارجية."
+  },
+  {
+   "id": "section_05_item_07",
+   "title": "تقييم المشاريع",
+   "acceptance": "يمكن للطالب رؤية سبب الدرجة وخطوات التحسين",
+   "implementation": [
+    "lib/features/labs/lab_workspace_screen.dart",
+    "lib/features/labs/lab_practice_tabs.dart",
+    "lib/core/labs/submission_review.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "lost points need a reason and a partial score needs next steps",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "a correction keeps the earlier evaluation and is explained",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "section_05_item_07: rubric grading on screen needs a named reviewer and a reason for each lost point; a correction keeps the first evaluation",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "التقييم والتصحيح يتطلبان مراجعًا مسمى؛ التصحيح يضيف نسخة ولا يمحو الأولى."
+  },
+  {
+   "id": "section_05_item_08",
+   "title": "سجل المحاولات",
+   "acceptance": "لا تضيع محاولات الفشل وتُمنع السجلات المكررة",
+   "implementation": [
+    "lib/features/labs/lab_workspace_screen.dart",
+    "lib/features/labs/lab_practice_tabs.dart",
+    "lib/core/labs/lab_practice.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "duplicates are refused and a retry must point at a failure",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "failures are never dropped when the log is full",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s05_labs_acceptance_test.dart",
+     "name": "the CSV export keeps every column and neutralises formulas",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_06_item_01",
+   "title": "بنك الأسئلة",
+   "acceptance": "لا ينشر سؤال بلا إجابة مرجعية وتفسير عند الحاجة",
+   "implementation": [
+    "lib/features/assessments/objective_quiz_screen.dart",
+    "lib/core/assessments/question_governance.dart",
+    "lib/core/assessments/objective_quiz.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "a question without an explanation can be neither submitted nor published",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "publishing needs a named reviewer; only published questions reach quizzes",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_06_item_02",
+   "title": "الاختبارات القصيرة",
+   "acceptance": "يُحفظ تقدم محاولة عند الانقطاع وفق السياسة",
+   "implementation": [
+    "lib/features/assessments/objective_quiz_screen.dart",
+    "lib/core/assessments/quiz_session.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "answers are saved and an interrupted attempt resumes within the policy window",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "the daily attempt limit blocks a new graded attempt",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "closing the quiz mid-attempt and reopening it resumes the saved answers",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_06_item_03",
+   "title": "الاختبارات النهائية",
+   "acceptance": "لا يطلع مستخدم غير مخول على أسئلة محجوبة",
+   "implementation": [
+    "lib/features/assessments/academy_exam_desk_screen.dart",
+    "lib/features/assessments/exam_question_bank_screen.dart"
+   ],
+   "tests": [
+    {
+     "file": "backend/test/academy_exam_question_bank.test.cjs",
+     "name": "student, unaffiliated and disabled staff and a changed app account cannot access bank content",
+     "runner": "node"
+    },
+    {
+     "file": "backend/test/academy_exam_objective_key.test.cjs",
+     "name": "key access enforces campus, department, current authentication, revision and the independent reviewer role",
+     "runner": "node"
+    },
+    {
+     "file": "backend/test/academy_exam_directory.test.cjs",
+     "name": "an approved exam in a different department or track cannot leak through a valid cohort query",
+     "runner": "node"
+    },
+    {
+     "file": "test/academy_exam_desk_screen_test.dart",
+     "name": "staff do not see the student completion card",
+     "runner": "flutter"
+    }
+   ],
+   "limits": "الحجب يُفرض في الخادم (Cloud Functions وقواعد Firestore)؛ أدلته اختبارات Node للخادم."
+  },
+  {
+   "id": "section_06_item_04",
+   "title": "الأسئلة العشوائية",
+   "acceptance": "يمكن مراجعة سبب اختيار الأسئلة لكل محاولة",
+   "implementation": [
+    "lib/features/assessments/objective_quiz_screen.dart",
+    "lib/core/assessments/quiz_practice.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "each attempt records why its questions were chosen and re-checks it",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "balanced selection takes turns between subjects and levels",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "a random attempt saved from the screen explains and re-checks its selection",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  },
+  {
+   "id": "section_06_item_05",
+   "title": "مستويات الصعوبة",
+   "acceptance": "تغيير مستوى سؤال لا يمس محاولات قديمة",
+   "implementation": [
+    "lib/features/assessments/objective_quiz_screen.dart",
+    "lib/core/assessments/quiz_practice.dart"
+   ],
+   "tests": [
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "an answer keeps the level recorded at grading after the level changes",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "attempts saved before levels were recorded fall back to the bank, and say so",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/portfolio/s06_exams_acceptance_test.dart",
+     "name": "a level is suggested only after five answers and never applied by itself",
+     "runner": "flutter"
+    }
+   ],
+   "limits": ""
+  }
+ ]
+}

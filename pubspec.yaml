@@ -69,6 +69,7 @@ flutter:
     - assets/data/enterprise_extension_catalog.json
     - assets/data/official_system_order.json
     - assets/data/project_scope.json
+    - assets/data/portfolio_acceptance_first50.json
     - assets/ai/intent_model.json
     - assets/fonts/ibm_plex_sans_arabic/OFL.txt
     - assets/branding/smart_horizons_mark.svg
