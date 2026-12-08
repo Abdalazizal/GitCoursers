@@ -1,3 +1,4 @@
+import 'academy_app_bar.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class CloudRequired extends StatelessWidget {
     if (ready ?? Firebase.apps.isNotEmpty) return builder(context);
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AcademyAppBar(title: Text(title)),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -107,7 +108,7 @@ class _InstitutionScopedState extends State<InstitutionScoped> {
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) {
             return Scaffold(
-                appBar: AppBar(title: Text(widget.title)),
+                appBar: AcademyAppBar(title: Text(widget.title)),
                 body: const Center(child: CircularProgressIndicator()));
           }
           final (state, id) =
@@ -139,7 +140,7 @@ class _InstitutionScopedState extends State<InstitutionScoped> {
       BuildContext context, IconData icon, String headline, String body) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: AcademyAppBar(title: Text(widget.title)),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),

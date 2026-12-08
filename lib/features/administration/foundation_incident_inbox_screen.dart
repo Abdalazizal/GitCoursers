@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -230,13 +231,14 @@ class _InboxState extends State<_FoundationIncidentInboxScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-          appBar:
-              AppBar(title: const Text('إشعارات التصعيد الخاصة بي'), actions: [
-            IconButton(
-                onPressed: _busy ? null : () => _load(true),
-                icon: const Icon(Icons.refresh),
-                tooltip: 'تحديث')
-          ]),
+          appBar: AcademyAppBar(
+              title: const Text('إشعارات التصعيد الخاصة بي'),
+              actions: [
+                IconButton(
+                    onPressed: _busy ? null : () => _load(true),
+                    icon: const Icon(Icons.refresh),
+                    tooltip: 'تحديث')
+              ]),
           body: ListView(padding: const EdgeInsets.all(12), children: [
             const Text(
                 'إشعارات داخل التطبيق فقط. لا تُرسل رسائل خارجية. اضغط على الإشعار للاطلاع على حالة السجل الحالية.'),

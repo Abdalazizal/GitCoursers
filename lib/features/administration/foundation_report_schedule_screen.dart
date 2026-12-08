@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
@@ -195,47 +196,50 @@ class _ScheduleState extends FoundationInstitutionAdminState<
     return Theme(
         data: theme,
         child: Scaffold(
-            appBar:
-                AppBar(title: const Text('جدولة التقارير والاحتفاظ'), actions: [
-              IconButton(
-                  tooltip: 'مراجعات السياسة',
-                  onPressed: busy || !same
-                      ? null
-                      : () async {
-                          await Navigator.push(
+            appBar: AcademyAppBar(
+                title: const Text('جدولة التقارير والاحتفاظ'),
+                actions: [
+                  IconButton(
+                      tooltip: 'مراجعات السياسة',
+                      onPressed: busy || !same
+                          ? null
+                          : () async {
+                              await Navigator.push(
+                                  context,
+                                  MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          FoundationReportPolicyHistoryScreen(
+                                              initialInstitution:
+                                                  institution.text.trim(),
+                                              initialDays: _days)));
+                              if (mounted && same) setState(clearData);
+                            },
+                      icon: const Icon(Icons.history)),
+                  IconButton(
+                      tooltip: 'تنبيهات الجدولة',
+                      onPressed: busy || !same
+                          ? null
+                          : () => Navigator.push(
                               context,
                               MaterialPageRoute<void>(
-                                  builder: (_) =>
-                                      FoundationReportPolicyHistoryScreen(
-                                          initialInstitution:
-                                              institution.text.trim(),
-                                          initialDays: _days)));
-                          if (mounted && same) setState(clearData);
-                        },
-                  icon: const Icon(Icons.history)),
-              IconButton(
-                  tooltip: 'تنبيهات الجدولة',
-                  onPressed: busy || !same
-                      ? null
-                      : () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                              builder: (_) => FoundationReportAlertsScreen(
-                                  initialInstitution: institution.text.trim(),
-                                  initialDays: _days))),
-                  icon: const Icon(Icons.notifications_outlined)),
-              IconButton(
-                  tooltip: 'سلة التقارير',
-                  onPressed: busy || !same
-                      ? null
-                      : () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                              builder: (_) => FoundationReportTrashScreen(
-                                  initialInstitution: institution.text.trim(),
-                                  initialDays: _days))),
-                  icon: const Icon(Icons.restore_from_trash))
-            ]),
+                                  builder: (_) => FoundationReportAlertsScreen(
+                                      initialInstitution:
+                                          institution.text.trim(),
+                                      initialDays: _days))),
+                      icon: const Icon(Icons.notifications_outlined)),
+                  IconButton(
+                      tooltip: 'سلة التقارير',
+                      onPressed: busy || !same
+                          ? null
+                          : () => Navigator.push(
+                              context,
+                              MaterialPageRoute<void>(
+                                  builder: (_) => FoundationReportTrashScreen(
+                                      initialInstitution:
+                                          institution.text.trim(),
+                                      initialDays: _days))),
+                      icon: const Icon(Icons.restore_from_trash))
+                ]),
             body: !same
                 ? const Center(child: Text('أعد تسجيل الدخول.'))
                 : ListView(padding: const EdgeInsets.all(16), children: [

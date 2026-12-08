@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +15,8 @@ import 'widgets/academy_program_visual_identity.dart';
 import 'academy_unit_lesson_transfers_screen.dart';
 import 'academy_unit_availability_screen.dart';
 import 'academy_unit_report_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// A dedicated, server-reviewed unit editor. No direct client catalog writes.
 /// The existing course outline is the canonical storage for lesson unitId links.
@@ -94,7 +98,7 @@ class _AcademyUnitsManagementScreenState
       });
       if (_courseId.text.isNotEmpty) await _loadCourse();
     } catch (e) {
-      if (mounted) setState(() => _message = '$e');
+      if (mounted) setState(() => _message = describeError(e));
     }
   }
 
@@ -182,7 +186,9 @@ class _AcademyUnitsManagementScreenState
             'تم تحميل أحدث خطة معتمدة من الخادم؛ يمكن تعديلها وإرسالها للمراجعة.';
       });
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذر تحميل الدورة: $e');
+      if (mounted) {
+        setState(() => _message = 'تعذر تحميل الدورة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -385,7 +391,9 @@ class _AcademyUnitsManagementScreenState
       setState(() => _message = 'أُرسلت الخطة للمراجعة المستقلة، رقم الطلب: '
           '${(result.data as Map)['requestId']}. لن تظهر للطلاب قبل اعتماد الإدارة.');
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذر إرسال المقترح: $e');
+      if (mounted) {
+        setState(() => _message = 'تعذر إرسال المقترح: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -470,7 +478,9 @@ class _AcademyUnitsManagementScreenState
         await _loadCourse();
       }
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذر تنفيذ القرار: $e');
+      if (mounted) {
+        setState(() => _message = 'تعذر تنفيذ القرار: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -485,7 +495,8 @@ class _AcademyUnitsManagementScreenState
             .snapshots(),
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Text('تعذر عرض طلبات المراجعة: ${snapshot.error}');
+            return Text(
+                'تعذر عرض طلبات المراجعة: ${describeError(snapshot.error)}');
           }
           if (!snapshot.hasData) return const LinearProgressIndicator();
           final docs = snapshot.data!.docs.toList()
@@ -548,7 +559,7 @@ class _AcademyUnitsManagementScreenState
                                               'وحدات مقترح حذفها: ${(row['removedUnitIds'] as List).join('، ')}'),
                                       ],
                                     ),
-                                  Wrap(spacing: 8, children: [
+                                  HorizonFlow(spacing: 8, children: [
                                     if (canApprove)
                                       FilledButton(
                                           onPressed: _busy
@@ -596,7 +607,8 @@ class _AcademyUnitsManagementScreenState
             _catalog.where('type', isEqualTo: 'course').limit(50).snapshots(),
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Text('تعذر عرض قائمة الدورات: ${snapshot.error}');
+            return Text(
+                'تعذر عرض قائمة الدورات: ${describeError(snapshot.error)}');
           }
           if (!snapshot.hasData) return const LinearProgressIndicator();
           return Wrap(spacing: 6, runSpacing: 6, children: [
@@ -617,7 +629,7 @@ class _AcademyUnitsManagementScreenState
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-          appBar: AppBar(title: const Text('مركز التحكم في الوحدات')),
+          appBar: AcademyAppBar(title: const Text('مركز التحكم في الوحدات')),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             const Text(
                 'إدارة مؤسسية للوحدات: إنشاء وتعديل ونسخ وترتيب وحذف آمن، '

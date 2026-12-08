@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -264,7 +265,7 @@ class _AssessmentInsightsScreenState extends State<AssessmentInsightsScreen> {
         ]);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AcademyAppBar(
           title: const Text('تحليل التقييمات حسب المادة'),
           bottom: const HorizonAppBarAccent()),
       body: HorizonListView.children(

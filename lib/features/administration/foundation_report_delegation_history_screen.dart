@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
@@ -85,7 +86,7 @@ class _HistoryState extends FoundationInstitutionAdminState<
   Widget build(BuildContext context) => Theme(
       data: FoundationReportDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('تاريخ التفويض'), actions: [
+          appBar: AcademyAppBar(title: const Text('تاريخ التفويض'), actions: [
             IconButton(
                 tooltip: 'تحديث',
                 onPressed: busy ? null : () => load(),

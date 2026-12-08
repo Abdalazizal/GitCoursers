@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/discard_changes_guard.dart';
 import '../../../app/widgets/horizon_motion_list.dart';
@@ -9,6 +10,8 @@ import '../../../app/horizon_theme_extension.dart';
 
 import '../../../core/home/dashboard_layout.dart';
 import '../../../core/home/student_visual_settings.dart';
+
+import '../../../core/errors/academy_error_text.dart';
 
 /// Full-page, responsive customization studio. It only edits a draft; the
 /// parent owns persistence so cancelling cannot overwrite saved preferences.
@@ -174,7 +177,8 @@ class _StudentCustomizationStudioState
       }
     } catch (error) {
       if (mounted) {
-        setState(() => _refreshNotice = 'تعذّر تحديث البيانات: $error');
+        setState(() =>
+            _refreshNotice = 'تعذّر تحديث البيانات: ${describeError(error)}');
       }
     } finally {
       if (mounted) setState(() => _refreshing = false);
@@ -262,8 +266,8 @@ class _StudentCustomizationStudioState
       }
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('تعذر قراءة ملف التخصيص: $error')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('تعذر قراءة ملف التخصيص: ${describeError(error)}')));
       }
     } finally {
       controller.dispose();
@@ -487,7 +491,7 @@ class _StudentCustomizationStudioState
         const _SectionTitle(Icons.layers_rounded, 'إدارة الأقسام وترتيبها',
             'إظهار أو إخفاء الأقسام مع تغيير ترتيبها وحجمها'),
         const SizedBox(height: 12),
-        Wrap(spacing: 7, runSpacing: 7, children: [
+        HorizonFlow(spacing: 7, runSpacing: 7, children: [
           OutlinedButton.icon(
               onPressed: _exportProfile,
               icon: const Icon(Icons.ios_share_outlined),
@@ -941,7 +945,7 @@ class _StudentCustomizationStudioState
             color: Color(0xFFD9EAFF),
             border: Border(top: BorderSide(color: Color(0xFFA2C7F1)))),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-        child: Wrap(
+        child: HorizonFlow(
             alignment: WrapAlignment.spaceBetween,
             spacing: 8,
             runSpacing: 8,

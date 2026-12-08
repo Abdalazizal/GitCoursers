@@ -1,3 +1,7 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -17,6 +21,8 @@ import '../../core/learning/learning_graph.dart';
 import '../../core/storage/local_store.dart';
 import '../../core/storage/extended_backup_validation.dart';
 import 'track_picker.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Genuine auto-graded local multiple-choice tests. The older self-reported
 /// recall assessment remains available separately and is never mixed here.
@@ -107,7 +113,7 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
         });
       }
     } catch (e) {
-      if (mounted) _message('تعذر حفظ السؤال: $e');
+      if (mounted) _message('تعذر حفظ السؤال: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -411,7 +417,7 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
         takingQuiz = true;
       });
     } catch (e) {
-      _message('تعذر بدء الاختبار دون تغيير البيانات: $e');
+      _message('تعذر بدء الاختبار دون تغيير البيانات: ${describeError(e)}');
     }
   }
 
@@ -444,7 +450,9 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
         });
       }
     } catch (e) {
-      if (mounted) _message('لم تُحفظ النتيجة، حاول مجدداً: $e');
+      if (mounted) {
+        _message('لم تُحفظ النتيجة، حاول مجدداً: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -551,10 +559,12 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
             QuizPractice.retrySet(attempts, bank, RetryScope.stillWrong);
         return [
           Text('تحليل الأخطاء', style: theme.textTheme.titleLarge),
-          Wrap(spacing: 8, runSpacing: 6, children: [
-            Chip(label: Text('محاولات محللة: ${report.attemptsAnalysed}')),
-            Chip(label: Text('أسئلة أُخطئ فيها: ${report.questions.length}')),
-            Chip(label: Text('ما زالت خاطئة: ${again.length}')),
+          HorizonFlow(spacing: 8, runSpacing: 6, children: [
+            HorizonInfoChip(
+                label: Text('محاولات محللة: ${report.attemptsAnalysed}')),
+            HorizonInfoChip(
+                label: Text('أسئلة أُخطئ فيها: ${report.questions.length}')),
+            HorizonInfoChip(label: Text('ما زالت خاطئة: ${again.length}')),
           ]),
           if (report.legacyAttempts > 0)
             Text(
@@ -655,7 +665,7 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                 q['skillId'] == widget.initialSkillId))
         .length;
     return Scaffold(
-      appBar: AppBar(
+      appBar: AcademyAppBar(
           title: Text(_practiceTitle ?? 'الاختبارات الموضوعية'),
           bottom: const HorizonAppBarAccent(),
           actions: [
@@ -676,12 +686,12 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                       result = null;
                     })),
           ]),
-      floatingActionButton: showBank && loadError == null
+      floatingActionButton: autoHideFab(showBank && loadError == null
           ? FloatingActionButton.extended(
               onPressed: saving ? null : () => _editQuestion(),
               icon: const Icon(Icons.add),
               label: const Text('سؤال جديد'))
-          : null,
+          : null),
       body: HorizonListView
           .children(padding: const EdgeInsets.all(18), children: [
         const HorizonHero(
@@ -734,9 +744,9 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                           'يمكن ربط السؤال بمهارة منشورة. اجتياز 3 أسئلة فريدة على الأقل بنسبة 80٪ في محاولة واحدة '
                           'يستوفي شرط التدريب المحلي المرتبط بالمهارة، ولا يمنح شهادة أو صلاحية مؤسسية.'),
                       const SizedBox(height: 8),
-                      Wrap(spacing: 8, children: [
-                        Chip(label: Text('الأسئلة النشطة: $active')),
-                        Chip(
+                      HorizonFlow(spacing: 8, children: [
+                        HorizonInfoChip(label: Text('الأسئلة النشطة: $active')),
+                        HorizonInfoChip(
                             label:
                                 Text('المحاولات المحفوظة: ${attempts.length}')),
                       ]),
@@ -829,7 +839,7 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                     : Icons.radio_button_unchecked),
                 onTap: () => setState(() => selections[position] = i)),
           const SizedBox(height: 12),
-          Wrap(spacing: 12, children: [
+          HorizonFlow(spacing: 12, children: [
             OutlinedButton(
                 onPressed:
                     position == 0 ? null : () => setState(() => position--),

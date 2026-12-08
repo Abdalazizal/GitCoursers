@@ -1,5 +1,5 @@
 name: smart_horizons_academy
-description: Smart Horizons Comprehensive Academy - offline first Android and Web.
+description: Smart Horizons Comprehensive Academy - offline first on Android, iOS, Web, Windows, macOS and Linux.
 publish_to: none
 version: 6.206.0+412
 environment:
@@ -36,6 +36,10 @@ dependencies:
   syncfusion_flutter_pdf: ^28.2.12
   highlighting: ^0.9.0+11.8.0
   local_auth: ^3.0.2
+  # Windows playback (V6.207 phase 7): video_player and just_audio have no
+  # Windows implementation of their own; these register one.
+  video_player_win: ^3.3.2
+  just_audio_windows: ^0.2.4
 dev_dependencies:
   flutter_test:
     sdk: flutter

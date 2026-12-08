@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -147,7 +148,7 @@ class _ReconciliationState
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('تدقيق محافظ الإنجازات')),
+          appBar: AcademyAppBar(title: const Text('تدقيق محافظ الإنجازات')),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             const Text(
                 'مطابقة كامل سجل الإيصالات حتى 2000 إيصال. لا يمكن إنشاء نقاط أو تغيير الإيصالات أو الدرجات الرسمية بهذه الأداة.'),

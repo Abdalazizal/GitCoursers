@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_datetime_control.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,8 @@ import '../../core/notifications/notification_preferences.dart';
 import '../../core/learning/study_planner.dart';
 import '../../core/storage/local_store.dart';
 import '../workspace/study_planner_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class HomeAlertsScreen extends StatefulWidget {
   const HomeAlertsScreen({super.key, required this.store});
@@ -101,8 +104,8 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('تعذر تحديث إشعارات Android: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('تعذر تحديث إشعارات Android: ${describeError(e)}')));
       }
     } finally {
       if (mounted) setState(() => syncing = false);
@@ -125,8 +128,8 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
       if (mounted) setState(() => snoozes = updated);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذر تأجيل العرض: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('تعذر تأجيل العرض: ${describeError(e)}')));
       }
     }
   }
@@ -162,8 +165,8 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('لم تُحفظ حالة المهمة: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('لم تُحفظ حالة المهمة: ${describeError(e)}')));
       }
     }
   }
@@ -173,7 +176,8 @@ class _HomeAlertsScreenState extends State<HomeAlertsScreen> {
     final rows = HomeAlerts.upcoming(
         plan: plan, sessions: sessions, snoozes: snoozes, now: DateTime.now());
     return Scaffold(
-        appBar: AppBar(title: const Text('مركز التذكيرات الذكي'), actions: [
+        appBar:
+            AcademyAppBar(title: const Text('مركز التذكيرات الذكي'), actions: [
           IconButton(
               onPressed: _reload,
               tooltip: 'تحديث',

@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -13,6 +16,8 @@ import '../../core/assessments/objective_quiz.dart';
 import '../../core/learning/lesson_progress.dart';
 import '../../core/storage/local_store.dart';
 import '../library/platform/pdf_view.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Personal PDF reading with page-index bookmarks and annotations.
 /// PDF bytes never leave the device or enter Hive. Only source SHA-256 and
@@ -109,7 +114,8 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
       });
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'تعذر فتح PDF دون تغيير البيانات: $e');
+        setState(() =>
+            _error = 'تعذر فتح PDF دون تغيير البيانات: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -150,7 +156,9 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
       try {
         await _commit(LearningHallPdfNotes.move(current, page, count));
       } catch (e) {
-        if (mounted) setState(() => _error = 'تعذر حفظ موضع الصفحة: $e');
+        if (mounted) {
+          setState(() => _error = 'تعذر حفظ موضع الصفحة: ${describeError(e)}');
+        }
       }
     });
   }
@@ -164,7 +172,9 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
       final next = LearningHallPdfNotes.mark(moved, _currentPage);
       await _commit(next);
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر حفظ العلامة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر حفظ العلامة: ${describeError(e)}');
+      }
     }
   }
 
@@ -199,7 +209,9 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
       await _commit(
           LearningHallPdfNotes.note(moved, page: _currentPage, text: text));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر حفظ الملاحظة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر حفظ الملاحظة: ${describeError(e)}');
+      }
     } finally {
       ctl.dispose();
     }
@@ -247,7 +259,10 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر اعتماد مراجعة المصدر: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'تعذر اعتماد مراجعة المصدر: ${describeError(e)}');
+      }
     }
   }
 
@@ -264,13 +279,14 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
     final marks =
         (record?['bookmarks'] as List? ?? []).whereType<Map>().toList();
     return Scaffold(
-        appBar:
-            AppBar(title: Text('قارئ PDF — ${widget.lessonTitle}'), actions: [
-          IconButton(
-              onPressed: _busy ? null : _pick,
-              tooltip: 'اختيار ملف PDF',
-              icon: const Icon(Icons.folder_open))
-        ]),
+        appBar: AcademyAppBar(
+            title: Text('قارئ PDF — ${widget.lessonTitle}'),
+            actions: [
+              IconButton(
+                  onPressed: _busy ? null : _pick,
+                  tooltip: 'اختيار ملف PDF',
+                  icon: const Icon(Icons.folder_open))
+            ]),
         body: Column(children: [
           Padding(
               padding: const EdgeInsets.all(12),
@@ -294,7 +310,7 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
                       style: TextStyle(
                           color: Theme.of(context).colorScheme.error)),
                 if (bytes != null)
-                  Wrap(spacing: 8, children: [
+                  HorizonFlow(spacing: 8, children: [
                     OutlinedButton.icon(
                         onPressed: _stale ? null : _bookmark,
                         icon: const Icon(Icons.bookmark_add_outlined),
@@ -305,9 +321,10 @@ class _PdfState extends State<LearningHallPdfReaderScreen> {
                         label: const Text('ملاحظة للصفحة')),
                   ]),
                 if (marks.isNotEmpty)
-                  Wrap(spacing: 6, children: [
+                  HorizonFlow(spacing: 6, children: [
                     for (final m in marks)
-                      Chip(label: Text('علامة ص ${((m['page'] as int) + 1)}'))
+                      HorizonInfoChip(
+                          label: Text('علامة ص ${((m['page'] as int) + 1)}'))
                   ]),
                 if (currentNotes.isNotEmpty)
                   Column(children: [

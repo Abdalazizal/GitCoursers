@@ -50,3 +50,8 @@ Thumbs.db
 # Python bytecode (tool/audit, tool/functional_sweep)
 __pycache__/
 *.pyc
+
+# Firebase build configuration (V6.207 phase 7): kept out of the repository
+# like google-services.json; only the empty example is committed.
+config/firebase*.json
+!config/firebase.example.json

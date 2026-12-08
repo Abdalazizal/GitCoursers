@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_charts.dart';
 import '../../app/widgets/horizon_surfaces.dart';
@@ -104,14 +106,14 @@ class LabOverviewBanner extends StatelessWidget {
                             ]))),
                       ])
                     else
-                      Wrap(spacing: 8, runSpacing: 2, children: [
-                        Chip(
+                      HorizonFlow(spacing: 8, runSpacing: 2, children: [
+                        HorizonInfoChip(
                             avatar: const Icon(Icons.code, size: 17),
                             label: Text('الحلول: $activeSolutions')),
-                        Chip(
+                        HorizonInfoChip(
                             avatar: const Icon(Icons.history, size: 17),
                             label: Text('المحاولات: ${attempts.length}')),
-                        Chip(
+                        HorizonInfoChip(
                             avatar:
                                 const Icon(Icons.assignment_outlined, size: 17),
                             label: Text('قيد المراجعة: $pending')),

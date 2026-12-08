@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -24,6 +25,8 @@ import '../../core/learning/study_plan.dart';
 import '../../core/storage/local_store.dart';
 import 'home_focus_screen.dart';
 import 'home_goals_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Single entry for the full 'what / study / check off / reflect' daily flow.
 class HomeJourneyScreen extends StatefulWidget {
@@ -171,7 +174,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
         });
       }
     } catch (e) {
-      _toast('تعذر حفظ الرحلة الدراسية: $e');
+      _toast('تعذر حفظ الرحلة الدراسية: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -292,7 +295,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
       await _save(HomeJourney.linkPlanTask(journeys, current['id'].toString(),
           chosen.isEmpty ? null : chosen, planTasks));
     } catch (e) {
-      _toast('تعذر ربط الخطة: $e');
+      _toast('تعذر ربط الخطة: ${describeError(e)}');
     }
   }
 
@@ -338,7 +341,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
           choice.isEmpty ? null : choice,
           learningNodes));
     } catch (e) {
-      _toast('تعذر ربط المصدر التعليمي: $e');
+      _toast('تعذر ربط المصدر التعليمي: ${describeError(e)}');
     }
   }
 
@@ -384,7 +387,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
           choice.isEmpty ? null : choice,
           curriculumNodes));
     } catch (e) {
-      _toast('تعذر ربط البرنامج الأكاديمي: $e');
+      _toast('تعذر ربط البرنامج الأكاديمي: ${describeError(e)}');
     }
   }
 
@@ -394,7 +397,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
       await _save(HomeJourney.setStep(
           journeys, journeyId, stepId, done, DateTime.now()));
     } catch (e) {
-      _toast('تعذر تحديث الخطوة: $e');
+      _toast('تعذر تحديث الخطوة: ${describeError(e)}');
     }
   }
 
@@ -480,7 +483,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
       await _save(HomeJourney.updateDetails(journeys, current['id'].toString(),
           title: title.text, budgetSeconds: h * 3600 + m * 60 + sec));
     } catch (e) {
-      _toast('تعذر تعديل الرحلة: $e');
+      _toast('تعذر تعديل الرحلة: ${describeError(e)}');
     } finally {
       title.dispose();
       hours.dispose();
@@ -531,7 +534,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
       await _save(HomeJourney.linkGoal(
           journeys, current['id'].toString(), choice.isEmpty ? null : choice));
     } catch (e) {
-      _toast('تعذر تحديث ارتباط الهدف: $e');
+      _toast('تعذر تحديث ارتباط الهدف: ${describeError(e)}');
     }
   }
 
@@ -556,7 +559,7 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
     try {
       await _save(HomeJourney.delete(journeys, id));
     } catch (e) {
-      _toast('تعذر حذف الرحلة: $e');
+      _toast('تعذر حذف الرحلة: ${describeError(e)}');
     }
   }
 
@@ -566,7 +569,8 @@ class _HomeJourneyScreenState extends State<HomeJourneyScreen> {
     final steps = current?['steps'] is List ? current!['steps'] as List : [];
     final done = current == null ? 0 : HomeJourney.doneCount(current);
     return Scaffold(
-        appBar: AppBar(title: const Text('يومي الدراسي الذكي'), actions: [
+        appBar:
+            AcademyAppBar(title: const Text('يومي الدراسي الذكي'), actions: [
           IconButton(
               tooltip: 'تحديث',
               onPressed: () => setState(_load),

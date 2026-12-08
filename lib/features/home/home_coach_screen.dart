@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +24,8 @@ import '../../core/learning/study_planner.dart';
 import '../workspace/study_planner_screen.dart';
 import '../../core/storage/local_store.dart';
 import 'home_focus_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Local explanation-based learning planner. It never sends student data out.
 class HomeCoachScreen extends StatefulWidget {
@@ -208,8 +213,8 @@ class _HomeCoachScreenState extends State<HomeCoachScreen> {
               'أُضيفت $newItems جلسات. افتح التقويم لتحديث إشعارات Android.')));
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذر حفظ الجلسات: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('تعذر حفظ الجلسات: ${describeError(e)}')));
       }
     } finally {
       if (mounted) setState(() => saving = false);
@@ -226,7 +231,8 @@ class _HomeCoachScreenState extends State<HomeCoachScreen> {
           widget.store.readRecords(StudyPlanner.sessionsKey).length;
     } catch (_) {}
     return Scaffold(
-      appBar: AppBar(title: const Text('مساعد الدراسة المحلي'), actions: [
+      appBar:
+          AcademyAppBar(title: const Text('مساعد الدراسة المحلي'), actions: [
         IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: 'إعادة التحليل',
@@ -456,11 +462,13 @@ class _HomeCoachScreenState extends State<HomeCoachScreen> {
                       icon: Icons.insights_rounded,
                       subtitle:
                           'بطاقات سريعة مستوحاة من الهوية المرجعية الداكنة'),
-                  Wrap(spacing: 8, runSpacing: 8, children: [
-                    Chip(label: Text('اقتراحات ${suggested.length}')),
-                    Chip(
+                  HorizonFlow(spacing: 8, runSpacing: 8, children: [
+                    HorizonInfoChip(
+                        label: Text('اقتراحات ${suggested.length}')),
+                    HorizonInfoChip(
                         label: Text('الدقائق المقترحة $totalSuggestedMinutes')),
-                    Chip(label: Text('كل الأولويات ${ranked.length}')),
+                    HorizonInfoChip(
+                        label: Text('كل الأولويات ${ranked.length}')),
                   ]),
                   const SizedBox(height: 8),
                   const Text(

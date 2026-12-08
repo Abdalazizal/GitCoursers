@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
@@ -7,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'exam_answer_key.dart';
 import 'exam_question_editor.dart';
 import 'exam_schedule_picker.dart';
+import '../../core/errors/academy_error_text.dart';
 export 'exam_question_editor.dart' show editExamQuestion;
 
 typedef _Row = Map<String, dynamic>;
@@ -331,7 +334,9 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
                 'أضيف ${added.length} من الأسئلة. سبق إدراج بقية الاختيار.')));
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر إدراج أسئلة البنك. $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر إدراج أسئلة البنك. ${describeError(e)}');
+      }
     }
   }
 
@@ -550,7 +555,7 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
         Text('موعد الحصة بتوقيت الفصل • $_selectedSlot'),
       Text('موعد الحصة بتوقيت الجهاز',
           style: Theme.of(context).textTheme.titleMedium),
-      Wrap(spacing: 8, children: [
+      HorizonFlow(spacing: 8, children: [
         OutlinedButton(
             onPressed: () => _date(true),
             child: Text('البداية • ${_when(_start)}')),
@@ -614,7 +619,7 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
                     })),
       Text('أسئلة الورقة (${_questions.length})',
           style: Theme.of(context).textTheme.titleMedium),
-      Wrap(spacing: 8, children: [
+      HorizonFlow(spacing: 8, children: [
         TextButton.icon(
             onPressed: () => _edit(),
             icon: const Icon(Icons.add),
@@ -717,7 +722,7 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
         child: Directionality(
             textDirection: TextDirection.rtl,
             child: Scaffold(
-              appBar: AppBar(
+              appBar: AcademyAppBar(
                   title: Text(widget.initial == null
                       ? 'إعداد اختبار جديد'
                       : 'تحرير مسودة الاختبار')),
@@ -748,7 +753,7 @@ class _ExamDefinitionEditorState extends State<ExamDefinitionEditor> {
                                       color: Theme.of(context)
                                           .colorScheme
                                           .error))),
-                        Wrap(spacing: 8, children: [
+                        HorizonFlow(spacing: 8, children: [
                           OutlinedButton(
                               onPressed: _busy || _stale
                                   ? null

@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +12,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'academy_attendance_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Institutional department controls. The local offline operations are never
 /// treated as approved HR, SIS, assessment or enrollment evidence.
@@ -308,7 +313,9 @@ class _AcademyDepartmentEnterpriseScreenState
       }
       await action();
     } catch (e) {
-      if (mounted) setState(() => _message = 'رفض الخادم/التحقق: $e');
+      if (mounted) {
+        setState(() => _message = 'رفض الخادم/التحقق: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -446,7 +453,7 @@ class _AcademyDepartmentEnterpriseScreenState
         _message = 'أُضيفت مسودة $id إلى قائمة الدفعة دون كتابة على الخادم.';
       });
     } catch (error) {
-      setState(() => _message = 'خطأ تجهيز الدفعة: $error');
+      setState(() => _message = 'خطأ تجهيز الدفعة: ${describeError(error)}');
     }
   }
 
@@ -926,7 +933,8 @@ class _AcademyDepartmentEnterpriseScreenState
 
   Widget _buildContent(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(title: const Text('إدارة الأقسام التعليمية المؤسسية')),
+        appBar: AcademyAppBar(
+            title: const Text('إدارة الأقسام التعليمية المؤسسية')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           Text(
               'المؤسسة: ${widget.institutionId} — صلاحياتك: ${_rights.join('، ')}'),
@@ -1038,7 +1046,7 @@ class _AcademyDepartmentEnterpriseScreenState
                       labelText: 'معرّف السجل الفريد بالإنجليزية')),
               for (final field in fields[_type] ?? const <String>[])
                 _fieldWidget(field),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 FilledButton(
                     onPressed: _busy || !_rights.contains(_writeRight)
                         ? null
@@ -1164,7 +1172,7 @@ class _AcademyDepartmentEnterpriseScreenState
                     border: OutlineInputBorder(),
                     labelText:
                         'اختياري: JSON array للدفعة (يتجاوز قائمة الانتظار)')),
-            Wrap(spacing: 8, children: [
+            HorizonFlow(spacing: 8, children: [
               OutlinedButton(
                   onPressed: _busy ? null : () => _batch(preview: true),
                   child: const Text('معاينة والتحقق الخادمي بلا حفظ')),
@@ -1373,7 +1381,7 @@ class _AcademyDepartmentEnterpriseScreenState
                 if (grant['workflowStatus'] == 'submitted') ...[
                   Text(
                       'المقترح: ${grant['pending'] is Map ? ((_map(grant['pending'])['rights'] as List? ?? []).join('، ')) : 'لا يوجد'}'),
-                  Wrap(spacing: 8, children: [
+                  HorizonFlow(spacing: 8, children: [
                     TextButton(
                         onPressed: _busy
                             ? null
@@ -1499,7 +1507,7 @@ class _AcademyDepartmentEnterpriseScreenState
                 if (_rights.contains('approve') &&
                     source['environmentEnabled'] == true) ...[
                   if (source['workflowStatus'] == 'submitted')
-                    Wrap(spacing: 8, children: [
+                    HorizonFlow(spacing: 8, children: [
                       TextButton(
                           onPressed: _busy
                               ? null
@@ -1512,7 +1520,7 @@ class _AcademyDepartmentEnterpriseScreenState
                           child: const Text('رفض الطلب')),
                     ])
                   else
-                    Wrap(spacing: 8, children: [
+                    HorizonFlow(spacing: 8, children: [
                       if (source['active'] != true)
                         TextButton(
                             onPressed: _busy
@@ -1624,7 +1632,7 @@ class _AcademyDepartmentEnterpriseScreenState
                                       labelText:
                                           'مبرر القرار (15 حرفًا على الأقل)')),
                               Text('المراجعة الحالية: $_identityRevision'),
-                              Wrap(spacing: 8, children: [
+                              HorizonFlow(spacing: 8, children: [
                                 FilledButton(
                                     onPressed: _busy
                                         ? null
@@ -1702,9 +1710,9 @@ class _AcademyDepartmentEnterpriseScreenState
             ],
             const Divider(),
             if (_sourceSummary.isNotEmpty)
-              Wrap(spacing: 10, children: [
+              HorizonFlow(spacing: 10, children: [
                 for (final entry in _sourceSummary.entries)
-                  Chip(
+                  HorizonInfoChip(
                       label: Text(
                           '${sourceStates[entry.key] ?? entry.key}: ${entry.value}')),
               ]),

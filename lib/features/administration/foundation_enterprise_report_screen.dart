@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'foundation_operations_health_screen.dart';
@@ -135,7 +136,7 @@ class _ReportState extends FoundationInstitutionAdminState<
     return Theme(
         data: theme,
         child: Scaffold(
-            appBar: AppBar(
+            appBar: AcademyAppBar(
                 title: const Text('التقارير التشغيلية المؤسسية'),
                 actions: [
                   if (delegated && _healthAllowed)

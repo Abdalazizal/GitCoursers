@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -22,6 +23,8 @@ import 'lab_overview_banner.dart';
 import 'widgets/reference_network_preview.dart';
 import '../../app/widgets/premium_stat_grid.dart';
 import '../../app/widgets/reference_design_shell.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Section 05 workspace: editor (write-only), terminal (local simulator),
 /// training steps, challenges and submissions, teacher review, attempt log,
@@ -119,7 +122,7 @@ class LabWorkspaceScreen extends StatelessWidget {
       length: tabs.length,
       initialIndex: initialTab.clamp(0, tabs.length - 1),
       child: Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('المختبرات'),
             actions: [
               IconButton(
@@ -383,7 +386,7 @@ class _EditorTabState extends State<_EditorTab> {
         _snack(context, 'حُفظ الحل في القائمة (لم يُشغَّل).');
       }
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر حفظ الحل: $error');
+      if (mounted) _snack(context, 'تعذر حفظ الحل: ${describeError(error)}');
     }
   }
 
@@ -399,7 +402,7 @@ class _EditorTabState extends State<_EditorTab> {
         _snack(context, 'أُرشف الحل ولم يُحذف.');
       }
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر الأرشفة: $error');
+      if (mounted) _snack(context, 'تعذر الأرشفة: ${describeError(error)}');
     }
   }
 
@@ -434,7 +437,7 @@ class _EditorTabState extends State<_EditorTab> {
         _snack(context, 'حُذف الحل نهائياً، وحُفظت نسخة احتياطية منه.');
       }
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر الحذف: $error');
+      if (mounted) _snack(context, 'تعذر الحذف: ${describeError(error)}');
     }
   }
 
@@ -451,7 +454,7 @@ class _EditorTabState extends State<_EditorTab> {
         _snack(context, 'استُعيد الحل إلى القائمة النشطة.');
       }
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر الاستعادة: $error');
+      if (mounted) _snack(context, 'تعذر الاستعادة: ${describeError(error)}');
     }
   }
 
@@ -466,7 +469,7 @@ class _EditorTabState extends State<_EditorTab> {
         _snack(context, 'استُرجع الحل إلى القائمة.');
       }
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر الاسترجاع: $error');
+      if (mounted) _snack(context, 'تعذر الاسترجاع: ${describeError(error)}');
     }
   }
 
@@ -493,7 +496,7 @@ class _EditorTabState extends State<_EditorTab> {
         _snack(context, 'حُفظ التعديل على الحل (لم يُشغَّل).');
       }
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر حفظ التعديل: $error');
+      if (mounted) _snack(context, 'تعذر حفظ التعديل: ${describeError(error)}');
     }
   }
 
@@ -551,7 +554,7 @@ class _EditorTabState extends State<_EditorTab> {
         _snack(context, 'تم حفظ المسودة (للكتابة فقط، لا يُشغَّل الكود).');
       }
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر الحفظ: $error');
+      if (mounted) _snack(context, 'تعذر الحفظ: ${describeError(error)}');
     }
   }
 
@@ -726,7 +729,7 @@ class _TerminalTabState extends State<_TerminalTab> {
         _snack(context, 'حُفظ ناتج الطرفية (${lines.length} سطراً).');
       }
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر حفظ الناتج: $error');
+      if (mounted) _snack(context, 'تعذر حفظ الناتج: ${describeError(error)}');
     }
   }
 
@@ -894,7 +897,7 @@ class _ChallengesTabState extends State<_ChallengesTab> {
       await widget.store.writeRecords(
           LabChallenges.progressKey, LabChallenges.saveProgress(rows, row));
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر حفظ التقدم: $error');
+      if (mounted) _snack(context, 'تعذر حفظ التقدم: ${describeError(error)}');
     }
   }
 
@@ -917,7 +920,7 @@ class _ChallengesTabState extends State<_ChallengesTab> {
         _snack(context, 'أُرسل الحل وهو بانتظار مراجعة المعلم.');
       }
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر الإرسال: $error');
+      if (mounted) _snack(context, 'تعذر الإرسال: ${describeError(error)}');
     }
   }
 
@@ -1085,7 +1088,7 @@ class _ReviewTabState extends State<_ReviewTab> {
       await widget.store.writeRecords(LabWorkflow.submissionsKey, next);
       if (mounted) setState(() {});
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر الحفظ: $error');
+      if (mounted) _snack(context, 'تعذر الحفظ: ${describeError(error)}');
     }
   }
 
@@ -1191,7 +1194,7 @@ class _AttemptsTabState extends State<_AttemptsTab> {
       await widget.store.writeRecords(LabWorkflow.attemptsKey, next);
       if (mounted) setState(() {});
     } catch (error) {
-      if (mounted) _snack(context, 'تعذر التسجيل: $error');
+      if (mounted) _snack(context, 'تعذر التسجيل: ${describeError(error)}');
     }
   }
 

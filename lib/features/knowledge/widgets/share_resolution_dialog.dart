@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -224,7 +225,7 @@ class _ShareResolutionState extends State<ShareResolutionDialog> {
                                           }))
                           ]),
                           if (!allChosen)
-                            Wrap(spacing: 6, runSpacing: 4, children: [
+                            HorizonFlow(spacing: 6, runSpacing: 4, children: [
                               for (final side
                                   in ShareResolutionConflictCard.labels.keys)
                                 OutlinedButton(

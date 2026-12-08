@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../core/security/session_bound_callable.dart';
 import '../auth/secure_reauthentication.dart';
 import 'dart:math';
@@ -124,7 +125,8 @@ class _FoundationIdentityScreenState extends State<FoundationIdentityScreen> {
       child: Directionality(
           textDirection: TextDirection.rtl,
           child: Scaffold(
-            appBar: AppBar(title: const Text('الهوية والأجهزة'), actions: [
+            appBar:
+                AcademyAppBar(title: const Text('الهوية والأجهزة'), actions: [
               IconButton(
                   tooltip: 'تحديث',
                   onPressed: _busy ? null : () => _run(() async {}),

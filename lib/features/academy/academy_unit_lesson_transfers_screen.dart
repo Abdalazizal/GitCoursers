@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -10,6 +11,8 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Transfers require an independently approved, server-verified transaction.
 /// The UI does not write directly to academy_catalog or transfer records.
@@ -128,7 +131,10 @@ class _AcademyUnitLessonTransfersScreenState
         _notice = 'تم تحميل بيانات الدورة والطلبات من الخادم.';
       });
     } catch (error) {
-      if (mounted) setState(() => _notice = 'تعذر تحميل البيانات: $error');
+      if (mounted) {
+        setState(
+            () => _notice = 'تعذر تحميل البيانات: ${describeError(error)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -188,7 +194,10 @@ class _AcademyUnitLessonTransfersScreenState
       setState(() =>
           _notice = 'تم إرسال طلب النقل للمراجعة: ${response['requestId']}.');
     } catch (error) {
-      if (mounted) setState(() => _notice = 'تعذر إرسال طلب النقل: $error');
+      if (mounted) {
+        setState(
+            () => _notice = 'تعذر إرسال طلب النقل: ${describeError(error)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -263,7 +272,9 @@ class _AcademyUnitLessonTransfersScreenState
         setState(() => _notice = 'تم تنفيذ قرار $action وحفظ سجل التدقيق.');
       }
     } catch (error) {
-      if (mounted) setState(() => _notice = 'تعذر تنفيذ القرار: $error');
+      if (mounted) {
+        setState(() => _notice = 'تعذر تنفيذ القرار: ${describeError(error)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -274,12 +285,14 @@ class _AcademyUnitLessonTransfersScreenState
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-          appBar: AppBar(title: const Text('نقل الدروس بين الوحدات'), actions: [
-            IconButton(
-                onPressed: _busy ? null : _load,
-                icon: const Icon(Icons.refresh),
-                tooltip: 'تحديث من الخادم'),
-          ]),
+          appBar: AcademyAppBar(
+              title: const Text('نقل الدروس بين الوحدات'),
+              actions: [
+                IconButton(
+                    onPressed: _busy ? null : _load,
+                    icon: const Icon(Icons.refresh),
+                    tooltip: 'تحديث من الخادم'),
+              ]),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             const Text(
                 'نقل مدقّق بإذن المعلم واعتماد الإدارة، دون فقدان ملف الدرس أو أنشطته.'),

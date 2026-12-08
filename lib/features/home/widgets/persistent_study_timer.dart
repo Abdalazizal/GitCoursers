@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../../../core/storage/local_store.dart';
 import '../../../core/learning/study_duration.dart' as core;
 
+import '../../../core/errors/academy_error_text.dart';
+
 /// Canonical duration is seconds. Legacy plan consumers can use rounded-up
 /// minutes; the exact duration is never silently replaced by that estimate.
 class StudyDuration {
@@ -112,7 +114,9 @@ class _PersistentStudyTimerDialogState
       await widget.store.write(_key, state.encode());
       if (mounted) setState(() => _clock = state);
     } catch (error) {
-      if (mounted) setState(() => _error = 'تعذر حفظ المؤقت: $error');
+      if (mounted) {
+        setState(() => _error = 'تعذر حفظ المؤقت: ${describeError(error)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

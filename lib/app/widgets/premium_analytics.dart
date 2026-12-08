@@ -296,11 +296,23 @@ class _ChartCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelSmall),
             const SizedBox(height: 12),
-            SizedBox(height: 148, width: double.infinity, child: child),
+            // An empty chart keeps a short row instead of a tall blank box
+            // (V6.207 phase 7).
+            SizedBox(
+                height: _isEmptyChart(child) ? 64 : 148,
+                width: double.infinity,
+                child: child),
           ]),
         ));
   }
 }
+
+bool _isEmptyChart(Widget w) => switch (w) {
+      _WeekLine(:final values) => values.isEmpty || values.every((v) => v == 0),
+      _CountBars(:final values) => values.every((v) => v == 0),
+      _Donut(:final progress) => progress == null,
+      _ => false,
+    };
 
 class _Donut extends StatelessWidget {
   const _Donut(
@@ -311,27 +323,31 @@ class _Donut extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final value = progress;
+    if (value == null) {
+      return Semantics(
+          label: '$label: لا توجد بيانات بعد',
+          child: const ExcludeSemantics(
+              child: Center(child: HorizonInlineEmpty('لا توجد بيانات'))));
+    }
     return Semantics(
-        label: value == null
-            ? '$label: لا توجد بيانات بعد'
-            : '$label: ${(value * 100).round()} بالمئة مكتملة',
+        label: '$label: ${(value * 100).round()} بالمئة مكتملة',
         child: Stack(alignment: Alignment.center, children: [
           SizedBox(
               width: 126,
               height: 126,
               child: CustomPaint(
                   painter: _RingPainter(
-                      value: value ?? 0,
+                      value: value,
                       color: color,
                       track: Theme.of(context).colorScheme.outlineVariant))),
           ExcludeSemantics(
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(value == null ? '—' : '${(value * 100).round()}٪',
+            Text('${(value * 100).round()}٪',
                 style: Theme.of(context)
                     .textTheme
                     .headlineMedium
                     ?.copyWith(fontWeight: FontWeight.w900)),
-            Text(value == null ? 'لا توجد بيانات' : 'إكمال الدروس',
+            Text('إكمال الدروس',
                 style: Theme.of(context).textTheme.labelSmall,
                 textAlign: TextAlign.center),
           ])),
@@ -482,7 +498,7 @@ class _CountBars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (values.every((v) => v == 0)) {
-      return const Center(child: Text('لا توجد سجلات بعد'));
+      return const Center(child: HorizonInlineEmpty('لا توجد سجلات بعد'));
     }
     const labels = ['الدروس', 'المهام', 'التقييم'];
     final maxValue = values.fold<int>(1, (m, v) => v > m ? v : m);

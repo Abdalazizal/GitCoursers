@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_app_bar.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
@@ -186,7 +187,7 @@ class _StudentActivityLogScreenState extends State<StudentActivityLogScreen> {
     final start = page * perPage;
     final visible = list.skip(start).take(perPage).toList();
     return Scaffold(
-        appBar: AppBar(title: const Text('متابعة النشاط بالكامل')),
+        appBar: AcademyAppBar(title: const Text('متابعة النشاط بالكامل')),
         body: Center(
             child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1080),

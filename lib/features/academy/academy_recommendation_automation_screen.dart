@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_recommendation_automation.dart';
@@ -53,7 +54,7 @@ class _AutomationState extends AcademyRecommendationSession<
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(title: const Text('التشغيل الخلفي للتوصيات')),
+          appBar: AcademyAppBar(title: const Text('التشغيل الخلفي للتوصيات')),
           body: !same
               ? const Center(child: Text('تغير الحساب.'))
               : ListView(padding: const EdgeInsets.all(16), children: [

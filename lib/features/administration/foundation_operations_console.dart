@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -608,14 +610,14 @@ class _FoundationOperationsConsoleState
   @override
   Widget build(BuildContext context) => !_sameAccount
       ? Scaffold(
-          appBar: AppBar(title: const Text('مركز العمليات المؤسسية')),
+          appBar: AcademyAppBar(title: const Text('مركز العمليات المؤسسية')),
           body: const Center(child: Text('تغير الحساب؛ أعد فتح لوحة الإدارة.')))
       : Theme(
           data: FoundationReportDesign.theme(context),
           child: DefaultTabController(
               length: 5,
               child: Scaffold(
-                appBar: AppBar(
+                appBar: AcademyAppBar(
                     title: const Text('مركز العمليات المؤسسية'),
                     actions: [
                       IconButton(
@@ -1029,7 +1031,7 @@ class _FoundationOperationsConsoleState
                                     '${p['uid'] ?? ''}\n${p['note'] ?? ''}')),
                             if (p['status'] == 'submitted' ||
                                 p['status'] == 'in_review')
-                              Wrap(spacing: 8, children: [
+                              HorizonFlow(spacing: 8, children: [
                                 if (p['status'] == 'submitted')
                                   TextButton(
                                       onPressed: _busy

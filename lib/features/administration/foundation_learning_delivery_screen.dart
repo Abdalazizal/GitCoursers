@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import 'foundation_institution_admin_session.dart';
@@ -128,13 +129,14 @@ class _DeliveryState extends FoundationInstitutionAdminState<
       child: Theme(
           data: FoundationReportDesign.theme(context),
           child: Scaffold(
-              appBar:
-                  AppBar(title: const Text('حوكمة تنبيهات التعلم'), actions: [
-                IconButton(
-                    tooltip: 'تحديث البيانات',
-                    onPressed: busy || !same ? null : _load,
-                    icon: const Icon(Icons.refresh_rounded))
-              ]),
+              appBar: AcademyAppBar(
+                  title: const Text('حوكمة تنبيهات التعلم'),
+                  actions: [
+                    IconButton(
+                        tooltip: 'تحديث البيانات',
+                        onPressed: busy || !same ? null : _load,
+                        icon: const Icon(Icons.refresh_rounded))
+                  ]),
               body: !same
                   ? const Center(child: Text('تغير الحساب. أعد فتح الشاشة.'))
                   : ListView(padding: const EdgeInsets.all(16), children: [

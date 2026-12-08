@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import 'document_table_analysis_dialog.dart';
 import 'package:flutter/services.dart';
@@ -165,7 +166,7 @@ class _TableState extends State<DocumentTableWorkspace> {
                     children: [
                   Text(
                       '${t.columns} عمود • ${t.bodyRows} صف • تعديل المسودة فقط'),
-                  Wrap(spacing: 8, runSpacing: 6, children: [
+                  HorizonFlow(spacing: 8, runSpacing: 6, children: [
                     OutlinedButton.icon(
                         onPressed: history.canUndo
                             ? () => setState(() {
@@ -201,7 +202,7 @@ class _TableState extends State<DocumentTableWorkspace> {
                         icon: const Icon(Icons.add),
                         label: const Text('إضافة صف'))
                   ]),
-                  Wrap(
+                  HorizonFlow(
                       spacing: KnowledgeEditorDesign.space(context, 8),
                       children: [
                         OutlinedButton.icon(
@@ -254,7 +255,7 @@ class _TableState extends State<DocumentTableWorkspace> {
                       onChanged: (v) {
                         if (v != null) update(() => table.align(column, v));
                       }),
-                  Wrap(spacing: 8, children: [
+                  HorizonFlow(spacing: 8, children: [
                     OutlinedButton(
                         onPressed: column == 0
                             ? null

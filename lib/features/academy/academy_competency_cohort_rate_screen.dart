@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/export/safe_csv.dart';
@@ -10,6 +11,10 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
+
+import '../../app/widgets/horizon_flow.dart';
 
 /// Reports are derived from the ENTIRE approved cohort roster, not a page of
 /// assessment rows. Backend suppresses all interim ratios and small groups.
@@ -135,7 +140,9 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
         return;
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر اختيار الشعبة: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر اختيار الشعبة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -151,7 +158,10 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
             : null);
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر التحقق من حالة التقرير: $e');
+      if (mounted) {
+        setState(
+            () => error = 'تعذر التحقق من حالة التقرير: ${describeError(e)}');
+      }
     }
   }
 
@@ -168,7 +178,9 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
         setState(() => report = Map<String, dynamic>.from(r['report'] as Map));
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر بدء مسح جديد: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر بدء مسح جديد: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -196,7 +208,8 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() => error = 'توقف المسح بسبب تغيير البيانات أو خطأ: $e');
+        setState(() => error =
+            'توقف المسح بسبب تغيير البيانات أو خطأ: ${describeError(e)}');
         await status();
       }
     } finally {
@@ -219,7 +232,10 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
         setState(() => report = Map<String, dynamic>.from(r['report'] as Map));
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر تغيير التشغيل الخلفي: $e');
+      if (mounted) {
+        setState(
+            () => error = 'تعذر تغيير التشغيل الخلفي: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -258,7 +274,9 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
           allowedExtensions: const ['csv'],
           bytes: Uint8List.fromList(utf8.encode(data)));
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر تصدير تقرير مكتمل: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر تصدير تقرير مكتمل: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -298,7 +316,7 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
     return Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar: AppBar(title: const Text('تحليل إتقان طلاب الشعبة')),
+            appBar: AcademyAppBar(title: const Text('تحليل إتقان طلاب الشعبة')),
             body: Container(
                 decoration: BoxDecoration(
                     gradient: AcademyProgramVisualIdentity.backgroundFor(
@@ -430,7 +448,7 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
                               ]))),
                   if (completed && !stale) ...[
                     const SizedBox(height: 14),
-                    Wrap(spacing: 9, runSpacing: 9, children: [
+                    HorizonFlow(spacing: 9, runSpacing: 9, children: [
                       indicator('المسجلون المؤهلون',
                           '${report?['eligible'] ?? '—'}', Icons.groups),
                       indicator(

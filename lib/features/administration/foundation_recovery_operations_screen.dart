@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/text_limits.dart';
 import 'foundation_enterprise_cycle_screen.dart';
 import 'foundation_bundle_rehearsal_screen.dart';
@@ -126,7 +127,7 @@ class _RecoveryState extends State<FoundationRecoveryOperationsScreen> {
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(title: const Text('مركز التعافي المؤسسي')),
+            appBar: AcademyAppBar(title: const Text('مركز التعافي المؤسسي')),
             body: Center(
                 child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1000),

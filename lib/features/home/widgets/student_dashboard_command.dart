@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
@@ -64,7 +65,7 @@ class StudentDashboardCommand extends StatelessWidget {
               const SizedBox(height: 8),
               Text(StudentDashboardBrief.recommendation(brief)),
               const SizedBox(height: 14),
-              Wrap(spacing: 10, runSpacing: 10, children: [
+              HorizonFlow(spacing: 10, runSpacing: 10, children: [
                 count('متأخرة', '${brief['overdue'] ?? 0}',
                     Icons.event_busy_outlined),
                 count(
@@ -81,7 +82,7 @@ class StudentDashboardCommand extends StatelessWidget {
                     style: TextStyle(color: colors.error)),
               ],
               const SizedBox(height: 14),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 FilledButton.icon(
                     onPressed: onNewTask,
                     icon: const Icon(Icons.add_task),

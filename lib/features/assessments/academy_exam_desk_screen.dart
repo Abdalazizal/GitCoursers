@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:async';
@@ -10,6 +11,10 @@ import 'academy_exam_studio_screen.dart';
 import 'exam_result_feedback.dart';
 import 'exam_attempt_progress.dart';
 import 'exam_question_editor.dart' show parseExamPoints;
+
+import '../../core/errors/academy_error_text.dart';
+
+import '../../app/widgets/horizon_flow.dart';
 
 typedef _Row = Map<String, dynamic>;
 
@@ -107,7 +112,7 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
           onError: (Object e) => _onIdentity(null, error: e));
     } catch (e) {
       _waitingForAuth = false;
-      _error = 'تعذر الاتصال بالحساب المؤسسي. $e';
+      _error = 'تعذر الاتصال بالحساب المؤسسي. ${describeError(e)}';
     }
   }
 
@@ -609,7 +614,7 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
       if (preview != null && preview.isNotEmpty) ...[
         Text(
             'اقتراحات الخادم لعدد ${preview.length} من الأسئلة. راجعها بجانب إجابات الطالب.'),
-        Wrap(spacing: 8, children: [
+        HorizonFlow(spacing: 8, children: [
           if (empty)
             _action('تعبئة الدرجات الفارغة',
                 () => _applySuggestions(replace: false)),
@@ -933,7 +938,7 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
         if (!_student && _status == 'recheck_required' && !editableMarks)
           const Text('يتولى إعادة التصحيح موظف مستقل عن قرار الدرجة الأصلية.'),
         if (_student && _status == 'in_progress' && _window == _Window.open)
-          Wrap(spacing: 8, children: [
+          HorizonFlow(spacing: 8, children: [
             _action('حفظ الإجابات', () => _studentAction('saveAnswers')),
             _action('تسليم الإجابات', () => _studentAction('submit'),
                 primary: true),
@@ -953,14 +958,14 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
         ],
         if (canReview && _status == 'marked') ...[
           _reasonField('سبب إعادة التصحيح عند الرفض'),
-          Wrap(spacing: 8, children: [
+          HorizonFlow(spacing: 8, children: [
             _action('اعتماد الدرجة', () => _decide('approve'), primary: true),
             _action('إرجاع التصحيح', () => _decide('reject')),
           ]),
         ],
         if (_admin && !originalStaff && appeal?['status'] == 'submitted') ...[
           _reasonField('سبب قرار الاعتراض'),
-          Wrap(spacing: 8, children: [
+          HorizonFlow(spacing: 8, children: [
             _action('قبول إعادة التصحيح', () => _decide('acceptAppeal'),
                 primary: true),
             _action('رفض الاعتراض', () => _decide('rejectAppeal')),
@@ -1023,14 +1028,15 @@ class _AcademyExamDeskScreenState extends State<AcademyExamDeskScreen> {
         child: Directionality(
             textDirection: TextDirection.rtl,
             child: Scaffold(
-              appBar:
-                  AppBar(title: const Text('الاختبارات المؤسسية'), actions: [
-                if (_selectedRecord)
-                  IconButton(
-                      tooltip: 'تحديث سجل الاختبار',
-                      onPressed: _busy ? null : _refresh,
-                      icon: const Icon(Icons.refresh)),
-              ]),
+              appBar: AcademyAppBar(
+                  title: const Text('الاختبارات المؤسسية'),
+                  actions: [
+                    if (_selectedRecord)
+                      IconButton(
+                          tooltip: 'تحديث سجل الاختبار',
+                          onPressed: _busy ? null : _refresh,
+                          icon: const Icon(Icons.refresh)),
+                  ]),
               body: SafeArea(
                   child: Center(
                       child: ConstrainedBox(

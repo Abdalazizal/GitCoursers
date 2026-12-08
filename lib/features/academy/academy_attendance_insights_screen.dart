@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -6,6 +8,8 @@ import 'dart:convert';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Only institution-approved administrators with live department 'approve' access
 /// can retrieve this report. Each page's statistics are explicitly incomplete
@@ -97,7 +101,8 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
       });
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'تعذر تحميل بيانات الحضور المعتمدة: $e');
+        setState(() =>
+            _error = 'تعذر تحميل بيانات الحضور المعتمدة: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -143,7 +148,9 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
                 'أُرسل التقرير للحفظ. يغطي الصفحة الحالية فقط وليس كل الطلاب.')));
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تصدير CSV: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تصدير CSV: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -166,7 +173,7 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
     return Directionality(
         textDirection: TextDirection.rtl,
         child: Scaffold(
-            appBar: AppBar(
+            appBar: AcademyAppBar(
                 title: const Text('مركز مؤشرات الحضور والغياب'),
                 actions: [
                   IconButton(
@@ -236,7 +243,7 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
                                           labelText: 'الحصة (اختياري)'))),
                             ]),
                             const SizedBox(height: 8),
-                            Wrap(spacing: 8, runSpacing: 8, children: [
+                            HorizonFlow(spacing: 8, runSpacing: 8, children: [
                               FilledButton.icon(
                                   onPressed:
                                       _busy ? null : () => _load(reset: true),

@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import 'knowledge_editor_design.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/document_section_operations.dart';
@@ -104,7 +105,7 @@ class _DocumentSectionsWorkspaceState extends State<DocumentSectionsWorkspace> {
                             onSelected: (_) => setState(() => load(i)))
                     ]),
                     if (model != null) ...[
-                      Wrap(spacing: 6, children: [
+                      HorizonFlow(spacing: 6, children: [
                         OutlinedButton.icon(
                             onPressed: undo.isEmpty ? null : () => back(false),
                             icon: const Icon(Icons.undo),

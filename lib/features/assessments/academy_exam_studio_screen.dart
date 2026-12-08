@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/material.dart';
 
@@ -93,7 +95,8 @@ class _AcademyExamStudioScreenState extends State<AcademyExamStudioScreen> {
             snapshot.hasError ||
             !{'teacher', 'admin'}.contains(actor.role)) {
           return Scaffold(
-              appBar: AppBar(title: const Text('استوديو إعداد الاختبارات')),
+              appBar:
+                  AcademyAppBar(title: const Text('استوديو إعداد الاختبارات')),
               body: Center(
                   child: snapshot.connectionState == ConnectionState.waiting
                       ? const CircularProgressIndicator()
@@ -191,7 +194,7 @@ class _Departments extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             leading: BackButton(onPressed: exit),
             title: const Text('استوديو إعداد الاختبارات')),
         body: _PagedList(
@@ -258,7 +261,7 @@ class _DepartmentState extends State<_Department> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text('${widget.department['title']}')),
+        appBar: AcademyAppBar(title: Text('${widget.department['title']}')),
         body: _PagedList(
             key: ValueKey((_refresh, _status)),
             load: (cursor) => widget.api.read('list', {
@@ -271,7 +274,7 @@ class _DepartmentState extends State<_Department> {
             heading: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Wrap(spacing: 8, runSpacing: 6, children: [
+                  HorizonFlow(spacing: 8, runSpacing: 6, children: [
                     if (_edit)
                       FilledButton.icon(
                           onPressed: _busy ? null : _create,
@@ -871,7 +874,7 @@ class _PaperState extends State<_Paper> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('تفاصيل الاختبار'), actions: [
+        appBar: AcademyAppBar(title: const Text('تفاصيل الاختبار'), actions: [
           IconButton(
               tooltip: 'تحديث الورقة',
               onPressed: _busy ? null : () => _load(),

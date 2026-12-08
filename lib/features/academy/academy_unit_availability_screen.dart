@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -10,6 +11,8 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Reviewed institutional unit availability. The client cannot edit any
 /// lesson, course, publication policy or audit document directly.
@@ -122,7 +125,9 @@ class _AcademyUnitAvailabilityState
         _message = 'تم تحميل أحدث حالة إتاحة وطلبات المراجعة من الخادم.';
       });
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذر التحميل: $e');
+      if (mounted) {
+        setState(() => _message = 'تعذر التحميل: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -173,7 +178,9 @@ class _AcademyUnitAvailabilityState
       setState(() => _message =
           'سُجل الطلب ${result['requestId']} للمراجعة المستقلة، لم تتغير إتاحة الطلاب بعد.');
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذر إرسال المقترح: $e');
+      if (mounted) {
+        setState(() => _message = 'تعذر إرسال المقترح: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -245,7 +252,9 @@ class _AcademyUnitAvailabilityState
       });
       if (mounted) setState(() => _message = 'تم حفظ القرار في سجل التدقيق.');
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذر تنفيذ القرار: $e');
+      if (mounted) {
+        setState(() => _message = 'تعذر تنفيذ القرار: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -256,13 +265,14 @@ class _AcademyUnitAvailabilityState
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-          appBar:
-              AppBar(title: const Text('نشر وإخفاء وجدولة الوحدات'), actions: [
-            IconButton(
-                tooltip: 'تحديث',
-                onPressed: _busy ? null : _load,
-                icon: const Icon(Icons.refresh))
-          ]),
+          appBar: AcademyAppBar(
+              title: const Text('نشر وإخفاء وجدولة الوحدات'),
+              actions: [
+                IconButton(
+                    tooltip: 'تحديث',
+                    onPressed: _busy ? null : _load,
+                    icon: const Icon(Icons.refresh))
+              ]),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             const Text(
                 'إتاحة المحتوى مؤسسيًا: المعلم يقترح، والإدارة المفوضة تعتمد. '

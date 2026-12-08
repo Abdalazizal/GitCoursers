@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -161,12 +162,14 @@ class _SettingsState extends State<_AcademyLearningDeliverySettingsScreenBody> {
       child: Theme(
           data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
           child: Scaffold(
-              appBar: AppBar(title: const Text('تفضيلات التنبيهات'), actions: [
-                IconButton(
-                    onPressed: _busy || _invalid ? null : _load,
-                    icon: const Icon(Icons.refresh),
-                    tooltip: 'تحديث')
-              ]),
+              appBar: AcademyAppBar(
+                  title: const Text('تفضيلات التنبيهات'),
+                  actions: [
+                    IconButton(
+                        onPressed: _busy || _invalid ? null : _load,
+                        icon: const Icon(Icons.refresh),
+                        tooltip: 'تحديث')
+                  ]),
               body: _invalid
                   ? const Center(child: Text('تغير الحساب؛ أعد فتح الشاشة.'))
                   : DecoratedBox(

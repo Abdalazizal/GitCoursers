@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import 'foundation_enterprise_cycle_screen.dart';
@@ -76,12 +77,14 @@ class _BundleState extends FoundationInstitutionAdminState<
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(title: const Text('حزمة التعافي الموحدة'), actions: [
-              IconButton(
-                  tooltip: 'تحديث البيانات',
-                  onPressed: busy || !same ? null : load,
-                  icon: const Icon(Icons.refresh_rounded))
-            ]),
+            appBar: AcademyAppBar(
+                title: const Text('حزمة التعافي الموحدة'),
+                actions: [
+                  IconButton(
+                      tooltip: 'تحديث البيانات',
+                      onPressed: busy || !same ? null : load,
+                      icon: const Icon(Icons.refresh_rounded))
+                ]),
             body: !same
                 ? const Center(child: Text('تغير الحساب؛ أعد فتح الشاشة.'))
                 : Center(

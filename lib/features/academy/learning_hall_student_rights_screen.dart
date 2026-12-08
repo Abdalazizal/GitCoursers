@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -6,6 +7,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/academy/learning_hall_policy_cloud.dart';
 import '../../core/security/academy_firebase.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Student-facing, live approved lesson policy after independently checked enrollment.
 class LearningHallStudentRightsScreen extends StatefulWidget {
@@ -67,7 +70,9 @@ class _RightsState extends State<LearningHallStudentRightsScreen> {
       }
       if (mounted) setState(() => _policy = policy);
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل السياسة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تحميل السياسة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -78,7 +83,7 @@ class _RightsState extends State<LearningHallStudentRightsScreen> {
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const Text('حقوق الوصول للدرس'), actions: [
+      appBar: AcademyAppBar(title: const Text('حقوق الوصول للدرس'), actions: [
         IconButton(
             tooltip: 'تحديث',
             onPressed: _busy ? null : _load,

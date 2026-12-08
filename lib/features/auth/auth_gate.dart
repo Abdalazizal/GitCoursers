@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -97,7 +98,7 @@ class _AuthGateState extends State<AuthGate> {
           }
           if (!user.emailVerified) {
             return Scaffold(
-                appBar: AppBar(title: const Text('تأكيد البريد')),
+                appBar: AcademyAppBar(title: const Text('تأكيد البريد')),
                 body: Center(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                   const Text('تحقق من بريدك الإلكتروني ثم سجّل الدخول مجدداً.'),
@@ -228,9 +229,19 @@ class SignInScreen extends StatefulWidget {
       {super.key,
       this.cloudAvailable = true,
       this.connecting = false,
+      this.notConfigured = false,
+      this.unsupportedPlatform = false,
       this.onRetry,
       this.onGuest});
   final bool cloudAvailable, connecting;
+
+  /// The build carries no accounts (Firebase) configuration, so signing in
+  /// cannot work until it is rebuilt with one (V6.207 phase 7).
+  final bool notConfigured;
+
+  /// The accounts service has no implementation for this operating system
+  /// (Linux desktop), whatever the configuration.
+  final bool unsupportedPlatform;
   final VoidCallback? onRetry, onGuest;
   @override
   State<SignInScreen> createState() => _SignInScreenState();
@@ -375,130 +386,125 @@ class _SignInScreenState extends State<SignInScreen> {
                                               color: scheme.primary,
                                               letterSpacing: 1))),
                               const SizedBox(height: 26),
-                              Text(
-                                  register
-                                      ? 'انضم إلى رحلة معرفة جديدة'
-                                      : 'مرحباً بعودتك إلى الأكاديمية',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.w700),
-                                  textAlign: TextAlign.center),
-                              const SizedBox(height: 20),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: email,
-                                  enabled: !busy && widget.cloudAvailable,
-                                  keyboardType: TextInputType.emailAddress,
-                                  autofillHints: const [AutofillHints.email],
-                                  textDirection: TextDirection.ltr,
-                                  decoration: const InputDecoration(
-                                      prefixIcon:
-                                          Icon(Icons.alternate_email_rounded),
-                                      labelText: 'البريد الإلكتروني')),
-                              const SizedBox(height: 13),
-                              TextField(
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                        TextLimits.short)
-                                  ],
-                                  controller: password,
-                                  enabled: !busy && widget.cloudAvailable,
-                                  obscureText: !revealPassword,
-                                  autofillHints: [
+                              if (!widget.cloudAvailable && !widget.connecting)
+                                _CloudUnavailableCard(
+                                    notConfigured: widget.notConfigured,
+                                    unsupportedPlatform:
+                                        widget.unsupportedPlatform,
+                                    onRetry: widget.onRetry,
+                                    onGuest: widget.onGuest)
+                              else ...[
+                                Text(
                                     register
-                                        ? AutofillHints.newPassword
-                                        : AutofillHints.password
-                                  ],
-                                  textDirection: TextDirection.ltr,
-                                  onSubmitted: (_) {
-                                    if (!busy) submit();
-                                  },
-                                  decoration: InputDecoration(
-                                      prefixIcon: const Icon(
-                                          Icons.lock_outline_rounded),
-                                      suffixIcon: IconButton(
-                                          tooltip: revealPassword
-                                              ? 'إخفاء كلمة المرور'
-                                              : 'إظهار كلمة المرور',
-                                          icon: Icon(revealPassword
-                                              ? Icons.visibility_off_outlined
-                                              : Icons.visibility_outlined),
-                                          onPressed: () => setState(() =>
-                                              revealPassword =
-                                                  !revealPassword)),
-                                      labelText: 'كلمة المرور')),
-                              if (message != null)
-                                Padding(
-                                    padding: const EdgeInsets.only(top: 13),
-                                    child: Semantics(
-                                        liveRegion: true,
-                                        child: Text(message!,
-                                            style: TextStyle(
-                                                color: scheme.error)))),
-                              const SizedBox(height: 20),
-                              FilledButton.icon(
-                                  onPressed: busy || !widget.cloudAvailable
-                                      ? null
-                                      : submit,
-                                  icon: busy
-                                      ? const SizedBox(
-                                          width: 19,
-                                          height: 19,
-                                          child: CircularProgressIndicator(
-                                              strokeWidth: 2))
-                                      : Icon(register
-                                          ? Icons.person_add_alt_rounded
-                                          : Icons.login_rounded),
-                                  label: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 13),
-                                      child: Text(register
-                                          ? 'إنشاء الحساب'
-                                          : 'تسجيل الدخول'))),
-                              const SizedBox(height: 8),
-                              TextButton(
-                                  onPressed: busy || !widget.cloudAvailable
-                                      ? null
-                                      : () => setState(() {
-                                            register = !register;
-                                            message = null;
-                                          }),
-                                  child: Text(register
-                                      ? 'لدي حساب بالفعل'
-                                      : 'إنشاء حساب جديد')),
-                              if (!register)
-                                TextButton.icon(
+                                        ? 'انضم إلى رحلة معرفة جديدة'
+                                        : 'مرحباً بعودتك إلى الأكاديمية',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(fontWeight: FontWeight.w700),
+                                    textAlign: TextAlign.center),
+                                const SizedBox(height: 20),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: email,
+                                    enabled: !busy && widget.cloudAvailable,
+                                    keyboardType: TextInputType.emailAddress,
+                                    autofillHints: const [AutofillHints.email],
+                                    textDirection: TextDirection.ltr,
+                                    decoration: const InputDecoration(
+                                        prefixIcon:
+                                            Icon(Icons.alternate_email_rounded),
+                                        labelText: 'البريد الإلكتروني')),
+                                const SizedBox(height: 13),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: password,
+                                    enabled: !busy && widget.cloudAvailable,
+                                    obscureText: !revealPassword,
+                                    autofillHints: [
+                                      register
+                                          ? AutofillHints.newPassword
+                                          : AutofillHints.password
+                                    ],
+                                    textDirection: TextDirection.ltr,
+                                    onSubmitted: (_) {
+                                      if (!busy) submit();
+                                    },
+                                    decoration: InputDecoration(
+                                        prefixIcon: const Icon(
+                                            Icons.lock_outline_rounded),
+                                        suffixIcon: IconButton(
+                                            tooltip: revealPassword
+                                                ? 'إخفاء كلمة المرور'
+                                                : 'إظهار كلمة المرور',
+                                            icon: Icon(revealPassword
+                                                ? Icons.visibility_off_outlined
+                                                : Icons.visibility_outlined),
+                                            onPressed: () => setState(() =>
+                                                revealPassword =
+                                                    !revealPassword)),
+                                        labelText: 'كلمة المرور')),
+                                if (message != null)
+                                  Padding(
+                                      padding: const EdgeInsets.only(top: 13),
+                                      child: Semantics(
+                                          liveRegion: true,
+                                          child: Text(message!,
+                                              style: TextStyle(
+                                                  color: scheme.error)))),
+                                const SizedBox(height: 20),
+                                FilledButton.icon(
                                     onPressed: busy || !widget.cloudAvailable
                                         ? null
-                                        : reset,
-                                    icon:
-                                        const Icon(Icons.help_outline_rounded),
-                                    label: const Text('هل نسيت كلمة المرور؟')),
-                              if (!widget.cloudAvailable) ...[
-                                const Divider(height: 26),
-                                Text(
-                                    widget.connecting
-                                        ? 'جارٍ تجهيز خدمة الحسابات…'
-                                        : 'خدمة الحسابات غير متاحة. أعد المحاولة أو اختر الوضع المحلي إن كان متاحًا.',
-                                    textAlign: TextAlign.center),
-                                if (widget.connecting)
-                                  const LinearProgressIndicator(),
-                                if (widget.onRetry != null)
-                                  OutlinedButton.icon(
-                                      onPressed: widget.onRetry,
-                                      icon: const Icon(Icons.refresh_rounded),
-                                      label: const Text('إعادة الاتصال')),
-                                if (widget.onGuest != null)
+                                        : submit,
+                                    icon: busy
+                                        ? const SizedBox(
+                                            width: 19,
+                                            height: 19,
+                                            child: CircularProgressIndicator(
+                                                strokeWidth: 2))
+                                        : Icon(register
+                                            ? Icons.person_add_alt_rounded
+                                            : Icons.login_rounded),
+                                    label: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 13),
+                                        child: Text(register
+                                            ? 'إنشاء الحساب'
+                                            : 'تسجيل الدخول'))),
+                                const SizedBox(height: 8),
+                                TextButton(
+                                    onPressed: busy || !widget.cloudAvailable
+                                        ? null
+                                        : () => setState(() {
+                                              register = !register;
+                                              message = null;
+                                            }),
+                                    child: Text(register
+                                        ? 'لدي حساب بالفعل'
+                                        : 'إنشاء حساب جديد')),
+                                if (!register)
                                   TextButton.icon(
-                                      onPressed: widget.onGuest,
-                                      icon:
-                                          const Icon(Icons.cloud_off_outlined),
+                                      onPressed: busy || !widget.cloudAvailable
+                                          ? null
+                                          : reset,
+                                      icon: const Icon(
+                                          Icons.help_outline_rounded),
                                       label:
-                                          const Text('متابعة محلية دون حساب')),
+                                          const Text('هل نسيت كلمة المرور؟')),
+                                if (widget.connecting) ...[
+                                  const Divider(height: 26),
+                                  const Text('جارٍ تجهيز خدمة الحسابات…',
+                                      textAlign: TextAlign.center),
+                                  const SizedBox(height: 8),
+                                  const LinearProgressIndicator(),
+                                ],
                               ],
                               const Divider(height: 26),
                               Text(
@@ -510,5 +516,104 @@ class _SignInScreenState extends State<SignInScreen> {
         ),
       ]),
     ));
+  }
+}
+
+/// What the sign-in screen shows when accounts cannot be used (V6.207
+/// phase 7): a plain explanation and the two ways forward, instead of a
+/// disabled form. Technical detail stays folded away for administrators.
+enum _CloudGap { notConfigured, unsupportedPlatform, unreachable }
+
+class _CloudUnavailableCard extends StatelessWidget {
+  const _CloudUnavailableCard(
+      {required this.notConfigured,
+      required this.unsupportedPlatform,
+      this.onRetry,
+      this.onGuest});
+  final bool notConfigured, unsupportedPlatform;
+  final VoidCallback? onRetry, onGuest;
+
+  _CloudGap get gap => unsupportedPlatform
+      ? _CloudGap.unsupportedPlatform
+      : notConfigured
+          ? _CloudGap.notConfigured
+          : _CloudGap.unreachable;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final (icon, title, body, admin) = switch (gap) {
+      _CloudGap.notConfigured => (
+          Icons.cloud_off_outlined,
+          'الحسابات غير مفعّلة في هذه النسخة',
+          'بُنيت هذه النسخة دون ربطها بخدمة الحسابات، فلا يمكن تسجيل الدخول أو إنشاء حساب بها. يمكنك استخدام الأكاديمية على هذا الجهاز الآن، وتبقى بياناتك محفوظة عليه.',
+          'لم تُمرَّر إعدادات Firebase عند بناء هذه النسخة. ابنِها بملف الإعداد على أي منصة:\nflutter build <المنصة> --dart-define-from-file=config/firebase.json\nالخطوات في config/README_AR.md.'
+        ),
+      _CloudGap.unsupportedPlatform => (
+          Icons.desktop_access_disabled_outlined,
+          'الحسابات غير متاحة على لينكس بعد',
+          'خدمة الحسابات لا تعمل على أنظمة لينكس حتى الآن. استخدم الأكاديمية على هذا الجهاز محليًا، وسجّل الدخول بحسابك من نسخة الويب أو ويندوز أو الهاتف.',
+          'مكتبات Firebase الرسمية لا تدعم لينكس سطح المكتب. نسخة لينكس تعمل بالوضع المحلي فقط، ونسخة الويب تعمل على متصفحات لينكس بالحسابات كاملة.'
+        ),
+      _CloudGap.unreachable => (
+          Icons.wifi_off_rounded,
+          'تعذّر الوصول إلى خدمة الحسابات',
+          'تحقق من اتصال الإنترنت ثم أعد المحاولة. يمكنك متابعة العمل على هذا الجهاز في الأثناء، وتبقى بياناتك محفوظة عليه.',
+          'إعدادات Firebase موجودة، لكن الاتصال لم يكتمل (انقطاع الشبكة أو انتهاء المهلة).'
+        ),
+    };
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+            color: scheme.primary.withValues(alpha: .06),
+            borderRadius: AcademyDesignMetrics.scaled(context, 18),
+            border: Border.all(color: scheme.outlineVariant)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(icon, color: scheme.primary),
+            const SizedBox(width: 10),
+            Expanded(
+                child: Text(title,
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700))),
+          ]),
+          const SizedBox(height: 8),
+          Text(body, style: theme.textTheme.bodyMedium?.copyWith(height: 1.6)),
+        ]),
+      ),
+      const SizedBox(height: 16),
+      if (onGuest != null)
+        FilledButton.icon(
+            onPressed: onGuest,
+            icon: const Icon(Icons.phone_android_rounded),
+            label: const Text('متابعة محلية دون حساب')),
+      // Retrying only helps when the service is configured and supported.
+      if (onRetry != null && gap == _CloudGap.unreachable) ...[
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text('إعادة الاتصال')),
+      ],
+      const SizedBox(height: 8),
+      Theme(
+        data: theme.copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text('معلومات لمسؤول النظام',
+              style: theme.textTheme.labelLarge
+                  ?.copyWith(color: scheme.onSurfaceVariant)),
+          childrenPadding: const EdgeInsets.only(bottom: 8),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SelectableText(admin,
+                textDirection: TextDirection.rtl,
+                style: theme.textTheme.bodySmall?.copyWith(height: 1.6)),
+          ],
+        ),
+      ),
+    ]);
   }
 }

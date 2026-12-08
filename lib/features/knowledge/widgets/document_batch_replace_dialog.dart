@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/document_replacement_plan.dart';
 import 'document_preview_panel.dart';
@@ -108,7 +109,7 @@ class _ReplaceState extends State<DocumentBatchReplaceDialog> {
                       label: const Text('فحص المواضع')),
                   if (plan != null) ...[
                     Text('${selected.length} محددة من ${hits.length} نتيجة'),
-                    Wrap(
+                    HorizonFlow(
                         spacing: KnowledgeEditorDesign.space(context, 8),
                         runSpacing: 4,
                         children: [

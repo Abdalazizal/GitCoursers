@@ -899,6 +899,15 @@ String classify(String text) {
   return 'error';
 }
 
+/// Technical error text that must never be shown to a learner: Dart type
+/// prefixes, raw Firebase and plugin messages, and a missing value printed
+/// as «null» at the end of a title or label (phase 7).
+final rawErrorText = RegExp(
+    r"No Firebase App|Firebase\.initializeApp|Bad state:|FormatException|"
+    r"MissingPluginException|PlatformException\(|Instance of '|"
+    r"\[(?:core|cloud_firestore|cloud_functions|firebase_auth|firebase_storage)/|"
+    r"(?:^|• )null$");
+
 /// One configuration every screen is rendered in.
 class Pass {
   const Pass(this.id, this.size, this.textScale, this.brightness,
@@ -958,6 +967,7 @@ void main() {
           .where((e) => only.isEmpty || only.split(',').contains(e.key))) {
         final errors = <String>[];
         final a11y = <String>[];
+        final raw = <String>[];
         FlutterError.onError = (details) {
           final where = RegExp(r'lib/[\w/]+\.dart:\d+')
               .firstMatch(details.toString())
@@ -972,6 +982,11 @@ void main() {
                   textDirection: TextDirection.rtl,
                   child: entry.value(store, appearance))));
           await settleStorage(tester, rounds: 3, settle: false);
+          // No technical error text may reach the screen (phase 7).
+          for (final w in tester.widgetList<RichText>(find.byType(RichText))) {
+            final hit = rawErrorText.firstMatch(w.text.toPlainText());
+            if (hit != null) raw.add(hit.group(0)!);
+          }
           if (pass.accessibility) {
             for (final (name, guideline) in [
               ('labeled_tap_target', labeledTapTargetGuideline),
@@ -1002,7 +1017,7 @@ void main() {
         passResults[entry.key] = {
           // An accessibility finding (unlabeled button, small tap target)
           // fails the pass like a layout error does.
-          'status': a11y.isNotEmpty
+          'status': a11y.isNotEmpty || raw.isNotEmpty
               ? 'fail'
               : errors.isEmpty
                   ? 'ok'
@@ -1012,6 +1027,7 @@ void main() {
           'errors':
               errors.map((e) => e.split('\n').first).toSet().take(4).toList(),
           if (pass.accessibility) 'accessibility': a11y,
+          if (raw.isNotEmpty) 'raw_text': raw.toSet().toList(),
         };
       }
       FlutterError.onError = original;
@@ -1028,7 +1044,7 @@ void main() {
       expect(failed, isEmpty,
           reason: failed
               .map((n) =>
-                  '$n: ${passResults[n]!['errors']} ${passResults[n]!['accessibility'] ?? ''}')
+                  '$n: ${passResults[n]!['errors']} ${passResults[n]!['accessibility'] ?? ''} ${passResults[n]!['raw_text'] ?? ''}')
               .join('\n'));
     }, timeout: const Timeout(Duration(minutes: 30)));
   }

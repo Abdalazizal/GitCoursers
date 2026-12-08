@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/security/academy_firebase.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Discussion and externally hosted live sessions for ONE verified lesson/cohort.
 /// No comment, meeting link or self-reported participation is official evidence.
@@ -99,7 +103,9 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
     try {
       await work();
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذرت العملية: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذرت العملية: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -333,7 +339,9 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
         throw StateError('تعذر فتح تطبيق الاجتماعات الخارجي');
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر الانضمام: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر الانضمام: ${describeError(e)}');
+      }
     }
   }
 
@@ -342,13 +350,14 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-        appBar:
-            AppBar(title: const Text('نقاشات الدرس والحصص المباشرة'), actions: [
-          IconButton(
-              onPressed: _busy ? null : _refresh,
-              tooltip: 'تحديث من الخادم',
-              icon: const Icon(Icons.refresh_rounded)),
-        ]),
+        appBar: AcademyAppBar(
+            title: const Text('نقاشات الدرس والحصص المباشرة'),
+            actions: [
+              IconButton(
+                  onPressed: _busy ? null : _refresh,
+                  tooltip: 'تحديث من الخادم',
+                  icon: const Icon(Icons.refresh_rounded)),
+            ]),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const Text(
               'النقاشات والجلسات أدوات تعلم وليست حضورًا أو درجات أو إنجازًا رسميًا. '
@@ -414,7 +423,7 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
                       labelText:
                           'سبب قرار الإشراف أو التمييز (8 أحرف على الأقل)')),
             if (widget.staff)
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 OutlinedButton.icon(
                     onPressed: _busy ? null : _loadReports,
                     icon: const Icon(Icons.report_outlined),
@@ -435,7 +444,7 @@ class _CommunityState extends State<LearningHallCommunityScreen> {
                   subtitle: Text('${report['reason']}'),
                   trailing: report['status'] != 'unreviewed'
                       ? null
-                      : Wrap(children: [
+                      : HorizonFlow(children: [
                           TextButton(
                               onPressed: _busy
                                   ? null

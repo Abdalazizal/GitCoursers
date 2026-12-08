@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -14,6 +16,8 @@ import '../../core/learning/lesson_progress.dart';
 import '../../core/learning/assessment_engine.dart';
 import '../../core/learning/study_plan.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Goal studio with explainable counters sourced from recorded study events.
 class HomeGoalsScreen extends StatefulWidget {
@@ -85,7 +89,7 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
       await widget.store.writeRecords(HomeGoals.key, next);
       if (mounted) setState(() => goals = next);
     } catch (e) {
-      _toast('تعذر حفظ الهدف: $e');
+      _toast('تعذر حفظ الهدف: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -209,7 +213,7 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
               due: due);
       await _save(next);
     } catch (e) {
-      _toast('لم يُنشأ الهدف: $e');
+      _toast('لم يُنشأ الهدف: ${describeError(e)}');
     } finally {
       title.dispose();
       value.dispose();
@@ -287,19 +291,20 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
       return a['dueDate'].toString().compareTo(b['dueDate'].toString());
     });
     return Scaffold(
-        appBar:
-            AppBar(title: const Text('استوديو الأهداف التعليمية'), actions: [
-          IconButton(
-              tooltip: 'تحديث',
-              onPressed: () => setState(_load),
-              icon: const Icon(Icons.refresh))
-        ]),
-        floatingActionButton: error != null
+        appBar: AcademyAppBar(
+            title: const Text('استوديو الأهداف التعليمية'),
+            actions: [
+              IconButton(
+                  tooltip: 'تحديث',
+                  onPressed: () => setState(_load),
+                  icon: const Icon(Icons.refresh))
+            ]),
+        floatingActionButton: autoHideFab(error != null
             ? null
             : FloatingActionButton.extended(
                 onPressed: busy ? null : () => _editGoal(null),
                 icon: const Icon(Icons.add),
-                label: const Text('هدف جديد')),
+                label: const Text('هدف جديد'))),
         body: HorizonListView.children(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 90),
             children: [

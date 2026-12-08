@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,8 @@ import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/reference_design_shell.dart';
 import '../../app/widgets/premium_stat_grid.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Each of the 136 schema-backed modules has an independent field designer.
 /// Does not alter immutable technical keys or discard previous record values.
@@ -44,7 +47,8 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
       error = null;
     } catch (e) {
       fields = EnterpriseFieldConfig.effective(widget.fields, const []);
-      error = 'تعذر قراءة التخصيصات؛ لن يُستبدل الملف غير المقروء: $e';
+      error =
+          'تعذر قراءة التخصيصات؛ لن يُستبدل الملف غير المقروء: ${describeError(e)}';
     }
   }
 
@@ -145,8 +149,8 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
       Navigator.pop(context, true);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('لم تُحفظ إعدادات الحقول: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('لم تُحفظ إعدادات الحقول: ${describeError(e)}')));
       }
     } finally {
       if (mounted) setState(() => saving = false);
@@ -155,7 +159,7 @@ class _EnterpriseFieldStudioState extends State<EnterpriseFieldStudioScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text('تصميم حقول ${widget.moduleTitle}')),
+        appBar: AcademyAppBar(title: Text('تصميم حقول ${widget.moduleTitle}')),
         bottomNavigationBar: SafeArea(
             child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),

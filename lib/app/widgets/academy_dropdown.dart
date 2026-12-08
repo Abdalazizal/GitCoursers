@@ -59,6 +59,66 @@ class AcademyDropdownFormField<T> extends StatelessWidget {
     ];
   }
 
+  /// [d] without its prefix icon. On a phone the decorative icon in front of
+  /// a dropdown took a quarter of a half-width field and cut its value
+  /// («كل الحا…»); the label already says what the field is.
+  static InputDecoration withoutPrefixIcon(InputDecoration d) =>
+      InputDecoration(
+          icon: d.icon,
+          iconColor: d.iconColor,
+          label: d.label,
+          labelText: d.labelText,
+          labelStyle: d.labelStyle,
+          floatingLabelStyle: d.floatingLabelStyle,
+          helper: d.helper,
+          helperText: d.helperText,
+          helperStyle: d.helperStyle,
+          helperMaxLines: d.helperMaxLines,
+          hintText: d.hintText,
+          hint: d.hint,
+          hintStyle: d.hintStyle,
+          hintTextDirection: d.hintTextDirection,
+          hintFadeDuration: d.hintFadeDuration,
+          hintMaxLines: d.hintMaxLines,
+          maintainHintSize: d.maintainHintSize,
+          maintainLabelSize: d.maintainLabelSize,
+          error: d.error,
+          errorText: d.errorText,
+          errorStyle: d.errorStyle,
+          errorMaxLines: d.errorMaxLines,
+          floatingLabelBehavior: d.floatingLabelBehavior,
+          floatingLabelAlignment: d.floatingLabelAlignment,
+          isCollapsed: d.isCollapsed,
+          isDense: d.isDense,
+          contentPadding: d.contentPadding,
+          prefix: d.prefix,
+          prefixText: d.prefixText,
+          prefixStyle: d.prefixStyle,
+          suffixIcon: d.suffixIcon,
+          suffix: d.suffix,
+          suffixText: d.suffixText,
+          suffixStyle: d.suffixStyle,
+          suffixIconColor: d.suffixIconColor,
+          suffixIconConstraints: d.suffixIconConstraints,
+          counter: d.counter,
+          counterText: d.counterText,
+          counterStyle: d.counterStyle,
+          filled: d.filled,
+          fillColor: d.fillColor,
+          focusColor: d.focusColor,
+          hoverColor: d.hoverColor,
+          errorBorder: d.errorBorder,
+          focusedBorder: d.focusedBorder,
+          focusedErrorBorder: d.focusedErrorBorder,
+          disabledBorder: d.disabledBorder,
+          enabledBorder: d.enabledBorder,
+          border: d.border,
+          enabled: d.enabled,
+          semanticCounterText: d.semanticCounterText,
+          alignLabelWithHint: d.alignLabelWithHint,
+          constraints: d.constraints,
+          visualDensity: d.visualDensity);
+
   /// The plain text of an item, or null when its child is not a simple Text.
   static String? labelOf(Widget child) {
     if (child is Text) return child.data ?? child.textSpan?.toPlainText();
@@ -86,7 +146,10 @@ class AcademyDropdownFormField<T> extends StatelessWidget {
         labels[value] = label;
       }
     }
-    final base = decoration ?? const InputDecoration();
+    var base = decoration ?? const InputDecoration();
+    if (base.prefixIcon != null && MediaQuery.sizeOf(context).width < 600) {
+      base = withoutPrefixIcon(base);
+    }
     if (searchable) {
       final title = base.labelText ?? base.hintText ?? 'اختر من القائمة';
       return FormField<T>(

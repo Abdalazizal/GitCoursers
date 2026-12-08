@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -38,6 +40,8 @@ import '../../core/home/home_hub.dart';
 import '../../core/home/home_layout.dart';
 import '../../core/home/home_layout_service.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Page designer for the first main section. Changes stay local and are backed
 /// up with the existing home settings collection.
@@ -148,7 +152,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(
-                'تعذر حفظ التخطيط: $e. لم تفقد بيانات التصميم السابق؛ أعد فتح المصمم عند التعارض.')));
+                'تعذر حفظ التخطيط: ${describeError(e)}. لم تفقد بيانات التصميم السابق؛ أعد فتح المصمم عند التعارض.')));
       }
       return false;
     } finally {
@@ -162,7 +166,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
       await Clipboard.setData(ClipboardData(text: payload));
       _studioMessage('تم نسخ حزمة تصميم V2 مع فحص سلامة النقل إلى الحافظة.');
     } catch (e) {
-      _studioMessage('تعذر تصدير التصميم: $e');
+      _studioMessage('تعذر تصدير التصميم: ${describeError(e)}');
     }
   }
 
@@ -247,7 +251,8 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('لم يتم الاستيراد؛ بقي التصميم محفوظًا: $e')));
+            content: Text(
+                'لم يتم الاستيراد؛ بقي التصميم محفوظًا: ${describeError(e)}')));
       }
     } finally {
       controller.dispose();
@@ -2046,7 +2051,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                                         .error)));
                                   }),
                                   const Divider(),
-                                  Wrap(spacing: 6, children: [
+                                  HorizonFlow(spacing: 6, children: [
                                     for (final template in const [
                                       'study',
                                       'performance',
@@ -2183,38 +2188,41 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                           componentCanvasLayouts,
                                           canvasDevice) &&
                                       draftComponents.isNotEmpty)
-                                    Wrap(spacing: 8, runSpacing: 8, children: [
-                                      OutlinedButton.icon(
-                                          icon: const Icon(
-                                              Icons.grid_4x4_rounded),
-                                          label: const Text(
-                                              'محاذاة إلى شبكة دقيقة'),
-                                          onPressed: locked
-                                              ? null
-                                              : () => refresh(() =>
-                                                  componentCanvasLayouts =
-                                                      StudioComponentCanvas.snap(
-                                                          componentCanvasLayouts,
-                                                          draftComponents
-                                                              .length,
-                                                          canvasDevice,
-                                                          locked: locked))),
-                                      OutlinedButton.icon(
-                                          icon: const Icon(Icons
-                                              .auto_awesome_motion_outlined),
-                                          label: const Text(
-                                              'تنظيم المكونات دون تداخل'),
-                                          onPressed: locked
-                                              ? null
-                                              : () => refresh(() =>
-                                                  componentCanvasLayouts =
-                                                      StudioComponentCanvas.pack(
-                                                          componentCanvasLayouts,
-                                                          draftComponents
-                                                              .length,
-                                                          canvasDevice,
-                                                          locked: locked))),
-                                    ]),
+                                    HorizonFlow(
+                                        spacing: 8,
+                                        runSpacing: 8,
+                                        children: [
+                                          OutlinedButton.icon(
+                                              icon: const Icon(
+                                                  Icons.grid_4x4_rounded),
+                                              label: const Text(
+                                                  'محاذاة إلى شبكة دقيقة'),
+                                              onPressed: locked
+                                                  ? null
+                                                  : () => refresh(() =>
+                                                      componentCanvasLayouts =
+                                                          StudioComponentCanvas.snap(
+                                                              componentCanvasLayouts,
+                                                              draftComponents
+                                                                  .length,
+                                                              canvasDevice,
+                                                              locked: locked))),
+                                          OutlinedButton.icon(
+                                              icon: const Icon(Icons
+                                                  .auto_awesome_motion_outlined),
+                                              label: const Text(
+                                                  'تنظيم المكونات دون تداخل'),
+                                              onPressed: locked
+                                                  ? null
+                                                  : () => refresh(() =>
+                                                      componentCanvasLayouts =
+                                                          StudioComponentCanvas.pack(
+                                                              componentCanvasLayouts,
+                                                              draftComponents
+                                                                  .length,
+                                                              canvasDevice,
+                                                              locked: locked))),
+                                        ]),
                                   const Text(
                                       'المحاذاة والتنظيم يدويان، ولا يغيران الجهاز الآخر. '
                                       'الترتيب أو الحذف يعيدان ضبط الإحداثيات لمنع ربط الموضع بمكون خاطئ.'),
@@ -2985,7 +2993,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
           prefs['studioVersions'], prefs, name, DateTime.now());
       await _save({...prefs, 'studioVersions': versions});
     } catch (e) {
-      _studioMessage('تعذر إنشاء نسخة التصميم: $e');
+      _studioMessage('تعذر إنشاء نسخة التصميم: ${describeError(e)}');
     } finally {
       controller.dispose();
     }
@@ -3024,7 +3032,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
           StudioDesignVersions.restore(prefs['studioVersions'], id, prefs);
       await _save(restored);
     } catch (e) {
-      _studioMessage('تعذرت الاستعادة: $e');
+      _studioMessage('تعذرت الاستعادة: ${describeError(e)}');
     }
   }
 
@@ -3081,7 +3089,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
           StudioTemplateCollections.install(prefs['dynamicCards'], id);
       await _updateDynamicCards(cards);
     } catch (e) {
-      _studioMessage('لم تُضاف المجموعة: $e');
+      _studioMessage('لم تُضاف المجموعة: ${describeError(e)}');
     }
   }
 
@@ -3095,7 +3103,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
       setState(() => _componentClipboard = parts);
       _studioMessage('تم نسخ ${parts.length} مكونات داخل جلسة الاستوديو.');
     } catch (e) {
-      _studioMessage('تعذر نسخ المكونات: $e');
+      _studioMessage('تعذر نسخ المكونات: ${describeError(e)}');
     }
   }
 
@@ -3106,7 +3114,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
           prefs['dynamicCards'], targetId, _componentClipboard);
       await _updateDynamicCards(cards);
     } catch (e) {
-      _studioMessage('لم تُلصق المكونات: $e');
+      _studioMessage('لم تُلصق المكونات: ${describeError(e)}');
     }
   }
 
@@ -3134,7 +3142,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
           prefs['studioCanvasLayouts'], prefs['dynamicCards'], device);
       await _save({...prefs, 'studioCanvasLayouts': next});
     } catch (e) {
-      _studioMessage('تعذر تنظيم المساحة: $e');
+      _studioMessage('تعذر تنظيم المساحة: ${describeError(e)}');
     }
   }
 
@@ -3864,7 +3872,8 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
     final visible = HomeLayout.normalize(prefs['layoutCards']);
     final hidden = HomeLayout.ids.where((id) => !visible.contains(id)).toList();
     return Scaffold(
-        appBar: AppBar(title: const Text('مصمم الصفحة الرئيسية'), actions: [
+        appBar:
+            AcademyAppBar(title: const Text('مصمم الصفحة الرئيسية'), actions: [
           IconButton(
               tooltip: 'تراجع عن آخر تعديل',
               icon: const Icon(Icons.undo_rounded),
@@ -3896,7 +3905,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                     child: Text(
                         'فحص فوري للتباين والأوصاف الصوتية والوسائط والمواضع. '
                         'لا يمثل اعتمادًا إنتاجيًا أو فحصًا آليًا لواجهة الجهاز.')),
-                Wrap(spacing: 8, children: [
+                HorizonFlow(spacing: 8, children: [
                   OutlinedButton.icon(
                       icon: const Icon(Icons.contrast_outlined),
                       onPressed:
@@ -3949,7 +3958,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                   padding: EdgeInsets.all(12),
                   child: Text(
                       'هذه السياسات محلية ولا تمنح أي صلاحيات أمنية. اختر مجموعة في مرشح البطاقات لتطبيق السياسة عليها فقط، أو الجميع.')),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 for (final operation in StudioBulkPolicy.operations.entries)
                   OutlinedButton.icon(
                       onPressed: busy || error != null
@@ -4018,7 +4027,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                       'تتطلب حساب Firebase ببريد مؤكد وقواعد Firestore المنشورة. '
                       'يُحتفظ بنسخة واحدة مشفرة لكل حساب؛ الاستعادة تتطلب نفس كلمة السر. '
                       'لا تشمل هذه النسخة بيانات الدراسة ولا الوسائط الأكبر من حد مستند Firestore.')),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 OutlinedButton.icon(
                     icon: const Icon(Icons.cloud_upload_outlined),
                     onPressed: busy || error != null
@@ -4088,7 +4097,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                       'الفيديو والصوت يعملان داخل البطاقة عبر رابط تشغيل مؤقت. '
                       'الرابط الموقّع سرّي ويمكن استخدامه خارج الحساب إذا سُرّب؛ لا تشاركه. '
                       'فقدان الاتصال يوقف تشغيل الملفات السحابية.')),
-              Wrap(spacing: 8, runSpacing: 6, children: [
+              HorizonFlow(spacing: 8, runSpacing: 6, children: [
                 FilledButton.tonalIcon(
                     onPressed:
                         busy || _remoteLoading ? null : _uploadRemoteMedia,
@@ -4690,7 +4699,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
           Text('النسخ الاحتياطي للتصميم',
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 6),
-          Wrap(spacing: 8, runSpacing: 8, children: [
+          HorizonFlow(spacing: 8, runSpacing: 8, children: [
             OutlinedButton.icon(
                 onPressed: busy || error != null ? null : _exportDesign,
                 icon: const Icon(Icons.copy_all_outlined),
@@ -4707,7 +4716,7 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
           Text(
               'ظاهرة: ${visible.length} • مخفية: ${hidden.length} • يمكنك التراجع عن أي تعديل',
               style: Theme.of(context).textTheme.bodySmall),
-          Wrap(spacing: 8, runSpacing: 6, children: [
+          HorizonFlow(spacing: 8, runSpacing: 6, children: [
             OutlinedButton.icon(
                 onPressed: busy || error != null || hidden.isEmpty
                     ? null

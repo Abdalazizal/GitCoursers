@@ -1,3 +1,7 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -20,6 +24,8 @@ import '../../core/learning/study_planner.dart';
 import '../../core/learning/study_plan.dart';
 import '../../core/learning/plan_session_sync.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class StudyPlannerScreen extends StatefulWidget {
   const StudyPlannerScreen({super.key, required this.store});
@@ -75,7 +81,8 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() => notificationStatus = 'تعذر تفعيل إشعارات الهاتف: $e');
+        setState(() => notificationStatus =
+            'تعذر تفعيل إشعارات الهاتف: ${describeError(e)}');
       }
     }
   }
@@ -124,8 +131,8 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('تعذر قراءة بيانات التقويم: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('تعذر قراءة بيانات التقويم: ${describeError(e)}')));
       }
     }
   }
@@ -145,8 +152,8 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
       } catch (syncError) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content:
-                  Text('حُفظ التقويم، لكن تعذرت مزامنة الخطة: $syncError')));
+              content: Text(
+                  'حُفظ التقويم، لكن تعذرت مزامنة الخطة: ${describeError(syncError)}')));
         }
       }
       if (mounted) setState(() => sessions = next);
@@ -678,7 +685,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
         priority: calendarPriority,
         order: calendarOrder);
     return Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('التقويم الدراسي'),
             bottom: const HorizonAppBarAccent(),
             actions: [
@@ -687,12 +694,12 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                   tooltip: 'إعادة قراءة التقويم والتذكيرات',
                   icon: const Icon(Icons.refresh))
             ]),
-        floatingActionButton: error == null
+        floatingActionButton: autoHideFab(error == null
             ? FloatingActionButton.extended(
                 onPressed: () => _edit(),
                 icon: const Icon(Icons.add),
                 label: const Text('جلسة جديدة'))
-            : null,
+            : null),
         body: HorizonListView
             .children(padding: const EdgeInsets.all(16), children: [
           if (error != null) HorizonPanel(child: Text(error!)),
@@ -713,12 +720,13 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                     const Text(
                         'خطّط الجلسات، راقب التقدم، وتحكم بالتذكيرات من مكان واحد.'),
                     const SizedBox(height: 12),
-                    Wrap(spacing: 8, runSpacing: 8, children: [
-                      Chip(label: Text('الجلسات: ${sessions.length}')),
-                      Chip(
+                    HorizonFlow(spacing: 8, runSpacing: 8, children: [
+                      HorizonInfoChip(
+                          label: Text('الجلسات: ${sessions.length}')),
+                      HorizonInfoChip(
                           label: Text(
                               'المكتملة: ${sessions.where((s) => s['done'] == true).length}')),
-                      Chip(
+                      HorizonInfoChip(
                           label: Text(
                               'القادمة: ${StudyPlanner.upcoming(notificationOccurrences, now).length}')),
                     ]),

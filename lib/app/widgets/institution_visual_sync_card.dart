@@ -1,3 +1,4 @@
+import 'horizon_flow.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -348,7 +349,7 @@ class _VisualSyncState extends State<_VisualSync> {
                               onPressed:
                                   busy ? null : () => run(() => restore(old)),
                               icon: const Icon(Icons.restore))),
-                    Wrap(spacing: 8, children: [
+                    HorizonFlow(spacing: 8, children: [
                       OutlinedButton(
                           onPressed: busy || pageCursors.length < 2
                               ? null

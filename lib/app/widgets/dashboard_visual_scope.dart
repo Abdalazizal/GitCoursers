@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/storage/local_store.dart';
 import 'academy_premium_menu.dart';
 
+import '../../core/errors/academy_error_text.dart';
+
 /// Presentation-only settings: no learner scores, roles or catalog records are
 /// ever changed by these preferences. The list is validated before writes.
 class DashboardVisualOptions {
@@ -130,7 +132,7 @@ class _DashboardVisualScopeState extends State<DashboardVisualScope> {
           widget.store.readRecords(DashboardVisualPrefs.key), widget.scope);
       error = null;
     } catch (e) {
-      error = 'تعذر قراءة تخصيصات اللوحة؛ لم تُستبدل: $e';
+      error = 'تعذر قراءة تخصيصات اللوحة؛ لم تُستبدل: ${describeError(e)}';
     }
   }
 
@@ -165,8 +167,8 @@ class _DashboardVisualScopeState extends State<DashboardVisualScope> {
     } catch (e) {
       if (mounted) {
         setState(_load);
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('لم تُحفظ خيارات اللوحة: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('لم تُحفظ خيارات اللوحة: ${describeError(e)}')));
       }
     } finally {
       if (mounted) setState(() => saving = false);

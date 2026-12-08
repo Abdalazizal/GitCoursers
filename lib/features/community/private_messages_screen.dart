@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -203,7 +206,7 @@ class _PrivateMessagesScreenState extends State<PrivateMessagesScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('الرسائل'), actions: [
+      appBar: AcademyAppBar(title: const Text('الرسائل'), actions: [
         IconButton(
             tooltip: 'بلاغات الرسائل (للمسؤول)',
             icon: const Icon(Icons.flag_outlined),
@@ -214,10 +217,10 @@ class _PrivateMessagesScreenState extends State<PrivateMessagesScreen> {
             icon: const Icon(Icons.refresh),
             onPressed: _busy ? null : _load),
       ]),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: autoHideFab(FloatingActionButton.extended(
           onPressed: _busy ? null : _compose,
           icon: const Icon(Icons.edit_outlined),
-          label: const Text('رسالة جديدة')),
+          label: const Text('رسالة جديدة'))),
       body: ListView(padding: const EdgeInsets.all(12), children: [
         const Text(
             'رسائل خاصة بينك وبين معلمي مؤسستك ومسؤوليها. نص فقط بلا روابط، ويمكن الإبلاغ عن أي رسالة.'),
@@ -332,7 +335,7 @@ class _ThreadScreenState extends State<_ThreadScreen> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: Text('${widget.row['otherLabel']}')),
+      appBar: AcademyAppBar(title: Text('${widget.row['otherLabel']}')),
       body: Column(children: [
         if (_busy) const LinearProgressIndicator(),
         if (_error != null)
@@ -454,7 +457,7 @@ class _ReportsScreenState extends State<_ReportsScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('بلاغات الرسائل')),
+        appBar: AcademyAppBar(title: const Text('بلاغات الرسائل')),
         body: ListView(padding: const EdgeInsets.all(12), children: [
           if (_busy) const LinearProgressIndicator(),
           if (_error != null)
@@ -476,7 +479,7 @@ class _ReportsScreenState extends State<_ReportsScreen> {
                       const SizedBox(height: 4),
                       Text(
                           'السبب: ${row['reason']} • ${_time(row['createdAtMs'])}'),
-                      Wrap(spacing: 8, children: [
+                      HorizonFlow(spacing: 8, children: [
                         FilledButton.tonal(
                             onPressed: () => _decide(row, 'confirm'),
                             child: const Text('تأكيد وإخفاء')),

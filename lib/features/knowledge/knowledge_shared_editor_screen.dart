@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/knowledge/local_share_draft/flush_policy.dart';
@@ -1224,7 +1226,7 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
             if (!didPop) unawaited(_leave());
           },
           child: Scaffold(
-              appBar: AppBar(
+              appBar: AcademyAppBar(
                   title: const Text('محرر المشاركة التعاوني'),
                   leading: IconButton(
                       tooltip: 'رجوع',
@@ -1316,92 +1318,105 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
                                                     : () =>
                                                         setState(_stopLocal),
                                                 child: const Text('إيقاف'))),
-                                    Wrap(spacing: 8, runSpacing: 8, children: [
-                                      OutlinedButton.icon(
-                                          onPressed: busy || !base.canEdit
-                                              ? null
-                                              : _checkReceipt,
-                                          icon: const Icon(Icons.receipt_long),
-                                          label: const Text('فحص إيصال الحفظ')),
-                                      OutlinedButton.icon(
-                                          onPressed: busy || !base.canEdit
-                                              ? null
-                                              : _receiptHistory,
-                                          icon: const Icon(Icons.history),
-                                          label: const Text('سجل الإيصالات')),
-                                      OutlinedButton.icon(
-                                          onPressed:
-                                              busy || resolving || !base.canEdit
+                                    HorizonFlow(
+                                        spacing: 8,
+                                        runSpacing: 8,
+                                        children: [
+                                          OutlinedButton.icon(
+                                              onPressed: busy || !base.canEdit
+                                                  ? null
+                                                  : _checkReceipt,
+                                              icon: const Icon(
+                                                  Icons.receipt_long),
+                                              label: const Text(
+                                                  'فحص إيصال الحفظ')),
+                                          OutlinedButton.icon(
+                                              onPressed: busy || !base.canEdit
+                                                  ? null
+                                                  : _receiptHistory,
+                                              icon: const Icon(Icons.history),
+                                              label:
+                                                  const Text('سجل الإيصالات')),
+                                          OutlinedButton.icon(
+                                              onPressed: busy ||
+                                                      resolving ||
+                                                      !base.canEdit
                                                   ? null
                                                   : _privateDraft,
-                                          icon:
-                                              const Icon(Icons.cloud_outlined),
-                                          label: const Text('المسودة الخاصة')),
-                                      OutlinedButton.icon(
-                                          onPressed:
-                                              busy ? null : () => _refresh(),
-                                          icon: const Icon(Icons.refresh),
-                                          label: const Text('تحديث ومقارنة')),
-                                      FilledButton.icon(
-                                          onPressed: busy ||
-                                                  !dirty ||
-                                                  !base.canEdit ||
-                                                  conflict ||
-                                                  uncertain ||
-                                                  mergePreview != null
-                                              ? null
-                                              : _save,
-                                          icon: const Icon(Icons.save_outlined),
-                                          label: const Text('حفظ')),
-                                      OutlinedButton.icon(
-                                          onPressed: busy ||
-                                                  uncertain ||
-                                                  !dirty ||
-                                                  !base.canEdit
-                                              ? null
-                                              : _previewMerge,
-                                          icon: const Icon(Icons.compare),
-                                          label: const Text('معاينة الدمج')),
-                                      OutlinedButton.icon(
-                                          onPressed: busy ||
-                                                  resolving ||
-                                                  uncertain ||
-                                                  !dirty ||
-                                                  !base.canEdit
-                                              ? null
-                                              : _resolveRegions,
-                                          icon: const Icon(Icons.call_split),
-                                          label: const Text(
-                                              'حل التعارضات بالتفصيل')),
-                                      if (widget.showManagementActions)
-                                        OutlinedButton(
-                                            onPressed: busy
-                                                ? null
-                                                : () => _leave('comments'),
-                                            child: const Text('التعليقات')),
-                                      if (widget.showManagementActions)
-                                        OutlinedButton(
-                                            onPressed: busy
-                                                ? null
-                                                : () => _leave('history'),
-                                            child: const Text('السجل')),
-                                      if (widget.showManagementActions &&
-                                          base.isOwner)
-                                        OutlinedButton(
-                                            onPressed: busy
-                                                ? null
-                                                : () => _leave('role'),
-                                            child:
-                                                const Text('تبديل الصلاحية')),
-                                      if (widget.showManagementActions &&
-                                          base.isOwner)
-                                        OutlinedButton(
-                                            onPressed: busy
-                                                ? null
-                                                : () => _leave('revoke'),
-                                            child:
-                                                const Text('إلغاء المشاركة')),
-                                    ]),
+                                              icon: const Icon(
+                                                  Icons.cloud_outlined),
+                                              label:
+                                                  const Text('المسودة الخاصة')),
+                                          OutlinedButton.icon(
+                                              onPressed: busy
+                                                  ? null
+                                                  : () => _refresh(),
+                                              icon: const Icon(Icons.refresh),
+                                              label:
+                                                  const Text('تحديث ومقارنة')),
+                                          FilledButton.icon(
+                                              onPressed: busy ||
+                                                      !dirty ||
+                                                      !base.canEdit ||
+                                                      conflict ||
+                                                      uncertain ||
+                                                      mergePreview != null
+                                                  ? null
+                                                  : _save,
+                                              icon: const Icon(
+                                                  Icons.save_outlined),
+                                              label: const Text('حفظ')),
+                                          OutlinedButton.icon(
+                                              onPressed: busy ||
+                                                      uncertain ||
+                                                      !dirty ||
+                                                      !base.canEdit
+                                                  ? null
+                                                  : _previewMerge,
+                                              icon: const Icon(Icons.compare),
+                                              label:
+                                                  const Text('معاينة الدمج')),
+                                          OutlinedButton.icon(
+                                              onPressed: busy ||
+                                                      resolving ||
+                                                      uncertain ||
+                                                      !dirty ||
+                                                      !base.canEdit
+                                                  ? null
+                                                  : _resolveRegions,
+                                              icon:
+                                                  const Icon(Icons.call_split),
+                                              label: const Text(
+                                                  'حل التعارضات بالتفصيل')),
+                                          if (widget.showManagementActions)
+                                            OutlinedButton(
+                                                onPressed: busy
+                                                    ? null
+                                                    : () => _leave('comments'),
+                                                child: const Text('التعليقات')),
+                                          if (widget.showManagementActions)
+                                            OutlinedButton(
+                                                onPressed: busy
+                                                    ? null
+                                                    : () => _leave('history'),
+                                                child: const Text('السجل')),
+                                          if (widget.showManagementActions &&
+                                              base.isOwner)
+                                            OutlinedButton(
+                                                onPressed: busy
+                                                    ? null
+                                                    : () => _leave('role'),
+                                                child: const Text(
+                                                    'تبديل الصلاحية')),
+                                          if (widget.showManagementActions &&
+                                              base.isOwner)
+                                            OutlinedButton(
+                                                onPressed: busy
+                                                    ? null
+                                                    : () => _leave('revoke'),
+                                                child: const Text(
+                                                    'إلغاء المشاركة')),
+                                        ]),
                                   ]))),
                       TextField(
                           controller: title,
@@ -1411,7 +1426,7 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
                               const InputDecoration(labelText: 'العنوان')),
                       const SizedBox(height: 8),
                       if (base.canEdit)
-                        Wrap(spacing: 6, runSpacing: 4, children: [
+                        HorizonFlow(spacing: 6, runSpacing: 4, children: [
                           for (final action in MarkdownEdit.actions.values)
                             OutlinedButton(
                                 onPressed: busy ? null : () => _format(action),
@@ -1460,7 +1475,7 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
                                           'نتيجة الدمج المقترحة — غير محفوظة'),
                                       SelectableText(mergePreview!.title),
                                       SelectableText(mergePreview!.markdown),
-                                      Wrap(spacing: 8, children: [
+                                      HorizonFlow(spacing: 8, children: [
                                         FilledButton.icon(
                                             onPressed: busy || uncertain
                                                 ? null
@@ -1493,7 +1508,7 @@ class _SharedEditorState extends State<KnowledgeSharedEditorScreen>
                                           'السحابة — المراجعة ${remote!.revision}'),
                                       SelectableText(remote!.title),
                                       SelectableText(remote!.markdown),
-                                      Wrap(spacing: 8, children: [
+                                      HorizonFlow(spacing: 8, children: [
                                         OutlinedButton(
                                             onPressed: busy
                                                 ? null

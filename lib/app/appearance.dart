@@ -1,3 +1,5 @@
+import 'widgets/horizon_flow.dart';
+import 'widgets/academy_app_bar.dart';
 import 'widgets/component_studio.dart';
 import 'component_style.dart';
 import 'dart:convert';
@@ -21,6 +23,8 @@ import 'widgets/premium_stat_grid.dart';
 import 'widgets/reference_design_shell.dart';
 import 'widgets/reference_analytics.dart';
 import 'widgets/academy_premium_menu.dart';
+
+import '../core/errors/academy_error_text.dart';
 
 class Appearance extends ChangeNotifier {
   /// The app's bundled Arabic typeface (pubspec `fonts`), V6.207.
@@ -1505,8 +1509,8 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
       await widget.appearance.saveNamedTheme(name);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذر حفظ التصميم: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('تعذر حفظ التصميم: ${describeError(e)}')));
       }
     } finally {
       ctrl.dispose();
@@ -1613,7 +1617,7 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
   Widget build(BuildContext context) {
     final a = widget.appearance;
     return Scaffold(
-        appBar: AppBar(title: const Text('استوديو المظهر والألوان')),
+        appBar: AcademyAppBar(title: const Text('استوديو المظهر والألوان')),
         body: AnimatedBuilder(
             animation: a,
             builder: (context, _) => HorizonListView
@@ -1871,7 +1875,7 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
                                           content: Text(
-                                              'تعذر تطبيق التصميم: $error')));
+                                              'تعذر تطبيق التصميم: ${describeError(error)}')));
                                 }
                                 return;
                               }
@@ -2139,7 +2143,7 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
                         'لون الأيقونات', iconHex, (v) => a.setRole('icon', v)),
                     _colorField('لون مؤشرات التقدم', progressHex,
                         (v) => a.setRole('progress', v)),
-                    Wrap(spacing: 8, runSpacing: 8, children: [
+                    HorizonFlow(spacing: 8, runSpacing: 8, children: [
                       for (final role in const [
                         ('text', 'النصوص'),
                         ('heading', 'العناوين'),

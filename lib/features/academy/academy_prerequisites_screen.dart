@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
@@ -15,6 +17,8 @@ import 'package:flutter/services.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
 import 'academy_prerequisite_graph.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Institutional prerequisite management, independent of local authoring links.
 /// All changes are validated, authorized and audited again on the server.
@@ -99,7 +103,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       });
       await Future.wait([_load(reset: true), _loadCatalog()]);
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تأكيد الصلاحيات: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تأكيد الصلاحيات: ${describeError(e)}');
+      }
     }
   }
 
@@ -177,7 +183,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         }
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر استرجاع السياسات: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر استرجاع السياسات: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -213,7 +221,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         }
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل دليل الدروس: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تحميل دليل الدروس: ${describeError(e)}');
+      }
     }
   }
 
@@ -315,7 +325,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       });
       _notice('تم تنفيذ الإجراء بعد تحقق الخادم');
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تنفيذ الإجراء: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تنفيذ الإجراء: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -384,7 +396,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
           'استُعيدت النسخة ${response['revision']} كمسودة منفصلة؛ تتطلب موافقة جديدة');
       await _load(reset: true);
     } catch (e) {
-      _notice('تعذرت استعادة النسخة: $e');
+      _notice('تعذرت استعادة النسخة: ${describeError(e)}');
     }
   }
 
@@ -426,7 +438,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      _notice('تعذر قراءة سجل السياسة: $e');
+      _notice('تعذر قراءة سجل السياسة: ${describeError(e)}');
     }
   }
 
@@ -463,7 +475,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      _notice('تعذرت معاينة الأثر: $e');
+      _notice('تعذرت معاينة الأثر: ${describeError(e)}');
     }
   }
 
@@ -522,7 +534,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                                   ? 'المحاكاة: متاح'
                                   : 'المحاكاة: مقفل');
                             } catch (e) {
-                              _notice('المحاكاة فشلت: $e');
+                              _notice('المحاكاة فشلت: ${describeError(e)}');
                             }
                           },
                           child: const Text('حساب محاكاة')),
@@ -586,7 +598,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                         child: const Text('إغلاق')),
                   ]));
     } catch (e) {
-      _notice('تعذر تحميل الاستثناءات: $e');
+      _notice('تعذر تحميل الاستثناءات: ${describeError(e)}');
     }
   }
 
@@ -662,7 +674,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       });
       _notice('أُرسل طلب الإعفاء إلى المسؤول لاعتماده');
     } catch (e) {
-      _notice('رفض الخادم طلب الإعفاء: $e');
+      _notice('رفض الخادم طلب الإعفاء: ${describeError(e)}');
     } finally {
       uid.dispose();
       cohort.dispose();
@@ -690,7 +702,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       });
       _notice('حُفظ قرار الاستثناء بإيصال تدقيق');
     } catch (e) {
-      _notice('تعذر اعتماد الإعفاء: $e');
+      _notice('تعذر اعتماد الإعفاء: ${describeError(e)}');
     }
   }
 
@@ -783,7 +795,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         final reply = await _call('batchCreateDrafts', {'items': batch});
         success += (reply['created'] as num).toInt();
       } catch (e) {
-        failures.add('الدفعة ${i ~/ 8 + 1}: $e');
+        failures.add('الدفعة ${i ~/ 8 + 1}: ${describeError(e)}');
       }
     }
     if (mounted) {
@@ -940,7 +952,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
           final reply = await _call('batchCreateDrafts', {'items': chunks[i]});
           success += (reply['created'] as num).toInt();
         } catch (e) {
-          failed.add('الدفعة ${i + 1}: $e');
+          failed.add('الدفعة ${i + 1}: ${describeError(e)}');
         }
       }
       if (mounted) {
@@ -967,7 +979,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         }
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'رفض الاستيراد: $e');
+      if (mounted) {
+        setState(() => _error = 'رفض الاستيراد: ${describeError(e)}');
+      }
     } finally {
       controller.dispose();
       if (mounted) setState(() => _busy = false);
@@ -1026,7 +1040,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         await _load(reset: true);
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'فشل استيراد Excel: $e');
+      if (mounted) {
+        setState(() => _error = 'فشل استيراد Excel: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1040,7 +1056,10 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       await _downloadPrerequisiteXlsx(
           response, 'prerequisite_import_template.xlsx');
     } catch (e) {
-      if (mounted) setState(() => _error = 'فشل إنشاء قالب الاستيراد: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'فشل إنشاء قالب الاستيراد: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1182,7 +1201,8 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                                         'الحالة: ${result['item']?['status'] ?? result['status']}. '
                                             'تُراجع الصلاحيات على الخادم.');
                                   } catch (e) {
-                                    update(() => problem = 'تعذر الإجراء: $e');
+                                    update(() => problem =
+                                        'تعذر الإجراء: ${describeError(e)}');
                                   }
                                   update(() => working = false);
                                 },
@@ -1245,7 +1265,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
       _batchSelection.clear();
       _notice('أوقف الخادم ${reply['retired']} سياسات بإيصالات تدقيق منفصلة');
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذّر الإيقاف الجماعي: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذّر الإيقاف الجماعي: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1373,7 +1395,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                                       });
                                       failure = null;
                                     } catch (e) {
-                                      failure = '$e';
+                                      failure = describeError(e);
                                     }
                                     if (ctx.mounted) {
                                       update(() => working = false);
@@ -1396,7 +1418,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                                           file, 'prerequisite_compare.xlsx');
                                       failure = null;
                                     } catch (e) {
-                                      failure = '$e';
+                                      failure = describeError(e);
                                     }
                                     if (ctx.mounted) {
                                       update(() => working = false);
@@ -1492,7 +1514,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                     }
                     reportError = null;
                   } catch (e) {
-                    reportError = '$e';
+                    reportError = describeError(e);
                   }
                   if (ctx.mounted) u(() => working = false);
                 };
@@ -1601,13 +1623,14 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
     return Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar:
-                AppBar(title: const Text('مركز المتطلبات السابقة'), actions: [
-              IconButton(
-                  onPressed: _busy ? null : () => _load(reset: true),
-                  tooltip: 'تحديث السياسات',
-                  icon: const Icon(Icons.refresh))
-            ]),
+            appBar: AcademyAppBar(
+                title: const Text('مركز المتطلبات السابقة'),
+                actions: [
+                  IconButton(
+                      onPressed: _busy ? null : () => _load(reset: true),
+                      tooltip: 'تحديث السياسات',
+                      icon: const Icon(Icons.refresh))
+                ]),
             body: Container(
                 decoration: BoxDecoration(
                     gradient: AcademyProgramVisualIdentity.backgroundFor(
@@ -1767,7 +1790,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                           child: ListTile(
                               title: Text('${r['title']}'),
                               subtitle: Text('${r['targetId']}'),
-                              trailing: Wrap(children: [
+                              trailing: HorizonFlow(children: [
                                 TextButton(
                                     onPressed: () => _simulate(r),
                                     child: const Text('محاكاة')),
@@ -1823,7 +1846,7 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                           child: ListTile(
                               title: Text('${row['title']}'),
                               subtitle: Text('الهدف: ${row['targetId']}'),
-                              trailing: Wrap(spacing: 5, children: [
+                              trailing: HorizonFlow(spacing: 5, children: [
                                 OutlinedButton.icon(
                                     onPressed: _role == 'admin'
                                         ? () => _cohortReport(row)
@@ -2127,7 +2150,9 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
       });
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر حفظ مسودة السياسة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر حفظ مسودة السياسة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -2237,7 +2262,7 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(
+          appBar: AcademyAppBar(
               title: Text(widget.replacement
                   ? 'إنشاء نسخة بديلة للمراجعة'
                   : widget.initial == null

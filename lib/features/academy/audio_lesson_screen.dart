@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import 'dart:async';
@@ -10,6 +11,8 @@ import 'package:just_audio/just_audio.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/academy/audio_listening.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Plays a lesson audio file from the device and keeps the listening position,
 /// speed, bookmarks and notes. Access checks belong to the server and are not
@@ -175,7 +178,7 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
       await widget.store.writeRecords(AudioListening.storageKey,
           AudioListening.upsert(_records(), updated));
     } catch (e) {
-      _toast('تعذّر حفظ موضع الاستماع: $e');
+      _toast('تعذّر حفظ موضع الاستماع: ${describeError(e)}');
     }
   }
 
@@ -212,7 +215,7 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
       await _saveNow();
       if (mounted) setState(() {});
     } catch (e) {
-      _toast('$e');
+      _toast(describeError(e));
     }
   }
 
@@ -225,7 +228,7 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
       await _saveNow();
       if (mounted) setState(() {});
     } catch (e) {
-      _toast('$e');
+      _toast(describeError(e));
     }
   }
 
@@ -264,7 +267,7 @@ class _AudioLessonScreenState extends State<AudioLessonScreen> {
     final percentDone = AudioListening.percent(position.inMilliseconds, total);
     final playing = status == 'playing';
     return Scaffold(
-      appBar: AppBar(
+      appBar: AcademyAppBar(
           title: Text('استماع: ${widget.title}'),
           bottom: const HorizonAppBarAccent()),
       body: HorizonListView

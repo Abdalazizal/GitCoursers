@@ -2,6 +2,8 @@ import '../export/safe_csv.dart';
 import 'performance_quality.dart';
 import 'performance_reconciliation.dart';
 
+import '../errors/academy_error_text.dart';
+
 /// Deterministic filter-matrix assurance over one immutable set of input records.
 /// This is a runtime diagnostic, not a replacement for flutter test or device QA.
 class PerformanceFilterAssurance {
@@ -83,7 +85,7 @@ class PerformanceFilterAssurance {
               'tasks': 0,
               'lessons': 0,
               'assessments': 0,
-              'issues': 'calculation_error: $e'
+              'issues': 'calculation_error: ${describeError(e)}'
             });
           }
           checked++;

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import 'widgets/bounded_report_picker.dart';
@@ -68,7 +69,7 @@ class _ReplicaState extends FoundationInstitutionAdminState<
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(
+            appBar: AcademyAppBar(
                 title: const Text('النسخ الاحتياطية المستقلة'),
                 actions: [
                   IconButton(

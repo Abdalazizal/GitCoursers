@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -145,7 +148,7 @@ class _LearningHallRetentionScreenState
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 6),
-            Wrap(spacing: 8, runSpacing: 6, children: [
+            HorizonFlow(spacing: 8, runSpacing: 6, children: [
               for (final (key, label) in const [
                 ('examined', 'فُحص'),
                 ('eligible', 'مؤهل للحذف'),
@@ -154,7 +157,7 @@ class _LearningHallRetentionScreenState
                 ('deleted', 'حُذف'),
                 ('conflicts', 'تغير منذ المعاينة'),
               ])
-                Chip(label: Text('$label: ${r[key] ?? 0}')),
+                HorizonInfoChip(label: Text('$label: ${r[key] ?? 0}')),
             ]),
           ]),
         ),
@@ -164,7 +167,7 @@ class _LearningHallRetentionScreenState
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('احتفاظ اليوميات الخاصة')),
+      appBar: AcademyAppBar(title: const Text('احتفاظ اليوميات الخاصة')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         const Text(
             'تطبّق سياسة الاحتفاظ المعتمدة للمؤسسة على اليوميات الخاصة في قاعة التعلم. '

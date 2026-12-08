@@ -1,3 +1,4 @@
+import 'horizon_flow.dart';
 import 'package:flutter/services.dart';
 import '../text_limits.dart';
 import 'package:flutter/material.dart';
@@ -88,7 +89,7 @@ class _ControlPreviewState extends State<InstitutionVisualControlPreview> {
                               value: progress,
                               onChanged: (v) => setState(() => progress = v)),
                           LinearProgressIndicator(value: progress),
-                          Wrap(spacing: 8, runSpacing: 4, children: [
+                          HorizonFlow(spacing: 8, runSpacing: 4, children: [
                             FilledButton(
                                 onPressed: () async {
                                   await showDialog<void>(

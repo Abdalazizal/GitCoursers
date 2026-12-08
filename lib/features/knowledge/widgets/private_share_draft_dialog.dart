@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import 'knowledge_editor_design.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/knowledge_collaboration_client.dart';
@@ -199,7 +200,7 @@ class _DraftState extends State<PrivateShareDraftDialog> {
                                           source: draft.markdown)
                                   ]
                                 ]))),
-                  Wrap(spacing: 8, runSpacing: 8, children: [
+                  HorizonFlow(spacing: 8, runSpacing: 8, children: [
                     OutlinedButton.icon(
                         onPressed: busy ? null : _load,
                         icon: const Icon(Icons.refresh),

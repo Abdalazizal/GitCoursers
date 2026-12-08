@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -14,6 +15,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/academy/academy_lesson_assets_cloud.dart';
 import '../../core/security/academy_firebase.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Server-reviewed lesson files; unrelated to local, offline-only attachments.
 /// Never calls getDownloadURL: a download must pass current Storage Rules.
@@ -89,7 +92,7 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
         await _loadMore();
       }
     } catch (error) {
-      if (mounted) setState(() => _error = '$error');
+      if (mounted) setState(() => _error = describeError(error));
     }
   }
 
@@ -198,7 +201,9 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
         _hasMore = page.docs.length == _pageSize;
       });
     } catch (error) {
-      if (mounted) setState(() => _error = 'تعذر تحميل المرفقات: $error');
+      if (mounted) {
+        setState(() => _error = 'تعذر تحميل المرفقات: ${describeError(error)}');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -280,7 +285,7 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
       await _refreshAfterBusy();
     } catch (error) {
       _notice(
-          'لم يُنشر المرفق: $error. تحقق من القائمة؛ قد يبقى الحجز بانتظار إعادة التحقق.');
+          'لم يُنشر المرفق: ${describeError(error)}. تحقق من القائمة؛ قد يبقى الحجز بانتظار إعادة التحقق.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -314,7 +319,8 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
       _notice('أصبح المرفق قيد المراجعة');
       await _refreshAfterBusy();
     } catch (error) {
-      _notice('تعذرت إعادة التحقق؛ قد يلزم اختيار ملف جديد: $error');
+      _notice(
+          'تعذرت إعادة التحقق؛ قد يلزم اختيار ملف جديد: ${describeError(error)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -375,7 +381,7 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
               : 'سُحب نشر المرفق');
       await _refreshAfterBusy();
     } catch (error) {
-      _notice('تعذر اعتماد القرار: $error');
+      _notice('تعذر اعتماد القرار: ${describeError(error)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -428,7 +434,7 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
           bytes: bytes);
       if (destination != null) _notice('حُفظ الملف بعد التحقق من سلامته');
     } catch (error) {
-      _notice('تعذر التنزيل المصرح به: $error');
+      _notice('تعذر التنزيل المصرح به: ${describeError(error)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -439,7 +445,8 @@ class _AcademyLessonAssetsState extends State<AcademyLessonAssetsScreen> {
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('مكتبة مرفقات الدرس'), actions: [
+        appBar:
+            AcademyAppBar(title: const Text('مكتبة مرفقات الدرس'), actions: [
           IconButton(
               tooltip: 'تحديث القائمة',
               onPressed: _busy || _loading ? null : _refresh,

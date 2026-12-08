@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -96,6 +97,8 @@ import '../../app/performance_profile.dart';
 import 'dart:async';
 import '../../app/widgets/performance_diagnostics_screen.dart';
 import '../../app/widgets/horizon_motion_list.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen(
@@ -328,7 +331,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(
-                'تعذر تحديث فهرس الأقسام، بقي العرض السابق محفوظًا: $error')));
+                'تعذر تحديث فهرس الأقسام، بقي العرض السابق محفوظًا: ${describeError(error)}')));
       }
       return false;
     } finally {
@@ -599,7 +602,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Scaffold(
-                appBar: AppBar(title: const Text('الأقسام'), actions: [
+                appBar: AcademyAppBar(title: const Text('الأقسام'), actions: [
                   IconButton(
                       onPressed: reload,
                       tooltip: 'إعادة المحاولة',
@@ -609,7 +612,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Padding(
                         padding: const EdgeInsets.all(24),
                         child: SelectableText(
-                            'تعذر تحميل الأقسام، ويمكن إعادة المحاولة دون حذف البيانات: ${snapshot.error}'))));
+                            'تعذر تحميل الأقسام، ويمكن إعادة المحاولة دون حذف البيانات: ${describeError(snapshot.error)}'))));
           }
           if (!snapshot.hasData) {
             return const Scaffold(
@@ -619,7 +622,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final sections = _lastSections;
           if (sections.isEmpty) {
             return Scaffold(
-                appBar: AppBar(title: const Text('الأكاديمية')),
+                appBar: AcademyAppBar(title: const Text('الأكاديمية')),
                 body: Center(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                   const Text('لا توجد أقسام ظاهرة؛ قد تكون جميعها مخفية.'),
@@ -696,7 +699,7 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               child: Scaffold(
                 key: _shellKey,
-                appBar: AppBar(
+                appBar: AcademyAppBar(
                     toolbarHeight: 68,
                     titleSpacing: wide ? 24 : 0,
                     title: roomy
@@ -1498,7 +1501,8 @@ class _SectionDetailsState extends State<_SectionDetails> {
           widget.section['id'].toString());
       viewError = null;
     } catch (e) {
-      viewError = 'تعذر تحميل تخصيص القسم؛ لم تُستبدل البيانات: $e';
+      viewError =
+          'تعذر تحميل تخصيص القسم؛ لم تُستبدل البيانات: ${describeError(e)}';
     }
   }
 
@@ -1531,7 +1535,8 @@ class _SectionDetailsState extends State<_SectionDetails> {
       if (mounted) {
         setState(() => viewOptions = before);
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('تعذر حفظ تخطيط القسم، استُعيد العرض السابق: $e')));
+            content: Text(
+                'تعذر حفظ تخطيط القسم، استُعيد العرض السابق: ${describeError(e)}')));
       }
       rethrow;
     } finally {

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -17,6 +19,8 @@ import '../../core/assessments/objective_quiz.dart';
 import '../../core/learning/lesson_progress.dart';
 import '../../core/storage/local_store.dart';
 import 'lesson_reading_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Local curriculum-backed planning + source search, not a cloud AI service.
 /// No unofficial session records are ever promoted to official grades.
@@ -78,7 +82,9 @@ class _GuideState extends State<LearningHallStudyGuideScreen> {
                 'حُفظ تقييمك الشخصي على الجهاز؛ ليس علامة أو إتقانًا رسميًا.')));
       }
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذر حفظ التقييم: $e');
+      if (mounted) {
+        setState(() => _message = 'تعذر حفظ التقييم: ${describeError(e)}');
+      }
     }
   }
 
@@ -106,7 +112,7 @@ class _GuideState extends State<LearningHallStudyGuideScreen> {
             : 'هذه خطة شخصية استرشادية وليست تكليفًا مؤسسيًا.';
       });
     } catch (e) {
-      setState(() => _message = 'تعذر حساب الخطة: $e');
+      setState(() => _message = 'تعذر حساب الخطة: ${describeError(e)}');
     }
   }
 
@@ -122,7 +128,7 @@ class _GuideState extends State<LearningHallStudyGuideScreen> {
             : 'النتائج اقتباسات من المصدر المحلي وليست إجابة مولّدة أو شرحًا آليًا.';
       });
     } catch (e) {
-      setState(() => _message = 'تعذر البحث: $e');
+      setState(() => _message = 'تعذر البحث: ${describeError(e)}');
     }
   }
 
@@ -133,7 +139,8 @@ class _GuideState extends State<LearningHallStudyGuideScreen> {
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('المسار المخصص والبحث في مصدر الدرس')),
+        appBar: AcademyAppBar(
+            title: const Text('المسار المخصص والبحث في مصدر الدرس')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const Text(
               'خطة دراسة قابلة للتعديل بالثواني، تعتمد على الدروس المنشورة '
@@ -169,7 +176,7 @@ class _GuideState extends State<LearningHallStudyGuideScreen> {
                               Text('${item.seconds} ثانية • ${item.reason}'),
                           trailing: const Icon(Icons.chevron_left),
                           onTap: () => _read(item.lessonId)),
-                      Wrap(spacing: 6, runSpacing: 5, children: [
+                      HorizonFlow(spacing: 6, runSpacing: 5, children: [
                         OutlinedButton(
                             onPressed: () => _rate(item, 'needs_review'),
                             child: const Text('أحتاج مراجعة')),

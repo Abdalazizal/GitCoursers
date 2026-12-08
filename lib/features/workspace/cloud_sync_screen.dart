@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../core/cloud/workspace_field_merge.dart';
 import '../../app/widgets/academy_select_field.dart';
 import '../../core/home/home_event_log.dart';
@@ -21,6 +22,8 @@ import '../../core/learning/study_plan.dart';
 import '../../core/home/home_hub.dart';
 import '../../core/catalog/section_repository.dart';
 import '../../core/catalog/catalog_preferences.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class CloudSyncScreen extends StatefulWidget {
   const CloudSyncScreen({super.key, required this.store, required this.keys});
@@ -349,7 +352,9 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
       final result = await action();
       if (mounted) setState(() => status = result);
     } catch (e) {
-      if (mounted) setState(() => status = 'تعذرت العملية: $e');
+      if (mounted) {
+        setState(() => status = 'تعذرت العملية: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -357,7 +362,7 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const Text('مركز النسخ السحابي الآمن')),
+      appBar: AcademyAppBar(title: const Text('مركز النسخ السحابي الآمن')),
       body: HorizonListView.children(
           padding: const EdgeInsets.all(20),
           children: [

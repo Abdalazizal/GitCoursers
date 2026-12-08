@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/foundation.dart' show listEquals;
@@ -571,7 +573,7 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
           Text('نواتج التعلّم: ${outcomes.join('، ')}'),
           SelectableText('معرّف السؤال: $id'),
           if (!widget.picking && widget.canEdit)
-            Wrap(spacing: 8, children: [
+            HorizonFlow(spacing: 8, children: [
               if (row['status'] == 'active')
                 TextButton(
                     onPressed: _busy ? null : () => _edit(row),
@@ -587,7 +589,7 @@ class _ExamQuestionBankScreenState extends State<ExamQuestionBankScreen> {
   Widget build(BuildContext context) {
     final items = _rows.values.toList(growable: false);
     return Scaffold(
-      appBar: AppBar(
+      appBar: AcademyAppBar(
           title:
               Text(widget.picking ? 'اختيار أسئلة للورقة' : 'بنك أسئلة القسم'),
           actions: [

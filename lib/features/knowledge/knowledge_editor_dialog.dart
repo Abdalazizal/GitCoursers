@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'widgets/knowledge_account_fence.dart';
 import 'widgets/document_tools_action.dart';
 import 'dart:async';
@@ -14,6 +16,8 @@ import 'widgets/document_preview_panel.dart';
 import '../../core/knowledge/knowledge_studio.dart';
 import '../../core/knowledge/knowledge_tags.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// A deliberate, revision-aware editor. Typing persists to a separate local
 /// draft key; only the parent can commit a new published document revision.
@@ -79,7 +83,7 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
       savedDraft = KnowledgeEditorDrafts.find(stored, draftId);
       choicePending = savedDraft != null;
     } catch (e) {
-      storageError = 'تعذّر قراءة المسودات؛ لن نستبدلها: $e';
+      storageError = 'تعذّر قراءة المسودات؛ لن نستبدلها: ${describeError(e)}';
     }
     for (final field in [title, content, source, folder, tags]) {
       field.addListener(_changed);
@@ -148,7 +152,9 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
     try {
       snapshot = _snapshot();
     } catch (e) {
-      if (mounted) setState(() => storageError = 'تعذّر حفظ المسودة: $e');
+      if (mounted) {
+        setState(() => storageError = 'تعذّر حفظ المسودة: ${describeError(e)}');
+      }
       return writeTail;
     }
     dirty = false;
@@ -163,7 +169,9 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
           expectedAccount: openedAccount);
     }).catchError((Object e) {
       dirty = true;
-      if (mounted) setState(() => storageError = 'تعذّر حفظ المسودة: $e');
+      if (mounted) {
+        setState(() => storageError = 'تعذّر حفظ المسودة: ${describeError(e)}');
+      }
     });
     return writeTail;
   }
@@ -214,7 +222,9 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
         }
       }
     } catch (e) {
-      if (mounted) setState(() => storageError = 'لم تتغير المسودة: $e');
+      if (mounted) {
+        setState(() => storageError = 'لم تتغير المسودة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => closing = false);
     }
@@ -294,7 +304,8 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
       });
     } catch (e) {
       if (mounted) {
-        setState(() => formError = 'لم يتم إغلاق المحرر لحماية عملك: $e');
+        setState(() =>
+            formError = 'لم يتم إغلاق المحرر لحماية عملك: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => closing = false);
@@ -334,48 +345,83 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
 
   /// Rich-format actions are actual Markdown edits; the toolbar does not
   /// modify a second document model or bypass the existing draft autosave.
-  Widget _toolbar() => HorizonPanel(
-      padding: const EdgeInsets.all(10),
-      child: Wrap(spacing: 6, runSpacing: 6, children: [
-        for (final entry in MarkdownEdit.actions.entries)
-          Tooltip(
-              message: entry.value.label,
-              child: ActionChip(
-                  key: ValueKey('md-${entry.key}'),
-                  avatar: Icon(_toolbarIcon(entry.key), size: 18),
-                  label: Text(entry.value.label),
-                  onPressed: preview || closing || choicePending
-                      ? null
-                      : () => _apply(entry.value))),
-        ActionChip(
-            avatar: const Icon(Icons.manage_search),
-            label: const Text('بحث وتنظيم وفحص المستند'),
-            onPressed:
-                preview || closing || choicePending || storageError != null
-                    ? null
-                    : () => openDocumentTools(context, content,
-                        canRead: () =>
-                            mounted &&
-                            sameAccount &&
-                            !closing &&
-                            !choicePending &&
-                            storageError == null,
-                        canEdit: () =>
-                            mounted &&
-                            sameAccount &&
-                            !closing &&
-                            !choicePending &&
-                            storageError == null,
-                        limit: MarkdownEdit.maxLength,
-                        focus: contentFocus)),
-        FilterChip(
-            avatar: Icon(
-                preview ? Icons.edit_outlined : Icons.visibility_outlined,
-                size: 18),
-            label: Text(preview ? 'العودة إلى التحرير' : 'معاينة مباشرة'),
-            selected: preview,
-            onSelected: (_) => setState(() => preview = !preview)),
-      ]));
+  /// V6.207 phase 7: on a phone the formatting actions are one scrollable
+  /// row of icon buttons (names in their tooltips), and the two tools below
+  /// share an even row; wider screens keep the labelled chips.
+  Widget _toolbar() {
+    final locked = preview || closing || choicePending;
+    final tools = OutlinedButton.icon(
+        icon: const Icon(Icons.manage_search),
+        label: const Text('بحث وتنظيم وفحص المستند',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
+        onPressed: locked || storageError != null
+            ? null
+            : () => openDocumentTools(context, content,
+                canRead: () =>
+                    mounted &&
+                    sameAccount &&
+                    !closing &&
+                    !choicePending &&
+                    storageError == null,
+                canEdit: () =>
+                    mounted &&
+                    sameAccount &&
+                    !closing &&
+                    !choicePending &&
+                    storageError == null,
+                limit: MarkdownEdit.maxLength,
+                focus: contentFocus));
+    final previewToggle = preview
+        ? FilledButton.tonalIcon(
+            icon: const Icon(Icons.edit_outlined),
+            label: const Text('العودة إلى التحرير'),
+            onPressed: () => setState(() => preview = false))
+        : OutlinedButton.icon(
+            icon: const Icon(Icons.visibility_outlined),
+            label: const Text('معاينة مباشرة'),
+            onPressed: () => setState(() => preview = true));
+    if (MediaQuery.sizeOf(context).width < 600) {
+      final scheme = Theme.of(context).colorScheme;
+      return HorizonPanel(
+          padding: const EdgeInsets.all(8),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(children: [
+                  for (final entry in MarkdownEdit.actions.entries)
+                    Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 4),
+                        child: IconButton(
+                            key: ValueKey('md-${entry.key}'),
+                            tooltip: entry.value.label,
+                            style: IconButton.styleFrom(
+                                backgroundColor:
+                                    scheme.primary.withValues(alpha: .07)),
+                            color: scheme.primary,
+                            icon: Icon(_toolbarIcon(entry.key)),
+                            onPressed:
+                                locked ? null : () => _apply(entry.value))),
+                ])),
+            const SizedBox(height: 8),
+            HorizonFlow(children: [tools, previewToggle]),
+          ]));
+    }
+    return HorizonPanel(
+        padding: const EdgeInsets.all(10),
+        child: Wrap(spacing: 6, runSpacing: 6, children: [
+          for (final entry in MarkdownEdit.actions.entries)
+            Tooltip(
+                message: entry.value.label,
+                child: ActionChip(
+                    key: ValueKey('md-${entry.key}'),
+                    avatar: Icon(_toolbarIcon(entry.key), size: 18),
+                    label: Text(entry.value.label),
+                    onPressed: locked ? null : () => _apply(entry.value))),
+          tools,
+          previewToggle,
+        ]));
+  }
 
   Widget _previewView(ThemeData theme) =>
       DocumentPreviewPanel(source: content.text);
@@ -529,7 +575,7 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
                                 'تنبيه: المسودة بُنيت على إصدار مختلف. اختر الاستعادة فقط بعد المراجعة.',
                                 style:
                                     TextStyle(color: theme.colorScheme.error)),
-                          Wrap(spacing: 8, children: [
+                          HorizonFlow(spacing: 8, children: [
                             FilledButton.icon(
                                 onPressed: closing
                                     ? null
@@ -570,7 +616,7 @@ class _KnowledgeEditorDialogState extends State<KnowledgeEditorDialog> {
       child: phone
           ? Dialog.fullscreen(
               child: Scaffold(
-                appBar: AppBar(
+                appBar: AcademyAppBar(
                     title: Text(heading,
                         maxLines: 1, overflow: TextOverflow.ellipsis),
                     leading: IconButton(

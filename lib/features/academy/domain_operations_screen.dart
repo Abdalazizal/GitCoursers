@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -11,6 +13,8 @@ import '../../core/academy/academy_curriculum.dart';
 import '../../core/academy/academy_domain_import_service.dart';
 import '../../core/academy/curriculum_revisions.dart';
 import 'domain_values_editor.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Offline configuration workspace. Never grants server approval or publication.
 class DomainOperationsScreen extends StatefulWidget {
@@ -120,7 +124,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
             message = 'حُفظت الإعدادات محليًا. لا تمثل موافقة نشر خادمية.');
       }
     } catch (e) {
-      if (mounted) setState(() => message = 'لم تُحفظ البيانات: $e');
+      if (mounted) {
+        setState(() => message = 'لم تُحفظ البيانات: ${describeError(e)}');
+      }
     }
   }
 
@@ -154,7 +160,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
         message = 'تحرير الحقل؛ راجع التغييرات ثم احفظ المخطط';
       });
     } catch (e) {
-      setState(() => message = 'تعذر فتح الحقل: $e');
+      setState(() => message = 'تعذر فتح الحقل: ${describeError(e)}');
     }
   }
 
@@ -169,7 +175,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
         message = 'تغير الترتيب. اضغط حفظ لتثبيت الإعدادات.';
       });
     } catch (e) {
-      setState(() => message = 'تعذر ترتيب الحقل: $e');
+      setState(() => message = 'تعذر ترتيب الحقل: ${describeError(e)}');
     }
   }
 
@@ -184,7 +190,8 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
         message = 'أُزيل تعريف الحقل غير المستخدم؛ اضغط حفظ لتثبيته.';
       });
     } catch (e) {
-      setState(() => message = 'مُنعت إزالة الحقل لحماية القيم: $e');
+      setState(() =>
+          message = 'مُنعت إزالة الحقل لحماية القيم: ${describeError(e)}');
     }
   }
 
@@ -223,7 +230,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
         message = 'عُدّل مخطط الحقول؛ اضغط حفظ لتخزينه محليًا';
       });
     } catch (e) {
-      setState(() => message = 'تعذر تحديث الحقل: $e');
+      setState(() => message = 'تعذر تحديث الحقل: ${describeError(e)}');
     }
   }
 
@@ -292,7 +299,9 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
             'حُفظت قيم $domainId محليًا مع سجل استعادة. لا تمثل اعتمادًا خادميًا.');
       }
     } catch (e) {
-      if (mounted) setState(() => message = 'لم تُحفظ قيم المجال: $e');
+      if (mounted) {
+        setState(() => message = 'لم تُحفظ قيم المجال: ${describeError(e)}');
+      }
     }
   }
 
@@ -307,7 +316,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
         message = 'المعاينة لا تغير البيانات. الاستيراد يتطلب موافقة صريحة.';
       });
     } catch (e) {
-      setState(() => message = 'تعذرت معاينة الاستيراد: $e');
+      setState(() => message = 'تعذرت معاينة الاستيراد: ${describeError(e)}');
     }
   }
 
@@ -341,7 +350,8 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
       });
     } catch (e) {
       if (mounted) {
-        setState(() => message = 'أُلغي الاستيراد دون تغيير السجلات: $e');
+        setState(() =>
+            message = 'أُلغي الاستيراد دون تغيير السجلات: ${describeError(e)}');
       }
     }
   }
@@ -351,7 +361,8 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('مركز تشغيل المجالات التعليمية')),
+        appBar:
+            AcademyAppBar(title: const Text('مركز تشغيل المجالات التعليمية')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const Text(
               'إعدادات محلية قابلة للحفظ، وليست صلاحيات خادم أو نشرًا تلقائيًا.'),
@@ -405,7 +416,8 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                   ),
               ]);
             } catch (e) {
-              return Text('لا يمكن عرض الحقول بصريًا قبل إصلاح JSON: $e');
+              return Text(
+                  'لا يمكن عرض الحقول بصريًا قبل إصلاح JSON: ${describeError(e)}');
             }
           }),
           Text(
@@ -479,7 +491,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
               onChanged: widget.canEdit
                   ? (v) => setState(() => fieldRequired = v)
                   : null),
-          Wrap(spacing: 8, children: [
+          HorizonFlow(spacing: 8, children: [
             OutlinedButton.icon(
                 onPressed: widget.canEdit ? _addVisualField : null,
                 icon: Icon(editingIndex == null
@@ -520,7 +532,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                   ),
               ]);
             } catch (e) {
-              return Text('تعذر قراءة المجالات: $e');
+              return Text('تعذر قراءة المجالات: ${describeError(e)}');
             }
           }),
           const SizedBox(height: 12),
@@ -573,7 +585,8 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                       ? 'الحقول والجدولة سليمة بنيويًا'
                       : issues.join('، '));
                 } catch (e) {
-                  setState(() => message = 'صيغة JSON غير صالحة: $e');
+                  setState(() =>
+                      message = 'صيغة JSON غير صالحة: ${describeError(e)}');
                 }
               },
               icon: const Icon(Icons.fact_check_outlined),
@@ -599,7 +612,7 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
               return Text(
                   'الإجمالي: ${stats['total']} • النشطة: ${stats['active']} • المؤرشفة: ${stats['archived']} • المسودات: ${stats['draft']} • دون مالك علمي: ${stats['withoutOwner']}');
             } catch (e) {
-              return Text('تعذر قراءة المؤشرات: $e');
+              return Text('تعذر قراءة المؤشرات: ${describeError(e)}');
             }
           }),
           OutlinedButton.icon(
@@ -612,7 +625,10 @@ class _DomainOperationsScreenState extends State<DomainOperationsScreen> {
                     setState(() => message = 'نُسخت المجالات بصيغة JSON');
                   }
                 } catch (e) {
-                  if (mounted) setState(() => message = 'تعذر التصدير: $e');
+                  if (mounted) {
+                    setState(
+                        () => message = 'تعذر التصدير: ${describeError(e)}');
+                  }
                 }
               },
               icon: const Icon(Icons.file_download_outlined),

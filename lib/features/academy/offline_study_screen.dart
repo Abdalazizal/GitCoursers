@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -19,6 +22,8 @@ import '../../core/assessments/objective_quiz.dart';
 import '../../core/storage/local_store.dart';
 import 'lesson_reading_screen.dart';
 import '../library/platform/pdf_view.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Entry point for section_03_item_08. Only committed local content is shown.
 /// Exported packs remain read-only after import, so they cannot bypass the
@@ -81,7 +86,7 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
         _message('حُفظت الحزمة دون ملاحظاتك الخاصة أو نتائج الاختبارات.');
       }
     } catch (e) {
-      _message('لم تُصدَّر أي بيانات: $e');
+      _message('لم تُصدَّر أي بيانات: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -132,7 +137,7 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
           expectedRaw: {OfflineStudyPacks.key: oldRaw});
       _message('تم حفظ الحزمة محليًا للقراءة دون اتصال.');
     } catch (e) {
-      _message('تعذر الاستيراد دون تغيير بياناتك: $e');
+      _message('تعذر الاستيراد دون تغيير بياناتك: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -167,7 +172,7 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
           expectedRaw: {OfflineStudyPacks.key: oldRaw});
       _message(archived ? 'أُرشفت الحزمة دون حذف' : 'استُعيدت الحزمة');
     } catch (e) {
-      _message('تعذر تحديث الحزمة: $e');
+      _message('تعذر تحديث الحزمة: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -202,7 +207,7 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
           expectedRaw: {OfflineStudyPacks.key: oldRaw});
       _message('حُذفت نسخة الحزمة المستوردة فقط');
     } catch (e) {
-      _message('لم تُحذف الحزمة: $e');
+      _message('لم تُحذف الحزمة: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -215,7 +220,7 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
   Widget _buildContent(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('التعلم دون اتصال')),
+      appBar: AcademyAppBar(title: const Text('التعلم دون اتصال')),
       body: SafeArea(
           child: ValueListenableBuilder<int>(
         valueListenable: widget.store.revision,
@@ -279,14 +284,14 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              Wrap(spacing: 8, runSpacing: 8, children: [
-                Chip(
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
+                HorizonInfoChip(
                     avatar: const Icon(Icons.menu_book_outlined),
                     label: Text('الدروس المحلية: ${available.length}')),
-                Chip(
+                HorizonInfoChip(
                     avatar: const Icon(Icons.check_circle_outline),
                     label: Text('المختارة: ${selected.length}')),
-                Chip(
+                HorizonInfoChip(
                     avatar: const Icon(Icons.inventory_2_outlined),
                     label: Text('حزم محفوظة: ${packs.length}')),
               ]),
@@ -302,7 +307,7 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
                 onChanged: (value) => setState(() => search = value),
               ),
               const SizedBox(height: 10),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 FilledButton.icon(
                     onPressed: busy || selected.isEmpty ? null : _export,
                     icon: const Icon(Icons.file_download_outlined),
@@ -406,7 +411,7 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
                 child: Padding(
                     padding: const EdgeInsets.all(24),
                     child: SelectableText(
-                        'تعذر عرض المحتوى المحلي دون تعديل بياناتك: $e')));
+                        'تعذر عرض المحتوى المحلي دون تعديل بياناتك: ${describeError(e)}')));
           }
         },
       )),
@@ -421,7 +426,7 @@ class _LocalLessonList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('قراءة الدروس المحلية')),
+        appBar: AcademyAppBar(title: const Text('قراءة الدروس المحلية')),
         body: SafeArea(
             child: HorizonListView.children(children: [
           for (final lesson in lessons)
@@ -475,12 +480,12 @@ Future<void> _previewPackAttachment(
     if (!context.mounted) return;
     await Navigator.of(context).push(MaterialPageRoute<void>(
         builder: (_) => Scaffold(
-            appBar: AppBar(title: Text(file['fileName'] as String)),
+            appBar: AcademyAppBar(title: Text(file['fileName'] as String)),
             body: SafeArea(child: content))));
   } catch (e) {
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('تعذر معاينة المرفق دون تغييره: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('تعذر معاينة المرفق دون تغييره: ${describeError(e)}')));
     }
   }
 }
@@ -491,71 +496,73 @@ class _OfflinePackReader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(pack['title'] as String)),
+        appBar: AcademyAppBar(title: Text(pack['title'] as String)),
         body: SafeArea(
-            child: HorizonListView
-                .children(padding: const EdgeInsets.all(16), children: [
-          const HorizonNotice(
-              icon: Icons.verified_user_outlined,
-              title: 'نسخة محلية للقراءة فقط',
-              body: 'لا تعدّل المناهج أو تقدم الطالب ولا تثبت إتقان المهارات.'),
-          for (final lesson in pack['lessons'] as List)
-            HorizonPanel(
-                padding: EdgeInsets.zero,
-                child: ExpansionTile(
-                  title: Text(lesson['title'] as String),
-                  subtitle: Text(
-                      'المصدر: ${lesson['sourceRef']} • نسخة: ${lesson['sourceVersion']}'),
-                  childrenPadding: const EdgeInsets.all(16),
-                  expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SelectableText(lesson['body'] as String),
-                    if ((lesson['outcome'] as String).isNotEmpty) ...[
-                      const SizedBox(height: 12),
-                      Text('مخرجات التعلم: ${lesson['outcome']}'),
-                    ],
-                    for (final file in pack['attachments'] as List)
-                      if (file['lessonId'] == lesson['id'])
-                        HorizonListRow(
-                            leading: const Icon(Icons.attach_file_outlined),
-                            title: Text(file['fileName'] as String),
-                            subtitle: Text(file['sourceVersion'] ==
-                                    lesson['sourceVersion']
-                                ? 'مرفق مطابق لنسخة الدرس — اضغط للمعاينة'
-                                : 'مرفق محفوظ من نسخة أقدم — اضغط للمعاينة'),
-                            onTap: () => _previewPackAttachment(context,
-                                Map<String, dynamic>.from(file as Map)),
-                            trailing: IconButton(
-                              tooltip: 'حفظ المرفق',
-                              icon: const Icon(Icons.download_outlined),
-                              onPressed: () async {
-                                try {
-                                  final bytes =
-                                      OfflineStudyPacks.attachmentBytes(
-                                          Map<String, dynamic>.from(
-                                              file as Map));
-                                  await FilePicker.platform.saveFile(
-                                    dialogTitle: 'حفظ مرفق الحزمة',
-                                    fileName: file['fileName'] as String,
-                                    type: FileType.custom,
-                                    allowedExtensions: [
-                                      file['extension'] as String
-                                    ],
-                                    bytes: bytes,
-                                  );
-                                } catch (e) {
-                                  if (context.mounted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(
-                                            content:
-                                                Text('تعذر حفظ المرفق: $e')));
-                                  }
-                                }
-                              },
-                            )),
-                  ],
-                )),
-          const SizedBox(height: 60),
-        ])),
+            child: HorizonListView.children(
+                padding: const EdgeInsets.all(16),
+                children: [
+              const HorizonNotice(
+                  icon: Icons.verified_user_outlined,
+                  title: 'نسخة محلية للقراءة فقط',
+                  body:
+                      'لا تعدّل المناهج أو تقدم الطالب ولا تثبت إتقان المهارات.'),
+              for (final lesson in pack['lessons'] as List)
+                HorizonPanel(
+                    padding: EdgeInsets.zero,
+                    child: ExpansionTile(
+                      title: Text(lesson['title'] as String),
+                      subtitle: Text(
+                          'المصدر: ${lesson['sourceRef']} • نسخة: ${lesson['sourceVersion']}'),
+                      childrenPadding: const EdgeInsets.all(16),
+                      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SelectableText(lesson['body'] as String),
+                        if ((lesson['outcome'] as String).isNotEmpty) ...[
+                          const SizedBox(height: 12),
+                          Text('مخرجات التعلم: ${lesson['outcome']}'),
+                        ],
+                        for (final file in pack['attachments'] as List)
+                          if (file['lessonId'] == lesson['id'])
+                            HorizonListRow(
+                                leading: const Icon(Icons.attach_file_outlined),
+                                title: Text(file['fileName'] as String),
+                                subtitle: Text(file['sourceVersion'] ==
+                                        lesson['sourceVersion']
+                                    ? 'مرفق مطابق لنسخة الدرس — اضغط للمعاينة'
+                                    : 'مرفق محفوظ من نسخة أقدم — اضغط للمعاينة'),
+                                onTap: () => _previewPackAttachment(context,
+                                    Map<String, dynamic>.from(file as Map)),
+                                trailing: IconButton(
+                                  tooltip: 'حفظ المرفق',
+                                  icon: const Icon(Icons.download_outlined),
+                                  onPressed: () async {
+                                    try {
+                                      final bytes =
+                                          OfflineStudyPacks.attachmentBytes(
+                                              Map<String, dynamic>.from(
+                                                  file as Map));
+                                      await FilePicker.platform.saveFile(
+                                        dialogTitle: 'حفظ مرفق الحزمة',
+                                        fileName: file['fileName'] as String,
+                                        type: FileType.custom,
+                                        allowedExtensions: [
+                                          file['extension'] as String
+                                        ],
+                                        bytes: bytes,
+                                      );
+                                    } catch (e) {
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(SnackBar(
+                                                content: Text(
+                                                    'تعذر حفظ المرفق: ${describeError(e)}')));
+                                      }
+                                    }
+                                  },
+                                )),
+                      ],
+                    )),
+              const SizedBox(height: 60),
+            ])),
       );
 }

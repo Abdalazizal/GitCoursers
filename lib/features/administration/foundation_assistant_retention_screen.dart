@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -145,7 +146,7 @@ class _RetentionState extends State<_FoundationAssistantRetentionScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: FoundationReportDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('احتفاظ عدادات المساعد')),
+          appBar: AcademyAppBar(title: const Text('احتفاظ عدادات المساعد')),
           body: !_same
               ? const Center(child: Text('تغير الحساب.'))
               : ListView(padding: const EdgeInsets.all(16), children: [

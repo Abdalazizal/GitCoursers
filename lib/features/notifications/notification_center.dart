@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -11,6 +12,8 @@ import '../../core/learning/study_plan.dart';
 import '../../core/learning/study_planner.dart';
 import '../../core/calendar/academic_calendar.dart';
 import '../../core/calendar/calendar_reminder_rules.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class NotificationCenter extends StatefulWidget {
   const NotificationCenter(
@@ -104,7 +107,7 @@ class _NotificationCenterState extends State<NotificationCenter> {
       });
       error = null;
     } catch (e) {
-      error = 'تعذر قراءة بعض مصادر التنبيهات: $e';
+      error = 'تعذر قراءة بعض مصادر التنبيهات: ${describeError(e)}';
     }
   }
 
@@ -136,7 +139,7 @@ class _NotificationCenterState extends State<NotificationCenter> {
       }
       if (mounted) setState(_load);
     } catch (e) {
-      notify('تعذر تحديث القراءة: $e');
+      notify('تعذر تحديث القراءة: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -215,7 +218,7 @@ class _NotificationCenterState extends State<NotificationCenter> {
       });
       if (mounted) setState(_load);
     } catch (e) {
-      notify('تعذر حفظ المسودة: $e');
+      notify('تعذر حفظ المسودة: ${describeError(e)}');
     } finally {
       title.dispose();
       body.dispose();
@@ -232,7 +235,7 @@ class _NotificationCenterState extends State<NotificationCenter> {
         length: 3,
         initialIndex: widget.initialTab.clamp(0, 2).toInt(),
         child: Scaffold(
-            appBar: AppBar(
+            appBar: AcademyAppBar(
                 title: const Text('مركز التنبيهات والرسائل'),
                 bottom: const TabBar(tabs: [
                   Tab(text: 'التنبيهات'),

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -16,6 +18,8 @@ import '../workspace/book_publishing_studio.dart';
 import '../workspace/media_studio.dart';
 import '../library/local_files_screen.dart';
 import '../workspace/study_workspace.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class HomeResumeScreen extends StatefulWidget {
   const HomeResumeScreen({super.key, required this.store});
@@ -76,7 +80,7 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
           expectedRaw: {HomeResume.key: raw});
       if (mounted) setState(() => points = next);
     } catch (e) {
-      _toast('تعذر حفظ المرجع: $e');
+      _toast('تعذر حفظ المرجع: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -221,7 +225,7 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
           total: length,
           now: DateTime.now()));
     } catch (e) {
-      _toast('لا يمكن حفظ نقطة التوقف: $e');
+      _toast('لا يمكن حفظ نقطة التوقف: ${describeError(e)}');
     } finally {
       offset.dispose();
       total.dispose();
@@ -276,7 +280,7 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
               (HomeResume.kinds[p['kind']] ?? '').contains(query));
     }).toList();
     return Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('متابعة الكتب والدروس والمحاضرات وPDF'),
             actions: [
               IconButton(
@@ -284,12 +288,12 @@ class _HomeResumeScreenState extends State<HomeResumeScreen> {
                   onPressed: () => setState(_load),
                   icon: const Icon(Icons.refresh))
             ]),
-        floatingActionButton: error == null
+        floatingActionButton: autoHideFab(error == null
             ? FloatingActionButton.extended(
                 onPressed: saving ? null : _newPoint,
                 icon: const Icon(Icons.bookmark_add_outlined),
                 label: const Text('نقطة توقف'))
-            : null,
+            : null),
         body: HorizonListView.children(
             padding: const EdgeInsets.fromLTRB(15, 12, 15, 90),
             children: [

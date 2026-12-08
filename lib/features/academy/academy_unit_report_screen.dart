@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/text_limits.dart';
 import '../../core/export/safe_csv.dart';
@@ -12,6 +14,8 @@ import 'package:flutter/services.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
 import 'academy_unit_cohort_rate_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// V6.38: independent, audit-backed decision / formative / workload reports.
 /// The displayed counts are EVIDENCE RECORDS, NOT enrolled learner percentages.
@@ -92,7 +96,7 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
         _unit = _units.isEmpty ? null : _units.first['id'] as String;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     }
   }
 
@@ -196,7 +200,9 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
         _hasMore = data['hasMore'] == true;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل التقرير: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تحميل التقرير: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -303,7 +309,8 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
       await _saveCsv(rows, true);
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'لم يكتمل التصدير، ولم يُحفظ ملف ناقص: $e');
+        setState(() => _error =
+            'لم يكتمل التصدير، ولم يُحفظ ملف ناقص: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _exporting = false);
@@ -361,7 +368,8 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar: AppBar(title: const Text('مركز تحليلات الوحدات المؤسسي')),
+            appBar: AcademyAppBar(
+                title: const Text('مركز تحليلات الوحدات المؤسسي')),
             body: ListView(padding: const EdgeInsets.all(16), children: [
               const Text('أدلة محفوظة ومدققة: إنجاز داخلي، مشاركة في الواجبات، '
                   'اختبارات تدريبية، وعبء المحتوى المنشور. '
@@ -509,7 +517,7 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                         labelText: 'إلى تاريخ YYYY-MM-DD (اختياري)')),
               ],
               const SizedBox(height: 12),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 FilledButton.icon(
                     onPressed:
                         _busy || _exporting ? null : () => _load(reset: true),

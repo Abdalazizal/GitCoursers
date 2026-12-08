@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -29,6 +31,8 @@ import '../../core/learning/performance_reference_benchmark.dart';
 import '../../core/learning/performance_dashboard_insights.dart';
 import '../../core/learning/study_plan.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class PerformanceIndicatorsScreen extends StatefulWidget {
   const PerformanceIndicatorsScreen({super.key, required this.store});
@@ -309,7 +313,8 @@ class _PerformanceIndicatorsScreenState
       if (path == null) return;
       messenger.showSnackBar(const SnackBar(content: Text('تم حفظ التقرير')));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('تعذر حفظ التقرير: $e')));
+      messenger.showSnackBar(
+          SnackBar(content: Text('تعذر حفظ التقرير: ${describeError(e)}')));
     }
   }
 
@@ -359,7 +364,8 @@ class _PerformanceIndicatorsScreenState
             .showSnackBar(const SnackBar(content: Text('تم تصدير المقارنات')));
       }
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('تعذر تصدير CSV: $e')));
+      messenger.showSnackBar(
+          SnackBar(content: Text('تعذر تصدير CSV: ${describeError(e)}')));
     }
   }
 
@@ -574,7 +580,7 @@ class _PerformanceIndicatorsScreenState
         chart != 'bars';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('مؤشرات الأداء')),
+      appBar: AcademyAppBar(title: const Text('مؤشرات الأداء')),
       body: HorizonListView.children(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
           children: [
@@ -583,7 +589,7 @@ class _PerformanceIndicatorsScreenState
                 icon: Icons.analytics_outlined,
                 subtitle:
                     'مؤشرات من سجلات الجهاز مع مقارنة بالفترة السابقة ومصادر قابلة للمراجعة'),
-            Wrap(spacing: 8, runSpacing: 8, children: [
+            HorizonFlow(spacing: 8, runSpacing: 8, children: [
               OutlinedButton.icon(
                   onPressed: () => setState(() {}),
                   icon: const Icon(Icons.refresh),
@@ -603,7 +609,7 @@ class _PerformanceIndicatorsScreenState
                   const SizedBox(height: 6),
                   Text(
                       'اختر مدة متحركة، أو حدد تاريخ وساعة البداية والنهاية بنفسك.'),
-                  Wrap(spacing: 8, runSpacing: 8, children: [
+                  HorizonFlow(spacing: 8, runSpacing: 8, children: [
                     FilledButton.icon(
                         onPressed: _chooseCustomWindow,
                         icon: const Icon(Icons.date_range_outlined),
@@ -767,7 +773,7 @@ class _PerformanceIndicatorsScreenState
                 icon: Icons.dashboard_outlined,
                 subtitle: 'تفسير مباشر للأرقام المحسوبة من النطاق المحدد'),
             HorizonPanel(
-                child: Wrap(spacing: 16, runSpacing: 12, children: [
+                child: HorizonFlow(spacing: 16, runSpacing: 12, children: [
               if (showTasks)
                 _summaryMetric('إنجاز المخطط',
                     completion == null ? 'لا بيانات' : '$completion%'),
@@ -902,8 +908,9 @@ class _PerformanceIndicatorsScreenState
                                     Text('تم حفظ تقرير استمرارية التعلم')));
                           }
                         } catch (e) {
-                          messenger.showSnackBar(
-                              SnackBar(content: Text('تعذر حفظ التقرير: $e')));
+                          messenger.showSnackBar(SnackBar(
+                              content: Text(
+                                  'تعذر حفظ التقرير: ${describeError(e)}')));
                         }
                       },
                       icon: const Icon(Icons.download_outlined),
@@ -945,7 +952,8 @@ class _PerformanceIndicatorsScreenState
                           }
                         } catch (e) {
                           messenger.showSnackBar(SnackBar(
-                              content: Text('تعذر تصدير التقرير: $e')));
+                              content: Text(
+                                  'تعذر تصدير التقرير: ${describeError(e)}')));
                         }
                       },
                       icon: const Icon(Icons.download_outlined),
@@ -1004,7 +1012,8 @@ class _PerformanceIndicatorsScreenState
                           }
                         } catch (e) {
                           messenger.showSnackBar(SnackBar(
-                              content: Text('تعذر تصدير تقرير المطابقة: $e')));
+                              content: Text(
+                                  'تعذر تصدير تقرير المطابقة: ${describeError(e)}')));
                         }
                       },
                       icon: const Icon(Icons.download_outlined),
@@ -1086,8 +1095,9 @@ class _PerformanceIndicatorsScreenState
                                 content: Text('تم حفظ تقرير أدلة الأداء')));
                           }
                         } catch (e) {
-                          messenger.showSnackBar(
-                              SnackBar(content: Text('تعذر حفظ التقرير: $e')));
+                          messenger.showSnackBar(SnackBar(
+                              content: Text(
+                                  'تعذر حفظ التقرير: ${describeError(e)}')));
                         }
                       },
                       icon: const Icon(Icons.file_download_outlined),
@@ -1103,7 +1113,7 @@ class _PerformanceIndicatorsScreenState
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  Wrap(spacing: 16, runSpacing: 12, children: [
+                  HorizonFlow(spacing: 16, runSpacing: 12, children: [
                     _summaryMetric('السجلات المفحوصة',
                         '${audit['taskRecords']! + audit['lessonRecords']! + audit['assessmentRecords']!}'),
                     _summaryMetric('مشكلات جودة البيانات',
@@ -1139,7 +1149,8 @@ class _PerformanceIndicatorsScreenState
                           }
                         } catch (e) {
                           messenger.showSnackBar(SnackBar(
-                              content: Text('تعذر حفظ تقرير التدقيق: $e')));
+                              content: Text(
+                                  'تعذر حفظ تقرير التدقيق: ${describeError(e)}')));
                         }
                       },
                       icon: const Icon(Icons.file_download_outlined),
@@ -1246,7 +1257,8 @@ class _PerformanceIndicatorsScreenState
                           }
                         } catch (e) {
                           messenger.showSnackBar(SnackBar(
-                              content: Text('تعذر تصدير التقرير: $e')));
+                              content: Text(
+                                  'تعذر تصدير التقرير: ${describeError(e)}')));
                         }
                       },
                       icon: const Icon(Icons.file_download_outlined),
@@ -1262,7 +1274,7 @@ class _PerformanceIndicatorsScreenState
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  Wrap(spacing: 12, runSpacing: 8, children: [
+                  HorizonFlow(spacing: 12, runSpacing: 8, children: [
                     _summaryMetric(
                         'أدلة مفحوصة', '${questionIntegrity['checked']}'),
                     _summaryMetric(
@@ -1308,8 +1320,9 @@ class _PerformanceIndicatorsScreenState
                                 content: Text('تم حفظ تقرير سلامة الأسئلة')));
                           }
                         } catch (e) {
-                          messenger.showSnackBar(
-                              SnackBar(content: Text('تعذر حفظ التقرير: $e')));
+                          messenger.showSnackBar(SnackBar(
+                              content: Text(
+                                  'تعذر حفظ التقرير: ${describeError(e)}')));
                         }
                       }),
                 ])),
@@ -1323,7 +1336,7 @@ class _PerformanceIndicatorsScreenState
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  Wrap(spacing: 12, runSpacing: 8, children: [
+                  HorizonFlow(spacing: 12, runSpacing: 8, children: [
                     _summaryMetric('إجابات مرتبطة',
                         '${errorDiagnostics['verifiedAnswers']}'),
                     _summaryMetric('روابط غير محسومة',
@@ -1347,7 +1360,7 @@ class _PerformanceIndicatorsScreenState
                   const Divider(),
                   const Text(
                       'اختبار حسابات البيانات الاصطناعية (1000 / 5000 / 10000 سجل)'),
-                  Wrap(spacing: 8, children: [
+                  HorizonFlow(spacing: 8, children: [
                     for (final size in [1000, 5000, 10000])
                       OutlinedButton(
                           onPressed: () {
@@ -1517,7 +1530,7 @@ class _PerformanceIndicatorsScreenState
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  Wrap(spacing: 12, runSpacing: 8, children: [
+                  HorizonFlow(spacing: 12, runSpacing: 8, children: [
                     _summaryMetric('الأدلة المفحوصة',
                         '${enterpriseReport['questionEvidenceChecked']}'),
                     _summaryMetric('روابط البنك السليمة',
@@ -1550,8 +1563,9 @@ class _PerformanceIndicatorsScreenState
                                 content: Text('تم حفظ التقرير الموحد')));
                           }
                         } catch (e) {
-                          messenger.showSnackBar(
-                              SnackBar(content: Text('تعذر حفظ التقرير: $e')));
+                          messenger.showSnackBar(SnackBar(
+                              content: Text(
+                                  'تعذر حفظ التقرير: ${describeError(e)}')));
                         }
                       }),
                 ])),
@@ -1565,7 +1579,7 @@ class _PerformanceIndicatorsScreenState
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  Wrap(spacing: 12, runSpacing: 8, children: [
+                  HorizonFlow(spacing: 12, runSpacing: 8, children: [
                     _summaryMetric(
                         'مهارات مرتبطة', '${skillGuidance['linked']}'),
                     _summaryMetric(
@@ -1641,7 +1655,8 @@ class _PerformanceIndicatorsScreenState
                           }
                         } catch (e) {
                           messenger.showSnackBar(SnackBar(
-                              content: Text('تعذر تصدير التقرير: $e')));
+                              content: Text(
+                                  'تعذر تصدير التقرير: ${describeError(e)}')));
                         }
                       },
                       icon: const Icon(Icons.file_download_outlined),
@@ -1657,7 +1672,7 @@ class _PerformanceIndicatorsScreenState
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                  Wrap(spacing: 16, runSpacing: 8, children: [
+                  HorizonFlow(spacing: 16, runSpacing: 8, children: [
                     _summaryMetric(
                         'محاولات موثقة', '${skillEvidence['attempts']}'),
                     _summaryMetric(
@@ -1735,8 +1750,9 @@ class _PerformanceIndicatorsScreenState
                                 content: Text('تم حفظ تقرير المهارات')));
                           }
                         } catch (e) {
-                          messenger.showSnackBar(
-                              SnackBar(content: Text('تعذر حفظ التقرير: $e')));
+                          messenger.showSnackBar(SnackBar(
+                              content: Text(
+                                  'تعذر حفظ التقرير: ${describeError(e)}')));
                         }
                       },
                       icon: const Icon(Icons.download_outlined),
@@ -1889,7 +1905,7 @@ class _PerformanceIndicatorsScreenState
                   subject: subject))
                 _comparisonRow(row),
             ],
-            Wrap(spacing: 8, runSpacing: 8, children: [
+            HorizonFlow(spacing: 8, runSpacing: 8, children: [
               OutlinedButton.icon(
                   onPressed: _exportReport,
                   icon: const Icon(Icons.save_alt_outlined),

@@ -1,3 +1,7 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -66,6 +70,8 @@ import '../../core/learning/lesson_progress.dart';
 import '../../core/assessments/objective_quiz.dart';
 import '../../core/academy/curriculum_skill_evidence.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Specialized academic hierarchy authoring and publication, not a generic
 /// text workspace. Visibility for connected users requires server enforcement.
@@ -150,8 +156,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       if (wrote && mounted) setState(_load);
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('تعذر إضافة البرامج التجريبية: $error')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content:
+                Text('تعذر إضافة البرامج التجريبية: ${describeError(error)}')));
       }
     }
   }
@@ -222,7 +229,8 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       motionPrefs = Appearance.readMotion(widget.store);
     } catch (e) {
       // Never overwrite unreadable data with an apparently empty catalogue.
-      readError = 'تعذر قراءة بيانات المنهج: $e. احتفظ بنسخة قبل الإصلاح.';
+      readError =
+          'تعذر قراءة بيانات المنهج: ${describeError(e)}. احتفظ بنسخة قبل الإصلاح.';
     }
   }
 
@@ -252,7 +260,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                     builder: (context, snapshot) {
                       if (snapshot.hasError) {
                         return Text(
-                            'تعذر التحقق من السجلات المؤسسية: ${snapshot.error}\nلن يُستعاض عنها بالأدلة المحلية.');
+                            'تعذر التحقق من السجلات المؤسسية: ${describeError(snapshot.error)}\nلن يُستعاض عنها بالأدلة المحلية.');
                       }
                       if (!snapshot.hasData) {
                         return const Center(child: CircularProgressIndicator());
@@ -337,7 +345,8 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       }
       return true;
     } catch (e) {
-      _notice('تعذر الحفظ دون فقد البيانات: $e. أعد تحميل الصفحة.');
+      _notice(
+          'تعذر الحفظ دون فقد البيانات: ${describeError(e)}. أعد تحميل الصفحة.');
       return false;
     } finally {
       if (mounted) setState(() => saving = false);
@@ -405,7 +414,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         });
       }
     } catch (e) {
-      _notice('تعذر حفظ تقدم الدرس: $e');
+      _notice('تعذر حفظ تقدم الدرس: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -1266,7 +1275,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         _notice('تم تحديث الحالة: ${AcademyCurriculum.stateLabels[state]}');
       }
     } catch (e) {
-      _notice('تعذر تغيير الحالة: $e');
+      _notice('تعذر تغيير الحالة: ${describeError(e)}');
     }
   }
 
@@ -1279,7 +1288,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         _notice('تم تحديث ترتيب الوحدات');
       }
     } catch (e) {
-      _notice(e is FormatException ? e.message : 'تعذر تغيير الترتيب: $e');
+      _notice(e is FormatException
+          ? e.message
+          : 'تعذر تغيير الترتيب: ${describeError(e)}');
     }
   }
 
@@ -1302,7 +1313,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         _notice('تم نقل الدروس غير المنشورة إلى الأسبوع التالي');
       }
     } catch (e) {
-      _notice(e is FormatException ? e.message : 'تعذر التوزيع: $e');
+      _notice(e is FormatException
+          ? e.message
+          : 'تعذر التوزيع: ${describeError(e)}');
     }
   }
 
@@ -1321,7 +1334,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         _notice('تم إنشاء نسخة مسودة. التقدم لا ينتقل إلى النسخة.');
       }
     } catch (e) {
-      _notice(e is FormatException ? e.message : 'تعذر نسخ الدورة: $e');
+      _notice(e is FormatException
+          ? e.message
+          : 'تعذر نسخ الدورة: ${describeError(e)}');
     }
   }
 
@@ -1357,7 +1372,8 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         _notice('تم نقل العنصر');
       }
     } catch (e) {
-      _notice(e is FormatException ? e.message : 'تعذر النقل: $e');
+      _notice(
+          e is FormatException ? e.message : 'تعذر النقل: ${describeError(e)}');
     }
   }
 
@@ -1512,7 +1528,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       await Clipboard.setData(ClipboardData(text: jsonText));
       _notice('تم نسخ منهج JSON كامل إلى الحافظة. احفظه في ملف خاص بك.');
     } catch (e) {
-      _notice('تعذر التصدير: $e');
+      _notice('تعذر التصدير: ${describeError(e)}');
     }
   }
 
@@ -1653,7 +1669,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      _notice('تعذر قراءة سجل الاستيراد المحلي: $e');
+      _notice('تعذر قراءة سجل الاستيراد المحلي: ${describeError(e)}');
     }
   }
 
@@ -1857,7 +1873,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
             'تم حفظ ${fresh.newNodes} عنصر و${fresh.newLinks} رابط، وتحديث ${fresh.updatedDrafts} مسودة مع تسجيل العملية');
       }
     } catch (e) {
-      _notice('لم يتم استيراد أي سجل: $e');
+      _notice('لم يتم استيراد أي سجل: ${describeError(e)}');
     }
   }
 
@@ -1868,10 +1884,11 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
     return 'غير محدد';
   }
 
-  Widget _indicatorChip(String label, String key, String heading) => ActionChip(
-      label: Text(label),
-      onPressed: () =>
-          _showSources(heading, AcademyDomains.sources(key, nodes, links)));
+  Widget _indicatorChip(String label, String key, String heading) =>
+      HorizonInfoChip(
+          label: Text(label),
+          onPressed: () =>
+              _showSources(heading, AcademyDomains.sources(key, nodes, links)));
 
   /// Shows the saved records behind an indicator. Read-only.
   Future<void> _showSources(
@@ -1948,7 +1965,8 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
             'تم دمج ${chosen.length - 1} مجال في "${titleOf[chosen.first]}"');
       }
     } catch (e) {
-      _notice(e is FormatException ? e.message : 'تعذر الدمج: $e');
+      _notice(
+          e is FormatException ? e.message : 'تعذر الدمج: ${describeError(e)}');
     }
   }
 
@@ -2022,7 +2040,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                   draft = draft.copyWith(showArchived: v))),
                           const SizedBox(height: 8),
                           // Wraps on narrow phones instead of overflowing.
-                          Wrap(
+                          HorizonFlow(
                               alignment: WrapAlignment.spaceBetween,
                               spacing: 8,
                               runSpacing: 8,
@@ -2053,14 +2071,14 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         .length;
     final maxCount = counts.values.fold<int>(1, (a, b) => b > a ? b : a);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Wrap(spacing: 8, runSpacing: 8, children: [
-        Chip(
+      HorizonFlow(spacing: 8, runSpacing: 8, children: [
+        HorizonInfoChip(
             avatar: const Icon(Icons.account_tree_outlined, size: 18),
             label: Text('عناصر: ${accessible.length}')),
-        Chip(
+        HorizonInfoChip(
             avatar: const Icon(Icons.public_outlined, size: 18),
             label: Text('منشور: $published')),
-        Chip(
+        HorizonInfoChip(
             avatar: const Icon(Icons.link_outlined, size: 18),
             label: Text('متطلبات: $shownLinks')),
       ]),
@@ -2083,10 +2101,13 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       const SizedBox(height: 8),
       Builder(builder: (_) {
         final ind = AcademyDomains.indicators(nodes, links);
-        return Wrap(spacing: 8, runSpacing: 6, children: [
-          Chip(label: Text('مراجعة مكتملة: ${ind['reviewedPercent']}%')),
-          Chip(label: Text('مخرجات تعلم معرّفة: ${ind['outcomePercent']}%')),
-          Chip(label: Text('مسارات منشورة: ${ind['publishedTracks']}')),
+        // «مسارات منشورة» was listed twice (a plain chip and a tappable
+        // one); only the tappable fact remains.
+        return HorizonFlow(spacing: 8, runSpacing: 8, children: [
+          HorizonInfoChip(
+              label: Text('مراجعة مكتملة: ${ind['reviewedPercent']}%')),
+          HorizonInfoChip(
+              label: Text('مخرجات تعلم معرّفة: ${ind['outcomePercent']}%')),
           _indicatorChip(
               'غير مراجَع: ${AcademyDomains.sources('unreviewed', nodes, links).length}',
               'unreviewed',
@@ -2101,7 +2122,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
               'العناصر التي فقدت أباها'),
           _indicatorChip('روابط دائرية: ${ind['circularLinks']}',
               'circularLinks', 'الروابط التي تغلق دورة'),
-          ActionChip(
+          HorizonInfoChip(
               label: Text(
                   'سجلات تقدم بلا عنصر: ${AcademyCourse.orphanProgress(nodes, lessonProgress).length}'),
               onPressed: () => _showSources('سجلات التقدم بلا عنصر', [
@@ -2214,7 +2235,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
             if (n['type'] == 'unit')
               Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: Wrap(spacing: 6, children: [
+                  child: HorizonFlow(spacing: 6, children: [
                     OutlinedButton.icon(
                         onPressed: !widget.canEdit ||
                                 saving ||
@@ -2315,9 +2336,9 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                   }())),
             ],
             if (AcademyTree.cleanTags(n['tags']).isNotEmpty)
-              Wrap(spacing: 6, children: [
+              HorizonFlow(spacing: 6, children: [
                 for (final t in AcademyTree.cleanTags(n['tags']))
-                  Chip(label: Text(t))
+                  HorizonInfoChip(label: Text(t))
               ]),
             if ((n['description']?.toString() ?? '').isNotEmpty)
               Align(
@@ -2694,7 +2715,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                 child: Text('استيراد منهج مؤسسي بصيغة JSON الخاصة بالاستوديو.\n'
                     'كل سجل يحتفظ بمعرّفه وتبعيته؛ الاستيراد يضيف الجديد فقط، '
                     'ولا يستبدل السجلات الموجودة أو الملفات الشخصية.'))),
-        Wrap(spacing: 10, runSpacing: 8, children: [
+        HorizonFlow(spacing: 10, runSpacing: 8, children: [
           OutlinedButton.icon(
               onPressed: _export,
               icon: const Icon(Icons.copy_all_outlined),
@@ -2707,7 +2728,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         ]),
         const SizedBox(height: 14),
         if (widget.canEdit)
-          Wrap(spacing: 10, runSpacing: 8, children: [
+          HorizonFlow(spacing: 10, runSpacing: 8, children: [
             OutlinedButton.icon(
                 icon: const Icon(Icons.sync_outlined),
                 label: const Text('مزامنة المناهج واستعادة النسخ السحابية'),
@@ -2893,7 +2914,8 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
         }
       }
     } catch (e) {
-      _notice('تعذّر معاينة الاستعادة بأمان؛ لم تتغير البيانات: $e');
+      _notice(
+          'تعذّر معاينة الاستعادة بأمان؛ لم تتغير البيانات: ${describeError(e)}');
     }
   }
 
@@ -3177,7 +3199,8 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                           expectedNodes = null;
                                         });
                                       } catch (error) {
-                                        _notice('تعذر قراءة الملف: $error');
+                                        _notice(
+                                            'تعذر قراءة الملف: ${describeError(error)}');
                                       }
                                     },
                                     icon: const Icon(Icons.attach_file),
@@ -3243,7 +3266,8 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                         .read(CurriculumRevisions.key);
                                   });
                                 } catch (error) {
-                                  _notice('تعذرت المعاينة: $error');
+                                  _notice(
+                                      'تعذرت المعاينة: ${describeError(error)}');
                                 }
                               },
                               child: const Text('معاينة وتحليل التعارضات')),
@@ -3271,7 +3295,8 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                         _notice(
                                             'استُورد $count تخصصًا كمسودات محلية مع إصدار سابق قابل للاستعادة.');
                                       } catch (error) {
-                                        _notice('لم يتم الاستيراد: $error');
+                                        _notice(
+                                            'لم يتم الاستيراد: ${describeError(error)}');
                                       }
                                     }
                                   : null,
@@ -3448,50 +3473,52 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
               if (trackIds.contains(n['id'].toString())) n
           ];
     return Scaffold(
-      appBar:
-          AppBar(title: const Text('استوديو الأكاديمية والمناهج'), actions: [
-        IconButton(
-            tooltip: 'مساري التعليمي والدروس المتاحة',
-            onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                    builder: (_) =>
-                        CurriculumLearningPathScreen(store: widget.store))),
-            icon: const Icon(Icons.route_outlined)),
-        if (widget.canEdit)
-          IconButton(
-              tooltip: 'تقرير جودة المناهج وتغطية التعلم',
-              onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                      builder: (_) => CurriculumQualityScreen(
-                          store: widget.store, canEdit: widget.canEdit))),
-              icon: const Icon(Icons.analytics_outlined)),
-        if (widget.canEdit)
-          IconButton(
-              tooltip: 'إصدارات المنهج',
-              onPressed: saving ? null : _history,
-              icon: const Icon(Icons.history)),
-        if (type != null)
-          IconButton(
-              tooltip: 'إعدادات هذا القسم',
-              onPressed: () => _editSectionSettings(),
-              icon: const Icon(Icons.tune)),
-        IconButton(
-            tooltip: 'إعادة تحميل البيانات',
-            onPressed: saving ? null : () => setState(_load),
-            icon: const Icon(Icons.refresh_outlined)),
-        IconButton(
-            tooltip: 'تصدير JSON',
-            onPressed: _export,
-            icon: const Icon(Icons.ios_share_outlined)),
-      ]),
-      floatingActionButton: widget.canEdit && type != null && readError == null
-          ? FloatingActionButton.extended(
-              onPressed: saving ? null : () => _edit(),
-              icon: const Icon(Icons.add),
-              label: Text('إضافة ${AcademyCurriculum.titles[type]}'))
-          : null,
+      appBar: AcademyAppBar(
+          title: const Text('استوديو الأكاديمية والمناهج'),
+          actions: [
+            IconButton(
+                tooltip: 'مساري التعليمي والدروس المتاحة',
+                onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                        builder: (_) =>
+                            CurriculumLearningPathScreen(store: widget.store))),
+                icon: const Icon(Icons.route_outlined)),
+            if (widget.canEdit)
+              IconButton(
+                  tooltip: 'تقرير جودة المناهج وتغطية التعلم',
+                  onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                          builder: (_) => CurriculumQualityScreen(
+                              store: widget.store, canEdit: widget.canEdit))),
+                  icon: const Icon(Icons.analytics_outlined)),
+            if (widget.canEdit)
+              IconButton(
+                  tooltip: 'إصدارات المنهج',
+                  onPressed: saving ? null : _history,
+                  icon: const Icon(Icons.history)),
+            if (type != null)
+              IconButton(
+                  tooltip: 'إعدادات هذا القسم',
+                  onPressed: () => _editSectionSettings(),
+                  icon: const Icon(Icons.tune)),
+            IconButton(
+                tooltip: 'إعادة تحميل البيانات',
+                onPressed: saving ? null : () => setState(_load),
+                icon: const Icon(Icons.refresh_outlined)),
+            IconButton(
+                tooltip: 'تصدير JSON',
+                onPressed: _export,
+                icon: const Icon(Icons.ios_share_outlined)),
+          ]),
+      floatingActionButton: autoHideFab(
+          widget.canEdit && type != null && readError == null
+              ? FloatingActionButton.extended(
+                  onPressed: saving ? null : () => _edit(),
+                  icon: const Icon(Icons.add),
+                  label: Text('إضافة ${AcademyCurriculum.titles[type]}'))
+              : null),
       body: HorizonListView
           .children(padding: const EdgeInsets.all(16), children: [
         ReferenceHeroDeck(
@@ -3572,7 +3599,7 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                   'الالتحاق للطلبات والمقاعد والمتابعة. لا تحدث مزامنة '
                   'تلقائية أو حجز مقاعد من النموذج المحلي.'),
               const SizedBox(height: 14),
-              Wrap(spacing: 10, runSpacing: 10, children: [
+              HorizonFlow(spacing: 10, runSpacing: 10, children: [
                 FilledButton.icon(
                     onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(

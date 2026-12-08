@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -17,6 +19,8 @@ import '../../core/learning/plan_adherence.dart';
 import '../../core/learning/weekly_plan_report.dart';
 import '../../core/learning/study_planner.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class LearningGraphScreen extends StatefulWidget {
   const LearningGraphScreen({super.key, required this.store});
@@ -65,7 +69,7 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
     } catch (e) {
       nodes = [];
       readOnly = true;
-      error = 'تعذرت قراءة بيانات المسارات: $e';
+      error = 'تعذرت قراءة بيانات المسارات: ${describeError(e)}';
     }
   }
 
@@ -107,7 +111,7 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
       await widget.store.writeRecords(LearningGraph.key, nodes);
       if (mounted) setState(() => error = null);
     } catch (e) {
-      if (mounted) setState(() => error = 'فشل الحفظ: $e');
+      if (mounted) setState(() => error = 'فشل الحفظ: ${describeError(e)}');
     }
   }
 
@@ -127,7 +131,9 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر حفظ التقدم: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر حفظ التقدم: ${describeError(e)}');
+      }
     }
   }
 
@@ -163,7 +169,7 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'فشل حفظ الخطة: $e');
+      if (mounted) setState(() => error = 'فشل حفظ الخطة: ${describeError(e)}');
     }
   }
 
@@ -180,7 +186,9 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر تحديث تقدم الخطة: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر تحديث تقدم الخطة: ${describeError(e)}');
+      }
     }
   }
 
@@ -200,7 +208,9 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'فشل حفظ الإنجاز: $e');
+      if (mounted) {
+        setState(() => error = 'فشل حفظ الإنجاز: ${describeError(e)}');
+      }
     }
   }
 
@@ -245,7 +255,9 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر تحديث تقدم الدروس: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر تحديث تقدم الدروس: ${describeError(e)}');
+      }
     }
   }
 
@@ -284,7 +296,10 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
                 'تمت إضافة $added جلسة. افتح التقويم لمزامنة إشعارات الهاتف.')));
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر نقل الخطة إلى التقويم: $e');
+      if (mounted) {
+        setState(
+            () => error = 'تعذر نقل الخطة إلى التقويم: ${describeError(e)}');
+      }
     }
   }
 
@@ -470,15 +485,15 @@ class _LearningGraphScreenState extends State<LearningGraphScreen> {
       for (final r in progress) r['id'].toString(): r['status']
     };
     return Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('خريطة المعرفة والمسارات'),
             bottom: const HorizonAppBarAccent()),
-        floatingActionButton: readOnly
+        floatingActionButton: autoHideFab(readOnly
             ? null
             : FloatingActionButton.extended(
                 onPressed: () => edit(),
                 icon: const Icon(Icons.add),
-                label: const Text('إضافة مسار أو عنصر')),
+                label: const Text('إضافة مسار أو عنصر'))),
         body: HorizonListView
             .children(padding: const EdgeInsets.all(16), children: [
           const HorizonHero(

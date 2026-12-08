@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
 import 'dart:convert';
@@ -12,6 +13,8 @@ import '../../core/delivery/acceptance_record.dart';
 import 'enterprise_plan_screen.dart';
 import 'official_system_order_screen.dart';
 import '../../app/widgets/academy_select_field.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class ProjectControlScreen extends StatefulWidget {
   const ProjectControlScreen({super.key, required this.store});
@@ -65,7 +68,8 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
       });
     } catch (e) {
       if (mounted) {
-        setState(() => error = 'تعذر فتح اللوحة دون تغيير بياناتك: $e');
+        setState(() =>
+            error = 'تعذر فتح اللوحة دون تغيير بياناتك: ${describeError(e)}');
       }
     }
   }
@@ -98,7 +102,7 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
       await _load();
       message('حُفظ التغيير ونسخته السابقة');
     } catch (e) {
-      message('لم يُعتمد التغيير: $e');
+      message('لم يُعتمد التغيير: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -281,7 +285,7 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
             'source': scope!['source']
           }))));
     } catch (e) {
-      message('تعذر التصدير: $e');
+      message('تعذر التصدير: ${describeError(e)}');
     }
   }
 
@@ -321,7 +325,7 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                   ]));
       if (yes == true) await _save(next, 'استعادة ملف خارجي مطابق للمرجع');
     } catch (e) {
-      message('رفض الاستيراد دون تغيير البيانات: $e');
+      message('رفض الاستيراد دون تغيير البيانات: ${describeError(e)}');
     }
   }
 
@@ -483,7 +487,7 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
     return DefaultTabController(
         length: 7,
         child: Scaffold(
-            appBar: AppBar(
+            appBar: AcademyAppBar(
                 title: const Text('قيادة تنفيذ الأكاديمية'),
                 actions: [
                   IconButton(

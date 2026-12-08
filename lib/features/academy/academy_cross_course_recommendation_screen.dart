@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -183,18 +184,22 @@ class _RecommendationState
     return Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar: AppBar(title: const Text('توصياتي عبر الدورات'), actions: [
-              IconButton(
-                  tooltip: 'مسح التسجيلات تلقائيًا',
-                  onPressed: _busy || !_same
-                      ? null
-                      : () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                              builder: (_) => AcademyRecommendationWalkScreen(
-                                  institutionId: widget.institutionId))),
-                  icon: const Icon(Icons.auto_awesome_outlined))
-            ]),
+            appBar: AcademyAppBar(
+                title: const Text('توصياتي عبر الدورات'),
+                actions: [
+                  IconButton(
+                      tooltip: 'مسح التسجيلات تلقائيًا',
+                      onPressed: _busy || !_same
+                          ? null
+                          : () => Navigator.push(
+                              context,
+                              MaterialPageRoute<void>(
+                                  builder: (_) =>
+                                      AcademyRecommendationWalkScreen(
+                                          institutionId:
+                                              widget.institutionId))),
+                      icon: const Icon(Icons.auto_awesome_outlined))
+                ]),
             body: !_same
                 ? const Center(child: Text('تغير الحساب.'))
                 : ListView(padding: const EdgeInsets.all(16), children: [

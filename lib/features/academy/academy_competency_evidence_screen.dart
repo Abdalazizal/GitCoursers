@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -19,6 +20,8 @@ import 'package:http/http.dart' as http;
 
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Private performance portfolio. A file alone never increases a mastery score.
 class AcademyCompetencyEvidenceScreen extends StatelessWidget {
@@ -162,7 +165,9 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
         break;
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر اختيار الشعبة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر اختيار الشعبة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -206,7 +211,9 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
         _more = data['hasMore'] == true;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر قراءة المحفظة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر قراءة المحفظة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -332,7 +339,9 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
         }
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذرت إعادة المحاولة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذرت إعادة المحاولة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -400,7 +409,7 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
     } catch (e) {
       if (mounted) {
         setState(() => _error =
-            'تعذر إكمال رفع الدليل: $e. راجع القائمة قبل إعادة الرفع.');
+            'تعذر إكمال رفع الدليل: ${describeError(e)}. راجع القائمة قبل إعادة الرفع.');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -431,7 +440,9 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر متابعة الدليل: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر متابعة الدليل: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -476,7 +487,10 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
         if (reason != null) 'reason': reason
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر اعتماد مراجعة الدليل: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'تعذر اعتماد مراجعة الدليل: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -514,7 +528,9 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
             'تم تعطيل الدليل؛ سيُحذف الملف آليًا بعد فترة الأمان (نحو 15 دقيقة أو أكثر حسب جدولة المعالجة).');
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر إلغاء الدليل: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر إلغاء الدليل: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -576,7 +592,10 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
                   'لا تُنشر أي عملية حذف قبل استيفاء السياسة.');
         }
       } catch (e) {
-        if (mounted) setState(() => _error = 'رفض الخادم إجراء الاحتفاظ: $e');
+        if (mounted) {
+          setState(
+              () => _error = 'رفض الخادم إجراء الاحتفاظ: ${describeError(e)}');
+        }
       } finally {
         if (mounted) setState(() => _busy = false);
       }
@@ -635,7 +654,10 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
           allowedExtensions: ['${item['filename']}'.split('.').last],
           bytes: bytes);
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تنزيل الملف المصرح به: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'تعذر تنزيل الملف المصرح به: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -741,7 +763,7 @@ class _EvidenceState extends State<_AcademyCompetencyEvidenceScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(
+          appBar: AcademyAppBar(
               title: const Text('محفظة أدلة المهارات والكفاءات'),
               actions: [
                 IconButton(

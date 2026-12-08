@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:async';
@@ -104,7 +105,7 @@ class _DirectoryState extends State<KnowledgeLocalDraftDirectoryScreen> {
         child: KnowledgeAccountFence(
             account: widget.vault.uid,
             child: Scaffold(
-                appBar: AppBar(
+                appBar: AcademyAppBar(
                     title: const Text('المسودات المحلية المشفرة'),
                     actions: [
                       IconButton(

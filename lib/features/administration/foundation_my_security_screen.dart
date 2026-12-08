@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -368,7 +369,7 @@ class _FoundationMySecurityScreenState
       child: Directionality(
           textDirection: TextDirection.rtl,
           child: Scaffold(
-            appBar: AppBar(title: const Text('أمان حسابي وخصوصيتي')),
+            appBar: AcademyAppBar(title: const Text('أمان حسابي وخصوصيتي')),
             body: _loading
                 ? const Center(child: CircularProgressIndicator())
                 : ListView(padding: const EdgeInsets.all(16), children: [

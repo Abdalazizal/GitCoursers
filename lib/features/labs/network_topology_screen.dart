@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_card.dart';
@@ -117,7 +119,8 @@ class _NetworkTopologyScreenState extends State<NetworkTopologyScreen> {
     final theme = Theme.of(context);
     final v = verdict;
     return Scaffold(
-      appBar: AppBar(title: const Text('تقييم حزمة على طوبولوجيا تجريبية')),
+      appBar:
+          AcademyAppBar(title: const Text('تقييم حزمة على طوبولوجيا تجريبية')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         const Text(
             'طوبولوجيا تجريبية تبدأ من العينة. يمكن إضافة عقد ووصلات محلياً، ولا يُحفظ التعديل، ولا تُرسل أي حزمة حقيقية.'),
@@ -208,7 +211,7 @@ class _NetworkTopologyScreenState extends State<NetworkTopologyScreen> {
                   decoration:
                       const InputDecoration(labelText: 'السرعة (Mbps)'))),
         ]),
-        Wrap(spacing: 8, children: [
+        HorizonFlow(spacing: 8, children: [
           FilledButton.tonal(
               onPressed: _addLink, child: const Text('أضف الوصلة')),
           OutlinedButton(

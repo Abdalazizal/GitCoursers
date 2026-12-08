@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -9,6 +12,8 @@ import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/academy/academy_training_cloud.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Non-official lesson assignments. All mutations and reads use App Check
 /// callables; submitted answers are never fetched directly from Firestore.
@@ -80,7 +85,7 @@ class _TrainingAssignmentsState
       setState(() {});
       if (_staff) await _load();
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     }
   }
 
@@ -103,7 +108,9 @@ class _TrainingAssignmentsState
               lessonId: widget.lessonId, staff: _staff));
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل الواجبات: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تحميل الواجبات: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -165,7 +172,9 @@ class _TrainingAssignmentsState
         _items.clear();
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر التحقق من الشعب: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر التحقق من الشعب: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -282,7 +291,7 @@ class _TrainingAssignmentsState
           ? 'فُعّل التذكير الداخلي بعد التحقق من تسجيلك'
           : 'أُلغي التذكير الداخلي');
     } catch (e) {
-      _notice('تعذر تحديث التذكير: $e');
+      _notice('تعذر تحديث التذكير: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -351,7 +360,7 @@ class _TrainingAssignmentsState
       await _call(action, payload);
       _notice(success);
     } catch (e) {
-      _notice('تعذر إكمال العملية: $e');
+      _notice('تعذر إكمال العملية: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -430,7 +439,7 @@ class _TrainingAssignmentsState
           .map((e) => Map<String, dynamic>.from(e))
           .toList();
     } catch (e) {
-      _notice('تعذر عرض التسليمات: $e');
+      _notice('تعذر عرض التسليمات: ${describeError(e)}');
       return;
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -466,7 +475,7 @@ class _TrainingAssignmentsState
                                     .isNotEmpty)
                                   Text('ملاحظات المعلم: ${item['feedback']}'),
                                 if (item['status'] == 'submitted')
-                                  Wrap(children: [
+                                  HorizonFlow(children: [
                                     TextButton(
                                         onPressed: () =>
                                             _feedback(ctx, row, item, 'return'),
@@ -601,19 +610,20 @@ class _TrainingAssignmentsState
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar:
-              AppBar(title: const Text('الواجبات التدريبية للدروس'), actions: [
-            IconButton(
-                tooltip: 'تحديث البيانات',
-                onPressed: _busy || _inst == null ? null : _load,
-                icon: const Icon(Icons.refresh_rounded))
-          ]),
-          floatingActionButton: _staff
+          appBar: AcademyAppBar(
+              title: const Text('الواجبات التدريبية للدروس'),
+              actions: [
+                IconButton(
+                    tooltip: 'تحديث البيانات',
+                    onPressed: _busy || _inst == null ? null : _load,
+                    icon: const Icon(Icons.refresh_rounded))
+              ]),
+          floatingActionButton: autoHideFab(_staff
               ? FloatingActionButton.extended(
                   onPressed: _busy ? null : () => _save(),
                   icon: const Icon(Icons.add),
                   label: const Text('واجب جديد'))
-              : null,
+              : null),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             HorizonPanel(
                 padding: const EdgeInsets.all(18),

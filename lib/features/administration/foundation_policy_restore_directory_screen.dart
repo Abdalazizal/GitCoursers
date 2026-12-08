@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -83,13 +84,14 @@ class _DirectoryState extends FoundationInstitutionAdminState<
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar:
-                AppBar(title: const Text('دليل تفويضات الاستعادة'), actions: [
-              IconButton(
-                  onPressed: busy ? null : () => load(),
-                  icon: const Icon(Icons.refresh),
-                  tooltip: 'تحديث')
-            ]),
+            appBar: AcademyAppBar(
+                title: const Text('دليل تفويضات الاستعادة'),
+                actions: [
+                  IconButton(
+                      onPressed: busy ? null : () => load(),
+                      icon: const Icon(Icons.refresh),
+                      tooltip: 'تحديث')
+                ]),
             body: !same
                 ? const Center(child: Text('تغير الحساب.'))
                 : Center(

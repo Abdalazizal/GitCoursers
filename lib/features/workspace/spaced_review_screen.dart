@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -11,6 +13,8 @@ import '../../core/storage/local_store.dart';
 import '../../core/notifications/local_reminders.dart';
 import '../../core/notifications/notification_preferences.dart';
 import '../../core/learning/study_planner.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class SpacedReviewScreen extends StatefulWidget {
   const SpacedReviewScreen({super.key, required this.store});
@@ -52,7 +56,8 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
       _policyRaw = widget.store.read(ReviewPolicy.key);
       error = null;
     } catch (e) {
-      error = 'تعذر قراءة سجلات المراجعة؛ لن تُستبدل البيانات: $e';
+      error =
+          'تعذر قراءة سجلات المراجعة؛ لن تُستبدل البيانات: ${describeError(e)}';
     }
   }
 
@@ -78,8 +83,8 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() =>
-            error = 'لم تُحفظ سياسة الجدولة؛ قد تكون تغيرت في نافذة أخرى: $e');
+        setState(() => error =
+            'لم تُحفظ سياسة الجدولة؛ قد تكون تغيرت في نافذة أخرى: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => policySaving = false);
@@ -228,7 +233,8 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
         }
       } catch (e) {
         if (mounted) {
-          setState(() => error = 'تعذر حفظ البطاقة بسبب تعارض أو خطأ: $e');
+          setState(() => error =
+              'تعذر حفظ البطاقة بسبب تعارض أو خطأ: ${describeError(e)}');
         }
       } finally {
         if (mounted) setState(() => saving = false);
@@ -288,7 +294,9 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر تغيير حالة البطاقة: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر تغيير حالة البطاقة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -353,7 +361,7 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
         questions: questions, states: states, now: now);
     final stats = SpacedReview.progress(states, now);
     return Scaffold(
-      appBar: AppBar(
+      appBar: AcademyAppBar(
           title: const Text('المراجعة المتباعدة'),
           bottom: const HorizonAppBarAccent(),
           actions: [
@@ -447,7 +455,7 @@ class _SpacedReviewScreenState extends State<SpacedReviewScreen> {
             HorizonPanel(child: SelectableText(due.first['field1'].toString())),
             const Text(
                 'اختر مدى تذكرك بنفسك؛ لا توجد مراجعة آلية لصحة الإجابة.'),
-            Wrap(spacing: 8, runSpacing: 8, children: [
+            HorizonFlow(spacing: 8, runSpacing: 8, children: [
               OutlinedButton(
                   onPressed: saving ? null : () => _grade(due.first, 0),
                   child: const Text('نسيت — غداً')),

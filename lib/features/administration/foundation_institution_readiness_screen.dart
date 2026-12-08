@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'widgets/foundation_metric_grid.dart';
 import 'widgets/foundation_readiness_issue_filter.dart';
@@ -76,7 +77,7 @@ class _ReadinessState extends FoundationInstitutionAdminState<
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-          appBar: AppBar(title: const Text('جاهزية الترحيل الأكاديمي')),
+          appBar: AcademyAppBar(title: const Text('جاهزية الترحيل الأكاديمي')),
           body: !same
               ? const Center(child: Text('تغير الحساب؛ أعد فتح الشاشة.'))
               : ListView(padding: const EdgeInsets.all(16), children: [

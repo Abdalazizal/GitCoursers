@@ -1,3 +1,5 @@
+import '../../../app/widgets/horizon_info_chip.dart';
+import '../../../app/widgets/horizon_flow.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/document_health.dart';
 import '../../../core/knowledge/editor/template_quality.dart';
@@ -12,7 +14,7 @@ class DocumentHealthPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context), s = health.stats;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Wrap(spacing: 8, runSpacing: 6, children: [
+      HorizonFlow(spacing: 8, runSpacing: 6, children: [
         for (final item in [
           ('كلمات', s.words),
           ('محارف', s.characters),
@@ -20,13 +22,15 @@ class DocumentHealthPanel extends StatelessWidget {
           ('أسطر', s.lines),
           ('عناوين', s.headings)
         ])
-          Chip(label: Text('${item.$1}: ${item.$2}'))
+          HorizonInfoChip(label: Text('${item.$1}: ${item.$2}'))
       ]),
       if (template != null)
-        Wrap(spacing: 6, children: [
-          Chip(label: Text('حقول: ${template!.fields.length}')),
-          Chip(label: Text('حقول متكررة: ${template!.repeatedFields}')),
-          Chip(label: Text('علامات مريبة: ${template!.suspiciousMarkers}'))
+        HorizonFlow(spacing: 6, children: [
+          HorizonInfoChip(label: Text('حقول: ${template!.fields.length}')),
+          HorizonInfoChip(
+              label: Text('حقول متكررة: ${template!.repeatedFields}')),
+          HorizonInfoChip(
+              label: Text('علامات مريبة: ${template!.suspiciousMarkers}'))
         ]),
       ListTile(
           contentPadding: EdgeInsets.zero,

@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'dart:convert';
@@ -22,6 +25,8 @@ import '../library/library_studio_screen.dart';
 import '../../core/projects/project_tracker.dart';
 import '../projects/project_tracker_screen.dart';
 import '../../core/catalog/section_records.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// On-demand local search/report across all generic child workspaces.
 class CatalogInsightsScreen extends StatefulWidget {
@@ -136,7 +141,7 @@ class _CatalogInsightsScreenState extends State<CatalogInsightsScreen> {
       if (mounted) {
         setState(() {
           loading = false;
-          error = e.toString();
+          error = describeError(e);
         });
       }
     }
@@ -187,7 +192,7 @@ class _CatalogInsightsScreenState extends State<CatalogInsightsScreen> {
     final libraryCount = library.where((e) => e['archived'] != true).length;
     final projectCount = projects.where((e) => e['archived'] != true).length;
     return Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('البحث والتقارير المؤسسية المحلية'),
             actions: [
               IconButton(
@@ -320,32 +325,32 @@ class _CatalogInsightsScreenState extends State<CatalogInsightsScreen> {
                           }),
                     ]),
                     const SizedBox(height: 14),
-                    Wrap(spacing: 8, runSpacing: 8, children: [
-                      Chip(
+                    HorizonFlow(spacing: 8, runSpacing: 8, children: [
+                      HorizonInfoChip(
                           avatar: const Icon(Icons.folder_outlined),
                           label: Text('السجلات ${summary['total']}')),
-                      Chip(
+                      HorizonInfoChip(
                           avatar: const Icon(Icons.pending_actions_outlined),
                           label: Text('الجارية ${summary['active']}')),
-                      Chip(
+                      HorizonInfoChip(
                           avatar: const Icon(Icons.check_circle_outline),
                           label: Text('المكتملة ${summary['done']}')),
-                      Chip(
+                      HorizonInfoChip(
                           avatar: const Icon(Icons.edit_note_outlined),
                           label: Text('الجديدة ${summary['new']}')),
-                      Chip(
+                      HorizonInfoChip(
                           avatar: const Icon(Icons.auto_stories_outlined),
                           label: Text(
                               'الملخصات ${knowledge.where((e) => e['archived'] != true).length}')),
-                      Chip(
+                      HorizonInfoChip(
                           avatar: const Icon(Icons.event_outlined),
                           label: Text(
                               'المواعيد ${calendar.where((e) => e['archived'] != true && e['status'] != 'cancelled').length}')),
-                      Chip(
+                      HorizonInfoChip(
                           avatar: const Icon(Icons.local_library_outlined),
                           label: Text(
                               'المكتبة ${library.where((e) => e['archived'] != true).length}')),
-                      Chip(
+                      HorizonInfoChip(
                           avatar: const Icon(Icons.view_kanban_outlined),
                           label: Text(
                               'المشاريع ${projects.where((e) => e['archived'] != true).length}')),

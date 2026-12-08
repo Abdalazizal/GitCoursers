@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -66,7 +67,7 @@ class _InventoryState extends FoundationInstitutionAdminState<
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(
+            appBar: AcademyAppBar(
                 title: const Text('جرد النسخ وسياسة الاحتفاظ'),
                 actions: [
                   IconButton(

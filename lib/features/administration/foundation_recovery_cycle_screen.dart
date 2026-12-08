@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -106,7 +107,8 @@ class _CycleState extends FoundationInstitutionAdminState<
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(title: const Text('مراقبة دورة النسخ المؤسسية')),
+            appBar:
+                AcademyAppBar(title: const Text('مراقبة دورة النسخ المؤسسية')),
             body: !same
                 ? const Center(child: Text('تغير الحساب؛ أعد فتح الشاشة.'))
                 : Center(

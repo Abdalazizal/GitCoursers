@@ -1,3 +1,5 @@
+import '../../../app/widgets/horizon_info_chip.dart';
+import '../../../app/widgets/horizon_flow.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 
@@ -53,9 +55,9 @@ class StudentDashboardIntegrityPanel extends StatelessWidget {
         const Text(
             'ملخص من السجلات المحلية؛ لا يتضمن مزامنة سحابية أو إشعارات تم التحقق من وصولها.'),
         const SizedBox(height: 12),
-        Wrap(spacing: 10, runSpacing: 10, children: [
+        HorizonFlow(spacing: 10, runSpacing: 10, children: [
           for (final value in values)
-            Chip(
+            HorizonInfoChip(
                 avatar: Icon(value.$3, size: 18),
                 label: Text('${value.$1}: ${value.$2}')),
         ]),
@@ -67,7 +69,7 @@ class StudentDashboardIntegrityPanel extends StatelessWidget {
                   style:
                       TextStyle(color: Theme.of(context).colorScheme.error))),
         const SizedBox(height: 10),
-        Wrap(spacing: 8, children: [
+        HorizonFlow(spacing: 8, children: [
           OutlinedButton.icon(
               onPressed: onFocus,
               icon: const Icon(Icons.play_circle_outline),

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'dart:convert';
@@ -8,6 +9,8 @@ import 'package:flutter/services.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../core/storage/local_store.dart';
 import '../../core/delivery/acceptance_record.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class EnterprisePlanScreen extends StatefulWidget {
   const EnterprisePlanScreen({super.key, required this.store});
@@ -48,7 +51,8 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          error = 'تعذر فتح بيانات المتابعة، لم تُستبدل البيانات: $e';
+          error =
+              'تعذر فتح بيانات المتابعة، لم تُستبدل البيانات: ${describeError(e)}';
           loading = false;
         });
       }
@@ -93,7 +97,7 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
       await _load();
       notify('حُفظ القرار مع سجل سابق قابل للاستعادة');
     } catch (e) {
-      notify('تعذر الحفظ: $e');
+      notify('تعذر الحفظ: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -228,7 +232,7 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
           type: FileType.custom,
           allowedExtensions: ['json']);
     } catch (e) {
-      notify('تعذر التصدير: $e');
+      notify('تعذر التصدير: ${describeError(e)}');
     }
   }
 
@@ -277,7 +281,8 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
         .toList();
     final done = records.where((r) => r['status'] == 'مكتمل').length;
     return Scaffold(
-        appBar: AppBar(title: const Text('خطة التنفيذ والأدلة'), actions: [
+        appBar:
+            AcademyAppBar(title: const Text('خطة التنفيذ والأدلة'), actions: [
           IconButton(
               tooltip: 'سجل النسخ',
               onPressed: _history,

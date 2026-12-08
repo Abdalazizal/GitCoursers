@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -6,6 +7,8 @@ import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/security/academy_firebase.dart';
 import 'academy_learning_completion_screen.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Server-authorized review inbox. It is never a public student directory.
 class AcademyCompletionReviewQueueScreen extends StatefulWidget {
@@ -102,7 +105,7 @@ class _ReviewQueueState extends State<AcademyCompletionReviewQueueScreen> {
       });
     } catch (e) {
       if (mounted && generation == _generation) {
-        setState(() => _error = 'تعذّر عرض القائمة: $e');
+        setState(() => _error = 'تعذّر عرض القائمة: ${describeError(e)}');
       }
     } finally {
       if (mounted && generation == _generation) setState(() => _busy = false);
@@ -126,12 +129,14 @@ class _ReviewQueueState extends State<AcademyCompletionReviewQueueScreen> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(title: const Text('مراجعات إنجاز الدروس'), actions: [
-            IconButton(
-                tooltip: 'تحديث قائمة المراجعة',
-                onPressed: _busy ? null : () => _fetch(reset: true),
-                icon: const Icon(Icons.refresh))
-          ]),
+          appBar: AcademyAppBar(
+              title: const Text('مراجعات إنجاز الدروس'),
+              actions: [
+                IconButton(
+                    tooltip: 'تحديث قائمة المراجعة',
+                    onPressed: _busy ? null : () => _fetch(reset: true),
+                    icon: const Icon(Icons.refresh))
+              ]),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             HorizonPanel(
                 padding: const EdgeInsets.all(16),

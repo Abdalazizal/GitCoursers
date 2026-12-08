@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -21,6 +23,8 @@ import '../../core/content/lecture_learning_builder.dart';
 import '../../core/content/lecture_review_builder.dart';
 import '../../core/storage/local_store.dart';
 import '../../core/home/home_resume.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Local-first media catalog and manual transcript editor.
 /// Does not claim to enhance, transcribe, or persist media binaries.
@@ -176,7 +180,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
         _pendingWatchedMs += delta;
       }
       if (!_watchSaveFailed) {
-        message('لم يُحفظ سجل المشاهدة؛ تحقق من التخزين: $e');
+        message('لم يُحفظ سجل المشاهدة؛ تحقق من التخزين: ${describeError(e)}');
       }
       _watchSaveFailed = true;
     } finally {
@@ -256,7 +260,8 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
           await player?.pause();
           await _flushWatch(includePosition: true);
         } catch (e) {
-          message('تعذر حفظ تقدم المشاهدة عند تعليق التطبيق: $e');
+          message(
+              'تعذر حفظ تقدم المشاهدة عند تعليق التطبيق: ${describeError(e)}');
         } finally {
           _resetSample();
         }
@@ -360,13 +365,13 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
           await next.dispose();
           media_source.releaseMediaSource(next);
         }
-        if (mounted) setState(() => playbackError = e.toString());
-        message('تعذر تشغيل الوسائط: $e');
+        if (mounted) setState(() => playbackError = describeError(e));
+        message('تعذر تشغيل الوسائط: ${describeError(e)}');
       } finally {
         if (mounted) setState(() => loadingMedia = false);
       }
     } catch (e) {
-      message('تعذر اختيار الملف: $e');
+      message('تعذر اختيار الملف: ${describeError(e)}');
     }
   }
 
@@ -410,7 +415,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
         message('اكتملت معالجة WAV. قارن النسخة الناتجة بالأصل قبل اعتمادها.');
       }
     } catch (e) {
-      message('تعذرت معالجة WAV: $e');
+      message('تعذرت معالجة WAV: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => processingAudio = false);
     }
@@ -447,7 +452,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
       message(
           'حُفظ موضع التشغيل ($position ثانية). اختر الملف نفسه عند الاستئناف.');
     } catch (e) {
-      message('تعذر حفظ نقطة المحاضرة: $e');
+      message('تعذر حفظ نقطة المحاضرة: ${describeError(e)}');
     }
   }
 
@@ -635,7 +640,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
       });
       message('تم حفظ مشروع المحاضرة محلياً');
     } catch (e) {
-      message('فشل الحفظ: $e');
+      message('فشل الحفظ: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -645,7 +650,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
     try {
       await _releasePlayback();
     } catch (e) {
-      message('لم نغيّر المحاضرة: $e');
+      message('لم نغيّر المحاضرة: ${describeError(e)}');
       return;
     }
     if (!mounted) return;
@@ -663,7 +668,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
         cues = parsed;
       });
     } catch (e) {
-      message('سجل غير صالح: $e');
+      message('سجل غير صالح: ${describeError(e)}');
     }
   }
 
@@ -671,7 +676,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
     try {
       await _releasePlayback();
     } catch (e) {
-      message('لم ننشئ مشروعًا جديدًا: $e');
+      message('لم ننشئ مشروعًا جديدًا: ${describeError(e)}');
       return;
     }
     if (!mounted) return;
@@ -706,7 +711,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
     try {
       await _releasePlayback();
     } catch (e) {
-      message('لم نحذف مشروع المحاضرة: $e');
+      message('لم نحذف مشروع المحاضرة: ${describeError(e)}');
       return;
     }
     final next = projects.where((p) => p['id'] != selectedId).toList();
@@ -719,7 +724,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
       await newProject();
       message('حُذف المشروع');
     } catch (e) {
-      message('تعذر الحذف: $e');
+      message('تعذر الحذف: ${describeError(e)}');
     }
   }
 
@@ -742,7 +747,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      message('تعذر إنشاء المعاينة: $e');
+      message('تعذر إنشاء المعاينة: ${describeError(e)}');
     }
   }
 
@@ -866,7 +871,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
       message(
           'تم حفظ ${records.length} عناصر محلياً. راجع صحة الإجابات قبل النشر.');
     } catch (e) {
-      message('تعذر إنشاء مواد المراجعة: $e');
+      message('تعذر إنشاء مواد المراجعة: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -934,7 +939,8 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
             'تم إنشاء ${choice == 'lesson' ? 'الدرس' : 'الملخص'} محلياً. راجعه قبل النشر.');
       }
     } catch (e) {
-      message('تعذر إنشاء المادة: $e. لم تُستبدل البيانات السابقة.');
+      message(
+          'تعذر إنشاء المادة: ${describeError(e)}. لم تُستبدل البيانات السابقة.');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -964,7 +970,9 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
       });
     } catch (error) {
       // Never bypass the journal guard when a storage write fails.
-      if (mounted) message('تعذر حفظ تقدم المشاهدة قبل الخروج: $error');
+      if (mounted) {
+        message('تعذر حفظ تقدم المشاهدة قبل الخروج: ${describeError(error)}');
+      }
     } finally {
       _exitCheckRunning = false;
     }
@@ -977,7 +985,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
         if (!didPop) unawaited(_handleBackRequest());
       },
       child: Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('قاعة التعلم · استوديو الوسائط'),
             bottom: const HorizonAppBarAccent()),
         body: HorizonListView
@@ -1038,7 +1046,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
             const HorizonPanel(
                 child: Text(
                     'تعذرت قراءة بيانات المشاريع القديمة. الكتابة معطلة لحمايتها.')),
-          Wrap(spacing: 8, runSpacing: 8, children: [
+          HorizonFlow(spacing: 8, runSpacing: 8, children: [
             FilledButton.tonalIcon(
                 onPressed: processingAudio ? null : enhanceWav,
                 icon: const Icon(Icons.graphic_eq),
@@ -1139,7 +1147,7 @@ class _MediaStudioState extends State<MediaStudio> with WidgetsBindingObserver {
                   labelText: 'الكلام أو الترجمة في هذا المقطع',
                   border: OutlineInputBorder())),
           const SizedBox(height: 8),
-          Wrap(spacing: 8, children: [
+          HorizonFlow(spacing: 8, children: [
             FilledButton.tonalIcon(
                 onPressed: addCue,
                 icon: const Icon(Icons.add_comment),

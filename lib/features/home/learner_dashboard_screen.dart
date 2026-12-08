@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../core/home/student_dashboard_operations.dart';
 import 'widgets/student_dashboard_operations_panel.dart';
@@ -64,6 +66,8 @@ import 'progress_tracking_screen.dart';
 import '../learning/learning_graph_screen.dart';
 import '../workspace/assessment_insights_screen.dart';
 import '../workspace/study_workspace.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class LearnerDashboardScreen extends StatefulWidget {
   const LearnerDashboardScreen({super.key, required this.store, this.onSearch});
@@ -162,8 +166,8 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
           const SnackBar(content: Text('تم حفظ تخصيص لوحة الطالب')));
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('تعذر حفظ التخصيص: $error')));
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('تعذر حفظ التخصيص: ${describeError(error)}')));
     }
   }
 
@@ -206,8 +210,8 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
       await _reloadDashboardForStudio();
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('تعذر تحديث لوحة الطالب: $error')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('تعذر تحديث لوحة الطالب: ${describeError(error)}')));
       }
     }
   }
@@ -255,8 +259,8 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
         }
       } catch (_) {/* The next load will still use valid saved preferences. */}
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('تعذر حفظ تخصيص اللوحة: $error')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('تعذر حفظ تخصيص اللوحة: ${describeError(error)}')));
     }
   }
 
@@ -487,7 +491,7 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
       }
       error = null;
     } catch (e) {
-      error = 'تعذر قراءة بيانات لوحة المتابعة: $e';
+      error = 'تعذر قراءة بيانات لوحة المتابعة: ${describeError(e)}';
       planWarning = null;
       summary = {};
       allRecent = [];
@@ -543,7 +547,8 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
           expectedRaw: {StudyPlan.key: _planRaw});
       messenger.showSnackBar(const SnackBar(content: Text('تم تسجيل الإنجاز')));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('تعذر حفظ الإنجاز: $e')));
+      messenger.showSnackBar(
+          SnackBar(content: Text('تعذر حفظ الإنجاز: ${describeError(e)}')));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -586,7 +591,8 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
           expectedRaw: {StudyPlan.key: _planRaw});
       messenger.showSnackBar(const SnackBar(content: Text('تم تأجيل الموعد')));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('تعذر حفظ التأجيل: $e')));
+      messenger.showSnackBar(
+          SnackBar(content: Text('تعذر حفظ التأجيل: ${describeError(e)}')));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -646,8 +652,9 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
           content: Text('حُفظت إعدادات الطالب وطُبّقت على لوحة المتابعة')));
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('تعذر حفظ إعدادات لوحة الطالب: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content:
+                Text('تعذر حفظ إعدادات لوحة الطالب: ${describeError(e)}')));
       }
     }
   }
@@ -708,7 +715,7 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
   Widget build(BuildContext context) {
     if (!_initialDataLoaded) {
       return Scaffold(
-        appBar: AppBar(title: const Text('لوحة متابعة الطالب')),
+        appBar: AcademyAppBar(title: const Text('لوحة متابعة الطالب')),
         body: const Center(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
           CircularProgressIndicator(),
@@ -722,7 +729,7 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
     } catch (error, trace) {
       debugPrint('Learner dashboard layout failed: $error\n$trace');
       return Scaffold(
-        appBar: AppBar(title: const Text('لوحة متابعة الطالب')),
+        appBar: AcademyAppBar(title: const Text('لوحة متابعة الطالب')),
         body: Center(
             child: Padding(
                 padding: const EdgeInsets.all(24),
@@ -772,7 +779,7 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
                 child: Focus(
                     autofocus: true,
                     child: Scaffold(
-                      appBar: AppBar(
+                      appBar: AcademyAppBar(
                         title: Row(mainAxisSize: MainAxisSize.min, children: [
                           const AcademyBrandMark(size: 34),
                           const SizedBox(width: 9),
@@ -1327,7 +1334,7 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
                       ])),
                       const SizedBox(height: 8),
                       // Wraps on narrow phones instead of overflowing.
-                      Wrap(
+                      HorizonFlow(
                           alignment: WrapAlignment.spaceBetween,
                           spacing: 8,
                           runSpacing: 8,
@@ -1355,8 +1362,8 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
       if (mounted) setState(() => layout = DashboardLayout.normalize(draft));
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('تعذر حفظ ترتيب الأقسام: $error')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('تعذر حفظ ترتيب الأقسام: ${describeError(error)}')));
       }
     }
   }
@@ -1575,8 +1582,9 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
           content: Text('تمت إضافة المهمة إلى خطتك الدراسية بنجاح')));
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('لم تُضف المهمة؛ لم تُغيَّر بياناتك: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(
+                'لم تُضف المهمة؛ لم تُغيَّر بياناتك: ${describeError(e)}')));
       }
     }
   }
@@ -1638,7 +1646,8 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
         messenger.showSnackBar(SnackBar(content: Text(reminderIssue)));
       }
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('لم تُنقل الجلسة: $e')));
+      messenger.showSnackBar(
+          SnackBar(content: Text('لم تُنقل الجلسة: ${describeError(e)}')));
       if (mounted) setState(refresh);
     }
   }
@@ -1817,7 +1826,7 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
           enabled: enabled, minutesBefore: minutes, preferences: prefs);
       return null;
     } catch (e) {
-      return 'تم نقل الجلسة، لكن تعذر تحديث تذكيرها: $e';
+      return 'تم نقل الجلسة، لكن تعذر تحديث تذكيرها: ${describeError(e)}';
     }
   }
 
@@ -2017,8 +2026,8 @@ class _LearnerDashboardScreenState extends State<LearnerDashboardScreen> {
       messenger
           .showSnackBar(const SnackBar(content: Text('تم حفظ الاختصارات')));
     } catch (e) {
-      messenger
-          .showSnackBar(SnackBar(content: Text('تعذر حفظ الاختصارات: $e')));
+      messenger.showSnackBar(
+          SnackBar(content: Text('تعذر حفظ الاختصارات: ${describeError(e)}')));
     }
   }
 

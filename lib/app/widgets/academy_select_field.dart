@@ -33,6 +33,10 @@ class AcademySelectField<T> extends StatelessWidget {
   final bool autofocus;
   final FormFieldValidator<T>? validator;
 
+  /// Phone width: decorative prefix icons are left out (V6.207 phase 7).
+  static bool _compact(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 600;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -72,7 +76,8 @@ class AcademySelectField<T> extends StatelessWidget {
                       helperMaxLines: helperMaxLines,
                       enabled: enabled,
                       errorText: field.errorText,
-                      prefixIcon: Icon(icon),
+                      // On a phone the label names the field; the icon cut its value.
+                      prefixIcon: _compact(context) ? null : Icon(icon),
                       suffixIcon: Icon(enabled
                           ? Icons.search_rounded
                           : Icons.lock_outline_rounded)),
@@ -102,7 +107,8 @@ class AcademySelectField<T> extends StatelessWidget {
         labelText: label,
         helperText: helperText,
         helperMaxLines: helperMaxLines,
-        prefixIcon: Icon(icon, color: scheme.primary),
+        prefixIcon:
+            _compact(context) ? null : Icon(icon, color: scheme.primary),
       ),
       validator: validator,
       items: options.entries

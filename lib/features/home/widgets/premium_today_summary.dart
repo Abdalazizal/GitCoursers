@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../core/learning/study_duration.dart';
@@ -157,7 +158,7 @@ class PremiumTodaySummary extends StatelessWidget {
                     valueColor: const AlwaysStoppedAnimation<Color>(
                         Color(0xFF6FFFE3)))),
             const SizedBox(height: 13),
-            Wrap(spacing: 10, runSpacing: 8, children: [
+            HorizonFlow(spacing: 10, runSpacing: 8, children: [
               OutlinedButton.icon(
                   onPressed: onCoach,
                   style: OutlinedButton.styleFrom(

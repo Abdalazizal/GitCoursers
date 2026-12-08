@@ -1,3 +1,7 @@
+import '../../app/widgets/horizon_controls.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -66,6 +70,8 @@ import '../../core/knowledge/code_snippets.dart';
 import '../../core/knowledge/code_snippet_meta.dart';
 import '../labs/lab_workspace_screen.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Shared specialist editor for the ten summary-studio routes; local-first.
 class KnowledgeStudioScreen extends StatefulWidget {
@@ -188,6 +194,21 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
   /// Lifecycle filter: 'all' or one of KnowledgeStudio.statuses.
   String status = 'all';
   bool archived = false, busy = false;
+
+  /// Phone layout: the extra filters are behind «خيارات تصفية أكثر».
+  bool moreFilters = false;
+  bool get compactFilters => MediaQuery.sizeOf(context).width < 600;
+  bool get showMoreFilters => !compactFilters || moreFilters;
+
+  /// How many of the extra filters are in use (shown on the button).
+  int get moreFiltersInUse => [
+        dateRange != 'any',
+        subjectFilter.isNotEmpty,
+        sourceFilter.isNotEmpty,
+        folder.isNotEmpty,
+        tagFilter.isNotEmpty,
+        archived,
+      ].where((on) => on).length;
   late int tab = widget.initialTab.clamp(0, 9).toInt();
   final search = TextEditingController();
   late final String? openedAccount;
@@ -251,8 +272,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
               destination == null ? 'لم يتم حفظ الملف.' : 'تم حفظ الملف.')));
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('تعذر حفظ الملف: $error')));
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('تعذر حفظ الملف: ${describeError(error)}')));
     }
   }
 
@@ -267,7 +288,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       raw = widget.store.read(KnowledgeStudio.key);
       loadError = null;
     } catch (e) {
-      loadError = 'تعذر قراءة الملخصات؛ لم يتم تعديل السجلات: $e';
+      loadError =
+          'تعذر قراءة الملخصات؛ لم يتم تعديل السجلات: ${describeError(e)}';
     }
   }
 
@@ -279,7 +301,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       editorDrafts = rows;
       draftsError = null;
     } catch (e) {
-      draftsError = 'تعذّر قراءة المسودات؛ لن يتم استبدالها: $e';
+      draftsError =
+          'تعذّر قراءة المسودات؛ لن يتم استبدالها: ${describeError(e)}';
       editorDrafts = [];
     }
   }
@@ -294,7 +317,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       templateError = null;
     } catch (e) {
       templates = [];
-      templateError = 'تعذّر تحميل القوالب المخصصة دون تغييرها: $e';
+      templateError =
+          'تعذّر تحميل القوالب المخصصة دون تغييرها: ${describeError(e)}';
     }
     templateView = KnowledgeTemplates.readView(
         widget.store.read(KnowledgeTemplates.viewKey));
@@ -313,7 +337,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       savedSearchesError = null;
     } catch (e) {
       savedSearches = [];
-      savedSearchesError = 'تعذّر تحميل البحوث المحفوظة دون تغييرها: $e';
+      savedSearchesError =
+          'تعذّر تحميل البحوث المحفوظة دون تغييرها: ${describeError(e)}';
     }
   }
 
@@ -339,7 +364,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       }
       return true;
     } catch (e) {
-      _notify('تعذر حفظ البحوث؛ البيانات السابقة محفوظة: $e');
+      _notify('تعذر حفظ البحوث؛ البيانات السابقة محفوظة: ${describeError(e)}');
       if (mounted) setState(_loadSavedSearches);
       return false;
     } finally {
@@ -533,7 +558,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       folderViewsError = null;
     } catch (e) {
       folderViews = [];
-      folderViewsError = 'تعذّر تحميل تخصيصات المجلدات دون تغييرها: $e';
+      folderViewsError =
+          'تعذّر تحميل تخصيصات المجلدات دون تغييرها: ${describeError(e)}';
     }
   }
 
@@ -559,7 +585,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       }
       return true;
     } catch (e) {
-      _notify('تعذر حفظ تخصيص المجلد؛ البيانات السابقة محفوظة: $e');
+      _notify(
+          'تعذر حفظ تخصيص المجلد؛ البيانات السابقة محفوظة: ${describeError(e)}');
       if (mounted) setState(_loadFolderViews);
       return false;
     } finally {
@@ -580,7 +607,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       snippetMetaError = null;
     } catch (e) {
       snippetMeta = [];
-      snippetMetaError = 'تعذّر تحميل أولويات المقتطفات دون تغييرها: $e';
+      snippetMetaError =
+          'تعذّر تحميل أولويات المقتطفات دون تغييرها: ${describeError(e)}';
     }
     snippetView =
         CodeSnippets.readView(widget.store.read(CodeSnippets.viewKey));
@@ -608,7 +636,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       }
       return true;
     } catch (e) {
-      _notify('تعذر حفظ أولوية المقتطف؛ البيانات السابقة محفوظة: $e');
+      _notify(
+          'تعذر حفظ أولوية المقتطف؛ البيانات السابقة محفوظة: ${describeError(e)}');
       if (mounted) setState(_loadSnippetState);
       return false;
     } finally {
@@ -638,7 +667,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       }
       return sameAccount;
     } catch (e) {
-      if (sameAccount) _notify('تعذر حفظ القالب؛ أعد تحميل البيانات: $e');
+      if (sameAccount) {
+        _notify('تعذر حفظ القالب؛ أعد تحميل البيانات: ${describeError(e)}');
+      }
       if (sameAccount) setState(_loadTemplates);
       return false;
     } finally {
@@ -975,7 +1006,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         _notify('تم حفظ القالب محلياً');
       }
     } catch (e) {
-      _notify('لم يحفظ القالب: $e');
+      _notify('لم يحفظ القالب: ${describeError(e)}');
     } finally {
       title.dispose();
       markdown.dispose();
@@ -1407,7 +1438,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           ? 'لم يتم حفظ الملف.'
           : 'حُفظت نسخة العرض محليًا؛ لم يُرسل شيء إلى أي جهة.');
     } catch (error) {
-      if (mounted) _notify('تعذر حفظ الملف: $error');
+      if (mounted) _notify('تعذر حفظ الملف: ${describeError(error)}');
     }
   }
 
@@ -1906,7 +1937,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         setState(() => templateView = KnowledgeTemplates.readView(raw));
       }
     } catch (e) {
-      _notify('تعذّر حفظ طريقة العرض: $e');
+      _notify('تعذّر حفظ طريقة العرض: ${describeError(e)}');
     }
   }
 
@@ -2227,7 +2258,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           id: 'template_${now.microsecondsSinceEpoch}', now: now);
       if (await _saveTemplates([...templates, copy])) _notify('تم نسخ القالب');
     } catch (e) {
-      _notify('لم يُنسخ القالب: $e');
+      _notify('لم يُنسخ القالب: ${describeError(e)}');
     }
   }
 
@@ -2300,7 +2331,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       }
       return true;
     } catch (e) {
-      _notify('تعذّر الحفظ. البيانات الأصلية محفوظة: $e. أعد فتح الشاشة.');
+      _notify(
+          'تعذّر الحفظ. البيانات الأصلية محفوظة: ${describeError(e)}. أعد فتح الشاشة.');
       return false;
     } finally {
       if (mounted) setState(() => busy = false);
@@ -2320,6 +2352,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     final result = await horizonShowDialog<Map<String, dynamic>>(
       context: context,
       barrierDismissible: false,
+      fullscreenOnPhone: true,
       builder: (_) => KnowledgeEditorDialog(
           store: widget.store,
           current: current,
@@ -2363,7 +2396,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         _notify('تم حفظ الإصدار وإزالة مسودته؛ بقي سجل الإصدارات محفوظاً');
       }
     } catch (e) {
-      _notify('لم يُنشر الملخص. المسودة المحلية محفوظة: $e');
+      _notify('لم يُنشر الملخص. المسودة المحلية محفوظة: ${describeError(e)}');
     }
   }
 
@@ -2441,7 +2474,8 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                               e
                                         ]);
                                       } catch (e) {
-                                        _notify('تعذرت الاستعادة: $e');
+                                        _notify(
+                                            'تعذرت الاستعادة: ${describeError(e)}');
                                       }
                                     },
                                     child: const Text('استعادة')),
@@ -2684,7 +2718,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           if (e['id'] == row['id']) revised else e
       ]);
     } catch (e) {
-      _notify('تعذر الحفظ: $e');
+      _notify('تعذر الحفظ: ${describeError(e)}');
     }
   }
 
@@ -2756,7 +2790,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           ? 'لم يتم حفظ الملف.'
           : 'حُفظ التصدير على جهازك؛ لم يُرسل شيء إلى أي جهة.');
     } catch (error) {
-      if (mounted) _notify('تعذر التصدير: $error');
+      if (mounted) _notify('تعذر التصدير: ${describeError(error)}');
     }
   }
 
@@ -2764,7 +2798,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     try {
       return KnowledgeVersions.compare(row, a, b);
     } catch (e) {
-      _notify(e is FormatException ? e.message : 'تعذرت المقارنة: $e');
+      _notify(e is FormatException
+          ? e.message
+          : 'تعذرت المقارنة: ${describeError(e)}');
       return null;
     }
   }
@@ -3362,7 +3398,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       await widget.store.write(CodeSnippets.viewKey, raw);
       if (mounted) setState(() => snippetView = CodeSnippets.readView(raw));
     } catch (e) {
-      _notify('تعذّر حفظ طريقة العرض: $e');
+      _notify('تعذّر حفظ طريقة العرض: ${describeError(e)}');
     }
   }
 
@@ -4368,7 +4404,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
       }
       await _previewImport(source);
     } catch (e) {
-      if (mounted) _notify('لم يتم الاستيراد: $e');
+      if (mounted) _notify('لم يتم الاستيراد: ${describeError(e)}');
     }
   }
 
@@ -4394,7 +4430,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
           size: file.size, maxBytes: 4 * 1024 * 1024, active: active);
       if (active()) await _previewImport(utf8.decode(bytes));
     } catch (e) {
-      if (mounted) _notify('لم يتم الاستيراد: $e');
+      if (mounted) _notify('لم يتم الاستيراد: ${describeError(e)}');
     }
   }
 
@@ -4440,7 +4476,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
         _notify('أُضيف ${preview.added} ملخص دون تغيير النسخ المحلية');
       }
     } catch (e) {
-      if (sameAccount) _notify('لم يتم الاستيراد، ولا تغيير البيانات: $e');
+      if (sameAccount) {
+        _notify('لم يتم الاستيراد، ولا تغيير البيانات: ${describeError(e)}');
+      }
     }
   }
 
@@ -4498,7 +4536,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
     final favoriteFolders = topFolders.take(5).toList();
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
+      appBar: AcademyAppBar(
           backgroundColor: scheme.surfaceContainerLow,
           foregroundColor: scheme.onSurface,
           title: const Text('استوديو المعرفة والملخصات'),
@@ -4537,12 +4575,12 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                 icon: const Icon(Icons.refresh),
                 onPressed: () => setState(_load)),
           ]),
-      floatingActionButton: loadError != null || busy
+      floatingActionButton: autoHideFab(loadError != null || busy
           ? null
           : FloatingActionButton.extended(
               onPressed: () => _edit(),
               icon: const Icon(Icons.note_add_outlined),
-              label: const Text('ملخص جديد')),
+              label: const Text('ملخص جديد'))),
       body: loadError != null
           ? Center(child: SelectableText(loadError!))
           : SafeArea(
@@ -4903,7 +4941,7 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                               ]),
                                               if (templateError != null)
                                                 SelectableText(templateError!),
-                                              Wrap(
+                                              HorizonFlow(
                                                   spacing: 8,
                                                   runSpacing: 6,
                                                   children: [
@@ -5284,8 +5322,9 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                     setState(() => query = value),
                                 decoration: InputDecoration(
                                     prefixIcon: const Icon(Icons.search),
-                                    labelText:
-                                        'بحث عربي في العناوين والنصوص والمصادر والوسوم',
+                                    labelText: 'بحث في الملخصات',
+                                    hintText:
+                                        'العنوان أو النص أو المصدر أو الوسم',
                                     suffixIcon: query.isEmpty
                                         ? null
                                         : IconButton(
@@ -5296,146 +5335,162 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                                 }),
                                             icon: const Icon(Icons.close)))),
                             const SizedBox(height: 8),
-                            Wrap(spacing: 8, runSpacing: 8, children: [
-                              SizedBox(
-                                  width: 176,
-                                  child: AcademySelectField<String>(
-                                      key: const ValueKey(
-                                          'knowledge-status-filter'),
-                                      label: 'الحالة',
-                                      value: status,
-                                      options: {
-                                        'all': 'كل الحالات',
-                                        for (final st
-                                            in KnowledgeStudio.statuses)
-                                          st: KnowledgeStudio.statusLabels[st]!
-                                      },
-                                      onChanged: (v) =>
-                                          setState(() => status = v ?? 'all'))),
-                              SizedBox(
-                                  width: 176,
-                                  child: AcademySelectField<String>(
-                                      key: const ValueKey('knowledge-sort'),
-                                      label: 'الترتيب',
-                                      value: sortMode,
-                                      options: KnowledgeSearch.sortModes,
-                                      onChanged: (v) => setState(
-                                          () => sortMode = v ?? 'updated'))),
-                              SizedBox(
-                                  width: 176,
-                                  child: AcademySelectField<String>(
-                                      key: const ValueKey('knowledge-date'),
-                                      label: 'الفترة',
-                                      value: dateRange,
-                                      options: KnowledgeSearch.dateRanges,
-                                      onChanged: (v) => setState(
-                                          () => dateRange = v ?? 'any'))),
-                              SizedBox(
-                                  width: 176,
-                                  child: AcademySelectField<String>(
-                                      key: const ValueKey('knowledge-subject'),
-                                      label: 'المادة',
-                                      value: KnowledgeSearch.subjects(records)
-                                              .contains(subjectFilter)
-                                          ? subjectFilter
-                                          : '',
-                                      options: {
-                                        '': 'كل المواد',
-                                        for (final name
-                                            in KnowledgeSearch.subjects(
-                                                records))
-                                          name: name
-                                      },
-                                      onChanged: (v) => setState(
-                                          () => subjectFilter = v ?? ''))),
-                              ActionChip(
-                                  avatar: const Icon(Icons.source_outlined,
-                                      size: 18),
-                                  label: Text(sourceFilter.isEmpty
-                                      ? 'المصدر'
-                                      : 'المصدر: $sourceFilter'),
-                                  onPressed: _askSourceFilter),
-                              ActionChip(
-                                  avatar: const Icon(Icons.bookmarks_outlined,
-                                      size: 18),
-                                  label: const Text('البحوث المحفوظة'),
-                                  onPressed: _savedSearchesDialog),
-                              FilterChip(
-                                  label: const Text('المؤرشفة'),
-                                  selected: archived,
-                                  onSelected: (v) =>
-                                      setState(() => archived = v)),
-                              PopupMenuButton<String>(
-                                  constraints: const BoxConstraints(
-                                      minWidth: 210,
-                                      maxWidth: 350,
-                                      maxHeight: 430),
-                                  position: PopupMenuPosition.under,
-                                  tooltip: 'اختيار مجلد',
-                                  onSelected: (v) => setState(() => folder = v),
-                                  itemBuilder: (_) => [
-                                        AcademyPremiumMenu.action<String>(
-                                            '',
-                                            'كل المجلدات',
-                                            Icons.folder_open_outlined,
-                                            selected: folder.isEmpty),
-                                        for (final e in folderTree)
-                                          AcademyPremiumMenu.action<String>(
-                                              e.path,
-                                              e.path
-                                                  .split(KnowledgeFolders
-                                                      .separator)
-                                                  .last,
-                                              Icons.folder_outlined,
-                                              description: e.path,
-                                              selected: folder == e.path)
-                                      ],
-                                  child: Chip(
-                                      label: Text(folder.isEmpty
-                                          ? 'كل المجلدات ▼'
-                                          : '$folder ▼'))),
-                              PopupMenuButton<String>(
-                                  constraints: const BoxConstraints(
-                                      minWidth: 210,
-                                      maxWidth: 350,
-                                      maxHeight: 430),
-                                  position: PopupMenuPosition.under,
-                                  tooltip: 'اختيار وسوم',
-                                  onSelected: (v) {
-                                    if (v.isEmpty) {
-                                      setState(tagFilter.clear);
-                                    } else {
-                                      _toggleTag(v);
-                                    }
+                            HorizonFlow(children: [
+                              AcademySelectField<String>(
+                                  key:
+                                      const ValueKey('knowledge-status-filter'),
+                                  label: 'الحالة',
+                                  value: status,
+                                  options: {
+                                    'all': 'كل الحالات',
+                                    for (final st in KnowledgeStudio.statuses)
+                                      st: KnowledgeStudio.statusLabels[st]!
                                   },
-                                  itemBuilder: (_) => [
-                                        AcademyPremiumMenu.action<String>(
-                                            '',
-                                            'مسح الوسوم المختارة',
-                                            Icons.filter_alt_off_outlined),
-                                        for (final c
-                                            in KnowledgeTags.counts(records))
+                                  onChanged: (v) =>
+                                      setState(() => status = v ?? 'all')),
+                              AcademySelectField<String>(
+                                  key: const ValueKey('knowledge-sort'),
+                                  label: 'الترتيب',
+                                  value: sortMode,
+                                  options: KnowledgeSearch.sortModes,
+                                  onChanged: (v) => setState(
+                                      () => sortMode = v ?? 'updated')),
+                              if (showMoreFilters) ...[
+                                AcademySelectField<String>(
+                                    key: const ValueKey('knowledge-date'),
+                                    label: 'الفترة',
+                                    value: dateRange,
+                                    options: KnowledgeSearch.dateRanges,
+                                    onChanged: (v) =>
+                                        setState(() => dateRange = v ?? 'any')),
+                                AcademySelectField<String>(
+                                    key: const ValueKey('knowledge-subject'),
+                                    label: 'المادة',
+                                    value: KnowledgeSearch.subjects(records)
+                                            .contains(subjectFilter)
+                                        ? subjectFilter
+                                        : '',
+                                    options: {
+                                      '': 'كل المواد',
+                                      for (final name
+                                          in KnowledgeSearch.subjects(records))
+                                        name: name
+                                    },
+                                    onChanged: (v) => setState(
+                                        () => subjectFilter = v ?? '')),
+                              ],
+                            ]),
+                            if (compactFilters)
+                              HorizonMoreFiltersButton(
+                                  expanded: showMoreFilters,
+                                  activeCount: moreFiltersInUse,
+                                  onPressed: () => setState(
+                                      () => moreFilters = !showMoreFilters)),
+                            if (showMoreFilters) ...[
+                              const SizedBox(height: 8),
+                              HorizonFlow(maxCellWidth: 260, children: [
+                                OutlinedButton.icon(
+                                    onPressed: _askSourceFilter,
+                                    icon: const Icon(Icons.source_outlined),
+                                    label: Text(
+                                        sourceFilter.isEmpty
+                                            ? 'المصدر'
+                                            : 'المصدر: $sourceFilter',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis)),
+                                OutlinedButton.icon(
+                                    onPressed: _savedSearchesDialog,
+                                    icon: const Icon(Icons.bookmarks_outlined),
+                                    label: const Text('البحوث المحفوظة')),
+                                PopupMenuButton<String>(
+                                    constraints: const BoxConstraints(
+                                        minWidth: 210,
+                                        maxWidth: 350,
+                                        maxHeight: 430),
+                                    position: PopupMenuPosition.under,
+                                    tooltip: 'اختيار مجلد',
+                                    onSelected: (v) =>
+                                        setState(() => folder = v),
+                                    itemBuilder: (_) => [
                                           AcademyPremiumMenu.action<String>(
-                                              c.name,
-                                              c.name,
-                                              Icons.sell_outlined,
-                                              selected:
-                                                  tagFilter.contains(c.name))
-                                      ],
-                                  child: Chip(
-                                      label: Text(tagFilter.isEmpty
-                                          ? 'كل الوسوم ▼'
-                                          : '${tagFilter.length} وسم ▼'))),
-                              ActionChip(
-                                  avatar:
-                                      const Icon(Icons.sell_outlined, size: 18),
-                                  label: const Text('إدارة الوسوم'),
-                                  onPressed: _manageTags),
-                              ActionChip(
-                                  avatar: const Icon(Icons.folder_outlined,
-                                      size: 18),
-                                  label: const Text('إدارة المجلدات'),
-                                  onPressed: _manageFolders),
+                                              '',
+                                              'كل المجلدات',
+                                              Icons.folder_open_outlined,
+                                              selected: folder.isEmpty),
+                                          for (final e in folderTree)
+                                            AcademyPremiumMenu.action<String>(
+                                                e.path,
+                                                e.path
+                                                    .split(KnowledgeFolders
+                                                        .separator)
+                                                    .last,
+                                                Icons.folder_outlined,
+                                                description: e.path,
+                                                selected: folder == e.path)
+                                        ],
+                                    child: HorizonMenuFace(
+                                        icon: Icons.folder_open_outlined,
+                                        active: folder.isNotEmpty,
+                                        label: folder.isEmpty
+                                            ? 'كل المجلدات'
+                                            : folder)),
+                                PopupMenuButton<String>(
+                                    constraints: const BoxConstraints(
+                                        minWidth: 210,
+                                        maxWidth: 350,
+                                        maxHeight: 430),
+                                    position: PopupMenuPosition.under,
+                                    tooltip: 'اختيار وسوم',
+                                    onSelected: (v) {
+                                      if (v.isEmpty) {
+                                        setState(tagFilter.clear);
+                                      } else {
+                                        _toggleTag(v);
+                                      }
+                                    },
+                                    itemBuilder: (_) => [
+                                          AcademyPremiumMenu.action<String>(
+                                              '',
+                                              'مسح الوسوم المختارة',
+                                              Icons.filter_alt_off_outlined),
+                                          for (final c
+                                              in KnowledgeTags.counts(records))
+                                            AcademyPremiumMenu.action<String>(
+                                                c.name,
+                                                c.name,
+                                                Icons.sell_outlined,
+                                                selected:
+                                                    tagFilter.contains(c.name))
+                                        ],
+                                    child: HorizonMenuFace(
+                                        icon: Icons.sell_outlined,
+                                        active: tagFilter.isNotEmpty,
+                                        label: tagFilter.isEmpty
+                                            ? 'كل الوسوم'
+                                            : '${tagFilter.length} وسم')),
+                                archived
+                                    ? FilledButton.tonalIcon(
+                                        onPressed: () =>
+                                            setState(() => archived = false),
+                                        icon: const Icon(Icons.inventory_2),
+                                        label: const Text('المؤرشفة'))
+                                    : OutlinedButton.icon(
+                                        onPressed: () =>
+                                            setState(() => archived = true),
+                                        icon: const Icon(
+                                            Icons.inventory_2_outlined),
+                                        label: const Text('المؤرشفة')),
+                                OutlinedButton.icon(
+                                    onPressed: _manageTags,
+                                    icon: const Icon(Icons.sell_outlined),
+                                    label: const Text('إدارة الوسوم')),
+                                OutlinedButton.icon(
+                                    onPressed: _manageFolders,
+                                    icon: const Icon(Icons.folder_outlined),
+                                    label: const Text('إدارة المجلدات')),
+                              ]),
+                            ],
+                            Wrap(spacing: 8, runSpacing: 8, children: [
                               if (tab != 3 && displayed.isNotEmpty)
                                 ActionChip(
                                     label: const Text('تحديد النتائج'),

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -140,7 +142,7 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
         Text('قيّم تذكرك بنفسك؛ لا يتم التحقق من صحة إجابتك آلياً.',
             style: theme.textTheme.bodySmall),
         const SizedBox(height: 12),
-        Wrap(spacing: 10, runSpacing: 8, children: [
+        HorizonFlow(spacing: 10, runSpacing: 8, children: [
           OutlinedButton.icon(
               onPressed: saving ? null : () => _answer(false),
               icon: const Icon(Icons.replay_outlined),
@@ -277,7 +279,7 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('التقييم وخطة المراجعة'),
             bottom: const HorizonAppBarAccent()),
         body: HorizonListView.children(

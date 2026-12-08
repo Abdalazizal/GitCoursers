@@ -295,6 +295,8 @@ class _SmartHorizonsAppState extends State<SmartHorizonsApp>
                   return SignInScreen(
                       cloudAvailable: false,
                       connecting: _cloudPending,
+                      notConfigured: !academyFirebaseConfigured,
+                      unsupportedPlatform: !academyAccountsPlatformSupported,
                       onRetry: _cloudPending ? null : _connectCloud,
                       onGuest: !_cloudPending && _canOpenGuest
                           ? () => setState(() => _offlineGuest = true)

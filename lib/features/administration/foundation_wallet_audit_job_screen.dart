@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -264,7 +265,7 @@ class _AuditState extends FoundationInstitutionAdminState<
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(title: const Text('التدقيق الممتد للمحافظ')),
+            appBar: AcademyAppBar(title: const Text('التدقيق الممتد للمحافظ')),
             body: ListView(padding: const EdgeInsets.all(16), children: [
               if (!same)
                 const Text('تغير الحساب؛ أعد فتح الشاشة.')

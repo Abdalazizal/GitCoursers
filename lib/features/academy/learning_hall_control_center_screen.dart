@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -12,6 +14,8 @@ import 'widgets/academy_program_visual_identity.dart';
 import 'learning_hall_community_screen.dart';
 import 'learning_hall_insights_screen.dart';
 import 'learning_hall_retention_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Governed staff control room for learning-hall licensing and experience.
 /// Teacher proposals require a DIFFERENT admin; client cannot self-publish.
@@ -105,7 +109,9 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
     try {
       await job();
     } catch (e) {
-      if (mounted) setState(() => _message = 'لم تُنفذ العملية: $e');
+      if (mounted) {
+        setState(() => _message = 'لم تُنفذ العملية: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -232,7 +238,7 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-          appBar: AppBar(
+          appBar: AcademyAppBar(
               title: const Text('مركز التحكم المؤسسي بقاعة التعلم'),
               actions: [
                 IconButton(
@@ -303,7 +309,9 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
                                     cohortId: _cohort.text.trim(),
                                     staff: true)));
                       } catch (e) {
-                        if (mounted) setState(() => _message = '$e');
+                        if (mounted) {
+                          setState(() => _message = describeError(e));
+                        }
                       }
                     },
             ),
@@ -326,7 +334,9 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
                                 builder: (_) =>
                                     const LearningHallInsightsScreen()));
                       } catch (e) {
-                        if (mounted) setState(() => _message = '$e');
+                        if (mounted) {
+                          setState(() => _message = describeError(e));
+                        }
                       }
                     },
             ),
@@ -435,7 +445,7 @@ class _ControlState extends State<LearningHallControlCenterScreen> {
                           Text('المقدّم: ${request['proposerUid']}'),
                           Text('السبب: ${request['reason']}'),
                           if (request['status'] == 'submitted')
-                            Wrap(spacing: 8, children: [
+                            HorizonFlow(spacing: 8, children: [
                               if (_role == 'admin' &&
                                   request['proposerUid'] != _identity)
                                 FilledButton(

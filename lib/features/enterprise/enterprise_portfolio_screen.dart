@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -15,6 +18,8 @@ import '../../core/catalog/section_records.dart';
 import '../../core/enterprise/requirement_tracker.dart';
 import '../../core/delivery/module_batches.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Evidence-aware overview of the 32 sections / 270 described systems.
 /// The metrics measure manual tracking states, not product readiness.
@@ -69,7 +74,8 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
       if (mounted) {
         setState(() {
           busy = false;
-          error = 'تعذرت قراءة مصفوفة المشروع دون تغيير بياناتها: $e';
+          error =
+              'تعذرت قراءة مصفوفة المشروع دون تغيير بياناتها: ${describeError(e)}';
         });
       }
     }
@@ -229,7 +235,7 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
         }
         _notice('تم حفظ حالة المتطلب محلياً');
       } catch (e) {
-        _notice('تعارض حفظ المراجعة؛ حدّث البيانات: $e');
+        _notice('تعارض حفظ المراجعة؛ حدّث البيانات: ${describeError(e)}');
       }
     } finally {
       note.dispose();
@@ -254,7 +260,7 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
     }
     if (error != null) {
       return Scaffold(
-          appBar: AppBar(title: const Text('مراقبة التنفيذ')),
+          appBar: AcademyAppBar(title: const Text('مراقبة التنفيذ')),
           body: Center(
               child: Column(mainAxisSize: MainAxisSize.min, children: [
             Text(error!, textAlign: TextAlign.center),
@@ -284,12 +290,14 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
     }
     final manuallyReviewed = counts['user_verified'] ?? 0;
     return Scaffold(
-      appBar: AppBar(title: const Text('محفظة الأنظمة والمتطلبات'), actions: [
-        IconButton(
-            onPressed: _load,
-            tooltip: 'تحديث المصفوفة',
-            icon: const Icon(Icons.refresh_outlined))
-      ]),
+      appBar: AcademyAppBar(
+          title: const Text('محفظة الأنظمة والمتطلبات'),
+          actions: [
+            IconButton(
+                onPressed: _load,
+                tooltip: 'تحديث المصفوفة',
+                icon: const Icon(Icons.refresh_outlined))
+          ]),
       body: CustomScrollView(slivers: [
         SliverPadding(
             padding: const EdgeInsets.all(16),
@@ -321,17 +329,18 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                                 borderRadius:
                                     AcademyDesignMetrics.scaled(context, 12)),
                             const SizedBox(height: 10),
-                            Wrap(spacing: 8, runSpacing: 7, children: [
-                              Chip(
+                            HorizonFlow(spacing: 8, runSpacing: 7, children: [
+                              HorizonInfoChip(
                                   label: Text(
                                       'بلا إثبات ${counts['not_started']}')),
-                              Chip(
+                              HorizonInfoChip(
                                   label: Text(
                                       'قيد التطوير ${counts['in_progress']}')),
-                              Chip(
+                              HorizonInfoChip(
                                   label: Text(
                                       'بانتظار QA ${counts['ready_for_review']}')),
-                              Chip(label: Text('تحقق يدوي $manuallyReviewed')),
+                              HorizonInfoChip(
+                                  label: Text('تحقق يدوي $manuallyReviewed')),
                             ]),
                           ]))),
               const SizedBox(height: 16),
@@ -451,17 +460,17 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                                     setState(() => selectedBatch = 0)),
                           ])),
                       const SizedBox(height: 10),
-                      Wrap(spacing: 9, runSpacing: 7, children: [
-                        Chip(
+                      HorizonFlow(spacing: 9, runSpacing: 7, children: [
+                        HorizonInfoChip(
                             label:
                                 Text('المحدد: ${batchCounts['total']} نظاماً')),
-                        Chip(
+                        HorizonInfoChip(
                             label: Text(
                                 'قيد التطوير: ${batchCounts['in_progress']}')),
-                        Chip(
+                        HorizonInfoChip(
                             label: Text(
                                 'بانتظار QA: ${batchCounts['ready_for_review']}')),
-                        Chip(
+                        HorizonInfoChip(
                             label: Text(
                                 'مراجعات يدوية: ${batchCounts['user_verified']}')),
                       ]),

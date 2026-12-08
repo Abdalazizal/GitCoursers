@@ -1,3 +1,4 @@
+import 'horizon_flow.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../../core/files/bounded_file_stream.dart';
@@ -127,7 +128,7 @@ class _PortableState extends State<InstitutionVisualPortableCard> {
                 'يتضمن النمط والألوان والتباعد والاستدارة فقط. لا يتضمن معرفات الحسابات أو أي سجلات أكاديمية.'),
             if (busy) const LinearProgressIndicator(),
             if (message.isNotEmpty) Text(message),
-            Wrap(spacing: 8, runSpacing: 8, children: [
+            HorizonFlow(spacing: 8, runSpacing: 8, children: [
               OutlinedButton.icon(
                   onPressed: busy ? null : () => _run(_export),
                   icon: const Icon(Icons.file_download_outlined),

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -21,6 +23,8 @@ import '../../core/academy/curriculum_import_cloud_bridge.dart';
 import '../../core/academy/curriculum_document_review.dart';
 import '../../core/academy/curriculum_workspace_sync.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// V6.58 — human-reviewed documents, backup-first migration and job queue.
 /// Specialized curriculum items are forwarded to their independent workflows.
@@ -125,7 +129,7 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
         }
       }
     } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
+      if (mounted) setState(() => _error = describeError(e));
     }
   }
 
@@ -298,7 +302,8 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
       _prepare(bundle, file.name, sourceHash: sha256.convert(bytes).toString());
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'فشل تحليل الملف دون تغيير البيانات: $e');
+        setState(() =>
+            _error = 'فشل تحليل الملف دون تغيير البيانات: ${describeError(e)}');
       }
     }
   }
@@ -534,7 +539,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'فشل تجهيز الصورة: $e');
+      if (mounted) {
+        setState(() => _error = 'فشل تجهيز الصورة: ${describeError(e)}');
+      }
     }
   }
 
@@ -557,7 +564,8 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
         _longJob = null;
       });
     } catch (e) {
-      setState(() => _error = 'يلزم استكمال المراجعة البشرية: $e');
+      setState(
+          () => _error = 'يلزم استكمال المراجعة البشرية: ${describeError(e)}');
     }
   }
 
@@ -647,7 +655,9 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
     try {
       await task();
     } catch (e) {
-      if (mounted) setState(() => _error = 'رفض الخادم العملية: $e');
+      if (mounted) {
+        setState(() => _error = 'رفض الخادم العملية: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -731,7 +741,8 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
     final current = _job, status = current?['status']?.toString() ?? '';
     final count = (_records.length + 11) ~/ 12;
     return Scaffold(
-        appBar: AppBar(title: const Text('مركز استيراد المناهج المؤسسي')),
+        appBar:
+            AcademyAppBar(title: const Text('مركز استيراد المناهج المؤسسي')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const Card(
               child: Padding(
@@ -748,7 +759,7 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                         style: TextStyle(
                             color: Theme.of(context).colorScheme.error)))),
           const SizedBox(height: 12),
-          Wrap(spacing: 10, runSpacing: 8, children: [
+          HorizonFlow(spacing: 10, runSpacing: 8, children: [
             OutlinedButton.icon(
                 onPressed: _busy
                     ? null
@@ -805,7 +816,7 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
             const Divider(),
             SelectableText(_ocrBatchStatus!),
             if (_ocrBatchId != null)
-              Wrap(spacing: 8, children: [
+              HorizonFlow(spacing: 8, children: [
                 FilledButton.icon(
                     onPressed: _busy ? null : _pollLargeOcr,
                     icon: const Icon(Icons.refresh),
@@ -1034,7 +1045,7 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                   maxLines: 2,
                   decoration: const InputDecoration(
                       labelText: 'سبب المراجعة المستقلة')),
-              Wrap(spacing: 8, children: [
+              HorizonFlow(spacing: 8, children: [
                 FilledButton(
                     onPressed: _busy ? null : () => _jobAction('jobApprove'),
                     child: const Text('اعتماد المهمة')),
@@ -1066,7 +1077,7 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                 child: const Text('قراءة سجل الإخفاقات (أول 20)')),
             for (final item in _jobErrors) SelectableText(item.toString()),
             if (_jobErrors.isNotEmpty)
-              Wrap(spacing: 8, children: [
+              HorizonFlow(spacing: 8, children: [
                 OutlinedButton(
                     onPressed: _busy
                         ? null
@@ -1151,7 +1162,7 @@ class _CurriculumImportCenterState extends State<CurriculumImportCenterScreen> {
                   decoration: const InputDecoration(
                       labelText: 'سبب قرار المراجع',
                       border: OutlineInputBorder())),
-              Wrap(spacing: 10, children: [
+              HorizonFlow(spacing: 10, children: [
                 FilledButton(
                     onPressed: _busy ? null : () => _action('approve'),
                     child: const Text('اعتماد الدفعة')),

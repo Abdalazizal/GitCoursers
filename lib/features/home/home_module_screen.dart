@@ -1,3 +1,7 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -116,6 +120,8 @@ import '../workspace/book_publishing_studio.dart';
 import '../workspace/media_studio.dart';
 import 'learner_dashboard_screen.dart';
 import 'navigation/home_route_keys.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Working modules for each of the eight built-in Home subsections.
 /// Other catalog sections keep their existing routing until their own audit.
@@ -334,7 +340,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
             'اكتملت القراءة، لكن ${unreadable.length} مصادر تحتاج مراجعة؛ لم تحذف أي سجلات');
       }
     } catch (error) {
-      _message('تعذر تحديث البيانات: $error');
+      _message('تعذر تحديث البيانات: ${describeError(error)}');
     } finally {
       if (mounted) setState(() => _refreshing = false);
     }
@@ -366,7 +372,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       settingsRaw = widget.store.read(HomeHub.settingsKey);
       if (mounted) setState(() => preferences = valid);
     } catch (e) {
-      _message('تعذر حفظ تفضيلات الرئيسية: $e');
+      _message('تعذر حفظ تفضيلات الرئيسية: ${describeError(e)}');
     } finally {
       _finishSaving();
     }
@@ -409,7 +415,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
               : null,
           count: HomeUrgency.overdueCount(plan, now));
     } catch (e) {
-      _message('تعذر تحديث تذكير المهام المتأخرة: $e');
+      _message('تعذر تحديث تذكير المهام المتأخرة: ${describeError(e)}');
     }
   }
 
@@ -442,7 +448,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       await _syncDigest();
       return true;
     } catch (e) {
-      _message('تعذر حفظ تحديث مترابط: $e');
+      _message('تعذر حفظ تحديث مترابط: ${describeError(e)}');
       if (mounted) setState(_load);
       return false;
     } finally {
@@ -472,7 +478,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                 }
               })));
     } catch (e) {
-      _message('تعذر تحديث المهمة: $e');
+      _message('تعذر تحديث المهمة: ${describeError(e)}');
     }
   }
 
@@ -505,7 +511,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
             : 'تم طلب حفظ التقرير: $path');
       }
     } catch (error) {
-      if (mounted) _message('تعذر تصدير تقرير خطة اليوم: $error');
+      if (mounted) {
+        _message('تعذر تصدير تقرير خطة اليوم: ${describeError(error)}');
+      }
     }
   }
 
@@ -522,7 +530,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       row['startAt'] = DayPlanSchedule.encode(date);
       await _writePlan(changed);
     } catch (e) {
-      _message('تعذرت إعادة الجدولة: $e');
+      _message('تعذرت إعادة الجدولة: ${describeError(e)}');
     }
   }
 
@@ -591,7 +599,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       await _writePlan(HomeTaskActions.postpone(plan, task['id'].toString(),
           to: chosenDate, now: today, reason: chosenReason));
     } catch (e) {
-      _message('تعذر تأجيل المهمة: $e');
+      _message('تعذر تأجيل المهمة: ${describeError(e)}');
     }
   }
 
@@ -644,7 +652,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           firstMinutes: (first + 59) ~/ 60,
           firstSeconds: first));
     } catch (e) {
-      _message('تعذرت تجزئة المهمة: $e');
+      _message('تعذرت تجزئة المهمة: ${describeError(e)}');
     }
   }
 
@@ -675,7 +683,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         _message('تمت إضافة المهمة إلى خطة اليوم بنجاح');
       }
     } catch (error) {
-      _message('تعذرت إضافة المهمة: $error');
+      _message('تعذرت إضافة المهمة: ${describeError(error)}');
     }
   }
 
@@ -713,7 +721,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         _message('تم حفظ تعديلات المهمة');
       }
     } catch (e) {
-      _message('تعذر تعديل المهمة: $e');
+      _message('تعذر تعديل المهمة: ${describeError(e)}');
     }
   }
 
@@ -734,7 +742,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           status: status);
       if (mounted) setState(() => progress = next);
     } catch (e) {
-      _message('تعذر تحديث تقدم الدرس: $e');
+      _message('تعذر تحديث تقدم الدرس: ${describeError(e)}');
     } finally {
       _finishSaving();
     }
@@ -776,7 +784,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           store: widget.store, onSearch: widget.onSearch);
     }
     return Scaffold(
-        appBar: AppBar(title: Text(widget.title), actions: [
+        appBar: AcademyAppBar(title: Text(widget.title), actions: [
           PopupMenuButton<String>(
               constraints: const BoxConstraints(
                   minWidth: 210, maxWidth: 350, maxHeight: 430),
@@ -804,13 +812,13 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                   : const Icon(Icons.refresh_rounded),
               onPressed: saving || _refreshing ? null : _refresh),
         ]),
-        floatingActionButton:
+        floatingActionButton: autoHideFab(
             !unreadable.contains(StudyPlan.key) && (index == 4 || index == 5)
                 ? FloatingActionButton.extended(
                     onPressed: saving ? null : _addTask,
                     icon: const Icon(Icons.add),
                     label: const Text('مهمة جديدة'))
-                : null,
+                : null),
         body: Column(children: [
           if (unreadable.isNotEmpty)
             MaterialBanner(
@@ -1229,15 +1237,17 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                         moduleId: 'section_01_item_02',
                         title: 'مؤشرات الأداء'))),
                 if (preferences['compactCards'] == true)
-                  Wrap(spacing: 8, runSpacing: 6, children: [
-                    Chip(
+                  HorizonFlow(spacing: 8, runSpacing: 6, children: [
+                    HorizonInfoChip(
                         label: Text(
                             'الدروس ${summary['lessonsDone']}/${summary['lessons']}')),
-                    Chip(
+                    HorizonInfoChip(
                         label: Text(
                             'المهام ${summary['tasksDone']}/${summary['tasks']}')),
-                    Chip(label: Text('المتأخرة ${summary['overdue']}')),
-                    Chip(label: Text('التقييمات ${summary['assessments']}')),
+                    HorizonInfoChip(
+                        label: Text('المتأخرة ${summary['overdue']}')),
+                    HorizonInfoChip(
+                        label: Text('التقييمات ${summary['assessments']}')),
                   ])
                 else
                   _metricGrid([
@@ -2111,7 +2121,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                       const Text(
                           'الرسوم فارغة لأنك لم تُسجل دروساً أو مهاماً بعد. أضف بيانات فعلية لعرض مؤشرات مفيدة.'),
                       const SizedBox(height: 9),
-                      Wrap(spacing: 8, children: [
+                      HorizonFlow(spacing: 8, children: [
                         FilledButton.tonalIcon(
                             onPressed: _addTask,
                             icon: const Icon(Icons.add_task),
@@ -2333,9 +2343,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       _heading('خريطة الإنجاز'),
       _progressBar('العناصر التعليمية المكتملة', all['completed'] ?? 0,
           all['total'] ?? 0),
-      Wrap(spacing: 9, children: [
-        Chip(label: Text('قيد الدراسة: ${all['active']}')),
-        Chip(label: Text('لم تبدأ: ${all['notStarted']}')),
+      HorizonFlow(spacing: 9, children: [
+        HorizonInfoChip(label: Text('قيد الدراسة: ${all['active']}')),
+        HorizonInfoChip(label: Text('لم تبدأ: ${all['notStarted']}')),
       ]),
       const Text(
           'حالة «مكتمل» تعني تسجيل إنهاء العنصر ولا تثبت إتقان المهارة دون اختبار موضوعي.'),
@@ -2387,7 +2397,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                     controlAffinity: ListTileControlAffinity.leading),
                 Align(
                     alignment: AlignmentDirectional.centerEnd,
-                    child: Wrap(alignment: WrapAlignment.end, children: [
+                    child: HorizonFlow(alignment: WrapAlignment.end, children: [
                       TextButton.icon(
                           onPressed: () => showDialog<void>(
                               context: context,
@@ -2870,7 +2880,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         else
           for (final task in visibleTasks) _premiumDayTaskCard(task),
       ])),
-      Wrap(spacing: 9, runSpacing: 9, children: [
+      HorizonFlow(spacing: 9, runSpacing: 9, children: [
         FilledButton.tonalIcon(
             onPressed: () => _open(HomeCoachScreen(store: widget.store)),
             icon: const Icon(Icons.auto_awesome_rounded),
@@ -2946,7 +2956,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         }
       }
     } catch (e) {
-      _message('تعذّر إعداد خطة التعافي: $e');
+      _message('تعذّر إعداد خطة التعافي: ${describeError(e)}');
     }
   }
 
@@ -3088,11 +3098,12 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       _heading('مركز تقييم المخاطر والأولويات',
           subtitle:
               'تقييم قابل للتفسير يجمع التأخير وقرب الموعد والاختبارات والتعارضات والمدة؛ لا يغيّر مواعيدك تلقائيًا.'),
-      Wrap(spacing: 6, runSpacing: 6, children: [
-        Chip(label: Text('حرجة: ${prioritySummary['critical']}')),
-        Chip(label: Text('مرتفعة: ${prioritySummary['high']}')),
-        Chip(label: Text('متوسطة: ${prioritySummary['medium']}')),
-        Chip(label: Text('تعارضات: ${prioritySummary['conflicted']}')),
+      HorizonFlow(spacing: 6, runSpacing: 6, children: [
+        HorizonInfoChip(label: Text('حرجة: ${prioritySummary['critical']}')),
+        HorizonInfoChip(label: Text('مرتفعة: ${prioritySummary['high']}')),
+        HorizonInfoChip(label: Text('متوسطة: ${prioritySummary['medium']}')),
+        HorizonInfoChip(
+            label: Text('تعارضات: ${prioritySummary['conflicted']}')),
       ]),
       if (assessed.isEmpty)
         const _EmptyBlock('لا توجد مهام عاجلة خلال نافذة التقييم.'),
@@ -3108,11 +3119,12 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       _heading('مركز العمليات والقدرة الاستيعابية',
           subtitle:
               'توقع أسبوعي يعتمد على مدد المهام غير المنجزة والهدف اليومي؛ لا يغيّر المواعيد تلقائيًا.'),
-      Wrap(spacing: 8, runSpacing: 8, children: [
-        Chip(label: Text('المتأخرة: ${operations['overdueCount']}')),
-        Chip(label: Text('المؤجلة: ${operations['postponedCount']}')),
-        Chip(label: Text('تعارضات: ${operations['conflicts']}')),
-        Chip(
+      HorizonFlow(spacing: 8, runSpacing: 8, children: [
+        HorizonInfoChip(label: Text('المتأخرة: ${operations['overdueCount']}')),
+        HorizonInfoChip(
+            label: Text('المؤجلة: ${operations['postponedCount']}')),
+        HorizonInfoChip(label: Text('تعارضات: ${operations['conflicts']}')),
+        HorizonInfoChip(
             label: Text(
                 'طلب أسبوعي: ${((operations['demandSeconds'] as int) / 3600).toStringAsFixed(1)} ساعة')),
       ]),
@@ -3253,7 +3265,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         _message('تم التراجع عن الحدث وحفظ التغيير في سجل الإجراءات.');
       }
     } catch (e) {
-      _message(e is FormatException ? e.message : 'تعذر التراجع: $e');
+      _message(e is FormatException
+          ? e.message
+          : 'تعذر التراجع: ${describeError(e)}');
     }
   }
 
@@ -3569,7 +3583,8 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                             }
                           } catch (error) {
                             if (mounted) {
-                              _message('تعذر تصدير سجل النشاط: $error');
+                              _message(
+                                  'تعذر تصدير سجل النشاط: ${describeError(error)}');
                             }
                           }
                         },
@@ -3601,14 +3616,15 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Wrap(spacing: 8, runSpacing: 6, children: [
-                  Chip(label: Text('أيام نشاط متتابعة: $streak')),
-                  Chip(
+                HorizonFlow(spacing: 8, runSpacing: 6, children: [
+                  HorizonInfoChip(label: Text('أيام نشاط متتابعة: $streak')),
+                  HorizonInfoChip(
                       label:
                           Text('أحداث آخر 8 أيام: ${comparison['current']}')),
-                  Chip(
+                  HorizonInfoChip(
                       label: Text('الفترة السابقة: ${comparison['previous']}')),
-                  Chip(label: Text('الفرق: ${comparison['difference']}')),
+                  HorizonInfoChip(
+                      label: Text('الفرق: ${comparison['difference']}')),
                 ]),
                 const Text(
                     'الأرقام تمثل أحداثاً مسجلة فقط، وليست إثباتاً للحضور أو إتقان الدروس.'),
@@ -3670,7 +3686,8 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                             }
                           } catch (error) {
                             if (mounted) {
-                              _message('تعذر تصدير التقرير الشهري: $error');
+                              _message(
+                                  'تعذر تصدير التقرير الشهري: ${describeError(error)}');
                             }
                           }
                         },
@@ -3697,7 +3714,10 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                                   : 'تم طلب حفظ التقرير: $path');
                             }
                           } catch (error) {
-                            if (mounted) _message('تعذر تصدير التقرير: $error');
+                            if (mounted) {
+                              _message(
+                                  'تعذر تصدير التقرير: ${describeError(error)}');
+                            }
                           }
                         },
                   icon: const Icon(Icons.analytics_outlined),
@@ -3755,7 +3775,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           row: row, now: DateTime.now()));
       await _recordRecommendationDecision(row, 'accepted');
     } catch (e) {
-      _message(e is FormatException ? e.message : 'تعذر قبول الاقتراح: $e');
+      _message(e is FormatException
+          ? e.message
+          : 'تعذر قبول الاقتراح: ${describeError(e)}');
     }
   }
 
@@ -3830,7 +3852,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       await _recordRecommendationDecision(row, 'scheduled',
           reason: chosen.toIso8601String());
     } catch (e) {
-      _message('تعذر جدولة التوصية: $e');
+      _message('تعذر جدولة التوصية: ${describeError(e)}');
     }
   }
 
@@ -3849,7 +3871,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       _message(
           'كُتم "${row['title']}" لمدة $days يوماً. لم يتغير الدرس ولا المهمة.');
     } catch (e) {
-      _message('تعذر كتم الاقتراح: $e');
+      _message('تعذر كتم الاقتراح: ${describeError(e)}');
     }
   }
 
@@ -4089,7 +4111,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                             });
                             if (ctx.mounted) Navigator.pop(ctx);
                           } catch (e) {
-                            _message('تعذر حفظ الاستثناء: $e');
+                            _message('تعذر حفظ الاستثناء: ${describeError(e)}');
                           }
                         },
                         child: const Text('حفظ الاستثناء')),
@@ -4134,7 +4156,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       });
       _message('تم تأجيل التوصية $selected أيام دون تعديل الدرس أو المهمة');
     } catch (e) {
-      _message('تعذر تأجيل التوصية: $e');
+      _message('تعذر تأجيل التوصية: ${describeError(e)}');
     }
   }
 
@@ -4182,7 +4204,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         _message(path == null ? 'تم إلغاء الحفظ' : 'تم طلب حفظ التقرير: $path');
       }
     } catch (e) {
-      if (mounted) _message('تعذر تصدير التقرير: $e');
+      if (mounted) _message('تعذر تصدير التقرير: ${describeError(e)}');
     }
   }
 
@@ -4510,7 +4532,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                   title: Text('${row['start']} – ${row['end']}'),
                   subtitle: Text(
                       'قبول ${row['accepted']} • جدولة ${row['scheduled']} • كتم ${row['dismissed']} • تأجيل ${row['postponed']} • إنجاز ${row['completed']}')),
-            Wrap(spacing: 8, children: [
+            HorizonFlow(spacing: 8, children: [
               TextButton(
                   onPressed: () => _exportRecommendationReport(false, 'csv'),
                   child: const Text('أسبوعي CSV')),
@@ -5357,7 +5379,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           bytes: Uint8List.fromList(utf8.encode(data)));
       if (path != null && mounted) _message('تم حفظ النسخة الاحتياطية');
     } catch (e) {
-      if (mounted) _message('تعذر حفظ النسخة: $e');
+      if (mounted) _message('تعذر حفظ النسخة: ${describeError(e)}');
     }
   }
 
@@ -5395,7 +5417,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         if (mounted) _message('تمت الاستعادة');
       }
     } catch (e) {
-      if (mounted) _message('تعذر استعادة النسخة: $e');
+      if (mounted) _message('تعذر استعادة النسخة: ${describeError(e)}');
     }
   }
 
@@ -5457,7 +5479,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
         await _writeSettings({...preferences, ...parsed});
       }
     } catch (e) {
-      if (mounted) _message('تعذر الاستيراد: $e');
+      if (mounted) _message('تعذر الاستيراد: ${describeError(e)}');
     }
   }
 
@@ -5619,7 +5641,9 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           label: name.text, color: color, icon: icon);
       await _writeSettings({...preferences, 'shortcutStyles': next});
     } catch (e) {
-      _message(e is FormatException ? e.message : 'تعذر حفظ الاختصار: $e');
+      _message(e is FormatException
+          ? e.message
+          : 'تعذر حفظ الاختصار: ${describeError(e)}');
     }
   }
 

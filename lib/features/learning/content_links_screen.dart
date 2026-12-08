@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/learning/content_links.dart';
@@ -5,6 +7,8 @@ import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/learning/learning_graph.dart';
 import '../../core/storage/local_store.dart';
 import '../../app/widgets/academy_select_field.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class ContentLinksScreen extends StatefulWidget {
   const ContentLinksScreen({super.key, required this.store});
@@ -54,7 +58,8 @@ class _ContentLinksScreenState extends State<ContentLinksScreen> {
       nodes = [];
       links = [];
       readOnly = true;
-      issue = 'تعذرت قراءة البيانات، تم إيقاف التعديل لحمايتها: $e';
+      issue =
+          'تعذرت قراءة البيانات، تم إيقاف التعديل لحمايتها: ${describeError(e)}';
     }
   }
 
@@ -142,7 +147,7 @@ class _ContentLinksScreenState extends State<ContentLinksScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => issue = 'فشل الحفظ: $e');
+      if (mounted) setState(() => issue = 'فشل الحفظ: ${describeError(e)}');
     }
   }
 
@@ -158,7 +163,7 @@ class _ContentLinksScreenState extends State<ContentLinksScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => issue = 'فشل الحفظ: $e');
+      if (mounted) setState(() => issue = 'فشل الحفظ: ${describeError(e)}');
     }
   }
 
@@ -168,13 +173,13 @@ class _ContentLinksScreenState extends State<ContentLinksScreen> {
     final problems = ContentLinks.validate(links, nodes, collections);
     final active = links.where((l) => l['nodeId'] == selectedNode).toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('الربط التعليمي المتقدم V3.8')),
-      floatingActionButton: readOnly || selectedNode == null
+      appBar: AcademyAppBar(title: const Text('الربط التعليمي المتقدم')),
+      floatingActionButton: autoHideFab(readOnly || selectedNode == null
           ? null
           : FloatingActionButton.extended(
               onPressed: addLink,
               icon: const Icon(Icons.link),
-              label: const Text('ربط محتوى')),
+              label: const Text('ربط محتوى'))),
       body: HorizonListView
           .children(padding: const EdgeInsets.all(16), children: [
         const HorizonNotice(

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -133,7 +134,7 @@ class _PlanState
     return Theme(
         data: FoundationReportDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(
+            appBar: AcademyAppBar(
                 title: const Text('خطة الترحيل للدورة والشعبة'),
                 actions: [
                   IconButton(

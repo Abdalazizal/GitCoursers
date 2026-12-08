@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -11,6 +14,8 @@ import 'lesson_reading_screen.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/storage/local_store.dart';
 import '../workspace/media_studio.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Module section_03_item_06. Readings here are device-local observations,
 /// not remote attendance records or proof that the entire video was watched.
@@ -70,7 +75,7 @@ class _MediaViewingHistoryScreenState extends State<MediaViewingHistoryScreen> {
           expectedRaw: {MediaViewingHistory.key: previous});
       _notice('حُفظ التغيير محليًا.');
     } catch (e) {
-      _notice('لم يُغيّر السجل: $e');
+      _notice('لم يُغيّر السجل: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -106,7 +111,7 @@ class _MediaViewingHistoryScreenState extends State<MediaViewingHistoryScreen> {
           expectedRaw: {LearningHallVideoObservation.key: previous});
       _notice('حُذف سجل فيديو الدرس المحلي.');
     } catch (e) {
-      _notice('لم يتغير السجل: $e');
+      _notice('لم يتغير السجل: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -118,7 +123,7 @@ class _MediaViewingHistoryScreenState extends State<MediaViewingHistoryScreen> {
 
   Widget _buildContent(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('تتبع مشاهدة المحاضرات')),
+      appBar: AcademyAppBar(title: const Text('تتبع مشاهدة المحاضرات')),
       body: SafeArea(
           child: ValueListenableBuilder<int>(
         valueListenable: widget.store.revision,
@@ -179,15 +184,16 @@ class _MediaViewingHistoryScreenState extends State<MediaViewingHistoryScreen> {
                                 'الزمن محسوب من مقاطع تشغيل مرصودة محليًا، وليس إقرار حضور أو إثبات إتقان. '
                                 'لا تُحفظ ملفات الفيديو نفسها.'),
                             const SizedBox(height: 10),
-                            Wrap(spacing: 8, children: [
-                              Chip(label: Text('السجلات: ${entries.length}')),
-                              Chip(
+                            HorizonFlow(spacing: 8, children: [
+                              HorizonInfoChip(
+                                  label: Text('السجلات: ${entries.length}')),
+                              HorizonInfoChip(
                                   label: Text(
                                       'زمن تشغيل المحاضرات: ${_duration(totalMs)}')),
-                              Chip(
+                              HorizonInfoChip(
                                   label: Text(
                                       'فيديوهات الدروس المرصودة: ${lessonVideos.length}')),
-                              Chip(
+                              HorizonInfoChip(
                                   label: Text(
                                       'زمن تشغيل فيديوهات الدروس: ${_duration(lessonWatched)}')),
                             ]),
@@ -228,7 +234,7 @@ class _MediaViewingHistoryScreenState extends State<MediaViewingHistoryScreen> {
                                 'توقف عند: ${_duration(row['positionMs'] as int)} · '
                                 'العلامات: ${(row['bookmarks'] as List).length}'),
                             const SizedBox(height: 7),
-                            Wrap(spacing: 8, children: [
+                            HorizonFlow(spacing: 8, children: [
                               OutlinedButton.icon(
                                   onPressed: saving ||
                                           !AcademyCurriculum.isVisible(
@@ -340,7 +346,7 @@ class _MediaViewingHistoryScreenState extends State<MediaViewingHistoryScreen> {
                 child: Padding(
                     padding: const EdgeInsets.all(24),
                     child: SelectableText(
-                        'تعذرت قراءة السجلات؛ لم تُستبدل البيانات: $e')));
+                        'تعذرت قراءة السجلات؛ لم تُستبدل البيانات: ${describeError(e)}')));
           }
         },
       )),

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../core/home/home_progress_coordinator.dart';
 import 'dart:convert';
@@ -386,7 +388,7 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
     final maxEvents = insightEvents.fold<int>(1, (a, b) => b > a ? b : a);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('متابعة التقدم')),
+      appBar: AcademyAppBar(title: const Text('متابعة التقدم')),
       body: HorizonListView.children(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
           children: [
@@ -434,7 +436,7 @@ class _ProgressTrackingScreenState extends State<ProgressTrackingScreen> {
                   const Divider(),
                   Text(
                       'الفترة الدقيقة: ${_stamp(insightStart.toIso8601String())} ← ${_stamp(insightEnd.toIso8601String())}'),
-                  Wrap(spacing: 8, runSpacing: 4, children: [
+                  HorizonFlow(spacing: 8, runSpacing: 4, children: [
                     OutlinedButton.icon(
                         onPressed: () => _chooseWindow(true, insightStart),
                         icon: const Icon(Icons.event),

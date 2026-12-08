@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -18,6 +21,8 @@ import 'academy_lesson_studio_screen.dart';
 import 'academy_competencies_screen.dart';
 import 'academy_week_control_screen.dart';
 import 'academy_unit_proof_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Published institutional course descriptions for one approved programme.
 /// Read-only: no application, roster, LMS progress or certificate is created.
@@ -96,7 +101,7 @@ class _CourseDirectoryViewState extends State<_CourseDirectoryView> {
       });
       await _loadMore();
     } catch (error) {
-      if (mounted) setState(() => _error = '$error');
+      if (mounted) setState(() => _error = describeError(error));
     }
   }
 
@@ -173,7 +178,8 @@ class _CourseDirectoryViewState extends State<_CourseDirectoryView> {
       });
     } catch (error) {
       if (mounted) {
-        setState(() => _error = 'تعذر تحميل الدورات المنشورة: $error');
+        setState(() =>
+            _error = 'تعذر تحميل الدورات المنشورة: ${describeError(error)}');
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -192,13 +198,14 @@ class _CourseDirectoryViewState extends State<_CourseDirectoryView> {
                 context, AcademyProgramVisualIdentity.royalBlue)),
         title: Text('${row['title']} • ${row['code']}',
             style: const TextStyle(fontWeight: FontWeight.w800)),
-        subtitle: Wrap(spacing: 6, runSpacing: 4, children: [
-          Chip(label: Text(AcademyCourseCloud.levels[row['level']] ?? '—')),
-          Chip(
+        subtitle: HorizonFlow(spacing: 6, runSpacing: 4, children: [
+          HorizonInfoChip(
+              label: Text(AcademyCourseCloud.levels[row['level']] ?? '—')),
+          HorizonInfoChip(
               label:
                   Text(AcademyCourseCloud.deliveryModes[row['mode']] ?? '—')),
-          Chip(label: Text('وحدات: ${outline.length}')),
-          Chip(
+          HorizonInfoChip(label: Text('وحدات: ${outline.length}')),
+          HorizonInfoChip(
               label: Text(
                   'المدة ${AcademyCourseCloud.exactDuration(row['seconds'] as int)}')),
         ]),
@@ -333,7 +340,7 @@ class _CourseDirectoryViewState extends State<_CourseDirectoryView> {
             (row['code'] as String).toLowerCase().contains(search))
         .toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('دورات البرنامج المنشورة')),
+      appBar: AcademyAppBar(title: const Text('دورات البرنامج المنشورة')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         HorizonPanel(
             padding: const EdgeInsets.all(20),

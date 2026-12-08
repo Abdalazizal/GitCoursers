@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
@@ -155,7 +156,8 @@ class _CycleState extends FoundationInstitutionAdminState<
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(title: const Text('دورات التعافي المؤسسية الشاملة')),
+            appBar: AcademyAppBar(
+                title: const Text('دورات التعافي المؤسسية الشاملة')),
             body: !same
                 ? const Center(child: Text('تغير الحساب.'))
                 : Center(

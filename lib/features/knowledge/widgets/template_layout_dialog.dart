@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
@@ -278,7 +279,7 @@ class _LayoutState extends State<TemplateLayoutDialog> {
                   ]),
                   const Divider(),
                   Text('الأقسام المضافة: ${blocks.length} / 40'),
-                  Wrap(spacing: 8, children: [
+                  HorizonFlow(spacing: 8, children: [
                     OutlinedButton.icon(
                         onPressed: history.canUndo ? undo : null,
                         icon: const Icon(Icons.undo),

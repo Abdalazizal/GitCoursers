@@ -1,8 +1,11 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'package:flutter/material.dart';
 
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Read-only approved internal cohort timetable and the current student's own
 /// attendance. Does not create official SIS attendance or exam eligibility.
@@ -90,7 +93,7 @@ class _AcademyProgramWeekScreenState extends State<AcademyProgramWeekScreen> {
       if (mounted && serial == _requestSerial) {
         setState(() {
           _data = null;
-          _error = 'تعذر قراءة الجدول المعتمد: $error';
+          _error = 'تعذر قراءة الجدول المعتمد: ${describeError(error)}';
         });
       }
     } finally {
@@ -254,7 +257,7 @@ class _AcademyProgramWeekScreenState extends State<AcademyProgramWeekScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
           flexibleSpace: DecoratedBox(
               decoration: BoxDecoration(
                   gradient: AcademyProgramVisualIdentity.navigationFor(

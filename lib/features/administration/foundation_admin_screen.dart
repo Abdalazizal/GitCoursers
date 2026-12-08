@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -233,7 +235,7 @@ class _FoundationAdminScreenState extends State<_FoundationAdminScreenBody> {
         return Directionality(
             textDirection: TextDirection.rtl,
             child: Scaffold(
-              appBar: AppBar(
+              appBar: AcademyAppBar(
                   title: const Text('مركز قيادة الهوية والأمان'),
                   actions: [
                     IconButton(
@@ -505,7 +507,7 @@ class _FoundationAdminScreenState extends State<_FoundationAdminScreenBody> {
                                                                     labelText:
                                                                         'تذكرة الموافقة المستقلة المطلوبة لترقية المدير'))),
                                                   const SizedBox(height: 12),
-                                                  Wrap(
+                                                  HorizonFlow(
                                                       spacing: 8,
                                                       runSpacing: 8,
                                                       children: [

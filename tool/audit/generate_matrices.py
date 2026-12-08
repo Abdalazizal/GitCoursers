@@ -449,6 +449,8 @@ PHASE1_END = '8b92672'
 PHASE2_END = 'b530d75'
 PHASE3_END = '925cfad'
 PHASE4_END = '3173f70'
+PHASE5_END = '0f1b2f7'
+PHASE6_END = '891753d'
 
 
 def git(*args):
@@ -482,8 +484,12 @@ manifest = {
          'commits': commits(PHASE2_END, PHASE3_END), 'files': changes(PHASE2_END, PHASE3_END)},
         {'name': 'مراجعة الشاشات والأمر التنفيذي الثالث (V6.207 المرحلة 4)', 'from': PHASE3_END, 'to': PHASE4_END,
          'commits': commits(PHASE3_END, PHASE4_END), 'files': changes(PHASE3_END, PHASE4_END)},
-        {'name': 'التوحيد والذكاء الاصطناعي المدرَّب واختبار الضغط (V6.207 المرحلة 5)', 'from': PHASE4_END, 'to': 'HEAD',
-         'commits': commits(PHASE4_END, 'HEAD'), 'files': changes(PHASE4_END, 'HEAD')},
+        {'name': 'التوحيد والذكاء الاصطناعي المدرَّب واختبار الضغط (V6.207 المرحلة 5)', 'from': PHASE4_END, 'to': PHASE5_END,
+         'commits': commits(PHASE4_END, PHASE5_END), 'files': changes(PHASE4_END, PHASE5_END)},
+        {'name': 'استوديو المكونات (المرحلة 6)', 'from': PHASE5_END, 'to': PHASE6_END,
+         'commits': commits(PHASE5_END, PHASE6_END), 'files': changes(PHASE5_END, PHASE6_END)},
+        {'name': 'راحة العين على الهاتف وكل المنصات وتسجيل الدخول (المرحلة 7)', 'from': PHASE6_END, 'to': 'HEAD',
+         'commits': commits(PHASE6_END, 'HEAD'), 'files': changes(PHASE6_END, 'HEAD')},
     ],
 }
 for ph in manifest['phases']:
@@ -493,5 +499,7 @@ summary['phase2_files'] = manifest['phases'][1]['summary']
 summary['phase3_files'] = manifest['phases'][2]['summary']
 summary['phase4_files'] = manifest['phases'][3]['summary']
 summary['phase5_files'] = manifest['phases'][4]['summary']
+summary['phase6_files'] = manifest['phases'][5]['summary']
+summary['phase7_files'] = manifest['phases'][6]['summary']
 
 print(json.dumps(summary, ensure_ascii=False, indent=1))

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:convert';
@@ -12,6 +13,8 @@ import 'package:http/http.dart' as http;
 import '../../core/academy/academy_learning_hall_assets_cloud.dart';
 import '../../core/security/academy_firebase.dart';
 import '../library/platform/pdf_view.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Authenticated student lesson assets. Each click requests a fresh short-lived
 /// URL; bytes are stream-capped, size/sha256 verified before viewing or export.
@@ -97,7 +100,9 @@ class _AssetsState extends State<AcademyLearningHallAssetsScreen> {
         _hasMore = data['hasMore'] as bool;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر جلب الملفات: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر جلب الملفات: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -195,7 +200,8 @@ class _AssetsState extends State<AcademyLearningHallAssetsScreen> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'تعذرت العملية دون حفظ بيانات غير موثوقة: $e');
+        setState(() => _error =
+            'تعذرت العملية دون حفظ بيانات غير موثوقة: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -207,13 +213,14 @@ class _AssetsState extends State<AcademyLearningHallAssetsScreen> {
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-      appBar:
-          AppBar(title: Text('ملفات الدرس — ${widget.lessonTitle}'), actions: [
-        IconButton(
-            onPressed: _busy ? null : () => _load(refresh: true),
-            tooltip: 'إعادة التحقق من الصلاحيات والملفات',
-            icon: const Icon(Icons.refresh))
-      ]),
+      appBar: AcademyAppBar(
+          title: Text('ملفات الدرس — ${widget.lessonTitle}'),
+          actions: [
+            IconButton(
+                onPressed: _busy ? null : () => _load(refresh: true),
+                tooltip: 'إعادة التحقق من الصلاحيات والملفات',
+                icon: const Icon(Icons.refresh))
+          ]),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         const Text(
             'ملفات منشورة عبر الخادم بعد التحقق من تسجيل الطالب ومتطلبات الدرس. '

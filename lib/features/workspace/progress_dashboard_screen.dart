@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/learning/assessment_engine.dart';
@@ -6,6 +9,8 @@ import '../../core/learning/spaced_review.dart';
 import '../../core/learning/progress_dashboard.dart';
 import '../../core/storage/local_store.dart';
 import 'spaced_review_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class ProgressDashboardScreen extends StatefulWidget {
   const ProgressDashboardScreen({super.key, required this.store});
@@ -55,7 +60,7 @@ class _ProgressDashboardScreenState extends State<ProgressDashboardScreen> {
               'تم تحديث البيانات المحلية: ${history.length} تقييم و${tasks.length} مهمة')));
     } catch (e) {
       if (!mounted) return;
-      setState(() => error = 'فشل تحديث بيانات الأداء: $e');
+      setState(() => error = 'فشل تحديث بيانات الأداء: ${describeError(e)}');
     }
   }
 
@@ -104,7 +109,7 @@ class _ProgressDashboardScreenState extends State<ProgressDashboardScreen> {
         deadlinesEnabled: deadlinesEnabled);
     return Scaffold(
       appBar:
-          AppBar(title: const Text('لوحة الأداء والتنبيهات V3.18'), actions: [
+          AcademyAppBar(title: const Text('لوحة الأداء والتنبيهات'), actions: [
         IconButton(
             tooltip: 'تحديث البيانات',
             onPressed: _refreshData,
@@ -117,12 +122,12 @@ class _ProgressDashboardScreenState extends State<ProgressDashboardScreen> {
               icon: Icons.warning_amber, title: error!, isError: true),
         Text('ملخص الأداء الدراسي',
             style: Theme.of(context).textTheme.headlineSmall),
-        Wrap(spacing: 8, children: [
-          Chip(label: Text('الاختبارات: ${history.length}')),
-          Chip(
+        HorizonFlow(spacing: 8, children: [
+          HorizonInfoChip(label: Text('الاختبارات: ${history.length}')),
+          HorizonInfoChip(
               label: Text(
                   'مراجعات مستحقة: ${ProgressDashboard.dueCount(questions, states, now)}')),
-          Chip(
+          HorizonInfoChip(
               label: Text(
                   'المهام غير المنجزة: ${tasks.where((e) => e['done'] != true).length}')),
         ]),

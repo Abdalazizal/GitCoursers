@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -15,6 +16,8 @@ import '../../core/catalog/section_style.dart';
 import '../../core/catalog/section_repository.dart';
 import '../../core/catalog/catalog_edit_history.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Admin design manager for all main and child sections. Catalog IDs never change.
 /// All changes persist in the existing catalog backup collection.
@@ -73,7 +76,7 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          error = '$e';
+          error = describeError(e);
           busy = false;
         });
       }
@@ -104,8 +107,8 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذر حفظ التعديلات: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('تعذر حفظ التعديلات: ${describeError(e)}')));
       }
       await _load();
     } finally {
@@ -121,8 +124,8 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
       await _load();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذرت الاستعادة: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('تعذرت الاستعادة: ${describeError(e)}')));
       }
       await _load();
     } finally {
@@ -762,21 +765,22 @@ class _CatalogManagerScreenState extends State<CatalogManagerScreen> {
                   AcademySearchText.normalize(c['title'].toString()), q));
     }).toList();
     return Scaffold(
-        appBar:
-            AppBar(title: const Text('مركز إدارة الأقسام والتصميم'), actions: [
-          IconButton(
-              tooltip: 'تحديث الأقسام',
-              onPressed: saving || busy ? null : _load,
-              icon: const Icon(Icons.refresh_rounded)),
-          IconButton(
-              tooltip: 'تراجع عن آخر تعديل',
-              onPressed: canUndo ? () => _moveHistory(redo: false) : null,
-              icon: const Icon(Icons.undo_rounded)),
-          IconButton(
-              tooltip: 'إعادة التطبيق',
-              onPressed: canRedo ? () => _moveHistory(redo: true) : null,
-              icon: const Icon(Icons.redo_rounded)),
-        ]),
+        appBar: AcademyAppBar(
+            title: const Text('مركز إدارة الأقسام والتصميم'),
+            actions: [
+              IconButton(
+                  tooltip: 'تحديث الأقسام',
+                  onPressed: saving || busy ? null : _load,
+                  icon: const Icon(Icons.refresh_rounded)),
+              IconButton(
+                  tooltip: 'تراجع عن آخر تعديل',
+                  onPressed: canUndo ? () => _moveHistory(redo: false) : null,
+                  icon: const Icon(Icons.undo_rounded)),
+              IconButton(
+                  tooltip: 'إعادة التطبيق',
+                  onPressed: canRedo ? () => _moveHistory(redo: true) : null,
+                  icon: const Icon(Icons.redo_rounded)),
+            ]),
         body: busy
             ? const Center(child: CircularProgressIndicator())
             : error != null

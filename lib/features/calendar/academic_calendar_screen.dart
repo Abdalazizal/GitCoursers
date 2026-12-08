@@ -1,3 +1,7 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -25,6 +29,8 @@ import '../../core/calendar/calendar_attachments.dart';
 import '../library/local_files_screen.dart';
 import '../../core/notifications/local_reminders.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// A real offline timetable: UTC events, bounded recurrence, conflict check,
 /// safe rescheduling history and interoperable iCalendar export (clipboard).
@@ -161,7 +167,7 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
             : 'تم إيقاف تنبيهات التقويم الخاصة بالتطبيق.');
       }
     } catch (e) {
-      _notice('تعذر تحديث تنبيهات الهاتف: $e');
+      _notice('تعذر تحديث تنبيهات الهاتف: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _reminderBusy = false);
     }
@@ -175,7 +181,8 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
       await LocalReminders.instance
           .syncCalendarReminders(events, enabled: true);
     } catch (e) {
-      _notice('تم حفظ الموعد، لكن تعذرت مزامنة تنبيه الهاتف: $e');
+      _notice(
+          'تم حفظ الموعد، لكن تعذرت مزامنة تنبيه الهاتف: ${describeError(e)}');
     }
   }
 
@@ -219,7 +226,7 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
           ? 'تم إلغاء حفظ التقويم.'
           : 'تم حفظ ملف iCalendar.');
     } catch (e) {
-      _notice('تعذر تصدير ملف التقويم: $e');
+      _notice('تعذر تصدير ملف التقويم: ${describeError(e)}');
     }
   }
 
@@ -249,7 +256,8 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
       _lastCalendarReload = DateTime.now();
       _lastCalendarReloadCount = rows.length;
     } catch (e) {
-      readError = 'تعذّر قراءة التقويم؛ لم تُستبدل البيانات: $e';
+      readError =
+          'تعذّر قراءة التقويم؛ لم تُستبدل البيانات: ${describeError(e)}';
     }
   }
 
@@ -283,7 +291,8 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
       unawaited(_syncRemindersAfterSave());
       return true;
     } catch (e) {
-      _notice('تعذر الحفظ؛ لم تُستبدل بياناتك: $e. أعد فتح التقويم.');
+      _notice(
+          'تعذر الحفظ؛ لم تُستبدل بياناتك: ${describeError(e)}. أعد فتح التقويم.');
       return false;
     } finally {
       if (mounted) setState(() => busy = false);
@@ -437,7 +446,8 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
               initialFileId:
                   byId[selected]?['extension'] == 'pdf' ? selected : null)));
     } catch (e) {
-      _notice('تعذر قراءة مرفقات الموعد؛ لم تتغير الملفات: $e');
+      _notice(
+          'تعذر قراءة مرفقات الموعد؛ لم تتغير الملفات: ${describeError(e)}');
     }
   }
 
@@ -733,7 +743,8 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                                 } catch (e) {
                                                   if (ctx.mounted) {
                                                     update(() =>
-                                                        attachmentError = '$e');
+                                                        attachmentError =
+                                                            describeError(e));
                                                   }
                                                 }
                                               }),
@@ -896,7 +907,7 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                               Text(repeatUntil == null
                                                   ? 'بدون تاريخ انتهاء. يُعرض عدد محدود من التكرارات في كل مرة.'
                                                   : 'آخر موعد للتكرار: ${_time(repeatUntil!)}'),
-                                              Wrap(
+                                              HorizonFlow(
                                                   spacing: 8,
                                                   runSpacing: 6,
                                                   children: [
@@ -1051,7 +1062,7 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                   if (e['id'] == existing['id']) candidate else e
               ]);
       } catch (e) {
-        _notice('تعذّر تعديل الموعد: $e');
+        _notice('تعذّر تعديل الموعد: ${describeError(e)}');
       }
     } finally {
       title.dispose();
@@ -1219,44 +1230,45 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
             horizonDays: _view.reminderHorizonDays)
         : <CalendarReminder>[];
     return Scaffold(
-        appBar:
-            AppBar(title: const Text('التقويم والتخطيط الأكاديمي'), actions: [
-          IconButton(
-              tooltip: _androidReminders
-                  ? 'إيقاف تذكيرات التقويم على Android'
-                  : 'تفعيل تذكيرات التقويم على Android',
-              onPressed: _reminderBusy || readError != null
-                  ? null
-                  : _toggleAndroidReminders,
-              icon: Icon(_androidReminders
-                  ? Icons.notifications_active_rounded
-                  : Icons.notifications_none_rounded)),
-          IconButton(
-              tooltip: 'حفظ التقويم كملف ICS',
-              icon: const Icon(Icons.download_rounded),
-              onPressed: readError != null ? null : _exportIcsFile),
-          IconButton(
-              tooltip: 'تصدير iCalendar إلى الحافظة',
-              icon: const Icon(Icons.ios_share),
-              onPressed: readError != null
-                  ? null
-                  : () async {
-                      await Clipboard.setData(
-                          ClipboardData(text: AcademicCalendar.toIcs(events)));
-                      _notice(
-                          'تم نسخ ملف iCalendar النصي؛ الصقه في ملف بامتداد .ics. لم يُرسل إلى أي خدمة.');
-                    }),
-          IconButton(
-              tooltip: 'تحديث التقويم من التخزين',
-              onPressed: _reload,
-              icon: const Icon(Icons.refresh))
-        ]),
-        floatingActionButton: busy || readError != null
+        appBar: AcademyAppBar(
+            title: const Text('التقويم والتخطيط الأكاديمي'),
+            actions: [
+              IconButton(
+                  tooltip: _androidReminders
+                      ? 'إيقاف تذكيرات التقويم على Android'
+                      : 'تفعيل تذكيرات التقويم على Android',
+                  onPressed: _reminderBusy || readError != null
+                      ? null
+                      : _toggleAndroidReminders,
+                  icon: Icon(_androidReminders
+                      ? Icons.notifications_active_rounded
+                      : Icons.notifications_none_rounded)),
+              IconButton(
+                  tooltip: 'حفظ التقويم كملف ICS',
+                  icon: const Icon(Icons.download_rounded),
+                  onPressed: readError != null ? null : _exportIcsFile),
+              IconButton(
+                  tooltip: 'تصدير iCalendar إلى الحافظة',
+                  icon: const Icon(Icons.ios_share),
+                  onPressed: readError != null
+                      ? null
+                      : () async {
+                          await Clipboard.setData(ClipboardData(
+                              text: AcademicCalendar.toIcs(events)));
+                          _notice(
+                              'تم نسخ ملف iCalendar النصي؛ الصقه في ملف بامتداد .ics. لم يُرسل إلى أي خدمة.');
+                        }),
+              IconButton(
+                  tooltip: 'تحديث التقويم من التخزين',
+                  onPressed: _reload,
+                  icon: const Icon(Icons.refresh))
+            ]),
+        floatingActionButton: autoHideFab(busy || readError != null
             ? null
             : FloatingActionButton.extended(
                 onPressed: () => _edit(),
                 icon: const Icon(Icons.add),
-                label: const Text('موعد جديد')),
+                label: const Text('موعد جديد'))),
         body: readError != null
             ? Center(
                 child: Padding(
@@ -1689,7 +1701,7 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                     ? 'لا توجد مواعيد مسجلة حتى الآن'
                                     : 'لا توجد مواعيد مطابقة للفترة والفلاتر الحالية'),
                                 const SizedBox(height: 12),
-                                Wrap(
+                                HorizonFlow(
                                     spacing: 8,
                                     runSpacing: 8,
                                     alignment: WrapAlignment.center,
@@ -1854,11 +1866,11 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                                     const EdgeInsetsDirectional
                                                         .only(
                                                         start: 14, bottom: 6),
-                                                child: Wrap(
+                                                child: HorizonFlow(
                                                     spacing: 6,
                                                     runSpacing: 4,
                                                     children: [
-                                                      Chip(
+                                                      HorizonInfoChip(
                                                           avatar: const Icon(
                                                               Icons
                                                                   .flag_outlined,
@@ -1871,7 +1883,7 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                                       if ((event['meetingMode'] ??
                                                               'none') !=
                                                           'none')
-                                                        Chip(
+                                                        HorizonInfoChip(
                                                             avatar: const Icon(
                                                                 Icons
                                                                     .groups_outlined,

@@ -1,3 +1,5 @@
+import '../../../app/widgets/horizon_info_chip.dart';
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/material.dart';
 import '../../../core/knowledge/editor/document_table.dart';
@@ -70,7 +72,7 @@ class _AnalysisState extends State<DocumentTableAnalysisDialog> {
                               child: Text('${c + 1} — ${t.rows.first[c]}'))
                       ],
                       onChanged: (v) => setState(() => column = v ?? 0)),
-                  Wrap(
+                  HorizonFlow(
                       spacing: KnowledgeEditorDesign.space(context, 8),
                       runSpacing: 6,
                       children: [
@@ -85,7 +87,7 @@ class _AnalysisState extends State<DocumentTableAnalysisDialog> {
                           ('الأدنى', number(a.min)),
                           ('الأعلى', number(a.max))
                         ])
-                          Chip(label: Text('${item.$1}: ${item.$2}'))
+                          HorizonInfoChip(label: Text('${item.$1}: ${item.$2}'))
                       ]),
                   const Text(
                       'المؤشرات على القيم الرقمية الصالحة فقط؛ لا تُفسر الصيغ.'),

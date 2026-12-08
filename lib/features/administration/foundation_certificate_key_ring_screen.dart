@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
 import 'dart:async';
@@ -145,7 +146,8 @@ class _KeyRingState extends State<_FoundationCertificateKeyRingScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: FoundationReportDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('إدارة مفاتيح توقيع الإفادات')),
+          appBar:
+              AcademyAppBar(title: const Text('إدارة مفاتيح توقيع الإفادات')),
           body: !_same
               ? const Center(child: Text('تغير الحساب.'))
               : ListView(padding: const EdgeInsets.all(16), children: [

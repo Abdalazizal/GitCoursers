@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/home/home_progress_coordinator.dart';
 import 'dart:convert';
@@ -18,6 +20,8 @@ import '../../core/learning/lesson_progress.dart';
 import '../../core/assessments/objective_quiz.dart';
 import '../../core/academy/curriculum_skill_evidence.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class LessonReadingScreen extends StatefulWidget {
   const LessonReadingScreen(
@@ -109,7 +113,7 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
       readingsChanged = false;
       error = null;
     } catch (e) {
-      error = 'تعذر فتح الدرس دون تغيير بياناتك: $e';
+      error = 'تعذر فتح الدرس دون تغيير بياناتك: ${describeError(e)}';
     }
   }
 
@@ -154,7 +158,7 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
           ? 'حُفظ موضع التوقف'
           : 'حُفظت الملاحظة مع اقتباس المصدر ونسخته');
     } catch (e) {
-      notice('لم يحفظ التغيير: $e');
+      notice('لم يحفظ التغيير: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -205,7 +209,7 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
               : 'حُفظ تعديل الملاحظة');
     } catch (e) {
       if (mounted && text != null) setState(() => pendingNote = text);
-      notice('لم يُحفظ تعديل الملاحظة؛ أعد تحميل المصدر: $e');
+      notice('لم يُحفظ تعديل الملاحظة؛ أعد تحميل المصدر: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -302,7 +306,7 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
           });
       notice('سُجل إكمال الدراسة في سجل التقدم');
     } catch (e) {
-      notice('لم يعتمد الإكمال: $e');
+      notice('لم يعتمد الإكمال: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -354,7 +358,7 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
             builder: (_) => KnowledgeStudioScreen(store: widget.store)));
       }
     } catch (e) {
-      notice('لم يُنشأ الملخص ولم تُعدّل بيانات المصدر: $e');
+      notice('لم يُنشأ الملخص ولم تُعدّل بيانات المصدر: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -406,7 +410,7 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
             return HorizonNotice(
                 icon: Icons.error_outline,
                 title: 'تعذر عرض الملخصات المربوطة',
-                body: 'لم يتم تغيير أي سجل: $e',
+                body: 'لم يتم تغيير أي سجل: ${describeError(e)}',
                 isError: true);
           }
         },
@@ -426,7 +430,7 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
             'reading': record
           })));
     } catch (e) {
-      notice('تعذر التصدير: $e');
+      notice('تعذر التصدير: ${describeError(e)}');
     }
   }
 
@@ -445,16 +449,18 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
                     padding: const EdgeInsets.all(12),
                     child: SelectableText(
                         'ملاحظة لم تُحفظ بعد — احتفظ بنسخة منها قبل مغادرة الشاشة:\n$pendingNote'))),
-        appBar: AppBar(title: Text(lesson?['title'] ?? 'قارئ الدرس'), actions: [
-          IconButton(
-              tooltip: 'تحديث المصدر',
-              onPressed: busy ? null : () => setState(_load),
-              icon: const Icon(Icons.refresh)),
-          IconButton(
-              tooltip: 'تصدير الملاحظات',
-              onPressed: disabled ? null : _export,
-              icon: const Icon(Icons.download))
-        ]),
+        appBar: AcademyAppBar(
+            title: Text(lesson?['title'] ?? 'قارئ الدرس'),
+            actions: [
+              IconButton(
+                  tooltip: 'تحديث المصدر',
+                  onPressed: busy ? null : () => setState(_load),
+                  icon: const Icon(Icons.refresh)),
+              IconButton(
+                  tooltip: 'تصدير الملاحظات',
+                  onPressed: disabled ? null : _export,
+                  icon: const Icon(Icons.download))
+            ]),
         body: error != null
             ? Center(child: SelectableText(error!))
             : changed || readingsChanged
@@ -645,7 +651,7 @@ class _LessonReadingScreenState extends State<LessonReadingScreen> {
                               Padding(
                                   padding: const EdgeInsets.all(16),
                                   child: SelectableText(n['quote'] as String)),
-                              Wrap(spacing: 8, children: [
+                              HorizonFlow(spacing: 8, children: [
                                 TextButton.icon(
                                     onPressed: disabled || showArchivedNotes
                                         ? null

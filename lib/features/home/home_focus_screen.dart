@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +17,8 @@ import '../../core/learning/study_plan.dart';
 import '../../core/learning/study_planner.dart';
 import '../../core/home/home_plan_coordinator.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// The time counter runs in foreground only; lifecycle interruptions pause it.
 class HomeFocusScreen extends StatefulWidget {
@@ -119,7 +124,7 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
           .writeRecords(HomeFocus.activeKey, next == null ? [] : [next]);
       if (mounted) setState(() => active = next);
     } catch (e) {
-      _toast('تعذر حفظ حالة المؤقت: $e');
+      _toast('تعذر حفظ حالة المؤقت: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
       if (pauseRequested && active?['startedAt'] != null) {
@@ -381,7 +386,7 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
       active = null;
       if (mounted) setState(() {});
     } catch (e) {
-      _toast('تعذر إنهاء الجلسة: $e');
+      _toast('تعذر إنهاء الجلسة: ${describeError(e)}');
       return;
     } finally {
       finishing = false;
@@ -453,7 +458,7 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
         active == null ? 0 : HomeFocus.elapsed(active!, DateTime.now());
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-        appBar: AppBar(title: const Text('استوديو التركيز الدراسي')),
+        appBar: AcademyAppBar(title: const Text('استوديو التركيز الدراسي')),
         body: HorizonListView
             .children(padding: const EdgeInsets.all(18), children: [
           if (widget.selectedSessionId != null)
@@ -568,7 +573,7 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
                           ? 'متوقفة مؤقتاً'
                           : 'يتم قياس وقت الدراسة الآن'),
                   const SizedBox(height: 16),
-                  Wrap(
+                  HorizonFlow(
                       spacing: 9,
                       runSpacing: 9,
                       alignment: WrapAlignment.center,
@@ -602,16 +607,16 @@ class _HomeFocusScreenState extends State<HomeFocusScreen>
                 ])
               ])),
           const SizedBox(height: 16),
-          Wrap(spacing: 9, runSpacing: 9, children: [
-            Chip(
+          HorizonFlow(spacing: 9, runSpacing: 9, children: [
+            HorizonInfoChip(
                 avatar: const Icon(Icons.today, size: 18),
                 label: Text(
                     'الوقت المسجل اليوم: ${(stats['todaySeconds']! / 60).toStringAsFixed(1)} دقيقة')),
-            Chip(
+            HorizonInfoChip(
                 avatar: const Icon(Icons.date_range, size: 18),
                 label: Text(
                     'هذا الأسبوع: ${(stats['weekSeconds']! / 60).toStringAsFixed(1)} دقيقة')),
-            Chip(
+            HorizonInfoChip(
                 avatar: const Icon(Icons.check, size: 18),
                 label: Text('${history.length} جلسة محفوظة')),
           ]),

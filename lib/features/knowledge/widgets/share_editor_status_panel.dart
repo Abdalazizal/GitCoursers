@@ -1,3 +1,5 @@
+import '../../../app/widgets/horizon_info_chip.dart';
+import '../../../app/widgets/horizon_flow.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 
@@ -45,11 +47,13 @@ class ShareEditorStatusPanel extends StatelessWidget {
                             : scheme.onSecondaryContainer)))
           ]),
           const SizedBox(height: 8),
-          Wrap(spacing: 8, runSpacing: 4, children: [
-            Chip(label: Text(dirty ? 'مسودة محلية' : 'النص مطابق للأساس')),
-            if (checkpointActive) const Chip(label: Text('حفظ خاص مفعّل')),
-            if (uncertain) const Chip(label: Text('طلب غير مؤكد')),
-            if (conflict) const Chip(label: Text('مراجعة تعارض'))
+          HorizonFlow(spacing: 8, runSpacing: 4, children: [
+            HorizonInfoChip(
+                label: Text(dirty ? 'مسودة محلية' : 'النص مطابق للأساس')),
+            if (checkpointActive)
+              const HorizonInfoChip(label: Text('حفظ خاص مفعّل')),
+            if (uncertain) const HorizonInfoChip(label: Text('طلب غير مؤكد')),
+            if (conflict) const HorizonInfoChip(label: Text('مراجعة تعارض'))
           ]),
           Text(message,
               style: TextStyle(

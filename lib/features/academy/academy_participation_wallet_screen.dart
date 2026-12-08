@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -181,13 +182,14 @@ class _WalletState extends State<_AcademyParticipationWalletScreenBody> {
     return Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar:
-                AppBar(title: const Text('محفظة إنجازاتي التدريبية'), actions: [
-              IconButton(
-                  onPressed: _busy || !_same ? null : () => _load(true),
-                  icon: const Icon(Icons.refresh),
-                  tooltip: 'تحديث')
-            ]),
+            appBar: AcademyAppBar(
+                title: const Text('محفظة إنجازاتي التدريبية'),
+                actions: [
+                  IconButton(
+                      onPressed: _busy || !_same ? null : () => _load(true),
+                      icon: const Icon(Icons.refresh),
+                      tooltip: 'تحديث')
+                ]),
             body: ListView(padding: const EdgeInsets.all(16), children: [
               const Text(
                   'رصيد خاص عبر دورات المؤسسة، يشمل المشاركات الجديدة والمشاركات القديمة التي جرى ترحيلها بعد التحقق من أدلتها عبر شاشة تقدم الدورة ولا يمثل درجة أو شهادة رسمية.'),

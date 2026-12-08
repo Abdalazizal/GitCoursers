@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
@@ -32,7 +33,7 @@ class AcademyCompletionCertificateScreen extends StatelessWidget {
   /// building a state that calls Firebase (V6.207 screen review).
   @override
   Widget build(BuildContext context) => CloudRequired(
-      title: 'هذه الشاشة',
+      title: rootAdmin ? 'سجل إفادات الإكمال' : 'إفادات إكمال الدورات',
       builder: (_) => _AcademyCompletionCertificateScreenBody(
           institutionId: institutionId,
           courseId: courseId,
@@ -616,7 +617,7 @@ class _CertificateState extends State<_AcademyCompletionCertificateScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(
+          appBar: AcademyAppBar(
               title: Text(widget.rootAdmin
                   ? 'سجل إفادات الإكمال'
                   : 'إفادات إكمال الدورات')),

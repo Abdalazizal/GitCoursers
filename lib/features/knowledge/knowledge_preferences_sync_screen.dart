@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
@@ -338,7 +340,7 @@ class _SyncState extends State<_KnowledgePreferencesSyncScreenBody>
   Widget build(BuildContext context) => Theme(
       data: FoundationReportDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('مركز مزامنة القوالب')),
+          appBar: AcademyAppBar(title: const Text('مركز مزامنة القوالب')),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             Card(
                 child: Padding(
@@ -465,7 +467,7 @@ class _SyncState extends State<_KnowledgePreferencesSyncScreenBody>
                                                 row['id'])['markdown']
                                             .toString())),
                                   ]),
-                            Wrap(spacing: 8, runSpacing: 8, children: [
+                            HorizonFlow(spacing: 8, runSpacing: 8, children: [
                               FilledButton.icon(
                                   onPressed:
                                       !same || busy ? null : applyResolution,

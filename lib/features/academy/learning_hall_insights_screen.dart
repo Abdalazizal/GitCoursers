@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -7,6 +8,8 @@ import 'package:flutter/services.dart';
 import '../../core/academy/learning_hall_report_csv.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Institutional operational counts only: never verified attendance or grades.
 class LearningHallInsightsScreen extends StatefulWidget {
@@ -90,7 +93,7 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
       }
       if (mounted) setState(() => _cohortReport = result);
     } catch (e) {
-      if (mounted) setState(() => _cohortError = '$e');
+      if (mounted) setState(() => _cohortError = describeError(e));
     } finally {
       if (mounted) setState(() => _cohortBusy = false);
     }
@@ -108,8 +111,8 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذر تصدير التقرير: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('تعذر تصدير التقرير: ${describeError(e)}')));
       }
     }
   }
@@ -153,7 +156,7 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
       }
       if (mounted) setState(() => _data = data);
     } catch (error) {
-      if (mounted) setState(() => _error = '$error');
+      if (mounted) setState(() => _error = describeError(error));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -169,12 +172,14 @@ class _InsightsState extends State<LearningHallInsightsScreen> {
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar: AppBar(title: const Text('تحليلات قاعة التعلم'), actions: [
-              IconButton(
-                  tooltip: 'تحديث',
-                  onPressed: _busy ? null : _refresh,
-                  icon: const Icon(Icons.refresh)),
-            ]),
+            appBar: AcademyAppBar(
+                title: const Text('تحليلات قاعة التعلم'),
+                actions: [
+                  IconButton(
+                      tooltip: 'تحديث',
+                      onPressed: _busy ? null : _refresh,
+                      icon: const Icon(Icons.refresh)),
+                ]),
             body: ListView(padding: const EdgeInsets.all(16), children: [
               const Text(
                   'إحصاءات تشغيلية للمناقشات والجلسات. لا تمثل حضورًا معتمدًا أو درجات أو إكمالًا.'),

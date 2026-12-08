@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -5,6 +6,8 @@ import 'widgets/academy_snow_scope.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_official_results_cloud.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Source-signed import amendments, isolated from internally-authored results.
 /// Ed25519 signature and independent approval are verified by Cloud Functions.
@@ -79,7 +82,7 @@ class _AcademyImportedCorrectionsScreenState
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -100,8 +103,8 @@ class _AcademyImportedCorrectionsScreenState
       return true;
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('رفض الخادم العملية: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('رفض الخادم العملية: ${describeError(e)}')));
       }
       return false;
     } finally {
@@ -140,7 +143,8 @@ class _AcademyImportedCorrectionsScreenState
         throw const FormatException('يلزم statement وsignature');
       }
     } catch (e) {
-      setState(() => _error = 'بيان JSON الموقّع غير صالح: $e');
+      setState(
+          () => _error = 'بيان JSON الموقّع غير صالح: ${describeError(e)}');
       return;
     }
     final ok = await _execute(() async {
@@ -225,7 +229,7 @@ class _AcademyImportedCorrectionsScreenState
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('تصحيحات أدلة التقييم المستوردة'),
             actions: [
               IconButton(

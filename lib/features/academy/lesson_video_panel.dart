@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -21,6 +22,8 @@ import 'package:video_player/video_player.dart';
 
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/academy/media_viewing_history.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Plays a validated HTTPS lesson video. Network playback progress remains
 /// intentionally untracked: a stream has no durable local file identity.
@@ -348,7 +351,8 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
           url: widget.url,
           sourceVersion: widget.sourceVersion);
     } catch (e) {
-      _observationsWarning = 'تعذر تسجيل مشاهدة محلية لهذا الرابط: $e';
+      _observationsWarning =
+          'تعذر تسجيل مشاهدة محلية لهذا الرابط: ${describeError(e)}';
     }
     _start();
     unawaited(_checkOffline());
@@ -456,7 +460,7 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
           });
         } catch (e) {
           _observationsWarning =
-              'تعذر استعادة سجل المشاهدة؛ لن يُستبدل السجل التالف: $e';
+              'تعذر استعادة سجل المشاهدة؛ لن يُستبدل السجل التالف: ${describeError(e)}';
         }
       }
     } catch (_) {
@@ -556,7 +560,7 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
       _pendingMs = 0;
       _lastSavedPosition = position;
     } catch (e) {
-      _observationsWarning = 'لم يحفظ سجل المشاهدة المحلي: $e';
+      _observationsWarning = 'لم يحفظ سجل المشاهدة المحلي: ${describeError(e)}';
     } finally {
       _saving = false;
       if (_flushRequested) {
@@ -669,8 +673,8 @@ class _LessonVideoPanelState extends State<LessonVideoPanel>
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('لم تُحفظ العلامة: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('لم تُحفظ العلامة: ${describeError(e)}')));
       }
     }
   }
@@ -937,7 +941,7 @@ class _FullScreenLessonPlayer extends StatelessWidget {
         : 16 / 9;
     return Scaffold(
       backgroundColor: const Color(0xFF07191F),
-      appBar: AppBar(
+      appBar: AcademyAppBar(
           title: const Text('مشاهدة الدرس'),
           backgroundColor: const Color(0xFF07191F),
           foregroundColor: Colors.white),

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../../app/appearance.dart';
@@ -10,6 +11,8 @@ import '../home/widgets/dashboard_settings_studio.dart';
 import '../notifications/notification_center.dart';
 import '../security/app_lock_screen.dart';
 import 'app_info_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// «الملف الشخصي ← التفضيلات»: every preference the app actually stores,
 /// in one place. Each row opens the screen that owns that preference.
@@ -37,8 +40,8 @@ class PreferencesHubScreen extends StatelessWidget {
       messenger.showSnackBar(const SnackBar(
           content: Text('حُفظت إعدادات الدراسة وتظهر في لوحة الطالب')));
     } catch (e) {
-      messenger.showSnackBar(
-          SnackBar(content: Text('تعذر حفظ إعدادات الدراسة: $e')));
+      messenger.showSnackBar(SnackBar(
+          content: Text('تعذر حفظ إعدادات الدراسة: ${describeError(e)}')));
     }
   }
 
@@ -57,7 +60,7 @@ class PreferencesHubScreen extends StatelessWidget {
             onTap: onTap);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('التفضيلات')),
+      appBar: AcademyAppBar(title: const Text('التفضيلات')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         row(
             Icons.schedule_outlined,

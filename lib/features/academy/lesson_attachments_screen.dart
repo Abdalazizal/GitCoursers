@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -9,6 +11,8 @@ import '../../core/academy/lesson_attachments.dart';
 import '../../core/academy/lesson_reading.dart';
 import '../../core/storage/local_store.dart';
 import '../library/platform/pdf_view.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Bounded, offline-only lesson attachments with safe archival and export.
 class LessonAttachmentsScreen extends StatefulWidget {
@@ -54,7 +58,7 @@ class _LessonAttachmentsScreenState extends State<LessonAttachmentsScreen> {
       rawNodes = widget.store.read(AcademyCurriculum.nodesKey);
       error = null;
     } catch (e) {
-      error = 'تعذر قراءة المرفقات بأمان: $e';
+      error = 'تعذر قراءة المرفقات بأمان: ${describeError(e)}';
     }
   }
 
@@ -83,7 +87,7 @@ class _LessonAttachmentsScreenState extends State<LessonAttachmentsScreen> {
       if (mounted) setState(_load);
       _notice('حُفظ التغيير على الجهاز');
     } catch (e) {
-      _notice('لم تُعدّل المرفقات؛ أعد التحميل: $e');
+      _notice('لم تُعدّل المرفقات؛ أعد التحميل: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -110,7 +114,7 @@ class _LessonAttachmentsScreenState extends State<LessonAttachmentsScreen> {
           data: chosen.bytes!);
       await _commit([...records, next]);
     } catch (e) {
-      _notice('تعذر إضافة المرفق: $e');
+      _notice('تعذر إضافة المرفق: ${describeError(e)}');
     }
   }
 
@@ -125,7 +129,7 @@ class _LessonAttachmentsScreenState extends State<LessonAttachmentsScreen> {
           bytes: bytes);
       if (path != null) _notice('تم تصدير المرفق إلى الموقع الذي اخترته');
     } catch (e) {
-      _notice('تعذر تصدير الملف: $e');
+      _notice('تعذر تصدير الملف: ${describeError(e)}');
     }
   }
 
@@ -162,7 +166,7 @@ class _LessonAttachmentsScreenState extends State<LessonAttachmentsScreen> {
                 ],
               ));
     } catch (e) {
-      _notice('لم تُفتح المعاينة: $e');
+      _notice('لم تُفتح المعاينة: ${describeError(e)}');
     }
   }
 
@@ -209,18 +213,18 @@ class _LessonAttachmentsScreenState extends State<LessonAttachmentsScreen> {
     final used =
         records.fold<int>(0, (sum, row) => sum + (row['bytes'] as int));
     return Scaffold(
-      appBar: AppBar(title: const Text('مرفقات الدرس'), actions: [
+      appBar: AcademyAppBar(title: const Text('مرفقات الدرس'), actions: [
         IconButton(
             tooltip: 'إعادة تحميل المرفقات',
             onPressed: busy ? null : () => setState(_load),
             icon: const Icon(Icons.refresh_outlined)),
       ]),
-      floatingActionButton: error != null || !widget.canManage
+      floatingActionButton: autoHideFab(error != null || !widget.canManage
           ? null
           : FloatingActionButton.extended(
               onPressed: busy ? null : _add,
               icon: const Icon(Icons.add),
-              label: const Text('إرفاق ملف')),
+              label: const Text('إرفاق ملف'))),
       body: SafeArea(
           child: error != null
               ? Center(

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/content/book_layout.dart';
@@ -5,6 +6,8 @@ import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/content/published_book_content.dart';
 import '../../core/home/home_resume.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Chapter-based reading for *published local text books*. This is distinct
 /// from external PDF files, which are not stored in this workspace.
@@ -76,8 +79,8 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
           expectedRaw: {HomeResume.key: beforeRaw});
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذر حفظ موضع القراءة: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('تعذر حفظ موضع القراءة: ${describeError(e)}')));
       }
     } finally {
       if (mounted) setState(() => saving = false);
@@ -95,7 +98,7 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: Text(name), actions: [
+      appBar: AcademyAppBar(title: Text(name), actions: [
         IconButton(
             tooltip: 'حفظ موضع القراءة',
             onPressed: error != null || saving ? null : () => _bookmark(index),

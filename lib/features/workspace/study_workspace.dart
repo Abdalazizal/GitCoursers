@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -64,6 +66,8 @@ import '../learning/content_links_screen.dart';
 import '../../core/learning/content_links.dart';
 import '../../core/learning/learning_graph.dart';
 import '../../core/learning/lesson_progress.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Local-first knowledge studio. All records are stored on the current device.
 /// Action to run as soon as the workspace opens (used by the Settings menu
@@ -189,8 +193,8 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
       if (mounted) setState(() {});
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('تعذّر حفظ البيانات: $error')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('تعذّر حفظ البيانات: ${describeError(error)}')));
       }
     }
   }
@@ -341,7 +345,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
     } on FormatException catch (error) {
       _notify(error.message);
     } catch (error) {
-      _notify('تعذر استيراد الملف: $error');
+      _notify('تعذر استيراد الملف: ${describeError(error)}');
     }
   }
 
@@ -769,7 +773,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
       if (watchIssues.isNotEmpty) throw FormatException(watchIssues.first);
     } catch (e) {
       _notify(
-          'أُوقف النسخ: مرفقات الدروس غير قابلة للتحقق. البيانات الحالية محفوظة: $e');
+          'أُوقف النسخ: مرفقات الدروس غير قابلة للتحقق. البيانات الحالية محفوظة: ${describeError(e)}');
       return;
     }
     Map<String, List<Map<String, dynamic>>> sectionRecords;
@@ -777,7 +781,8 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
       sectionRecords =
           await CatalogWorkspaceCollections.localData(widget.store);
     } catch (e) {
-      _notify('تعذر نسخ أحد الأقسام التعليمية؛ لم تُنشأ نسخة ناقصة: $e');
+      _notify(
+          'تعذر نسخ أحد الأقسام التعليمية؛ لم تُنشأ نسخة ناقصة: ${describeError(e)}');
       return;
     }
     if (!mounted || widget.store.activeAccount != account) return;
@@ -1225,7 +1230,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
         data['stage3_tasks']!.where((e) => e['done'] == true).length;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('مركز العلوم والأعمال التطبيقية'),
             actions: [
               IconButton(
@@ -1258,8 +1263,8 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                             'import',
                             'استيراد نسخة JSON أو مشفرة',
                             Icons.file_upload_outlined),
-                        AcademyPremiumMenu.action<String>('cloud',
-                            'النسخ السحابي V3.31', Icons.cloud_outlined),
+                        AcademyPremiumMenu.action<String>(
+                            'cloud', 'النسخ السحابي', Icons.cloud_outlined),
                       ]),
             ]),
         body: Row(children: [
@@ -1324,7 +1329,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                 const Text('تظهر أول 80 نتيجة؛ ضيّق عبارة البحث'),
               const Divider(),
             ],
-            Wrap(spacing: 12, runSpacing: 12, children: [
+            HorizonFlow(spacing: 12, runSpacing: 12, children: [
               _stat('إجمالي العناصر', '$total', Icons.dashboard),
               _stat(
                   'المهام المكتملة',
@@ -1338,7 +1343,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
               _stat('مهام غير مكتملة', '$pendingTasks', Icons.pending_actions),
             ]),
             const SizedBox(height: 12),
-            Wrap(spacing: 10, runSpacing: 8, children: [
+            HorizonFlow(spacing: 10, runSpacing: 8, children: [
               FilledButton.tonalIcon(
                   onPressed: _openDueReview,
                   icon: const Icon(Icons.auto_stories),
@@ -1354,7 +1359,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                           builder: (_) =>
                               AssessmentInsightsScreen(store: widget.store))),
                   icon: const Icon(Icons.bar_chart),
-                  label: const Text('تحليل التقييمات حسب المادة V3.41')),
+                  label: const Text('تحليل التقييمات حسب المادة')),
               FilledButton.tonalIcon(
                   onPressed: () => Navigator.push(
                       context,
@@ -1362,7 +1367,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                           builder: (_) =>
                               AssessmentScreen(store: widget.store))),
                   icon: const Icon(Icons.insights),
-                  label: const Text('التقييم وخطة المراجعة V3.16')),
+                  label: const Text('التقييم وخطة المراجعة')),
               FilledButton.tonalIcon(
                   onPressed: () => Navigator.push(
                       context,
@@ -1370,7 +1375,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                           builder: (_) =>
                               SpacedReviewScreen(store: widget.store))),
                   icon: const Icon(Icons.event_repeat),
-                  label: const Text('المراجعة المتباعدة V3.17')),
+                  label: const Text('المراجعة المتباعدة')),
               FilledButton.tonalIcon(
                   onPressed: () => Navigator.push(
                       context,
@@ -1378,7 +1383,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                           builder: (_) =>
                               UnifiedProgressScreen(store: widget.store))),
                   icon: const Icon(Icons.insights),
-                  label: const Text('لوحة الإنجاز الشاملة V3.27')),
+                  label: const Text('لوحة الإنجاز الشاملة')),
               FilledButton.tonalIcon(
                   onPressed: () => Navigator.push(
                       context,
@@ -1386,7 +1391,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                           builder: (_) =>
                               ProgressDashboardScreen(store: widget.store))),
                   icon: const Icon(Icons.monitor_heart_outlined),
-                  label: const Text('لوحة الأداء والتنبيهات V3.18')),
+                  label: const Text('لوحة الأداء والتنبيهات')),
               FilledButton.tonalIcon(
                   onPressed: () => Navigator.push(
                       context,
@@ -1394,7 +1399,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                           builder: (_) =>
                               StudyPlannerScreen(store: widget.store))),
                   icon: const Icon(Icons.event_note_outlined),
-                  label: const Text('الجدول والتذكيرات V3.19')),
+                  label: const Text('الجدول والتذكيرات')),
               FilledButton.icon(
                   onPressed: _createStructuredLesson,
                   icon: const Icon(Icons.auto_stories),
@@ -1434,14 +1439,14 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                     }
                   },
                   icon: const Icon(Icons.auto_stories),
-                  label: const Text('استوديو نشر الكتب V3.10')),
+                  label: const Text('استوديو نشر الكتب')),
               FilledButton.tonalIcon(
                   onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute<void>(
                           builder: (_) => MediaStudio(store: widget.store))),
                   icon: const Icon(Icons.video_library_outlined),
-                  label: const Text('مختبر المحاضرات V3.11')),
+                  label: const Text('مختبر المحاضرات')),
               OutlinedButton.icon(
                   onPressed: () => setState(() {
                         selected = _collections

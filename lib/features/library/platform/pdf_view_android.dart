@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../../app/widgets/discard_changes_guard.dart';
 import '../../../app/text_limits.dart';
 import 'dart:io';
@@ -5,6 +6,7 @@ import 'dart:io';
 import '../../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:printing/printing.dart';
 
 /// Local, on-device PDF rendering using Android PdfRenderer. The source bytes
 /// are never uploaded. The platform channel owns one temporary cache file per
@@ -17,9 +19,114 @@ Widget pdfView(Uint8List bytes,
             bytes: bytes,
             initialPage: initialPage,
             onPageChanged: onPageChanged)
-        : const Center(
-            child: Text(
-                'معاينة PDF الأصلية مدعومة على Android والويب. احفظ الملف لفتحه في تطبيق خارجي.'));
+        : RasterPdfView(
+            bytes: bytes,
+            initialPage: initialPage,
+            onPageChanged: onPageChanged);
+
+/// On-device PDF reading for Windows, macOS, iOS and Linux (V6.207 phase 7):
+/// the pages are drawn to images on the device by the `printing` package
+/// (PDFium) and shown one under another. Nothing is uploaded. Before this,
+/// these platforms could only save the file to open it elsewhere.
+class RasterPdfView extends StatefulWidget {
+  const RasterPdfView(
+      {super.key,
+      required this.bytes,
+      this.initialPage = 0,
+      this.onPageChanged});
+  final Uint8List bytes;
+  final int initialPage;
+  final void Function(int pageIndex, int pageCount)? onPageChanged;
+
+  @override
+  State<RasterPdfView> createState() => _RasterPdfViewState();
+}
+
+class _RasterPdfViewState extends State<RasterPdfView> {
+  final pages = <Uint8List>[];
+  final keys = <GlobalKey>[];
+  StreamSubscription<PdfRaster>? _raster;
+  bool done = false;
+  String? error;
+
+  @override
+  void initState() {
+    super.initState();
+    _raster = Printing.raster(widget.bytes, dpi: 120).asyncMap((page) async {
+      final png = await page.toPng();
+      if (mounted) {
+        setState(() {
+          pages.add(png);
+          keys.add(GlobalKey());
+        });
+      }
+      return page;
+    }).listen((_) {}, onError: (Object _) {
+      if (mounted) {
+        setState(() =>
+            error = 'تعذر عرض هذا الملف على الجهاز. احفظه لفتحه في تطبيق آخر.');
+      }
+    }, onDone: () {
+      if (!mounted) return;
+      setState(() => done = true);
+      if (pages.isEmpty) return;
+      final start = widget.initialPage.clamp(0, pages.length - 1);
+      widget.onPageChanged?.call(start, pages.length);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final target = keys[start].currentContext;
+        if (start > 0 && target != null && target.mounted) {
+          Scrollable.ensureVisible(target);
+        }
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _raster?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (error != null) {
+      return Center(
+          child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(error!, textAlign: TextAlign.center)));
+    }
+    if (pages.isEmpty) {
+      return Center(
+          child: done
+              ? const Text('لا توجد صفحات في هذا الملف.')
+              : const CircularProgressIndicator());
+    }
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(12),
+        child: Column(children: [
+          for (var i = 0; i < pages.length; i++)
+            Padding(
+              key: keys[i],
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Column(children: [
+                Material(
+                    elevation: 1,
+                    child: Image.memory(pages[i],
+                        fit: BoxFit.contain,
+                        semanticLabel: 'صفحة ${i + 1} من ${pages.length}')),
+                const SizedBox(height: 4),
+                Text('${i + 1} / ${pages.length}',
+                    style: Theme.of(context).textTheme.labelSmall),
+              ]),
+            ),
+          if (!done) const LinearProgressIndicator(),
+        ]),
+      ),
+    );
+  }
+}
 
 class NativeAndroidPdfView extends StatefulWidget {
   const NativeAndroidPdfView(

@@ -1,3 +1,5 @@
+import '../../../app/widgets/horizon_flow.dart';
+import '../../../app/widgets/horizon_info_chip.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import '../../../app/text_limits.dart';
@@ -74,7 +76,7 @@ class _StudentDashboardTaskQueueState extends State<StudentDashboardTaskQueue> {
                     icon: const Icon(Icons.open_in_new_rounded)),
               ]),
               const SizedBox(height: 8),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 _stat(context, 'متأخرة', counts['overdue']!,
                     Icons.warning_amber_rounded),
                 _stat(context, 'اليوم', counts['today']!, Icons.today_rounded),
@@ -249,7 +251,7 @@ class _StudentDashboardTaskQueueState extends State<StudentDashboardTaskQueue> {
                         icon: const Icon(Icons.expand_more),
                         label: const Text('عرض المزيد'))),
               const SizedBox(height: 12),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 FilledButton.icon(
                     onPressed: widget.onNewTask,
                     icon: const Icon(Icons.add),
@@ -269,7 +271,8 @@ class _StudentDashboardTaskQueueState extends State<StudentDashboardTaskQueue> {
   }
 
   Widget _stat(BuildContext context, String label, int count, IconData icon) =>
-      Chip(avatar: Icon(icon, size: 17), label: Text('$label: $count'));
+      HorizonInfoChip(
+          avatar: Icon(icon, size: 17), label: Text('$label: $count'));
 
   String _priority(Object? value) => switch (value) {
         'urgent' => 'عاجلة',

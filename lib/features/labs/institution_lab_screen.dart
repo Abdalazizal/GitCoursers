@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:flutter/material.dart';
@@ -471,13 +472,14 @@ class _InstitutionLabScreenState extends State<InstitutionLabScreen> {
       child: Scaffold(
           // Colours come from the app theme (appearance engine), not
           // hard-coded values that ignored the user's design settings.
-          appBar:
-              AppBar(title: const Text('مركز المختبرات المؤسسية'), actions: [
-            IconButton(
-                tooltip: 'تحديث',
-                onPressed: busy || !cloudReady ? null : () => run(load),
-                icon: const Icon(Icons.refresh))
-          ]),
+          appBar: AcademyAppBar(
+              title: const Text('مركز المختبرات المؤسسية'),
+              actions: [
+                IconButton(
+                    tooltip: 'تحديث',
+                    onPressed: busy || !cloudReady ? null : () => run(load),
+                    icon: const Icon(Icons.refresh))
+              ]),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             if (busy) const LinearProgressIndicator(),
             if (message.isNotEmpty)

@@ -1,3 +1,4 @@
+import '../../app/widgets/horizon_flow.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'dart:async';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -147,7 +148,7 @@ class _State extends State<FoundationRecognitionBoardEmergencyPanel> {
                   onChanged: (_) => setState(() {}),
                   decoration: const InputDecoration(
                       labelText: 'سبب الإجراء (12 حرفًا على الأقل)')),
-              Wrap(spacing: 8, children: [
+              HorizonFlow(spacing: 8, children: [
                 for (final a in <String, String>{
                   if (_state!['frozen'] == true)
                     'resume': 'رفع التجميد'

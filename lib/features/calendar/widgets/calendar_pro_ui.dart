@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/horizon_theme_extension.dart';
 import 'package:flutter/material.dart';
@@ -65,7 +66,7 @@ class CalendarProHero extends StatelessWidget {
                 _countPill('منجزة: $completed', Icons.check_circle_outline),
               ]),
             ]);
-            final actions = Wrap(spacing: 8, runSpacing: 8, children: [
+            final actions = HorizonFlow(spacing: 8, runSpacing: 8, children: [
               FilledButton.icon(
                   onPressed: onNew,
                   icon: const Icon(Icons.add),

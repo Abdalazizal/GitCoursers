@@ -525,19 +525,25 @@ class HorizonInlineEmpty extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
+    // Icon and text sit side by side as separate widgets so the message stays
+    // a plain Text: screen readers and tests read it verbatim.
+    // A Stack (not a Row with Flexible) is safe under unbounded widths and
+    // intrinsic measurement, wherever the 120+ call sites place it.
     return Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Text.rich(
-            TextSpan(children: [
-              WidgetSpan(
-                  alignment: PlaceholderAlignment.middle,
-                  child: Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 6),
-                      child: Icon(icon, size: 18, color: muted))),
-              TextSpan(text: message),
-            ]),
-            textAlign: textAlign,
-            style: theme.textTheme.bodyMedium?.copyWith(color: muted)));
+        child: Stack(children: [
+          Padding(
+              padding: const EdgeInsetsDirectional.only(start: 24),
+              child: Text(message,
+                  textAlign: textAlign,
+                  style: theme.textTheme.bodyMedium?.copyWith(color: muted))),
+          PositionedDirectional(
+              start: 0,
+              top: 0,
+              bottom: 0,
+              child: ExcludeSemantics(
+                  child: Center(child: Icon(icon, size: 18, color: muted)))),
+        ]));
   }
 }
 
@@ -694,21 +700,25 @@ class HorizonListRow extends StatelessWidget {
   }
 }
 
-/// Thin gradient strip placed under an AppBar so every section's top bar
-/// carries the same identity colors as the active design.
+/// Hairline under an AppBar carrying the active design's identity colours.
+/// V6.207 phase 7: a 1.5-point line at reduced strength instead of a solid
+/// 3-point bar, which read on a phone as a heavy grey rule under the title.
 class HorizonAppBarAccent extends StatelessWidget
     implements PreferredSizeWidget {
   const HorizonAppBarAccent({super.key});
 
   @override
-  Size get preferredSize => const Size.fromHeight(3);
+  Size get preferredSize => const Size.fromHeight(1.5);
 
   @override
   Widget build(BuildContext context) {
     final ext = HorizonThemeExtension.of(context);
     return Container(
-        height: 3,
+        height: 1.5,
         decoration: BoxDecoration(
-            gradient: LinearGradient(colors: [ext.heroStart, ext.heroEnd])));
+            gradient: LinearGradient(colors: [
+          ext.heroStart.withValues(alpha: .35),
+          ext.heroEnd.withValues(alpha: .15),
+        ])));
   }
 }

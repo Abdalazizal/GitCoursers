@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import '../../../app/text_limits.dart';
 import '../../../core/knowledge/editor/document_table_analysis.dart';
@@ -158,7 +159,7 @@ class _State extends State<DocumentTableBatchDialog> {
                               page = 0;
                             }),
                         title: const Text('البحث في العمود المحدد فقط')),
-                    Wrap(spacing: 8, children: [
+                    HorizonFlow(spacing: 8, children: [
                       OutlinedButton(
                           onPressed: hits.isEmpty
                               ? null

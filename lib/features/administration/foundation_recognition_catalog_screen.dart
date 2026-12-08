@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
@@ -568,7 +569,7 @@ class _CatalogState extends State<_FoundationRecognitionCatalogScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('مصمم الرتب والشارات')),
+          appBar: AcademyAppBar(title: const Text('مصمم الرتب والشارات')),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             const Text(
                 'سياسة مستقلة لكل مؤسسة. الرتب والشارات تحفيزية محسوبة من المحفظة وليست شهادات أو نتائج رسمية.'),

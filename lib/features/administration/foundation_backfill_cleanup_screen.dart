@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
 import '../../core/academy/academy_backfill_cleanup_preview.dart';
@@ -68,7 +69,7 @@ class _CleanupState extends FoundationInstitutionAdminState<
   Widget build(BuildContext context) => Theme(
       data: FoundationReportDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('احتفاظ خطط الترحيل')),
+          appBar: AcademyAppBar(title: const Text('احتفاظ خطط الترحيل')),
           body: !same
               ? const Center(child: Text('أعد تسجيل الدخول.'))
               : ListView(padding: const EdgeInsets.all(16), children: [

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -6,6 +7,8 @@ import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/storage/local_store.dart';
 import '../../core/storage/extended_backup_validation.dart';
 import 'network_topology_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// An offline interactive single-link network timing experiment.
 /// Results are mathematical estimates; no real traffic is emitted.
@@ -74,8 +77,8 @@ class _NetworkLinkLabScreenState extends State<NetworkLinkLabScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذر حفظ التجربة: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('تعذر حفظ التجربة: ${describeError(e)}')));
       }
     } finally {
       if (mounted) setState(() => saving = false);
@@ -110,8 +113,8 @@ class _NetworkLinkLabScreenState extends State<NetworkLinkLabScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذر الحذف: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('تعذر الحذف: ${describeError(e)}')));
       }
     }
   }
@@ -141,7 +144,7 @@ class _NetworkLinkLabScreenState extends State<NetworkLinkLabScreen> {
     final theme = Theme.of(context);
     final sample = metrics;
     return Scaffold(
-      appBar: AppBar(title: const Text('مختبر الشبكات — نموذج وصلة')),
+      appBar: AcademyAppBar(title: const Text('مختبر الشبكات — نموذج وصلة')),
       body: HorizonListView.children(
           padding: const EdgeInsets.all(18),
           children: [

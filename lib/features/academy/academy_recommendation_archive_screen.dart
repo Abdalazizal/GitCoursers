@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
@@ -125,12 +126,14 @@ class _ArchiveState extends AcademyRecommendationSession<
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(title: const Text('أرشيف جولاتي التعليمية'), actions: [
-            IconButton(
-                tooltip: 'تحديث البيانات',
-                onPressed: busy || !same ? null : _load,
-                icon: const Icon(Icons.refresh_rounded))
-          ]),
+          appBar: AcademyAppBar(
+              title: const Text('أرشيف جولاتي التعليمية'),
+              actions: [
+                IconButton(
+                    tooltip: 'تحديث البيانات',
+                    onPressed: busy || !same ? null : _load,
+                    icon: const Icon(Icons.refresh_rounded))
+              ]),
           body: !same
               ? const Center(child: Text('تغير الحساب.'))
               : ListView(padding: const EdgeInsets.all(16), children: [

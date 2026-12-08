@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -12,6 +13,8 @@ import 'academy_training_assignments_screen.dart';
 import 'academy_practice_quizzes_screen.dart';
 import 'academy_learning_activity_screen.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Published, read-only lesson material. No progress or enrollment is recorded.
 class AcademyLessonDirectoryScreen extends StatefulWidget {
@@ -77,7 +80,7 @@ class _LessonDirectoryState extends State<AcademyLessonDirectoryScreen> {
         await _loadMore();
       }
     } catch (error) {
-      if (mounted) setState(() => _error = '$error');
+      if (mounted) setState(() => _error = describeError(error));
     }
   }
 
@@ -165,7 +168,8 @@ class _LessonDirectoryState extends State<AcademyLessonDirectoryScreen> {
       });
     } catch (error) {
       if (mounted) {
-        setState(() => _error = 'تعذر تحميل الدروس المنشورة: $error');
+        setState(() =>
+            _error = 'تعذر تحميل الدروس المنشورة: ${describeError(error)}');
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -216,7 +220,9 @@ class _LessonDirectoryState extends State<AcademyLessonDirectoryScreen> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر اختيار الشعبة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر اختيار الشعبة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -322,7 +328,7 @@ class _LessonDirectoryState extends State<AcademyLessonDirectoryScreen> {
     return Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-          appBar: AppBar(title: const Text('محتوى الدروس المنشورة')),
+          appBar: AcademyAppBar(title: const Text('محتوى الدروس المنشورة')),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             HorizonPanel(
                 padding: const EdgeInsets.all(18),

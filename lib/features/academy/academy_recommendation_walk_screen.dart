@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'academy_saved_recommendations_screen.dart';
 import 'academy_recommendation_automation_screen.dart';
@@ -159,7 +160,7 @@ class _WalkState extends State<_AcademyRecommendationWalkScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(title: const Text('مسح توصياتي عبر التسجيلات')),
+          appBar: AcademyAppBar(title: const Text('مسح توصياتي عبر التسجيلات')),
           body: !_same
               ? const Center(child: Text('تغير الحساب.'))
               : ListView(padding: const EdgeInsets.all(16), children: [

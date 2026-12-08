@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -141,7 +142,7 @@ class _DirectoryState extends State<_AcademyLearningDirectoryScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(title: const Text('دليل تسجيلاتي المعتمدة')),
+          appBar: AcademyAppBar(title: const Text('دليل تسجيلاتي المعتمدة')),
           body: !_same
               ? const Center(child: Text('تغير الحساب.'))
               : ListView(padding: const EdgeInsets.all(16), children: [

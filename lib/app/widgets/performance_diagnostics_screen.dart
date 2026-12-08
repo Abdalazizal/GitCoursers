@@ -1,3 +1,5 @@
+import 'horizon_flow.dart';
+import 'academy_app_bar.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -123,12 +125,14 @@ class _PerformanceDiagnosticsScreenState
     final ext = HorizonThemeExtension.of(context);
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('مركز فحص أداء الأكاديمية'), actions: [
-        IconButton(
-            tooltip: 'مسح القياس',
-            icon: const Icon(Icons.restart_alt_rounded),
-            onPressed: () => setState(_monitor.clear))
-      ]),
+      appBar: AcademyAppBar(
+          title: const Text('مركز فحص أداء الأكاديمية'),
+          actions: [
+            IconButton(
+                tooltip: 'مسح القياس',
+                icon: const Icon(Icons.restart_alt_rounded),
+                onPressed: () => setState(_monitor.clear))
+          ]),
       body: ListView(padding: const EdgeInsets.all(18), children: [
         HorizonHero(
             title: 'انسيابية التعلّم',
@@ -148,7 +152,7 @@ class _PerformanceDiagnosticsScreenState
               'ارجع إلى هذه الشاشة لمراجعة النتائج واضغط إيقاف.',
               style: theme.textTheme.bodyMedium),
           const SizedBox(height: 12),
-          Wrap(spacing: 10, runSpacing: 10, children: [
+          HorizonFlow(spacing: 10, runSpacing: 10, children: [
             FilledButton.icon(
                 onPressed:
                     _monitor.isRunning ? null : () => setState(_monitor.start),

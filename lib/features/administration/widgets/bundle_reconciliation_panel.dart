@@ -1,3 +1,5 @@
+import '../../../app/widgets/horizon_info_chip.dart';
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
@@ -41,9 +43,9 @@ class _ReconciliationState extends State<BundleReconciliationPanel> {
                       'التقارير غير موقعة؛ توافقها ليس تحققًا حيًا أو موافقة على الحذف والاستعادة.'),
                   Text(
                       'وقت الفحص المدون: ${widget.checkedAt.toIso8601String()}'),
-                  Wrap(spacing: 8, children: [
-                    Chip(label: Text('متوافقة $matches')),
-                    Chip(
+                  HorizonFlow(spacing: 8, children: [
+                    HorizonInfoChip(label: Text('متوافقة $matches')),
+                    HorizonInfoChip(
                         label: Text(
                             'تحتاج مراجعة ${widget.rows.length - matches}'))
                   ]),

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -187,13 +188,14 @@ class _AssistantState extends State<_LearningHallAssistantScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: FoundationReportDesign.theme(context),
       child: Scaffold(
-          appBar:
-              AppBar(title: const Text('مركز المساعدة التعليمية'), actions: [
-            IconButton(
-                onPressed: _busy || !_same ? null : _load,
-                icon: const Icon(Icons.refresh),
-                tooltip: 'تحديث السياسة')
-          ]),
+          appBar: AcademyAppBar(
+              title: const Text('مركز المساعدة التعليمية'),
+              actions: [
+                IconButton(
+                    onPressed: _busy || !_same ? null : _load,
+                    icon: const Icon(Icons.refresh),
+                    tooltip: 'تحديث السياسة')
+              ]),
           body: !_same
               ? const Center(
                   child: Text('تغير الحساب. أغلق الشاشة وأعد فتحها.'))

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/text_limits.dart';
 import '../../core/export/safe_csv.dart';
@@ -10,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// V6.39: completion RATE is never inferred from the number of saved decisions.
 /// The server checks EACH unique active, admitted enrollment and approved lesson.
@@ -60,7 +64,7 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
             widget.units.isEmpty ? null : widget.units.first['id'] as String;
       });
     } catch (e) {
-      if (mounted) setState(() => _message = '$e');
+      if (mounted) setState(() => _message = describeError(e));
     }
   }
 
@@ -130,7 +134,7 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
     try {
       _apply(await _call('status'));
     } catch (e) {
-      if (mounted) setState(() => _message = 'فشل التحقق: $e');
+      if (mounted) setState(() => _message = 'فشل التحقق: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -175,8 +179,8 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
           : 'الفحص محفوظ؛ اضغط استكمال لتحميل بقية طلاب الشعبة.');
     } catch (e) {
       if (mounted) {
-        setState(
-            () => _message = 'تعذر إكمال المسح؛ تحقق من الحالة ثم استأنف: $e');
+        setState(() => _message =
+            'تعذر إكمال المسح؛ تحقق من الحالة ثم استأنف: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -226,8 +230,8 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar:
-                AppBar(title: const Text('نسبة إتمام الوحدة — جميع المسجلين')),
+            appBar: AcademyAppBar(
+                title: const Text('نسبة إتمام الوحدة — جميع المسجلين')),
             body: ListView(padding: const EdgeInsets.all(16), children: [
               const Text(
                   'العدد الكلي = جميع الطلاب ذوي العضوية النشطة والتسجيل والقبول المعتمدين. '
@@ -266,7 +270,7 @@ class _RateState extends State<AcademyUnitCohortRateScreen> {
                   decoration: const InputDecoration(
                       labelText: 'معرّف الشعبة المعتمدة')),
               const SizedBox(height: 12),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 FilledButton.icon(
                     onPressed: _busy ? null : _scan,
                     icon: const Icon(Icons.calculate_outlined),

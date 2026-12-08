@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -334,7 +335,7 @@ class _SecurityState extends State<_FoundationRecognitionSecurityScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('حوكمة الإفادات والجوائز')),
+          appBar: AcademyAppBar(title: const Text('حوكمة الإفادات والجوائز')),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             if (!_same)
               const Text('تغير الحساب؛ أعد فتح الشاشة.')

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -12,6 +13,8 @@ import 'package:flutter/material.dart';
 import '../../core/academy/academy_learning_hall_journal_cloud.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Institutional private notebook tied to independently verified enrollment.
 /// Checkpoints are manually entered; no official grade, attendance or unlock is
@@ -164,7 +167,9 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
       final result = await _call('read', {});
       if (mounted && kind == _kind) setState(() => _apply(result));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر جلب الدفتر: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر جلب الدفتر: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -220,7 +225,8 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'تعذر الحفظ؛ لم تُستبدل المراجعة القديمة: $e');
+        setState(() => _error =
+            'تعذر الحفظ؛ لم تُستبدل المراجعة القديمة: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -252,7 +258,7 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
       final next = await _call('remove', {'expectedRevision': _revision});
       if (mounted) setState(() => _apply(next));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر الحذف: $e');
+      if (mounted) setState(() => _error = 'تعذر الحذف: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -295,7 +301,9 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
           ]);
       _changed();
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر إضافة علامة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر إضافة علامة: ${describeError(e)}');
+      }
     } finally {
       entry.dispose();
     }
@@ -305,13 +313,14 @@ class _JournalState extends State<AcademyLearningHallJournalScreen> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar:
-              AppBar(title: const Text('دفتر قاعة التعلم السحابي'), actions: [
-            IconButton(
-                onPressed: _busy ? null : _read,
-                tooltip: 'تحديث المراجعة',
-                icon: const Icon(Icons.refresh))
-          ]),
+          appBar: AcademyAppBar(
+              title: const Text('دفتر قاعة التعلم السحابي'),
+              actions: [
+                IconButton(
+                    onPressed: _busy ? null : _read,
+                    tooltip: 'تحديث المراجعة',
+                    icon: const Icon(Icons.refresh))
+              ]),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             Text(widget.lessonTitle,
                 style: Theme.of(context).textTheme.titleLarge),

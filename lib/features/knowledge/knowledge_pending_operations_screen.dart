@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -170,7 +171,7 @@ class _PendingState extends State<KnowledgePendingOperationsScreen> {
             final pages = filtered.isEmpty ? 1 : (filtered.length + 19) ~/ 20,
                 index = page.clamp(0, pages - 1).toInt();
             return Scaffold(
-                appBar: AppBar(
+                appBar: AcademyAppBar(
                     title: const Text('مركز مراجعة طلبات الحفظ'),
                     actions: [
                       IconButton(

@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/text_limits.dart';
@@ -8,6 +11,8 @@ import 'package:flutter/services.dart';
 import '../../core/academy/academy_curriculum.dart';
 import '../../core/academy/academy_department_operations.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Local planning workspace, separated from official results and cloud catalog.
 class AcademyDepartmentOperationsScreen extends StatefulWidget {
@@ -62,7 +67,7 @@ class _AcademyDepartmentOperationsScreenState
           widget.store.read(AcademyDepartmentOperations.revisionsKey);
       readError = null;
     } catch (e) {
-      readError = 'تعذرت قراءة سجلات تشغيل القسم بأمان: $e';
+      readError = 'تعذرت قراءة سجلات تشغيل القسم بأمان: ${describeError(e)}';
     }
   }
 
@@ -101,7 +106,8 @@ class _AcademyDepartmentOperationsScreenState
       if (mounted) setState(_load);
       return true;
     } catch (e) {
-      _notice('رفض الحفظ أو ظهر تعارض. أعد تحميل البيانات: $e');
+      _notice(
+          'رفض الحفظ أو ظهر تعارض. أعد تحميل البيانات: ${describeError(e)}');
       return false;
     } finally {
       if (mounted) setState(() => saving = false);
@@ -505,7 +511,7 @@ class _AcademyDepartmentOperationsScreenState
         _notice('استُعيدت نسخة القسم دون تعديل أقسام أخرى.');
       }
     } catch (e) {
-      _notice('رفضت الاستعادة حفاظًا على التبعيات: $e');
+      _notice('رفضت الاستعادة حفاظًا على التبعيات: ${describeError(e)}');
     }
   }
 
@@ -605,7 +611,7 @@ class _AcademyDepartmentOperationsScreenState
         !widget.canEdit ||
         dept?['archived'] == true;
     return Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: Text('تشغيل قسم: ${dept?['title'] ?? widget.departmentId}'),
             actions: [
               IconButton(
@@ -622,35 +628,39 @@ class _AcademyDepartmentOperationsScreenState
           if (readError != null)
             Text(readError!,
                 style: TextStyle(color: Theme.of(context).colorScheme.error)),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            Chip(
+          HorizonFlow(spacing: 8, runSpacing: 8, children: [
+            HorizonInfoChip(
                 label: Text(
                     'الكادر النشط ${report['activeStaff']}/${report['staff']}')),
-            Chip(
+            HorizonInfoChip(
                 label: Text(
                     'الموارد المتاحة ${report['availableResources']}/${report['resources']}')),
-            Chip(
+            HorizonInfoChip(
                 label: Text(
                     'الخطط المكتملة ${report['completedPlans']}/${report['plans']}')),
-            Chip(label: Text('خطط متأخرة ${report['overduePlans']}')),
-            Chip(label: Text('مراجعات مفتوحة ${report['openReviews']}')),
-            Chip(label: Text('مراجعات متأخرة ${report['overdueReviews']}')),
-            Chip(label: Text('الجلسات ${report['sessions']}')),
-            Chip(
+            HorizonInfoChip(
+                label: Text('خطط متأخرة ${report['overduePlans']}')),
+            HorizonInfoChip(
+                label: Text('مراجعات مفتوحة ${report['openReviews']}')),
+            HorizonInfoChip(
+                label: Text('مراجعات متأخرة ${report['overdueReviews']}')),
+            HorizonInfoChip(label: Text('الجلسات ${report['sessions']}')),
+            HorizonInfoChip(
                 label: Text(
                     'مقاعد الجلسات المخططة ${report['plannedStudentSeats']}')),
-            Chip(
+            HorizonInfoChip(
                 label: Text(
                     'ساعات أسبوعية مخططة ${(report['weeklyScheduledMinutes'] as int) ~/ 60}')),
             for (final entry
                 in (report['plannedBudgetByCurrency'] as Map<String, int>)
                     .entries)
-              Chip(label: Text('ميزانية تقديرية ${entry.value} ${entry.key}')),
+              HorizonInfoChip(
+                  label: Text('ميزانية تقديرية ${entry.value} ${entry.key}')),
           ]),
           _StaffWorkloadPanel(
               rows: AcademyDepartmentOperations.staffWorkload(
                   records, widget.departmentId)),
-          Wrap(spacing: 8, runSpacing: 8, children: [
+          HorizonFlow(spacing: 8, runSpacing: 8, children: [
             if (widget.canEdit &&
                 dept?['archived'] != true &&
                 readError == null)

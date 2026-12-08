@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -18,6 +19,8 @@ import '../../core/academy/curriculum_revisions.dart';
 import '../../core/storage/local_store.dart';
 import 'academy_cloud_governance_screen.dart';
 import 'academy_department_operations_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Offline authoring for departments in the existing curriculum bundle.
 /// Cloud approval remains separate; no local write marks institutional proof.
@@ -64,7 +67,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
       rawRevisions = widget.store.read(CurriculumRevisions.key);
       readError = null;
     } catch (e) {
-      readError = 'تعذرت قراءة المنهج دون تغيير البيانات: $e';
+      readError = 'تعذرت قراءة المنهج دون تغيير البيانات: ${describeError(e)}';
     }
   }
 
@@ -102,7 +105,8 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
       if (mounted) setState(_load);
       return true;
     } catch (e) {
-      _notice('لم يتم حفظ التعديل: $e. أعد التحميل قبل المحاولة.');
+      _notice(
+          'لم يتم حفظ التعديل: ${describeError(e)}. أعد التحميل قبل المحاولة.');
       return false;
     } finally {
       if (mounted) setState(() => saving = false);
@@ -404,7 +408,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
         _notice('تغيرت حالة القسم المحلي. لا يمثل ذلك موافقة مؤسسية.');
       }
     } catch (e) {
-      _notice('رفض الانتقال: $e');
+      _notice('رفض الانتقال: ${describeError(e)}');
     }
   }
 
@@ -435,7 +439,8 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
         return;
       }
     } catch (e) {
-      _notice('تعذرت مراجعة تشغيل القسم؛ لم تُؤرشف بيانات: $e');
+      _notice(
+          'تعذرت مراجعة تشغيل القسم؛ لم تُؤرشف بيانات: ${describeError(e)}');
       return;
     }
     final candidate = {
@@ -594,8 +599,8 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                                         });
                                       } catch (e) {
                                         if (ctx.mounted) {
-                                          update(() =>
-                                              error = 'تعذر فتح الملف: $e');
+                                          update(() => error =
+                                              'تعذر فتح الملف: ${describeError(e)}');
                                         }
                                       }
                                     },
@@ -648,7 +653,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
                                 } catch (e) {
                                   update(() {
                                     preview = [];
-                                    error = '$e';
+                                    error = describeError(e);
                                   });
                                 }
                               },
@@ -669,7 +674,7 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
             'اكتمل الاستيراد المحلي لمسودات الأقسام مع حفظ إصدار الاستعادة.');
       }
     } catch (e) {
-      _notice('رفض استيراد الأقسام: $e');
+      _notice('رفض استيراد الأقسام: ${describeError(e)}');
     } finally {
       controller.dispose();
     }
@@ -770,13 +775,14 @@ class _AcademyDepartmentsScreenState extends State<AcademyDepartmentsScreen> {
               .contains(query);
     }).toList();
     return Scaffold(
-        appBar:
-            AppBar(title: const Text('استوديو الأقسام التعليمية'), actions: [
-          IconButton(
-              tooltip: 'إعادة تحميل',
-              onPressed: saving ? null : () => setState(_load),
-              icon: const Icon(Icons.refresh_outlined)),
-        ]),
+        appBar: AcademyAppBar(
+            title: const Text('استوديو الأقسام التعليمية'),
+            actions: [
+              IconButton(
+                  tooltip: 'إعادة تحميل',
+                  onPressed: saving ? null : () => setState(_load),
+                  icon: const Icon(Icons.refresh_outlined)),
+            ]),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           Text('الأقسام التعليمية — محرر وهيكل وتبعيات',
               style: Theme.of(context).textTheme.headlineSmall),

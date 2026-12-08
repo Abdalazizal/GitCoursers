@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -6,6 +7,8 @@ import 'package:flutter/material.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Administrative, anonymized pages of audited SAVED course completion decisions.
 /// This is not a live completion rate, a cohort headcount, or an official grade.
@@ -102,7 +105,7 @@ class _CohortReportState extends State<AcademyCohortCompletionReportScreen> {
       });
     } catch (e) {
       if (mounted && generation == _generation) {
-        setState(() => _error = 'تعذّر عرض التقرير: $e');
+        setState(() => _error = 'تعذّر عرض التقرير: ${describeError(e)}');
       }
     } finally {
       if (mounted && generation == _generation) setState(() => _busy = false);
@@ -113,12 +116,14 @@ class _CohortReportState extends State<AcademyCohortCompletionReportScreen> {
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-          appBar: AppBar(title: const Text('تقرير إنجازات الشعبة'), actions: [
-            IconButton(
-                icon: const Icon(Icons.refresh),
-                onPressed: _busy ? null : () => _load(reset: true),
-                tooltip: 'تحديث التقرير'),
-          ]),
+          appBar: AcademyAppBar(
+              title: const Text('تقرير إنجازات الشعبة'),
+              actions: [
+                IconButton(
+                    icon: const Icon(Icons.refresh),
+                    onPressed: _busy ? null : () => _load(reset: true),
+                    tooltip: 'تحديث التقرير'),
+              ]),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             HorizonPanel(
                 padding: const EdgeInsets.all(18),

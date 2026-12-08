@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -16,6 +19,8 @@ import 'academy_training_assignments_screen.dart';
 import 'academy_practice_quizzes_screen.dart';
 import 'academy_unit_lesson_transfers_screen.dart';
 import 'academy_course_progress_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// V6.41.3: governed staff-only lesson studio. The student lesson directory
 /// retains its separate admission, unit access and publication checks.
@@ -78,7 +83,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       });
       await _load();
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     }
   }
 
@@ -132,7 +137,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         }
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل مركز الدروس: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تحميل مركز الدروس: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -147,7 +154,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
     try {
       await fn();
     } catch (e) {
-      if (mounted) setState(() => _error = 'رفض الخادم العملية: $e');
+      if (mounted) {
+        setState(() => _error = 'رفض الخادم العملية: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -168,7 +177,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         final data = await _call('detail', {'lessonId': row['id']});
         lesson = Map<String, dynamic>.from(data['lesson'] as Map);
       } catch (e) {
-        if (mounted) setState(() => _error = 'تعذر جلب تفاصيل الدرس: $e');
+        if (mounted) {
+          setState(() => _error = 'تعذر جلب تفاصيل الدرس: ${describeError(e)}');
+        }
         return;
       }
     }
@@ -307,7 +318,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحليل الارتباطات: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تحليل الارتباطات: ${describeError(e)}');
+      }
     }
   }
 
@@ -353,7 +366,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                                     } catch (e) {
                                       if (ctx.mounted) {
                                         ScaffoldMessenger.of(ctx).showSnackBar(
-                                            SnackBar(content: Text('$e')));
+                                            SnackBar(
+                                                content:
+                                                    Text(describeError(e))));
                                       }
                                     }
                                   },
@@ -365,7 +380,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                             child: const Text('إغلاق'))
                       ])));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر عرض سجل القرارات: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر عرض سجل القرارات: ${describeError(e)}');
+      }
     }
   }
 
@@ -413,7 +430,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر عرض إصدارات الدرس: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر عرض إصدارات الدرس: ${describeError(e)}');
+      }
     }
   }
 
@@ -504,7 +523,8 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       if (mounted) await _load();
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'تعذرت مقارنة النسخة أو استعادتها: $e');
+        setState(() =>
+            _error = 'تعذرت مقارنة النسخة أو استعادتها: ${describeError(e)}');
       }
     }
   }
@@ -622,7 +642,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                                                     } catch (e) {
                                                       if (mounted) {
                                                         setState(() => _error =
-                                                            'تعذر تنفيذ قرار الإتاحة: $e');
+                                                            'تعذر تنفيذ قرار الإتاحة: ${describeError(e)}');
                                                       }
                                                     }
                                                   },
@@ -680,7 +700,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                                   } catch (e) {
                                     if (mounted) {
                                       setState(() => _error =
-                                          'تعذر تقديم سياسة الإتاحة: $e');
+                                          'تعذر تقديم سياسة الإتاحة: ${describeError(e)}');
                                     }
                                   }
                                 },
@@ -693,7 +713,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         reason.dispose();
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر فتح سياسة الدرس: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر فتح سياسة الدرس: ${describeError(e)}');
+      }
     }
   }
 
@@ -737,7 +759,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر فحص جودة الدرس: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر فحص جودة الدرس: ${describeError(e)}');
+      }
     }
   }
 
@@ -854,7 +878,8 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'تعذر استكمال المسح، أو تغير المصدر: $e');
+        setState(() =>
+            _error = 'تعذر استكمال المسح، أو تغير المصدر: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -903,7 +928,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
           content: Text('حُفظ الجزء $nextPart • $records درسًا. '
               '${more ? 'توجد صفحات إضافية للتصدير.' : 'تم تصدير جميع الصفحات.'}')));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر حفظ جزء التقرير: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر حفظ جزء التقرير: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -959,7 +986,8 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                         } catch (e) {
                           if (ctx.mounted) {
                             ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
-                                content: Text('تعذر حفظ المحفظة: $e')));
+                                content: Text(
+                                    'تعذر حفظ المحفظة: ${describeError(e)}')));
                           }
                         }
                       },
@@ -972,7 +1000,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
               ));
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'تعذر إعداد محفظة الدروس: $e. '
+        setState(() => _error = 'تعذر إعداد محفظة الدروس: ${describeError(e)}. '
             'إن تجاوزت الدورة 300 سجل، استخدم صفحات التقرير بدلًا من اعتبار النتائج مكتملة.');
       }
     }
@@ -1046,7 +1074,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       });
       await _advanceImport();
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر استيراد المناهج: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر استيراد المناهج: ${describeError(e)}');
+      }
     }
   }
 
@@ -1091,7 +1121,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
       });
       await _advanceImport();
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر استئناف الدفعة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر استئناف الدفعة: ${describeError(e)}');
+      }
     }
   }
 
@@ -1121,7 +1153,7 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _error = 'تعذر متابعة الدفعة. '
-            'المسودات المكتملة محفوظة، ويمكن استئناف التالية: $e');
+            'المسودات المكتملة محفوظة، ويمكن استئناف التالية: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -1167,7 +1199,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر فحص جودة الصفحة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر فحص جودة الصفحة: ${describeError(e)}');
+      }
     }
   }
 
@@ -1191,7 +1225,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                 'حُفظ تقرير هذه الصفحة؛ ليس تقريرًا شاملًا لكل دروس الدورة.')));
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تصدير الصفحة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تصدير الصفحة: ${describeError(e)}');
+      }
     }
   }
 
@@ -1219,13 +1255,14 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
         child: Theme(
           data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
           child: Scaffold(
-              appBar:
-                  AppBar(title: const Text('استوديو إدارة الدروس'), actions: [
-                IconButton(
-                    tooltip: 'تحديث',
-                    onPressed: _busy ? null : _load,
-                    icon: const Icon(Icons.refresh_outlined))
-              ]),
+              appBar: AcademyAppBar(
+                  title: const Text('استوديو إدارة الدروس'),
+                  actions: [
+                    IconButton(
+                        tooltip: 'تحديث',
+                        onPressed: _busy ? null : _load,
+                        icon: const Icon(Icons.refresh_outlined))
+                  ]),
               body: ListView(padding: const EdgeInsets.all(16), children: [
                 Card(
                     child: Padding(
@@ -1337,19 +1374,21 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                                   const TextStyle(color: Colors.deepOrange)))),
                 if (_ready) ...[
                   const SizedBox(height: 10),
-                  Wrap(spacing: 6, runSpacing: 7, children: [
-                    Chip(
+                  HorizonFlow(spacing: 6, runSpacing: 7, children: [
+                    HorizonInfoChip(
                         label: Text(
                             'دروس الصفحة: ${_summary['loadedLessons'] ?? 0}')),
-                    Chip(label: Text('منشورة: ${_summary['published'] ?? 0}')),
-                    Chip(label: Text('مسودات: ${_summary['drafts'] ?? 0}')),
-                    Chip(
+                    HorizonInfoChip(
+                        label: Text('منشورة: ${_summary['published'] ?? 0}')),
+                    HorizonInfoChip(
+                        label: Text('مسودات: ${_summary['drafts'] ?? 0}')),
+                    HorizonInfoChip(
                         label: Text(
                             'بانتظار المراجعة: ${_summary['submitted'] ?? 0}')),
-                    Chip(
+                    HorizonInfoChip(
                         label:
                             Text('محتويات: ${_summary['contentBlocks'] ?? 0}')),
-                    Chip(
+                    HorizonInfoChip(
                         label: Text(
                             'الوقت المخطط: ${_summary['plannedSeconds'] ?? 0} ثانية')),
                   ]),
@@ -1694,7 +1733,9 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
         }
       });
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذّر تنفيذ الإجراء: $e');
+      if (mounted) {
+        setState(() => _message = 'تعذّر تنفيذ الإجراء: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1730,7 +1771,7 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
       child: Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar: AppBar(
+            appBar: AcademyAppBar(
                 title: Text(widget.initial == null ? 'إنشاء درس' : 'تحرير درس'),
                 actions: [
                   IconButton(
@@ -1906,7 +1947,7 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                                                         ? 'النص التعليمي'
                                                         : 'رابط HTTPS خارجي')),
                                       ]))),
-                            Wrap(spacing: 8, runSpacing: 8, children: [
+                            HorizonFlow(spacing: 8, runSpacing: 8, children: [
                               OutlinedButton.icon(
                                   onPressed:
                                       _busy ? null : () => _addBlock('text'),
@@ -1932,7 +1973,7 @@ class _LessonEditorState extends State<AcademyLessonEditorScreen> {
                         padding: const EdgeInsets.all(12),
                         child: Text(_message!))),
               const SizedBox(height: 12),
-              Wrap(spacing: 10, runSpacing: 9, children: [
+              HorizonFlow(spacing: 10, runSpacing: 9, children: [
                 OutlinedButton.icon(
                     onPressed: _busy ? null : () => _action('preview'),
                     icon: const Icon(Icons.fact_check_outlined),

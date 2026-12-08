@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -52,7 +53,8 @@ class _HomeDoctorScreenState extends State<HomeDoctorScreen> {
               (check['detail'] ?? '').toLowerCase().contains(q));
     }).toList();
     return Scaffold(
-        appBar: AppBar(title: const Text('صحة أنظمة الرئيسية'), actions: [
+        appBar:
+            AcademyAppBar(title: const Text('صحة أنظمة الرئيسية'), actions: [
           IconButton(
               tooltip: 'إعادة الفحص',
               onPressed: () => setState(_run),

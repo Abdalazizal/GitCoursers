@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
@@ -80,7 +81,8 @@ class _DirectoryState extends FoundationInstitutionAdminState<
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(title: const Text('سجل تفويضات النسخ'), actions: [
+            appBar:
+                AcademyAppBar(title: const Text('سجل تفويضات النسخ'), actions: [
               IconButton(
                   tooltip: 'إعادة القراءة',
                   onPressed: busy ? null : () => load(),

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -6,6 +8,8 @@ import '../../core/security/session_bound_callable.dart';
 import 'academy_attendance_insights_screen.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Internal classroom register. It cannot issue certified grades or SIS records.
 class AcademyAttendanceScreen extends StatefulWidget {
@@ -115,7 +119,9 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
     try {
       await action();
     } catch (error) {
-      if (mounted) setState(() => _message = 'رفض العملية: $error');
+      if (mounted) {
+        setState(() => _message = 'رفض العملية: ${describeError(error)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -270,7 +276,7 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
 
   Widget _buildContent(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(title: const Text('سجل الحصص والحضور المؤسسي')),
+        appBar: AcademyAppBar(title: const Text('سجل الحصص والحضور المؤسسي')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           Text(
               'القسم: ${widget.departmentId} • صلاحيات: ${_rights.join('، ')}'),
@@ -385,7 +391,7 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
             const Divider(),
             Text('مكتب المراجعة المستقلة',
                 style: Theme.of(context).textTheme.titleMedium),
-            Wrap(spacing: 8, runSpacing: 8, children: [
+            HorizonFlow(spacing: 8, runSpacing: 8, children: [
               OutlinedButton(
                   onPressed: _busy ? null : _loadSheets,
                   child: const Text('تحميل الكشوف المعتمدة والمسودات')),

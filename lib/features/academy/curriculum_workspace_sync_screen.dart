@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -8,6 +10,8 @@ import 'package:flutter/material.dart';
 import '../../core/storage/local_store.dart';
 import '../../core/academy/academy_curriculum.dart';
 import '../../core/academy/curriculum_workspace_sync.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Private, non-publishing cross-device curriculum AUTHORING workspace.
 /// Requires explicit decisions before overwriting conflicting drafts.
@@ -54,7 +58,10 @@ class _CurriculumWorkspaceSyncScreenState
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذر قراءة صلاحية المزامنة: $e');
+      if (mounted) {
+        setState(
+            () => _message = 'تعذر قراءة صلاحية المزامنة: ${describeError(e)}');
+      }
     }
   }
 
@@ -68,7 +75,8 @@ class _CurriculumWorkspaceSyncScreenState
       await task();
     } catch (e) {
       if (mounted) {
-        setState(() => _message = 'تعذر الإجراء دون تجاوز حماية البيانات: $e');
+        setState(() => _message =
+            'تعذر الإجراء دون تجاوز حماية البيانات: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -225,7 +233,7 @@ class _CurriculumWorkspaceSyncScreenState
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const Text('المزامنة الآمنة والمرفقات — V6.60')),
+      appBar: AcademyAppBar(title: const Text('المزامنة الآمنة والمرفقات')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         const Card(
             child: Padding(
@@ -248,7 +256,7 @@ class _CurriculumWorkspaceSyncScreenState
                         .write(_autoSettingKey!, v ? 'true' : 'false');
                     if (mounted) setState(() => _auto = v);
                   }),
-        Wrap(spacing: 10, runSpacing: 10, children: [
+        HorizonFlow(spacing: 10, runSpacing: 10, children: [
           FilledButton.icon(
               onPressed: _busy ? null : _sync,
               icon: const Icon(Icons.sync),
@@ -319,7 +327,7 @@ class _CurriculumWorkspaceSyncScreenState
         const Text(
             'ارفع PDF أو صورة أو DOCX أو ملفًا صوتيًا/مرئيًا. لا يُنشر المرفق للطلاب، وتظل مراجعة المحتوى وصلاحيات نشره مستقلة.'),
         const SizedBox(height: 8),
-        Wrap(spacing: 8, runSpacing: 8, children: [
+        HorizonFlow(spacing: 8, runSpacing: 8, children: [
           FilledButton.icon(
               onPressed: _busy ? null : _uploadMedia,
               icon: const Icon(Icons.cloud_upload_outlined),
@@ -358,7 +366,7 @@ class _CurriculumWorkspaceSyncScreenState
                         Text(
                             '${item['sizeBytes'] ?? 0} بايت — ${item['mimeType'] ?? ''}',
                             style: Theme.of(context).textTheme.bodySmall),
-                        Wrap(spacing: 8, children: [
+                        HorizonFlow(spacing: 8, children: [
                           TextButton.icon(
                               onPressed:
                                   _busy ? null : () => _downloadMedia(item),

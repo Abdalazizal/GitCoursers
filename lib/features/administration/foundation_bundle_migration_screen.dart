@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -105,7 +106,7 @@ class _MigrationState extends FoundationInstitutionAdminState<
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(title: const Text('استوديو مراجعة الترحيل')),
+            appBar: AcademyAppBar(title: const Text('استوديو مراجعة الترحيل')),
             body: !same
                 ? const Center(child: Text('تغير الحساب؛ أعد فتح الشاشة.'))
                 : Center(

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -267,7 +268,7 @@ class _QuestionEditorState extends State<_QuestionEditor> {
         child: Directionality(
             textDirection: TextDirection.rtl,
             child: Scaffold(
-              appBar: AppBar(
+              appBar: AcademyAppBar(
                   title: Text(
                       widget.initial == null ? 'إضافة سؤال' : 'تحرير السؤال')),
               body: SafeArea(

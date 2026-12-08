@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -13,6 +16,8 @@ import '../../core/assessments/objective_quiz.dart';
 import '../assessments/objective_quiz_screen.dart';
 import '../../core/storage/local_store.dart';
 import 'lesson_reading_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// A functional study route through published lessons and their prerequisites.
 /// It reads committed progress instead of displaying sample course cards.
@@ -58,7 +63,7 @@ class _CurriculumLearningPathScreenState
   Widget _buildContent(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(
+      appBar: AcademyAppBar(
           title: const Text('مساري التعليمي'),
           bottom: const HorizonAppBarAccent()),
       body: ValueListenableBuilder<int>(
@@ -125,17 +130,17 @@ class _CurriculumLearningPathScreenState
                     ]),
               ),
               const SizedBox(height: 12),
-              Wrap(spacing: 8, runSpacing: 8, children: [
-                Chip(
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
+                HorizonInfoChip(
                     avatar: const Icon(Icons.menu_book_outlined, size: 18),
                     label: Text('المتاح: ${all.length}')),
-                Chip(
+                HorizonInfoChip(
                     avatar: const Icon(Icons.play_circle_outline, size: 18),
                     label: Text('جاهز: $readyCount')),
-                Chip(
+                HorizonInfoChip(
                     avatar: const Icon(Icons.check_circle_outline, size: 18),
                     label: Text('درست: $studiedCount')),
-                Chip(
+                HorizonInfoChip(
                     avatar: const Icon(Icons.lock_outline, size: 18),
                     label: Text('يحتاج متطلبات: $blockedCount')),
               ]),
@@ -245,7 +250,7 @@ class _CurriculumLearningPathScreenState
                 child: Padding(
                     padding: const EdgeInsets.all(24),
                     child: SelectableText(
-                        'تعذر عرض مسار التعلم دون تغيير سجلاتك: $e')));
+                        'تعذر عرض مسار التعلم دون تغيير سجلاتك: ${describeError(e)}')));
           }
         },
       ),

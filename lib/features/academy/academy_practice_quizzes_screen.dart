@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -10,6 +12,8 @@ import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/academy/academy_practice_quiz_cloud.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Formative practice only. Score is returned by the server, never sent to
 /// official grading, attendance, accreditation or certificates.
@@ -77,7 +81,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
       setState(() {});
       if (_staff) await _refresh();
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     }
   }
 
@@ -105,7 +109,10 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
               lessonId: widget.lessonId, staff: _staff));
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل الاختبارات القصيرة: $e');
+      if (mounted) {
+        setState(() =>
+            _error = 'تعذر تحميل الاختبارات القصيرة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -165,7 +172,9 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
         _items.clear();
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر التحقق من الشعبة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر التحقق من الشعبة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -209,7 +218,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
       await _call(action, fields);
       _notice(message);
     } catch (e) {
-      _notice('لم تكتمل العملية: $e');
+      _notice('لم تكتمل العملية: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -379,7 +388,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      _notice('تعذر عرض المحاولات: $e');
+      _notice('تعذر عرض المحاولات: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -465,7 +474,7 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(
+          appBar: AcademyAppBar(
               title: const Text('الاختبارات القصيرة التدريبية'),
               actions: [
                 IconButton(
@@ -473,12 +482,12 @@ class _QuizScreenState extends State<AcademyPracticeQuizzesScreen> {
                     onPressed: _busy || _institution == null ? null : _refresh,
                     icon: const Icon(Icons.refresh_rounded))
               ]),
-          floatingActionButton: _staff
+          floatingActionButton: autoHideFab(_staff
               ? FloatingActionButton.extended(
                   onPressed: _busy ? null : () => _edit(),
                   icon: const Icon(Icons.add),
                   label: const Text('اختبار جديد'))
-              : null,
+              : null),
           body: Column(children: [
             Padding(
                 padding: const EdgeInsets.all(16),

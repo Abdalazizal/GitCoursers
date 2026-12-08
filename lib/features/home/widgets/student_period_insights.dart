@@ -1,3 +1,5 @@
+import '../../../app/widgets/horizon_info_chip.dart';
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/academy_card.dart';
 import '../../../app/widgets/academy_premium_menu.dart';
@@ -8,6 +10,8 @@ import 'package:flutter/services.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../core/home/dashboard_period.dart';
 import '../../../core/storage/local_store.dart';
+
+import '../../../core/errors/academy_error_text.dart';
 
 /// Interactive read-only statistics from recorded activity.
 /// Week, month and custom period all use the same verified source.
@@ -194,8 +198,8 @@ class _StudentPeriodInsightsState extends State<StudentPeriodInsights> {
       }
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذر حفظ التقرير: $error')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('تعذر حفظ التقرير: ${describeError(error)}')));
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -358,14 +362,14 @@ class _StudentPeriodInsightsState extends State<StudentPeriodInsights> {
                                 : Icons.bar_chart_rounded)),
                       ]),
                   const SizedBox(height: 14),
-                  Wrap(spacing: 10, runSpacing: 10, children: [
-                    Chip(
+                  HorizonFlow(spacing: 10, runSpacing: 10, children: [
+                    HorizonInfoChip(
                         avatar: const Icon(Icons.verified_outlined),
                         label: Text('الفترة الحالية: $total')),
-                    Chip(
+                    HorizonInfoChip(
                         avatar: const Icon(Icons.history_outlined),
                         label: Text('السابقة: $previous')),
-                    Chip(
+                    HorizonInfoChip(
                         avatar: Icon(
                             total >= previous
                                 ? Icons.trending_up
@@ -476,7 +480,7 @@ class _StudentPeriodInsightsState extends State<StudentPeriodInsights> {
                                       ])));
                         })),
                   const SizedBox(height: 10),
-                  Wrap(spacing: 8, runSpacing: 6, children: [
+                  HorizonFlow(spacing: 8, runSpacing: 6, children: [
                     OutlinedButton.icon(
                         onPressed: _copy,
                         icon: const Icon(Icons.copy_outlined),

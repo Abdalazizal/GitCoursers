@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -16,6 +18,8 @@ import 'package:flutter/services.dart';
 import 'widgets/academy_program_visual_identity.dart';
 import 'academy_attendance_screen.dart';
 import 'academy_calendar_connect_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Course-week day planner. Writes are reviewed by an independent administrator.
 /// A planned slot is not attendance, a grade, nor an authorization to read lessons.
@@ -216,7 +220,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
       });
       if (_staff || _cohort.text.trim().isNotEmpty) await _load();
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     }
   }
 
@@ -288,7 +292,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
         _redo.clear();
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذّر فتح الجدول: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذّر فتح الجدول: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -927,7 +933,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
         setState(() => _selectedDay = newDay);
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'لم يُنفذ النقل: $e');
+      if (mounted) {
+        setState(() => _error = 'لم يُنفذ النقل: ${describeError(e)}');
+      }
     }
   }
 
@@ -951,7 +959,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
         p.addAll(updated);
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'لا يمكن تعديل المدة: $e');
+      if (mounted) {
+        setState(() => _error = 'لا يمكن تعديل المدة: ${describeError(e)}');
+      }
     }
   }
 
@@ -980,7 +990,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
         p.addAll(updated);
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذّر نسخ اليوم: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذّر نسخ اليوم: ${describeError(e)}');
+      }
     }
   }
 
@@ -1047,7 +1059,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
         p.addAll(updated);
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذّر نسخ قالب اليوم: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذّر نسخ قالب اليوم: ${describeError(e)}');
+      }
     }
   }
 
@@ -1170,8 +1184,8 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
       }
     } catch (e) {
       if (mounted) {
-        setState(
-            () => _error = 'تعذر إرسال الخطة؛ تحقق من التعارضات والحقول: $e');
+        setState(() => _error =
+            'تعذر إرسال الخطة؛ تحقق من التعارضات والحقول: ${describeError(e)}');
       }
     } finally {
       if (mounted) {
@@ -1219,7 +1233,9 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
             content: Text('حُفظ قرار المراجعة في سجل التدقيق.')));
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر اتخاذ القرار: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر اتخاذ القرار: ${describeError(e)}');
+      }
     } finally {
       if (mounted) {
         setState(() => _busy = false);
@@ -1269,7 +1285,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                     ]));
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر التقرير: $e');
+      if (mounted) setState(() => _error = 'تعذر التقرير: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1313,7 +1329,8 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                   ]));
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'فشل فحص الصلاحيات أو التعارضات: $e');
+        setState(() =>
+            _error = 'فشل فحص الصلاحيات أو التعارضات: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -1354,7 +1371,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
           content: Text(
               'تم إرسال ملف $extension المعتمد للحفظ. ملفات ICS للتصدير الأحادي، وليست مزامنة تلقائية.')));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تصدير الملف المعتمد: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'تعذر تصدير الملف المعتمد: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1400,7 +1420,10 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
       await Printing.layoutPdf(
           onLayout: (_) async => bytes, name: 'academy_week_schedule');
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر طباعة الجدول المعتمد: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'تعذر طباعة الجدول المعتمد: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1564,7 +1587,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
         child: Theme(
             data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
             child: Scaffold(
-              appBar: AppBar(
+              appBar: AcademyAppBar(
                   title: const Text('استوديو الجداول واليوميات'),
                   actions: [
                     IconButton(
@@ -1662,7 +1685,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                           label: const Text('Google / Outlook والتنبيهات')),
                       const SizedBox(height: 8),
                       if (_staff)
-                        Wrap(spacing: 8, runSpacing: 8, children: [
+                        HorizonFlow(spacing: 8, runSpacing: 8, children: [
                           FilledButton.icon(
                               onPressed: _busy ? null : _planProperties,
                               icon: const Icon(Icons.tune),
@@ -1786,7 +1809,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                               ])),
                       const SizedBox(height: 8),
                       if (_staff)
-                        Wrap(spacing: 8, runSpacing: 8, children: [
+                        HorizonFlow(spacing: 8, runSpacing: 8, children: [
                           OutlinedButton.icon(
                               onPressed: _dayProperties,
                               icon: const Icon(Icons.settings_outlined),

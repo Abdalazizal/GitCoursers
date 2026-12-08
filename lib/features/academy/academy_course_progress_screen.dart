@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +17,8 @@ import '../../core/security/academy_firebase.dart';
 import 'academy_learning_activity_screen.dart';
 import 'academy_learning_completion_screen.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Paged, server-verified formative course participation — NOT official completion.
 class AcademyCourseProgressScreen extends StatefulWidget {
@@ -41,7 +46,7 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
     _identity().then((_) {
       if (mounted && _role != 'student') _loadMore();
     }).catchError((Object e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     });
   }
 
@@ -134,7 +139,9 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
         _error = null;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل الشعب: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تحميل الشعب: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -214,7 +221,7 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
       });
     } catch (e) {
       if (mounted && generation == _generation) {
-        setState(() => _error = 'تعذر تحميل التقدم: $e');
+        setState(() => _error = 'تعذر تحميل التقدم: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -342,7 +349,8 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
                                           }
                                         }
                                       } catch (e) {
-                                        message = 'تعذر الاشتراك: $e';
+                                        message =
+                                            'تعذر الاشتراك: ${describeError(e)}';
                                       }
                                       if (dialog.mounted) {
                                         update(() => working = false);
@@ -498,17 +506,17 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
                               const Text(
                                   'المستوى محسوب على الأنشطة المحمّلة فقط، وليس رصيدًا دائمًا.'),
                             ],
-                            Wrap(spacing: 8, runSpacing: 4, children: [
+                            HorizonFlow(spacing: 8, runSpacing: 4, children: [
                               if (badges.contains('first_participation'))
-                                const Chip(
+                                const HorizonInfoChip(
                                     avatar: Icon(Icons.star_outline),
                                     label: Text('أول مشاركة')),
                               if (badges.contains('all_activities_in_a_lesson'))
-                                const Chip(
+                                const HorizonInfoChip(
                                     avatar: Icon(Icons.emoji_events_outlined),
                                     label: Text('شاركت في كل أنشطة درس')),
                               if (badges.contains('all_loaded_activities'))
-                                const Chip(
+                                const HorizonInfoChip(
                                     avatar: Icon(Icons.done_all),
                                     label: Text('كل الأنشطة المحمّلة')),
                             ]),
@@ -710,7 +718,7 @@ class _CourseProgressState extends State<AcademyCourseProgressScreen> {
     return Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-          appBar: AppBar(
+          appBar: AcademyAppBar(
               title: Text(_role == 'student'
                   ? 'تقدمي في الدورة'
                   : 'تقرير أنشطة الدورة'),

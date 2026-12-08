@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -14,6 +16,8 @@ import 'learning_hall_community_screen.dart';
 import 'learning_hall_assistant_screen.dart';
 import 'academy_training_assignments_screen.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Server-verified formative activity for ONE published lesson and ONE
 /// independently registered cohort; not official completion or grading.
@@ -36,7 +40,7 @@ class _ActivityState extends State<AcademyLearningActivityScreen> {
   void initState() {
     super.initState();
     _identity().catchError((Object e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     });
   }
 
@@ -122,7 +126,9 @@ class _ActivityState extends State<AcademyLearningActivityScreen> {
         _activity = null;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر اختيار الشعبة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر اختيار الشعبة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -155,7 +161,10 @@ class _ActivityState extends State<AcademyLearningActivityScreen> {
       if (parsed == null) throw StateError('بيانات النشاط لا تطابق عقد الأمان');
       setState(() => _activity = parsed);
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل النشاط الموثّق: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'تعذر تحميل النشاط الموثّق: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -237,7 +246,8 @@ class _ActivityState extends State<AcademyLearningActivityScreen> {
     return Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-          appBar: AppBar(title: const Text('مركز نشاطي التدريبي'), actions: [
+          appBar:
+              AcademyAppBar(title: const Text('مركز نشاطي التدريبي'), actions: [
             IconButton(
                 onPressed: _busy || _cohortId == null ? null : _refresh,
                 tooltip: 'تحديث السجلات الموثقة',
@@ -304,7 +314,7 @@ class _ActivityState extends State<AcademyLearningActivityScreen> {
             if (_cohortId != null && _activity?['courseId'] is String)
               Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Wrap(spacing: 8, runSpacing: 8, children: [
+                  child: HorizonFlow(spacing: 8, runSpacing: 8, children: [
                     OutlinedButton.icon(
                       icon: const Icon(Icons.forum_outlined),
                       label: const Text('نقاشات الدرس بإشراف المعلم'),
@@ -383,7 +393,7 @@ class _ActivityState extends State<AcademyLearningActivityScreen> {
               Text('ملخص المشاركة في هذا الدرس',
                   style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 8),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 _metric('واجبات منشورة', '${metrics['publishedAssignments']}',
                     Icons.assignment_outlined),
                 _metric(

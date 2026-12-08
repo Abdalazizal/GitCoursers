@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import '../../../app/widgets/academy_dropdown.dart';
@@ -16,6 +17,8 @@ import '../../../core/notifications/local_reminders.dart';
 import 'package:flutter/material.dart';
 import '../../../core/calendar/academic_calendar.dart';
 import '../../../core/storage/local_store.dart';
+
+import '../../../core/errors/academy_error_text.dart';
 
 /// V4.39 — an interactive, RTL academic appointments hub embedded in Day Plan.
 /// All records are supplied by the existing calendar store; no demo records.
@@ -91,7 +94,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
         _message('تم تفعيل المزامنة بين أجهزتك المرتبطة بالحساب الأكاديمي.');
       }
     } catch (e) {
-      _message('تعذر تفعيل المزامنة: $e');
+      _message('تعذر تفعيل المزامنة: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _cloudBusy = false);
     }
@@ -145,7 +148,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
       await Printing.layoutPdf(
           onLayout: (_) async => pdf, name: 'academic_appointments');
     } catch (e) {
-      _message('تعذر فتح نافذة الطباعة: $e');
+      _message('تعذر فتح نافذة الطباعة: ${describeError(e)}');
     }
   }
 
@@ -240,7 +243,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
             const SizedBox(height: 13),
             _navigationTabs(),
             const SizedBox(height: 12),
-            Wrap(spacing: 9, runSpacing: 9, children: [
+            HorizonFlow(spacing: 9, runSpacing: 9, children: [
               _stat('هذا الشهر', '${monthly.length}', Icons.event_note_rounded,
                   blue),
               _stat('اليوم', '${daily.length}', Icons.today_rounded, violet),
@@ -277,7 +280,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
                   _chip('أخرى', 'other'),
                 ])),
             const SizedBox(height: 12),
-            Wrap(spacing: 8, runSpacing: 8, children: [
+            HorizonFlow(spacing: 8, runSpacing: 8, children: [
               OutlinedButton.icon(
                   onPressed: () => setState(() => showMonth = !showMonth),
                   icon: Icon(showMonth
@@ -377,7 +380,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
         ]),
       ]));
 
-  Widget _quickActions() => Wrap(spacing: 8, runSpacing: 7, children: [
+  Widget _quickActions() => HorizonFlow(spacing: 8, runSpacing: 7, children: [
         FilledButton.icon(
             onPressed: _busy ? null : () => _edit(),
             style: FilledButton.styleFrom(backgroundColor: violet),
@@ -401,7 +404,8 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
             label: const Text('ملخص المواعيد')),
       ]);
 
-  Widget _advancedActions() => Wrap(spacing: 8, runSpacing: 8, children: [
+  Widget _advancedActions() =>
+      HorizonFlow(spacing: 8, runSpacing: 8, children: [
         OutlinedButton.icon(
             onPressed: _busy ? null : () => _export('ics'),
             icon: const Icon(Icons.sync_alt),
@@ -500,7 +504,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
           ? 'أُلغيت عملية التصدير.'
           : 'تم تصدير ملف $extension بنجاح.');
     } catch (e) {
-      _message('تعذر تصدير الملف: $e');
+      _message('تعذر تصدير الملف: ${describeError(e)}');
     }
   }
 
@@ -537,7 +541,7 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
       _message(
           choice ? 'تمت جدولة تذكيرات Android.' : 'تم إيقاف تذكيرات Android.');
     } catch (e) {
-      _message('تعذر تحديث التذكيرات: $e');
+      _message('تعذر تحديث التذكيرات: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _reminderBusy = false);
     }
@@ -954,7 +958,8 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
         try {
           await _cloud!.push();
         } catch (e) {
-          _message('حُفظ الموعد محلياً، لكن فشلت المزامنة السحابية: $e');
+          _message(
+              'حُفظ الموعد محلياً، لكن فشلت المزامنة السحابية: ${describeError(e)}');
         }
       }
       if (widget.store.read(_reminderKey) == '1' &&
@@ -963,12 +968,13 @@ class _AcademicAppointmentsHubState extends State<AcademicAppointmentsHub> {
           await LocalReminders.instance
               .syncCalendarReminders(next, enabled: true);
         } catch (e) {
-          _message('حُفظ الموعد، لكن تعذرت مزامنة التذكيرات: $e');
+          _message(
+              'حُفظ الموعد، لكن تعذرت مزامنة التذكيرات: ${describeError(e)}');
         }
       }
       _message('تم حفظ التغييرات بنجاح');
     } catch (e) {
-      _message('لم يتم الحفظ، ولم تُستبدل البيانات: $e');
+      _message('لم يتم الحفظ، ولم تُستبدل البيانات: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }

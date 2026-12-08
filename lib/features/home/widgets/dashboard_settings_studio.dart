@@ -1,3 +1,5 @@
+import '../../../app/widgets/horizon_flow.dart';
+import '../../../app/widgets/academy_app_bar.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
@@ -230,7 +232,7 @@ class _DashboardSettingsStudioState extends State<DashboardSettingsStudio> {
       textDirection: TextDirection.rtl,
       child: Scaffold(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          appBar: AppBar(
+          appBar: AcademyAppBar(
               title: const Text('إعدادات لوحة الطالب'),
               backgroundColor: Theme.of(context).colorScheme.primary,
               foregroundColor: Theme.of(context).colorScheme.onPrimary),
@@ -307,7 +309,7 @@ class _DashboardSettingsStudioState extends State<DashboardSettingsStudio> {
             Container(
                 padding: const EdgeInsets.all(12),
                 color: Colors.white,
-                child: Wrap(
+                child: HorizonFlow(
                     alignment: WrapAlignment.spaceBetween,
                     spacing: 8,
                     runSpacing: 8,

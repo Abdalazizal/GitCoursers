@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -9,6 +10,8 @@ import '../../core/academy/audio_listening.dart';
 import '../../core/academy/learning_hall_pdf_notes.dart';
 import '../../core/academy/learning_hall_video_observation.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Local data portability for PERSONAL observations only. This screen cannot
 /// touch official assessments, enrollment, curriculum or academic evidence.
@@ -100,7 +103,8 @@ class _PrivacyState extends State<LearningHallPrivacyScreen> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'تعذر التصدير دون تغيير السجلات: $e');
+        setState(() =>
+            _error = 'تعذر التصدير دون تغيير السجلات: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _working = false);
@@ -153,7 +157,9 @@ class _PrivacyState extends State<LearningHallPrivacyScreen> {
                 Text('حُذفت السجلات الشخصية المختارة من هذا الجهاز فقط.')));
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'لم تُحذف السجلات: $e');
+      if (mounted) {
+        setState(() => _error = 'لم تُحذف السجلات: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _working = false);
     }
@@ -164,7 +170,7 @@ class _PrivacyState extends State<LearningHallPrivacyScreen> {
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const Text('خصوصية سجل التعلم')),
+      appBar: AcademyAppBar(title: const Text('خصوصية سجل التعلم')),
       body: ValueListenableBuilder<int>(
           valueListenable: widget.store.revision,
           builder: (context, _, __) {
@@ -173,7 +179,7 @@ class _PrivacyState extends State<LearningHallPrivacyScreen> {
             try {
               rows = _read();
             } catch (e) {
-              issue = '$e';
+              issue = describeError(e);
             }
             return ListView(padding: const EdgeInsets.all(16), children: [
               const Text('تحكم في سجلاتك الشخصية على الجهاز فقط. '

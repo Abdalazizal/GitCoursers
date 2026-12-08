@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -129,7 +130,7 @@ class _PrivateDraftsState extends State<KnowledgePrivateDraftsScreen> {
             final filtered =
                 rows.where((r) => r.id.contains(query.trim())).toList();
             return Scaffold(
-                appBar: AppBar(
+                appBar: AcademyAppBar(
                     title: const Text('إدارة المسودات الخاصة'),
                     actions: [
                       IconButton(

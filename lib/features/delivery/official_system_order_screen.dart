@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -39,7 +40,7 @@ class _OfficialSystemOrderScreenState extends State<OfficialSystemOrderScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('ترتيب أنظمة الأكاديمية')),
+        appBar: AcademyAppBar(title: const Text('ترتيب أنظمة الأكاديمية')),
         body: SafeArea(
             child: FutureBuilder<List<Map<String, dynamic>>>(
           future: _systems,

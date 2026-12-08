@@ -1,6 +1,9 @@
+import '../../app/widgets/horizon_flow.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Free canvas (visualization only). Every proposed edge still enters the normal
 /// server-reviewed policy editor; dragging never unlocks an academic resource.
@@ -106,7 +109,9 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
         _error = null;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل توزيع الرسم: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تحميل توزيع الرسم: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _working = false);
     }
@@ -131,7 +136,9 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'لم يُحفظ الرسم: $e');
+      if (mounted) {
+        setState(() => _error = 'لم يُحفظ الرسم: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _working = false);
     }
@@ -157,7 +164,7 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
     try {
       await widget.onDraftLink?.call(prior.substring(7), key.substring(7));
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     }
   }
 
@@ -233,7 +240,7 @@ class _AcademyPrerequisiteGraphState extends State<AcademyPrerequisiteGraph> {
           'مصمم العلاقات الحر: حرّك البطاقات باللمس، كبّر المخطط، وتراجع عن التغييرات. '
           'توزيع البطاقات بصري ولا يغير حق الوصول.'),
       const SizedBox(height: 8),
-      Wrap(spacing: 7, runSpacing: 7, children: [
+      HorizonFlow(spacing: 7, runSpacing: 7, children: [
         OutlinedButton.icon(
             onPressed: _working || _undo.isEmpty ? null : _undoMove,
             icon: const Icon(Icons.undo),

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -10,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// V6.52: published question version bindings and cohort-wide rubric gap scan.
 /// No teacher can approve their own mappings. No training score becomes official.
@@ -112,7 +116,10 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
         }
       });
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر تحميل روابط المعايير: $e');
+      if (mounted) {
+        setState(
+            () => error = 'تعذر تحميل روابط المعايير: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -205,7 +212,10 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
         link['examQuestionRefs'] = parsed;
       });
     } catch (e) {
-      if (mounted) setState(() => error = 'تحقق من صيغة روابط المعايير: $e');
+      if (mounted) {
+        setState(
+            () => error = 'تحقق من صيغة روابط المعايير: ${describeError(e)}');
+      }
     } finally {
       assignments.dispose();
       questions.dispose();
@@ -257,7 +267,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
         revision = (res['revision'] as num).toInt();
       });
     } catch (e) {
-      if (mounted) setState(() => error = 'لم يعتمد الخادم العملية: $e');
+      if (mounted) {
+        setState(() => error = 'لم يعتمد الخادم العملية: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -288,7 +300,10 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
         cursor = res['nextCursor'] as String?;
       });
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر تحليل فجوات المعايير: $e');
+      if (mounted) {
+        setState(
+            () => error = 'تعذر تحليل فجوات المعايير: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -341,7 +356,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
         scannedCohort = cohortId;
       });
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر إكمال مسح الشعبة: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر إكمال مسح الشعبة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -385,7 +402,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر فحص خريطة الامتحان: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر فحص خريطة الامتحان: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -441,7 +460,8 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                   ]));
     } catch (e) {
       if (mounted) {
-        setState(() => error = 'تعذر التحقق من السجلات المعتمدة: $e');
+        setState(() =>
+            error = 'تعذر التحقق من السجلات المعتمدة: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -461,9 +481,9 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                         'snow'
                     ? Theme.of(context).scaffoldBackgroundColor
                     : AcademyProgramVisualIdentity.mist,
-            appBar: AppBar(
-                title:
-                    Text('المعايير والفجوات • ${widget.competency['title']}')),
+            appBar: AcademyAppBar(
+                title: Text(
+                    _titled('المعايير والفجوات', widget.competency['title']))),
             body: ListView(padding: const EdgeInsets.all(16), children: [
               Card(
                   child: Padding(
@@ -594,7 +614,7 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                                   keyboardType: TextInputType.number,
                                   decoration: const InputDecoration(
                                       labelText: 'حد الفجوة 1–100 (اختياري)')),
-                              Wrap(spacing: 8, runSpacing: 8, children: [
+                              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                                 OutlinedButton(
                                     onPressed: busy
                                         ? null
@@ -713,4 +733,10 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
               if (busy) const LinearProgressIndicator(),
             ])));
   }
+}
+
+/// «base • name», or just «base» when the record has no name yet.
+String _titled(String base, Object? name) {
+  final text = '${name ?? ''}'.trim();
+  return text.isEmpty || text == 'null' ? base : '$base • $text';
 }

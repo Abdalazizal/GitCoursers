@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../../app/widgets/cloud_required.dart';
@@ -136,7 +137,7 @@ class CommunityHubScreen extends StatelessWidget {
     };
 
     return Scaffold(
-      appBar: AppBar(title: Text(title ?? _titles[focus]!)),
+      appBar: AcademyAppBar(title: Text(title ?? _titles[focus]!)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         for (final w in body)
           Padding(padding: const EdgeInsets.only(bottom: 10), child: w),

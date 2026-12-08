@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
@@ -17,6 +19,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
 import 'academy_learning_inbox_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Owner-only provider calendar integration; all tokens stay encrypted on server.
 /// Incoming changes are reviewed, NEVER silently written to approved schedules.
@@ -117,7 +121,7 @@ class _AcademyCalendarConnectState
       await _loadPushPolicy();
       if (_staff) await _status();
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     }
   }
 
@@ -155,7 +159,9 @@ class _AcademyCalendarConnectState
     try {
       await work();
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر إتمام الطلب: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر إتمام الطلب: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -405,7 +411,7 @@ class _AcademyCalendarConnectState
       child: Theme(
           data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
           child: Scaffold(
-              appBar: AppBar(
+              appBar: AcademyAppBar(
                   title: const Text('مزامنة التقويم والتنبيهات'),
                   actions: [
                     IconButton(
@@ -532,54 +538,58 @@ class _AcademyCalendarConnectState
                                                     'تغيير: ${review['reason']} — ${review['day']}'),
                                                 Text(
                                                     'النشاط: ${review['slotId']} • ${review['remote']?['title'] ?? 'محذوف'}'),
-                                                Wrap(spacing: 8, children: [
-                                                  if (review['remote'] is Map &&
-                                                      review['remote']
-                                                              ['deleted'] !=
-                                                          true)
-                                                    TextButton(
-                                                        onPressed: _busy
-                                                            ? null
-                                                            : () =>
-                                                                _do(() async {
-                                                                  await _call(
-                                                                      'academyCalendarReconcile',
-                                                                      {
-                                                                        'action':
-                                                                            'keepLocal',
-                                                                        'provider':
-                                                                            provider,
-                                                                        'reviewId':
-                                                                            review['reviewId']
-                                                                      });
-                                                                  await _loadReviews(
-                                                                      provider);
-                                                                }),
-                                                        child: const Text(
-                                                            'إبقاء موعد الأكاديمية في التقويم')),
-                                                  if (review['remote'] is Map &&
-                                                      review['remote']
-                                                              ['deleted'] !=
-                                                          true)
-                                                    TextButton(
-                                                        onPressed: _busy
-                                                            ? null
-                                                            : () => _review(
-                                                                provider,
-                                                                review,
-                                                                true),
-                                                        child: const Text(
-                                                            'إنشاء طلب مراجعة أكاديمية')),
-                                                  TextButton(
-                                                      onPressed: _busy
-                                                          ? null
-                                                          : () => _review(
-                                                              provider,
-                                                              review,
-                                                              false),
-                                                      child: const Text(
-                                                          'تجاهل التغيير')),
-                                                ]),
+                                                HorizonFlow(
+                                                    spacing: 8,
+                                                    children: [
+                                                      if (review['remote']
+                                                              is Map &&
+                                                          review['remote']
+                                                                  ['deleted'] !=
+                                                              true)
+                                                        TextButton(
+                                                            onPressed: _busy
+                                                                ? null
+                                                                : () => _do(
+                                                                        () async {
+                                                                      await _call(
+                                                                          'academyCalendarReconcile',
+                                                                          {
+                                                                            'action':
+                                                                                'keepLocal',
+                                                                            'provider':
+                                                                                provider,
+                                                                            'reviewId':
+                                                                                review['reviewId']
+                                                                          });
+                                                                      await _loadReviews(
+                                                                          provider);
+                                                                    }),
+                                                            child: const Text(
+                                                                'إبقاء موعد الأكاديمية في التقويم')),
+                                                      if (review['remote']
+                                                              is Map &&
+                                                          review['remote']
+                                                                  ['deleted'] !=
+                                                              true)
+                                                        TextButton(
+                                                            onPressed: _busy
+                                                                ? null
+                                                                : () => _review(
+                                                                    provider,
+                                                                    review,
+                                                                    true),
+                                                            child: const Text(
+                                                                'إنشاء طلب مراجعة أكاديمية')),
+                                                      TextButton(
+                                                          onPressed: _busy
+                                                              ? null
+                                                              : () => _review(
+                                                                  provider,
+                                                                  review,
+                                                                  false),
+                                                          child: const Text(
+                                                              'تجاهل التغيير')),
+                                                    ]),
                                               ],
                                             ]))),
                               OutlinedButton.icon(

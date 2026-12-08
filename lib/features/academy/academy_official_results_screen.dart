@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/widgets/cloud_required.dart';
@@ -8,6 +10,8 @@ import 'package:flutter/material.dart';
 import '../../core/academy/academy_official_results_cloud.dart';
 import 'academy_imported_corrections_screen.dart';
 import '../assessments/academy_exam_desk_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Institution staff grade register. Approvals are deliberately server-side;
 /// this form is not a substitute for institution-issued exam source material.
@@ -67,7 +71,7 @@ class _AcademyOfficialResultsScreenState
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -85,8 +89,9 @@ class _AcademyOfficialResultsScreenState
       return true;
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('تعذرت العملية دون تغيير النتيجة: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content:
+                Text('تعذرت العملية دون تغيير النتيجة: ${describeError(e)}')));
       }
       return false;
     } finally {
@@ -481,7 +486,7 @@ class _AcademyOfficialResultsScreenState
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('سجل النتائج والاعتمادات المؤسسية'),
             actions: [
               IconButton(
@@ -489,12 +494,12 @@ class _AcademyOfficialResultsScreenState
                   tooltip: 'تحديث السجل',
                   icon: const Icon(Icons.refresh)),
             ]),
-        floatingActionButton: _role.isNotEmpty
+        floatingActionButton: autoHideFab(_role.isNotEmpty
             ? FloatingActionButton.extended(
                 onPressed: _busy ? null : () => _edit(),
                 icon: const Icon(Icons.add),
                 label: const Text('نتيجة جديدة'))
-            : null,
+            : null),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const Card(
               child: Padding(

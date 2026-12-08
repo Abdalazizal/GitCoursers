@@ -1,0 +1,158 @@
+name: SHCA builds for every platform
+# V6.207 phase 7: one workflow builds the app for Android, Web, Windows,
+# Linux, macOS and iOS (unsigned) with the same Flutter version as the
+# verified local builds, and keeps each build as a downloadable artifact.
+#
+# Accounts (sign-in) work in a build only when it carries the Firebase
+# configuration. Store the content of config/firebase.json (see
+# config/README_AR.md) in the repository secret FIREBASE_CONFIG_JSON; without
+# it every build still works, on the device only, and says so at sign-in.
+# Android release signing: secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEY_ALIAS,
+# ANDROID_KEY_PASSWORD, ANDROID_STORE_PASSWORD. Without them the APK is
+# signed with a throwaway debug key: installable for testing, not for a store.
+on:
+  push:
+    branches: ['claude/**', 'main', 'master']
+    paths-ignore: ['docs/**', 'delivery/**', '**/*.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shca-builds-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  FLUTTER_VERSION: '3.47.9'
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Firebase configuration (optional)
+        shell: bash
+        env:
+          FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
+        run: tool/ci/write_firebase_config.sh
+      - name: Release signing key (optional)
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+        run: tool/ci/write_android_signing.sh
+      - run: flutter build apk --release --split-per-abi $(cat build/dart_defines.txt)
+      - run: flutter build appbundle --release $(cat build/dart_defines.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shca-android
+          path: |
+            build/app/outputs/flutter-apk/*-release.apk
+            build/app/outputs/bundle/release/*.aab
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Firebase configuration (optional)
+        shell: bash
+        env:
+          FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
+        run: tool/ci/write_firebase_config.sh
+      - run: flutter build web --release $(cat build/dart_defines.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shca-web
+          path: build/web
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Firebase configuration (optional)
+        shell: bash
+        env:
+          FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
+        run: tool/ci/write_firebase_config.sh
+      - shell: bash
+        run: flutter build windows --release $(cat build/dart_defines.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shca-windows
+          path: build/windows/x64/runner/Release
+
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libsecret-1-dev libjsoncpp-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter build linux --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shca-linux
+          path: build/linux/x64/release/bundle
+
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Firebase configuration (optional)
+        shell: bash
+        env:
+          FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
+        run: tool/ci/write_firebase_config.sh
+      - run: flutter build macos --release $(cat build/dart_defines.txt)
+      - run: flutter build ios --release --no-codesign $(cat build/dart_defines.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shca-macos
+          path: build/macos/Build/Products/Release/*.app

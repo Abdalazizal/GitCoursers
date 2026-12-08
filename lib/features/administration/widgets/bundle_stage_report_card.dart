@@ -1,3 +1,5 @@
+import '../../../app/widgets/horizon_info_chip.dart';
+import '../../../app/widgets/horizon_flow.dart';
 import 'package:flutter/material.dart';
 import '../../../core/administration/recovery_bundle/bundle_stage_report.dart';
 import '../../../core/administration/recovery_bundle/bundle_migration_report.dart';
@@ -39,10 +41,10 @@ class BundleStageReportCard extends StatelessWidget {
                               : 'تعارض بين الخطة وتقرير الإنشاء'),
                       subtitle: const Text(
                           'لا يثبت التقرير وحده سلامة التخزين الآن أو صلاحية الترحيل الإنتاجي.')),
-                  Wrap(spacing: 8, runSpacing: 6, children: [
-                    Chip(label: Text('${r.records} سجلًا')),
-                    Chip(label: Text('${r.assets} مرفقًا')),
-                    Chip(
+                  HorizonFlow(spacing: 8, runSpacing: 6, children: [
+                    HorizonInfoChip(label: Text('${r.records} سجلًا')),
+                    HorizonInfoChip(label: Text('${r.assets} مرفقًا')),
+                    HorizonInfoChip(
                         label: Text(
                             '${(r.bytes / 1048576).toStringAsFixed(2)} MiB'))
                   ]),

@@ -1,3 +1,7 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -18,6 +22,8 @@ import '../../app/widgets/dashboard_visual_scope.dart';
 
 import '../../app/widgets/reference_design_shell.dart';
 import '../../app/widgets/reference_analytics.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// On-device library. Text and bibliographic entries are user-provided.
 /// Does not fetch remote files or assert that a URL is licensed for reuse.
@@ -110,7 +116,7 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
       annotationsRaw = widget.store.read(LibraryCatalog.annotationsKey);
       error = null;
     } catch (e) {
-      error = 'تعذر فتح المكتبة؛ لم يتم استبدال البيانات: $e';
+      error = 'تعذر فتح المكتبة؛ لم يتم استبدال البيانات: ${describeError(e)}';
     }
   }
 
@@ -151,7 +157,8 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
       }
       return true;
     } catch (e) {
-      _toast('تعذر الحفظ؛ لم تُعتمد التغييرات. أعد فتح الشاشة. $e');
+      _toast(
+          'تعذر الحفظ؛ لم تُعتمد التغييرات. أعد فتح الشاشة. ${describeError(e)}');
       return false;
     } finally {
       if (mounted) setState(() => busy = false);
@@ -321,7 +328,8 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                                                   tags.text));
                                       Navigator.pop(dialogContext, result);
                                     } catch (e) {
-                                      refresh(() => validation = e.toString());
+                                      refresh(
+                                          () => validation = describeError(e));
                                     }
                                   },
                                   child: const Text('تحقق واحفظ'))
@@ -467,7 +475,7 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                                           location: location.text);
                                   Navigator.pop(ctx, result);
                                 } catch (e) {
-                                  update(() => problem = e.toString());
+                                  update(() => problem = describeError(e));
                                 }
                               },
                               child: const Text('حفظ الملاحظة'))
@@ -617,7 +625,7 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                                             update(() => percentage = v))),
                                 Text('${percentage.round()}%')
                               ]),
-                              Wrap(
+                              HorizonFlow(
                                   alignment: WrapAlignment.end,
                                   spacing: 8,
                                   children: [
@@ -707,7 +715,7 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
         }
       }
     } catch (e) {
-      _toast('ملف مكتبة غير صالح؛ لم تُعدّل أي سجلات: $e');
+      _toast('ملف مكتبة غير صالح؛ لم تُعدّل أي سجلات: ${describeError(e)}');
     }
   }
 
@@ -811,15 +819,15 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                                     value: (item['progress'] as int) / 100,
                                     minHeight: 6)),
                             const SizedBox(height: 6),
-                            Wrap(spacing: 6, runSpacing: 6, children: [
-                              Chip(
+                            HorizonFlow(spacing: 6, runSpacing: 6, children: [
+                              HorizonInfoChip(
                                   label: Text('التقدم ${item['progress']}%'),
                                   visualDensity: VisualDensity.compact),
-                              Chip(
+                              HorizonInfoChip(
                                   label: Text('$notesCount ملاحظة'),
                                   visualDensity: VisualDensity.compact),
                               if ((item['text'] as String).isNotEmpty)
-                                const Chip(
+                                const HorizonInfoChip(
                                     label: Text('نص متاح دون اتصال'),
                                     visualDensity: VisualDensity.compact),
                             ]),
@@ -905,7 +913,7 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
     final collections =
         items.map((e) => e['collection'] as String).toSet().toList()..sort();
     return Scaffold(
-      appBar: AppBar(
+      appBar: AcademyAppBar(
           title: const Text('المكتبة الرقمية'),
           bottom: const HorizonAppBarAccent(),
           actions: [
@@ -930,12 +938,12 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                 onPressed: () => setState(_load),
                 icon: const Icon(Icons.refresh)),
           ]),
-      floatingActionButton: error != null || busy
+      floatingActionButton: autoHideFab(error != null || busy
           ? null
           : FloatingActionButton.extended(
               onPressed: () => _editItem(),
               icon: const Icon(Icons.add),
-              label: const Text('إضافة مادة')),
+              label: const Text('إضافة مادة'))),
       body: error != null
           ? Center(
               child: Padding(

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../app/widgets/academy_ui_kit.dart';
@@ -9,6 +10,8 @@ import '../../core/academy/lesson_presentation.dart';
 import '../../core/storage/local_store.dart';
 import '../../app/widgets/horizon_motion_surface.dart';
 import 'lesson_reading_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// A real, lightweight interactive presentation of locally published lesson
 /// paragraphs. Does not claim PPTX import, AI media generation, or cloud access.
@@ -51,7 +54,7 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
               'أُعيدت قراءة $lessonCount درس من بيانات الأكاديمية المحلية')));
     } catch (exception) {
       if (!mounted) return;
-      setState(() => error = '$exception');
+      setState(() => error = describeError(exception));
       ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('تعذرت إعادة قراءة الدروس المحفوظة')));
     }
@@ -87,7 +90,7 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
       if (index >= slides.length) index = 0;
       error = null;
     } catch (e) {
-      error = 'تعذّر قراءة المحتوى دون تغييره: $e';
+      error = 'تعذّر قراءة المحتوى دون تغييره: ${describeError(e)}';
       available = const [];
     }
     final current = selected;
@@ -95,7 +98,8 @@ class _LessonPresentationScreenState extends State<LessonPresentationScreen> {
     // or divide by zero for that valid empty-content state.
     final hasSlides = slides.isNotEmpty;
     return Scaffold(
-      appBar: AppBar(title: const Text('قاعة العروض التفاعلية'), actions: [
+      appBar:
+          AcademyAppBar(title: const Text('قاعة العروض التفاعلية'), actions: [
         IconButton(
             tooltip: 'إظهار قائمة الشرائح',
             icon: Icon(showOverview

@@ -1,3 +1,4 @@
+import '../../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app/widgets/cloud_required.dart';
@@ -140,7 +141,7 @@ class AssistantHubScreen extends StatelessWidget {
     };
 
     return Scaffold(
-      appBar: AppBar(title: Text(heading)),
+      appBar: AcademyAppBar(title: Text(heading)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         Text('المساعد التعليمي', style: theme.textTheme.titleLarge),
         const SizedBox(height: 8),

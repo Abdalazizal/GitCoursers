@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -5,6 +7,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Student-led verification of previously *approved* lessons of a large unit.
 /// The server owns the evidence, enrollment binding, epochs and audit trail.
@@ -51,7 +55,7 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
             widget.units.length > 1 ? widget.units[1]['id'] as String : null;
       });
     } catch (e) {
-      if (mounted) setState(() => _message = '$e');
+      if (mounted) setState(() => _message = describeError(e));
     }
   }
 
@@ -145,7 +149,9 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
         _current = false;
       });
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذر اختيار الشعبة: $e');
+      if (mounted) {
+        setState(() => _message = 'تعذر اختيار الشعبة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -161,7 +167,9 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
     try {
       _apply(await _call('status'));
     } catch (e) {
-      if (mounted) setState(() => _message = 'تعذر فحص الحالة: $e');
+      if (mounted) {
+        setState(() => _message = 'تعذر فحص الحالة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -218,7 +226,9 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
             : 'لم يكتمل الفحص؛ اضغط استكمال بعد مراجعة المتطلبات.');
       }
     } catch (e) {
-      if (mounted) setState(() => _message = 'لم يُعتمد الإثبات: $e');
+      if (mounted) {
+        setState(() => _message = 'لم يُعتمد الإثبات: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -228,7 +238,8 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
   Widget build(BuildContext context) => Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar: AppBar(title: const Text('إثبات متطلبات فتح الوحدة')),
+            appBar:
+                AcademyAppBar(title: const Text('إثبات متطلبات فتح الوحدة')),
             body: ListView(padding: const EdgeInsets.all(16), children: [
               const Text(
                   'فحص آمن للدروس المعتمدة في الوحدة السابقة أو الوحدة المختارة نفسها. '
@@ -289,7 +300,7 @@ class _UnitProofState extends State<AcademyUnitProofScreen> {
                             'الصفحات: ${_state!['pages'] ?? 0} — '
                             'مراجعة: ${_state!['revision'] ?? 0}'))),
               if (_busy) const LinearProgressIndicator(),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 FilledButton.icon(
                     onPressed: _busy ? null : _run,
                     icon: const Icon(Icons.fact_check_outlined),

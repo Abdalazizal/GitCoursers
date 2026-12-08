@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_select_field.dart';
 import 'dart:async';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -7,6 +9,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import '../../core/labs/science_models.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Physics and mathematics experiments with a real equation-driven plot.
 /// Results are educational calculations, not physical sensor measurements.
@@ -91,7 +95,7 @@ class _ScienceLabScreenState extends State<ScienceLabScreen> {
       await Clipboard.setData(ClipboardData(text: '\uFEFF$csv'));
       _notice('نُسخت جميع نقاط القياس المحسوبة (51) بصيغة CSV');
     } catch (e) {
-      _notice('تعذر تصدير القياسات: $e');
+      _notice('تعذر تصدير القياسات: ${describeError(e)}');
     }
   }
 
@@ -105,7 +109,8 @@ class _ScienceLabScreenState extends State<ScienceLabScreen> {
       if (errors.isNotEmpty) throw FormatException(errors.first);
     } catch (e) {
       history = [];
-      readError = 'تعذر قراءة التجارب: $e. لن نستبدل البيانات المتضررة.';
+      readError =
+          'تعذر قراءة التجارب: ${describeError(e)}. لن نستبدل البيانات المتضررة.';
     }
   }
 
@@ -150,7 +155,7 @@ class _ScienceLabScreenState extends State<ScienceLabScreen> {
       }
       _notice('حُفظت التجربة الرياضية في سجلك المحلي');
     } catch (e) {
-      _notice('تعذر الحفظ: $e');
+      _notice('تعذر الحفظ: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -184,7 +189,7 @@ class _ScienceLabScreenState extends State<ScienceLabScreen> {
         });
       }
     } catch (e) {
-      _notice('تعذر الحذف: $e');
+      _notice('تعذر الحذف: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -243,7 +248,7 @@ class _ScienceLabScreenState extends State<ScienceLabScreen> {
         : null;
     final points = motion?.points ?? linear!.points;
     return Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title:
                 Text(widget.entryTitle ?? 'مختبر التحديات العلمية التفاعلية')),
         body: HorizonListView
@@ -333,7 +338,7 @@ class _ScienceLabScreenState extends State<ScienceLabScreen> {
                         Text('محاكاة زمنية قابلة للتحكم',
                             style: theme.textTheme.titleMedium),
                         const SizedBox(height: 8),
-                        Wrap(spacing: 8, runSpacing: 8, children: [
+                        HorizonFlow(spacing: 8, runSpacing: 8, children: [
                           FilledButton.tonalIcon(
                               onPressed: _togglePlayback,
                               icon: Icon(_playbackTimer == null

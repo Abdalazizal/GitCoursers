@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
@@ -100,7 +103,7 @@ class _LearningHallScreenState extends State<LearningHallScreen> {
       AcademySnowScope(builder: _buildContent);
 
   Widget _buildContent(BuildContext context) => Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
           title: const Text('قاعة التعلم الذكية'),
           actions: [
             IconButton(
@@ -140,23 +143,23 @@ class _LearningHallScreenState extends State<LearningHallScreen> {
                             'الإحصاءات أدناه مستمدة من الجهاز، ولا تعتبر حضورًا رسميًا أو درجات أو إثبات إتقان. '
                             'المحتوى المؤسسي والفتح النهائي يخضعان للتحقق من الخادم.'),
                         const SizedBox(height: 12),
-                        Wrap(spacing: 8, runSpacing: 8, children: [
-                          Chip(
+                        HorizonFlow(spacing: 8, runSpacing: 8, children: [
+                          HorizonInfoChip(
                               avatar: const Icon(Icons.play_circle_outline,
                                   size: 18),
                               label: Text('قيد الدراسة: ${snapshot.active}')),
-                          Chip(
+                          HorizonInfoChip(
                               avatar: const Icon(Icons.check_circle_outline,
                                   size: 18),
                               label: Text('مدروس محليًا: ${snapshot.studied}')),
-                          Chip(
+                          HorizonInfoChip(
                               avatar: const Icon(Icons.lock_outline, size: 18),
                               label: Text('مقفل: ${snapshot.blocked}')),
-                          Chip(
+                          HorizonInfoChip(
                               avatar: const Icon(Icons.sticky_note_2_outlined,
                                   size: 18),
                               label: Text('الملاحظات: ${snapshot.notes}')),
-                          Chip(
+                          HorizonInfoChip(
                               avatar: const Icon(Icons.offline_pin_outlined,
                                   size: 18),
                               label: Text(
@@ -178,7 +181,7 @@ class _LearningHallScreenState extends State<LearningHallScreen> {
                 Text('أدوات قاعة التعلم',
                     style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 8),
-                Wrap(spacing: 8, runSpacing: 8, children: [
+                HorizonFlow(spacing: 8, runSpacing: 8, children: [
                   _module(Icons.ondemand_video_outlined, 'استوديو الفيديو',
                       () => _open(MediaStudio(store: widget.store))),
                   _module(Icons.headphones_outlined, 'صوت الدرس',
@@ -345,26 +348,28 @@ class _LearningHallScreenState extends State<LearningHallScreen> {
                     '${item.blockedBy.length > 3 ? '…' : ''}'),
               ),
             const SizedBox(height: 8),
-            Wrap(spacing: 7, runSpacing: 7, children: [
+            HorizonFlow(spacing: 7, runSpacing: 7, children: [
               if (item.readingParagraph > 0)
-                Chip(
+                HorizonInfoChip(
                     label: Text(
                         'القراءة: ${item.readingParagraph}/${item.readingParagraphs}')),
               if (item.noteCount > 0)
-                Chip(label: Text('ملاحظات: ${item.noteCount}')),
+                HorizonInfoChip(label: Text('ملاحظات: ${item.noteCount}')),
               if (item.videoWatchedMs > 0)
-                Chip(label: Text('فيديو مرصود: ${_time(item.videoWatchedMs)}')),
+                HorizonInfoChip(
+                    label: Text('فيديو مرصود: ${_time(item.videoWatchedMs)}')),
               if (item.hasAudioHistory)
-                const Chip(label: Text('سجل صوتي محلي')),
+                const HorizonInfoChip(label: Text('سجل صوتي محلي')),
               if (item.pdfFileCount > 0)
-                Chip(
+                HorizonInfoChip(
                     label: Text(
                         'PDF: ${item.pdfFileCount} ملف • ${item.pdfNoteCount} ملاحظة')),
               if (item.localAttachmentCount > 0)
-                Chip(label: Text('مرفقات: ${item.localAttachmentCount}')),
+                HorizonInfoChip(
+                    label: Text('مرفقات: ${item.localAttachmentCount}')),
             ]),
             const SizedBox(height: 8),
-            Wrap(spacing: 8, runSpacing: 8, children: [
+            HorizonFlow(spacing: 8, runSpacing: 8, children: [
               FilledButton.tonalIcon(
                 onPressed: blocked
                     ? null

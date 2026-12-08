@@ -294,8 +294,13 @@ class HorizonReorderableListView extends StatelessWidget {
 Future<T?> horizonShowDialog<T>(
     {required BuildContext context,
     required WidgetBuilder builder,
-    bool barrierDismissible = true}) async {
+    bool barrierDismissible = true,
+    bool fullscreenOnPhone = false}) async {
   final prefs = MotionScope.of(context);
+  // A dialog drawn full screen on a phone covers the status bar itself;
+  // inside a SafeArea the dim barrier showed as a grey band above it.
+  final fullscreen =
+      fullscreenOnPhone && MediaQuery.sizeOf(context).width < 600;
   final navigator = Navigator.of(context, rootNavigator: true);
   final route = RawDialogRoute<T>(
       barrierDismissible: barrierDismissible,
@@ -306,8 +311,9 @@ Future<T?> horizonShowDialog<T>(
           horizonTransition(prefs, animation, child,
               still: MediaQuery.disableAnimationsOf(ctx) ||
                   !PerformanceScope.of(ctx).animateEntrance),
-      pageBuilder: (ctx, animation, secondary) =>
-          SafeArea(child: Center(child: builder(ctx))));
+      pageBuilder: (ctx, animation, secondary) => fullscreen
+          ? builder(ctx)
+          : SafeArea(child: Center(child: builder(ctx))));
   final result = await navigator.push<T>(route);
   await route.completed;
   return result;

@@ -1,3 +1,4 @@
+import 'horizon_surfaces.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -126,9 +127,10 @@ class ReferenceDonutChart extends StatelessWidget {
         subtitle: subtitle,
         icon: Icons.donut_large_rounded,
         child: total == 0
-            ? const SizedBox(
-                height: 142,
-                child: Center(child: Text('لا توجد بيانات للرسم بعد')))
+            ? const Padding(
+                padding: EdgeInsets.symmetric(vertical: 14),
+                child: HorizonInlineEmpty('لا توجد بيانات للرسم بعد',
+                    icon: Icons.insights_outlined))
             : Column(children: [
                 SizedBox(
                     height: 128,
@@ -290,9 +292,10 @@ class ReferenceBarsChart extends StatelessWidget {
         subtitle: subtitle,
         icon: Icons.bar_chart_rounded,
         child: peak == 0
-            ? const SizedBox(
-                height: 142,
-                child: Center(child: Text('لا توجد بيانات للرسم بعد')))
+            ? const Padding(
+                padding: EdgeInsets.symmetric(vertical: 14),
+                child: HorizonInlineEmpty('لا توجد بيانات للرسم بعد',
+                    icon: Icons.insights_outlined))
             : Column(children: [
                 for (var i = 0; i < metrics.length; i++)
                   Semantics(

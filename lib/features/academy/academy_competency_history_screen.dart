@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
@@ -12,6 +14,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Historical snapshots are archived training data, never live official grades.
 class AcademyCompetencyHistoryScreen extends StatelessWidget {
@@ -117,7 +121,10 @@ class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
         _cursor = reply['nextCursor'] as String?;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل التقارير التاريخية: $e');
+      if (mounted) {
+        setState(() =>
+            _error = 'تعذر تحميل التقارير التاريخية: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -134,7 +141,9 @@ class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
           'cohortHistoryCompare', {'leftId': _left, 'rightId': _right});
       if (mounted) setState(() => _comparison = data);
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذرت المقارنة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذرت المقارنة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -178,7 +187,7 @@ class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
       }
       throw StateError('بلغ التصدير حد 1000 لقطة؛ استخدم دفعات منفصلة');
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر التصدير: $e');
+      if (mounted) setState(() => _error = 'تعذر التصدير: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -239,7 +248,8 @@ class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(title: const Text('تاريخ إتقان الشعب ومقارنتها')),
+          appBar:
+              AcademyAppBar(title: const Text('تاريخ إتقان الشعب ومقارنتها')),
           body: Container(
               decoration: BoxDecoration(
                   gradient: AcademyProgramVisualIdentity.backgroundFor(
@@ -269,7 +279,7 @@ class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
                               style: TextStyle(color: Color(0xFFBCEFFE))),
                         ])),
                 const SizedBox(height: 12),
-                Wrap(spacing: 8, runSpacing: 5, children: [
+                HorizonFlow(spacing: 8, runSpacing: 5, children: [
                   OutlinedButton.icon(
                       onPressed: _busy ? null : () => _load(reset: true),
                       icon: const Icon(Icons.refresh),

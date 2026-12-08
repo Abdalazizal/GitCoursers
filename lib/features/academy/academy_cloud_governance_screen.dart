@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
@@ -16,6 +18,8 @@ import 'academy_program_admissions_screen.dart';
 import 'academy_department_enterprise_screen.dart';
 import 'academy_lesson_assets_screen.dart';
 import 'academy_units_management_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Server-authoritative workflow. This screen never writes to local curriculum
 /// or directly to protected Firestore catalog documents.
@@ -237,7 +241,7 @@ class _AcademyCloudGovernanceScreenState
         _role = token.claims?['role']?.toString();
       });
     } catch (e) {
-      if (mounted) setState(() => _message = '$e');
+      if (mounted) setState(() => _message = describeError(e));
     }
   }
 
@@ -397,7 +401,10 @@ class _AcademyCloudGovernanceScreenState
             _message = 'حُفظت المسودة على الخادم. راجع الحالة قبل المتابعة.');
       }
     } catch (e) {
-      if (mounted) setState(() => _message = 'فشل الحفظ دون تعديل محلي: $e');
+      if (mounted) {
+        setState(
+            () => _message = 'فشل الحفظ دون تعديل محلي: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -421,7 +428,9 @@ class _AcademyCloudGovernanceScreenState
       });
       if (mounted) setState(() => _message = 'تم تسجيل القرار على الخادم');
     } catch (e) {
-      if (mounted) setState(() => _message = 'رفض الخادم القرار: $e');
+      if (mounted) {
+        setState(() => _message = 'رفض الخادم القرار: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -506,7 +515,8 @@ class _AcademyCloudGovernanceScreenState
   Widget _buildContent(BuildContext context) {
     final editor = _role == 'teacher' || _role == 'admin';
     return Scaffold(
-        appBar: AppBar(title: const Text('الحوكمة المؤسسية للمناهج والدورات')),
+        appBar: AcademyAppBar(
+            title: const Text('الحوكمة المؤسسية للمناهج والدورات')),
         body: _institution == null || _institution!.isEmpty
             ? Center(
                 child:
@@ -611,7 +621,7 @@ class _AcademyCloudGovernanceScreenState
                         builder: (context, snapshot) {
                           if (snapshot.hasError) {
                             return Text(
-                                'تعذر قراءة المستويات العليا: ${snapshot.error}');
+                                'تعذر قراءة المستويات العليا: ${describeError(snapshot.error)}');
                           }
                           if (!snapshot.hasData) {
                             return const Text(
@@ -656,7 +666,7 @@ class _AcademyCloudGovernanceScreenState
                         builder: (context, snapshot) {
                           if (snapshot.hasError) {
                             return Text(
-                                'تعذر قراءة الأقسام: ${snapshot.error}');
+                                'تعذر قراءة الأقسام: ${describeError(snapshot.error)}');
                           }
                           if (!snapshot.hasData) {
                             return const Text(
@@ -1003,7 +1013,7 @@ class _AcademyCloudGovernanceScreenState
                         builder: (context, snapshot) {
                           if (snapshot.hasError) {
                             return Text(
-                                'تعذر قراءة وحدات الدورة: ${snapshot.error}');
+                                'تعذر قراءة وحدات الدورة: ${describeError(snapshot.error)}');
                           }
                           final row = snapshot.data?.data();
                           if (row?['type'] != 'course' ||
@@ -1159,7 +1169,8 @@ class _AcademyCloudGovernanceScreenState
                       .snapshots(),
                   builder: (context, snapshot) {
                     if (snapshot.hasError) {
-                      return Text('تعذر قراءة السجلات: ${snapshot.error}');
+                      return Text(
+                          'تعذر قراءة السجلات: ${describeError(snapshot.error)}');
                     }
                     if (!snapshot.hasData) {
                       return const LinearProgressIndicator();
@@ -1281,7 +1292,7 @@ class _AcademyCloudGovernanceScreenState
                                 : null,
                           ));
                         }),
-                      Wrap(spacing: 12, children: [
+                      HorizonFlow(spacing: 12, children: [
                         TextButton.icon(
                             onPressed: _pageAfter == null
                                 ? null

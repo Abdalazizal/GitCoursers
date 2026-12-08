@@ -1,5 +1,8 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 typedef ExamSlotLoader = Future<Map<String, dynamic>> Function(
     String cohortId, String from, String to);
@@ -93,7 +96,9 @@ class _ExamSchedulePickerState extends State<ExamSchedulePicker> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذرت قراءة حصص الشعبة. $e');
+      if (mounted) {
+        setState(() => _error = 'تعذرت قراءة حصص الشعبة. ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -116,7 +121,7 @@ class _ExamSchedulePickerState extends State<ExamSchedulePicker> {
   Widget build(BuildContext context) => Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-          appBar: AppBar(title: const Text('حصص الشعبة')),
+          appBar: AcademyAppBar(title: const Text('حصص الشعبة')),
           body: SafeArea(
               child: Column(children: [
             Padding(

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'dart:convert';
@@ -9,6 +11,8 @@ import '../../core/storage/local_store.dart';
 import '../../core/home/home_resume.dart';
 import '../../core/content/book_file_importer.dart';
 import 'platform/pdf_view.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class LocalFilesScreen extends StatefulWidget {
   const LocalFilesScreen(
@@ -82,7 +86,7 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
       }
       error = null;
     } catch (e) {
-      error = 'تعذر قراءة الملفات دون تغيير بياناتك: $e';
+      error = 'تعذر قراءة الملفات دون تغيير بياناتك: ${describeError(e)}';
     }
   }
 
@@ -156,7 +160,7 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
       if (mounted) setState(_load);
       notify('حُفظ الملف الأصلي على هذا الجهاز');
     } catch (e) {
-      notify('لم يُحفظ الملف: $e');
+      notify('لم يُحفظ الملف: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -171,7 +175,7 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
           type: FileType.custom,
           allowedExtensions: [f['extension']]);
     } catch (e) {
-      notify('تعذر التنزيل: $e');
+      notify('تعذر التنزيل: ${describeError(e)}');
     }
   }
 
@@ -207,7 +211,7 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
         });
       }
     }).catchError((Object e) {
-      notify('تعذر حفظ صفحة PDF؛ بقي ملفك دون تغيير: $e');
+      notify('تعذر حفظ صفحة PDF؛ بقي ملفك دون تغيير: ${describeError(e)}');
     });
   }
 
@@ -229,14 +233,14 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
         } catch (e) {
           canBookmark = false;
           notify(
-              'نقاط المتابعة غير قابلة للقراءة؛ سنفتح الملف دون تعديلها: $e');
+              'نقاط المتابعة غير قابلة للقراءة؛ سنفتح الملف دون تعديلها: ${describeError(e)}');
         }
       }
       await Navigator.of(context).push(MaterialPageRoute(
           builder: (ctx) => DefaultTabController(
               length: f['extension'] == 'pdf' ? 2 : 1,
               child: Scaffold(
-                  appBar: AppBar(
+                  appBar: AcademyAppBar(
                       title: Text(f['name']),
                       actions: [
                         IconButton(
@@ -276,7 +280,7 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
                   ])))));
       if (mounted) setState(_load);
     } catch (e) {
-      notify('تعذر فتح الملف: $e');
+      notify('تعذر فتح الملف: ${describeError(e)}');
     }
   }
 
@@ -294,17 +298,17 @@ class _LocalFilesScreenState extends State<LocalFilesScreen> {
             (f['name'] as String).toLowerCase().contains(query.toLowerCase()))
         .toList();
     return Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title:
                 Text(widget.pdfOnly ? 'قارئ PDF' : 'الكتب والملفات المحفوظة')),
-        floatingActionButton: error != null
+        floatingActionButton: autoHideFab(error != null
             ? null
             : FloatingActionButton.extended(
                 onPressed: busy ? null : _upload,
                 icon: busy
                     ? const CircularProgressIndicator()
                     : const Icon(Icons.upload_file),
-                label: Text(widget.pdfOnly ? 'إضافة PDF' : 'تحميل كتاب')),
+                label: Text(widget.pdfOnly ? 'إضافة PDF' : 'تحميل كتاب'))),
         body: error != null
             ? Center(child: Text(error!))
             : Column(children: [

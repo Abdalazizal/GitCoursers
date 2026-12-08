@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -123,7 +124,8 @@ class _ParticipationState extends FoundationInstitutionAdminState<
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('سياسة نقاط المؤسسة'), actions: [
+          appBar:
+              AcademyAppBar(title: const Text('سياسة نقاط المؤسسة'), actions: [
             IconButton(
                 tooltip: 'تحديث البيانات',
                 onPressed: busy || !same ? null : load,

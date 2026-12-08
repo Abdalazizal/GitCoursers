@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_card.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +50,7 @@ class _PythonTraceScreenState extends State<PythonTraceScreen> {
   Widget build(BuildContext context) {
     final result = _result;
     return Scaffold(
-      appBar: AppBar(title: const Text('تتبّع الكود خطوة بخطوة')),
+      appBar: AcademyAppBar(title: const Text('تتبّع الكود خطوة بخطوة')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

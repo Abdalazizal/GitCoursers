@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/academy/academy_recommendation_archive_cloud.dart';
 import 'academy_recommendation_archive_screen.dart';
@@ -86,7 +87,7 @@ class _SavedState extends AcademyRecommendationSession<
     return Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar: AppBar(title: const Text('خطة متابعتي المحفوظة')),
+            appBar: AcademyAppBar(title: const Text('خطة متابعتي المحفوظة')),
             body: !same
                 ? const Center(child: Text('تغير الحساب.'))
                 : ListView(padding: const EdgeInsets.all(16), children: [

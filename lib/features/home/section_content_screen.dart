@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
 import '../assessments/academy_exam_desk_screen.dart';
@@ -13,6 +15,8 @@ import '../../core/storage/local_store.dart';
 import '../../core/catalog/section_record_ops.dart';
 import '../../core/catalog/section_view_preferences.dart';
 import '../../app/widgets/horizon_charts.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// A local-first content area for catalog entries that do not yet have a
 /// dedicated module.
@@ -89,7 +93,8 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
           widget.sectionId);
       viewError = null;
     } catch (e) {
-      viewError = 'تعذر قراءة تخصيص القسم، لم يتم استبداله: $e';
+      viewError =
+          'تعذر قراءة تخصيص القسم، لم يتم استبداله: ${describeError(e)}';
     }
   }
 
@@ -116,7 +121,7 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
     } catch (e) {
       if (mounted) {
         setState(_readView);
-        _notify('تعذر حفظ تخطيط القسم: $e');
+        _notify('تعذر حفظ تخطيط القسم: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => savingView = false);
@@ -183,7 +188,7 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
       return rows;
     } catch (e) {
       loadError =
-          'سجلات القسم غير قابلة للقراءة. لن تُستبدل البيانات حتى تُحل المشكلة: $e';
+          'سجلات القسم غير قابلة للقراءة. لن تُستبدل البيانات حتى تُحل المشكلة: ${describeError(e)}';
       return [];
     }
   }
@@ -239,7 +244,7 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
       return true;
     } catch (e) {
       _notify(
-          'تعذر حفظ سجلات القسم. لم تُستبدل النسخة المحفوظة؛ حدّث الصفحة ثم أعد المحاولة: $e');
+          'تعذر حفظ سجلات القسم. لم تُستبدل النسخة المحفوظة؛ حدّث الصفحة ثم أعد المحاولة: ${describeError(e)}');
       return false;
     } finally {
       if (mounted) setState(() => busy = false);
@@ -800,7 +805,7 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
       _notify('حُفظ الفلتر «$name».');
       if (mounted) setState(() {});
     } catch (e) {
-      _notify('تعذر حفظ الفلتر: $e');
+      _notify('تعذر حفظ الفلتر: ${describeError(e)}');
     }
   }
 
@@ -814,7 +819,7 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
       });
       if (mounted) setState(() {});
     } catch (e) {
-      _notify('تعذر حذف الفلتر: $e');
+      _notify('تعذر حذف الفلتر: ${describeError(e)}');
     }
   }
 
@@ -1153,7 +1158,7 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
     final saved = _savedFilters();
     final primarySort = query.sort.first;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title), actions: [
+      appBar: AcademyAppBar(title: Text(widget.title), actions: [
         IconButton(
             tooltip: _undo.isEmpty ? 'تراجع' : 'تراجع: ${_undo.last.label}',
             onPressed: _undo.isEmpty || busy ? null : () => _travel(back: true),
@@ -1255,12 +1260,12 @@ class _SectionContentScreenState extends State<SectionContentScreen> {
             onPressed: _reload,
             icon: const Icon(Icons.refresh))
       ]),
-      floatingActionButton: selecting || query.view == 'trash'
+      floatingActionButton: autoHideFab(selecting || query.view == 'trash'
           ? null
           : FloatingActionButton.extended(
               onPressed: loadError == null && !busy ? () => _edit() : null,
               icon: const Icon(Icons.add),
-              label: const Text('إضافة')),
+              label: const Text('إضافة'))),
       bottomNavigationBar: selecting ? _bulkBar(visible) : null,
       body: Column(children: [
         if (busy) const LinearProgressIndicator(minHeight: 2),

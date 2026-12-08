@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -12,6 +14,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Formative rubric assessments. Human criterion scores are NOT official marks.
 /// Every read/write is independently re-authorized in the callable.
@@ -212,7 +216,10 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
         return;
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر جلب السجلات المعتمدة: $e');
+      if (mounted) {
+        setState(
+            () => error = 'تعذر جلب السجلات المعتمدة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -248,8 +255,8 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
       }
     } catch (e) {
       if (mounted) {
-        setState(
-            () => error = 'لا يوجد تقييم معتمد أو قابل للعرض لهذه الدورة: $e');
+        setState(() => error =
+            'لا يوجد تقييم معتمد أو قابل للعرض لهذه الدورة: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => loading = false);
@@ -280,7 +287,10 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
         more = r['hasMore'] == true;
       });
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر تحميل تقييمات المعايير: $e');
+      if (mounted) {
+        setState(
+            () => error = 'تعذر تحميل تقييمات المعايير: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -333,7 +343,8 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
           bytes: Uint8List.fromList(utf8.encode(buffer.toString())));
     } catch (e) {
       if (mounted) {
-        setState(() => error = 'تعذر تصدير جميع الصفحات المصرّح بها: $e');
+        setState(() =>
+            error = 'تعذر تصدير جميع الصفحات المصرّح بها: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => loading = false);
@@ -406,7 +417,10 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
         return;
       }
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر اختيار الدليل المعتمد: $e');
+      if (mounted) {
+        setState(
+            () => error = 'تعذر اختيار الدليل المعتمد: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -445,7 +459,9 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
           content: Text(
               'حُفظ تقييم المعايير كمسودة، ولم تُعتمد درجات الطالب بعد.')));
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر حفظ تقييم المعايير: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر حفظ تقييم المعايير: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -468,7 +484,9 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
       ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('أُرسل التقييم لمراجع مستقل.')));
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر إرسال التقييم: $e');
+      if (mounted) {
+        setState(() => error = 'تعذر إرسال التقييم: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -541,7 +559,10 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
       });
       await loadList(reset: true);
     } catch (e) {
-      if (mounted) setState(() => error = 'تعذر اعتماد قرار المراجعة: $e');
+      if (mounted) {
+        setState(
+            () => error = 'تعذر اعتماد قرار المراجعة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -635,7 +656,7 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
                   child: Text(
                       '${c['criterionId']}: ${c['score']}٪ — ${c['feedback']}')),
             if (widget.role == 'admin' && row['status'] == 'submitted')
-              Wrap(spacing: 10, children: [
+              HorizonFlow(spacing: 10, children: [
                 FilledButton(
                     onPressed: loading ? null : () => decide(row, true),
                     child: const Text('اعتماد مستقل')),
@@ -648,7 +669,7 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(title: const Text('مركز تقييم معايير الإتقان')),
+          appBar: AcademyAppBar(title: const Text('مركز تقييم معايير الإتقان')),
           body: Container(
               decoration: BoxDecoration(
                   gradient: AcademyProgramVisualIdentity.backgroundFor(
@@ -735,7 +756,7 @@ class _State extends State<_AcademyCompetencyAssessmentScreenBody> {
                       decoration: const InputDecoration(
                           labelText: 'التغذية الراجعة العامة')),
                   const SizedBox(height: 10),
-                  Wrap(spacing: 8, runSpacing: 8, children: [
+                  HorizonFlow(spacing: 8, runSpacing: 8, children: [
                     OutlinedButton.icon(
                         onPressed: loading ? null : loadDetail,
                         icon: const Icon(Icons.history),

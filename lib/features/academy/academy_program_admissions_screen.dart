@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -20,6 +23,8 @@ import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
 import 'academy_program_week_screen.dart';
 import 'academy_course_directory_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Programme-specific applications. These do not create official SIS/LMS
 /// enrollments, examination eligibility or certificates.
@@ -130,7 +135,7 @@ class _AcademyProgramAdmissionsViewState
     } catch (error) {
       if (mounted) {
         setState(() {
-          _message = 'تعذر تحميل الحساب: $error';
+          _message = 'تعذر تحميل الحساب: ${describeError(error)}';
           _messageError = true;
         });
       }
@@ -206,7 +211,7 @@ class _AcademyProgramAdmissionsViewState
     } catch (error) {
       if (mounted) {
         setState(() {
-          _message = 'تعذر قراءة قائمة البرامج: $error';
+          _message = 'تعذر قراءة قائمة البرامج: ${describeError(error)}';
           _messageError = true;
         });
       }
@@ -314,7 +319,7 @@ class _AcademyProgramAdmissionsViewState
     } catch (error) {
       if (mounted) {
         setState(() {
-          _message = 'تعذر تحديث طلبات البرنامج: $error';
+          _message = 'تعذر تحديث طلبات البرنامج: ${describeError(error)}';
           _messageError = true;
         });
       }
@@ -339,7 +344,10 @@ class _AcademyProgramAdmissionsViewState
         });
       }
     } catch (error) {
-      if (mounted) setState(() => _message = 'تعذر تحميل بقية الطلبات: $error');
+      if (mounted) {
+        setState(() =>
+            _message = 'تعذر تحميل بقية الطلبات: ${describeError(error)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -363,7 +371,7 @@ class _AcademyProgramAdmissionsViewState
     } catch (error) {
       if (mounted) {
         setState(() {
-          _message = 'تعذر تحميل بقية طلبات الشعب: $error';
+          _message = 'تعذر تحميل بقية طلبات الشعب: ${describeError(error)}';
           _messageError = true;
         });
       }
@@ -455,7 +463,7 @@ class _AcademyProgramAdmissionsViewState
                                         } catch (error) {
                                           if (ctx.mounted) {
                                             updateDialog(() => errorText =
-                                                'تعذر تحميل المزيد: $error');
+                                                'تعذر تحميل المزيد: ${describeError(error)}');
                                           }
                                         } finally {
                                           if (ctx.mounted) {
@@ -506,7 +514,7 @@ class _AcademyProgramAdmissionsViewState
     } catch (error) {
       if (mounted) {
         setState(() {
-          _message = 'تعذر إرسال طلب الشعبة: $error';
+          _message = 'تعذر إرسال طلب الشعبة: ${describeError(error)}';
           _messageError = true;
         });
       }
@@ -549,7 +557,7 @@ class _AcademyProgramAdmissionsViewState
     } catch (error) {
       if (mounted) {
         setState(() {
-          _message = 'تعذر إلغاء طلب الشعبة: $error';
+          _message = 'تعذر إلغاء طلب الشعبة: ${describeError(error)}';
           _messageError = true;
         });
       }
@@ -623,7 +631,7 @@ class _AcademyProgramAdmissionsViewState
       } catch (error) {
         if (mounted) {
           setState(() {
-            _message = 'تعذر معالجة طلب الشعبة: $error';
+            _message = 'تعذر معالجة طلب الشعبة: ${describeError(error)}';
             _messageError = true;
           });
         }
@@ -650,7 +658,10 @@ class _AcademyProgramAdmissionsViewState
         });
       }
     } catch (error) {
-      if (mounted) setState(() => _message = 'تعذر تحميل التنبيهات: $error');
+      if (mounted) {
+        setState(
+            () => _message = 'تعذر تحميل التنبيهات: ${describeError(error)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -671,7 +682,8 @@ class _AcademyProgramAdmissionsViewState
       }
     } catch (error) {
       if (mounted) {
-        setState(() => _message = 'تعذر تحديد التنبيه كمقروء: $error');
+        setState(() =>
+            _message = 'تعذر تحديد التنبيه كمقروء: ${describeError(error)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -716,7 +728,10 @@ class _AcademyProgramAdmissionsViewState
         setState(() => _message = 'تم اعتماد الطالب وفق أولوية الانتظار.');
       }
     } catch (error) {
-      if (mounted) setState(() => _message = 'تعذر اعتماد أقدم طلب: $error');
+      if (mounted) {
+        setState(
+            () => _message = 'تعذر اعتماد أقدم طلب: ${describeError(error)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -820,7 +835,7 @@ class _AcademyProgramAdmissionsViewState
                                       } catch (error) {
                                         if (ctx.mounted) {
                                           updateDialog(() => pageError =
-                                              'تعذر تحميل بقية الشعب: $error');
+                                              'تعذر تحميل بقية الشعب: ${describeError(error)}');
                                         }
                                       } finally {
                                         if (ctx.mounted) {
@@ -904,8 +919,8 @@ class _AcademyProgramAdmissionsViewState
               ));
     } catch (error) {
       if (mounted) {
-        setState(
-            () => _message = 'لم يثبت وجود تسجيل أكاديمي داخلي صالح: $error');
+        setState(() => _message =
+            'لم يثبت وجود تسجيل أكاديمي داخلي صالح: ${describeError(error)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -950,7 +965,7 @@ class _AcademyProgramAdmissionsViewState
     } catch (error) {
       if (mounted) {
         setState(() {
-          _message = 'تعذر فتح جدول الشعبة: $error';
+          _message = 'تعذر فتح جدول الشعبة: ${describeError(error)}';
           _messageError = true;
         });
       }
@@ -1002,7 +1017,7 @@ class _AcademyProgramAdmissionsViewState
     } catch (error) {
       if (mounted) {
         setState(() {
-          _message = 'لم يغيّر الخادم الطلب: $error';
+          _message = 'لم يغيّر الخادم الطلب: ${describeError(error)}';
           _messageError = true;
         });
       }
@@ -1071,7 +1086,7 @@ class _AcademyProgramAdmissionsViewState
     } catch (error) {
       if (mounted) {
         setState(() {
-          _message = 'رفض الخادم القرار: $error';
+          _message = 'رفض الخادم القرار: ${describeError(error)}';
           _messageError = true;
         });
       }
@@ -1116,7 +1131,7 @@ class _AcademyProgramAdmissionsViewState
       LayoutBuilder(builder: (context, constraints) {
         final columns = constraints.maxWidth < 570 ? 2 : 4;
         final width = (constraints.maxWidth - (columns - 1) * 8) / columns;
-        return Wrap(spacing: 8, runSpacing: 8, children: [
+        return HorizonFlow(spacing: 8, runSpacing: 8, children: [
           _metricCard('في الصفحات المحمّلة', metrics['total']!,
               Icons.grid_view_rounded, scheme.primary, width),
           _metricCard('يقبل الطلبات', metrics['open']!,
@@ -1304,12 +1319,12 @@ class _AcademyProgramAdmissionsViewState
                   maxLines: 2, overflow: TextOverflow.ellipsis),
             ],
             const SizedBox(height: 12),
-            Wrap(spacing: 7, runSpacing: 6, children: [
-              Chip(
+            HorizonFlow(spacing: 7, runSpacing: 6, children: [
+              HorizonInfoChip(
                   visualDensity: VisualDensity.compact,
                   avatar: Icon(Icons.circle, size: 11, color: accent),
                   label: Text(AcademyProgramDirectory.stateLabel(state))),
-              Chip(
+              HorizonInfoChip(
                   visualDensity: VisualDensity.compact,
                   avatar: const Icon(Icons.menu_book_outlined, size: 16),
                   label: Text(
@@ -1499,7 +1514,7 @@ class _AcademyProgramAdmissionsViewState
                                 'ملاحظة القسم: ${_cohortRequest!['lastReason']}'),
                         ],
                         const SizedBox(height: 8),
-                        Wrap(spacing: 8, runSpacing: 8, children: [
+                        HorizonFlow(spacing: 8, runSpacing: 8, children: [
                           if (AcademyProgramAdmissions.canRequestCohort(
                               status, _cohortRequest?['status']?.toString()))
                             FilledButton.icon(
@@ -1532,7 +1547,7 @@ class _AcademyProgramAdmissionsViewState
           if (item['seatCapacity'] == null)
             const Text('لم تعتمد الإدارة سعة المقاعد لهذا البرنامج بعد.'),
           const SizedBox(height: 9),
-          Wrap(spacing: 8, runSpacing: 8, children: [
+          HorizonFlow(spacing: 8, runSpacing: 8, children: [
             if (AcademyProgramAdmissions.canApply(status))
               FilledButton.icon(
                   onPressed: _busy ||
@@ -1600,11 +1615,14 @@ class _AcademyProgramAdmissionsViewState
                 ? 'جارٍ تحميل الإحصاءات...'
                 : 'لم تُحمّل إحصاءات هذا البرنامج؛ تحقق من صلاحية القسم أو أعد المحاولة.')
           else
-            Wrap(spacing: 8, runSpacing: 8, children: [
-              Chip(label: Text('النشطة: ${_statistics!['active']}')),
-              Chip(label: Text('المقبولون: ${_statistics!['admitted']}')),
-              Chip(label: Text('المراجعة: ${_statistics!['pending']}')),
-              Chip(label: Text('الانتظار: ${_statistics!['waitlisted']}')),
+            HorizonFlow(spacing: 8, runSpacing: 8, children: [
+              HorizonInfoChip(label: Text('النشطة: ${_statistics!['active']}')),
+              HorizonInfoChip(
+                  label: Text('المقبولون: ${_statistics!['admitted']}')),
+              HorizonInfoChip(
+                  label: Text('المراجعة: ${_statistics!['pending']}')),
+              HorizonInfoChip(
+                  label: Text('الانتظار: ${_statistics!['waitlisted']}')),
             ]),
           if (_role == 'teacher')
             const Text('للمعلم إحصاءات القسم المفوض فقط؛ '
@@ -1890,7 +1908,7 @@ class _AcademyProgramAdmissionsViewState
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
           flexibleSpace: DecoratedBox(
             decoration: BoxDecoration(
               gradient:

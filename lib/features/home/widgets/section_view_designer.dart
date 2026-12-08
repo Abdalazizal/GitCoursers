@@ -1,6 +1,9 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 import '../../../core/catalog/section_view_preferences.dart';
+
+import '../../../core/errors/academy_error_text.dart';
 
 /// Non-destructive section designer. Changes remain a local preview until Save.
 /// Cancel closes without writing any storage key. Restore defaults is also
@@ -50,8 +53,8 @@ class _SectionViewDesignerState extends State<SectionViewDesigner> {
       if (mounted) Navigator.of(context).pop();
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('تعذر حفظ التخصيص: $error')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('تعذر حفظ التخصيص: ${describeError(error)}')));
       }
     } finally {
       if (mounted) setState(() => busy = false);
@@ -317,7 +320,7 @@ class _SectionViewDesignerState extends State<SectionViewDesigner> {
             const Divider(height: 1),
             Padding(
                 padding: const EdgeInsets.all(12),
-                child: Wrap(
+                child: HorizonFlow(
                     spacing: 9,
                     runSpacing: 9,
                     alignment: WrapAlignment.end,

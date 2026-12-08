@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'dart:async';
@@ -163,7 +165,8 @@ class _LearningInboxState extends State<_AcademyLearningInboxScreenBody> {
       child: Theme(
           data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
           child: Scaffold(
-            appBar: AppBar(title: const Text('مركز الإشعارات'), actions: [
+            appBar:
+                AcademyAppBar(title: const Text('مركز الإشعارات'), actions: [
               IconButton(
                   onPressed: _busy || _invalid
                       ? null
@@ -239,32 +242,35 @@ class _LearningInboxState extends State<_AcademyLearningInboxScreenBody> {
                                             _load(reset: true);
                                           }),
                                 const SizedBox(height: 12),
-                                Wrap(spacing: 8, runSpacing: 8, children: [
-                                  OutlinedButton(
-                                      onPressed: _busy
-                                          ? null
-                                          : () => setState(() {
-                                                _selected.clear();
-                                                _selected.addAll(_items
-                                                    .where((x) => x.unread)
-                                                    .take(20)
-                                                    .map((x) => x.id));
-                                              }),
-                                      child: const Text(
-                                          'تحديد أول 20 غير مقروءة')),
-                                  TextButton(
-                                      onPressed: _busy || _selected.isEmpty
-                                          ? null
-                                          : () => setState(_selected.clear),
-                                      child: const Text('إلغاء التحديد')),
-                                  FilledButton.icon(
-                                      onPressed: _busy || _selected.isEmpty
-                                          ? null
-                                          : _readSelected,
-                                      icon: const Icon(Icons.done_all),
-                                      label: Text(
-                                          'إقرار قراءة (${_selected.length})'))
-                                ])
+                                HorizonFlow(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: [
+                                      OutlinedButton(
+                                          onPressed: _busy
+                                              ? null
+                                              : () => setState(() {
+                                                    _selected.clear();
+                                                    _selected.addAll(_items
+                                                        .where((x) => x.unread)
+                                                        .take(20)
+                                                        .map((x) => x.id));
+                                                  }),
+                                          child: const Text(
+                                              'تحديد أول 20 غير مقروءة')),
+                                      TextButton(
+                                          onPressed: _busy || _selected.isEmpty
+                                              ? null
+                                              : () => setState(_selected.clear),
+                                          child: const Text('إلغاء التحديد')),
+                                      FilledButton.icon(
+                                          onPressed: _busy || _selected.isEmpty
+                                              ? null
+                                              : _readSelected,
+                                          icon: const Icon(Icons.done_all),
+                                          label: Text(
+                                              'إقرار قراءة (${_selected.length})'))
+                                    ])
                               ]))),
                       if (_busy) const LinearProgressIndicator(),
                       if (_error != null)

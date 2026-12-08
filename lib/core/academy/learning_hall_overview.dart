@@ -6,6 +6,8 @@ import 'learning_hall_pdf_notes.dart';
 import 'audio_listening.dart';
 import 'lesson_attachments.dart';
 
+import '../errors/academy_error_text.dart';
+
 /// One read-only projection over locally committed learner data.
 ///
 /// This is a personal study dashboard, NOT institutional enrollment, attendance,
@@ -43,7 +45,7 @@ class LearningHallOverview {
     try {
       OfflineStudyPacks.validateLibrary(offlinePacks);
     } catch (e) {
-      errors.add('حزم الدراسة غير صالحة: $e');
+      errors.add('حزم الدراسة غير صالحة: ${describeError(e)}');
     }
     if (errors.isNotEmpty) throw FormatException(errors.first);
 

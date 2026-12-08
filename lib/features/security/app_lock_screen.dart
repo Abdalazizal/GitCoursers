@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -101,7 +102,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
     final theme = Theme.of(context);
     final support = _support;
     return Scaffold(
-      appBar: AppBar(
+      appBar: AcademyAppBar(
           title: Text(switch (widget.focus) {
         AppLockFocus.fingerprint => 'البصمة',
         AppLockFocus.face => 'الوجه',

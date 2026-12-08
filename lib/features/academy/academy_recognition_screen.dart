@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -202,13 +203,14 @@ class _RecognitionState extends State<_AcademyRecognitionScreenBody> {
     return Theme(
         data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
         child: Scaffold(
-            appBar:
-                AppBar(title: const Text('رتبي وشاراتي ولوحة الشرف'), actions: [
-              IconButton(
-                  onPressed: _busy || !_same ? null : () => _load(),
-                  icon: const Icon(Icons.refresh),
-                  tooltip: 'تحديث')
-            ]),
+            appBar: AcademyAppBar(
+                title: const Text('رتبي وشاراتي ولوحة الشرف'),
+                actions: [
+                  IconButton(
+                      onPressed: _busy || !_same ? null : () => _load(),
+                      icon: const Icon(Icons.refresh),
+                      tooltip: 'تحديث')
+                ]),
             body: ListView(padding: const EdgeInsets.all(16), children: [
               const Text(
                   'رتب وشارات تحفيزية وفق سياسة مؤسستك الحالية. لا تمثل شهادات أو درجات رسمية.'),

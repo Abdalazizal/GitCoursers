@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import '../../core/academy/curriculum_prerequisite_governance.dart';
@@ -13,6 +16,8 @@ import '../../core/academy/curriculum_quality.dart';
 import '../../core/academy/curriculum_publication.dart';
 import '../../core/learning/lesson_progress.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Shows data-backed diagnostics and study coverage, never fictitious KPIs.
 class CurriculumQualityScreen extends StatefulWidget {
@@ -39,33 +44,35 @@ class _CurriculumQualityScreenState extends State<CurriculumQualityScreen> {
     }
     final theme = Theme.of(context);
     return Scaffold(
-        appBar:
-            AppBar(title: const Text('جودة المناهج وتغطية الدراسة'), actions: [
-          IconButton(
-              tooltip: 'نسخ تقرير جودة المناهج دون بيانات المتعلمين',
-              icon: const Icon(Icons.copy_all_outlined),
-              onPressed: () async {
-                try {
-                  final nodes =
-                      widget.store.readRecords(AcademyCurriculum.nodesKey);
-                  final links =
-                      widget.store.readRecords(AcademyCurriculum.linksKey);
-                  final report =
-                      CurriculumAuditExport.encode(nodes: nodes, links: links);
-                  await Clipboard.setData(ClipboardData(text: report));
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                        content: Text(
-                            'نُسخ تقرير الجودة المحلي دون سجلات تقدم المتعلمين')));
-                  }
-                } catch (e) {
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('تعذر نسخ التقرير: $e')));
-                  }
-                }
-              }),
-        ]),
+        appBar: AcademyAppBar(
+            title: const Text('جودة المناهج وتغطية الدراسة'),
+            actions: [
+              IconButton(
+                  tooltip: 'نسخ تقرير جودة المناهج دون بيانات المتعلمين',
+                  icon: const Icon(Icons.copy_all_outlined),
+                  onPressed: () async {
+                    try {
+                      final nodes =
+                          widget.store.readRecords(AcademyCurriculum.nodesKey);
+                      final links =
+                          widget.store.readRecords(AcademyCurriculum.linksKey);
+                      final report = CurriculumAuditExport.encode(
+                          nodes: nodes, links: links);
+                      await Clipboard.setData(ClipboardData(text: report));
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                            content: Text(
+                                'نُسخ تقرير الجودة المحلي دون سجلات تقدم المتعلمين')));
+                      }
+                    } catch (e) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content:
+                                Text('تعذر نسخ التقرير: ${describeError(e)}')));
+                      }
+                    }
+                  }),
+            ]),
         body: ValueListenableBuilder<int>(
             valueListenable: widget.store.revision,
             builder: (context, _, __) {
@@ -107,22 +114,26 @@ class _CurriculumQualityScreenState extends State<CurriculumQualityScreen> {
                                 const Text(
                                     'الإنجاز هنا يعني إقرار دراسة، وليس شهادة إتقان أو اعتماداً مؤسسياً.'),
                                 const SizedBox(height: 12),
-                                Wrap(spacing: 8, runSpacing: 8, children: [
-                                  Chip(
-                                      label: Text(
-                                          'منشور: ${status['published']}')),
-                                  Chip(
-                                      label: Text(
-                                          'قيد المراجعة: ${status['in_review']}')),
-                                  Chip(
-                                      label: Text('مسودة: ${status['draft']}')),
-                                  Chip(
-                                      label: Text(
-                                          'دروس مرئية: ${study['publishedLessons']}')),
-                                  Chip(
-                                      label: Text(
-                                          'دروس مسجلة مكتملة: ${study['completed']}')),
-                                ]),
+                                HorizonFlow(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: [
+                                      HorizonInfoChip(
+                                          label: Text(
+                                              'منشور: ${status['published']}')),
+                                      HorizonInfoChip(
+                                          label: Text(
+                                              'قيد المراجعة: ${status['in_review']}')),
+                                      HorizonInfoChip(
+                                          label: Text(
+                                              'مسودة: ${status['draft']}')),
+                                      HorizonInfoChip(
+                                          label: Text(
+                                              'دروس مرئية: ${study['publishedLessons']}')),
+                                      HorizonInfoChip(
+                                          label: Text(
+                                              'دروس مسجلة مكتملة: ${study['completed']}')),
+                                    ]),
                               ]))),
                   const SizedBox(height: 12),
                   TextField(
@@ -157,7 +168,7 @@ class _CurriculumQualityScreenState extends State<CurriculumQualityScreen> {
                     child: Padding(
                         padding: const EdgeInsets.all(20),
                         child: SelectableText(
-                            'بيانات غير قابلة للفحص. لم نعدّل أي سجل: $e')));
+                            'بيانات غير قابلة للفحص. لم نعدّل أي سجل: ${describeError(e)}')));
               }
             }));
   }

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'delegated_policy_restore_screen.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +80,7 @@ class _DelegatedBackupState
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('إنشاء نسخة بتفويض')),
+          appBar: AcademyAppBar(title: const Text('إنشاء نسخة بتفويض')),
           body: !same
               ? const Center(child: Text('تغير الحساب؛ أعد فتح الشاشة.'))
               : ListView(padding: const EdgeInsets.all(16), children: [

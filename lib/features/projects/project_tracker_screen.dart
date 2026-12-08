@@ -1,3 +1,7 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import '../../app/text_limits.dart';
@@ -14,6 +18,8 @@ import '../../core/projects/project_schedule.dart';
 import '../../core/projects/project_workflow.dart';
 import '../../core/notifications/local_reminders.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Where a menu entry points inside the project board.
 enum ProjectFocus { team, submissions, peerReview, supervisorReview, showcase }
@@ -93,7 +99,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
       }
       loadError = null;
     } catch (e) {
-      loadError = 'فشل قراءة بيانات المشاريع؛ لم تُحذف: $e';
+      loadError = 'فشل قراءة بيانات المشاريع؛ لم تُحذف: ${describeError(e)}';
     }
   }
 
@@ -131,7 +137,8 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
       }
       return true;
     } catch (e) {
-      _toast('تغيرت البيانات أو فشل الحفظ. أعد تحميل الشاشة: $e');
+      _toast(
+          'تغيرت البيانات أو فشل الحفظ. أعد تحميل الشاشة: ${describeError(e)}');
       return false;
     } finally {
       if (mounted) setState(() => saving = false);
@@ -250,7 +257,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                                           deadline: deadline);
                                   Navigator.pop(ctx, p);
                                 } catch (e) {
-                                  refresh(() => validation = e.toString());
+                                  refresh(() => validation = describeError(e));
                                 }
                               },
                               child: const Text('حفظ المشروع'))
@@ -433,7 +440,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                                   }
                                   Navigator.pop(ctx, item);
                                 } catch (e) {
-                                  refresh(() => validation = e.toString());
+                                  refresh(() => validation = describeError(e));
                                 }
                               },
                               child: const Text('حفظ المهمة'))
@@ -464,7 +471,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
       ];
       await _save(projects, updated);
     } catch (e) {
-      _toast(e.toString());
+      _toast(describeError(e));
     }
   }
 
@@ -477,7 +484,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
           if (p['id'] == project['id']) changed else p
       ], tasks);
     } catch (e) {
-      _toast(e.toString());
+      _toast(describeError(e));
     }
   }
 
@@ -495,7 +502,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
           bytes: Uint8List.fromList(utf8.encode(ics)));
       _toast('صُدِّرت ${items.length} موعداً');
     } catch (e) {
-      _toast('تعذّر التصدير: $e');
+      _toast('تعذّر التصدير: ${describeError(e)}');
     }
   }
 
@@ -507,7 +514,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
           .syncProjectReminders(ProjectSchedule.reminders(items, now: now));
       _toast('جُدولت تذكيرات المواعيد');
     } catch (e) {
-      _toast(e.toString());
+      _toast(describeError(e));
     }
   }
 
@@ -1152,10 +1159,11 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
               LinearProgressIndicator(
                   value: (s['percent'] ?? 0) / 100, minHeight: 7),
               const SizedBox(height: 7),
-              Wrap(spacing: 6, runSpacing: 5, children: [
-                Chip(label: Text('المهام ${s['done']}/${s['total']}')),
-                Chip(label: Text('التأخير ${s['overdue']}')),
-                Chip(label: Text('المعطلة ${s['blocked']}')),
+              HorizonFlow(spacing: 6, runSpacing: 5, children: [
+                HorizonInfoChip(
+                    label: Text('المهام ${s['done']}/${s['total']}')),
+                HorizonInfoChip(label: Text('التأخير ${s['overdue']}')),
+                HorizonInfoChip(label: Text('المعطلة ${s['blocked']}')),
               ]),
               _workflowRow(p),
               Wrap(spacing: 4, children: [
@@ -1303,7 +1311,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
           .compareTo(b['dueUtc']?.toString() ?? '9999'));
     }
     return Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
             title: const Text('إدارة المشاريع التعليمية'),
             bottom: const HorizonAppBarAccent(),
             actions: [
@@ -1326,7 +1334,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                   icon: const Icon(Icons.refresh),
                   onPressed: () => setState(_load)),
             ]),
-        floatingActionButton: loadError != null || saving
+        floatingActionButton: autoHideFab(loadError != null || saving
             ? null
             : FloatingActionButton.extended(
                 onPressed: usable != null && (mode == 1 || mode == 2)
@@ -1335,7 +1343,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                 icon: const Icon(Icons.add),
                 label: Text(usable != null && (mode == 1 || mode == 2)
                     ? 'مهمة جديدة'
-                    : 'مشروع جديد')),
+                    : 'مشروع جديد'))),
         body: loadError != null
             ? Center(
                 child: Padding(
@@ -1362,12 +1370,13 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                               const Text(
                                   'مشاريع ذات مهام واعتماديات ومواعيد ومؤشرات فعلية. المسؤولون أسماء محلية وليست عضويات أو صلاحيات خادمية.'),
                               const SizedBox(height: 8),
-                              Wrap(spacing: 7, children: [
-                                Chip(
+                              HorizonFlow(spacing: 7, children: [
+                                HorizonInfoChip(
                                     label: Text(
                                         'المشاريع ${projects.where((p) => p['archived'] != true).length}')),
-                                Chip(label: Text('المهام ${tasks.length}')),
-                                Chip(
+                                HorizonInfoChip(
+                                    label: Text('المهام ${tasks.length}')),
+                                HorizonInfoChip(
                                     label: Text(
                                         'المنجزة ${tasks.where((t) => t['status'] == 'done').length}'))
                               ]),

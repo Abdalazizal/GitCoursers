@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -12,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'widgets/academy_program_visual_identity.dart';
 import 'academy_daily_schedule_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Institutional governed course-week planner. The selected week controls
 /// scheduling, but NOT access to published lessons in other services.
@@ -73,7 +76,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
       });
       if (_staff) await _load();
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     }
   }
 
@@ -142,7 +145,10 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
         _lessonScanTruncated = truncated;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل أسابيع الدورة: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'تعذر تحميل أسابيع الدورة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -487,7 +493,9 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
       await action();
       if (mounted) setState(() => _error = success);
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر إتمام العملية: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر إتمام العملية: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -610,7 +618,10 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                 ],
               ));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر حساب المحفظة المؤسسية: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'تعذر حساب المحفظة المؤسسية: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -703,7 +714,9 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                 ));
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر عرض التقرير: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر عرض التقرير: ${describeError(e)}');
+      }
     }
   }
 
@@ -745,7 +758,8 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                   ]));
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'الأسبوع غير متاح أو يحتاج مراجعة: $e');
+        setState(() =>
+            _error = 'الأسبوع غير متاح أو يحتاج مراجعة: ${describeError(e)}');
       }
     }
   }
@@ -787,13 +801,14 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
         child: Theme(
             data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
             child: Scaffold(
-              appBar:
-                  AppBar(title: const Text('مركز القيادة الأسبوعية'), actions: [
-                IconButton(
-                    onPressed: _busy ? null : _load,
-                    icon: const Icon(Icons.refresh_outlined),
-                    tooltip: 'تحديث البيانات')
-              ]),
+              appBar: AcademyAppBar(
+                  title: const Text('مركز القيادة الأسبوعية'),
+                  actions: [
+                    IconButton(
+                        onPressed: _busy ? null : _load,
+                        icon: const Icon(Icons.refresh_outlined),
+                        tooltip: 'تحديث البيانات')
+                  ]),
               body: DecoratedBox(
                   decoration: BoxDecoration(
                       gradient: AcademyProgramVisualIdentity.backgroundFor(

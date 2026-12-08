@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import 'knowledge_editor_design.dart';
@@ -65,7 +66,7 @@ class _ImportState extends State<TemplatePackImportDialog> {
                             query = v;
                             shown = 30;
                           })),
-                  Wrap(spacing: 8, children: [
+                  HorizonFlow(spacing: 8, children: [
                     TextButton(
                         onPressed: () => setState(
                             () => selected.addAll(rows.map((r) => r.index))),

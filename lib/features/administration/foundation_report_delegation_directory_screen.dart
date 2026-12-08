@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/material.dart';
@@ -90,7 +91,7 @@ class _DirectoryState extends FoundationInstitutionAdminState<
   Widget build(BuildContext context) => Theme(
       data: FoundationReportDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('دليل التفويضات'), actions: [
+          appBar: AcademyAppBar(title: const Text('دليل التفويضات'), actions: [
             IconButton(
                 tooltip: 'تحديث',
                 onPressed: busy ? null : () => load(),

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/cloud_required.dart';
 import '../../app/text_limits.dart';
@@ -121,7 +123,8 @@ class _BundleAuditState
     return Theme(
         data: FoundationDesign.theme(context),
         child: Scaffold(
-            appBar: AppBar(title: const Text('مطابقة الحزم وإصلاح الفجوات')),
+            appBar:
+                AcademyAppBar(title: const Text('مطابقة الحزم وإصلاح الفجوات')),
             body: !same
                 ? const Center(child: Text('تغير الحساب؛ أعد فتح الشاشة.'))
                 : Center(
@@ -212,7 +215,7 @@ class _BundleAuditState
                                             label:
                                                 const Text('نسخ معرف الدورة'))
                                       ])),
-                                Wrap(spacing: 8, children: [
+                                HorizonFlow(spacing: 8, children: [
                                   OutlinedButton(
                                       onPressed:
                                           p.isEmpty ? null : () => copy(p),

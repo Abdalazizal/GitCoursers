@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'foundation_policy_restore_delegation_screen.dart';
 import 'dart:convert';
@@ -247,7 +248,8 @@ class _BackupState extends FoundationInstitutionAdminState<
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('النسخ الاحتياطي لسياسات المؤسسة')),
+          appBar: AcademyAppBar(
+              title: const Text('النسخ الاحتياطي لسياسات المؤسسة')),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             if (!same)
               const Text('تغير الحساب؛ أعد فتح الشاشة.')

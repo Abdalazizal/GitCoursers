@@ -1,3 +1,7 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/horizon_auto_hide_fab.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/text_limits.dart';
 import '../../app/widgets/academy_premium_menu.dart';
@@ -28,6 +32,8 @@ import 'enterprise_field_studio_screen.dart';
 import '../../app/widgets/horizon_motion_surface.dart';
 import '../../core/storage/local_store.dart';
 
+import '../../core/errors/academy_error_text.dart';
+
 /// A real, local-first *draft registry*, not an institution backend or API.
 /// It supports schema-specific validated data capture, local review states,
 /// revisions, history, search, archive/restore, and JSON export for each of
@@ -44,6 +50,8 @@ class EnterpriseWorkbenchScreen extends StatefulWidget {
   });
 
   final LocalStore store;
+
+  /// The module record; its title names the screen.
   final Map<String, dynamic> module;
   final Map<String, dynamic> section;
 
@@ -56,6 +64,12 @@ class EnterpriseWorkbenchScreen extends StatefulWidget {
 }
 
 class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
+  /// The module's name, or a neutral name for a record without one.
+  String get _moduleTitle {
+    final title = '${widget.module['title'] ?? ''}'.trim();
+    return title.isEmpty || title == 'null' ? 'مساحة العمل' : title;
+  }
+
   late final String keyName = 'enterprise_drafts_v1_${widget.module['id']}';
   List<Map<String, dynamic>> records = [];
   String? _raw;
@@ -83,7 +97,8 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
           EnterpriseFieldConfig.key(widget.module['id'].toString()));
       designError = null;
     } catch (e) {
-      designError = 'تعذر تحميل خيارات الحقول، لن تتغير البيانات: $e';
+      designError =
+          'تعذر تحميل خيارات الحقول، لن تتغير البيانات: ${describeError(e)}';
     }
   }
 
@@ -109,7 +124,7 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
       });
     } catch (e) {
       setState(() {
-        error = 'تعذرت قراءة بيانات الوحدة دون المساس بها: $e';
+        error = 'تعذرت قراءة بيانات الوحدة دون المساس بها: ${describeError(e)}';
       });
     }
   }
@@ -318,7 +333,7 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
         next[index] = result;
         await _persist(next);
       } catch (e) {
-        _notice(e.toString());
+        _notice(describeError(e));
       }
     } finally {
       controller.dispose();
@@ -535,7 +550,7 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
       }
       _notice('حُفظت البيانات محلياً بنجاح');
     } catch (e) {
-      _notice('لم يُحفظ التغيير؛ قد تكون البيانات تغيرت: $e');
+      _notice('لم يُحفظ التغيير؛ قد تكون البيانات تغيرت: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -555,7 +570,7 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
         return;
       }
     } catch (e) {
-      _notice('تعذر التحقق من المراجع: $e');
+      _notice('تعذر التحقق من المراجع: ${describeError(e)}');
       return;
     }
     final isArchived = SectionRecords.isArchived(item);
@@ -707,7 +722,7 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
         await _persist([...records, ...imported]);
       }
     } catch (e) {
-      _notice('أُلغي الاستيراد دون تعديل السجلات: $e');
+      _notice('أُلغي الاستيراد دون تعديل السجلات: ${describeError(e)}');
     }
   }
 
@@ -763,7 +778,7 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
   Widget build(BuildContext context) {
     if (!widget.canManage) {
       return Scaffold(
-          appBar: AppBar(title: Text(widget.module['title'].toString())),
+          appBar: AcademyAppBar(title: Text(_moduleTitle)),
           body: Center(
               child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 490),
@@ -808,7 +823,7 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
           .toString()
           .compareTo((a['updatedAt'] ?? '').toString()));
     return Scaffold(
-      appBar: AppBar(title: Text(widget.module['title'].toString()), actions: [
+      appBar: AcademyAppBar(title: Text(_moduleTitle), actions: [
         IconButton(
             onPressed: _reload,
             tooltip: 'تحديث السجلات',
@@ -826,12 +841,12 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
             tooltip: 'نسخ بيانات الوحدة JSON',
             icon: const Icon(Icons.ios_share_outlined)),
       ]),
-      floatingActionButton: error == null && !saving
+      floatingActionButton: autoHideFab(error == null && !saving
           ? FloatingActionButton.extended(
               onPressed: () => _edit(),
               icon: const Icon(Icons.add_rounded),
               label: const Text('سجل جديد'))
-          : null,
+          : null),
       body: SafeArea(
           child: CustomScrollView(slivers: [
         SliverPadding(
@@ -926,11 +941,12 @@ class _EnterpriseWorkbenchState extends State<EnterpriseWorkbenchScreen> {
                       const Text(
                           'مساحة إعداد ومراجعة محلية — ليست خدمة مؤسسية متصلة أو إجراءً خادمياً.'),
                       const SizedBox(height: 14),
-                      Wrap(spacing: 8, runSpacing: 8, children: [
-                        Chip(label: Text('السجلات ${current.length}')),
-                        Chip(label: Text('قيد المراجعة $review')),
-                        Chip(label: Text('مراجعة محلية $done')),
-                        Chip(label: Text('الحقول ${fields.length}')),
+                      HorizonFlow(spacing: 8, runSpacing: 8, children: [
+                        HorizonInfoChip(
+                            label: Text('السجلات ${current.length}')),
+                        HorizonInfoChip(label: Text('قيد المراجعة $review')),
+                        HorizonInfoChip(label: Text('مراجعة محلية $done')),
+                        HorizonInfoChip(label: Text('الحقول ${fields.length}')),
                       ]),
                       const SizedBox(height: 12),
                       LinearProgressIndicator(

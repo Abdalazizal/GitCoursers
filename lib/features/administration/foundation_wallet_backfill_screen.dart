@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -285,19 +287,20 @@ class _BackfillState extends FoundationInstitutionAdminState<
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-          appBar:
-              AppBar(title: const Text('الترحيل التاريخي الجماعي'), actions: [
-            IconButton(
-                tooltip: 'خطة دورة وشعبة',
-                onPressed: busy || !same
-                    ? null
-                    : () => Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                            builder: (_) =>
-                                const FoundationBackfillPlanScreen())),
-                icon: const Icon(Icons.account_tree_outlined))
-          ]),
+          appBar: AcademyAppBar(
+              title: const Text('الترحيل التاريخي الجماعي'),
+              actions: [
+                IconButton(
+                    tooltip: 'خطة دورة وشعبة',
+                    onPressed: busy || !same
+                        ? null
+                        : () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    const FoundationBackfillPlanScreen())),
+                    icon: const Icon(Icons.account_tree_outlined))
+              ]),
           body: ListView(padding: const EdgeInsets.all(16), children: [
             if (!same)
               const Text('تغير الحساب؛ أعد فتح الشاشة.')
@@ -309,7 +312,7 @@ class _BackfillState extends FoundationInstitutionAdminState<
                       child: Text(
                           'ترحيل المشاركات الموثقة في درس واحد لمجموعة محددة. تُطبق سياسة النقاط الحالية. لا يُنقل أي دليل ناقص ولا تُمنح نقاط مرتين. المحافظ فوق 2000 إيصال تحتاج تدقيقًا ممتدًا صالحًا قبل كل عملية تغير الرصيد.'))),
               field(course, 'معرف الدورة'),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 OutlinedButton.icon(
                     onPressed: busy ? null : () => loadDirectory('courses'),
                     icon: const Icon(Icons.school_outlined),

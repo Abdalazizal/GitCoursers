@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
@@ -705,7 +708,7 @@ class _FoundationIncidentsScreenState
                                           'معرّف مدير المنصة المسؤول (اختياري)'),
                                   maxLength: 128),
                               Text('الموعد: ${_date(due)}'),
-                              Wrap(children: [
+                              HorizonFlow(children: [
                                 TextButton(
                                     onPressed: () async {
                                       final now = DateTime.now();
@@ -795,20 +798,23 @@ class _FoundationIncidentsScreenState
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-        appBar:
-            AppBar(title: const Text('الحوادث والمخاطر والقرارات'), actions: [
-          IconButton(
-              onPressed: _busy
-                  ? null
-                  : () => Navigator.of(context).push(MaterialPageRoute<void>(
-                      builder: (_) => const FoundationIncidentInboxScreen())),
-              icon: const Icon(Icons.notifications_outlined),
-              tooltip: 'إشعارات التصعيد'),
-          IconButton(
-              onPressed: _busy ? null : () => _load(reset: true),
-              icon: const Icon(Icons.refresh),
-              tooltip: 'تحديث')
-        ]),
+        appBar: AcademyAppBar(
+            title: const Text('الحوادث والمخاطر والقرارات'),
+            actions: [
+              IconButton(
+                  onPressed: _busy
+                      ? null
+                      : () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  const FoundationIncidentInboxScreen())),
+                  icon: const Icon(Icons.notifications_outlined),
+                  tooltip: 'إشعارات التصعيد'),
+              IconButton(
+                  onPressed: _busy ? null : () => _load(reset: true),
+                  icon: const Icon(Icons.refresh),
+                  tooltip: 'تحديث')
+            ]),
         body: !_sameAccount
             ? const Center(child: Text('تغير الحساب؛ أعد فتح السجل.'))
             : ListView(padding: const EdgeInsets.all(12), children: [
@@ -825,7 +831,7 @@ class _FoundationIncidentsScreenState
                 if (_summary != null) ...[
                   const Text(
                       'إجماليات السجل الكامل (استعلامات مستقلة لحظة التحديث)'),
-                  Wrap(spacing: 8, runSpacing: 8, children: [
+                  HorizonFlow(spacing: 8, runSpacing: 8, children: [
                     for (final e in const {
                       'total': 'الإجمالي',
                       'open': 'مفتوحة',
@@ -835,7 +841,7 @@ class _FoundationIncidentsScreenState
                       'decisions': 'قرارات',
                       'incidents': 'حوادث'
                     }.entries)
-                      Chip(
+                      HorizonInfoChip(
                           label: Text('${e.value}: ${_summary![e.key] ?? '—'}'))
                   ]),
                 ],
@@ -1228,7 +1234,8 @@ class _IncidentHistoryState extends State<_IncidentHistoryScreen> {
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('تاريخ مراجعات السجل'), actions: [
+          appBar:
+              AcademyAppBar(title: const Text('تاريخ مراجعات السجل'), actions: [
             IconButton(
                 tooltip: 'تحديث',
                 onPressed: _busy ? null : () => _load(reset: true),

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import '../../core/security/session_bound_callable.dart';
@@ -13,6 +15,8 @@ import 'widgets/academy_program_visual_identity.dart';
 import 'academy_completion_review_queue_screen.dart';
 import 'academy_learning_inbox_screen.dart';
 import 'academy_cohort_completion_report_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// An independently reviewed internal learning completion record.
 /// It never writes official marks, attendance, academic SIS credits or certificates.
@@ -51,7 +55,7 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
     _staffStudent.text = widget.initialStudentUid ?? '';
     _staffCohort.text = widget.initialCohortId ?? '';
     _identity().catchError((Object e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     });
   }
 
@@ -147,7 +151,9 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
         _report = null;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذّر اختيار الشعبة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذّر اختيار الشعبة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -232,7 +238,7 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
       });
     } catch (e) {
       if (mounted && generation == _generation) {
-        setState(() => _error = 'تعذّر عرض توثيق الإنجاز: $e');
+        setState(() => _error = 'تعذّر عرض توثيق الإنجاز: ${describeError(e)}');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -284,7 +290,9 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
         setState(() => _report = null);
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'لم يُعتمد الإجراء: $e');
+      if (mounted) {
+        setState(() => _error = 'لم يُعتمد الإجراء: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -331,7 +339,9 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
         throw StateError('استجابة دفعات غير متوافقة');
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذّر الفحص الدفعي: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذّر الفحص الدفعي: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -442,7 +452,7 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
                     'الدروس المتحقق منها: ${_batch!['processed']}، الصفحات: ${_batch!['pages']}'),
               ],
               const SizedBox(height: 8),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              HorizonFlow(spacing: 8, runSpacing: 8, children: [
                 if (_batch == null ||
                     _batch!['expired'] == true ||
                     (_batch!['manageable'] == true &&
@@ -505,7 +515,7 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
                 decoration: const InputDecoration(
                     labelText: 'ملاحظات الإثبات أو السبب (عند الحاجة)'),
                 maxLength: 1000),
-            Wrap(spacing: 8, runSpacing: 8, children: [
+            HorizonFlow(spacing: 8, runSpacing: 8, children: [
               for (final entry in actions.entries)
                 FilledButton(
                     onPressed: _busy ? null : () => _action(entry.key),
@@ -519,7 +529,7 @@ class _LearningCompletionState extends State<AcademyLearningCompletionScreen> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(
+          appBar: AcademyAppBar(
               title: Text(_course ? 'إتمام الدورة' : 'توثيق إنجاز الدرس'),
               actions: [
                 IconButton(

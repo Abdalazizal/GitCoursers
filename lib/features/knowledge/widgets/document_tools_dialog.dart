@@ -1,3 +1,4 @@
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
@@ -201,7 +202,7 @@ class _DocumentToolsDialogState extends State<DocumentToolsDialog> {
                   Text(hits.isEmpty
                       ? 'لا توجد نتائج'
                       : '${index + 1} من ${hits.length}'),
-                  Wrap(spacing: 8, children: [
+                  HorizonFlow(spacing: 8, children: [
                     OutlinedButton(
                         onPressed: hits.isEmpty || index == 0
                             ? null

@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -117,7 +118,8 @@ class _MonitorState
       child: Theme(
           data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
           child: Scaffold(
-              appBar: AppBar(title: const Text('مراقبة تنبيهات التقويم')),
+              appBar:
+                  AcademyAppBar(title: const Text('مراقبة تنبيهات التقويم')),
               body: _invalid
                   ? const Center(child: Text('تغير الحساب؛ أعد فتح الشاشة.'))
                   : DecoratedBox(

@@ -1,3 +1,5 @@
+import '../../../app/widgets/horizon_info_chip.dart';
+import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -103,10 +105,10 @@ class _MonitorState extends State<SyncRunMonitorCard> {
                         'تعذر حفظ بعض الأحداث محليًا؛ قد لا تظهر بعد إغلاق التطبيق.')),
               Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Wrap(spacing: 8, runSpacing: 8, children: [
-                    Chip(label: Text('الأحداث ${rows.length}')),
-                    Chip(label: Text('نجاح $succeeded')),
-                    Chip(label: Text('غير مؤكدة $unconfirmed'))
+                  child: HorizonFlow(spacing: 8, runSpacing: 8, children: [
+                    HorizonInfoChip(label: Text('الأحداث ${rows.length}')),
+                    HorizonInfoChip(label: Text('نجاح $succeeded')),
+                    HorizonInfoChip(label: Text('غير مؤكدة $unconfirmed'))
                   ])),
               Padding(
                   padding: const EdgeInsets.all(12),
@@ -130,7 +132,7 @@ class _MonitorState extends State<SyncRunMonitorCard> {
                             page = 0;
                           }))),
               if (rows.isNotEmpty)
-                Wrap(spacing: 8, children: [
+                HorizonFlow(spacing: 8, children: [
                   TextButton.icon(
                       onPressed: clearing ? null : _clear,
                       icon: const Icon(Icons.clear_all),

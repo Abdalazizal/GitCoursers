@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
@@ -13,6 +15,8 @@ import '../../core/content/book_pdf_export.dart';
 import '../../core/content/book_restorer.dart';
 import '../../core/storage/local_store.dart';
 import 'book_reader_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Book publishing workspace. Edits are kept separate from original source.
 class BookPublishingStudio extends StatefulWidget {
@@ -88,7 +92,7 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
             : restored.warnings.join(' | ');
       });
     } catch (e) {
-      message('تعذر التنظيم: $e');
+      message('تعذر التنظيم: ${describeError(e)}');
     }
   }
 
@@ -189,7 +193,7 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
         });
       }
     } catch (e) {
-      message('فشل الحفظ: $e');
+      message('فشل الحفظ: ${describeError(e)}');
     }
   }
 
@@ -217,7 +221,7 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
               ? 'تم تصدير PDF كصفحات مصورة تدعم العربية؛ النص داخله غير قابل للبحث.'
               : 'تم تصدير Markdown.');
     } catch (e) {
-      message('فشل التصدير: $e');
+      message('فشل التصدير: ${describeError(e)}');
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -225,7 +229,7 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('استوديو إنتاج الكتب V3.10')),
+        appBar: AcademyAppBar(title: const Text('استوديو إنتاج الكتب')),
         body: HorizonListView.children(
             padding: const EdgeInsets.all(16),
             children: [
@@ -287,7 +291,7 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
                       labelText: 'النص الأصلي (محفوظ دون تعديل)',
                       border: OutlineInputBorder())),
               const SizedBox(height: 8),
-              Wrap(spacing: 8, children: [
+              HorizonFlow(spacing: 8, children: [
                 FilledButton.icon(
                     onPressed: structure,
                     icon: const Icon(Icons.auto_fix_high),
@@ -360,7 +364,7 @@ class _BookPublishingStudioState extends State<BookPublishingStudio> {
                                   SelectableText(chapters.isEmpty ? '' : output)
                                 ]))),
                   ])),
-              Wrap(spacing: 8, children: [
+              HorizonFlow(spacing: 8, children: [
                 FilledButton.icon(
                     onPressed: busy ? null : () => export(true),
                     icon: const Icon(Icons.picture_as_pdf),

@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_ui_kit.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
@@ -13,6 +16,8 @@ import '../../core/learning/study_planner.dart';
 import '../../core/learning/unified_progress.dart';
 import '../../core/learning/lesson_progress.dart';
 import '../../core/storage/local_store.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 class UnifiedProgressScreen extends StatefulWidget {
   const UnifiedProgressScreen({super.key, required this.store});
@@ -48,8 +53,8 @@ class _UnifiedProgressScreenState extends State<UnifiedProgressScreen> {
               'تحديث التقرير: ${sessions.length} جلسة و${history.length} تقييم')));
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('تعذر تحديث التقرير: $error')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('تعذر تحديث التقرير: ${describeError(error)}')));
     }
   }
 
@@ -68,8 +73,8 @@ class _UnifiedProgressScreenState extends State<UnifiedProgressScreen> {
               path == null ? 'تم إلغاء الحفظ' : 'تم طلب حفظ التقرير: $path')));
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('تعذر تصدير التقرير: $error')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('تعذر تصدير التقرير: ${describeError(error)}')));
     }
   }
 
@@ -103,7 +108,7 @@ class _UnifiedProgressScreenState extends State<UnifiedProgressScreen> {
     final recommendations = data['recommendations'] as List<String>;
     return Scaffold(
       appBar:
-          AppBar(title: const Text('التقارير وتحليل الأداء V3.29'), actions: [
+          AcademyAppBar(title: const Text('التقارير وتحليل الأداء'), actions: [
         IconButton(
             tooltip: 'تحديث',
             onPressed: _refreshReport,
@@ -139,16 +144,16 @@ class _UnifiedProgressScreenState extends State<UnifiedProgressScreen> {
           icon: const Icon(Icons.download_outlined),
           label: const Text('تصدير التقرير CSV'),
         ),
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          Chip(
+        HorizonFlow(spacing: 8, runSpacing: 8, children: [
+          HorizonInfoChip(
               label:
                   Text('جلسات الفترة المكتملة: ${calendar['completed'] ?? 0}')),
-          Chip(
+          HorizonInfoChip(
               label:
                   Text('جلسات الفترة المتبقية: ${calendar['pending'] ?? 0}')),
-          Chip(label: Text('مراجعات مستحقة: ${data['dueReviews']}')),
-          Chip(label: Text('أهداف مفتوحة: ${data['pendingGoals']}')),
-          Chip(
+          HorizonInfoChip(label: Text('مراجعات مستحقة: ${data['dueReviews']}')),
+          HorizonInfoChip(label: Text('أهداف مفتوحة: ${data['pendingGoals']}')),
+          HorizonInfoChip(
               label: Text(
                   'متوسط آخر الاختبارات: ${average == null ? 'لا توجد بيانات' : '${average.toStringAsFixed(1)}%'}')),
         ]),

@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -68,7 +70,7 @@ class AppInfoScreen extends StatelessWidget {
       length: 3,
       initialIndex: initialTab,
       child: Scaffold(
-        appBar: AppBar(
+        appBar: AcademyAppBar(
           title: const Text('اللغة والدعم وحول التطبيق'),
           bottom: const TabBar(tabs: [
             Tab(icon: Icon(Icons.translate), text: 'اللغة'),
@@ -95,7 +97,7 @@ class AppInfoScreen extends StatelessWidget {
             SelectableText(
                 diagnostics(cloud: cloud, signedInScope: signedInScope)),
             const SizedBox(height: 12),
-            Wrap(spacing: 10, runSpacing: 8, children: [
+            HorizonFlow(spacing: 10, runSpacing: 8, children: [
               FilledButton.icon(
                   onPressed: () async {
                     await Clipboard.setData(ClipboardData(

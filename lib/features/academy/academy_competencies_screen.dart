@@ -1,3 +1,6 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
@@ -17,6 +20,8 @@ import 'academy_competency_assessment_screen.dart';
 import 'academy_competency_evidence_screen.dart';
 import 'academy_competency_history_screen.dart';
 import 'academy_criterion_insights_screen.dart';
+
+import '../../core/errors/academy_error_text.dart';
 
 /// Governed skill / competency studio. Uses live server permissions, not client claims.
 /// Formative mastery never becomes an official result or a certificate.
@@ -80,7 +85,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
       });
       if (role != 'student') await _load();
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = describeError(e));
     }
   }
 
@@ -147,7 +152,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
         _ready = true;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تحميل المهارات: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تحميل المهارات: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -194,7 +201,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
         _cohortTitle = '${choice['title']}';
       });
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر جلب الشعب: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر جلب الشعب: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -281,7 +290,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
         await _load(reset: true);
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'رفض الخادم الإجراء: $e');
+      if (mounted) {
+        setState(() => _error = 'رفض الخادم الإجراء: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -321,7 +332,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
         await _load(reset: true);
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر نسخ المهارة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر نسخ المهارة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -387,7 +400,10 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                         child: const Text('إغلاق')),
                   ]));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر قراءة النسخة الموثقة: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'تعذر قراءة النسخة الموثقة: ${describeError(e)}');
+      }
     }
   }
 
@@ -411,7 +427,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                 Text('تمت الاستعادة كمسودة مستقلة تحتاج مراجعة واعتمادًا.')));
       }
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذرت الاستعادة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذرت الاستعادة: ${describeError(e)}');
+      }
     }
   }
 
@@ -460,7 +478,10 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                         child: const Text('إغلاق'))
                   ]));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر استعراض سجل الكفاءة: $e');
+      if (mounted) {
+        setState(
+            () => _error = 'تعذر استعراض سجل الكفاءة: ${describeError(e)}');
+      }
     }
   }
 
@@ -508,7 +529,9 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
           content: Text('جرى تجهيز $records سجلًا في الجزء $part. '
               '${more ? 'المزيد متاح في الجزء التالي.' : 'اكتمل مسح صفحات التصدير.'}')));
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تصدير المهارات: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر تصدير المهارات: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -641,17 +664,17 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                       style:
                           TextStyle(color: AcademyProgramVisualIdentity.amber)),
               ] else ...[
-                Wrap(spacing: 8, runSpacing: 5, children: [
-                  Chip(
+                HorizonFlow(spacing: 8, runSpacing: 5, children: [
+                  HorizonInfoChip(
                       label: Text(
                           'الدروس: ${(row['lessonIds'] as List? ?? const []).length}')),
-                  Chip(
+                  HorizonInfoChip(
                       label: Text(
                           'التقييمات: ${(row['quizIds'] as List? ?? const []).length}')),
-                  Chip(
+                  HorizonInfoChip(
                       label: Text(
                           'المعايير: ${(row['rubric'] as List? ?? const []).length}')),
-                  Chip(label: Text('مراجعة ${row['revision']}')),
+                  HorizonInfoChip(label: Text('مراجعة ${row['revision']}')),
                 ]),
                 Wrap(spacing: 8, runSpacing: 6, children: [
                   if (status == 'published' &&
@@ -777,19 +800,21 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-        appBar: AppBar(title: const Text('مركز المهارات والكفاءات'), actions: [
-          if (_role == 'admin' || _role == 'teacher')
-            IconButton(
-              tooltip: 'مركز المتطلبات السابقة المؤسسي',
-              icon: const Icon(Icons.account_tree_outlined),
-              onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (_) => AcademyPrerequisitesScreen(
-                          courseId: widget.courseId,
-                          courseTitle: widget.courseTitle))),
-            ),
-        ]),
+        appBar: AcademyAppBar(
+            title: const Text('مركز المهارات والكفاءات'),
+            actions: [
+              if (_role == 'admin' || _role == 'teacher')
+                IconButton(
+                  tooltip: 'مركز المتطلبات السابقة المؤسسي',
+                  icon: const Icon(Icons.account_tree_outlined),
+                  onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => AcademyPrerequisitesScreen(
+                              courseId: widget.courseId,
+                              courseTitle: widget.courseTitle))),
+                ),
+            ]),
         body: Container(
             decoration: BoxDecoration(
                 gradient: AcademyProgramVisualIdentity.backgroundFor(
@@ -820,7 +845,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                       ])),
               const SizedBox(height: 16),
               if (_role != 'student')
-                Wrap(spacing: 8, runSpacing: 8, children: [
+                HorizonFlow(spacing: 8, runSpacing: 8, children: [
                   _metric('المعروض في الصفحات', '${_items.length}',
                       Icons.hub_outlined),
                   _metric('المعتمد المعروض', '${_count('published')}',
@@ -846,7 +871,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                             ]))),
               const SizedBox(height: 12),
               if (_role != 'student')
-                Wrap(spacing: 8, runSpacing: 8, children: [
+                HorizonFlow(spacing: 8, runSpacing: 8, children: [
                   FilledButton.icon(
                       onPressed: _busy || !_ready ? null : () => _edit(),
                       icon: const Icon(Icons.add),
@@ -1057,7 +1082,9 @@ class _CompetencyEditorState extends State<_CompetencyEditor> {
       });
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر حفظ بطاقة المهارة: $e');
+      if (mounted) {
+        setState(() => _error = 'تعذر حفظ بطاقة المهارة: ${describeError(e)}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1081,7 +1108,7 @@ class _CompetencyEditorState extends State<_CompetencyEditor> {
   Widget build(BuildContext context) => Theme(
       data: AcademyProgramVisualIdentity.theme(Theme.of(context)),
       child: Scaffold(
-          appBar: AppBar(
+          appBar: AcademyAppBar(
               title: Text(widget.initial == null
                   ? 'إنشاء مهارة أو كفاءة'
                   : 'تحرير مسودة')),

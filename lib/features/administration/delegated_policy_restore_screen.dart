@@ -1,3 +1,4 @@
+import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/cloud_required.dart';
 import 'foundation_policy_restore_history_screen.dart';
 import 'package:flutter/material.dart';
@@ -93,7 +94,7 @@ class _State
   Widget build(BuildContext context) => Theme(
       data: FoundationDesign.theme(context),
       child: Scaffold(
-          appBar: AppBar(title: const Text('استعادة السياسات بتفويض')),
+          appBar: AcademyAppBar(title: const Text('استعادة السياسات بتفويض')),
           body: !same
               ? const Center(child: Text('تغير الحساب.'))
               : ListView(padding: const EdgeInsets.all(16), children: [

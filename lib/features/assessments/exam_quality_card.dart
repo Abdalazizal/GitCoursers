@@ -1,3 +1,5 @@
+import '../../app/widgets/horizon_info_chip.dart';
+import '../../app/widgets/horizon_flow.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
 
@@ -67,11 +69,12 @@ class ExamQualityCard extends StatelessWidget {
                     'محاذاة النقاط: ${_percent(quality['pointAlignmentPercent'])}'),
                 if (raw is List) ...[
                   const SizedBox(height: 8),
-                  Wrap(spacing: 8, runSpacing: 4, children: [
-                    Chip(label: Text('إجمالي التنبيهات: ${issues.length}')),
-                    Chip(label: Text('الأسئلة المتأثرة: $affected')),
+                  HorizonFlow(spacing: 8, runSpacing: 4, children: [
+                    HorizonInfoChip(
+                        label: Text('إجمالي التنبيهات: ${issues.length}')),
+                    HorizonInfoChip(label: Text('الأسئلة المتأثرة: $affected')),
                     for (final entry in counts.entries)
-                      Chip(
+                      HorizonInfoChip(
                           label: Text(
                               '${labels[entry.key] ?? entry.key}: ${entry.value}')),
                   ]),
