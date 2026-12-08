@@ -4,15 +4,15 @@
 
 | المؤشر | العدد |
 |---|---:|
-| أزرار أساسية FilledButton | 826 |
-| أزرار ثانوية OutlinedButton | 849 |
-| أزرار نصية TextButton | 864 |
-| أزرار أيقونة | 477 |
-| منها بوصف (tooltip) يقرؤه قارئ الشاشة | 476 |
-| قوائم إجراءات (Popup/Menu) | 56 |
-| أزرار تتعطل أثناء التنفيذ (`busy ? null`) | 732 |
-| حوارات ونوافذ سفلية | 538 |
-| منها محمية من فقد التغييرات غير المحفوظة | 123 |
+| أزرار أساسية FilledButton | 842 |
+| أزرار ثانوية OutlinedButton | 852 |
+| أزرار نصية TextButton | 878 |
+| أزرار أيقونة | 483 |
+| منها بوصف (tooltip) يقرؤه قارئ الشاشة | 482 |
+| قوائم إجراءات (Popup/Menu) | 58 |
+| أزرار تتعطل أثناء التنفيذ (`busy ? null`) | 731 |
+| حوارات ونوافذ سفلية | 550 |
+| منها محمية من فقد التغييرات غير المحفوظة | 130 |
 | عناصر تحكم لا تفعل شيئًا (`() {}`) | 0 |
 
 ## لكل ملف
@@ -35,6 +35,7 @@
 | features/knowledge/knowledge_shared_editor_screen.dart | 8 | 15 | 8 | 1/1 | 0 | 2 | 0/10 | 0 |
 | features/academy/academy_completion_certificate_screen.dart | 6 | 15 | 9 | 0/0 | 0 | 15 | 0/6 | 0 |
 | features/administration/foundation_incidents_screen.dart | 7 | 2 | 20 | 3/3 | 0 | 8 | 6/6 | 0 |
+| features/assessments/objective_quiz_screen.dart | 17 | 2 | 7 | 3/3 | 1 | 3 | 2/6 | 0 |
 | features/calendar/academic_calendar_screen.dart | 8 | 8 | 10 | 9/9 | 1 | 2 | 2/5 | 0 |
 | features/labs/institution_lab_screen.dart | 2 | 1 | 23 | 4/4 | 0 | 11 | 0/7 | 0 |
 | features/home/home_journey_screen.dart | 9 | 1 | 13 | 1/1 | 0 | 7 | 1/7 | 0 |
@@ -49,6 +50,7 @@
 | features/academy/academy_criterion_insights_screen.dart | 7 | 8 | 4 | 2/2 | 0 | 6 | 2/4 | 0 |
 | features/academy/academy_practice_quizzes_screen.dart | 6 | 4 | 9 | 2/2 | 0 | 11 | 1/5 | 0 |
 | features/knowledge/widgets/document_table_workspace.dart | 3 | 11 | 5 | 5/5 | 0 | 0 | 0/6 | 0 |
+| features/labs/lab_practice_tabs.dart | 9 | 4 | 6 | 6/6 | 0 | 0 | 5/5 | 0 |
 | features/academy/academy_training_assignments_screen.dart | 6 | 6 | 6 | 1/1 | 0 | 12 | 1/5 | 0 |
 | features/home/learner_dashboard_screen.dart | 8 | 3 | 7 | 10/10 | 0 | 2 | 0/5 | 0 |
 | features/academy/academy_departments_screen.dart | 5 | 8 | 4 | 1/1 | 1 | 4 | 2/3 | 0 |
@@ -58,13 +60,11 @@
 | features/workspace/media_studio.dart | 8 | 3 | 6 | 6/6 | 0 | 2 | 1/5 | 0 |
 | app/appearance.dart | 8 | 4 | 4 | 3/3 | 1 | 0 | 0/3 | 0 |
 | features/administration/foundation_wallet_audit_job_screen.dart | 4 | 11 | 1 | 1/1 | 0 | 15 | 0/1 | 0 |
-| features/labs/lab_workspace_screen.dart | 8 | 5 | 3 | 5/5 | 0 | 0 | 1/3 | 0 |
 | features/learning/learning_graph_screen.dart | 6 | 3 | 7 | 3/3 | 0 | 0 | 1/5 | 0 |
 | features/library/library_studio_screen.dart | 8 | 2 | 6 | 11/11 | 0 | 1 | 3/6 | 0 |
 | features/academy/academy_calendar_connect_screen.dart | 5 | 5 | 5 | 2/2 | 0 | 1 | 0/2 | 0 |
 | features/administration/foundation_recognition_catalog_screen.dart | 3 | 10 | 2 | 2/2 | 0 | 8 | 0/2 | 0 |
 | features/assessments/academy_exam_studio_screen.dart | 6 | 5 | 4 | 2/2 | 0 | 8 | 0/1 | 0 |
-| features/assessments/objective_quiz_screen.dart | 11 | 1 | 3 | 3/3 | 0 | 3 | 1/2 | 0 |
 | features/home/catalog_manager_screen.dart | 6 | 2 | 7 | 3/3 | 1 | 1 | 3/7 | 0 |
 | features/home/home_screen.dart | 6 | 7 | 2 | 13/13 | 1 | 0 | 1/3 | 0 |
 | features/academy/academy_attendance_screen.dart | 2 | 6 | 6 | 0/0 | 0 | 10 | 0/0 | 0 |
@@ -93,6 +93,7 @@
 | features/academy/academy_cloud_governance_screen.dart | 1 | 4 | 4 | 1/1 | 1 | 2 | 0/0 | 0 |
 | features/academy/academy_lesson_assets_screen.dart | 2 | 1 | 6 | 1/1 | 0 | 5 | 1/2 | 0 |
 | features/academy/curriculum_workspace_sync_screen.dart | 3 | 4 | 2 | 0/0 | 0 | 9 | 0/0 | 0 |
+| features/academy/lesson_attachments_screen.dart | 4 | 0 | 5 | 3/3 | 1 | 4 | 2/5 | 0 |
 | features/academy/lesson_video_panel.dart | 1 | 0 | 8 | 5/5 | 1 | 0 | 2/2 | 0 |
 | features/academy/media_viewing_history_screen.dart | 2 | 3 | 4 | 0/0 | 0 | 0 | 0/2 | 0 |
 | features/academy/offline_study_screen.dart | 4 | 1 | 4 | 3/3 | 0 | 4 | 0/3 | 0 |
@@ -101,6 +102,7 @@
 | features/assessments/exam_definition_editor.dart | 2 | 4 | 3 | 5/5 | 0 | 0 | 0/1 | 0 |
 | features/knowledge/widgets/document_table_batch_dialog.dart | 2 | 4 | 3 | 2/2 | 0 | 0 | 0/0 | 0 |
 | features/knowledge/widgets/private_share_draft_dialog.dart | 3 | 3 | 3 | 0/0 | 0 | 4 | 0/2 | 0 |
+| features/labs/lab_workspace_screen.dart | 4 | 3 | 2 | 5/5 | 0 | 0 | 0/2 | 0 |
 | features/workspace/spaced_review_screen.dart | 5 | 2 | 2 | 2/2 | 1 | 5 | 1/2 | 0 |
 | features/academy/academy_recognition_screen.dart | 3 | 4 | 1 | 1/1 | 0 | 7 | 0/1 | 0 |
 | features/academy/academy_unit_availability_screen.dart | 4 | 1 | 3 | 1/1 | 0 | 2 | 1/2 | 0 |
@@ -140,6 +142,7 @@
 | features/academy/academy_unit_report_screen.dart | 2 | 3 | 0 | 0/0 | 0 | 2 | 0/0 | 0 |
 | features/academy/learning_hall_screen.dart | 1 | 3 | 1 | 3/3 | 0 | 0 | 0/1 | 0 |
 | features/academy/learning_hall_study_guide_screen.dart | 2 | 3 | 0 | 0/0 | 0 | 0 | 0/0 | 0 |
+| features/academy/lesson_presentation_screen.dart | 3 | 2 | 0 | 1/1 | 0 | 0 | 0/0 | 0 |
 | features/academy/widgets/academy_wallet_self_audit_panel.dart | 3 | 1 | 1 | 0/0 | 0 | 3 | 0/1 | 0 |
 | features/administration/delegated_policy_restore_screen.dart | 2 | 2 | 1 | 0/0 | 0 | 1 | 0/1 | 0 |
 | features/administration/foundation_assistant_control_screen.dart | 2 | 3 | 0 | 0/0 | 0 | 5 | 0/0 | 0 |
@@ -150,6 +153,7 @@
 | features/administration/foundation_platform_panels.dart | 3 | 0 | 2 | 2/2 | 0 | 3 | 0/0 | 0 |
 | features/administration/foundation_report_archive_screen.dart | 2 | 3 | 0 | 2/2 | 1 | 3 | 0/0 | 0 |
 | features/administration/foundation_report_delegation_screen.dart | 2 | 3 | 0 | 1/1 | 0 | 3 | 0/0 | 0 |
+| features/enterprise/enterprise_portfolio_screen.dart | 2 | 0 | 3 | 3/3 | 0 | 0 | 1/2 | 0 |
 | features/home/home_resume_screen.dart | 2 | 0 | 3 | 2/2 | 0 | 1 | 1/2 | 0 |
 | features/home/widgets/section_view_designer.dart | 1 | 3 | 1 | 1/1 | 0 | 4 | 0/0 | 0 |
 | features/home/widgets/student_dashboard_task_queue.dart | 1 | 1 | 3 | 3/3 | 0 | 0 | 0/0 | 0 |
@@ -168,7 +172,6 @@
 | features/academy/academy_saved_recommendations_screen.dart | 1 | 3 | 0 | 0/0 | 0 | 3 | 0/0 | 0 |
 | features/academy/assistant/assistant_hub_screen.dart | 2 | 2 | 0 | 0/0 | 0 | 0 | 0/0 | 0 |
 | features/academy/learning_hall_retention_screen.dart | 2 | 1 | 1 | 0/0 | 0 | 1 | 0/1 | 0 |
-| features/academy/lesson_presentation_screen.dart | 2 | 2 | 0 | 1/1 | 0 | 0 | 0/0 | 0 |
 | features/administration/foundation_assistant_retention_screen.dart | 3 | 0 | 1 | 0/0 | 0 | 1 | 0/1 | 0 |
 | features/administration/foundation_bundle_cycle_screen.dart | 1 | 3 | 0 | 1/1 | 0 | 2 | 0/0 | 0 |
 | features/administration/foundation_enterprise_cycle_screen.dart | 1 | 3 | 0 | 1/1 | 0 | 3 | 0/0 | 0 |
@@ -199,14 +202,12 @@
 | features/academy/academy_unit_proof_screen.dart | 1 | 2 | 0 | 0/0 | 0 | 2 | 0/1 | 0 |
 | features/academy/audio_lesson_screen.dart | 1 | 2 | 0 | 2/2 | 1 | 0 | 0/0 | 0 |
 | features/academy/curriculum_learning_path_screen.dart | 0 | 2 | 1 | 0/0 | 0 | 0 | 0/0 | 0 |
-| features/academy/lesson_attachments_screen.dart | 1 | 0 | 2 | 4/4 | 0 | 5 | 0/2 | 0 |
 | features/administration/delegated_policy_backup_screen.dart | 1 | 2 | 0 | 0/0 | 0 | 1 | 0/0 | 0 |
 | features/administration/foundation_backfill_cleanup_screen.dart | 2 | 1 | 0 | 0/0 | 0 | 3 | 0/0 | 0 |
 | features/administration/foundation_bundle_migration_screen.dart | 1 | 2 | 0 | 0/0 | 0 | 3 | 0/0 | 0 |
 | features/administration/foundation_certificate_emergency_screen.dart | 2 | 1 | 0 | 1/1 | 0 | 3 | 0/0 | 0 |
 | features/administration/foundation_institution_participation_screen.dart | 1 | 2 | 0 | 1/1 | 0 | 4 | 0/0 | 0 |
 | features/community/community_hub_screen.dart | 3 | 0 | 0 | 0/0 | 0 | 0 | 0/0 | 0 |
-| features/enterprise/enterprise_portfolio_screen.dart | 1 | 0 | 2 | 2/2 | 0 | 0 | 1/1 | 0 |
 | features/home/widgets/dashboard_settings_studio.dart | 1 | 2 | 0 | 2/2 | 0 | 0 | 0/0 | 0 |
 | features/home/widgets/persistent_study_timer.dart | 1 | 0 | 2 | 0/0 | 0 | 1 | 0/0 | 0 |
 | features/home/widgets/student_dashboard_command.dart | 1 | 2 | 0 | 1/1 | 0 | 0 | 0/0 | 0 |
@@ -278,6 +279,7 @@
 | features/academy/inbox/learning_delivery_devices_card.dart | 1 | 0 | 0 | 1/1 | 0 | 1 | 0/0 | 0 |
 | features/academy/inbox/learning_delivery_preferences_card.dart | 1 | 0 | 0 | 0/0 | 0 | 1 | 0/0 | 0 |
 | features/academy/learning_hall_assistant_screen.dart | 1 | 0 | 0 | 1/1 | 0 | 1 | 0/0 | 0 |
+| features/academy/lesson_attachments_hub_screen.dart | 0 | 0 | 1 | 0/0 | 0 | 0 | 0/0 | 0 |
 | features/academy/widgets/academy_directory_page_list.dart | 0 | 1 | 0 | 0/0 | 0 | 1 | 0/0 | 0 |
 | features/academy/widgets/academy_recommendation_walk_buffer_panel.dart | 0 | 1 | 0 | 0/0 | 0 | 1 | 0/0 | 0 |
 | features/academy/widgets/academy_wallet_verification_panel.dart | 0 | 1 | 0 | 0/0 | 0 | 1 | 0/0 | 0 |

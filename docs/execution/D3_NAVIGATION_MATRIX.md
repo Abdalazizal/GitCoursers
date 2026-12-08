@@ -2,8 +2,8 @@
 
 > مولَّدة من المصدر: كل موضع يبني شاشة داخل مسار أو محتوى (`builder: (_) => X(`، `=> X(`، `child: X(`، `return X(`) يُعدّ انتقالًا من الملف إلى الشاشة. القائمة الرئيسية نفسها (134 مدخلًا) موثقة في `SYSTEMS_COMPLETION_MATRIX.md`.
 
-- ملفات تفتح شاشات: **88**، وشاشات تُفتح من مكان آخر: **185 / 199**.
-- شاشات لا يبنيها أي ملف آخر بهذه الأنماط: **14** — كثير منها يُفتح عبر جدول توجيه أو مُنشئ ديناميكي أو مُضمَّن تبويبًا؛ الجدول الثاني يبيّن عدد الملفات التي تذكر اسمها.
+- ملفات تفتح شاشات: **89**، وشاشات تُفتح من مكان آخر: **185 / 200**.
+- شاشات لا يبنيها أي ملف آخر بهذه الأنماط: **15** — كثير منها يُفتح عبر جدول توجيه أو مُنشئ ديناميكي أو مُضمَّن تبويبًا؛ الجدول الثاني يبيّن عدد الملفات التي تذكر اسمها.
 
 ## من يفتح ماذا
 
@@ -66,6 +66,7 @@
 | features/academy/academy_unit_report_screen.dart | 1 | AcademyUnitCohortRateScreen |
 | features/academy/academy_week_control_screen.dart | 1 | AcademyDailyScheduleScreen |
 | features/academy/learning_hall_study_guide_screen.dart | 1 | LessonReadingScreen |
+| features/academy/lesson_attachments_hub_screen.dart | 1 | LessonAttachmentsScreen |
 | features/academy/lesson_presentation_screen.dart | 1 | LessonReadingScreen |
 | features/academy/offline_study_screen.dart | 1 | LessonReadingScreen |
 | features/administration/delegated_policy_backup_screen.dart | 1 | DelegatedPolicyRestoreScreen |
@@ -111,6 +112,7 @@
 | LearningHallPrivacyScreen | features/academy/learning_hall_privacy_screen.dart | 1 | نعم |
 | LearningHallScreen | features/academy/learning_hall_screen.dart | 1 | نعم |
 | LearningHallStudyGuideScreen | features/academy/learning_hall_study_guide_screen.dart | 1 | نعم |
+| LessonAttachmentsHubScreen | features/academy/lesson_attachments_hub_screen.dart | 1 | نعم |
 | LessonPresentationScreen | features/academy/lesson_presentation_screen.dart | 2 | نعم |
 | MediaViewingHistoryScreen | features/academy/media_viewing_history_screen.dart | 2 | نعم |
 | NetworkLinkLabScreen | features/labs/network_link_lab_screen.dart | 1 | نعم |

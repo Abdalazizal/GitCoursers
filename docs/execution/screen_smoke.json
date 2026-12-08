@@ -284,6 +284,10 @@
    "status": "ok",
    "errors": []
   },
+  "LessonAttachmentsHubScreen": {
+   "status": "ok",
+   "errors": []
+  },
   "LessonAttachmentsScreen": {
    "status": "ok",
    "errors": []
@@ -1051,6 +1055,10 @@
    "errors": []
   },
   "LearningHallStudyGuideScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LessonAttachmentsHubScreen": {
    "status": "ok",
    "errors": []
   },
@@ -1891,6 +1899,11 @@
    "accessibility": []
   },
   "LearningHallStudyGuideScreen": {
+   "status": "ok",
+   "errors": [],
+   "accessibility": []
+  },
+  "LessonAttachmentsHubScreen": {
    "status": "ok",
    "errors": [],
    "accessibility": []
@@ -2783,6 +2796,10 @@
    "errors": []
   },
   "LearningHallStudyGuideScreen": {
+   "status": "ok",
+   "errors": []
+  },
+  "LessonAttachmentsHubScreen": {
    "status": "ok",
    "errors": []
   },

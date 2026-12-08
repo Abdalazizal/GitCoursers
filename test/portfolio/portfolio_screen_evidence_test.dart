@@ -29,7 +29,10 @@ void main() {
     await tester.pumpWidget(MaterialApp(
         home: EnterprisePortfolioScreen(
             store: store, canManage: false, onOpenModule: (_, __) async {})));
-    await settleStorage(tester);
+    // The screen reads two bundled assets before it leaves its spinner;
+    // wait for that, not for a fixed time.
+    await settleStorageUntil(tester,
+        () => find.byType(CircularProgressIndicator).evaluate().isEmpty);
 
     expect(find.text('أدلة قبول آلية 50'), findsOneWidget);
     expect(find.text('القبول البشري (توثيق يدوي): 0 / 30.'), findsOneWidget);

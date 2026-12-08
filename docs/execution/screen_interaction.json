@@ -354,6 +354,11 @@
   "status": "ok",
   "errors": []
  },
+ "LessonAttachmentsHubScreen": {
+  "presses": 1,
+  "status": "ok",
+  "errors": []
+ },
  "LessonAttachmentsScreen": {
   "presses": 3,
   "status": "ok",
@@ -375,7 +380,7 @@
   "errors": []
  },
  "OfflineStudyScreen": {
-  "presses": 2,
+  "presses": 1,
   "status": "ok",
   "errors": []
  },
@@ -665,7 +670,7 @@
   "errors": []
  },
  "ObjectiveQuizScreen": {
-  "presses": 8,
+  "presses": 9,
   "status": "ok",
   "errors": []
  },

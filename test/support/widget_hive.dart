@@ -70,6 +70,22 @@ Future<void> settleStorage(WidgetTester tester,
   }
 }
 
+/// Like [settleStorage], but keeps pumping real I/O until [done] holds,
+/// within [maxRounds] rounds of [realStep] each (20 seconds by default).
+///
+/// For screens whose first load reads bundled assets: a fixed number of
+/// rounds can end before the load does on a busy machine, and then the
+/// final settle times out on the loading spinner.
+Future<void> settleStorageUntil(WidgetTester tester, bool Function() done,
+    {int maxRounds = 250,
+    Duration realStep = const Duration(milliseconds: 80)}) async {
+  for (var i = 0; i < maxRounds && !done(); i++) {
+    await tester.runAsync(() => Future<void>.delayed(realStep));
+    await tester.pump(const Duration(milliseconds: 40));
+  }
+  await tester.pumpAndSettle();
+}
+
 /// Per-test close for widget tests that reuse box names: settle pending
 /// writes first (so nothing is stuck in the fake zone), then close in real
 /// time with a bound.
