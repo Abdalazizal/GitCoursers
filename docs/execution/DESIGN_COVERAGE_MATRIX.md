@@ -1,7 +1,7 @@
 # مصفوفة تغطية التصميم
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `9e8ad31`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `31813ab`. أعد تشغيله بعد أي تعديل.
 
-- شاشات تستخدم مكونًا واحدًا على الأقل من نظام التصميم المشترك: **94 من 204**.
+- شاشات تستخدم مكونًا واحدًا على الأقل من نظام التصميم المشترك: **95 من 205**.
 - شاشات فيها ألوان ثابتة `Color(0x…)`: **13**، وهي لا تتبع إعدادات المظهر ما لم تكن ألوان علامة أو معاينة مقصودة.
 - المحرك المركزي للمظهر: `lib/app/appearance.dart` (`Appearance.theme`) مع `InstitutionVisualTheme` و`HorizonThemeExtension`.
 - الوضع الليلي والنهاري واتجاه RTL مطبّقان على مستوى `MaterialApp`.
@@ -184,7 +184,7 @@
 | KnowledgePrivateDraftsScreen | — |
 | KnowledgeSharedEditorScreen | — |
 | KnowledgeStudioScreen | HorizonPanel، AcademySelectField، HorizonEmptyState |
-| LabWorkspaceScreen | HorizonPanel، AcademySelectField |
+| LabWorkspaceScreen | AcademySelectField |
 | LearnerDashboardScreen | HorizonPanel، HorizonSectionHeader، AcademySelectField، HorizonEmptyState |
 | LearningGraphScreen | HorizonPanel، HorizonSectionHeader، AcademySelectField، HorizonEmptyState |
 | LearningHallAssistantScreen | — |
@@ -197,8 +197,9 @@
 | LearningHallScreen | HorizonPanel، HorizonSectionHeader، AcademySnowScope/InstitutionVisualTheme، HorizonEmptyState |
 | LearningHallStudentRightsScreen | AcademySnowScope/InstitutionVisualTheme |
 | LearningHallStudyGuideScreen | AcademySnowScope/InstitutionVisualTheme |
-| LessonAttachmentsScreen | HorizonPanel، AcademySnowScope/InstitutionVisualTheme، HorizonEmptyState |
-| LessonPresentationScreen | AcademySelectField، AcademySnowScope/InstitutionVisualTheme |
+| LessonAttachmentsHubScreen | HorizonPanel، HorizonEmptyState |
+| LessonAttachmentsScreen | HorizonPanel، AcademySelectField، AcademySnowScope/InstitutionVisualTheme، HorizonEmptyState |
+| LessonPresentationScreen | HorizonPanel، AcademySelectField، AcademySnowScope/InstitutionVisualTheme |
 | LessonReadingScreen | HorizonPanel، AcademySnowScope/InstitutionVisualTheme |
 | LibraryStudioScreen | HorizonPanel، AcademySelectField، HorizonEmptyState |
 | LocalFilesScreen | HorizonPanel |

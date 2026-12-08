@@ -220,6 +220,15 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
   Widget build(BuildContext context) =>
       AcademySnowScope(builder: _buildContent);
 
+  Widget _capabilityLine(IconData icon, Color color, String line) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(icon, size: 18, color: color),
+          const SizedBox(width: 6),
+          Expanded(child: Text(line)),
+        ]),
+      );
+
   Widget _buildContent(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
@@ -292,13 +301,17 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                     Text('يعمل دون اتصال', style: theme.textTheme.titleSmall),
+                    // Material icons, not text marks: the bundled Arabic
+                    // font has no '⨯' glyph and drew an empty box.
                     for (final line in OfflineStudyPacks.worksOffline)
-                      Text('✓ $line'),
+                      _capabilityLine(Icons.check_circle_outline,
+                          theme.colorScheme.primary, line),
                     const SizedBox(height: 8),
                     Text('يحتاج اتصالًا بالإنترنت',
                         style: theme.textTheme.titleSmall),
                     for (final line in OfflineStudyPacks.needsConnection)
-                      Text('⨯ $line'),
+                      _capabilityLine(Icons.cloud_off_outlined,
+                          theme.colorScheme.error, line),
                   ])),
               const SizedBox(height: 16),
               HorizonFlow(spacing: 8, runSpacing: 8, children: [

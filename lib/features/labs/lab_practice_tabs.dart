@@ -1067,6 +1067,10 @@ class _LabReviewTabState extends State<LabReviewTab> {
                                     if (points[c['id']]! < (c['points'] as int))
                                       TextField(
                                           controller: reasons[c['id']],
+                                          // A written reason, often a full
+                                          // sentence: room for a few lines.
+                                          minLines: 1,
+                                          maxLines: 3,
                                           inputFormatters: [
                                             LengthLimitingTextInputFormatter(
                                                 TextLimits.long)

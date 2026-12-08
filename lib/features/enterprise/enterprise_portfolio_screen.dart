@@ -439,7 +439,7 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                             HorizonFlow(spacing: 8, runSpacing: 7, children: [
                               HorizonInfoChip(
                                   label: Text(
-                                      'بلا إثبات ${counts['not_started']}')),
+                                      'بلا توثيق يدوي ${counts['not_started']}')),
                               HorizonInfoChip(
                                   label: Text(
                                       'قيد التطوير ${counts['in_progress']}')),
@@ -474,7 +474,7 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                                           }),
                                   items: [
                                     PremiumStat(
-                                        label: 'دون إثبات',
+                                        label: 'دون توثيق يدوي',
                                         count: counts['not_started'] ?? 0,
                                         icon: Icons.info_outline_rounded),
                                     PremiumStat(
@@ -497,7 +497,7 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                                   emptyMessage: 'لا توجد متطلبات مسجلة',
                                   categories: [
                                     PremiumCategoryCount(
-                                        title: 'بلا إثبات',
+                                        title: 'بلا توثيق يدوي',
                                         count: counts['not_started'] ?? 0),
                                     PremiumCategoryCount(
                                         title: 'قيد التطوير',

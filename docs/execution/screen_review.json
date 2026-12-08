@@ -584,6 +584,10 @@
   "findings": []
  },
  {
+  "file": "lib/features/academy/lesson_attachments_hub_screen.dart",
+  "findings": []
+ },
+ {
   "file": "lib/features/academy/lesson_attachments_screen.dart",
   "findings": []
  },
@@ -1577,6 +1581,10 @@
  },
  {
   "file": "lib/features/labs/lab_overview_banner.dart",
+  "findings": []
+ },
+ {
+  "file": "lib/features/labs/lab_practice_tabs.dart",
   "findings": []
  },
  {

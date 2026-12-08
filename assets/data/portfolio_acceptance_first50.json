@@ -946,6 +946,16 @@
      "file": "test/knowledge_folders_test.dart",
      "name": "moving keeps the summary searchable globally and creates no version",
      "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_folders_test.dart",
+     "name": "renaming a folder rewrites it and every folder below it, not its siblings",
+     "runner": "flutter"
+    },
+    {
+     "file": "test/knowledge_studio_test.dart",
+     "name": "البحث العربي والمجلد والأرشفة تعمل معاً",
+     "runner": "flutter"
     }
    ],
    "limits": ""

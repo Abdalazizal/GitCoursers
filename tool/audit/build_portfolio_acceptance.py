@@ -177,7 +177,9 @@ add('section_04_item_05', [KS, 'lib/core/knowledge/knowledge_tags.dart'],
   T(P+'s04_knowledge_acceptance_test.dart', 'merging a tag keeps the summary linked to its lesson and paragraph') +
   T('test/knowledge_tags_test.dart', 'a merge changes only the summaries it touches: their update time moves, versions do not'))
 add('section_04_item_06', [KS, 'lib/core/knowledge/knowledge_folders.dart'],
-  T('test/knowledge_folders_test.dart', 'moving keeps the summary searchable globally and creates no version'))
+  T('test/knowledge_folders_test.dart', 'moving keeps the summary searchable globally and creates no version',
+    'renaming a folder rewrites it and every folder below it, not its siblings') +
+  T('test/knowledge_studio_test.dart', 'البحث العربي والمجلد والأرشفة تعمل معاً'))
 add('section_04_item_07', [KS, 'lib/core/knowledge/knowledge_search.dart'],
   T('test/knowledge_account_scope_test.dart', 'all nine knowledge keys are isolated from legacy and other accounts',
     'guest namespace cannot collide with account named guest'),
@@ -291,4 +293,43 @@ doc = {
 }
 with open('assets/data/portfolio_acceptance_first50.json', 'w', encoding='utf-8') as o:
     json.dump(doc, o, ensure_ascii=False, indent=1); o.write('\n')
+
+# What phase 8 changed in each system (the rest needed no code change and
+# were tied to evidence already in the repository).
+CHANGED = {
+  'section_01_item_06': 'يُسجل وقت بدء الممارسة لجلسات التركيز ويُعرض الفرق بينه وبين وقت التسجيل؛ كان كل نشاط يظهر «غير موثق».',
+  'section_01_item_08': 'إصلاح النقر المعكوس في قائمة «اختصاراتي» (الاختصار المتاح لم يكن يفتح)، وسبب التعذر يظهر دائمًا.',
+  'section_02_item_02': 'اختبار قبول جديد: نقل فرع لا يغيّر الدورات ولا المتطلبات ولا تقدم الطلاب.',
+  'section_03_item_03': 'اختبار قبول جديد للتمييز بين PDF النصي والمصور.',
+  'section_03_item_04': 'نشاط لكل شريحة من أسئلة منشورة لمهارة مرتبطة بالدرس، ونتيجته تُحفظ منفصلة عن المشاهدة.',
+  'section_03_item_05': 'ترخيص وحجب بسبب ووصف وسماح بالتصدير ونسخ للمرفقات؛ ومدخل المحفظة صار يفتح مرفقات الدروس بدل مكتبة الملفات العامة.',
+  'section_03_item_08': 'قائمة صريحة لما يعمل دون اتصال وما يحتاجه، وعدد المرفقات المستبعدة من الحزمة.',
+  'section_04_item_05': 'اختبار قبول جديد: دمج الوسم لا يقطع ارتباط الملخص بالدرس.',
+  'section_05_item_01': 'اختبارات قبول جديدة للعزل وحفظ الحلول.',
+  'section_05_item_02': 'اختبار قبول جديد للعناوين والطوبولوجيا.',
+  'section_05_item_03': 'اختبار قبول جديد لحدود الطرفية.',
+  'section_05_item_04': 'تحديات يكتبها المعلم مرتبطة بدرس ومهارة ومعايير تقييم (كانت عينة ثابتة).',
+  'section_05_item_05': 'خطط تدريب مرتبطة بالدرس والمهارة، وكل تنفيذ يُسجل بهما (كانت عينة ثابتة).',
+  'section_05_item_06': 'بصمة SHA-256 وإيصال لا يحمل الحل، ورفض تسليم ثانٍ أثناء الانتظار، ونسخ بعد المراجعة.',
+  'section_05_item_07': 'تقييم بمعايير وسبب لكل نقطة مفقودة وخطوات تحسين ومراجع مسمى، والتصحيح نسخة جديدة.',
+  'section_05_item_08': 'سجل لا يُسقط محاولات الفشل ويمنع التكرار ويحفظ البيئة والمدخلات والخطأ، وتصدير CSV آمن.',
+  'section_06_item_01': 'دورة مراجعة ونشر للسؤال بمراجع مسمى، والتفسير شرط للنشر.',
+  'section_06_item_02': 'حفظ المحاولة الجارية واستئنافها بعد الإغلاق ضمن نافذة السياسة.',
+  'section_06_item_04': 'اختيار عشوائي قابل للإعادة يُسجل سببه مع كل محاولة.',
+  'section_06_item_05': 'لقطة مستوى السؤال عند التصحيح، فلا تتغير المحاولات القديمة.',
+}
+import csv
+os.makedirs('docs/execution', exist_ok=True)
+with open('docs/execution/PORTFOLIO_FIRST50_ACCEPTANCE.csv', 'w', encoding='utf-8-sig', newline='') as o:
+    w = csv.writer(o)
+    w.writerow(['المعرّف', 'النظام', 'سطر القبول', 'اختبارات Flutter', 'اختبارات الخادم',
+                'ملفات الاختبار', 'ملفات التنفيذ', 'تغيير المرحلة 8', 'حدود الدليل'])
+    for e in systems:
+        files = sorted({t['file'] for t in e['tests']})
+        w.writerow([e['id'], e['title'], e['acceptance'],
+                    sum(t['runner'] == 'flutter' for t in e['tests']),
+                    sum(t['runner'] == 'node' for t in e['tests']),
+                    ' ; '.join(files), ' ; '.join(e['implementation']),
+                    CHANGED.get(e['id'], 'لم يحتج تغييرًا في الكود؛ رُبط بأدلته الموجودة.'),
+                    e['limits']])
 print('ok', len(systems), 'systems,', sum(len(s['tests']) for s in systems), 'test references')

@@ -1,5 +1,5 @@
 # مصفوفة التكامل
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `9e8ad31`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `31813ab`. أعد تشغيله بعد أي تعديل.
 
 ## 1. التكامل بين الواجهة والخادم (دوال Firebase)
 
@@ -413,18 +413,18 @@
 
 | من | إلى | عدد الاستيرادات |
 |---|---|---|
-| features/academy | core/academy | 172 |
+| features/academy | core/academy | 175 |
 | features/home | core/home | 127 |
 | features/knowledge | core/knowledge | 119 |
 | features/home | core/learning | 96 |
 | features/academy | core/security | 86 |
-| features/academy | core/errors | 60 |
+| features/academy | core/errors | 61 |
 | core/home | core/learning | 57 |
 | features/administration | core/academy | 49 |
 | features/administration | core/administration | 43 |
 | features/workspace | core/learning | 43 |
 | features/home | core/catalog | 26 |
-| features/academy | core/storage | 21 |
+| features/academy | core/storage | 22 |
 | features/administration | core/security | 21 |
 | features/home | core/storage | 20 |
 | features/home | core/errors | 19 |
@@ -432,17 +432,17 @@
 | features/workspace | core/home | 19 |
 | features/workspace | core/storage | 16 |
 | core/learning | core/export | 14 |
+| features/labs | core/labs | 14 |
 | features/workspace | core/content | 14 |
 | core/academy | core/security | 13 |
-| features/labs | core/labs | 13 |
 | features/learning | core/learning | 12 |
 | core/knowledge | core/catalog | 11 |
-| features/enterprise | core/enterprise | 10 |
-| features/home | features/academy | 10 |
+| features/enterprise | core/enterprise | 11 |
+| features/home | features/academy | 11 |
 | features/workspace | core/errors | 9 |
+| features/academy | core/assessments | 8 |
 | features/academy | core/learning | 8 |
 | core/storage | core/academy | 7 |
-| features/academy | core/assessments | 7 |
 | features/workspace | core/academy | 7 |
 | core/administration | core/export | 6 |
 | core/knowledge | core/storage | 6 |
@@ -452,6 +452,7 @@
 | features/home | core/calendar | 6 |
 | features/home | core/notifications | 6 |
 | features/knowledge | features/administration | 6 |
+| features/labs | core/storage | 6 |
 | features/workspace | core/catalog | 6 |
 | features/workspace | core/notifications | 6 |
 | core/academy | core/export | 5 |
@@ -459,13 +460,13 @@
 | core/knowledge | core/serialization | 5 |
 | core/storage | core/learning | 5 |
 | features/academy | features/library | 5 |
-| features/labs | core/storage | 5 |
 | features/workspace | core/cloud | 5 |
 | core/academy | core/storage | 4 |
 | core/home | core/storage | 4 |
 | core/notifications | core/learning | 4 |
 | features/academy | core/export | 4 |
 | features/assessments | core/academy | 4 |
+| features/assessments | core/assessments | 4 |
 | features/assessments | core/errors | 4 |
 | features/auth | features/administration | 4 |
 | features/home | core/cloud | 4 |
@@ -473,6 +474,8 @@
 | features/home | features/calendar | 4 |
 | features/home | features/learning | 4 |
 | features/home | features/library | 4 |
+| features/labs | core/errors | 4 |
+| core/academy | core/assessments | 3 |
 | core/academy | core/learning | 3 |
 | core/catalog | core/storage | 3 |
 | core/home | core/academy | 3 |
@@ -488,11 +491,8 @@
 | features/home | features/knowledge | 3 |
 | features/home | features/labs | 3 |
 | features/knowledge | core/storage | 3 |
-| features/labs | core/errors | 3 |
 | features/projects | core/projects | 3 |
 | features/workspace | core/knowledge | 3 |
-| core/administration | core/serialization | 2 |
-| core/enterprise | core/storage | 2 |
 
 ## 3. ربط القائمة بالوظائف الموجودة
 

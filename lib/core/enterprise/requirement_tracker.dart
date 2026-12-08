@@ -3,7 +3,7 @@
 class RequirementTracker {
   static const key = 'enterprise_requirement_evidence_v369';
   static const states = <String, String>{
-    'not_started': 'غير منفذ أو غير مثبت',
+    'not_started': 'لم يُوثق يدويًا بعد',
     'in_progress': 'قيد التطوير',
     'ready_for_review': 'بانتظار التحقق',
     'user_verified': 'مؤشر تحقق يدوي (غير معتمد)',

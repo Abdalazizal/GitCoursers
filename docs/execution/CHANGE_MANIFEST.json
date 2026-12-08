@@ -3,7 +3,7 @@
   "commit": "a56709e",
   "description": "SHCA V6.205 FULL كما استُلم (نقطة الاستعادة)"
  },
- "head": "9e8ad31",
+ "head": "31813ab",
  "phases": [
   {
    "name": "الأمر التنفيذي الأول (V6.206)",
@@ -17662,7 +17662,7 @@
   {
    "name": "راحة العين على الهاتف وكل المنصات وتسجيل الدخول (المرحلة 7)",
    "from": "891753d",
-   "to": "HEAD",
+   "to": "455294a",
    "commits": [
     {
      "commit": "ed0787d",
@@ -17679,6 +17679,10 @@
     {
      "commit": "9e8ad31",
      "subject": "Windows: let two third-party plugins compile on the newest MSVC"
+    },
+    {
+     "commit": "455294a",
+     "subject": "Phase 7 evidence and documents: tests, builds, sweep, platforms"
     }
    ],
    "files": [
@@ -17823,6 +17827,11 @@
      "area": "config"
     },
     {
+     "path": "delivery/v6206/phase7/README_AR.md",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
      "path": "delivery/v6206/phase7/backend_check_p7.log",
      "status": "added",
      "area": "delivery"
@@ -17833,7 +17842,57 @@
      "area": "delivery"
     },
     {
+     "path": "delivery/v6206/phase7/build_apk_p7.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/build_linux_p7.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/build_web_p7.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
      "path": "delivery/v6206/phase7/emulator_rules_p7.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/flutter_test_p7.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/functional_sweep_p7/desktop.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/functional_sweep_p7/desktop/results.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/functional_sweep_p7/phone.log",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/functional_sweep_p7/phone/results.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/functional_sweep_p7/recheck_desktop/results.json",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/functional_sweep_p7/recheck_phone/results.json",
      "status": "added",
      "area": "delivery"
     },
@@ -18018,9 +18077,164 @@
      "area": "delivery"
     },
     {
+     "path": "delivery/v6206/phase7/visual/linux_desktop_1_signin.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/linux_desktop_2_home.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/linux_desktop_3_section.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/signin_states_after.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
      "path": "delivery/v6206/phase7/visual/titles_before_after.jpg",
      "status": "added",
      "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/user_screens_before_after_01_CurriculumStudioScreen.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/user_screens_before_after_02_KnowledgeStudioScreen.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/user_screens_before_after_03_LearnerDashboardScreen.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/user_screens_before_after_04_MediaViewingHistoryScreen.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "delivery/v6206/phase7/visual/user_screens_before_after_05_HomeScreen.jpg",
+     "status": "added",
+     "area": "delivery"
+    },
+    {
+     "path": "docs/execution/CHANGE_MANIFEST.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_ACCESSIBILITY_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_AXES_STATUS.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_BUTTON_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_COMPONENT_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_FIELD_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_SCREEN_AUDIT_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/D3_TECHNOLOGY_EVALUATION.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DATABASE_RELATIONS_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/DESIGN_COVERAGE_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/EXECUTION_STATE.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/FINAL_ENGINEERING_REPORT_AR.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/INTEGRATION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/PERMISSIONS_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SCREEN_COMPLETION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SCREEN_REVIEW.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/SYSTEMS_COMPLETION_MATRIX.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/TEST_RESULTS.md",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/audit_data.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/axis_evidence.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_interaction.json",
+     "status": "modified",
+     "area": "docs"
+    },
+    {
+     "path": "docs/execution/screen_review.json",
+     "status": "modified",
+     "area": "docs"
     },
     {
      "path": "ios/.gitignore",
@@ -19728,6 +19942,11 @@
      "area": "tool"
     },
     {
+     "path": "tool/audit/directive3_matrices.py",
+     "status": "modified",
+     "area": "tool"
+    },
+    {
      "path": "tool/audit/gen_screen_smoke.py",
      "status": "modified",
      "area": "tool"
@@ -19750,6 +19969,11 @@
     {
      "path": "tool/ci/write_firebase_config.sh",
      "status": "added",
+     "area": "tool"
+    },
+    {
+     "path": "tool/functional_sweep/sweep.cjs",
+     "status": "modified",
      "area": "tool"
     },
     {
@@ -19844,8 +20068,247 @@
     }
    ],
    "summary": {
-    "modified": 277,
-    "added": 155
+    "modified": 301,
+    "added": 175
+   }
+  },
+  {
+   "name": "إنجاز أول 50 نظامًا في المحفظة بأدلة قبول آلية (المرحلة 8)",
+   "from": "455294a",
+   "to": "HEAD",
+   "commits": [
+    {
+     "commit": "bfadf33",
+     "subject": "Exams: question publication review, resumable attempts, recorded random selection, level snapshots"
+    },
+    {
+     "commit": "ff0758e",
+     "subject": "Labs: training plans tied to lessons and skills, fingerprinted submissions, rubric grading, attempt log integrity"
+    },
+    {
+     "commit": "6ca46f2",
+     "subject": "Lesson attachments: licence, blocking, description, preview-only and versions; learners never open a blocked or unlicensed file"
+    },
+    {
+     "commit": "ba087ba",
+     "subject": "Practice time in the activity log, slide activities in presentations, offline availability list"
+    },
+    {
+     "commit": "c9f295a",
+     "subject": "اختبار قبول 04_05: دمج الوسم لا يقطع ارتباط الملخص بالدرس"
+    },
+    {
+     "commit": "864ac27",
+     "subject": "01_08 الاختصارات: إصلاح النقر المعكوس وإظهار سبب تعذر التشغيل دائمًا"
+    },
+    {
+     "commit": "13e3c55",
+     "subject": "03_05 مرفقات الدروس: مدخل المحفظة يفتح مرفقات الدروس لا مكتبة الملفات العامة"
+    },
+    {
+     "commit": "0074eca",
+     "subject": "سجل أدلة القبول الآلية لأول 50 نظامًا في المحفظة"
+    },
+    {
+     "commit": "31813ab",
+     "subject": "محفظة الأنظمة: عرض أدلة القبول الآلية منفصلة عن القبول البشري"
+    }
+   ],
+   "files": [
+    {
+     "path": "assets/data/portfolio_acceptance_first50.json",
+     "status": "added",
+     "area": "assets"
+    },
+    {
+     "path": "lib/core/academy/lesson_attachments.dart",
+     "status": "modified",
+     "area": "lib/core/academy"
+    },
+    {
+     "path": "lib/core/academy/offline_study_packs.dart",
+     "status": "modified",
+     "area": "lib/core/academy"
+    },
+    {
+     "path": "lib/core/academy/presentation_activities.dart",
+     "status": "added",
+     "area": "lib/core/academy"
+    },
+    {
+     "path": "lib/core/assessments/objective_quiz.dart",
+     "status": "modified",
+     "area": "lib/core/assessments"
+    },
+    {
+     "path": "lib/core/assessments/question_governance.dart",
+     "status": "added",
+     "area": "lib/core/assessments"
+    },
+    {
+     "path": "lib/core/assessments/quiz_practice.dart",
+     "status": "modified",
+     "area": "lib/core/assessments"
+    },
+    {
+     "path": "lib/core/assessments/quiz_session.dart",
+     "status": "added",
+     "area": "lib/core/assessments"
+    },
+    {
+     "path": "lib/core/enterprise/portfolio_acceptance.dart",
+     "status": "added",
+     "area": "lib/core/enterprise"
+    },
+    {
+     "path": "lib/core/home/home_hub.dart",
+     "status": "modified",
+     "area": "lib/core/home"
+    },
+    {
+     "path": "lib/core/labs/lab_challenges.dart",
+     "status": "modified",
+     "area": "lib/core/labs"
+    },
+    {
+     "path": "lib/core/labs/lab_practice.dart",
+     "status": "added",
+     "area": "lib/core/labs"
+    },
+    {
+     "path": "lib/core/labs/lab_workflow.dart",
+     "status": "modified",
+     "area": "lib/core/labs"
+    },
+    {
+     "path": "lib/features/academy/academy_prerequisites_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/lesson_attachments_hub_screen.dart",
+     "status": "added",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/lesson_attachments_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/lesson_presentation_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/academy/offline_study_screen.dart",
+     "status": "modified",
+     "area": "lib/features/academy"
+    },
+    {
+     "path": "lib/features/assessments/objective_quiz_screen.dart",
+     "status": "modified",
+     "area": "lib/features/assessments"
+    },
+    {
+     "path": "lib/features/enterprise/enterprise_portfolio_screen.dart",
+     "status": "modified",
+     "area": "lib/features/enterprise"
+    },
+    {
+     "path": "lib/features/home/home_module_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/home/home_screen.dart",
+     "status": "modified",
+     "area": "lib/features/home"
+    },
+    {
+     "path": "lib/features/labs/lab_practice_tabs.dart",
+     "status": "added",
+     "area": "lib/features/labs"
+    },
+    {
+     "path": "lib/features/labs/lab_workspace_screen.dart",
+     "status": "modified",
+     "area": "lib/features/labs"
+    },
+    {
+     "path": "pubspec.yaml",
+     "status": "modified",
+     "area": "root"
+    },
+    {
+     "path": "test/lab_workflow_test.dart",
+     "status": "modified",
+     "area": "test"
+    },
+    {
+     "path": "test/offline_study_packs_v377_test.dart",
+     "status": "modified",
+     "area": "test"
+    },
+    {
+     "path": "test/portfolio/acceptance_registry_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/portfolio/portfolio_screen_evidence_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/portfolio/s01_home_acceptance_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/portfolio/s02_curriculum_acceptance_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/portfolio/s03_learning_hall_acceptance_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/portfolio/s03_media_offline_acceptance_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/portfolio/s04_knowledge_acceptance_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/portfolio/s05_labs_acceptance_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/portfolio/s06_exams_acceptance_test.dart",
+     "status": "added",
+     "area": "test"
+    },
+    {
+     "path": "test/v6207_screen_smoke_test.dart",
+     "status": "modified",
+     "area": "test"
+    },
+    {
+     "path": "tool/audit/build_portfolio_acceptance.py",
+     "status": "added",
+     "area": "tool"
+    }
+   ],
+   "summary": {
+    "added": 18,
+    "modified": 20
    }
   }
  ]

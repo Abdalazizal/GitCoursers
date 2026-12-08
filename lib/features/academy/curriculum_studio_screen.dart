@@ -3227,16 +3227,24 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                   const SizedBox(height: 10),
                                   Text(
                                       'مقبول: ${(preview!['accepted'] as List).length} • مرفوض: ${(preview!['rejected'] as List).length} • مشكلات: ${(preview!['issues'] as List).length}'),
+                                  // Icons, not '✗': the bundled Arabic font
+                                  // has no such glyph.
                                   for (final row
                                       in (preview!['accepted'] as List).take(5))
-                                    Text('✓ ${row['id']} — ${row['title']}'),
+                                    _previewLine(
+                                        context,
+                                        Icons.check_circle_outline,
+                                        '${row['id']} — ${row['title']}'),
                                   for (final row
                                       in (preview!['rejected'] as List).take(5))
-                                    Text(
-                                        '✗ ${row['reason']} (${row['index'] ?? '—'})'),
+                                    _previewLine(context, Icons.cancel_outlined,
+                                        '${row['reason']} (${row['index'] ?? '—'})',
+                                        error: true),
                                   for (final issue
                                       in (preview!['issues'] as List).take(5))
-                                    Text('! $issue'),
+                                    _previewLine(context,
+                                        Icons.warning_amber_outlined, '$issue',
+                                        error: true),
                                   const Text(
                                       'المعاينة بلا كتابة. يتوقف الاستيراد بالكامل إن وجدت أي مشكلة.'),
                                 ],
@@ -3804,4 +3812,17 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
       ]),
     );
   }
+}
+
+Widget _previewLine(BuildContext context, IconData icon, String text,
+    {bool error = false}) {
+  final scheme = Theme.of(context).colorScheme;
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 2),
+    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Icon(icon, size: 18, color: error ? scheme.error : scheme.primary),
+      const SizedBox(width: 6),
+      Expanded(child: Text(text)),
+    ]),
+  );
 }

@@ -3148,9 +3148,15 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
               subtitle: Text('${reason.value} مهمة')),
       ],
       for (final warning in (operations['warnings'] as List))
+        // An icon, not '⚠': the bundled Arabic font has no such glyph.
         Padding(
             padding: const EdgeInsets.symmetric(vertical: 3),
-            child: Text('⚠ ${warning.toString()}')),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.warning_amber_outlined,
+                  size: 18, color: Theme.of(context).colorScheme.error),
+              const SizedBox(width: 6),
+              Expanded(child: Text(warning.toString())),
+            ])),
       if ((operations['overdueCount'] as int) > 0)
         FilledButton.tonalIcon(
             onPressed: saving ? null : _proposeRecovery,
@@ -4740,7 +4746,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
           Icons.tune_outlined),
       _heading('اختصاراتي (${selected.length})',
           subtitle:
-              'اسحب الأيقونة ☰ لتغيير الترتيب؛ التغيير يُحفظ على الجهاز.'),
+              'اسحب مقبض الترتيب في بداية كل صف لتغيير الترتيب؛ التغيير يُحفظ على الجهاز.'),
       _heading('اقتراحات ذكية حسب الوقت والسياق',
           subtitle: 'اقتراحات محلية لا تُنفّذ أي إجراء تلقائيًا.'),
       Wrap(spacing: 8, runSpacing: 8, children: [

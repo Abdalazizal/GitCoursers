@@ -1,10 +1,10 @@
 {
  "summary": {
-  "head": "9e8ad31",
-  "dart_lib_files": 895,
-  "dart_test_files": 689,
-  "screens": 204,
-  "screens_tested": 195,
+  "head": "31813ab",
+  "dart_lib_files": 902,
+  "dart_test_files": 698,
+  "screens": 205,
+  "screens_tested": 196,
   "screens_unreachable": [],
   "menu_entries": 134,
   "client_callables": 336,
@@ -28,7 +28,7 @@
   "firestore_rule_paths": 249,
   "firestore_collections": 35,
   "storage_rule_paths": 6,
-  "local_keys": 83
+  "local_keys": 88
  },
  "screens": [
   {
@@ -575,7 +575,7 @@
   {
    "name": "AcademyPrerequisitesScreen",
    "file": "lib/features/academy/academy_prerequisites_screen.dart",
-   "lines": 2388,
+   "lines": 2402,
    "cloud": true,
    "local": false,
    "callers": [
@@ -1048,12 +1048,27 @@
    "status": "مختبرة"
   },
   {
-   "name": "LessonAttachmentsScreen",
-   "file": "lib/features/academy/lesson_attachments_screen.dart",
-   "lines": 303,
+   "name": "LessonAttachmentsHubScreen",
+   "file": "lib/features/academy/lesson_attachments_hub_screen.dart",
+   "lines": 149,
    "cloud": false,
    "local": true,
    "callers": [
+    "lib/features/academy/lesson_attachments_hub_screen.dart",
+    "lib/features/home/home_screen.dart"
+   ],
+   "tested": true,
+   "reachable": true,
+   "status": "مختبرة"
+  },
+  {
+   "name": "LessonAttachmentsScreen",
+   "file": "lib/features/academy/lesson_attachments_screen.dart",
+   "lines": 597,
+   "cloud": false,
+   "local": true,
+   "callers": [
+    "lib/features/academy/lesson_attachments_hub_screen.dart",
     "lib/features/academy/lesson_attachments_screen.dart",
     "lib/features/academy/lesson_reading_screen.dart"
    ],
@@ -1064,7 +1079,7 @@
   {
    "name": "LessonPresentationScreen",
    "file": "lib/features/academy/lesson_presentation_screen.dart",
-   "lines": 283,
+   "lines": 434,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1113,7 +1128,7 @@
   {
    "name": "OfflineStudyScreen",
    "file": "lib/features/academy/offline_study_screen.dart",
-   "lines": 569,
+   "lines": 586,
    "cloud": false,
    "local": true,
    "callers": [
@@ -1943,7 +1958,7 @@
   {
    "name": "ObjectiveQuizScreen",
    "file": "lib/features/assessments/objective_quiz_screen.dart",
-   "lines": 882,
+   "lines": 1530,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2098,7 +2113,7 @@
   {
    "name": "EnterprisePortfolioScreen",
    "file": "lib/features/enterprise/enterprise_portfolio_screen.dart",
-   "lines": 573,
+   "lines": 702,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2256,7 +2271,7 @@
   {
    "name": "HomeModuleScreen",
    "file": "lib/features/home/home_module_screen.dart",
-   "lines": 5820,
+   "lines": 5838,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2284,7 +2299,7 @@
   {
    "name": "HomeScreen",
    "file": "lib/features/home/home_screen.dart",
-   "lines": 2246,
+   "lines": 2247,
    "cloud": false,
    "local": true,
    "callers": [
@@ -2540,7 +2555,7 @@
   {
    "name": "LabWorkspaceScreen",
    "file": "lib/features/labs/lab_workspace_screen.dart",
-   "lines": 1246,
+   "lines": 734,
    "cloud": false,
    "local": true,
    "callers": [
@@ -3437,10 +3452,20 @@
    "hardColors": 0
   },
   {
+   "name": "LessonAttachmentsHubScreen",
+   "file": "lib/features/academy/lesson_attachments_hub_screen.dart",
+   "uses": [
+    "HorizonPanel",
+    "HorizonEmptyState"
+   ],
+   "hardColors": 0
+  },
+  {
    "name": "LessonAttachmentsScreen",
    "file": "lib/features/academy/lesson_attachments_screen.dart",
    "uses": [
     "HorizonPanel",
+    "AcademySelectField",
     "AcademySnowScope/InstitutionVisualTheme",
     "HorizonEmptyState"
    ],
@@ -3450,6 +3475,7 @@
    "name": "LessonPresentationScreen",
    "file": "lib/features/academy/lesson_presentation_screen.dart",
    "uses": [
+    "HorizonPanel",
     "AcademySelectField",
     "AcademySnowScope/InstitutionVisualTheme"
    ],
@@ -4197,7 +4223,6 @@
    "name": "LabWorkspaceScreen",
    "file": "lib/features/labs/lab_workspace_screen.dart",
    "uses": [
-    "HorizonPanel",
     "AcademySelectField"
    ],
    "hardColors": 0
@@ -5431,6 +5456,16 @@
    "lib/core/labs/lab_challenges.dart"
   ],
   [
+   "labs_challenges_v1",
+   "key",
+   "lib/core/labs/lab_practice.dart"
+  ],
+  [
+   "labs_plans_v1",
+   "key",
+   "lib/core/labs/lab_practice.dart"
+  ],
+  [
    "labs_solutions_backups_v1",
    "backupKey",
    "lib/core/labs/code_solutions.dart"
@@ -5461,6 +5496,11 @@
    "lib/core/academy/learning_hall_pdf_notes.dart"
   ],
   [
+   "lesson_presentation_activity_v1",
+   "key",
+   "lib/core/academy/presentation_activities.dart"
+  ],
+  [
    "library_annotations_v1",
    "annotationsKey",
    "lib/core/library/library_catalog.dart"
@@ -5484,6 +5524,16 @@
    "objective_quiz_attempts_v1",
    "attemptsKey",
    "lib/core/assessments/objective_quiz.dart"
+  ],
+  [
+   "objective_quiz_policy_v1",
+   "key",
+   "lib/core/assessments/quiz_session.dart"
+  ],
+  [
+   "objective_quiz_session_v1",
+   "key",
+   "lib/core/assessments/quiz_session.dart"
   ],
   [
    "progress_completion_rules_v1",

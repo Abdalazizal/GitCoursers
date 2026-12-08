@@ -4,7 +4,6 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-import 'dart:ui';
 
 import 'package:flutter/material.dart' hide Image;
 import 'package:flutter_test/flutter_test.dart';
@@ -248,11 +247,18 @@ void main() {
       expect(find.text('يعمل دون اتصال'), findsOneWidget);
       expect(find.text('يحتاج اتصالًا بالإنترنت'), findsOneWidget);
       for (final line in [
-        ...OfflineStudyPacks.worksOffline.map((l) => '✓ $l'),
-        ...OfflineStudyPacks.needsConnection.map((l) => '⨯ $l'),
+        ...OfflineStudyPacks.worksOffline,
+        ...OfflineStudyPacks.needsConnection,
       ]) {
         expect(find.text(line), findsOneWidget);
       }
+      // Each line is marked by an icon, never by a text glyph the bundled
+      // Arabic font may lack.
+      expect(find.byIcon(Icons.check_circle_outline),
+          findsAtLeastNWidgets(OfflineStudyPacks.worksOffline.length));
+      expect(find.byIcon(Icons.cloud_off_outlined),
+          findsNWidgets(OfflineStudyPacks.needsConnection.length));
+      expect(find.textContaining('⨯'), findsNothing);
     });
 
     test('the export says how many attachments a pack leaves out', () {

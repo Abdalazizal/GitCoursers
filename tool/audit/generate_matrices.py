@@ -451,6 +451,7 @@ PHASE3_END = '925cfad'
 PHASE4_END = '3173f70'
 PHASE5_END = '0f1b2f7'
 PHASE6_END = '891753d'
+PHASE7_END = '455294a'
 
 
 def git(*args):
@@ -488,8 +489,10 @@ manifest = {
          'commits': commits(PHASE4_END, PHASE5_END), 'files': changes(PHASE4_END, PHASE5_END)},
         {'name': 'استوديو المكونات (المرحلة 6)', 'from': PHASE5_END, 'to': PHASE6_END,
          'commits': commits(PHASE5_END, PHASE6_END), 'files': changes(PHASE5_END, PHASE6_END)},
-        {'name': 'راحة العين على الهاتف وكل المنصات وتسجيل الدخول (المرحلة 7)', 'from': PHASE6_END, 'to': 'HEAD',
-         'commits': commits(PHASE6_END, 'HEAD'), 'files': changes(PHASE6_END, 'HEAD')},
+        {'name': 'راحة العين على الهاتف وكل المنصات وتسجيل الدخول (المرحلة 7)', 'from': PHASE6_END, 'to': PHASE7_END,
+         'commits': commits(PHASE6_END, PHASE7_END), 'files': changes(PHASE6_END, PHASE7_END)},
+        {'name': 'إنجاز أول 50 نظامًا في المحفظة بأدلة قبول آلية (المرحلة 8)', 'from': PHASE7_END, 'to': 'HEAD',
+         'commits': commits(PHASE7_END, 'HEAD'), 'files': changes(PHASE7_END, 'HEAD')},
     ],
 }
 for ph in manifest['phases']:
@@ -501,5 +504,6 @@ summary['phase4_files'] = manifest['phases'][3]['summary']
 summary['phase5_files'] = manifest['phases'][4]['summary']
 summary['phase6_files'] = manifest['phases'][5]['summary']
 summary['phase7_files'] = manifest['phases'][6]['summary']
+summary['phase8_files'] = manifest['phases'][7]['summary']
 
 print(json.dumps(summary, ensure_ascii=False, indent=1))

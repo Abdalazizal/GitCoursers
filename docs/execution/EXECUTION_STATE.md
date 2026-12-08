@@ -34,7 +34,8 @@
 | مراجعة الشاشات والأمر الثالث (المرحلة 4) | `925cfad` | `3173f70` |
 | التوحيد والذكاء الاصطناعي (المرحلة 5) | `3173f70` | `0f1b2f7` |
 | استوديو المكونات (المرحلة 6) | `0f1b2f7` | `891753d` |
-| راحة العين وكل المنصات وتسجيل الدخول (المرحلة 7) | `891753d` | رأس الفرع |
+| راحة العين وكل المنصات وتسجيل الدخول (المرحلة 7) | `891753d` | `455294a` |
+| إنجاز أول 50 نظامًا في المحفظة بأدلة قبول آلية (المرحلة 8) | `455294a` | رأس الفرع |
 
 التفاصيل في `CHANGE_MANIFEST.json`.
 
@@ -73,6 +74,8 @@
     ```
     ثم `python3 tool/audit/shots_sheet.py OUT.jpg IMG...` لوضع اللقطات جنبًا إلى جنب. لتصوير شاشات محددة: `SHOTS=Name1,Name2`.
 18. **المنصات:** `config/README_AR.md` لملف الإعداد. والبناء لكل المنصات في `.github/workflows/shca_multiplatform_builds.yml`، ويأخذ الإعداد من السر `FIREBASE_CONFIG_JSON`، ومفتاح أندرويد من أسرار `ANDROID_*`.
+19. **أدلة قبول المحفظة (المرحلة 8):** اختبار قبول جديد لنظام من الأنظمة الخمسين يُوضع في `test/portfolio/`، ثم يُضاف اسمه الحرفي إلى النظام في `tool/audit/build_portfolio_acceptance.py`، ثم `python3 tool/audit/build_portfolio_acceptance.py && flutter test test/portfolio/`. السجل الناتج `assets/data/portfolio_acceptance_first50.json` تقرؤه شاشة المحفظة. التقرير في `PORTFOLIO_FIRST50_ACCEPTANCE_AR.md`.
+20. **رمز جديد في نص ظاهر:** شغّل `python3 tool/audit/glyph_coverage.py` (يحتاج `pip install fonttools`). الرمز الذي لا يحويه الخط المضمَّن يظهر مربعًا فارغًا حيث لا يوجد خط بديل، فاستعمل أيقونة بدلًا منه.
 
 ## الأعمال المتبقية (بالأولوية المقترحة)
 

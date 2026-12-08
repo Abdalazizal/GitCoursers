@@ -1,5 +1,5 @@
 # مصفوفة قواعد البيانات والعلاقات
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `9e8ad31`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `31813ab`. أعد تشغيله بعد أي تعديل.
 
 ## Firestore
 
@@ -58,7 +58,7 @@
 
 ## التخزين المحلي (Hive عبر `LocalStore`)
 
-- مفاتيح معرّفة كثوابت في `lib/core`: **83**.
+- مفاتيح معرّفة كثوابت في `lib/core`: **88**.
 - الكتابة عبر `writeRecordsBatch` بمقارنة القيمة المتوقعة (compare-and-set)، مع سجل استرداد للمعاملات (`BatchRecoveryJournal`).
 - مفاتيح أقسام القائمة العامة: `section_content_<section>_<item>`، وسجل عملياتها `section_content_log_…`، وفلاترها المحفوظة `section_content_filters_…`.
 
@@ -114,17 +114,22 @@
 | knowledge_templates_view_v1 | viewKey | core/knowledge/knowledge_templates.dart |
 | labs_attempts_v1 | attemptsKey | core/labs/lab_workflow.dart |
 | labs_challenge_progress_v1 | progressKey | core/labs/lab_challenges.dart |
+| labs_challenges_v1 | key | core/labs/lab_practice.dart |
+| labs_plans_v1 | key | core/labs/lab_practice.dart |
 | labs_solutions_backups_v1 | backupKey | core/labs/code_solutions.dart |
 | labs_solutions_v1 | key | core/labs/code_solutions.dart |
 | labs_submissions_v1 | submissionsKey | core/labs/lab_workflow.dart |
 | labs_terminal_logs_v1 | key | core/labs/terminal_log.dart |
 | learner_dashboard_layout_v1 | key | core/home/dashboard_layout.dart |
 | learning_hall_pdf_notes_v662 | key | core/academy/learning_hall_pdf_notes.dart |
+| lesson_presentation_activity_v1 | key | core/academy/presentation_activities.dart |
 | library_annotations_v1 | annotationsKey | core/library/library_catalog.dart |
 | library_catalog_items_v1 | itemsKey | core/library/library_catalog.dart |
 | library_local_files_v1 | libraryKey | core/calendar/calendar_attachments.dart |
 | objective_question_bank_v1 | questionsKey | core/assessments/objective_quiz.dart |
 | objective_quiz_attempts_v1 | attemptsKey | core/assessments/objective_quiz.dart |
+| objective_quiz_policy_v1 | key | core/assessments/quiz_session.dart |
+| objective_quiz_session_v1 | key | core/assessments/quiz_session.dart |
 | progress_completion_rules_v1 | ruleKey | core/learning/progress_tracking.dart |
 | progress_tracking_weights_v1 | weightKey | core/learning/progress_tracking.dart |
 | project_control_history_v1 | historyKey | core/delivery/project_board.dart |

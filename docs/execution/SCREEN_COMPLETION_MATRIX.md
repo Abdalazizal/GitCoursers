@@ -1,8 +1,8 @@
 # مصفوفة اكتمال الشاشات
-> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `9e8ad31`. أعد تشغيله بعد أي تعديل.
+> مولَّد آليًا من المصدر بواسطة `tool/audit/generate_matrices.py` عند الإيداع `31813ab`. أعد تشغيله بعد أي تعديل.
 
-- الشاشات المكتشفة: **204**.
-- عليها اختبار آلي يذكرها بالاسم: **195**.
+- الشاشات المكتشفة: **205**.
+- عليها اختبار آلي يذكرها بالاسم: **196**.
 - غير مرتبطة بأي مسار: **0**.
 
 «مختبرة» تعني أن اسم الشاشة مذكور في اختبار آلي واحد على الأقل، ولا تعني تغطية كل أزرارها.
@@ -48,7 +48,7 @@
 | AcademyOfficialResultsScreen | features/academy/academy_official_results_screen.dart | 633 | — | 1 | نعم | مختبرة |
 | AcademyParticipationWalletScreen | features/academy/academy_participation_wallet_screen.dart | 307 | سحابي | 3 | نعم | مختبرة |
 | AcademyPracticeQuizzesScreen | features/academy/academy_practice_quizzes_screen.dart | 796 | سحابي | 4 | نعم | مختبرة |
-| AcademyPrerequisitesScreen | features/academy/academy_prerequisites_screen.dart | 2388 | سحابي | 3 | نعم | مختبرة |
+| AcademyPrerequisitesScreen | features/academy/academy_prerequisites_screen.dart | 2402 | سحابي | 3 | نعم | مختبرة |
 | AcademyProgramAdmissionsScreen | features/academy/academy_program_admissions_screen.dart | 2012 | سحابي | 4 | نعم | مختبرة |
 | AcademyProgramWeekScreen | features/academy/academy_program_week_screen.dart | 404 | — | 2 | نعم | مختبرة |
 | AcademyRecognitionScreen | features/academy/academy_recognition_screen.dart | 317 | سحابي | 2 | نعم | مختبرة |
@@ -82,11 +82,12 @@
 | LearningHallScreen | features/academy/learning_hall_screen.dart | 469 | سحابي | 1 | نعم | مختبرة |
 | LearningHallStudentRightsScreen | features/academy/learning_hall_student_rights_screen.dart | 126 | سحابي | 2 | نعم | مختبرة |
 | LearningHallStudyGuideScreen | features/academy/learning_hall_study_guide_screen.dart | 218 | محلي | 1 | نعم | مختبرة |
-| LessonAttachmentsScreen | features/academy/lesson_attachments_screen.dart | 303 | محلي | 2 | نعم | مختبرة |
-| LessonPresentationScreen | features/academy/lesson_presentation_screen.dart | 283 | محلي | 2 | نعم | مختبرة |
+| LessonAttachmentsHubScreen | features/academy/lesson_attachments_hub_screen.dart | 149 | محلي | 2 | نعم | مختبرة |
+| LessonAttachmentsScreen | features/academy/lesson_attachments_screen.dart | 597 | محلي | 3 | نعم | مختبرة |
+| LessonPresentationScreen | features/academy/lesson_presentation_screen.dart | 434 | محلي | 2 | نعم | مختبرة |
 | LessonReadingScreen | features/academy/lesson_reading_screen.dart | 724 | محلي | 9 | نعم | مختبرة |
 | MediaViewingHistoryScreen | features/academy/media_viewing_history_screen.dart | 356 | محلي | 2 | نعم | مختبرة |
-| OfflineStudyScreen | features/academy/offline_study_screen.dart | 569 | محلي | 2 | نعم | مختبرة |
+| OfflineStudyScreen | features/academy/offline_study_screen.dart | 586 | محلي | 2 | نعم | مختبرة |
 | DelegatedPolicyBackupScreen | features/administration/delegated_policy_backup_screen.dart | 126 | — | 1 | نعم | مختبرة |
 | DelegatedPolicyRestoreScreen | features/administration/delegated_policy_restore_screen.dart | 144 | — | 1 | نعم | مختبرة |
 | FoundationAdminScreen | features/administration/foundation_admin_screen.dart | 586 | سحابي | 1 | نعم | مختبرة |
@@ -147,7 +148,7 @@
 | AcademyExamDeskScreen | features/assessments/academy_exam_desk_screen.dart | 1109 | — | 5 | نعم | مختبرة |
 | AcademyExamStudioScreen | features/assessments/academy_exam_studio_screen.dart | 896 | — | 2 | نعم | مختبرة |
 | ExamQuestionBankScreen | features/assessments/exam_question_bank_screen.dart | 709 | سحابي | 1 | نعم | مختبرة |
-| ObjectiveQuizScreen | features/assessments/objective_quiz_screen.dart | 882 | محلي | 5 | نعم | مختبرة |
+| ObjectiveQuizScreen | features/assessments/objective_quiz_screen.dart | 1530 | محلي | 5 | نعم | مختبرة |
 | SignInScreen | features/auth/auth_gate.dart | 620 | سحابي | 2 | نعم | مختبرة |
 | AcademicCalendarScreen | features/calendar/academic_calendar_screen.dart | 1940 | محلي | 5 | نعم | مختبرة |
 | CommunityHubScreen | features/community/community_hub_screen.dart | 148 | محلي | 2 | نعم | مختبرة |
@@ -158,7 +159,7 @@
 | OfficialSystemOrderScreen | features/delivery/official_system_order_screen.dart | 121 | — | 1 | نعم | مختبرة |
 | ProjectControlScreen | features/delivery/project_control_screen.dart | 695 | محلي | 1 | نعم | مختبرة |
 | EnterpriseFieldStudioScreen | features/enterprise/enterprise_field_studio_screen.dart | 318 | محلي | 2 | نعم | مختبرة |
-| EnterprisePortfolioScreen | features/enterprise/enterprise_portfolio_screen.dart | 573 | محلي | 2 | نعم | مختبرة |
+| EnterprisePortfolioScreen | features/enterprise/enterprise_portfolio_screen.dart | 702 | محلي | 2 | نعم | مختبرة |
 | EnterpriseWorkbenchScreen | features/enterprise/enterprise_workbench_screen.dart | 1232 | محلي | 1 | نعم | مختبرة |
 | CatalogInsightsScreen | features/home/catalog_insights_screen.dart | 570 | محلي | 1 | نعم | مختبرة |
 | CatalogManagerScreen | features/home/catalog_manager_screen.dart | 867 | محلي | 1 | نعم | مختبرة |
@@ -169,9 +170,9 @@
 | HomeGoalsScreen | features/home/home_goals_screen.dart | 478 | محلي | 4 | نعم | مختبرة |
 | HomeJourneyScreen | features/home/home_journey_screen.dart | 848 | محلي | 3 | نعم | مختبرة |
 | HomeLayoutEditorScreen | features/home/home_layout_editor_screen.dart | 4992 | محلي | 2 | نعم | مختبرة |
-| HomeModuleScreen | features/home/home_module_screen.dart | 5820 | محلي | 2 | نعم | مختبرة |
+| HomeModuleScreen | features/home/home_module_screen.dart | 5838 | محلي | 2 | نعم | مختبرة |
 | HomeResumeScreen | features/home/home_resume_screen.dart | 412 | محلي | 2 | نعم | مختبرة |
-| HomeScreen | features/home/home_screen.dart | 2246 | محلي | 3 | نعم | مختبرة |
+| HomeScreen | features/home/home_screen.dart | 2247 | محلي | 3 | نعم | مختبرة |
 | LearnerDashboardScreen | features/home/learner_dashboard_screen.dart | 2220 | محلي | 2 | نعم | مختبرة |
 | PerformanceIndicatorsScreen | features/home/performance_indicators_screen.dart | 2016 | محلي | 1 | نعم | مختبرة |
 | ProgressTrackingScreen | features/home/progress_tracking_screen.dart | 930 | محلي | 1 | نعم | مختبرة |
@@ -189,7 +190,7 @@
 | DocumentSectionsWorkspace | features/knowledge/widgets/document_sections_workspace.dart | 217 | — | 2 | نعم | مختبرة |
 | DocumentTableWorkspace | features/knowledge/widgets/document_table_workspace.dart | 394 | — | 2 | لا | غير مختبرة آليًا |
 | InstitutionLabScreen | features/labs/institution_lab_screen.dart | 651 | سحابي | 1 | نعم | مختبرة |
-| LabWorkspaceScreen | features/labs/lab_workspace_screen.dart | 1246 | محلي | 3 | نعم | مختبرة |
+| LabWorkspaceScreen | features/labs/lab_workspace_screen.dart | 734 | محلي | 3 | نعم | مختبرة |
 | NetworkLinkLabScreen | features/labs/network_link_lab_screen.dart | 270 | محلي | 1 | نعم | مختبرة |
 | NetworkTopologyScreen | features/labs/network_topology_screen.dart | 288 | — | 2 | نعم | مختبرة |
 | PythonTraceScreen | features/labs/python_trace_screen.dart | 187 | — | 1 | نعم | مختبرة |

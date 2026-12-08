@@ -2,14 +2,14 @@
  {
   "axis": 4,
   "title": "الهوية والحسابات والمصادقة",
-  "ui": 16,
+  "ui": 17,
   "backend": 12,
   "tests": 19,
   "ui_sample": [
+   "quiz_session.dart",
    "home_device_identity.dart",
    "sync_session_lease.dart",
-   "calendar_session_query.dart",
-   "plan_session_sync.dart"
+   "calendar_session_query.dart"
   ],
   "backend_sample": [
    "academy_calendar_oauth.cjs",
@@ -101,7 +101,7 @@
   "title": "البرامج والمقررات والمناهج",
   "ui": 34,
   "backend": 30,
-  "tests": 42,
+  "tests": 43,
   "ui_sample": [
    "academy_course.dart",
    "academy_course_cloud.dart",
@@ -117,7 +117,7 @@
  {
   "axis": 11,
   "title": "الوحدات والأسابيع والدروس",
-  "ui": 32,
+  "ui": 33,
   "backend": 38,
   "tests": 50,
   "ui_sample": [
@@ -188,14 +188,14 @@
  {
   "axis": 15,
   "title": "الاختبارات وبنوك الأسئلة",
-  "ui": 19,
+  "ui": 21,
   "backend": 20,
-  "tests": 31,
+  "tests": 32,
   "ui_sample": [
    "academy_exam_desk_cloud.dart",
    "academy_practice_quiz_cloud.dart",
    "objective_quiz.dart",
-   "quiz_practice.dart"
+   "question_governance.dart"
   ],
   "backend_sample": [
    "academy_exam_coverage.cjs",
@@ -244,7 +244,7 @@
   "title": "الحضور وقاعات التعلم",
   "ui": 30,
   "backend": 41,
-  "tests": 28,
+  "tests": 29,
   "ui_sample": [
    "academy_learning_hall_assets_cloud.dart",
    "academy_learning_hall_journal_cloud.dart",
@@ -262,7 +262,7 @@
   "title": "التعلم دون اتصال وحماية المحتوى",
   "ui": 7,
   "backend": 6,
-  "tests": 7,
+  "tests": 8,
   "ui_sample": [
    "curriculum_review_packet.dart",
    "learning_hall_offline_media.dart",
@@ -280,7 +280,7 @@
   "title": "استوديو المعرفة والمحررات",
   "ui": 86,
   "backend": 24,
-  "tests": 63,
+  "tests": 64,
   "ui_sample": [
    "component_studio.dart",
    "academy_domain_schema_editor.dart",
@@ -385,9 +385,9 @@
  {
   "axis": 27,
   "title": "الملفات والمرفقات",
-  "ui": 27,
+  "ui": 28,
   "backend": 9,
-  "tests": 30,
+  "tests": 31,
   "ui_sample": [
    "institution_visual_profile.dart",
    "institution_visual_profile_client.dart",
@@ -421,7 +421,7 @@
  {
   "axis": 29,
   "title": "الحوكمة والسياسات",
-  "ui": 58,
+  "ui": 59,
   "backend": 44,
   "tests": 46,
   "ui_sample": [
