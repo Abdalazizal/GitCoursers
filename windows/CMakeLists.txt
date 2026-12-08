@@ -48,6 +48,17 @@ function(APPLY_STANDARD_SETTINGS TARGET)
   target_compile_options(${TARGET} PRIVATE /EHsc)
   target_compile_definitions(${TARGET} PRIVATE "_HAS_EXCEPTIONS=0")
   target_compile_definitions(${TARGET} PRIVATE "$<$<CONFIG:Debug>:_DEBUG>")
+  # Two third-party plugins stop the build on the newest MSVC. Each one is
+  # exempted from that one diagnostic only; /W4 /WX stay for everything else.
+  if("${TARGET}" STREQUAL "firebase_auth_plugin")
+    # C4238 (class rvalue used as lvalue) in firebase_auth_plugin.cpp.
+    target_compile_options(${TARGET} PRIVATE /wd4238)
+  elseif("${TARGET}" STREQUAL "local_auth_windows_plugin")
+    # local_auth_windows still builds with /await and
+    # <experimental/coroutine>, which MSVC now rejects unless told to wait.
+    target_compile_definitions(${TARGET} PRIVATE
+      _SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
+  endif()
 endfunction()
 
 # Flutter library and tool build rules.
