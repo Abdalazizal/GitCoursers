@@ -15,6 +15,7 @@ import '../../core/catalog/catalog_visuals.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/catalog/section_repository.dart';
 import '../../core/catalog/section_records.dart';
+import '../../core/enterprise/portfolio_acceptance.dart';
 import '../../core/enterprise/requirement_tracker.dart';
 import '../../core/delivery/module_batches.dart';
 import '../../core/storage/local_store.dart';
@@ -45,7 +46,13 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
   bool busy = true;
   String search = '';
   String filter = 'all';
+  bool automatedOnly = false;
   String? selectedSection;
+
+  /// Automated acceptance evidence shipped with the app. It is shown apart
+  /// from the manual review records and never changes them.
+  PortfolioAcceptance acceptance = PortfolioAcceptance.empty;
+  String? acceptanceError;
   // A delivery batch is 30 stable module IDs, independent of renames or sorting.
   int selectedBatch = 1;
 
@@ -62,8 +69,18 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
       final records = raw == null
           ? <Map<String, dynamic>>[]
           : widget.store.readRecords(RequirementTracker.key);
+      var registry = PortfolioAcceptance.empty;
+      String? registryError;
+      try {
+        registry = await PortfolioAcceptance.load();
+      } catch (e) {
+        registryError =
+            'تعذرت قراءة سجل أدلة القبول الآلية؛ تُعرض المتابعة اليدوية فقط: ${describeError(e)}';
+      }
       if (!mounted) return;
       setState(() {
+        acceptance = registry;
+        acceptanceError = registryError;
         catalog = loaded;
         evidence = records;
         _raw = raw;
@@ -246,6 +263,83 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
     }
   }
 
+  Future<void> _showEvidence(AcceptanceEvidence evidence) async {
+    final commands = [
+      for (final t in evidence.tests)
+        t.runner == 'node'
+            ? '(cd backend && node --test --test-name-pattern="${t.name}" ${t.file.substring('backend/'.length)})'
+            : 'flutter test ${t.file} --plain-name "${t.name}"'
+    ].join('\n');
+    await horizonShowDialog<void>(
+        context: context,
+        builder: (ctx) {
+          final theme = Theme.of(ctx);
+          return AlertDialog(
+              title: Text('أدلة القبول الآلية · ${evidence.title}'),
+              content: SizedBox(
+                  width: 640,
+                  child: SingleChildScrollView(
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                        Text('سطر القبول', style: theme.textTheme.labelLarge),
+                        Text(evidence.acceptance,
+                            style: theme.textTheme.titleSmall),
+                        const SizedBox(height: 12),
+                        Text('الاختبارات (${evidence.tests.length})',
+                            style: theme.textTheme.labelLarge),
+                        for (final t in evidence.tests)
+                          Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: Text.rich(
+                                  TextSpan(children: [
+                                    TextSpan(
+                                        text: '${t.runnerLabel}: ',
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.w600)),
+                                    TextSpan(text: t.name),
+                                    TextSpan(
+                                        text: '\n${t.file}',
+                                        style: theme.textTheme.bodySmall),
+                                  ]),
+                                  textDirection: TextDirection.ltr)),
+                        const SizedBox(height: 12),
+                        Text('ملفات التنفيذ',
+                            style: theme.textTheme.labelLarge),
+                        for (final f in evidence.implementation)
+                          Text(f,
+                              textDirection: TextDirection.ltr,
+                              style: theme.textTheme.bodySmall),
+                        if (evidence.limits.isNotEmpty) ...[
+                          const SizedBox(height: 12),
+                          Text('حدود هذا الدليل',
+                              style: theme.textTheme.labelLarge),
+                          Text(evidence.limits),
+                        ],
+                        const SizedBox(height: 12),
+                        Text(
+                            'هذه قائمة اختبارات موجودة في المستودع، وليست سجل تشغيل. '
+                            'نتيجة آخر تشغيل في تقرير TEST_RESULTS، والقبول البشري يُوثق منفصلًا.',
+                            style: theme.textTheme.bodySmall),
+                      ]))),
+              actions: [
+                TextButton(
+                    onPressed: () async {
+                      await Clipboard.setData(ClipboardData(text: commands));
+                      if (ctx.mounted) {
+                        ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(
+                            content: Text('نُسخت أوامر تشغيل الاختبارات')));
+                      }
+                    },
+                    child: const Text('نسخ أوامر التشغيل')),
+                FilledButton(
+                    onPressed: () => Navigator.pop(ctx),
+                    child: const Text('إغلاق')),
+              ]);
+        });
+  }
+
   void _notice(String message) {
     if (mounted) {
       ScaffoldMessenger.of(context)
@@ -279,6 +373,7 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
         if (!ModuleBatches.has(id, selectedBatch)) continue;
         final status = _entry(id)?['status'] ?? 'not_started';
         if (filter != 'all' && status != filter) continue;
+        if (automatedOnly && acceptance[id] == null) continue;
         if (search.isNotEmpty &&
             !SectionRecords.normalized(
                     '${group['title']} ${item['title']} ${item['description'] ?? ''} $id')
@@ -289,6 +384,9 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
       }
     }
     final manuallyReviewed = counts['user_verified'] ?? 0;
+    final automated = acceptance.coveredIn(allIds);
+    final batchAutomated = acceptance
+        .coveredIn(allIds.where((id) => ModuleBatches.has(id, selectedBatch)));
     return Scaffold(
       appBar: AcademyAppBar(
           title: const Text('محفظة الأنظمة والمتطلبات'),
@@ -319,7 +417,16 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                                 style: Theme.of(context).textTheme.titleMedium),
                             const SizedBox(height: 12),
                             const Text(
-                                'هذه لوحة متابعة تنفيذ، وليست تقرير اكتمال. أي مؤشر تحقق أدناه مدخل يدوي يحتاج تدقيقاً مستقلاً.'),
+                                'هذه لوحة متابعة تنفيذ، وليست تقرير اكتمال. «تحقق يدوي» مدخل بشري يحتاج تدقيقاً مستقلاً؛ '
+                                '«أدلة قبول آلية» اختبارات مسجلة في المستودع لسطر قبول كل نظام، ولا تغني عن القبول البشري.'),
+                            if (acceptanceError != null)
+                              Padding(
+                                  padding: const EdgeInsets.only(top: 8),
+                                  child: Text(acceptanceError!,
+                                      style: TextStyle(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .error))),
                             const SizedBox(height: 14),
                             LinearProgressIndicator(
                                 minHeight: 10,
@@ -341,6 +448,10 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                                       'بانتظار QA ${counts['ready_for_review']}')),
                               HorizonInfoChip(
                                   label: Text('تحقق يدوي $manuallyReviewed')),
+                              HorizonInfoChip(
+                                  avatar: const Icon(Icons.verified_outlined,
+                                      size: 16),
+                                  label: Text('أدلة قبول آلية $automated')),
                             ]),
                           ]))),
               const SizedBox(height: 16),
@@ -485,8 +596,12 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                          'مؤشر التوثيق اليدوي فقط: ${batchCounts['user_verified']} / ${batchCounts['total']}. '
-                          'لا توجد شهادة قبول آلية أو خادمية مسجلة لهذه الدفعة.'),
+                          'القبول البشري (توثيق يدوي): ${batchCounts['user_verified']} / ${batchCounts['total']}.'),
+                      const SizedBox(height: 4),
+                      Text(batchAutomated == 0
+                          ? 'لا توجد أدلة قبول آلية مسجلة لأنظمة هذه الدفعة.'
+                          : 'أدلة قبول آلية مسجلة لـ $batchAutomated من ${batchCounts['total']} نظاماً في هذه الدفعة '
+                              '(اختبارات Flutter وخادم). لا تغني عن القبول البشري.'),
                       if (catalogDiff['missing']!.isNotEmpty ||
                           catalogDiff['extra']!.isNotEmpty)
                         Padding(
@@ -528,6 +643,12 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                       label: Text(s.value),
                       selected: filter == s.key,
                       onSelected: (_) => setState(() => filter = s.key)),
+                FilterChip(
+                    avatar: const Icon(Icons.verified_outlined, size: 18),
+                    label: const Text('بأدلة قبول آلية'),
+                    selected: automatedOnly,
+                    onSelected: (value) =>
+                        setState(() => automatedOnly = value)),
               ]),
               const SizedBox(height: 10),
               Text('${visible.length} نتيجة مطابقة',
@@ -541,6 +662,7 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
               final (group, item) = visible[index];
               final id = item['id'].toString();
               final status = _entry(id)?['status']?.toString() ?? 'not_started';
+              final evidence = acceptance[id];
               final color = CatalogVisuals.color(group['color']) ??
                   Theme.of(context).colorScheme.primary;
               return HorizonPanel(
@@ -556,15 +678,22 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                       title: Text(item['title'].toString()),
                       subtitle: Text(
                           '${group['title']} · ${RequirementTracker.states[status]}\n'
-                          '${item['kind'] == 'enterprise_workflow' ? 'عقد تخطيط محلي' : 'نظام أصلي يتطلب فحص قبول'}',
+                          '${evidence != null ? 'أدلة قبول آلية: ${evidence.tests.length} اختباراً' : item['kind'] == 'enterprise_workflow' ? 'عقد تخطيط محلي' : 'نظام أصلي يتطلب فحص قبول'}',
                           maxLines: 3),
                       isThreeLine: true,
                       onTap: () => widget.onOpenModule(group, item),
-                      trailing: IconButton(
-                          tooltip: 'توثيق حالة التنفيذ',
-                          onPressed:
-                              widget.canManage ? () => _review(item) : null,
-                          icon: const Icon(Icons.fact_check_outlined))));
+                      trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                        if (evidence != null)
+                          IconButton(
+                              tooltip: 'أدلة القبول الآلية',
+                              onPressed: () => _showEvidence(evidence),
+                              icon: const Icon(Icons.verified_outlined)),
+                        IconButton(
+                            tooltip: 'توثيق حالة التنفيذ',
+                            onPressed:
+                                widget.canManage ? () => _review(item) : null,
+                            icon: const Icon(Icons.fact_check_outlined)),
+                      ])));
             }, childCount: visible.length))),
       ]),
     );
