@@ -15,6 +15,20 @@ class OfflineStudyPacks {
   static const kind = 'smart_horizons_read_only_study_pack';
   static const schema = 1;
   static const maxLessons = 24;
+
+  /// The fields an attachment carries inside a pack.
+  static const packAttachmentKeys = <String>{
+    'id',
+    'lessonId',
+    'fileName',
+    'extension',
+    'encoded',
+    'bytes',
+    'sourceVersion',
+    'archived',
+    'createdAt',
+    'updatedAt'
+  };
   static const maxPacks = 12;
   static const maxPackBytes = 8 * 1024 * 1024;
   static const maxLibraryBytes = 28 * 1024 * 1024;
@@ -80,10 +94,19 @@ class OfflineStudyPacks {
       });
     }
     // Do not copy archived files, user annotations or unrelated lesson bytes.
+    // A pack is a portable export, so only attachments a learner may export
+    // are included: not blocked, licence declared, export allowed. Each row
+    // keeps only the pack's own fields.
     final files = <Map<String, dynamic>>[
       for (final row in attachments)
-        if (lessonIds.contains(row['lessonId']) && row['archived'] != true)
-          Map<String, dynamic>.from(row),
+        if (lessonIds.contains(row['lessonId']) &&
+            LessonAttachments.accessIssue(row,
+                    editor: false, action: LessonAttachments.download) ==
+                null)
+          {
+            for (final key in packAttachmentKeys)
+              if (row.containsKey(key)) key: row[key]
+          },
     ];
     final stamp = (now ?? DateTime.now()).toUtc().toIso8601String();
     final result = <String, dynamic>{
@@ -210,19 +233,7 @@ class OfflineStudyPacks {
     for (final raw in attachments) {
       if (raw is! Map) throw const FormatException('مرفق غير صالح داخل الحزمة');
       final row = Map<String, dynamic>.from(raw);
-      const attachmentKeys = {
-        'id',
-        'lessonId',
-        'fileName',
-        'extension',
-        'encoded',
-        'bytes',
-        'sourceVersion',
-        'archived',
-        'createdAt',
-        'updatedAt'
-      };
-      if (row.keys.any((key) => !attachmentKeys.contains(key))) {
+      if (row.keys.any((key) => !packAttachmentKeys.contains(key))) {
         throw const FormatException('معلومات إضافية غير مسموحة في المرفق');
       }
       if (!ids.contains(row['lessonId']) || row['archived'] != false) {

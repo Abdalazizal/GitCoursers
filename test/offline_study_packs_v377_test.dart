@@ -59,12 +59,15 @@ void main() {
     nodes = [
       for (final row in nodes) {...row, 'status': 'published'}
     ];
+    // A pack carries only attachments a learner may export, which needs a
+    // declared licence (section_03_item_05); this file is the author's own.
     file = LessonAttachments.create(
         id: 'attach-1',
         lesson: nodes.last,
         fileName: 'lesson.txt',
         data: Uint8List.fromList(utf8.encode('تعلم دون إنترنت')),
-        now: at);
+        now: at,
+        license: 'owned');
   });
 
   Map<String, dynamic> makePack() => OfflineStudyPacks.create(
