@@ -1,7 +1,4 @@
 import '../../app/widgets/academy_app_bar.dart';
-import '../../app/widgets/discard_changes_guard.dart';
-import 'package:flutter/services.dart';
-import '../../app/text_limits.dart';
 import 'institution_lab_screen.dart';
 import '../../app/widgets/academy_select_field.dart';
 import '../../app/widgets/dashboard_visual_scope.dart';
@@ -11,15 +8,14 @@ import '../../core/knowledge/code_snippets.dart';
 import '../../core/labs/code_draft.dart';
 import '../../core/labs/code_solutions.dart';
 import '../../app/widgets/horizon_surfaces.dart';
-import '../../core/labs/lab_challenges.dart';
 import '../../core/labs/lab_workflow.dart';
-import '../../core/labs/submission_review.dart';
 import '../../core/labs/terminal_log.dart';
 import '../../core/labs/terminal_simulator.dart';
 import '../../core/storage/local_store.dart';
 import 'python_trace_screen.dart';
 import 'science_lab_screen.dart';
 import 'lab_overview_banner.dart';
+import 'lab_practice_tabs.dart';
 import 'widgets/reference_network_preview.dart';
 import '../../app/widgets/premium_stat_grid.dart';
 import '../../app/widgets/reference_design_shell.dart';
@@ -27,62 +23,10 @@ import '../../app/widgets/reference_design_shell.dart';
 import '../../core/errors/academy_error_text.dart';
 
 /// Section 05 workspace: editor (write-only), terminal (local simulator),
-/// training steps, challenges and submissions, teacher review, attempt log,
-/// and the existing science lab. Steps and challenges are SAMPLE content and
-/// are labelled as such in the UI.
+/// training plans, challenges and submissions, rubric review, attempt log,
+/// and the existing science lab. Plans and authored challenges are real
+/// records (lab_practice_tabs.dart); the built-in samples stay labelled.
 const _draftsKey = 'labs_drafts_v1';
-const _stepDoneKey = 'labs_step_done_v1';
-
-const _sampleSteps = <Map<String, dynamic>>[
-  {'id': 'lab05_step1', 'order': 0, 'title': 'راجع هدف المختبر'},
-  {'id': 'lab05_step2', 'order': 1, 'title': 'نفّذ الأمر help في المحاكي'},
-  {'id': 'lab05_step3', 'order': 2, 'title': 'اكتب حلك للتحدي الأول'},
-];
-
-const _sampleLabChallenges = <LabChallenge>[
-  LabChallenge(
-    id: 'lab05_ch1',
-    title: 'اكتب دالة تجمع رقمين',
-    scenario: 'لديك رقمان ويجب إرجاع مجموعهما بدقة.',
-    level: 'beginner',
-    hints: [
-      'ابدأ بتعريف الدالة واسم المعاملين.',
-      'استخدم return لإرجاع المجموع.'
-    ],
-    timeLimitMinutes: 10,
-    acceptanceTests: [
-      'تعيد الدالة 2 + 3 = 5',
-      'تعيد الدالة 0 عند إدخال صفر وصفر',
-      'تعمل مع الأرقام السالبة'
-    ],
-  ),
-  LabChallenge(
-    id: 'lab05_ch2',
-    title: 'اكتب شرطاً يتحقق من عدد زوجي',
-    scenario: 'أعطِ الدالة عدداً صحيحاً وأرجِع هل هو زوجي.',
-    level: 'beginner',
-    hints: ['استخدم باقي القسمة على 2.'],
-    timeLimitMinutes: 15,
-    acceptanceTests: ['يعيد true للعدد 4', 'يعيد false للعدد 7'],
-  ),
-  LabChallenge(
-    id: 'lab05_ch3',
-    title: 'ابحث عن عنصر في قائمة مرتبة',
-    scenario: 'لديك قائمة مرتبة تصاعدياً ويجب تحديد موضع عنصر بسرعة.',
-    level: 'advanced',
-    hints: [
-      'قسّم القائمة إلى نصفين في كل خطوة.',
-      'توقف عند تساوي الحدين.',
-      'تحقق من الحالة الفارغة.'
-    ],
-    timeLimitMinutes: 45,
-    acceptanceTests: [
-      'تجد العنصر الموجود',
-      'تعيد -1 للعنصر الغائب',
-      'تعمل مع قائمة فارغة'
-    ],
-  ),
-];
 
 /// Returns null when stored data cannot be read. Callers then disable writes so
 /// corrupted records are never overwritten by an empty list.
@@ -139,10 +83,10 @@ class LabWorkspaceScreen extends StatelessWidget {
           final content = TabBarView(children: [
             _EditorTab(store: store),
             _TerminalTab(store: store),
-            _StepsTab(store: store),
-            _ChallengesTab(store: store),
-            _ReviewTab(store: store),
-            _AttemptsTab(store: store),
+            LabStepsTab(store: store),
+            LabChallengesTab(store: store),
+            LabReviewTab(store: store),
+            LabAttemptsTab(store: store),
             ScienceLabScreen(store: store),
           ]);
           return SafeArea(
@@ -291,8 +235,8 @@ class LabWorkspaceScreen extends StatelessWidget {
                     ? const []
                     : [
                         PremiumStat(
-                            label: 'التحديات النموذجية',
-                            count: _sampleLabChallenges.length,
+                            label: 'التحديات',
+                            count: labAllChallenges(store).length,
                             icon: Icons.emoji_events_outlined),
                         PremiumStat(
                             label: 'المحاولات',
@@ -704,9 +648,9 @@ class _TerminalTabState extends State<_TerminalTab> {
   final input = TextEditingController();
   final lines = <String>[];
   late final TerminalSession session = TerminalSession(
-    stepTitles: [for (final s in _sampleSteps) s['title'] as String],
+    stepTitles: [for (final s in labSampleSteps) s['title'] as String],
     completedSteps: () =>
-        (_readOrNull(widget.store, _stepDoneKey) ?? const []).length,
+        (_readOrNull(widget.store, labStepDoneKey) ?? const []).length,
   );
 
   @override
@@ -785,461 +729,5 @@ class _TerminalTabState extends State<_TerminalTab> {
         ),
       ]),
     );
-  }
-}
-
-class _StepsTab extends StatefulWidget {
-  const _StepsTab({required this.store});
-  final LocalStore store;
-  @override
-  State<_StepsTab> createState() => _StepsTabState();
-}
-
-class _StepsTabState extends State<_StepsTab> {
-  Set<String> _done() {
-    final rows = _readOrNull(widget.store, _stepDoneKey) ??
-        const <Map<String, dynamic>>[];
-    return {for (final row in rows) row['id'].toString()};
-  }
-
-  Future<void> _toggle(String id, bool value) async {
-    final done = _done();
-    value ? done.add(id) : done.remove(id);
-    if (_readOrNull(widget.store, _stepDoneKey) == null) {
-      if (mounted) _snack(context, _readError);
-      return;
-    }
-    await widget.store.writeRecords(_stepDoneKey, [
-      for (final d in done) {'id': d}
-    ]);
-    if (mounted) setState(() {});
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final done = _done();
-    final next = LabWorkflow.nextStep(_sampleSteps, done);
-    return HorizonListView.children(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const Text('بيانات تجريبية: خطوات التدريب هنا عينة لتجربة الشاشة.'),
-          const SizedBox(height: 8),
-          Text(next == null
-              ? 'أكملت كل الخطوات.'
-              : 'الخطوة التالية: ${next['title']}'),
-          for (final step in _sampleSteps)
-            CheckboxListTile(
-              value: done.contains(step['id']),
-              title: Text(step['title'] as String),
-              onChanged: (value) =>
-                  _toggle(step['id'] as String, value ?? false),
-            ),
-        ]);
-  }
-}
-
-class _ChallengesTab extends StatefulWidget {
-  const _ChallengesTab({required this.store});
-  final LocalStore store;
-  @override
-  State<_ChallengesTab> createState() => _ChallengesTabState();
-}
-
-class _ChallengesTabState extends State<_ChallengesTab> {
-  String? selected;
-  String level = 'all';
-  String query = '';
-  int revealed = 0;
-  final checks = <int>{};
-  final search = TextEditingController();
-  final answer = TextEditingController();
-
-  @override
-  void dispose() {
-    search.dispose();
-    answer.dispose();
-    super.dispose();
-  }
-
-  LabChallenge? get _current {
-    for (final c in _sampleLabChallenges) {
-      if (c.id == selected) return c;
-    }
-    return null;
-  }
-
-  void _select(String id) {
-    final rows = _readOrNull(widget.store, LabChallenges.progressKey) ??
-        const <Map<String, dynamic>>[];
-    final saved = LabChallenges.progressFor(rows, id);
-    setState(() {
-      selected = id;
-      revealed = (saved?['revealed'] as int?) ?? 0;
-      checks
-        ..clear()
-        ..addAll(saved == null
-            ? const <int>[]
-            : (saved['checked'] as List).cast<int>());
-    });
-  }
-
-  Future<void> _persist() async {
-    final current = _current;
-    if (current == null) return;
-    final rows = _readOrNull(widget.store, LabChallenges.progressKey);
-    if (rows == null) return _snack(context, _readError);
-    try {
-      final row = LabChallenges.progressRow(
-          challenge: current,
-          checked: checks,
-          revealed: revealed,
-          at: DateTime.now());
-      await widget.store.writeRecords(
-          LabChallenges.progressKey, LabChallenges.saveProgress(rows, row));
-    } catch (error) {
-      if (mounted) _snack(context, 'تعذر حفظ التقدم: ${describeError(error)}');
-    }
-  }
-
-  Future<void> _submit() async {
-    final existing = _readOrNull(widget.store, LabWorkflow.submissionsKey);
-    if (existing == null) return _snack(context, _readError);
-    if (selected == null) return _snack(context, 'اختر تحدياً أولاً.');
-    try {
-      final now = DateTime.now();
-      final row = LabWorkflow.createSubmission(
-          id: 'sub_${now.microsecondsSinceEpoch}',
-          challengeId: selected!,
-          text: answer.text,
-          at: now);
-      final next = LabWorkflow.addSubmission(existing, row);
-      await widget.store.writeRecords(LabWorkflow.submissionsKey, next);
-      answer.clear();
-      if (mounted) {
-        setState(() {});
-        _snack(context, 'أُرسل الحل وهو بانتظار مراجعة المعلم.');
-      }
-    } catch (error) {
-      if (mounted) _snack(context, 'تعذر الإرسال: ${describeError(error)}');
-    }
-  }
-
-  List<Widget> _detail(LabChallenge current) {
-    final hint = LabChallenges.hintAt(current, revealed);
-    final explain = LabChallenges.explain(current, checks);
-    return [
-      const Divider(),
-      Text('السيناريو: ${current.scenario}'),
-      Text(
-          'الوقت المقترح: ${current.timeLimitMinutes} دقيقة (إرشادي ولا يُفرض).'),
-      for (var i = 0; i < revealed; i++)
-        Text('تلميح ${i + 1}: ${current.hints[i]}'),
-      OutlinedButton(
-        onPressed: hint == null
-            ? null
-            : () {
-                setState(() => revealed++);
-                _persist();
-              },
-        child: Text(hint == null
-            ? 'لا تلميحات إضافية'
-            : 'أظهر التلميح ${revealed + 1} من ${current.hints.length}'),
-      ),
-      const Text('اختبارات القبول (ضع علامة على ما تحقق منه بنفسك):'),
-      for (var i = 0; i < current.acceptanceTests.length; i++)
-        CheckboxListTile(
-          value: checks.contains(i),
-          title: Text(current.acceptanceTests[i]),
-          onChanged: (v) {
-            setState(() {
-              if (v == true) {
-                checks.add(i);
-              } else {
-                checks.remove(i);
-              }
-            });
-            _persist();
-          },
-        ),
-      Text(explain.text),
-    ];
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final mine = _readOrNull(widget.store, LabWorkflow.submissionsKey) ??
-        const <Map<String, dynamic>>[];
-    final visible = LabChallenges.filter(_sampleLabChallenges,
-        level: level == 'all' ? null : level, query: query);
-    final current = _current;
-    return HorizonListView.children(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const Text('بيانات تجريبية: التحديات هنا عينة لتجربة الشاشة.'),
-          TextField(
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(TextLimits.short)
-            ],
-            controller: search,
-            onChanged: (v) => setState(() => query = v),
-            decoration: const InputDecoration(
-              labelText: 'ابحث في التحديات',
-              prefixIcon: Icon(Icons.search),
-              border: OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Wrap(spacing: 8, children: [
-            ChoiceChip(
-              label: const Text('الكل'),
-              selected: level == 'all',
-              onSelected: (_) => setState(() => level = 'all'),
-            ),
-            for (final e in LabChallenges.levels.entries)
-              ChoiceChip(
-                label: Text(e.value),
-                selected: level == e.key,
-                onSelected: (_) => setState(() => level = e.key),
-              ),
-          ]),
-          Text('عدد النتائج: ${visible.length}'),
-          if (visible.isEmpty)
-            const HorizonInlineEmpty(
-                'لا توجد تحديات تطابق البحث أو المستوى. جرّب كلمة أخرى أو اختر «الكل».'),
-          // RadioGroup owns selection for all radios, preserving one-choice UX.
-          RadioGroup<String>(
-            groupValue: selected,
-            onChanged: (value) {
-              if (value != null) _select(value);
-            },
-            child: Column(children: [
-              for (final c in visible)
-                RadioListTile<String>(
-                  value: c.id,
-                  title: Text(c.title),
-                  subtitle: Text(
-                      '${LabChallenges.levels[c.level]} · ${c.timeLimitMinutes} دقيقة مقترحة'),
-                ),
-            ]),
-          ),
-          if (current != null) ..._detail(current),
-          const Divider(),
-          TextField(
-            controller: answer,
-            maxLines: null,
-            minLines: 4,
-            maxLength: LabWorkflow.maxSubmissionChars,
-            decoration: const InputDecoration(
-                labelText: 'حلك', border: OutlineInputBorder()),
-          ),
-          const SizedBox(height: 8),
-          FilledButton(
-              onPressed: _submit, child: const Text('إرسال الحل للمراجعة')),
-          const Divider(),
-          Text('حلولي (${mine.length}):'),
-          for (final row in mine.reversed)
-            HorizonListRow(
-                title: Text(row['challengeId']?.toString() ?? ''),
-                subtitle: Text(_stateLabel(row['state']?.toString() ?? ''))),
-        ]);
-  }
-}
-
-String _stateLabel(String state) {
-  switch (state) {
-    case 'pending_review':
-      return 'بانتظار مراجعة المعلم';
-    case 'approved':
-      return 'موافق عليه من المعلم';
-    case 'needs_revision':
-      return 'يحتاج تعديلاً';
-    default:
-      return state;
-  }
-}
-
-class _ReviewTab extends StatefulWidget {
-  const _ReviewTab({required this.store});
-  final LocalStore store;
-  @override
-  State<_ReviewTab> createState() => _ReviewTabState();
-}
-
-class _ReviewTabState extends State<_ReviewTab> {
-  final reviewer = TextEditingController();
-
-  @override
-  void dispose() {
-    reviewer.dispose();
-    super.dispose();
-  }
-
-  Future<void> _decide(
-      Map<String, dynamic> row, String decision, String note) async {
-    final rows = _readOrNull(widget.store, LabWorkflow.submissionsKey);
-    if (rows == null) return _snack(context, _readError);
-    try {
-      final reviewed = SubmissionReview.decide(row,
-          decision: decision,
-          reviewerId: reviewer.text,
-          note: note,
-          at: DateTime.now());
-      final next = [for (final r in rows) r['id'] == row['id'] ? reviewed : r];
-      await widget.store.writeRecords(LabWorkflow.submissionsKey, next);
-      if (mounted) setState(() {});
-    } catch (error) {
-      if (mounted) _snack(context, 'تعذر الحفظ: ${describeError(error)}');
-    }
-  }
-
-  Future<void> _askNote(Map<String, dynamic> row) async {
-    final noteController = TextEditingController();
-    final note = await horizonShowDialog<String>(
-      context: context,
-      builder: (ctx) => DiscardChangesGuard(
-          controllers: [noteController],
-          child: AlertDialog(
-            title: const Text('ملاحظة التعديل'),
-            content: TextField(
-                inputFormatters: [
-                  LengthLimitingTextInputFormatter(TextLimits.long)
-                ],
-                controller: noteController,
-                maxLines: 4,
-                decoration:
-                    const InputDecoration(labelText: 'ما الذي يحتاج تعديلاً؟')),
-            actions: [
-              TextButton(
-                  onPressed: () => Navigator.pop(ctx),
-                  child: const Text('إلغاء')),
-              FilledButton(
-                  onPressed: () => Navigator.pop(ctx, noteController.text),
-                  child: const Text('حفظ')),
-            ],
-          )),
-    );
-    noteController.dispose();
-    if (note != null) await _decide(row, 'needs_revision', note);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final rows = _readOrNull(widget.store, LabWorkflow.submissionsKey);
-    final pending = [
-      for (final r in rows ?? const <Map<String, dynamic>>[])
-        if (r['state'] == 'pending_review') r
-    ];
-    return HorizonListView.children(
-        padding: const EdgeInsets.all(16),
-        children: [
-          TextField(
-              inputFormatters: [
-                LengthLimitingTextInputFormatter(TextLimits.short)
-              ],
-              controller: reviewer,
-              decoration:
-                  const InputDecoration(labelText: 'معرّف المراجع (المعلم)')),
-          const SizedBox(height: 8),
-          if (rows == null) const Text(_readError),
-          if (rows != null && pending.isEmpty)
-            const HorizonInlineEmpty('لا توجد حلول بانتظار المراجعة.'),
-          for (final row in pending)
-            HorizonPanel(
-                padding: EdgeInsets.zero,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(row['text']?.toString() ?? ''),
-                        const SizedBox(height: 8),
-                        Row(children: [
-                          FilledButton(
-                              onPressed: () => _decide(row, 'approved', ''),
-                              child: const Text('موافقة')),
-                          const SizedBox(width: 8),
-                          OutlinedButton(
-                              onPressed: () => _askNote(row),
-                              child: const Text('طلب تعديل')),
-                        ]),
-                      ]),
-                )),
-        ]);
-  }
-}
-
-class _AttemptsTab extends StatefulWidget {
-  const _AttemptsTab({required this.store});
-  final LocalStore store;
-  @override
-  State<_AttemptsTab> createState() => _AttemptsTabState();
-}
-
-class _AttemptsTabState extends State<_AttemptsTab> {
-  String step = _sampleSteps.first['id'] as String;
-  String outcome = 'passed';
-
-  Future<void> _record() async {
-    final rows = _readOrNull(widget.store, LabWorkflow.attemptsKey);
-    if (rows == null) return _snack(context, _readError);
-    try {
-      final now = DateTime.now();
-      final next = LabWorkflow.recordAttempt(rows, {
-        'id': 'att_${now.microsecondsSinceEpoch}',
-        'labId': 'lab05',
-        'stepId': step,
-        'outcome': outcome,
-        'at': now.toIso8601String(),
-      });
-      await widget.store.writeRecords(LabWorkflow.attemptsKey, next);
-      if (mounted) setState(() {});
-    } catch (error) {
-      if (mounted) _snack(context, 'تعذر التسجيل: ${describeError(error)}');
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final rows = _readOrNull(widget.store, LabWorkflow.attemptsKey);
-    return HorizonListView
-        .children(padding: const EdgeInsets.all(16), children: [
-      LayoutBuilder(builder: (context, constraints) {
-        final fields = <Widget>[
-          AcademySelectField<String>(
-              label: 'الخطوة التدريبية',
-              icon: Icons.route_rounded,
-              value: step,
-              options: {
-                for (final s in _sampleSteps)
-                  s['id'] as String: s['title'] as String
-              },
-              onChanged: (value) => setState(() => step = value ?? step)),
-          AcademySelectField<String>(
-              label: 'نتيجة المحاولة',
-              icon: Icons.fact_check_outlined,
-              value: outcome,
-              options: {for (final o in LabWorkflow.attemptOutcomes) o: o},
-              onChanged: (value) => setState(() => outcome = value ?? outcome)),
-        ];
-        return constraints.maxWidth < 540
-            ? Column(
-                children: [fields[0], const SizedBox(height: 10), fields[1]])
-            : Row(children: [
-                Expanded(child: fields[0]),
-                const SizedBox(width: 12),
-                Expanded(child: fields[1])
-              ]);
-      }),
-      FilledButton(
-          onPressed: rows == null ? null : _record,
-          child: const Text('تسجيل محاولة')),
-      if (rows == null) const Text(_readError),
-      if (rows != null && rows.isEmpty)
-        const HorizonInlineEmpty('لا توجد محاولات مسجلة بعد.'),
-      for (final row in (rows ?? const <Map<String, dynamic>>[]).reversed)
-        HorizonListRow(
-            title: Text('${row['stepId']} — ${row['outcome']}'),
-            subtitle: Text(row['at']?.toString() ?? '')),
-    ]);
   }
 }

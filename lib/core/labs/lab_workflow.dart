@@ -43,8 +43,31 @@ class LabWorkflow {
     return null;
   }
 
-  /// Appends one attempt. Invalid rows and duplicate ids are refused; the log
-  /// keeps only the newest [attemptLimit] entries. Input is never mutated.
+  /// Optional text fields an attempt may carry (section_05_item_08 «سجل
+  /// المحاولات»: environment, inputs, observation, evidence and errors), and
+  /// the links that tie it to a training plan, lesson, skill or challenge.
+  static const attemptTextFields = <String>[
+    'environment',
+    'input',
+    'observation',
+    'evidence',
+    'error',
+  ];
+  static const attemptLinkFields = <String>[
+    'planId',
+    'lessonId',
+    'skillId',
+    'challengeId',
+    'retryOf',
+  ];
+  static const maxAttemptText = 2000;
+
+  /// Appends one attempt. Invalid rows and duplicates are refused: the same
+  /// id, or the same lab, step, outcome, time and observation recorded twice.
+  /// A retry must point at an earlier failed attempt. When the log is full
+  /// the oldest passed or skipped attempt is dropped; failed attempts are
+  /// never dropped, so a log full of failures refuses new rows until it is
+  /// exported ([exportCsv]) and archived. Input is never mutated.
   static List<Map<String, dynamic>> recordAttempt(
       List<Map<String, dynamic>> existing, Map<String, dynamic> attempt) {
     final id = _nonEmpty(attempt['id']);
@@ -59,22 +82,99 @@ class LabWorkflow {
         at == null) {
       throw const FormatException('محاولة مختبر غير صالحة');
     }
-    if (existing.any((row) => row['id'] == id)) {
+    final row = <String, dynamic>{
+      'id': id,
+      'labId': labId,
+      'stepId': stepId,
+      'outcome': outcome,
+      'at': at.toUtc().toIso8601String(),
+    };
+    for (final field in [...attemptTextFields, ...attemptLinkFields]) {
+      final value = attempt[field];
+      if (value == null) continue;
+      if (value is! String || value.length > maxAttemptText) {
+        throw FormatException('حقل غير صالح في المحاولة: $field');
+      }
+      final clean = value.trim();
+      if (clean.isNotEmpty) row[field] = clean;
+    }
+    if (existing.any((r) => r['id'] == id)) {
       throw const FormatException('محاولة مكررة');
     }
-    final List<Map<String, dynamic>> next = [
-      ...existing.map((row) => Map<String, dynamic>.from(row)),
-      {
-        'id': id,
-        'labId': labId,
-        'stepId': stepId,
-        'outcome': outcome,
-        'at': at.toUtc().toIso8601String()
-      },
+    if (existing.any((r) => _fingerprint(r) == _fingerprint(row))) {
+      throw const FormatException(
+          'محاولة مكررة: سُجلت النتيجة نفسها في الوقت نفسه');
+    }
+    final retryOf = row['retryOf'];
+    if (retryOf != null &&
+        !existing.any((r) => r['id'] == retryOf && r['outcome'] == 'failed')) {
+      throw const FormatException(
+          'إعادة التجربة يجب أن تشير إلى محاولة فاشلة مسجلة');
+    }
+    final next = <Map<String, dynamic>>[
+      ...existing.map((r) => Map<String, dynamic>.from(r)),
+      row,
     ];
-    return next.length > attemptLimit
-        ? next.sublist(next.length - attemptLimit)
-        : next;
+    while (next.length > attemptLimit) {
+      final drop = next.indexWhere((r) => r['outcome'] != 'failed');
+      // Never drop a failure, and never "accept" the new row by dropping it.
+      if (drop < 0 || drop == next.length - 1) {
+        throw const FormatException(
+            'السجل ممتلئ بمحاولات فاشلة لا تُحذف تلقائيًا؛ صدّر السجل ثم أرشفه قبل إضافة المزيد.');
+      }
+      next.removeAt(drop);
+    }
+    return next;
+  }
+
+  static String _fingerprint(Map<String, dynamic> r) => [
+        r['labId'],
+        r['stepId'],
+        r['outcome'],
+        r['at'],
+        r['observation'] ?? '',
+      ].join('\u0001');
+
+  /// Failed attempts that have no later retry recorded against them.
+  static List<Map<String, dynamic>> openFailures(
+      List<Map<String, dynamic>> attempts) {
+    final retried = {for (final r in attempts) r['retryOf']};
+    return [
+      for (final r in attempts)
+        if (r['outcome'] == 'failed' && !retried.contains(r['id'])) r
+    ];
+  }
+
+  static const csvColumns = <String>[
+    'id',
+    'at',
+    'labId',
+    'stepId',
+    'outcome',
+    'planId',
+    'lessonId',
+    'skillId',
+    'challengeId',
+    'retryOf',
+    'environment',
+    'input',
+    'observation',
+    'evidence',
+    'error',
+  ];
+
+  /// The whole log as CSV (UTF-8 with BOM so spreadsheet apps read Arabic).
+  static String exportCsv(List<Map<String, dynamic>> attempts) {
+    String cell(Object? value) {
+      final text = value?.toString() ?? '';
+      final safe = RegExp(r'^[=+\-@]').hasMatch(text) ? "'$text" : text;
+      return '"${safe.replaceAll('"', '""')}"';
+    }
+
+    return '\uFEFF${[
+      csvColumns.join(','),
+      for (final r in attempts) csvColumns.map((c) => cell(r[c])).join(','),
+    ].join('\r\n')}\r\n';
   }
 
   /// Creates a submission awaiting human review. Empty or oversized text is

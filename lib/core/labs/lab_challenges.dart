@@ -11,6 +11,10 @@ class LabChallenge {
     required this.hints,
     required this.timeLimitMinutes,
     required this.acceptanceTests,
+    this.lessonId = '',
+    this.skillId = '',
+    this.rubric = const [],
+    this.sample = true,
   });
 
   final String id;
@@ -20,6 +24,16 @@ class LabChallenge {
   final List<String> hints;
   final int timeLimitMinutes;
   final List<String> acceptanceTests;
+
+  /// Lesson and skill this challenge practises (empty for samples).
+  final String lessonId;
+  final String skillId;
+
+  /// Grading criteria: {id, title, points}. Empty: derived from the tests.
+  final List<Map<String, dynamic>> rubric;
+
+  /// Built-in sample shipped with the app, as opposed to an authored one.
+  final bool sample;
 }
 
 class ChallengeExplanation {

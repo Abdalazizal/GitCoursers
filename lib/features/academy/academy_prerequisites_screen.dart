@@ -1789,15 +1789,22 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                       Card(
                           child: ListTile(
                               title: Text('${r['title']}'),
-                              subtitle: Text('${r['targetId']}'),
-                              trailing: HorizonFlow(children: [
-                                TextButton(
-                                    onPressed: () => _simulate(r),
-                                    child: const Text('محاكاة')),
-                                TextButton(
-                                    onPressed: () => _impact(r),
-                                    child: const Text('الأثر')),
-                              ]))),
+                              // Actions sit under the subtitle: a trailing
+                              // flow takes the whole tile width.
+                              subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text('${r['targetId']}'),
+                                    HorizonFlow(children: [
+                                      TextButton(
+                                          onPressed: () => _simulate(r),
+                                          child: const Text('محاكاة')),
+                                      TextButton(
+                                          onPressed: () => _impact(r),
+                                          child: const Text('الأثر')),
+                                    ]),
+                                  ]))),
                   ],
                   if (_tab == 5) ...[
                     OutlinedButton.icon(
@@ -1845,22 +1852,29 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                       Card(
                           child: ListTile(
                               title: Text('${row['title']}'),
-                              subtitle: Text('الهدف: ${row['targetId']}'),
-                              trailing: HorizonFlow(spacing: 5, children: [
-                                OutlinedButton.icon(
-                                    onPressed: _role == 'admin'
-                                        ? () => _cohortReport(row)
-                                        : null,
-                                    icon: const Icon(Icons.analytics_outlined),
-                                    label: const Text('تقرير الشعبة')),
-                                if (_role == 'admin' &&
-                                    '${row['cohortId'] ?? ''}'.isEmpty)
-                                  TextButton.icon(
-                                      onPressed: () => _compareCohorts(row),
-                                      icon: const Icon(
-                                          Icons.compare_arrows_outlined),
-                                      label: const Text('مقارنة الشعب')),
-                              ]))),
+                              subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text('الهدف: ${row['targetId']}'),
+                                    HorizonFlow(spacing: 5, children: [
+                                      OutlinedButton.icon(
+                                          onPressed: _role == 'admin'
+                                              ? () => _cohortReport(row)
+                                              : null,
+                                          icon: const Icon(
+                                              Icons.analytics_outlined),
+                                          label: const Text('تقرير الشعبة')),
+                                      if (_role == 'admin' &&
+                                          '${row['cohortId'] ?? ''}'.isEmpty)
+                                        TextButton.icon(
+                                            onPressed: () =>
+                                                _compareCohorts(row),
+                                            icon: const Icon(
+                                                Icons.compare_arrows_outlined),
+                                            label: const Text('مقارنة الشعب')),
+                                    ]),
+                                  ]))),
                   ],
                   if (_tab == 7) ...[
                     AcademyPrerequisiteGraph(

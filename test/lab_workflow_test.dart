@@ -66,7 +66,15 @@ void main() {
     test('keeps only the newest entries at the limit', () {
       var log = <Map<String, dynamic>>[];
       for (var i = 0; i < LabWorkflow.attemptLimit + 3; i++) {
-        log = LabWorkflow.recordAttempt(log, {...attempt, 'id': 'x$i'});
+        // Distinct times: identical lab, step, outcome and time is a
+        // duplicate and is refused (section_05_item_08).
+        log = LabWorkflow.recordAttempt(log, {
+          ...attempt,
+          'id': 'x$i',
+          'at': DateTime.utc(2026, 11, 16, 8)
+              .add(Duration(seconds: i))
+              .toIso8601String()
+        });
       }
       expect(log.length, LabWorkflow.attemptLimit);
       expect(log.first['id'], 'x3');
