@@ -4934,7 +4934,7 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
                   if (reason != null) reason,
                 ].join('\n')),
                 enabled: reason == null,
-                onTap: reason == null ? null : () => _openShortcut(id),
+                onTap: reason == null ? () => _openShortcut(id) : null,
                 trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                   IconButton(
                       tooltip: 'تعديل الاسم واللون',
@@ -5677,11 +5677,29 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
     await _open(LessonReadingScreen(store: widget.store, lessonId: id));
   }
 
+  /// Runs a shortcut. A refused or failed run always shows its reason, so a
+  /// shortcut never fails silently (from the screen or from the launcher).
   Future<void> _openShortcut(String id) async {
     if (!HomeHub.shortcutIds.contains(id)) {
       _message('اختصار غير معروف');
       return;
     }
+    final name = shortcutNames[id] ?? id;
+    final reason = HomeShortcutContext.unavailableReason(id,
+        hasSearch: widget.onSearch != null,
+        hasLessons: nodes.any((n) => n['level'] == 5));
+    if (reason != null) {
+      _message('تعذر تشغيل «$name»: $reason');
+      return;
+    }
+    try {
+      await _runShortcut(id);
+    } catch (e) {
+      _message('تعذر تشغيل «$name»: ${describeError(e)}');
+    }
+  }
+
+  Future<void> _runShortcut(String id) async {
     if (preferences['shortcutTracking'] == true) {
       await _writeSettings({
         ...preferences,

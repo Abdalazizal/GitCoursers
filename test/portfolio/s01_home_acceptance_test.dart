@@ -1,10 +1,24 @@
-// Acceptance test for portfolio system section_01_item_06 «آخر نشاط».
-// Acceptance line: «إظهار الفرق بين وقت تسجيل الإنجاز ووقت الممارسة الفعلي».
+// Acceptance tests for portfolio systems of section 01.
+// section_01_item_06 «آخر نشاط»: «إظهار الفرق بين وقت تسجيل الإنجاز ووقت الممارسة الفعلي».
+// section_01_item_08 «اختصارات مخصصة»: «لا يظهر إجراء غير مصرح؛ يعمل الاختصار ويعرض حالة النجاح/الفشل».
+import 'dart:io';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
+import 'package:smart_horizons_academy/app/appearance.dart';
 import 'package:smart_horizons_academy/core/home/home_activity_reference.dart';
 import 'package:smart_horizons_academy/core/home/home_hub.dart';
+import 'package:smart_horizons_academy/core/home/home_launch_shortcut.dart';
+import 'package:smart_horizons_academy/core/learning/learning_graph.dart';
+import 'package:smart_horizons_academy/core/storage/local_store.dart';
+import 'package:smart_horizons_academy/features/home/home_focus_screen.dart';
+import 'package:smart_horizons_academy/features/home/home_module_screen.dart';
+
+import '../support/widget_hive.dart';
 
 void main() {
+  shortcutTests();
   group(
       'section_01_item_06 آخر نشاط: إظهار الفرق بين وقت تسجيل الإنجاز ووقت الممارسة الفعلي',
       () {
@@ -86,6 +100,106 @@ void main() {
           assessments: const [],
           focus: focus);
       expect(target, isNotNull);
+    });
+  });
+}
+
+/// section_01_item_08 «اختصارات مخصصة»: only known actions run, and a refused
+/// run always says why instead of doing nothing.
+void shortcutTests() {
+  group(
+      'section_01_item_08 اختصارات مخصصة: لا يظهر إجراء غير مصرح؛ يعمل الاختصار ويعرض حالة النجاح/الفشل',
+      () {
+    late Directory dir;
+    WidgetHive.register();
+    setUp(() => dir = WidgetHive.tempDir('shortcut_acceptance_'));
+
+    Future<LocalStore> open(WidgetTester tester,
+            {List<String>? shortcuts, bool lesson = false}) async =>
+        (await tester.runAsync(() async {
+          Hive.init(dir.path);
+          final store = LocalStore.fromBox(await Hive.openBox<String>(
+              'shortcuts_${DateTime.now().microsecondsSinceEpoch}'));
+          if (shortcuts != null) {
+            await store.writeRecords(HomeHub.settingsKey, [
+              {'id': 'home_preferences', 'shortcuts': shortcuts}
+            ]);
+          }
+          if (lesson) {
+            await store.writeRecords(LearningGraph.key, [
+              {'id': 'n1', 'title': 'درس الشبكات', 'level': 5}
+            ]);
+          }
+          return store;
+        }))!;
+
+    Future<void> pump(WidgetTester tester, LocalStore store,
+        {String? launch}) async {
+      await tester.binding.setSurfaceSize(const Size(900, 3200));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(MaterialApp(
+          home: HomeModuleScreen(
+              store: store,
+              appearance: Appearance(store),
+              moduleId: 'section_01_item_08',
+              title: 'اختصارات مخصصة',
+              launchShortcut: launch)));
+      await settleStorage(tester);
+    }
+
+    test('the launcher can start only its four known actions', () {
+      expect(HomeLaunchShortcut.allowed,
+          {'add_task', 'search', 'open_lesson', 'dashboard'});
+      for (final id in HomeLaunchShortcut.allowed) {
+        expect(HomeLaunchShortcut.validId(id), id);
+      }
+      for (final bad in ['doctor', 'focus', 'DROP TABLE', '', 7, null]) {
+        expect(HomeLaunchShortcut.validId(bad), isNull, reason: '$bad');
+      }
+    });
+
+    testWidgets('a launcher shortcut that cannot run says why', (tester) async {
+      final store = await open(tester);
+      await pump(tester, store, launch: 'open_lesson');
+      expect(find.text('تعذر تشغيل «فتح درس»: لا توجد دروس محفوظة بعد'),
+          findsOneWidget);
+    });
+
+    testWidgets('search without the global search is refused with its reason',
+        (tester) async {
+      final store = await open(tester);
+      await pump(tester, store, launch: 'search');
+      expect(
+          find.text(
+              'تعذر تشغيل «بحث في الأكاديمية»: البحث غير متاح من هذه الشاشة'),
+          findsOneWidget);
+    });
+
+    testWidgets('a launcher shortcut that can run opens its action',
+        (tester) async {
+      final store = await open(tester, lesson: true);
+      await pump(tester, store, launch: 'open_lesson');
+      expect(find.text('اختر درساً'), findsOneWidget);
+      expect(find.text('درس الشبكات'), findsOneWidget);
+    });
+
+    testWidgets(
+        'in the list an unavailable shortcut is disabled with its reason and an available one opens',
+        (tester) async {
+      final store = await open(tester, shortcuts: ['search', 'focus']);
+      await pump(tester, store);
+      ListTile tile(String id) => tester.widget<ListTile>(find
+          .byWidgetPredicate((w) => w is ListTile && w.key == ValueKey(id)));
+      expect(tile('search').enabled, isFalse);
+      expect(tile('search').onTap, isNull);
+      expect(find.textContaining('البحث غير متاح من هذه الشاشة'), findsWidgets);
+      expect(tile('focus').enabled, isTrue);
+      expect(tile('focus').onTap, isNotNull);
+
+      await tester.tap(find.byWidgetPredicate(
+          (w) => w is ListTile && w.key == const ValueKey('focus')));
+      await settleStorage(tester);
+      expect(find.byType(HomeFocusScreen), findsOneWidget);
     });
   });
 }
