@@ -5,6 +5,7 @@ import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/discard_changes_guard.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
+import 'dart:async';
 import 'dart:math';
 
 import 'academy_exam_desk_screen.dart';
@@ -16,6 +17,8 @@ import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/premium_analytics.dart';
 import '../../core/assessments/objective_quiz.dart';
 import '../../core/assessments/quiz_practice.dart';
+import '../../core/assessments/question_governance.dart';
+import '../../core/assessments/quiz_session.dart';
 import '../../core/academy/academy_curriculum.dart';
 import '../../core/learning/learning_graph.dart';
 import '../../core/storage/local_store.dart';
@@ -68,12 +71,26 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
   int _randomCount = 10;
   String? _subject;
   int? _level;
+  bool _balanced = false;
   String? _runningMode;
+  // Attempt policy and the saved running attempt (section_06_item_02).
+  QuizPolicy policy = const QuizPolicy();
+  Map<String, dynamic>? session;
+  Map<String, dynamic>? savedSession;
+  String? savedSessionIssue;
+  Timer? _ticker;
+  String bankFilter = 'all';
 
   @override
   void initState() {
     super.initState();
     _reload();
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
   }
 
   void _reload() {
@@ -91,6 +108,23 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
       attempts = [];
       loadError =
           'بيانات بنك الأسئلة أو سجل النتائج غير قابلة للقراءة. لن نكتب فوقها.';
+    }
+    try {
+      final rows = widget.store.readRecords(QuizPolicy.key);
+      policy = QuizPolicy.fromRow(rows.isEmpty ? null : rows.first);
+    } catch (_) {
+      policy = const QuizPolicy();
+    }
+    try {
+      final rows = widget.store.readRecords(QuizSession.key);
+      savedSession = rows.isEmpty ? null : rows.first;
+      savedSessionIssue = savedSession == null
+          ? null
+          : QuizSession.resumeIssue(
+              savedSession!, bank, policy, DateTime.now().toUtc());
+    } catch (_) {
+      savedSession = null;
+      savedSessionIssue = null;
     }
     // Without a readable graph the track picker shows only "بلا مسار"; the quiz itself still works.
     try {
@@ -129,6 +163,12 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
         TextEditingController(text: original?['subject']?.toString() ?? '');
     final explanation =
         TextEditingController(text: original?['explanation']?.toString() ?? '');
+    final source =
+        TextEditingController(text: original?['source']?.toString() ?? '');
+    final objective =
+        TextEditingController(text: original?['objective']?.toString() ?? '');
+    final tags = TextEditingController(
+        text: ((original?['tags'] as List?) ?? const []).join('، '));
     final oldOptions = original?['options'] as List? ?? const [];
     final options = List.generate(
         4,
@@ -154,7 +194,14 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
       final proposed = await horizonShowDialog<Map<String, dynamic>>(
         context: context,
         builder: (dialogContext) => DiscardChangesGuard(
-            controllers: [prompt, subject, explanation],
+            controllers: [
+              prompt,
+              subject,
+              explanation,
+              source,
+              objective,
+              tags
+            ],
             child: StatefulBuilder(
                 builder: (dialogContext, update) => AlertDialog(
                       title: Text(original == null
@@ -251,7 +298,42 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                                     controller: explanation,
                                     maxLines: 2,
                                     decoration: const InputDecoration(
-                                        labelText: 'تفسير الإجابة (اختياري)')),
+                                        labelText:
+                                            'تفسير الإجابة (مطلوب للنشر)')),
+                                const SizedBox(height: 8),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          QuestionGovernance.maxObjective)
+                                    ],
+                                    controller: objective,
+                                    decoration: const InputDecoration(
+                                        labelText: 'هدف التعلم الذي يقيسه')),
+                                const SizedBox(height: 8),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          QuestionGovernance.maxSource)
+                                    ],
+                                    controller: source,
+                                    decoration: const InputDecoration(
+                                        labelText: 'المصدر (كتاب، درس، مرجع)')),
+                                const SizedBox(height: 8),
+                                TextField(
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(
+                                          TextLimits.short)
+                                    ],
+                                    controller: tags,
+                                    decoration: const InputDecoration(
+                                        labelText: 'الوسوم (افصل بفاصلة)')),
+                                if (original != null)
+                                  Padding(
+                                      padding: const EdgeInsets.only(top: 8),
+                                      child: Text(
+                                          'الحالة: ${QuestionGovernance.statuses[QuestionGovernance.statusOf(original)]}'
+                                          ' · النسخة ${original['version'] ?? 1}. '
+                                          'تعديل نص السؤال أو خياراته أو إجابته أو تفسيره يعيده إلى المسودة.')),
                                 if (validation != null)
                                   Padding(
                                       padding: const EdgeInsets.only(top: 12),
@@ -278,9 +360,15 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                                 'correctIndex': correctIndex,
                                 'explanation': explanation.text.trim(),
                                 if (difficulty != 0) 'difficulty': difficulty,
+                                'source': source.text.trim(),
+                                'objective': objective.text.trim(),
+                                'tags': QuestionGovernance.parseTags(tags.text),
                                 'archived': original?['archived'] == true,
                                 'updatedAt': DateTime.now().toIso8601String(),
                               };
+                              if (difficulty == 0) {
+                                candidate['difficulty'] = null;
+                              }
                               final issue = ObjectiveQuiz.validate(candidate);
                               if (issue != null) {
                                 update(() => validation = issue);
@@ -293,18 +381,31 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                     ))),
       );
       if (proposed == null || !mounted) return;
+      final saved =
+          QuestionGovernance.applyEdit(original, proposed, now: DateTime.now());
+      if (saved['difficulty'] == null) saved.remove('difficulty');
       final next = bank.map((e) => Map<String, dynamic>.from(e)).toList();
-      final index = next.indexWhere((e) => e['id'] == proposed['id']);
+      final index = next.indexWhere((e) => e['id'] == saved['id']);
       if (index < 0) {
-        next.insert(0, proposed);
+        next.insert(0, saved);
       } else {
-        next[index] = proposed;
+        next[index] = saved;
       }
       await _saveBank(next);
+      if (mounted &&
+          original != null &&
+          QuestionGovernance.statusOf(original) != QuestionGovernance.draft &&
+          saved['status'] == QuestionGovernance.draft) {
+        _message(
+            'تغيّر محتوى السؤال فعاد إلى المسودة؛ أرسله للمراجعة لينشر من جديد.');
+      }
     } finally {
       prompt.dispose();
       subject.dispose();
       explanation.dispose();
+      source.dispose();
+      objective.dispose();
+      tags.dispose();
       for (final controller in options) {
         controller.dispose();
       }
@@ -340,8 +441,161 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
     ]);
   }
 
+  /// Moves a question along draft → review → published. Publishing asks for
+  /// the reviewer's name; returning a question under review asks for a reason.
+  Future<void> _changeStatus(Map<String, dynamic> question, String to) async {
+    var reviewer = '', note = '';
+    final from = QuestionGovernance.statusOf(question);
+    final needsName = to == QuestionGovernance.published;
+    final needsNote =
+        from == QuestionGovernance.inReview && to == QuestionGovernance.draft;
+    if (needsName || needsNote) {
+      final controller = TextEditingController();
+      final value = await horizonShowDialog<String>(
+          context: context,
+          builder: (ctx) => DiscardChangesGuard(
+              controllers: [controller],
+              child: AlertDialog(
+                  title: Text(
+                      needsName ? 'اعتماد ونشر السؤال' : 'إعادة إلى المسودة'),
+                  content: Column(mainAxisSize: MainAxisSize.min, children: [
+                    if (needsName)
+                      const Text(
+                          'النشر قرار مراجع بشري: تحقق من الإجابة المرجعية والتفسير قبل الاعتماد.'),
+                    TextField(
+                        controller: controller,
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(TextLimits.short)
+                        ],
+                        decoration: InputDecoration(
+                            labelText:
+                                needsName ? 'اسم المراجع *' : 'سبب الإعادة *')),
+                  ]),
+                  actions: [
+                    TextButton(
+                        onPressed: () => Navigator.pop(ctx),
+                        child: const Text('إلغاء')),
+                    FilledButton(
+                        onPressed: () => Navigator.pop(ctx, controller.text),
+                        child: Text(needsName ? 'نشر' : 'إعادة')),
+                  ])));
+      controller.dispose();
+      if (value == null || !mounted) return;
+      needsName ? reviewer = value : note = value;
+    }
+    try {
+      final updated = QuestionGovernance.transition(question, to,
+          now: DateTime.now(), reviewer: reviewer, note: note);
+      await _saveBank(
+          [for (final q in bank) q['id'] == question['id'] ? updated : q]);
+    } catch (e) {
+      _message(e is FormatException
+          ? e.message
+          : e is StateError
+              ? e.message
+              : 'تعذر تغيير الحالة: ${describeError(e)}');
+    }
+  }
+
+  Future<void> _editPolicy() async {
+    var draft = policy;
+    final saved = await horizonShowDialog<QuizPolicy>(
+        context: context,
+        builder: (ctx) => StatefulBuilder(
+            builder: (ctx, update) => AlertDialog(
+                  title: const Text('سياسة المحاولات'),
+                  content: SizedBox(
+                      width: 460,
+                      child: SingleChildScrollView(
+                          child:
+                              Column(mainAxisSize: MainAxisSize.min, children: [
+                        AcademySelectField<int>(
+                            label: 'استئناف المحاولة المنقطعة',
+                            icon: Icons.restore_outlined,
+                            value: draft.resumeHours,
+                            options: {
+                              for (final h in QuizPolicy.resumeChoices)
+                                h: h == 0 ? 'غير مسموح' : 'خلال $h ساعة'
+                            },
+                            onChanged: (v) => update(
+                                () => draft = draft.copyWith(resumeHours: v))),
+                        const SizedBox(height: 8),
+                        AcademySelectField<int>(
+                            label: 'زمن المحاولة',
+                            icon: Icons.timer_outlined,
+                            value: draft.timeLimitMinutes,
+                            options: {
+                              for (final m in QuizPolicy.timeChoices)
+                                m: m == 0 ? 'بلا حد زمني' : '$m دقيقة'
+                            },
+                            onChanged: (v) => update(() =>
+                                draft = draft.copyWith(timeLimitMinutes: v))),
+                        const SizedBox(height: 8),
+                        AcademySelectField<int>(
+                            label: 'المحاولات المصححة في اليوم',
+                            icon: Icons.repeat_outlined,
+                            value: draft.maxAttemptsPerDay,
+                            options: {
+                              for (final n in QuizPolicy.attemptChoices)
+                                n: n == 0 ? 'بلا حد' : '$n'
+                            },
+                            onChanged: (v) => update(() =>
+                                draft = draft.copyWith(maxAttemptsPerDay: v))),
+                        SwitchListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: const Text('تغذية فورية بعد كل إجابة'),
+                            subtitle: const Text(
+                                'تظهر صحة الإجابة وتفسيرها فورًا، ثم تُقفل الإجابة.'),
+                            value: draft.instantFeedback,
+                            onChanged: (v) => update(() =>
+                                draft = draft.copyWith(instantFeedback: v))),
+                        const Text(
+                            'تطبق السياسة على المحاولات الجديدة؛ المحاولة الجارية تحتفظ بإعداداتها.'),
+                      ]))),
+                  actions: [
+                    TextButton(
+                        onPressed: () => Navigator.pop(ctx),
+                        child: const Text('إلغاء')),
+                    FilledButton(
+                        onPressed: () => Navigator.pop(ctx, draft),
+                        child: const Text('حفظ السياسة')),
+                  ],
+                )));
+    if (saved == null || !mounted) return;
+    try {
+      await widget.store.writeRecords(QuizPolicy.key, [saved.toRow()]);
+      if (mounted) setState(() => policy = saved);
+    } catch (e) {
+      _message('تعذر حفظ السياسة: ${describeError(e)}');
+    }
+  }
+
   /// Starts an attempt. Without arguments it is the full test; practice
   /// modes narrow the same validated pool (ids, subject, level, random count).
+  /// Copies a published question for an attempt and stamps the version of
+  /// its linked skill. Throws when the question cannot be used now.
+  Map<String, dynamic> _prepare(
+      Map<String, dynamic> question,
+      List<Map<String, dynamic>> nodes,
+      Map<String, Map<String, dynamic>> byId) {
+    final copy = Map<String, dynamic>.from(question);
+    final skillId = copy['skillId']?.toString() ?? '';
+    if (skillId.isNotEmpty) {
+      final skill = byId[skillId];
+      if (skill == null ||
+          skill['type'] != 'skill' ||
+          !AcademyCurriculum.isVisible(skillId, nodes)) {
+        throw StateError('السؤال المرتبط بمهارة غير منشورة: ${question['id']}');
+      }
+      if (DateTime.tryParse(copy['updatedAt']?.toString() ?? '') == null ||
+          DateTime.tryParse(skill['updatedAt']?.toString() ?? '') == null) {
+        throw StateError('حدّث السؤال المرتبط بمهارة قبل الاختبار');
+      }
+      copy['skillVersion'] = skill['updatedAt'];
+    }
+    return copy;
+  }
+
   void _start(
       {Set<String>? onlyIds,
       String? subject,
@@ -349,6 +603,11 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
       int? randomCount,
       String? mode}) {
     try {
+      final blocked = policy.retakeBlocked(attempts, DateTime.now());
+      if (blocked != null) {
+        _message(blocked);
+        return;
+      }
       final nodes = widget.store.readRecords(AcademyCurriculum.nodesKey);
       final problems = AcademyCurriculum.validateNodes(nodes);
       if (problems.isNotEmpty) throw FormatException(problems.first);
@@ -360,7 +619,7 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
             question['skillId'] != widget.initialSkillId) {
           continue;
         }
-        if (question['archived'] == true ||
+        if (!QuestionGovernance.isPublished(question) ||
             ObjectiveQuiz.validate(question) != null) {
           continue;
         }
@@ -375,67 +634,243 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
         if (valid.length >= 2000) {
           throw const FormatException('أقصى عدد أسئلة في المحاولة 2000');
         }
-        final copy = Map<String, dynamic>.from(question);
-        final skillId = copy['skillId']?.toString() ?? '';
-        if (skillId.isNotEmpty) {
-          final skill = byId[skillId];
-          if (skill == null ||
-              skill['type'] != 'skill' ||
-              !AcademyCurriculum.isVisible(skillId, nodes)) {
-            throw StateError(
-                'السؤال المرتبط بمهارة غير منشورة: ${question['id']}');
-          }
-          if (DateTime.tryParse(copy['updatedAt']?.toString() ?? '') == null ||
-              DateTime.tryParse(skill['updatedAt']?.toString() ?? '') == null) {
-            throw StateError('حدّث السؤال المرتبط بمهارة قبل الاختبار');
-          }
-          copy['skillVersion'] = skill['updatedAt'];
-        }
-        valid.add(copy);
+        valid.add(_prepare(question, nodes, byId));
       }
       if (valid.isEmpty) {
         _message(mode == null
-            ? 'أضف سؤالاً صالحاً أولاً إلى بنك الأسئلة'
-            : 'لا توجد أسئلة نشطة مطابقة لهذا التدريب');
+            ? 'أضف سؤالاً منشورًا صالحاً أولاً إلى بنك الأسئلة'
+            : 'لا توجد أسئلة منشورة مطابقة لهذا التدريب');
         return;
       }
-      final picked = randomCount == null
-          ? valid
-          : QuizPractice.pickRandom(valid,
-              count: randomCount, random: widget.random ?? Random());
       if (widget.initialSkillId != null && valid.length < 3) {
         _message('الاختبار المخصص يحتاج ثلاثة أسئلة مرتبطة بالمهارة على الأقل');
         return;
       }
+      final List<Map<String, dynamic>> picked;
+      final Map<String, dynamic> selection;
+      if (randomCount == null) {
+        picked = valid;
+        selection = QuizPractice.selectionRecord(
+            mode: mode ?? 'full',
+            pool: valid,
+            pickedIds: [for (final q in valid) q['id'].toString()],
+            subject: subject,
+            difficulty: level,
+            scope: onlyIds == null ? '' : 'retry');
+      } else {
+        final seed = QuizPractice.newSeed(widget.random ?? Random());
+        final algorithm = _balanced
+            ? QuizPractice.balancedAlgorithm
+            : QuizPractice.shuffleAlgorithm;
+        final pickedIds = QuizPractice.seededPick(
+            [for (final q in valid) q['id'].toString()],
+            count: randomCount,
+            seed: seed,
+            algorithm: algorithm,
+            strata: {
+              for (final q in valid)
+                q['id'].toString(): QuizPractice.stratumOf(q)
+            });
+        final byQuestion = {for (final q in valid) q['id'].toString(): q};
+        picked = [for (final id in pickedIds) byQuestion[id]!];
+        selection = QuizPractice.selectionRecord(
+            mode: mode ?? 'random',
+            pool: valid,
+            pickedIds: pickedIds,
+            seed: seed,
+            algorithm: algorithm,
+            requested: randomCount,
+            subject: subject,
+            difficulty: level);
+      }
       _curriculumRaw = widget.store.read(AcademyCurriculum.nodesKey);
-      setState(() {
-        quiz = picked;
-        _runningMode = mode;
-        selections = List<int?>.filled(picked.length, null);
-        position = 0;
-        result = null;
-        takingQuiz = true;
-      });
+      final started = QuizSession.start(
+          questions: picked,
+          policy: policy,
+          now: DateTime.now(),
+          mode: mode,
+          trackId: trackId,
+          selection: selection);
+      _enter(started, picked);
+      _persistSession();
     } catch (e) {
       _message('تعذر بدء الاختبار دون تغيير البيانات: ${describeError(e)}');
     }
   }
 
-  Future<void> _finish() async {
-    if (saving || selections.any((e) => e == null)) {
+  void _enter(
+      Map<String, dynamic> running, List<Map<String, dynamic>> questions) {
+    _ticker?.cancel();
+    setState(() {
+      session = running;
+      quiz = questions;
+      _runningMode = running['mode'] as String?;
+      trackId = running['trackId']?.toString() ?? trackId;
+      selections = QuizSession.answers(running);
+      position = (running['position'] as int? ?? 0)
+          .clamp(0, questions.length - 1)
+          .toInt();
+      result = null;
+      takingQuiz = true;
+      savedSession = null;
+      savedSessionIssue = null;
+    });
+    if (QuizSession.timeLeft(running, DateTime.now()) != null) {
+      _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    }
+  }
+
+  void _tick() {
+    final running = session;
+    if (!mounted || running == null || !takingQuiz) {
+      _ticker?.cancel();
+      return;
+    }
+    final left = QuizSession.timeLeft(running, DateTime.now());
+    if (left == Duration.zero) {
+      _ticker?.cancel();
+      _finish(timeUp: true);
+    } else {
+      setState(() {});
+    }
+  }
+
+  /// Saves the running attempt so an interruption does not lose it.
+  Future<void> _persistSession() async {
+    final running = session;
+    if (running == null) return;
+    try {
+      await widget.store.writeRecords(QuizSession.key, [running]);
+    } catch (e) {
+      if (mounted) _message('تعذر حفظ تقدم المحاولة: ${describeError(e)}');
+    }
+  }
+
+  void _answer(int choice) {
+    final running = session;
+    if (running == null) return;
+    try {
+      final next =
+          QuizSession.answer(running, position, choice, now: DateTime.now());
+      setState(() {
+        session = next;
+        selections = QuizSession.answers(next);
+      });
+      _persistSession();
+    } catch (e) {
+      _message(e is StateError ? e.message : describeError(e));
+    }
+  }
+
+  void _move(int to) {
+    final running = session;
+    setState(() {
+      position = to;
+      if (running != null) {
+        session = QuizSession.move(running, to, now: DateTime.now());
+      }
+    });
+    _persistSession();
+  }
+
+  Future<void> _cancelAttempt() async {
+    final confirmed = await horizonShowDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+                title: const Text('إلغاء المحاولة؟'),
+                content: const Text(
+                    'ستُحذف إجاباتك في هذه المحاولة ولن تُحفظ نتيجة. المحاولات السابقة لا تتأثر.'),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(ctx, false),
+                      child: const Text('متابعة المحاولة')),
+                  FilledButton(
+                      onPressed: () => Navigator.pop(ctx, true),
+                      child: const Text('إلغاء دون حفظ')),
+                ]));
+    if (confirmed != true || !mounted) return;
+    _ticker?.cancel();
+    setState(() {
+      takingQuiz = false;
+      session = null;
+    });
+    try {
+      await widget.store.writeRecords(QuizSession.key, const []);
+    } catch (e) {
+      if (mounted) _message('تعذر حذف المحاولة المحفوظة: ${describeError(e)}');
+    }
+  }
+
+  /// Resumes the saved attempt when the policy and the bank still allow it.
+  void _resumeSaved() {
+    final saved = savedSession;
+    if (saved == null) return;
+    final now = DateTime.now().toUtc();
+    final issue = QuizSession.resumeIssue(saved, bank, policy, now);
+    if (issue != null) {
+      setState(() => savedSessionIssue = issue);
+      return;
+    }
+    try {
+      final nodes = widget.store.readRecords(AcademyCurriculum.nodesKey);
+      final byId = {for (final n in nodes) n['id'].toString(): n};
+      final questions = [
+        for (final q in QuizSession.questions(saved, bank))
+          _prepare(q, nodes, byId)
+      ];
+      _curriculumRaw = widget.store.read(AcademyCurriculum.nodesKey);
+      _enter(saved, questions);
+      if (QuizSession.timeLeft(saved, DateTime.now()) == Duration.zero) {
+        _finish(timeUp: true);
+      }
+    } catch (e) {
+      setState(() => savedSessionIssue = describeError(e));
+    }
+  }
+
+  Future<void> _discardSaved() async {
+    try {
+      await widget.store.writeRecords(QuizSession.key, const []);
+      if (mounted) {
+        setState(() {
+          savedSession = null;
+          savedSessionIssue = null;
+        });
+      }
+    } catch (e) {
+      if (mounted) _message('تعذر حذف المحاولة المحفوظة: ${describeError(e)}');
+    }
+  }
+
+  Future<void> _finish({bool timeUp = false}) async {
+    final running = session;
+    if (saving || running == null) return;
+    if (!timeUp && selections.any((e) => e == null)) {
       _message('أجب عن جميع الأسئلة قبل اعتماد النتيجة');
       return;
     }
+    _ticker?.cancel();
     final attempt = ObjectiveQuiz.grade(
         questions: quiz,
-        answers: selections.cast<int>(),
+        answers: QuizSession.gradingAnswers(running, timeUp: timeUp),
         completedAt: DateTime.now(),
-        trackId: trackId);
+        trackId: trackId,
+        allowUnanswered: timeUp);
     if (_runningMode != null) attempt['practice'] = _runningMode;
+    if (running['selection'] is Map) {
+      attempt['selection'] = running['selection'];
+    }
+    attempt['startedAt'] = running['startedAt'];
+    attempt['policy'] = {
+      'timeLimitMinutes': running['timeLimitMinutes'] ?? 0,
+      'instantFeedback': running['instantFeedback'] == true,
+    };
+    if (timeUp) attempt['endedBy'] = 'time_limit';
     setState(() => saving = true);
     try {
       await widget.store.writeRecordsBatch({
-        ObjectiveQuiz.attemptsKey: [attempt, ...attempts]
+        ObjectiveQuiz.attemptsKey: [attempt, ...attempts],
+        QuizSession.key: const <Map<String, dynamic>>[],
       }, expectedRaw: {
         ObjectiveQuiz.attemptsKey: _attemptsRaw,
         ObjectiveQuiz.questionsKey: _questionsRaw,
@@ -447,7 +882,11 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
           _attemptsRaw = widget.store.read(ObjectiveQuiz.attemptsKey);
           result = attempt;
           takingQuiz = false;
+          session = null;
         });
+        if (timeUp) {
+          _message('انتهى زمن المحاولة فصُححت؛ غير المُجاب يُحسب خطأ.');
+        }
       }
     } catch (e) {
       if (mounted) {
@@ -456,6 +895,32 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
     } finally {
       if (mounted) setState(() => saving = false);
     }
+  }
+
+  Future<void> _applyLevel(LevelCalibration c) async {
+    final question = bank.where((q) => q['id'] == c.questionId).firstOrNull;
+    if (question == null || c.suggested == null) return;
+    final confirmed = await horizonShowDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+                title: const Text('تغيير مستوى السؤال؟'),
+                content: Text(
+                    'من «${QuizPractice.levelLabel(c.current)}» إلى «${QuizPractice.levelLabel(c.suggested)}». '
+                    'يُسجل التغيير في تاريخ السؤال، وتبقى مستويات المحاولات السابقة كما سُجلت.'),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(ctx, false),
+                      child: const Text('إلغاء')),
+                  FilledButton(
+                      onPressed: () => Navigator.pop(ctx, true),
+                      child: const Text('تطبيق المستوى')),
+                ]));
+    if (confirmed != true || !mounted) return;
+    final updated = QuestionGovernance.applyEdit(
+        question, {...question, 'difficulty': c.suggested},
+        now: DateTime.now());
+    await _saveBank(
+        [for (final q in bank) q['id'] == question['id'] ? updated : q]);
   }
 
   String? get _practiceTitle => switch (widget.practice) {
@@ -511,6 +976,15 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
               },
               onChanged: (v) =>
                   setState(() => _level = v == null || v < 0 ? null : v)),
+          SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('توازن بين المواد والمستويات'),
+              subtitle: const Text(
+                  'يتناوب السحب بين المواد والمستويات بدل سحب حر من المجموعة كلها.'),
+              value: _balanced,
+              onChanged: (v) => setState(() => _balanced = v)),
+          const Text(
+              'تُحفظ مع كل محاولة بذرة السحب ومجموعة الأسئلة، فيمكن مراجعة سبب اختيار أسئلتها وإعادة إنتاجه.'),
           const SizedBox(height: 8),
           FilledButton.icon(
               onPressed: matching == 0
@@ -551,6 +1025,32 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                         ? null
                         : () => _start(level: level, mode: 'difficulty'),
                     child: const Text('ابدأ'))),
+          if (report.levelsFromBank > 0)
+            Text(
+                '${report.levelsFromBank} إجابة من محاولات قديمة بلا مستوى مسجل؛ '
+                'احتُسب مستواها من البنك الحالي.'),
+          const SizedBox(height: 10),
+          Text('المراجعة الإحصائية للمستويات',
+              style: theme.textTheme.titleMedium),
+          Text(
+              'يُقترح مستوى بعد ${QuizPractice.calibrationMinimum} إجابات على الأقل '
+              '(نسبة نجاح 85٪ فأكثر: سهل، 40٪ فأقل: صعب). الاقتراح لا يُطبق إلا بقرارك، '
+              'ولا يغيّر مستوى الإجابات المسجلة في المحاولات السابقة.'),
+          for (final c in QuizPractice.calibration(attempts, bank).take(30))
+            HorizonListRow(
+                leading: Icon(c.differs
+                    ? Icons.tune_outlined
+                    : Icons.check_circle_outline),
+                title: Text(c.prompt.isEmpty ? c.questionId : c.prompt),
+                subtitle: Text(
+                    'الحالي: ${QuizPractice.levelLabel(c.current)} • '
+                    'نجاح ${c.tally.correct} من ${c.tally.answered}'
+                    '${c.suggested == null ? ' • لا اقتراح بعد' : ' • المقترح: ${QuizPractice.levelLabel(c.suggested)}'}'),
+                trailing: c.differs
+                    ? FilledButton.tonal(
+                        onPressed: saving ? null : () => _applyLevel(c),
+                        child: const Text('تطبيق'))
+                    : null),
           const Divider(height: 28),
         ];
       case QuizPracticeMode.mistakes:
@@ -660,15 +1160,31 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
     final theme = Theme.of(context);
     final active = bank
         .where((q) =>
-            q['archived'] != true &&
+            QuestionGovernance.isPublished(q) &&
             (widget.initialSkillId == null ||
                 q['skillId'] == widget.initialSkillId))
         .length;
+    final statusCounts = QuestionGovernance.counts(bank);
+    final shownBank = [
+      for (final q in bank)
+        if (bankFilter == 'all' ||
+            (bankFilter == 'archived'
+                ? q['archived'] == true
+                : q['archived'] != true &&
+                    QuestionGovernance.statusOf(q) == bankFilter))
+          q
+    ];
+    final left =
+        session == null ? null : QuizSession.timeLeft(session!, DateTime.now());
     return Scaffold(
       appBar: AcademyAppBar(
           title: Text(_practiceTitle ?? 'الاختبارات الموضوعية'),
           bottom: const HorizonAppBarAccent(),
           actions: [
+            IconButton(
+                tooltip: 'سياسة المحاولات',
+                icon: const Icon(Icons.rule_folder_outlined),
+                onPressed: takingQuiz ? null : _editPolicy),
             IconButton(
                 tooltip: 'بنك الأسئلة',
                 icon: const Icon(Icons.list_alt_outlined),
@@ -760,33 +1276,117 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                       style: TextStyle(color: theme.colorScheme.error)))),
         if (loadError == null && showBank) ...[
           Text('بنك الأسئلة القابل للإدارة', style: theme.textTheme.titleLarge),
+          const Text(
+              'دورة السؤال: مسودة ← بانتظار المراجعة ← منشور. لا يدخل الاختبارات إلا المنشور، '
+              'ولا يُنشر سؤال بلا إجابة مرجعية وتفسير واسم مراجع.'),
+          const SizedBox(height: 6),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final e in {
+              'all': 'الكل (${bank.length})',
+              for (final st in QuestionGovernance.statuses.entries)
+                st.key: '${st.value} (${statusCounts[st.key]})',
+              'archived': 'مؤرشف (${statusCounts['archived']})',
+            }.entries)
+              ChoiceChip(
+                  label: Text(e.value),
+                  selected: bankFilter == e.key,
+                  onSelected: (_) => setState(() => bankFilter = e.key)),
+          ]),
           if (bank.isEmpty)
             const HorizonListRow(
                 title: Text('لا توجد أسئلة بعد'),
                 subtitle:
                     Text('اضغط «سؤال جديد» وأدخل أربعة خيارات وإجابة صحيحة.')),
-          for (final q in bank)
-            HorizonListRow(
-                leading: Icon(q['archived'] == true
-                    ? Icons.inventory_2_outlined
-                    : Icons.quiz_outlined),
-                title: Text(q['prompt']?.toString() ?? 'سؤال'),
-                subtitle: Text(
-                    '${q['subject'] ?? 'غير مصنف'} • ${q['archived'] == true ? 'مؤرشف' : 'نشط'}'
-                    '${(q['skillId']?.toString() ?? '').isNotEmpty ? ' • مرتبط بمهارة' : ''}'),
-                onTap: saving ? null : () => _editQuestion(q),
-                trailing: IconButton(
-                    tooltip: q['archived'] == true ? 'استعادة' : 'أرشفة',
-                    icon: Icon(q['archived'] == true
-                        ? Icons.unarchive_outlined
-                        : Icons.archive_outlined),
-                    onPressed: saving ? null : () => _archive(q))),
+          for (final q in shownBank)
+            Builder(builder: (context) {
+              final status = QuestionGovernance.statusOf(q);
+              final quality = QuestionGovernance.qualityIssues(q, bank);
+              final archived = q['archived'] == true;
+              return HorizonListRow(
+                  leading: Icon(archived
+                      ? Icons.inventory_2_outlined
+                      : status == QuestionGovernance.published
+                          ? Icons.verified_outlined
+                          : status == QuestionGovernance.inReview
+                              ? Icons.rate_review_outlined
+                              : Icons.edit_note_outlined),
+                  title: Text(q['prompt']?.toString() ?? 'سؤال'),
+                  subtitle: Text([
+                    q['subject']?.toString().trim().isNotEmpty == true
+                        ? q['subject'].toString()
+                        : 'غير مصنف',
+                    archived ? 'مؤرشف' : QuestionGovernance.statuses[status]!,
+                    'النسخة ${q['version'] ?? 1}',
+                    if ((q['skillId']?.toString() ?? '').isNotEmpty)
+                      'مرتبط بمهارة',
+                    if (q['reviewedBy'] != null) 'اعتمده: ${q['reviewedBy']}',
+                    if (quality.isNotEmpty)
+                      'ملاحظات الجودة: ${quality.join('، ')}',
+                  ].join(' • ')),
+                  onTap: saving ? null : () => _editQuestion(q),
+                  trailing: PopupMenuButton<String>(
+                      tooltip: 'إجراءات السؤال',
+                      enabled: !saving,
+                      onSelected: (action) => action == 'archive'
+                          ? _archive(q)
+                          : _changeStatus(q, action),
+                      itemBuilder: (_) => [
+                            if (!archived && status == QuestionGovernance.draft)
+                              const PopupMenuItem(
+                                  value: QuestionGovernance.inReview,
+                                  child: Text('إرسال للمراجعة')),
+                            if (!archived &&
+                                status == QuestionGovernance.inReview)
+                              const PopupMenuItem(
+                                  value: QuestionGovernance.published,
+                                  child: Text('اعتماد ونشر')),
+                            if (!archived && status != QuestionGovernance.draft)
+                              const PopupMenuItem(
+                                  value: QuestionGovernance.draft,
+                                  child: Text('إعادة إلى المسودة')),
+                            PopupMenuItem(
+                                value: 'archive',
+                                child: Text(archived ? 'استعادة' : 'أرشفة')),
+                          ]));
+            }),
         ],
         if (loadError == null &&
             !showBank &&
             !takingQuiz &&
             result == null) ...[
           const SizedBox(height: 12),
+          if (savedSession != null)
+            HorizonPanel(
+                padding: EdgeInsets.zero,
+                variant: HorizonPanelVariant.outlined,
+                child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('محاولة غير مكتملة محفوظة',
+                              style: theme.textTheme.titleMedium),
+                          Text(
+                              'أُجيب عن ${QuizSession.answers(savedSession!).where((a) => a != null).length} '
+                              'من ${(savedSession!['questionIds'] as List).length} سؤالًا. '
+                              'تُستأنف خلال ${policy.resumeHours} ساعة حسب سياسة المحاولات.'),
+                          if (savedSessionIssue != null)
+                            Text(savedSessionIssue!,
+                                style:
+                                    TextStyle(color: theme.colorScheme.error)),
+                          const SizedBox(height: 8),
+                          HorizonFlow(spacing: 8, children: [
+                            FilledButton.icon(
+                                onPressed: savedSessionIssue == null
+                                    ? _resumeSaved
+                                    : null,
+                                icon: const Icon(Icons.play_circle_outline),
+                                label: const Text('استئناف المحاولة')),
+                            OutlinedButton(
+                                onPressed: _discardSaved,
+                                child: const Text('تجاهلها وحذفها')),
+                          ]),
+                        ]))),
           if (widget.practice != null) ..._practicePanel(theme),
           if (widget.initialSkillId != null)
             HorizonPanel(
@@ -826,6 +1426,10 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
           const SizedBox(height: 10),
           LinearProgressIndicator(value: (position + 1) / quiz.length),
           const SizedBox(height: 12),
+          if (left != null)
+            HorizonInfoChip(
+                label: Text(
+                    'الوقت المتبقي ${left.inMinutes}:${(left.inSeconds % 60).toString().padLeft(2, '0')}')),
           Text('السؤال ${position + 1} من ${quiz.length}',
               style: theme.textTheme.titleLarge),
           Text(quiz[position]['prompt'].toString(),
@@ -837,39 +1441,83 @@ class _ObjectiveQuizScreenState extends State<ObjectiveQuizScreen> {
                 leading: Icon(selections[position] == i
                     ? Icons.radio_button_checked
                     : Icons.radio_button_unchecked),
-                onTap: () => setState(() => selections[position] = i)),
+                onTap:
+                    session != null && QuizSession.isLocked(session!, position)
+                        ? null
+                        : () => _answer(i)),
+          if (session != null && QuizSession.isLocked(session!, position))
+            HorizonNotice(
+                icon: selections[position] == quiz[position]['correctIndex']
+                    ? Icons.check_circle_outline
+                    : Icons.info_outline,
+                isError: selections[position] != quiz[position]['correctIndex'],
+                title: selections[position] == quiz[position]['correctIndex']
+                    ? 'إجابة صحيحة'
+                    : 'إجابة غير صحيحة — الصحيح: ${(quiz[position]['options'] as List)[quiz[position]['correctIndex'] as int]}',
+                body: (quiz[position]['explanation']?.toString() ?? '').isEmpty
+                    ? null
+                    : quiz[position]['explanation'].toString()),
           const SizedBox(height: 12),
           HorizonFlow(spacing: 12, children: [
             OutlinedButton(
-                onPressed:
-                    position == 0 ? null : () => setState(() => position--),
+                onPressed: position == 0 ? null : () => _move(position - 1),
                 child: const Text('السابق')),
             if (position < quiz.length - 1)
               FilledButton(
                   onPressed: selections[position] == null
                       ? null
-                      : () => setState(() => position++),
+                      : () => _move(position + 1),
                   child: const Text('التالي')),
             if (position == quiz.length - 1)
               FilledButton(
                   onPressed: saving ? null : _finish,
                   child: const Text('تصحيح وحفظ النتيجة')),
             TextButton(
-                onPressed: () => setState(() => takingQuiz = false),
+                onPressed: _cancelAttempt,
                 child: const Text('إلغاء المحاولة دون حفظ')),
           ]),
+          const SizedBox(height: 6),
+          const Text(
+              'يُحفظ تقدمك بعد كل إجابة؛ إن انقطعت المحاولة يمكنك استئنافها حسب السياسة.'),
         ],
         if (result != null && !showBank) ...[
           Text('نتيجة الاختبار المصحّح', style: theme.textTheme.headlineSmall),
           Text(
               '${result!['percent']}٪ — ${result!['correct']} من ${result!['total']}'),
           const SizedBox(height: 8),
+          if (result!['endedBy'] == 'time_limit')
+            const Text(
+                'انتهت المحاولة بانتهاء الزمن؛ الأسئلة غير المجابة حُسبت خطأ.'),
           for (final miss in (result!['missed'] as List))
             HorizonListRow(
                 leading: const Icon(Icons.info_outline),
                 title: Text((miss as Map)['question'].toString()),
                 subtitle: Text(
-                    'الصحيح: ${miss['correctAnswer']}\n${miss['explanation'] ?? ''}')),
+                    '${miss['unanswered'] == true ? 'لم تُجب • ' : ''}الصحيح: ${miss['correctAnswer']}\n${miss['explanation'] ?? ''}')),
+          Builder(builder: (context) {
+            final why = QuizPractice.explainSelection(result!);
+            return HorizonPanel(
+                padding: EdgeInsets.zero,
+                variant: HorizonPanelVariant.outlined,
+                child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(children: [
+                            Icon(why.verified == true
+                                ? Icons.verified_outlined
+                                : why.verified == false
+                                    ? Icons.error_outline
+                                    : Icons.help_outline),
+                            const SizedBox(width: 8),
+                            Expanded(
+                                child: Text('سبب اختيار الأسئلة',
+                                    style: theme.textTheme.titleMedium)),
+                          ]),
+                          for (final line in why.lines) Text(line),
+                        ])));
+          }),
           const SizedBox(height: 12),
           FilledButton(
               onPressed: () => setState(() => result = null),

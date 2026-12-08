@@ -1,3 +1,5 @@
+import 'question_governance.dart';
+
 /// Objective multiple-choice assessment, separate from self-reported recall.
 /// An answer is never inferred from the order in which choices are displayed.
 class ObjectiveQuiz {
@@ -40,14 +42,18 @@ class ObjectiveQuiz {
         (difficulty is! int || difficulty < 1 || difficulty > 3)) {
       return 'مستوى الصعوبة غير صالح';
     }
-    return null;
+    return QuestionGovernance.metadataIssue(question);
   }
+
+  /// Marker for a question left unanswered when a timed attempt ends.
+  static const unanswered = -1;
 
   static Map<String, dynamic> grade({
     required List<Map<String, dynamic>> questions,
     required List<int> answers,
     required DateTime completedAt,
     String trackId = '',
+    bool allowUnanswered = false,
   }) {
     if (questions.isEmpty || questions.length != answers.length) {
       throw ArgumentError('الأسئلة والإجابات يجب أن تتطابق');
@@ -60,9 +66,13 @@ class ObjectiveQuiz {
       final question = questions[i];
       final issue = validate(question);
       if (issue != null) throw FormatException(issue);
-      if (answers[i] < 0 || answers[i] > 3) {
+      final skipped = allowUnanswered && answers[i] == unanswered;
+      if (!skipped && (answers[i] < 0 || answers[i] > 3)) {
         throw RangeError.range(answers[i], 0, 3, 'answers[$i]');
       }
+      // Level at the moment of grading: a later change of the question's
+      // level must not move this attempt to another level in reports.
+      final level = QuestionLevels.of(question);
       final subject = (question['subject']?.toString().trim() ?? '').isEmpty
           ? 'غير مصنف'
           : question['subject'].toString().trim();
@@ -75,7 +85,9 @@ class ObjectiveQuiz {
         'skillId': question['skillId']?.toString() ?? '',
         'skillVersion': question['skillVersion']?.toString() ?? '',
         'questionVersion': question['updatedAt']?.toString() ?? '',
+        'difficulty': level,
         'correct': hit,
+        if (skipped) 'unanswered': true,
       });
       if (hit) {
         correct++;
@@ -86,6 +98,8 @@ class ObjectiveQuiz {
           'question': question['prompt'],
           'subject': subject,
           'selectedIndex': answers[i],
+          if (skipped) 'unanswered': true,
+          'difficulty': level,
           'correctIndex': question['correctIndex'],
           'correctAnswer':
               (question['options'] as List)[question['correctIndex'] as int],

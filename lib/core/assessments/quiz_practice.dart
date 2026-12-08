@@ -1,6 +1,10 @@
+import 'dart:convert';
 import 'dart:math';
 
+import 'package:crypto/crypto.dart';
+
 import 'objective_quiz.dart';
+import 'question_governance.dart';
 
 /// Practice modes built on the local objective question bank and its graded
 /// attempts (`ObjectiveQuiz`). Everything here is pure: it selects questions
@@ -59,8 +63,13 @@ class MistakeReport {
       required this.legacyAttempts,
       required this.questions,
       required this.bySubject,
-      required this.byDifficulty});
+      required this.byDifficulty,
+      this.levelsFromBank = 0});
   final int attemptsAnalysed;
+
+  /// Answers whose level came from the current bank because the attempt was
+  /// saved before levels were recorded with each answer.
+  final int levelsFromBank;
 
   /// Older attempts without per-question evidence: only their misses count.
   final int legacyAttempts;
@@ -91,10 +100,13 @@ abstract final class QuizPractice {
   static String levelLabel(int? level) =>
       level == null || level == 0 ? 'غير محدد' : levels[level] ?? 'غير محدد';
 
-  /// Active, structurally valid questions: the pool every mode draws from.
+  /// Published, structurally valid questions: the pool every mode draws
+  /// from. Drafts and questions awaiting review never reach a learner.
   static List<Map<String, dynamic>> active(List<Map<String, dynamic>> bank) => [
         for (final q in bank)
-          if (q['archived'] != true && ObjectiveQuiz.validate(q) == null) q
+          if (QuestionGovernance.isPublished(q) &&
+              ObjectiveQuiz.validate(q) == null)
+            q
       ];
 
   static List<String> subjects(List<Map<String, dynamic>> bank) {
@@ -140,15 +152,17 @@ abstract final class QuizPractice {
   }
 
   /// Mistake analysis of [attempts] (newest first, as stored). Subjects and
-  /// prompts come from the attempt itself so deleted questions still count;
-  /// difficulty comes from the current bank.
+  /// prompts come from the attempt itself so deleted questions still count.
+  /// The level is the one recorded with each answer when it was graded, so a
+  /// later level change does not move old answers; only attempts saved before
+  /// levels were recorded fall back to the current bank ([levelsFromBank]).
   static MistakeReport analyse(
       List<Map<String, dynamic>> attempts, List<Map<String, dynamic>> bank) {
     final byId = {for (final q in bank) q['id'].toString(): q};
     final history = <String, QuestionHistory>{};
     final bySubject = <String, PracticeTally>{};
     final byDifficulty = <int, PracticeTally>{};
-    var analysed = 0, legacy = 0;
+    var analysed = 0, legacy = 0, fromBank = 0;
     // Oldest first, so the last write wins for `lastCorrect`.
     for (final attempt in attempts.reversed) {
       if (attempt['grading'] != 'objective_auto') continue;
@@ -158,18 +172,25 @@ abstract final class QuizPractice {
           if (m is Map) m['questionId'].toString(): m
       };
       final evidence = attempt['questionEvidence'];
-      final rows = <(String, bool)>[];
+      // (question id, correct, recorded level or null when not recorded)
+      final rows = <(String, bool, int?)>[];
       if (evidence is List) {
         for (final row in evidence) {
           if (row is Map && row['questionId'] is String) {
-            rows.add((row['questionId'] as String, row['correct'] == true));
+            rows.add((
+              row['questionId'] as String,
+              row['correct'] == true,
+              row.containsKey('difficulty')
+                  ? (row['difficulty'] as int?) ?? 0
+                  : null
+            ));
           }
         }
       } else {
         legacy++;
-        rows.addAll(missed.keys.map((id) => (id, false)));
+        rows.addAll(missed.keys.map((id) => (id, false, null)));
       }
-      for (final (id, correct) in rows) {
+      for (final (id, correct, recorded) in rows) {
         final question = byId[id];
         final miss = missed[id];
         final h = history.putIfAbsent(id, () => QuestionHistory(id));
@@ -190,7 +211,13 @@ abstract final class QuizPractice {
         final s = bySubject.putIfAbsent(subject, PracticeTally.new);
         s.answered++;
         if (correct) s.correct++;
-        final level = question == null ? 0 : difficultyOf(question) ?? 0;
+        final int level;
+        if (recorded != null) {
+          level = recorded;
+        } else {
+          fromBank++;
+          level = question == null ? 0 : difficultyOf(question) ?? 0;
+        }
         final d = byDifficulty.putIfAbsent(level, PracticeTally.new);
         d.answered++;
         if (correct) d.correct++;
@@ -208,7 +235,8 @@ abstract final class QuizPractice {
         legacyAttempts: legacy,
         questions: wrong,
         bySubject: bySubject,
-        byDifficulty: byDifficulty);
+        byDifficulty: byDifficulty,
+        levelsFromBank: fromBank);
   }
 
   /// Ids of the questions to retake for [scope]; only questions still active
@@ -235,4 +263,257 @@ abstract final class QuizPractice {
         if (wanted.contains(q['id'].toString())) q['id'].toString()
     };
   }
+
+  // ---------------------------------------------------------------------------
+  // Reproducible selection (section_06_item_04 «الأسئلة العشوائية»)
+
+  /// Selection algorithms recorded with each attempt.
+  static const shuffleAlgorithm = 'shuffle_v1',
+      balancedAlgorithm = 'balanced_v1';
+
+  /// Attempts keep the pool ids up to this size; larger pools keep a hash.
+  static const maxStoredPool = 400;
+
+  /// A fresh seed for a new random attempt.
+  static int newSeed(Random random) => random.nextInt(1 << 31);
+
+  /// Picks [count] ids from [poolIds] with [seed]. The pool is sorted first,
+  /// so the same pool, seed and algorithm always give the same questions in
+  /// the same order, whatever order the bank was stored in. The balanced
+  /// algorithm takes turns between strata (subject · level) so no single
+  /// subject or level fills the attempt while others are available.
+  static List<String> seededPick(List<String> poolIds,
+      {required int count,
+      required int seed,
+      String algorithm = shuffleAlgorithm,
+      Map<String, String> strata = const {}}) {
+    if (count <= 0) throw RangeError.range(count, 1, maxRandomCount, 'count');
+    final take = min(count, maxRandomCount);
+    final sorted = poolIds.toSet().toList()..sort();
+    final random = Random(seed);
+    if (algorithm != balancedAlgorithm) {
+      sorted.shuffle(random);
+      return sorted.take(take).toList();
+    }
+    final groups = <String, List<String>>{};
+    for (final id in sorted) {
+      groups.putIfAbsent(strata[id] ?? '', () => <String>[]).add(id);
+    }
+    final keys = groups.keys.toList()..sort();
+    keys.shuffle(random);
+    for (final key in keys) {
+      groups[key]!.shuffle(random);
+    }
+    final out = <String>[];
+    var round = 0;
+    while (out.length < take) {
+      var added = false;
+      for (final key in keys) {
+        final group = groups[key]!;
+        if (round < group.length && out.length < take) {
+          out.add(group[round]);
+          added = true;
+        }
+      }
+      if (!added) break;
+      round++;
+    }
+    return out;
+  }
+
+  /// Stratum used by the balanced algorithm.
+  static String stratumOf(Map<String, dynamic> q) =>
+      '${_subject(q)}·${difficultyOf(q) ?? 0}';
+
+  static String poolHash(List<String> poolIds) {
+    final sorted = poolIds.toSet().toList()..sort();
+    return sha256.convert(utf8.encode(sorted.join('\n'))).toString();
+  }
+
+  /// The record saved with an attempt: why these questions were chosen.
+  static Map<String, dynamic> selectionRecord(
+      {required String mode,
+      required List<Map<String, dynamic>> pool,
+      required List<String> pickedIds,
+      int? seed,
+      String? algorithm,
+      int? requested,
+      String? subject,
+      int? difficulty,
+      String scope = ''}) {
+    final ids = [for (final q in pool) q['id'].toString()]..sort();
+    return {
+      'mode': mode,
+      if (seed != null) 'seed': seed,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (requested != null) 'requested': requested,
+      if (subject != null) 'subject': subject,
+      if (difficulty != null) 'difficulty': difficulty,
+      if (scope.isNotEmpty) 'scope': scope,
+      'poolSize': ids.length,
+      'poolHash': poolHash(ids),
+      if (ids.length <= maxStoredPool) 'poolIds': ids,
+      if (algorithm == balancedAlgorithm && ids.length <= maxStoredPool)
+        'strata': {
+          for (final q in pool) q['id'].toString(): stratumOf(q),
+        },
+      'questionIds': pickedIds,
+    };
+  }
+
+  /// Explains and re-checks how an attempt's questions were chosen. A random
+  /// attempt is reproduced from its recorded pool and seed; [verified] is
+  /// true only when the reproduction gives exactly the saved questions.
+  static SelectionExplanation explainSelection(Map<String, dynamic> attempt) {
+    final raw = attempt['selection'];
+    if (raw is! Map) {
+      return const SelectionExplanation(
+          lines: ['محاولة محفوظة قبل تسجيل طريقة اختيار الأسئلة.'],
+          verified: null);
+    }
+    final selection = Map<String, dynamic>.from(raw);
+    final saved = [
+      for (final row in (attempt['questionEvidence'] as List? ?? const []))
+        if (row is Map) row['questionId'].toString()
+    ];
+    final lines = <String>[];
+    final mode = selection['mode']?.toString() ?? '';
+    final poolSize = selection['poolSize'];
+    final subject = selection['subject']?.toString();
+    final level = selection['difficulty'];
+    final filters = [
+      if (subject != null) 'المادة: $subject',
+      if (level is int) 'المستوى: ${levelLabel(level)}',
+    ];
+    lines.add(
+        'مصدر الأسئلة: الأسئلة المنشورة في البنك وقت البدء ($poolSize سؤالًا مطابقًا)'
+        '${filters.isEmpty ? '' : ' — ${filters.join('، ')}'}.');
+    final seed = selection['seed'];
+    if (seed is! int) {
+      lines.add(switch (mode) {
+        'retry' || 'retry_last' => 'أسئلة أُخطئ فيها في محاولات سابقة.',
+        'difficulty' => 'كل الأسئلة المنشورة في هذا المستوى.',
+        _ => 'كل الأسئلة المنشورة المطابقة، دون سحب عشوائي.',
+      });
+      final listed = (selection['questionIds'] as List?)?.cast<String>();
+      return SelectionExplanation(
+          lines: lines,
+          verified: listed == null ? null : _sameList(listed, saved));
+    }
+    final algorithm = selection['algorithm']?.toString() ?? shuffleAlgorithm;
+    lines.add(algorithm == balancedAlgorithm
+        ? 'سحب عشوائي متوازن بين المواد والمستويات بالبذرة $seed.'
+        : 'سحب عشوائي بالبذرة $seed.');
+    lines.add(
+        'المطلوب ${selection['requested'] ?? saved.length} وسُحب ${saved.length}.');
+    final pool = (selection['poolIds'] as List?)?.cast<String>();
+    if (pool == null) {
+      lines.add('المجموعة أكبر من $maxStoredPool سؤال، فحُفظت بصمتها فقط؛ '
+          'يتحقق منها ضد البنك عند توفره.');
+      return SelectionExplanation(lines: lines, verified: null);
+    }
+    if (poolHash(pool) != selection['poolHash']) {
+      lines.add('بصمة المجموعة المحفوظة لا تطابق قائمتها.');
+      return SelectionExplanation(lines: lines, verified: false);
+    }
+    final strata = (selection['strata'] as Map?)
+            ?.map((k, v) => MapEntry(k.toString(), v.toString())) ??
+        const <String, String>{};
+    final again = seededPick(pool,
+        count: (selection['requested'] as int?) ?? saved.length,
+        seed: seed,
+        algorithm: algorithm,
+        strata: strata);
+    final ok = _sameList(again, saved);
+    lines.add(ok
+        ? 'أُعيد السحب من المجموعة والبذرة نفسها فأعطى الأسئلة نفسها بالترتيب نفسه.'
+        : 'إعادة السحب لم تعطِ الأسئلة المحفوظة؛ راجع المحاولة.');
+    return SelectionExplanation(lines: lines, verified: ok);
+  }
+
+  static bool _sameList(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Level calibration (section_06_item_05 «مستويات الصعوبة»)
+
+  /// Answers needed before a level suggestion is offered.
+  static const calibrationMinimum = 5;
+
+  /// Per-question success rates from saved attempts, with a suggested level.
+  /// A suggestion is advice only: changing a level is a person's decision,
+  /// and it never changes the level recorded with earlier answers.
+  static List<LevelCalibration> calibration(
+      List<Map<String, dynamic>> attempts, List<Map<String, dynamic>> bank) {
+    final tallies = <String, PracticeTally>{};
+    for (final attempt in attempts) {
+      if (attempt['grading'] != 'objective_auto') continue;
+      final evidence = attempt['questionEvidence'];
+      if (evidence is! List) continue;
+      for (final row in evidence) {
+        if (row is! Map || row['questionId'] is! String) continue;
+        final t =
+            tallies.putIfAbsent(row['questionId'] as String, PracticeTally.new);
+        t.answered++;
+        if (row['correct'] == true) t.correct++;
+      }
+    }
+    final out = <LevelCalibration>[];
+    for (final q in bank) {
+      if (q['archived'] == true) continue;
+      final t = tallies[q['id'].toString()];
+      if (t == null) continue;
+      final current = difficultyOf(q);
+      int? suggested;
+      if (t.answered >= calibrationMinimum) {
+        final rate = t.correct / t.answered;
+        suggested = rate >= .85 ? easy : (rate <= .40 ? hard : medium);
+      }
+      out.add(LevelCalibration(
+          questionId: q['id'].toString(),
+          prompt: q['prompt']?.toString() ?? '',
+          current: current,
+          suggested: suggested,
+          tally: t));
+    }
+    out.sort((a, b) {
+      final byChange = (b.differs ? 1 : 0).compareTo(a.differs ? 1 : 0);
+      return byChange != 0
+          ? byChange
+          : b.tally.answered.compareTo(a.tally.answered);
+    });
+    return out;
+  }
+}
+
+/// Why an attempt's questions were chosen, and whether it re-checks.
+class SelectionExplanation {
+  const SelectionExplanation({required this.lines, required this.verified});
+  final List<String> lines;
+
+  /// true: reproduced exactly; false: mismatch; null: cannot be re-checked.
+  final bool? verified;
+}
+
+/// Success rate of one question and the level its answers suggest.
+class LevelCalibration {
+  LevelCalibration(
+      {required this.questionId,
+      required this.prompt,
+      required this.current,
+      required this.suggested,
+      required this.tally});
+  final String questionId;
+  final String prompt;
+  final int? current;
+
+  /// Null until [QuizPractice.calibrationMinimum] answers exist.
+  final int? suggested;
+  final PracticeTally tally;
+  bool get differs => suggested != null && suggested != current;
 }
