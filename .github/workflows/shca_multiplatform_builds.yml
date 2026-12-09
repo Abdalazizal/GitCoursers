@@ -151,8 +151,28 @@ jobs:
           FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
         run: tool/ci/write_firebase_config.sh
       - run: flutter build macos --release $(cat build/dart_defines.txt)
-      - run: flutter build ios --release --no-codesign $(cat build/dart_defines.txt)
+      # Uploading the .app folder itself turned every framework symlink into
+      # a copy (each binary three times, 123 MB), which breaks the bundle.
+      # ditto zips it the way macOS does, keeping symlinks and permissions.
+      - name: Package the macOS app
+        run: >-
+          ditto -c -k --sequesterRsrc --keepParent
+          build/macos/Build/Products/Release/smart_horizons_academy.app
+          build/shca_macos.zip
       - uses: actions/upload-artifact@v4
         with:
           name: shca-macos
-          path: build/macos/Build/Products/Release/*.app
+          path: build/shca_macos.zip
+          compression-level: 0
+      # Unpack the uploaded zip and check it, so the job fails if what was
+      # shipped is not a valid, signed app with its framework links intact.
+      - name: Verify the packaged macOS app
+        run: |
+          rm -rf "$RUNNER_TEMP/shca_check"
+          ditto -x -k build/shca_macos.zip "$RUNNER_TEMP/shca_check"
+          app="$RUNNER_TEMP/shca_check/smart_horizons_academy.app"
+          test -L "$app/Contents/Frameworks/App.framework/Versions/Current"
+          test -x "$app/Contents/MacOS/smart_horizons_academy"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          ls -l build/shca_macos.zip
+      - run: flutter build ios --release --no-codesign $(cat build/dart_defines.txt)
