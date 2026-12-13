@@ -93,7 +93,9 @@ void main() {
         onExplore: () {},
       )),
     )));
-    expect(find.text('8 نظام فرعي'), findsOneWidget);
+    // Arabic number agreement: 3–10 take the plural («8 أنظمة فرعية»).
+    expect(find.text('8 أنظمة فرعية'), findsOneWidget);
+    expect(find.text('8 نظام فرعي'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

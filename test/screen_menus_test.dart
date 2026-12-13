@@ -45,15 +45,21 @@ bool _insideAcademyField(Element e) {
   return inside;
 }
 
+/// Whether a generic field has a change callback. Read without the generic
+/// type: through `DropdownButton<dynamic>` the read of a `DropdownButton<int>`
+/// callback fails Dart's covariance check ("(int?) => void is not a subtype
+/// of (dynamic) => void").
+bool _changeable(Widget w) => (w as dynamic).onChanged != null;
+
 /// Widgets that open a menu or a list of choices.
 bool _menuTrigger(Element e) {
   final w = e.widget;
   if (w is PopupMenuButton) return w.enabled;
   if (w is DropdownMenu) return w.enabled;
   if (w is AcademySelectField) return w.enabled;
-  if (w is AcademyDropdownFormField) return w.onChanged != null;
+  if (w is AcademyDropdownFormField) return _changeable(w);
   if (w is DropdownButton) {
-    return w.onChanged != null && !_insideAcademyField(e);
+    return _changeable(w) && !_insideAcademyField(e);
   }
   return false;
 }
