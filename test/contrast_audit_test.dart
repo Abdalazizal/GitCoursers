@@ -61,9 +61,9 @@ Future<void> _loadFonts() async {
 final _finding = RegExp(
     r'label: "([^"]*)"[\s\S]*?Expected contrast ratio of at least ([\d.]+) but found ([\d.]+)');
 
-/// Text nodes whose drawing color, against the background just around
-/// them, is below the WCAG AA ratio. Same nodes and visibility rules as
-/// Flutter's textContrastGuideline.
+/// Text whose drawing color, against the background just around it, is
+/// below the WCAG AA ratio: the text nodes Flutter's textContrastGuideline
+/// visits (same visibility rules), and every other text drawn on top.
 Future<List<Map<String, Object>>> _colorFindings(WidgetTester tester) async {
   final view = tester.binding.renderViews.first;
   final layer = view.debugLayer! as OffsetLayer;
@@ -78,7 +78,7 @@ Future<List<Map<String, Object>>> _colorFindings(WidgetTester tester) async {
     return bytes!;
   });
   final findings = <Map<String, Object>>[];
-  final seen = <Element>{};
+  final seen = <RenderObject>{};
   // Floating buttons drawn over the page. Text they partly cover at the
   // opening scroll position is measured against the button; such findings
   // are kept but marked, and counted apart (the text scrolls out from under
@@ -114,9 +114,10 @@ Future<List<Map<String, Object>>> _colorFindings(WidgetTester tester) async {
   }
 
   void check(Element element) {
-    if (!seen.add(element)) return;
     final box = element.renderObject;
     if (box is! RenderBox || !box.attached || !box.hasSize) return;
+    // A Text and the RichText it builds draw the same paragraph: once.
+    if (!seen.add(box)) return;
     final widget = element.widget;
     // Each run of text with its own style: «الاسم: القيمة» is often drawn
     // in two colors, so every part is measured on its own.
@@ -217,6 +218,36 @@ Future<List<Map<String, Object>>> _colorFindings(WidgetTester tester) async {
   }
 
   visit(view.owner!.semanticsOwner!.rootSemanticsNode!);
+  // Text inside a node that merges its children (a stat card read as one
+  // label, «0 المعروض في الصفحات») has no node of its own, so the walk above
+  // misses it. Every text that is on top where it is drawn is checked too.
+  // As in the walk, text of a disabled control is exempt (WCAG 1.4.3), and
+  // so is text of a hidden or invisible node.
+  bool exempt(RenderObject box) {
+    SemanticsNode? node;
+    for (RenderObject? o = box; o != null && node == null; o = o.parent) {
+      node = o.debugSemantics;
+    }
+    for (; node != null; node = node.parent) {
+      if (node.isInvisible ||
+          node.flagsCollection.isHidden ||
+          node.flagsCollection.isEnabled == ui.Tristate.isFalse) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  for (final e in find
+      .byWidgetPredicate((w) => w is Text || w is RichText)
+      .hitTestable()
+      .evaluate()) {
+    // An Icon is drawn as a one-glyph RichText; icons are non-text
+    // (WCAG 1.4.11) and not measured here.
+    if (e.findAncestorWidgetOfExactType<Icon>() != null) continue;
+    final box = e.renderObject;
+    if (box != null && !exempt(box)) check(e);
+  }
   return findings;
 }
 

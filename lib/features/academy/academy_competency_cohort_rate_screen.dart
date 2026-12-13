@@ -286,7 +286,7 @@ class _State extends State<_AcademyCompetencyCohortRateScreenBody> {
       width: 158,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-          color: Colors.white,
+          color: AcademyProgramVisualIdentity.cardFor(context),
           borderRadius: AcademyDesignMetrics.scaled(context, 18),
           border: Border.all(
               color: AcademyProgramVisualIdentity.token(

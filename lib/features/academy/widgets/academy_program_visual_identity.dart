@@ -63,6 +63,15 @@ abstract final class AcademyProgramVisualIdentity {
     return legacy;
   }
 
+  /// The background of a white card whose text uses [token] colors: white
+  /// where the tokens keep their light values, the scheme's surface where
+  /// they follow the theme (dark mode, application mode), so the light text
+  /// of the dark theme is never drawn on a white card.
+  static Color cardFor(BuildContext context) {
+    final mapped = token(context, whiteGlass);
+    return mapped == whiteGlass ? Colors.white : mapped;
+  }
+
   static LinearGradient backgroundFor(ThemeData parent) {
     final prefs = parent.extension<InstitutionVisualTheme>();
     if (prefs?.mode == 'application') {

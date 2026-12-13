@@ -1622,7 +1622,7 @@ class _DailyScheduleState extends State<AcademyDailyScheduleScreen> {
                               const Text(
                                   'أنشئ جدولك بحرية: حصص، مهام، دراسة، استراحات، مسارات متوازية، '
                                   'قوالب يومية، وتعويضات؛ مع توقيت حتى الثانية، وحجوزات موارد مدققة، ومراجعة مؤسسية.',
-                                  style: TextStyle(color: Colors.white70)),
+                                  style: TextStyle(color: Colors.white)),
                             ])),
                     if (_busy) const LinearProgressIndicator(),
                     if (_error != null)

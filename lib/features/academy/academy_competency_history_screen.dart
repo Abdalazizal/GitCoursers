@@ -202,7 +202,7 @@ class _HistoryState extends State<_AcademyCompetencyHistoryScreenBody> {
       child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: AcademyProgramVisualIdentity.cardFor(context),
               borderRadius: AcademyDesignMetrics.scaled(context, 14)),
           child: Column(children: [
             Text(name,

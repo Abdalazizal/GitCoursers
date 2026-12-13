@@ -61,7 +61,8 @@ class HorizonIconBadge extends StatelessWidget {
 }
 
 /// Gradient hero for the top of a section. Text color is chosen from the
-/// middle of the gradient so both ends stay readable under any palette.
+/// middle of the gradient, and every stop is then moved until that text
+/// reaches 5:1 on it, so both ends stay readable under any palette.
 class HorizonHero extends StatelessWidget {
   const HorizonHero(
       {super.key,
@@ -95,11 +96,11 @@ class HorizonHero extends StatelessWidget {
               gradient: LinearGradient(
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
-                  colors: [
+                  colors: DesignTokens.fitUnder(ink, [
                     ext.heroStart,
                     Color.lerp(ext.heroEnd, gold, .08)!,
                     ext.heroEnd
-                  ]),
+                  ])),
               border: Border.all(color: gold.withValues(alpha: .54), width: 1),
               boxShadow: perf == PerformanceProfile.smooth
                   ? const []

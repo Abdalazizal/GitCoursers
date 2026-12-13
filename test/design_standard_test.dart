@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:smart_horizons_academy/app/appearance.dart';
+import 'package:smart_horizons_academy/app/design_tokens.dart';
 import 'package:smart_horizons_academy/app/institution_visual_options.dart';
 import 'package:smart_horizons_academy/app/institution_visual_theme.dart';
 import 'package:smart_horizons_academy/app/widgets/academy_date_field.dart';
@@ -55,6 +56,44 @@ void main() {
     // Mid-tone backgrounds get the darker text when it reads better.
     expect(Appearance.contrastOn(const Color(0xFF6595A7)),
         const Color(0xFF111827));
+  });
+
+  test('banner ink and gradient stops reach 5:1 on every stop', () {
+    // Mid tones where a fixed luminance cut chose white at about 3:1, the
+    // light-mode hero (#6e93a5) and a pastel dark-mode banner (#b4c6ef).
+    for (final mid in const [
+      Color(0xFF6E93A5),
+      Color(0xFFB4C6EF),
+      Color(0xFF808080),
+      Color(0xFF0B3D2E),
+      Color(0xFFF4E3B1),
+    ]) {
+      final ink = DesignTokens.inkOn(mid);
+      // The better of the two inks; on pure mid grey neither reaches 4.5
+      // (4.49 and 3.95), which is why the stops are fitted under the ink.
+      final other = ink == Colors.white ? DesignTokens.darkInk : Colors.white;
+      expect(DesignTokens.contrast(ink, mid),
+          greaterThanOrEqualTo(DesignTokens.contrast(other, mid)),
+          reason: '$mid');
+      final fitted = DesignTokens.fitUnder(ink, [mid]).single;
+      expect(DesignTokens.contrast(ink, fitted), greaterThanOrEqualTo(5),
+          reason: '$mid');
+    }
+    for (final ink in const [Colors.white, DesignTokens.darkInk]) {
+      final stops = DesignTokens.fitUnder(ink, const [
+        Color(0xFFB4C6EF),
+        Color(0xFF6E93A5),
+        Color(0xFF1B2A4A),
+        Color(0xFFF7F7F7),
+      ]);
+      for (final stop in stops) {
+        expect(DesignTokens.contrast(ink, stop), greaterThanOrEqualTo(5),
+            reason: '$ink on $stop');
+      }
+    }
+    // A stop that already reads well is left as it is.
+    expect(DesignTokens.fitUnder(Colors.white, const [Color(0xFF06234E)]),
+        const [Color(0xFF06234E)]);
   });
 
   testWidgets('every built-in design is readable in light and dark',

@@ -7,7 +7,8 @@
 // Each screen is drawn on a 411x914 phone at text scale 1.0 and 1.2 (the
 // size the user's phone uses), with the IBM Plex Sans Arabic typeface and the
 // Material icon font, then saved at the top and after scrolling down twice.
-// SHOTS=ALL draws every screen; SHOTS_PAGES=1 keeps only the top image.
+// SHOTS=ALL draws every screen; SHOTS_PAGES=1 keeps only the top image;
+// SHOTS_DARK=true uses the dark theme.
 // It draws screens; it asserts nothing about them.
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -33,6 +34,8 @@ const width = _width * 1.0;
 // Images per screen: the top, then after each scroll (1 = the top only).
 const pages = int.fromEnvironment('SHOTS_PAGES', defaultValue: 3);
 const height = _height * 1.0;
+// SHOTS_DARK=true draws the screens in the dark theme.
+const dark = bool.fromEnvironment('SHOTS_DARK');
 
 Future<void> _loadFonts() async {
   Future<void> family(String name, List<String> files) async {
@@ -99,7 +102,8 @@ void main() {
             key: key,
             child: MaterialApp(
                 debugShowCheckedModeBanner: false,
-                theme: appearance.theme(Brightness.light),
+                theme:
+                    appearance.theme(dark ? Brightness.dark : Brightness.light),
                 builder: (context, child) => MediaQuery(
                     data: MediaQuery.of(context)
                         .copyWith(textScaler: TextScaler.linear(scale)),

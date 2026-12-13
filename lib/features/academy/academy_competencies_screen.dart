@@ -544,7 +544,7 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
         width: 145,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-            color: Colors.white,
+            color: AcademyProgramVisualIdentity.cardFor(context),
             borderRadius: AcademyDesignMetrics.scaled(context, 18),
             border: Border.all(
                 color: AcademyProgramVisualIdentity.token(

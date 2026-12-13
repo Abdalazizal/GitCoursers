@@ -132,7 +132,7 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
             : LinearGradient(
                 begin: Alignment.topRight,
                 end: Alignment.bottomLeft,
-                colors: headerColors),
+                colors: DesignTokens.fitUnder(ink, headerColors)),
         color: _variant == 'minimal'
             ? theme.colorScheme.surfaceContainerLow
             : null,

@@ -1,3 +1,4 @@
+import '../../app/design_tokens.dart';
 import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
@@ -152,10 +153,12 @@ class _NetworkLinkLabScreenState extends State<NetworkLinkLabScreen> {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                     borderRadius: AcademyDesignMetrics.scaled(context, 22),
-                    gradient: LinearGradient(colors: [
+                    gradient: LinearGradient(
+                        // White text below: each stop darkened to 5:1 at least.
+                        colors: DesignTokens.fitUnder(Colors.white, [
                       theme.colorScheme.primary,
-                      theme.colorScheme.tertiary
-                    ])),
+                      theme.colorScheme.tertiary,
+                    ]))),
                 child: const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

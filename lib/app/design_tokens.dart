@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// Stable visual scale for shared components. Values are independent of a
@@ -19,8 +21,40 @@ abstract final class DesignTokens {
   static bool animate(BuildContext context, {required bool preference}) =>
       preference && !MediaQuery.disableAnimationsOf(context);
 
-  /// A transparent semantic pair for section-specific primary colors.
-  static Color inkOn(Color background) => background.computeLuminance() > .40
-      ? const Color(0xFF111827)
-      : Colors.white;
+  static const Color darkInk = Color(0xFF111827);
+
+  /// WCAG contrast ratio of two opaque colors (1 to 21).
+  static double contrast(Color a, Color b) {
+    final la = a.computeLuminance(), lb = b.computeLuminance();
+    return (math.max(la, lb) + .05) / (math.min(la, lb) + .05);
+  }
+
+  /// Text color for a section-specific background: dark ink or white,
+  /// whichever reads better on it (a fixed luminance cut chose white on
+  /// mid tones, where it reached only about 3:1).
+  static Color inkOn(Color background) =>
+      contrast(darkInk, background) > contrast(Colors.white, background)
+          ? darkInk
+          : Colors.white;
+
+  /// Gradient stops moved away from [ink] (darker under white text, lighter
+  /// under dark text) until text in [ink] reaches [min] on each of them, so
+  /// every corner of a banner passes WCAG AA, with room for the slight
+  /// transparency or decoration drawn over it.
+  static List<Color> fitUnder(Color ink, List<Color> stops, {double min = 5}) {
+    final away = contrast(Colors.black, ink) >= contrast(Colors.white, ink)
+        ? Colors.black
+        : Colors.white;
+    return [
+      for (final stop in stops)
+        () {
+          if (contrast(ink, stop) >= min) return stop;
+          for (var step = 1; step < 20; step++) {
+            final moved = Color.lerp(stop, away, step / 20)!;
+            if (contrast(ink, moved) >= min) return moved;
+          }
+          return away;
+        }()
+    ];
+  }
 }

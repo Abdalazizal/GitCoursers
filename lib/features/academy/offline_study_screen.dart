@@ -1,3 +1,4 @@
+import '../../app/design_tokens.dart';
 import '../../app/widgets/horizon_info_chip.dart';
 import '../../app/widgets/horizon_flow.dart';
 import '../../app/widgets/academy_app_bar.dart';
@@ -270,10 +271,12 @@ class _OfflineStudyScreenState extends State<OfflineStudyScreen> {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   borderRadius: AcademyDesignMetrics.scaled(context, 24),
-                  gradient: LinearGradient(colors: [
+                  gradient: LinearGradient(
+                      // White text below: each stop darkened to 5:1 at least.
+                      colors: DesignTokens.fitUnder(Colors.white, [
                     theme.colorScheme.primary,
                     theme.colorScheme.tertiary,
-                  ]),
+                  ])),
                 ),
                 child: const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

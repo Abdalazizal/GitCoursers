@@ -833,7 +833,7 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                                   'خطط أسبوعية موثقة بمراجعة مستقلة، ترتبط بالوحدات والدروس '
                                   'ومواعيد UTC وأهداف بالثواني. '
                                   'إتاحة الدروس الفعلية تبقى خاضعة لسياسات الوحدات.',
-                                  style: TextStyle(color: Colors.white70)),
+                                  style: TextStyle(color: Colors.white)),
                             ])),
                     if (_busy) const LinearProgressIndicator(),
                     if (_error != null)
