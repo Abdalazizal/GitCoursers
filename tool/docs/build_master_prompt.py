@@ -4,8 +4,10 @@
 One file that maps the whole project for the model that will execute it:
 the brief and rules, the technologies, the design system, the shared
 components and shell, the shared foundations, a card for every one of the
-134 systems (matrix + current screen + written target spec from
-master_systems_[abc].py), sample data, verified numbers, remaining work,
+270 systems: the 134 base systems (assets/data/sections_seed.json) and the
+136 extension systems (assets/data/enterprise_extension_catalog.json); each
+card joins the official row, the current screen and the written target spec
+from master_systems_[a-e].py), sample data, verified numbers, remaining work,
 commentary, and an appendix describing every screen.
 
 Everything that can drift — colours, designs, sections, routes, components,
@@ -74,6 +76,14 @@ appearance = read('lib/app/appearance.dart')
 tokens = read('lib/app/design_tokens.dart')
 seed = json.load(open(os.path.join(ROOT, 'assets/data/sections_seed.json'),
                       encoding='utf-8'))['sections']
+BASE_COUNT = sum(len(s.get('children', [])) for s in seed)
+BASE_SECTIONS = len(seed)
+# The app merges the extension catalog into the stored catalog on first run
+# (SectionRepository + EnterpriseCatalogExpansion), so the real menu is both.
+extension = json.load(open(os.path.join(ROOT, 'assets/data/enterprise_extension_catalog.json'),
+                           encoding='utf-8'))['sections']
+ext_child = {c['id']: c for s in extension for c in s['children']}
+seed = seed + extension
 links_src = read('lib/features/home/home_section_links.dart')
 visuals = read('lib/core/catalog/catalog_visuals.dart')
 
@@ -131,6 +141,13 @@ linked_targets = {
 def route(sec, child):
     """Mirror of HomeScreen._openChild: which screen a menu entry opens."""
     idx = int(child.split('_')[-1])
+    if child == 'section_19_item_04':
+        return 'SpacedReviewScreen (المراجعة المتباعدة)'
+    if child in {f'section_21_item_0{i}' for i in (2, 3, 4, 5, 6, 8)}:
+        return 'ScienceLabScreen (مختبر المحاكاة العلمية)'
+    if child in ext_child:
+        return ('EnterpriseWorkbenchScreen (مسار مؤسسي عام: حقول وعمليات وسجلات، ومستوى التسليم الحالي '
+                + ext_child[child].get('deliveryLevel', '') + ')')
     if sec == 'section_01' and child == 'section_01_item_01':
         return 'LearnerDashboardScreen (لوحة الطالب)'
     if child in ('section_03_item_01', 'section_03_item_02'):
@@ -315,15 +332,20 @@ sys.path.insert(0, os.path.dirname(__file__))
 from master_systems_a import SECTIONS as SA, SYSTEMS as YA  # noqa: E402
 from master_systems_b import SECTIONS as SB, SYSTEMS as YB  # noqa: E402
 from master_systems_c import SECTIONS as SC, SYSTEMS as YC  # noqa: E402
+from master_systems_d import SECTIONS as SD, SYSTEMS as YD  # noqa: E402
+from master_systems_e import SECTIONS as SE, SYSTEMS as YE  # noqa: E402
 
-SPEC_SECTIONS = {**SA, **SB, **SC}
-SPEC = {**YA, **YB, **YC}
+SPEC_SECTIONS = {**SA, **SB, **SC, **SD, **SE}
+SPEC = {**YA, **YB, **YC, **YD, **YE}
 matrix = {row['معرّف الفرعي']: row for row in csv.DictReader(
     open(os.path.join(ROOT, 'docs/Smart_Horizons_134_Modules_Matrix_AR.csv'), encoding='utf-8-sig'))}
 first50 = {row['المعرّف']: row for row in csv.DictReader(
     open(os.path.join(ROOT, 'docs/execution/PORTFOLIO_FIRST50_ACCEPTANCE.csv'), encoding='utf-8-sig'))}
 all_children = [c['id'] for s in seed for c in s.get('children', [])]
-missing = [c for c in all_children if c not in SPEC or c not in matrix]
+missing = [c for c in all_children if c not in SPEC or (c not in matrix and c not in ext_child)]
+extra = sorted(set(SPEC) - set(all_children))
+if extra:
+    raise SystemExit('specs for unknown systems: ' + ', '.join(extra))
 if missing:
     raise SystemExit('systems without a written spec or matrix row: ' + ', '.join(missing))
 screen_file = {s[0]: s[1] for s in screens}
@@ -436,7 +458,7 @@ w(f'''
    تسلّم نظامًا نصف منجز ثم تنتقل.
 2. الترتيب:
    أ. الأساسات المشتركة (الجزء 6)، لأن كل الأنظمة تعتمد عليها.
-   ب. ثم الأنظمة بالترتيب: section_01_item_01 ← … ← section_15_item_10.
+   ب. ثم الأنظمة بالترتيب: section_01_item_01 ← … ← section_32_item_08.
    ج. ثم التحقق الشامل.
    د. ثم بناء حزمة أندرويد واحدة نهائية.
    هـ. ثم تقرير واحد.
@@ -561,8 +583,11 @@ w(f'''
 • طبيعة البيانات: محلية أولًا عبر LocalStore (Hive، الصندوق smart_horizons_v2) مع كتابة دفعية
   محمية بالمراجعة (expectedRaw) ودفتر استرداد للدفعات. السحابة اختيارية: الشاشات التي تحتاجها
   ملفوفة في CloudRequired أو InstitutionScoped، وتشرح السبب بدل الانهيار حين لا يوجد Firebase.
-• الحجم: {len(seed)} قسمًا رئيسيًا فيها {sum(len(s.get("children", [])) for s in seed)} نظامًا فرعيًا،
-  و{len(screens)} صنف شاشة، و{len(components)} ملف مكوّنات مشتركة.
+• الحجم: {len(seed)} قسمًا رئيسيًا فيها {sum(len(s.get("children", [])) for s in seed)} نظامًا فرعيًا:
+  – {BASE_SECTIONS} قسمًا أساسيًا فيها {BASE_COUNT} نظامًا (assets/data/sections_seed.json).
+  – {len(seed) - BASE_SECTIONS} قسمًا للتوسعة المؤسسية فيها {sum(len(s.get("children", [])) for s in seed) - BASE_COUNT} نظامًا
+    (assets/data/enterprise_extension_catalog.json)، يدمجها التطبيق في القائمة عند أول تشغيل.
+• وفيه {len(screens)} صنف شاشة، و{len(components)} ملف مكوّنات مشتركة.
 • نموذج ذكاء على الجهاز: assets/ai/intent_model.json (انحدار لوجستي متعدد الفئات) يفهم الجملة
   العربية ويقترح النظام المناسب في البحث الشامل، دون إنترنت.
 ''')
@@ -847,10 +872,15 @@ w('''
 ''')
 
 section(f'الجزء 7) خارطة الأنظمة نظامًا نظامًا — {len(seed)} قسمًا / {n_sys} نظامًا')
-w('''
+w(f'''
 لكل نظام بطاقة فيها:
-• النطاق، والخصائص والتحكم، ومعيار القبول: من مصفوفة الأنظمة الرسمية
-  (docs/Smart_Horizons_134_Modules_Matrix_AR.csv).
+• الأقسام 01 إلى 15 ({BASE_COUNT} نظامًا): النطاق، والخصائص والتحكم، ومعيار القبول من مصفوفة الأنظمة
+  الرسمية (docs/Smart_Horizons_134_Modules_Matrix_AR.csv).
+• الأقسام 16 إلى 32 ({n_sys - BASE_COUNT} نظامًا): الوصف، والحقول، والعمليات، ومعيار القبول، والسياسة من
+  كتالوج التوسعة (assets/data/enterprise_extension_catalog.json، المتطلبات EXT-01 إلى EXT-17).
+  هذه الأنظمة تُفتح اليوم في EnterpriseWorkbenchScreen كمسودة محلية (local_draft_only)، إلا
+  section_19_item_04 وستة من section_21. المطلوب جعل كل منها نظامًا حقيقيًا: نموذج في lib/core،
+  وشاشة مخصصة عند الحاجة، ودوال خادم وقواعد للجزء المؤسسي، واختبارات.
 • الوجهة الحالية: الشاشة التي يفتحها المدخل اليوم، كما في HomeScreen._openChild.
 • الموجود في الشاشة: مستخرج من الكود.
 • أدلة القبول السابقة: للأنظمة الخمسين الأولى (المرحلة 8).
@@ -868,7 +898,8 @@ for s in seed:
         w(f"الترابط: {spec['links']}")
     for c in s.get('children', []):
         cid = c['id']
-        m = matrix[cid]
+        m = matrix.get(cid)
+        x = ext_child.get(cid)
         sp = SPEC[cid]
         dest = route(s['id'], cid)
         scr = screen_of(dest)
@@ -876,9 +907,17 @@ for s in seed:
         w(SUB)
         w(f"▣ {cid} — {c['title']}")
         w(SUB)
-        w(f"النطاق: {m['النطاق الوظيفي المطلوب']}")
-        w(f"الخصائص والتحكم: {m['الخصائص والتحكم']}")
-        w(f"معيار القبول: {m['معيار قبول خاص']}")
+        if m:
+            w(f"النطاق: {m['النطاق الوظيفي المطلوب']}")
+            w(f"الخصائص والتحكم: {m['الخصائص والتحكم']}")
+            w(f"معيار القبول: {m['معيار قبول خاص']}")
+        else:
+            w(f"المتطلب: {x.get('sourceRequirementId')} • مستوى التسليم في الكتالوج: {x.get('deliveryLevel')}")
+            w(f"النطاق: {x['description']}")
+            w('العمليات: ' + '، '.join(x.get('operations', [])))
+            w('حقول السجل: ' + '، '.join(f"{f['key']}" for f in x.get('fields', [])))
+            w(f"معيار القبول: {x['acceptance']}")
+            w(f"السياسة: {x['policy']}")
         w(f"الوجهة الحالية: {dest}")
         if scr in screen_file:
             info = file_info[screen_file[scr]]
@@ -985,6 +1024,16 @@ w('''
 
 section('الجزء 11) تعقيبات وإضافات')
 w(f'''
+0. عدد الأنظمة: {n_sys}
+   • {BASE_COUNT} نظامًا أساسيًا في الأقسام 01 إلى 15، ولكثير منها شاشات مخصصة واختبارات.
+   • {n_sys - BASE_COUNT} نظامًا للتوسعة المؤسسية في الأقسام 16 إلى 32. أغلبها يفتح اليوم مسودة محلية في
+     شاشة عامة (EnterpriseWorkbenchScreen): حقول وعمليات تُحفظ على الجهاز، دون خادم ولا صلاحيات حقيقية.
+   • تحويل هذه الأنظمة إلى أنظمة حقيقية هو الجزء الأكبر من العمل. وكثير منها مؤسسي (مؤسسات وفروع
+     ومعلمون وأولياء أمور وفوترة)، وقيمته الكاملة تظهر حين يخدم التطبيق مؤسسة لا شخصًا واحدًا.
+     البرومبت يشملها كلها كما طلبت. وإن أردت تقديم ما يخدمك شخصيًا أولًا داخل التنفيذ الواحد، فقل
+     ذلك للنموذج.
+   • القسم 30 (الاشتراكات والدفع) مكتوب كاملًا، لكنه مقفل حتى تقرر: لا دفع ولا فواتير قبل قرارك.
+
 1. حجم التنفيذ الواحد
    • {n_sys} نظامًا في تنفيذ واحد عمل ضخم، أكبر من سياق أي نموذج في جلسة واحدة.
    • لذلك اشترط البرومبت إيداعًا بعد كل نظام، ودفتر حالة (EXECUTION_STATE.md).
@@ -1027,7 +1076,7 @@ w(f'''
    • ترجمة كل النصوص إلى لغة ثانية عمل كبير منفصل، يُقرر عند الحاجة.
 
 8. ترتيب الأولوية داخل التنفيذ الواحد
-   • البرومبت يمشي من 01 إلى 15 كما طلبت.
+   • البرومبت يمشي من 01 إلى 32 كما طلبت.
    • والأساسات المشتركة أولًا، لأن الرئيسية (01) تقرأ من التقويم والاختبارات والمهارات. فلو بُنيت
      الرئيسية قبلها، لاحتاجت إعادة بناء.
 
