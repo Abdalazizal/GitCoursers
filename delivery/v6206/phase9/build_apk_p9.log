@@ -87,11 +87,16 @@ Alternatively, use the flag "--android-skip-build-dependency-validation" to bypa
 Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file (/home/user/GitCoursers/android/settings.gradle), by a plugin with the id of com.android.application. 
 If you don't see a plugins block, your project was likely created with an older template version. In this case it is most likely defined in the top-level build.gradle file (/home/user/GitCoursers/android/build.gradle) by the following line in the dependencies block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
 
-Caught exception: Already watching path: /home/user/GitCoursers/android
-Running Gradle task 'assembleRelease'...                           94.4s
-✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (42.9MB)
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 101908 bytes (93.8% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Caught exception: Already watching path: /opt/flutter-sdk/flutter/packages/flutter_tools/gradle
+Running Gradle task 'assembleRelease'...                          124.0s
+✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (43.0MB)
 
-real	1m36.549s
-user	0m4.003s
-sys	0m0.529s
+real	2m6.234s
+user	0m4.064s
+sys	0m0.538s
 exit 0

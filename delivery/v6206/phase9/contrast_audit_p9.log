@@ -76,10 +76,10 @@ Try `flutter pub outdated` for more information.
 00:00 +0: text contrast of every screen
 Shell: dark: screens 193, colors passed 193 (of which only text under a floating button 1), guideline passed 162, errors 0
 Shell: light: screens 193, colors passed 193 (of which only text under a floating button 1), guideline passed 148, errors 0
-07:31 +1: (tearDownAll)
-07:36 +1: All tests passed!
+07:38 +1: (tearDownAll)
+07:43 +1: All tests passed!
 
-real	7m44.229s
-user	1m58.563s
-sys	0m13.793s
+real	7m54.149s
+user	2m17.396s
+sys	0m16.620s
 exit 0
