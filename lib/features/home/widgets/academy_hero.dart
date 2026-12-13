@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
+import '../../../app/appearance.dart';
+import '../../../core/text/arabic_count.dart';
 import '../../../app/horizon_theme_extension.dart';
 import '../../../app/performance_profile.dart';
 import '../../../app/brand/academy_brand.dart';
@@ -165,9 +167,7 @@ class AcademyHero extends StatelessWidget {
                                   style: FilledButton.styleFrom(
                                       backgroundColor: brandGold,
                                       foregroundColor:
-                                          brandGold.computeLuminance() > .35
-                                              ? Colors.black87
-                                              : Colors.white),
+                                          Appearance.contrastOn(brandGold)),
                                   icon: const Icon(Icons.arrow_back_rounded),
                                   label: const Text('استكشف مساحة العمل')),
                               Container(
@@ -177,7 +177,7 @@ class AcademyHero extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(99),
                                       border: Border.all(
                                           color: ink.withValues(alpha: .25))),
-                                  child: Text('$moduleCount نظام فرعي',
+                                  child: Text(subsystemsCount(moduleCount),
                                       style: TextStyle(
                                           color: ink,
                                           fontWeight: FontWeight.w700))),

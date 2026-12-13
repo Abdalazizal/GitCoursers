@@ -9,6 +9,7 @@ import '../../app/widgets/academy_select_field.dart';
 import '../../app/widgets/dashboard_visual_scope.dart';
 import '../../app/widgets/premium_stat_grid.dart';
 import 'package:flutter/material.dart';
+import '../../core/text/arabic_count.dart';
 
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/catalog/catalog_visuals.dart';
@@ -413,7 +414,7 @@ class _EnterprisePortfolioState extends State<EnterprisePortfolioScreen> {
                                     Theme.of(context).textTheme.headlineSmall),
                             const SizedBox(height: 6),
                             Text(
-                                '${catalog.length} قسم رئيسي · ${counts['total']} نظام فرعي',
+                                '${mainSectionsCount(catalog.length)} · ${subsystemsCount(counts['total'] ?? 0)}',
                                 style: Theme.of(context).textTheme.titleMedium),
                             const SizedBox(height: 12),
                             const Text(

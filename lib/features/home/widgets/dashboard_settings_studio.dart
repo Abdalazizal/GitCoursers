@@ -232,19 +232,13 @@ class _DashboardSettingsStudioState extends State<DashboardSettingsStudio> {
       textDirection: TextDirection.rtl,
       child: Scaffold(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          appBar: AcademyAppBar(
-              title: const Text('إعدادات لوحة الطالب'),
-              backgroundColor: Theme.of(context).colorScheme.primary,
-              foregroundColor: Theme.of(context).colorScheme.onPrimary),
+          // The shared header colors, so the bar follows light and dark mode.
+          appBar: const AcademyAppBar(title: Text('إعدادات لوحة الطالب')),
           body: SafeArea(
               child: Column(children: [
             Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: [
-                  Theme.of(context).colorScheme.primary,
-                  Theme.of(context).colorScheme.secondary
-                ])),
+                color: Theme.of(context).colorScheme.surface,
                 child: Wrap(spacing: 8, runSpacing: 8, children: [
                   for (final entry in const [
                     (0, Icons.tune_rounded, 'المظهر والإعدادات'),
@@ -308,7 +302,7 @@ class _DashboardSettingsStudioState extends State<DashboardSettingsStudio> {
                             ])))),
             Container(
                 padding: const EdgeInsets.all(12),
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.surface,
                 child: HorizonFlow(
                     alignment: WrapAlignment.spaceBetween,
                     spacing: 8,

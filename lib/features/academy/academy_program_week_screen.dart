@@ -318,7 +318,7 @@ class _AcademyProgramWeekScreenState extends State<AcademyProgramWeekScreen> {
                                   'يعرض هذا الجدول جلسات القسم المعتمدة '
                                   'وحضور الطالب المحدد فقط. لا يثبت المزامنة '
                                   'مع SIS/LMS ولا يمنح أهلية الاختبارات.',
-                                  style: TextStyle(color: Colors.white70)),
+                                  style: TextStyle(color: Colors.white)),
                             ]),
                       ),
                       const SizedBox(height: 12),

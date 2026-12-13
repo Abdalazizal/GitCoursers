@@ -36,6 +36,8 @@ import '../../core/catalog/catalog_visuals.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_file_transfer.dart';
+import '../../app/widgets/academy_date_field.dart';
 import '../../core/home/home_hub.dart';
 import '../../core/home/home_layout.dart';
 import '../../core/home/home_layout_service.dart';
@@ -163,8 +165,10 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
   Future<void> _exportDesign() async {
     try {
       final payload = StudioDesignTransfer.encode(prefs);
-      await Clipboard.setData(ClipboardData(text: payload));
-      _studioMessage('تم نسخ حزمة تصميم V2 مع فحص سلامة النقل إلى الحافظة.');
+      _studioMessage(await AcademyFileTransfer.saveText(
+          text: payload,
+          fileName: 'shca_home_design.json',
+          title: 'حفظ تصميم الصفحة الرئيسية'));
     } catch (e) {
       _studioMessage('تعذر تصدير التصميم: ${describeError(e)}');
     }
@@ -172,44 +176,13 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
 
   Future<void> _importDesign() async {
     if (busy || error != null) return;
-    final controller = TextEditingController();
     try {
-      final clipboard = await Clipboard.getData('text/plain');
-      controller.text = clipboard?.text ?? '';
-      if (!mounted) return;
-      final accepted = await horizonShowDialog<bool>(
-          context: context,
-          builder: (ctx) => DiscardChangesGuard(
-              controllers: [controller],
-              child: AlertDialog(
-                  title: const Text('استيراد تصميم متحقق منه'),
-                  content: SizedBox(
-                      width: 440,
-                      child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        const Text(
-                            'يدعم النسخ القديمة V1 والجديدة V2. الاستيراد يقتصر على بيانات التصميم ولا يستبدل مهامك أو نتائجك.'),
-                        const SizedBox(height: 12),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.bulk)
-                            ],
-                            controller: controller,
-                            minLines: 3,
-                            maxLines: 6,
-                            decoration: const InputDecoration(
-                                border: OutlineInputBorder(),
-                                labelText: 'محتويات نسخة التصميم JSON')),
-                      ])),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(ctx, false),
-                        child: const Text('إلغاء')),
-                    FilledButton(
-                        onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text('فحص ومراجعة'))
-                  ])));
-      if (accepted != true || !mounted) return;
-      final incoming = StudioDesignTransfer.decode(controller.text);
+      final source = await AcademyFileTransfer.importDialog(context,
+          title: 'استيراد تصميم الصفحة الرئيسية',
+          note: 'اختر ملف التصميم الذي حفظته. يقتصر الاستيراد على التصميم '
+              'ولا يستبدل مهامك أو نتائجك، وتُعرض المراجعة قبل التطبيق.');
+      if (source == null || !mounted) return;
+      final incoming = StudioDesignTransfer.decode(source);
       final diff = StudioDesignTransfer.preview(prefs, incoming);
       if (!mounted) return;
       final mode = await horizonShowDialog<String>(
@@ -254,8 +227,6 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
             content: Text(
                 'لم يتم الاستيراد؛ بقي التصميم محفوظًا: ${describeError(e)}')));
       }
-    } finally {
-      controller.dispose();
     }
   }
 
@@ -1696,34 +1667,20 @@ class _HomeLayoutEditorScreenState extends State<HomeLayoutEditorScreen> {
                                             }))
                                   ]),
                                   const SizedBox(height: 8),
-                                  TextFormField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
+                                  AcademyDateValueField(
                                       initialValue: firstDate,
-                                      decoration: const InputDecoration(
-                                          labelText:
-                                              'تاريخ بداية الظهور (اختياري)',
-                                          hintText: '2026-11-19'),
+                                      label: 'تاريخ بداية الظهور (اختياري)',
                                       onChanged: (v) =>
                                           refresh(() => firstDate = v.trim())),
-                                  TextFormField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
+                                  AcademyDateValueField(
                                       initialValue: lastDate,
-                                      decoration: const InputDecoration(
-                                          labelText:
-                                              'تاريخ نهاية الظهور (اختياري)',
-                                          hintText: '2026-12-19'),
+                                      label: 'تاريخ نهاية الظهور (اختياري)',
                                       onChanged: (v) =>
                                           refresh(() => lastDate = v.trim())),
                                   if (!HomeDynamicCards.validDateWindow(
                                       firstDate, lastDate))
                                     Text(
-                                        'تحقق من صيغة التاريخ YYYY-MM-DD وترتيب البداية والنهاية.',
+                                        'يجب أن يكون تاريخ النهاية بعد تاريخ البداية.',
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .colorScheme

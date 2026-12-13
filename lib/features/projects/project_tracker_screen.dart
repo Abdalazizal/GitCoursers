@@ -11,6 +11,7 @@ import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import '../../core/projects/project_tracker.dart';
@@ -826,13 +827,7 @@ class _ProjectTrackerScreenState extends State<ProjectTrackerScreen> {
                       controller: title,
                       maxLength: 120,
                       decoration: const InputDecoration(labelText: 'العنوان')),
-                  TextField(
-                      inputFormatters: [
-                        LengthLimitingTextInputFormatter(TextLimits.short)
-                      ],
-                      controller: due,
-                      decoration: const InputDecoration(
-                          labelText: 'الموعد YYYY-MM-DD')),
+                  AcademyDateField(controller: due, label: 'الموعد'),
                 ]),
                 actions: [
                   TextButton(

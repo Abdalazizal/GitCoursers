@@ -10,6 +10,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import '../../core/academy/academy_course_cloud.dart';
 import '../../core/academy/academy_lesson_cloud.dart';
 import '../../core/academy/academy_program.dart';
@@ -476,36 +477,12 @@ class _AcademyCloudGovernanceScreenState
   }
 
   Widget _programDate(TextEditingController controller, String label) {
-    return TextField(
-        inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
+    return AcademyDateField(
         controller: controller,
-        decoration: InputDecoration(
-          labelText: '$label (YYYY-MM-DD)',
-          suffixIcon: IconButton(
-              tooltip: 'اختيار $label',
-              icon: const Icon(Icons.calendar_today_outlined),
-              onPressed: _busy
-                  ? null
-                  : () async {
-                      final candidate = DateTime.tryParse(controller.text);
-                      final initial = candidate != null &&
-                              !candidate.isBefore(DateTime(1900)) &&
-                              !candidate.isAfter(DateTime(2200, 12, 31))
-                          ? candidate
-                          : DateTime.now();
-                      final value = await showDatePicker(
-                          context: context,
-                          initialDate: initial,
-                          firstDate: DateTime(1900),
-                          lastDate: DateTime(2200, 12, 31));
-                      if (value != null && mounted) {
-                        controller.text =
-                            '${value.year.toString().padLeft(4, '0')}-'
-                            '${value.month.toString().padLeft(2, '0')}-'
-                            '${value.day.toString().padLeft(2, '0')}';
-                      }
-                    }),
-        ));
+        label: label,
+        enabled: !_busy,
+        firstDate: DateTime(1900),
+        lastDate: DateTime(2200, 12, 31));
   }
 
   @override

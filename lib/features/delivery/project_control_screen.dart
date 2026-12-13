@@ -4,6 +4,7 @@ import '../../app/widgets/academy_premium_menu.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import 'package:file_picker/file_picker.dart';
@@ -197,25 +198,31 @@ class _ProjectControlScreenState extends State<ProjectControlScreen> {
                               for (final entry in labels.entries)
                                 Padding(
                                     padding: const EdgeInsets.only(top: 10),
-                                    child: TextField(
-                                        inputFormatters: [
-                                          LengthLimitingTextInputFormatter(
-                                              TextLimits.long)
-                                        ],
-                                        controller: controls[entry.key],
-                                        minLines: 1,
-                                        maxLines: [
-                                          'details',
-                                          'risk',
-                                          'next',
-                                          'command'
-                                        ].contains(entry.key)
-                                            ? 5
-                                            : 2,
-                                        decoration: InputDecoration(
-                                            labelText: entry.value,
-                                            border:
-                                                const OutlineInputBorder()))),
+                                    child: AcademyDateField.isDateLabel(
+                                            entry.value)
+                                        ? AcademyDateField(
+                                            controller: controls[entry.key]!,
+                                            label: AcademyDateField.cleanLabel(
+                                                entry.value))
+                                        : TextField(
+                                            inputFormatters: [
+                                                LengthLimitingTextInputFormatter(
+                                                    TextLimits.long)
+                                              ],
+                                            controller: controls[entry.key],
+                                            minLines: 1,
+                                            maxLines: [
+                                              'details',
+                                              'risk',
+                                              'next',
+                                              'command'
+                                            ].contains(entry.key)
+                                                ? 5
+                                                : 2,
+                                            decoration: InputDecoration(
+                                                labelText: entry.value,
+                                                border:
+                                                    const OutlineInputBorder()))),
                               const Text(
                                   'المكتمل يتطلب دليلاً وفحصاً ناجحاً ومراجعاً وتاريخ تحقق، مع اكتمال التبعيات. الحفظ محلي ولا يرسل رسائل.')
                             ]))),

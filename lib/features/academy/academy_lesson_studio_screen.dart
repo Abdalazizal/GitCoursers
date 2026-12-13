@@ -11,6 +11,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import 'package:flutter/services.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
@@ -581,15 +582,10 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                                           }
                                         }),
                                     if (mode == 'scheduled') ...[
-                                      TextField(
-                                          inputFormatters: [
-                                            LengthLimitingTextInputFormatter(
-                                                TextLimits.short)
-                                          ],
+                                      AcademyDateField(
                                           controller: start,
-                                          decoration: const InputDecoration(
-                                              labelText:
-                                                  'تاريخ البداية UTC (YYYY-MM-DD)')),
+                                          label: 'تاريخ البداية',
+                                          helperText: 'يُحفظ بتوقيت UTC'),
                                       TextField(
                                           inputFormatters: [
                                             LengthLimitingTextInputFormatter(
@@ -1370,8 +1366,9 @@ class _LessonStudioState extends State<AcademyLessonStudioScreen> {
                       child: Padding(
                           padding: const EdgeInsets.all(12),
                           child: Text(_error!,
-                              style:
-                                  const TextStyle(color: Colors.deepOrange)))),
+                              style: TextStyle(
+                                  color:
+                                      Theme.of(context).colorScheme.error)))),
                 if (_ready) ...[
                   const SizedBox(height: 10),
                   HorizonFlow(spacing: 6, runSpacing: 7, children: [

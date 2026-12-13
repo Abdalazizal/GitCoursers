@@ -34,7 +34,11 @@ abstract final class AcademyProgramVisualIdentity {
   static Color token(BuildContext context, Color legacy) {
     final theme = Theme.of(context);
     final prefs = theme.extension<InstitutionVisualTheme>();
-    if (prefs?.mode == 'application') {
+    // The fixed light tokens were drawn for light pages; in the dark theme
+    // they follow the color scheme too (otherwise a light page shows up
+    // with dark-theme text on it).
+    if (prefs?.mode == 'application' ||
+        (theme.brightness == Brightness.dark && prefs?.mode != 'snow')) {
       final colors = theme.colorScheme;
       if (legacy == deepNavy || legacy == royalBlue) return colors.primary;
       if (legacy == midnight) return colors.onSurface;

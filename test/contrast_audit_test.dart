@@ -4,8 +4,14 @@
 //   flutter test test/contrast_audit_test.dart --dart-define=CONTRAST=ALL
 //   flutter test test/contrast_audit_test.dart --dart-define=CONTRAST=HomeScreen
 //
-// Uses Flutter's own textContrastGuideline (4.5:1 for normal text, 3:1 for
-// large text) on what is visible when the screen opens, at a phone size.
+// Two measurements of what is visible when the screen opens, at a phone size
+// (4.5:1 for normal text, 3:1 for large text):
+//  * "guideline": Flutter's own textContrastGuideline. It takes the two most
+//    common colors from a picture at one pixel per logical pixel, so thin
+//    Arabic strokes, blended into the background, can read as low contrast.
+//  * "colors": the color the text is drawn with (after any fade) against the
+//    background just around its box. This is the measurement the app must
+//    pass.
 // Writes build/contrast_audit.json. Skipped unless CONTRAST is given.
 import 'dart:convert';
 import 'dart:io';
@@ -55,10 +61,159 @@ Future<void> _loadFonts() async {
 final _finding = RegExp(
     r'label: "([^"]*)"[\s\S]*?Expected contrast ratio of at least ([\d.]+) but found ([\d.]+)');
 
+/// Text nodes whose drawing color, against the background just around
+/// them, is below the WCAG AA ratio. Same nodes and visibility rules as
+/// Flutter's textContrastGuideline.
+Future<List<Map<String, Object>>> _colorFindings(WidgetTester tester) async {
+  final view = tester.binding.renderViews.first;
+  final layer = view.debugLayer! as OffsetLayer;
+  final ratio = 1 / view.flutterView.devicePixelRatio;
+  late int width, height;
+  final data = await tester.runAsync(() async {
+    final image = await layer.toImage(view.paintBounds, pixelRatio: ratio);
+    width = image.width;
+    height = image.height;
+    final bytes = await image.toByteData();
+    image.dispose();
+    return bytes!;
+  });
+  final findings = <Map<String, Object>>[];
+  final seen = <Element>{};
+
+  /// The colors just outside the text box: a ring two pixels out, which is
+  /// background (button, chip, card, gradient) rather than the glyphs.
+  List<Color> ring(Rect rect) {
+    final r = rect.inflate(2);
+    final colors = <Color>[];
+    void add(int x, int y) {
+      if (x < 0 || y < 0 || x >= width || y >= height) return;
+      final v = data!.getUint32((y * width + x) * 4);
+      colors.add(Color((v << 24) | (v >> 8) & 0xFFFFFFFF));
+    }
+
+    final left = r.left.floor(), right = r.right.ceil() - 1;
+    final top = r.top.floor(), bottom = r.bottom.ceil() - 1;
+    for (var x = left; x <= right; x++) {
+      add(x, top);
+      add(x, bottom);
+    }
+    for (var y = top + 1; y < bottom; y++) {
+      add(left, y);
+      add(right, y);
+    }
+    return colors;
+  }
+
+  void check(Element element) {
+    if (!seen.add(element)) return;
+    final box = element.renderObject;
+    if (box is! RenderBox || !box.attached || !box.hasSize) return;
+    final widget = element.widget;
+    // Each run of text with its own style: «الاسم: القيمة» is often drawn
+    // in two colors, so every part is measured on its own.
+    TextStyle? root;
+    InlineSpan? span;
+    if (widget is Text) {
+      final base = DefaultTextStyle.of(element).style;
+      root = widget.style == null || widget.style!.inherit
+          ? base.merge(widget.style)
+          : widget.style;
+      span = widget.textSpan;
+    } else if (widget is RichText) {
+      span = widget.text;
+    } else if (widget is EditableText) {
+      root = widget.style;
+    }
+    final parts = <TextStyle>[];
+    void walk(InlineSpan s, TextStyle? inherited) {
+      final style = inherited == null ? s.style : inherited.merge(s.style);
+      if (s is TextSpan) {
+        if ((s.text ?? '').trim().isNotEmpty && style != null) {
+          parts.add(style);
+        }
+        for (final child in s.children ?? const <InlineSpan>[]) {
+          walk(child, style);
+        }
+      }
+    }
+
+    if (span != null) {
+      walk(span, root);
+    } else if (root != null) {
+      parts.add(root);
+    }
+    var opacity = 1.0;
+    for (RenderObject? o = box; o != null; o = o.parent) {
+      if (o is RenderOpacity) opacity *= o.opacity;
+      if (o is RenderAnimatedOpacity) opacity *= o.opacity.value;
+    }
+    final rect = MatrixUtils.transformRect(
+        box.getTransformTo(null), Offset.zero & box.size);
+    final around = ring(rect);
+    if (around.length < 8 || opacity < .05) return;
+    Map<String, Object>? worst;
+    for (final style in parts) {
+      final color = style.foreground?.color ?? style.color;
+      if (color == null || style.foreground?.shader != null) continue;
+      // The ratio that half of the surrounding background reaches: a button
+      // or border right next to the text touches one side of the ring only.
+      final drawn = color.withValues(alpha: color.a * opacity);
+      double on(Color c) =>
+          Appearance.contrastRatio(Color.alphaBlend(drawn, c), c);
+      final ratios = [for (final c in around) on(c)]..sort();
+      final found = ratios[(ratios.length * .5).floor()];
+      final behind = around.firstWhere((c) => on(c) == found);
+      final ink = Color.alphaBlend(drawn, behind);
+      final size = style.fontSize ?? 14;
+      final bold = (style.fontWeight ?? FontWeight.w400).value >= 700;
+      final needed = size >= 18 || (bold && size >= 14) ? 3.0 : 4.5;
+      if (found + .01 >= needed) continue;
+      if (worst != null && (worst['found'] as double) <= found) continue;
+      worst = {
+        'needed': needed,
+        'found': double.parse(found.toStringAsFixed(2)),
+        'ink': '#${ink.toARGB32().toRadixString(16)}',
+        'behind': '#${behind.toARGB32().toRadixString(16)}',
+      };
+    }
+    if (worst == null) return;
+    final text = widget is Text
+        ? (widget.data ?? widget.textSpan?.toPlainText() ?? '')
+        : widget is RichText
+            ? widget.text.toPlainText()
+            : (widget as EditableText).controller.text;
+    findings.add({'text': text, ...worst});
+  }
+
+  void visit(SemanticsNode node) {
+    if (node.isInvisible ||
+        node.isMergedIntoParent ||
+        node.flagsCollection.isHidden ||
+        node.flagsCollection.isEnabled == ui.Tristate.isFalse) {
+      return;
+    }
+    node.visitChildren((child) {
+      visit(child);
+      return true;
+    });
+    final d = node.getSemanticsData();
+    final text = d.label.isEmpty ? d.value : d.label;
+    if (text.trim().isEmpty) return;
+    find.text(text).hitTestable().evaluate().forEach(check);
+  }
+
+  visit(view.owner!.semanticsOwner!.rootSemanticsNode!);
+  return findings;
+}
+
 void main() {
   WidgetHive.register();
   testWidgets('text contrast of every screen', (tester) async {
     await tester.runAsync(_loadFonts);
+    // Tests draw a solid black outline instead of each shadow; real shadows
+    // keep the pictures (and the colors around text) as on a phone.
+    debugDisableShadows = false;
+    addTearDown(() => debugDisableShadows = true);
     final semantics = tester.ensureSemantics();
     final dir = WidgetHive.tempDir('contrast_');
     final store = (await tester.runAsync(() async {
@@ -96,13 +251,16 @@ void main() {
                 'found': double.parse(m.group(3)!),
               }
           ];
+          final colors = await _colorFindings(tester);
           results[name] = {
-            'passed': evaluation.passed,
+            'passed': colors.isEmpty,
+            if (colors.isNotEmpty) 'colors': colors,
+            'guideline': evaluation.passed,
             if (!evaluation.passed) 'findings': found,
             if (!evaluation.passed && found.isEmpty)
               'reason': (evaluation.reason ?? '').split('\n').take(4).join(' '),
           };
-          if (!evaluation.passed && shotsDir.isNotEmpty) {
+          if (colors.isNotEmpty && shotsDir.isNotEmpty) {
             final boundary = key.currentContext!.findRenderObject()!
                 as RenderRepaintBoundary;
             final bytes = await tester.runAsync(() async {
@@ -131,7 +289,8 @@ void main() {
     for (final entry in report.entries) {
       final r = entry.value.values.cast<Map>();
       stdout.writeln('${entry.key}: screens ${r.length}, '
-          'passed ${r.where((x) => x['passed'] == true).length}, '
+          'colors passed ${r.where((x) => x['passed'] == true).length}, '
+          'guideline passed ${r.where((x) => x['guideline'] == true).length}, '
           'errors ${r.where((x) => x.containsKey('error')).length}');
     }
   }, skip: only.isEmpty, timeout: const Timeout(Duration(minutes: 90)));

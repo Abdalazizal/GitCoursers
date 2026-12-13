@@ -749,7 +749,7 @@ class _StudyPlannerScreenState extends State<StudyPlannerScreen> {
                               DateTime(
                                   selectedMonth.year, selectedMonth.month + 1)),
                           icon: const Icon(Icons.chevron_left)),
-                      TextButton(
+                      OutlinedButton(
                           onPressed: () => setState(() =>
                               selectedMonth = DateTime(now.year, now.month)),
                           child: const Text('اليوم')),

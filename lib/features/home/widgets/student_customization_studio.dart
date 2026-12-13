@@ -1,11 +1,10 @@
 import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
-import '../../../app/widgets/discard_changes_guard.dart';
 import '../../../app/widgets/horizon_motion_list.dart';
-import 'package:flutter/services.dart';
 import '../../../core/home/student_dashboard_profile.dart';
 import '../../../app/widgets/academy_select_field.dart';
 import 'package:flutter/material.dart';
+import '../../../app/widgets/academy_file_transfer.dart';
 import '../../../app/horizon_theme_extension.dart';
 
 import '../../../core/home/dashboard_layout.dart';
@@ -151,6 +150,29 @@ class _StudentCustomizationStudioState
   Color get _blue => Theme.of(context).colorScheme.primary;
   Color get _cyan => HorizonThemeExtension.of(context).accent;
 
+  // The studio's light panels and their dark-mode counterparts. Hard-coded
+  // light tints left white text on light panels in the dark theme.
+  bool get _dark => Theme.of(context).brightness == Brightness.dark;
+  ColorScheme get _scheme => Theme.of(context).colorScheme;
+  Color get _muted =>
+      _dark ? _scheme.onSurfaceVariant : const Color(0xFF42658C);
+  Color get _link => _dark ? _scheme.primary : const Color(0xFF075EE0);
+  Color get _tint =>
+      _dark ? _scheme.surfaceContainerHigh : const Color(0xFFEFF6FF);
+  Color get _tintOff =>
+      _dark ? _scheme.surfaceContainer : const Color(0xFFF4F5F9);
+  Color get _soft =>
+      _dark ? _scheme.surfaceContainerHigh : const Color(0xFFE9F4FF);
+  Color get _softLine =>
+      _dark ? _scheme.outlineVariant : const Color(0xFF92BEEB);
+  Color get _chipBg =>
+      _dark ? _scheme.surfaceContainerHighest : const Color(0xFFDEECFC);
+  Color get _bar =>
+      _dark ? _scheme.surfaceContainerHigh : const Color(0xFFD9EAFF);
+  Color get _barLine =>
+      _dark ? _scheme.outlineVariant : const Color(0xFFA2C7F1);
+  Color get _card => _dark ? _scheme.surface : Colors.white;
+
   @override
   void initState() {
     super.initState();
@@ -198,44 +220,21 @@ class _StudentCustomizationStudioState
       });
 
   Future<void> _exportProfile() async {
-    await Clipboard.setData(ClipboardData(
-        text: StudentDashboardProfile.serialize(_draft, _visual)));
+    final message = await AcademyFileTransfer.saveText(
+        text: StudentDashboardProfile.serialize(_draft, _visual),
+        fileName: 'shca_dashboard_design.json',
+        title: 'حفظ تصميم لوحة الطالب');
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('تم نسخ ملف تخصيص اللوحة؛ لا يتضمن بيانات الطالب')));
+    ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('$message لا يتضمن الملف بيانات الطالب.')));
   }
 
   Future<void> _importProfile() async {
-    final controller = TextEditingController();
     try {
-      final pasted = await Clipboard.getData('text/plain');
-      controller.text = pasted?.text ?? '';
-      if (!mounted) return;
-      final raw = await showSettledDialog<String>(
-          context: context,
-          builder: (dialogContext) => DiscardChangesGuard(
-              controllers: [controller],
-              child: AlertDialog(
-                  title: const Text('استيراد تخصيص لوحة الطالب'),
-                  content: SizedBox(
-                      width: 520,
-                      child: TextField(
-                          controller: controller,
-                          maxLines: 8,
-                          minLines: 4,
-                          maxLength: StudentDashboardProfile.maxBytes,
-                          decoration: const InputDecoration(
-                              border: OutlineInputBorder(),
-                              labelText: 'الصق ملف JSON المنسوخ'))),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(dialogContext),
-                        child: const Text('إلغاء')),
-                    FilledButton(
-                        onPressed: () =>
-                            Navigator.pop(dialogContext, controller.text),
-                        child: const Text('معاينة الاستيراد')),
-                  ])));
+      final raw = await AcademyFileTransfer.importDialog(context,
+          title: 'استيراد تصميم لوحة الطالب',
+          note: 'اختر ملف التصميم الذي حفظته. تُعرض معاينة قبل التطبيق.',
+          maxBytes: StudentDashboardProfile.maxBytes);
       if (raw == null || !mounted) return;
       final imported = StudentDashboardProfile.parse(raw);
       final confirm = await showSettledDialog<bool>(
@@ -269,8 +268,6 @@ class _StudentCustomizationStudioState
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text('تعذر قراءة ملف التخصيص: ${describeError(error)}')));
       }
-    } finally {
-      controller.dispose();
     }
   }
 
@@ -515,9 +512,9 @@ class _StudentCustomizationStudioState
         ]),
         const SizedBox(height: 8),
         Row(children: [
-          const Expanded(
+          Expanded(
               child: Text('اسحب المقبض لترتيب الأقسام، أو استخدم الأسهم.',
-                  style: TextStyle(fontSize: 12, color: Color(0xFF42658C)))),
+                  style: TextStyle(fontSize: 12, color: _muted))),
           IconButton(
               tooltip: 'تراجع عن آخر تغيير',
               onPressed: _undo.isEmpty ? null : _undoChange,
@@ -536,9 +533,9 @@ class _StudentCustomizationStudioState
           itemBuilder: (context, index) => _sectionRow(index),
         ),
         const SizedBox(height: 8),
-        const Text(
+        Text(
             'إخفاء القسم لا يحذف أي بيانات. الترتيب محفوظ فقط بعد الضغط على حفظ.',
-            style: TextStyle(color: Color(0xFF42658C), fontSize: 12)),
+            style: TextStyle(color: _muted, fontSize: 12)),
       ]));
 
   Widget _sectionRow(int index) {
@@ -551,17 +548,16 @@ class _StudentCustomizationStudioState
       margin: const EdgeInsets.only(bottom: 7),
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-          color: visible ? const Color(0xFFEFF6FF) : const Color(0xFFF4F5F9),
+          color: visible ? _tint : _tintOff,
           borderRadius: AcademyDesignMetrics.scaled(context, 12)),
       child: Row(children: [
         ReorderableDragStartListener(
             index: index,
-            child: const Padding(
-                padding: EdgeInsets.all(5),
+            child: Padding(
+                padding: const EdgeInsets.all(5),
                 child: Tooltip(
                     message: 'اسحب لتغيير الترتيب',
-                    child: Icon(Icons.drag_indicator_rounded,
-                        color: Color(0xFF075EE0))))),
+                    child: Icon(Icons.drag_indicator_rounded, color: _link)))),
         Switch(
             value: visible,
             onChanged: (value) => _update(
@@ -718,9 +714,9 @@ class _StudentCustomizationStudioState
               onPressed: _redo.isEmpty ? null : _redoChange,
               icon: const Icon(Icons.redo_rounded)),
         ]),
-        const Text(
+        Text(
             'تخطيط عريض: يمكن اختيار نصف عرض الأقسام المدعومة من لوحة إدارة الأقسام.',
-            style: TextStyle(fontSize: 12, color: Color(0xFF42658C))),
+            style: TextStyle(fontSize: 12, color: _muted)),
       ]));
 
   Widget _colorOption(String key, Color color, String label) => Tooltip(
@@ -779,8 +775,8 @@ class _StudentCustomizationStudioState
               child: Container(
                   padding: const EdgeInsets.all(11),
                   decoration: BoxDecoration(
-                      color: const Color(0xFFE9F4FF),
-                      border: Border.all(color: const Color(0xFF92BEEB)),
+                      color: _soft,
+                      border: Border.all(color: _softLine),
                       borderRadius: AcademyDesignMetrics.scaled(context, 18)),
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -819,9 +815,9 @@ class _StudentCustomizationStudioState
                       ]))),
         ),
         const SizedBox(height: 12),
-        const Text(
+        Text(
             'المعاينة التخطيطية تعكس ترتيب البطاقات وألوانها. الأرقام تُقرأ من سجلات الطالب عند عرض اللوحة الفعلية.',
-            style: TextStyle(color: Color(0xFF42658C), fontSize: 12)),
+            style: TextStyle(color: _muted, fontSize: 12)),
       ]));
 
   /// Uses the real section width preference, not a fixed one-column mockup.
@@ -893,7 +889,7 @@ class _StudentCustomizationStudioState
                   : 46),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-          color: Colors.white,
+          color: _card,
           borderRadius: AcademyDesignMetrics.scaled(context, 12),
           border: Border.all(color: color.withValues(alpha: .23))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -921,7 +917,7 @@ class _StudentCustomizationStudioState
                   value: 0,
                   minHeight: 5,
                   color: color,
-                  backgroundColor: const Color(0xFFDEECFC))),
+                  backgroundColor: _chipBg)),
         ],
         if (id == 'shortcuts' && _visual.showQuickAccess) ...[
           const SizedBox(height: 7),
@@ -941,9 +937,8 @@ class _StudentCustomizationStudioState
   }
 
   Widget _footer(bool compact) => Container(
-        decoration: const BoxDecoration(
-            color: Color(0xFFD9EAFF),
-            border: Border(top: BorderSide(color: Color(0xFFA2C7F1)))),
+        decoration: BoxDecoration(
+            color: _bar, border: Border(top: BorderSide(color: _barLine))),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
         child: HorizonFlow(
             alignment: WrapAlignment.spaceBetween,
@@ -984,19 +979,26 @@ class _SectionTitle extends StatelessWidget {
   final String title;
   final String subtitle;
   @override
-  Widget build(BuildContext context) => Row(children: [
-        Icon(icon, color: const Color(0xFF075EE0)),
-        const SizedBox(width: 9),
-        Expanded(
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title,
-              style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w900,
-                  color: Color(0xFF0B3274))),
-          Text(subtitle,
-              style: const TextStyle(fontSize: 11, color: Color(0xFF42658C))),
-        ])),
-      ]);
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final scheme = Theme.of(context).colorScheme;
+    return Row(children: [
+      Icon(icon, color: dark ? scheme.primary : const Color(0xFF075EE0)),
+      const SizedBox(width: 9),
+      Expanded(
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title,
+            style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w900,
+                color: dark ? scheme.onSurface : const Color(0xFF0B3274))),
+        Text(subtitle,
+            style: TextStyle(
+                fontSize: 11,
+                color:
+                    dark ? scheme.onSurfaceVariant : const Color(0xFF42658C))),
+      ])),
+    ]);
+  }
 }

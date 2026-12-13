@@ -4,6 +4,7 @@ import '../../app/widgets/academy_select_field.dart';
 import 'dart:convert';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import 'package:flutter/services.dart';
 import 'package:file_picker/file_picker.dart';
@@ -152,11 +153,17 @@ class _EnterprisePlanScreenState extends State<EnterprisePlanScreen> {
                                   onChanged: (v) {
                                     if (v != null) refresh(() => status = v);
                                   }),
-                              ...fields.entries.map((e) => TextField(
+                              ...fields.entries.map((e) => AcademyDateField
+                                      .isDateLabel(e.value)
+                                  ? AcademyDateField(
+                                      controller: controls[e.key]!,
+                                      label:
+                                          AcademyDateField.cleanLabel(e.value))
+                                  : TextField(
                                       inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
+                                          LengthLimitingTextInputFormatter(
+                                              TextLimits.short)
+                                        ],
                                       controller: controls[e.key],
                                       maxLines:
                                           e.key == 'notes' || e.key == 'command'

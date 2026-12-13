@@ -2,14 +2,13 @@ import '../../app/widgets/academy_app_bar.dart';
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../app/widgets/academy_dropdown.dart';
 import '../../app/widgets/discard_changes_guard.dart';
-import 'package:flutter/services.dart';
-import '../../app/text_limits.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import 'widgets/academy_program_visual_identity.dart';
 
 import '../../core/errors/academy_error_text.dart';
@@ -152,7 +151,7 @@ class _AcademyUnitAvailabilityState
           !pattern.hasMatch(_end.text.trim()) ||
           _start.text.trim().compareTo(_end.text.trim()) >= 0) {
         setState(() => _message =
-            'أدخل بداية ونهاية صحيحتين YYYY-MM-DD بتوقيت UTC، النهاية غير شاملة');
+            'اختر بداية ونهاية صحيحتين؛ يجب أن تكون النهاية بعد البداية');
         return;
       }
     }
@@ -339,20 +338,14 @@ class _AcademyUnitAvailabilityState
                           if (v != null) setState(() => _mode = v);
                         }),
               if (_mode == 'scheduled') ...[
-                TextField(
-                    inputFormatters: [
-                      LengthLimitingTextInputFormatter(TextLimits.short)
-                    ],
+                AcademyDateField(
                     controller: _start,
-                    decoration: const InputDecoration(
-                        labelText: 'بداية الإتاحة UTC — YYYY-MM-DD')),
-                TextField(
-                    inputFormatters: [
-                      LengthLimitingTextInputFormatter(TextLimits.short)
-                    ],
+                    label: 'بداية الإتاحة',
+                    helperText: 'بتوقيت UTC'),
+                AcademyDateField(
                     controller: _end,
-                    decoration: const InputDecoration(
-                        labelText: 'نهاية الإتاحة غير شاملة UTC — YYYY-MM-DD')),
+                    label: 'نهاية الإتاحة',
+                    helperText: 'اليوم الأخير غير مشمول، بتوقيت UTC'),
               ],
               SwitchListTile(
                   title: const Text('اشتراط إنجاز الوحدة السابقة'),

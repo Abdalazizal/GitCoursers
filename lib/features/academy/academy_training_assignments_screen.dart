@@ -7,6 +7,7 @@ import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/academy/academy_training_cloud.dart';
@@ -189,7 +190,10 @@ class _TrainingAssignmentsState
   }
 
   Future<String?> _input(
-      {required String title, String initial = '', int lines = 3}) async {
+      {required String title,
+      String initial = '',
+      int lines = 3,
+      bool date = false}) async {
     final controller = TextEditingController(text: initial);
     try {
       return await showSettledDialog<String>(
@@ -198,12 +202,19 @@ class _TrainingAssignmentsState
               controllers: [controller],
               child: AlertDialog(
                   title: Text(title),
-                  content: TextField(
-                      controller: controller,
-                      maxLines: lines,
-                      maxLength: lines == 1 ? 160 : 5000,
-                      decoration:
-                          const InputDecoration(border: OutlineInputBorder())),
+                  content: date
+                      ? AcademyDateField(
+                          controller: controller,
+                          label: title,
+                          helperText: 'اتركه فارغًا إن لم يكن له موعد',
+                          decoration: const InputDecoration(
+                              border: OutlineInputBorder()))
+                      : TextField(
+                          controller: controller,
+                          maxLines: lines,
+                          maxLength: lines == 1 ? 160 : 5000,
+                          decoration: const InputDecoration(
+                              border: OutlineInputBorder())),
                   actions: [
                     TextButton(
                         onPressed: () => Navigator.pop(ctx),
@@ -310,9 +321,10 @@ class _TrainingAssignmentsState
         lines: 6);
     if (text == null || !mounted) return;
     final due = await _input(
-        title: 'آخر موعد UTC YYYY-MM-DD (فارغ = بلا موعد)',
+        title: 'آخر موعد (بتوقيت UTC)',
         initial: editing?['dueOn']?.toString() ?? '',
-        lines: 1);
+        lines: 1,
+        date: true);
     if (due == null || !mounted) return;
     final attemptValue = editing?['maxAttempts'];
     final currentAttempts = attemptValue is int ? attemptValue : 2;

@@ -44,6 +44,7 @@ import '../../core/academy/curriculum_import_governance.dart';
 import 'curriculum_import_center_screen.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import 'package:flutter/services.dart';
 import '../../core/academy/academy_curriculum.dart';
 import '../../core/academy/academy_program_seed.dart';
@@ -601,99 +602,22 @@ class _CurriculumStudioScreenState extends State<CurriculumStudioScreen> {
                                       onChanged: (value) => update(() =>
                                           deliveryMode =
                                               value ?? 'self_paced')),
-                                  TextField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
+                                  AcademyDateField(
                                       controller: startCtl,
-                                      decoration: InputDecoration(
-                                          labelText:
-                                              'تاريخ البداية YYYY-MM-DD (اختياري)',
-                                          suffixIcon: IconButton(
-                                              icon: const Icon(Icons
-                                                  .calendar_today_outlined),
-                                              tooltip: 'اختيار تاريخ البداية',
-                                              onPressed: () async {
-                                                final picked =
-                                                    await showDatePicker(
-                                                        context: dialogCtx,
-                                                        initialDate:
-                                                            DateTime.tryParse(
-                                                                    startCtl
-                                                                        .text) ??
-                                                                DateTime.now(),
-                                                        firstDate:
-                                                            DateTime(1900),
-                                                        lastDate: DateTime(
-                                                            2200, 12, 31));
-                                                if (picked != null) {
-                                                  startCtl.text =
-                                                      '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
-                                                }
-                                              }))),
-                                  TextField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
+                                      label: 'تاريخ البداية (اختياري)',
+                                      firstDate: DateTime(1900),
+                                      lastDate: DateTime(2200, 12, 31)),
+                                  AcademyDateField(
                                       controller: endCtl,
-                                      decoration: InputDecoration(
-                                          labelText:
-                                              'تاريخ النهاية YYYY-MM-DD (اختياري)',
-                                          suffixIcon: IconButton(
-                                              icon: const Icon(Icons
-                                                  .calendar_today_outlined),
-                                              tooltip: 'اختيار تاريخ النهاية',
-                                              onPressed: () async {
-                                                final picked =
-                                                    await showDatePicker(
-                                                        context: dialogCtx,
-                                                        initialDate: DateTime
-                                                                .tryParse(endCtl
-                                                                    .text) ??
-                                                            DateTime.now(),
-                                                        firstDate:
-                                                            DateTime(1900),
-                                                        lastDate: DateTime(
-                                                            2200, 12, 31));
-                                                if (picked != null) {
-                                                  endCtl.text =
-                                                      '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
-                                                }
-                                              }))),
-                                  TextField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
+                                      label: 'تاريخ النهاية (اختياري)',
+                                      firstDate: DateTime(1900),
+                                      lastDate: DateTime(2200, 12, 31)),
+                                  AcademyDateField(
                                       controller: deadlineCtl,
-                                      decoration: InputDecoration(
-                                          labelText:
-                                              'آخر موعد للالتحاق YYYY-MM-DD (اختياري، حتى نهاية البرنامج)',
-                                          suffixIcon: IconButton(
-                                              icon: const Icon(Icons
-                                                  .calendar_today_outlined),
-                                              tooltip:
-                                                  'اختيار آخر موعد للالتحاق',
-                                              onPressed: () async {
-                                                final picked =
-                                                    await showDatePicker(
-                                                        context: dialogCtx,
-                                                        initialDate:
-                                                            DateTime.tryParse(
-                                                                    deadlineCtl
-                                                                        .text) ??
-                                                                DateTime.now(),
-                                                        firstDate:
-                                                            DateTime(1900),
-                                                        lastDate: DateTime(
-                                                            2200, 12, 31));
-                                                if (picked != null) {
-                                                  deadlineCtl.text =
-                                                      '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
-                                                }
-                                              }))),
+                                      label: 'آخر موعد للالتحاق (اختياري)',
+                                      helperText: 'حتى نهاية البرنامج',
+                                      firstDate: DateTime(1900),
+                                      lastDate: DateTime(2200, 12, 31)),
                                   TextField(
                                       inputFormatters: [
                                         LengthLimitingTextInputFormatter(

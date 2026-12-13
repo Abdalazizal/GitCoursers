@@ -432,9 +432,11 @@ class _HomeGoalsScreenState extends State<HomeGoalsScreen> {
                                   Text(
                                       'المتبقي ${stats['remaining']} • الأيام المتبقية ${stats['daysLeft']} • حتى ${goal['dueDate']}'),
                                   if (stats['overdue'] == true)
-                                    const Text('تجاوز الهدف موعده دون اكتمال.',
+                                    Text('تجاوز الهدف موعده دون اكتمال.',
                                         style: TextStyle(
-                                            color: Colors.deepOrange)),
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .error)),
                                   if (stats['atRisk'] == true)
                                     const Text(
                                         'تنبيه إرشادي: الوتيرة المسجلة قد لا تكفي للموعد.',

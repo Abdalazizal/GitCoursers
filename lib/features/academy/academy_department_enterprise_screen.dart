@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import 'academy_attendance_screen.dart';
 
 import '../../core/errors/academy_error_text.dart';
@@ -908,6 +909,13 @@ class _AcademyDepartmentEnterpriseScreenState
               ? null
               : (value) => setState(() => _field(name).text = value ?? ''));
     }
+    final label = fieldNames[name] ?? name;
+    if (AcademyDateField.isDateLabel(label)) {
+      return AcademyDateField(
+          controller: _field(name),
+          label: AcademyDateField.cleanLabel(label),
+          enabled: !_busy);
+    }
     return TextField(
         inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
         controller: _field(name),
@@ -1275,19 +1283,11 @@ class _AcademyDepartmentEnterpriseScreenState
                       departmentId: _dept,
                       role: widget.role))),
             )),
-            TextField(
-                inputFormatters: [
-                  LengthLimitingTextInputFormatter(TextLimits.short)
-                ],
-                controller: _from,
-                decoration: const InputDecoration(labelText: 'من YYYY-MM-DD')),
-            TextField(
-                inputFormatters: [
-                  LengthLimitingTextInputFormatter(TextLimits.short)
-                ],
+            AcademyDateField(controller: _from, label: 'من تاريخ'),
+            AcademyDateField(
                 controller: _to,
-                decoration: const InputDecoration(
-                    labelText: 'إلى YYYY-MM-DD (بحد 31 يومًا)')),
+                label: 'إلى تاريخ',
+                helperText: 'بحد أقصى 31 يومًا'),
             FilledButton(
                 onPressed: _busy ? null : _calendar,
                 child: const Text('عرض التقويم المعتمد')),

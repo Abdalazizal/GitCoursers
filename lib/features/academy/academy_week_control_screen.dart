@@ -10,6 +10,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import 'package:flutter/services.dart';
 import 'widgets/academy_program_visual_identity.dart';
 import 'academy_daily_schedule_screen.dart';
@@ -344,15 +345,10 @@ class _AcademyWeekControlState extends State<AcademyWeekControlScreen> {
                               const SizedBox(height: 8),
                               Row(children: [
                                 Expanded(
-                                    child: TextField(
-                                        inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
+                                    child: AcademyDateField(
                                         controller: start,
-                                        decoration: const InputDecoration(
-                                            labelText:
-                                                'البداية UTC: YYYY-MM-DD'))),
+                                        label: 'تاريخ البداية',
+                                        helperText: 'بتوقيت UTC')),
                                 const SizedBox(width: 8),
                                 Expanded(
                                     child: TextField(

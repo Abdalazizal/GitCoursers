@@ -2,6 +2,7 @@ import '../../app/widgets/academy_dropdown.dart';
 import 'package:flutter/services.dart';
 import '../../app/text_limits.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 
 import '../../core/academy/academy_domain_extensions.dart';
 
@@ -132,6 +133,11 @@ class _DomainValuesEditorState extends State<DomainValuesEditor> {
             }
           }),
         );
+      case 'date':
+        return AcademyDateField(
+            controller: controllers[key]!,
+            label: title,
+            decoration: const InputDecoration(border: OutlineInputBorder()));
       default:
         return TextField(
           inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
@@ -141,9 +147,7 @@ class _DomainValuesEditorState extends State<DomainValuesEditor> {
                   decimal: true, signed: true)
               : TextInputType.text,
           decoration: InputDecoration(
-              labelText: title,
-              helperText: field['type'] == 'date' ? 'YYYY-MM-DD' : null,
-              border: const OutlineInputBorder()),
+              labelText: title, border: const OutlineInputBorder()),
         );
     }
   }

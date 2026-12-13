@@ -4969,14 +4969,6 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
               'احفظ مجموعات عمل مستقلة واستعد ترتيبها وأسماءها وألوانها.'),
       Wrap(spacing: 8, runSpacing: 8, children: [
         OutlinedButton.icon(
-            onPressed: _exportShortcutData,
-            icon: const Icon(Icons.upload_file),
-            label: const Text('نسخ ملف JSON')),
-        OutlinedButton.icon(
-            onPressed: _importShortcutData,
-            icon: const Icon(Icons.download),
-            label: const Text('استيراد JSON')),
-        OutlinedButton.icon(
             onPressed: _saveShortcutBackup,
             icon: const Icon(Icons.save_alt),
             label: const Text('حفظ نسخة ملف')),
@@ -5424,68 +5416,6 @@ class _HomeModuleScreenState extends State<HomeModuleScreen> {
       }
     } catch (e) {
       if (mounted) _message('تعذر استعادة النسخة: ${describeError(e)}');
-    }
-  }
-
-  Future<void> _exportShortcutData() async {
-    final data = HomeShortcutAdvanced.backup(
-        settings: preferences, known: HomeHub.shortcutIds.toSet());
-    await Clipboard.setData(ClipboardData(text: data));
-    if (mounted) {
-      _message('تم نسخ إعدادات الاختصارات الموحدة دون سجل الاستخدام');
-    }
-  }
-
-  Future<void> _importShortcutData() async {
-    final controller = TextEditingController();
-    final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => DiscardChangesGuard(
-            controllers: [controller],
-            child: AlertDialog(
-                title: const Text('استيراد اختصارات JSON'),
-                content: SizedBox(
-                    width: 460,
-                    child: TextField(
-                        controller: controller,
-                        maxLines: 9,
-                        maxLength: 65536,
-                        decoration: const InputDecoration(
-                            hintText:
-                                'ألصق النسخة الموحدة أو النسخة القديمة'))),
-                actions: [
-                  TextButton(
-                      onPressed: () => Navigator.pop(ctx, false),
-                      child: const Text('إلغاء')),
-                  FilledButton(
-                      onPressed: () => Navigator.pop(ctx, true),
-                      child: const Text('فحص البيانات'))
-                ])));
-    final source = controller.text;
-    controller.dispose();
-    if (confirmed != true || !mounted) return;
-    try {
-      final parsed =
-          HomeShortcutAdvanced.restore(source, HomeHub.shortcutIds.toSet());
-      final ok = await showDialog<bool>(
-          context: context,
-          builder: (ctx) => AlertDialog(
-                  title: const Text('تأكيد استعادة الاختصارات'),
-                  content: const Text(
-                      'سيتم استبدال الإعدادات الموجودة في النسخة فقط. لن تُستورد بيانات الاستخدام أو موافقة التتبع.'),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(ctx, false),
-                        child: const Text('إلغاء')),
-                    FilledButton(
-                        onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text('استعادة'))
-                  ]));
-      if (ok == true && mounted) {
-        await _writeSettings({...preferences, ...parsed});
-      }
-    } catch (e) {
-      if (mounted) _message('تعذر الاستيراد: ${describeError(e)}');
     }
   }
 

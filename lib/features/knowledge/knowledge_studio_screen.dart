@@ -53,6 +53,7 @@ import '../../app/widgets/premium_stat_grid.dart';
 import '../../app/widgets/reference_design_shell.dart';
 import '../../app/widgets/reference_analytics.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_file_transfer.dart';
 import 'package:flutter/services.dart';
 import '../../core/knowledge/knowledge_studio.dart';
 import '../../core/knowledge/knowledge_tags.dart';
@@ -4396,10 +4397,13 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
   Future<void> _importFromClipboard() async {
     if (loadError != null || busy) return;
     try {
-      final clipboard = await Clipboard.getData(Clipboard.kTextPlain);
-      final source = clipboard?.text;
-      if (source == null || source.trim().isEmpty) {
-        _notify('الحافظة فارغة؛ انسخ أولاً ملف JSON صدرته الأكاديمية');
+      final source = await AcademyFileTransfer.importDialog(context,
+          title: 'استيراد الملخصات',
+          note: 'اختر ملف الملخصات الذي حفظته من التطبيق. تُعرض التعارضات '
+              'للمراجعة قبل أي تغيير.');
+      if (source == null || !mounted) return;
+      if (source.trim().isEmpty) {
+        _notify('الملف فارغ؛ لم يُستورد شيء.');
         return;
       }
       await _previewImport(source);
@@ -4559,17 +4563,19 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                 icon: const Icon(Icons.folder_open),
                 onPressed: loadError != null || busy ? null : _importFile),
             IconButton(
-                tooltip: 'استيراد JSON من الحافظة مع معاينة التعارضات',
+                tooltip: 'استيراد ملف ملخصات مع معاينة التعارضات',
                 icon: const Icon(Icons.file_upload_outlined),
                 onPressed:
                     loadError != null || busy ? null : _importFromClipboard),
             IconButton(
-                tooltip: 'نسخ نسخة JSON للملخصات',
+                tooltip: 'حفظ نسخة الملخصات في ملف',
                 icon: const Icon(Icons.file_download_outlined),
                 onPressed: loadError != null
                     ? null
-                    : () => _copy(
-                        KnowledgeStudio.exportJson(records), 'نسخة JSON')),
+                    : () async => _notify(await AcademyFileTransfer.saveText(
+                        text: KnowledgeStudio.exportJson(records),
+                        fileName: 'shca_summaries.json',
+                        title: 'حفظ نسخة الملخصات'))),
             IconButton(
                 tooltip: 'إعادة تحميل',
                 icon: const Icon(Icons.refresh),
@@ -4674,11 +4680,6 @@ class _KnowledgeStudioScreenState extends State<_KnowledgeAccountScreen> {
                                     'أنشئ ملخصاتك ونظم المصادر والقوالب والإصدارات بتصميم عربي متجاوب. البيانات محفوظة محليًا.',
                                 icon: Icons.auto_stories_rounded,
                                 actions: [
-                                  ReferenceQuickAction(
-                                      label: 'ملخص جديد',
-                                      icon: Icons.note_add_outlined,
-                                      selected: true,
-                                      onTap: busy ? null : () => _edit()),
                                   ReferenceQuickAction(
                                       label: 'القوالب',
                                       icon: Icons.layers_outlined,

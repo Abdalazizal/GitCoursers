@@ -1619,6 +1619,12 @@ class _SectionDetailsState extends State<_SectionDetails> {
                     onExplore: _explore))),
         SizedBox(height: spacing),
       ],
+      // What the learner needs now (next lesson, due work) comes before the
+      // map of systems, which is reference material.
+      if (section['id'] == HomeHub.sectionId) ...[
+        _HomePreview(store: widget.store, appearance: widget.appearance),
+        SizedBox(height: spacing),
+      ],
       // Lazily instantiate the potentially expensive topology only on demand.
       // Previously every section switch laid out its complete graph eagerly.
       if (children.isNotEmpty && viewOptions.showMap) ...[
@@ -1643,9 +1649,6 @@ class _SectionDetailsState extends State<_SectionDetails> {
               }),
         SizedBox(height: spacing),
       ],
-      if (section['id'] == HomeHub.sectionId)
-        _HomePreview(store: widget.store, appearance: widget.appearance),
-      SizedBox(height: spacing),
       Wrap(
           spacing: 8,
           runSpacing: 8,

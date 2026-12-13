@@ -782,10 +782,42 @@ class Appearance extends ChangeNotifier {
     return ((a > b ? a : b) + .05) / ((a < b ? a : b) + .05);
   }
 
+  /// Near-black or white, whichever reads better on [background]. The
+  /// switch point is where both give the same contrast (luminance about
+  /// 0.2); a fixed 0.4 left white text at about 3:1 on mid-tone colors.
   static Color contrastOn(Color background) =>
-      background.computeLuminance() > 0.40
+      contrastRatio(const Color(0xFF111827), background) >
+              contrastRatio(Colors.white, background)
           ? const Color(0xFF111827)
           : Colors.white;
+
+  /// [color], moved towards black or white only as far as needed to reach
+  /// [min] contrast on [against] (WCAG 2.x AA: 4.5 for text, 3 for large
+  /// text and controls). Colors that already pass are returned unchanged, so
+  /// a chosen identity keeps its hue in both modes.
+  static Color ensureContrast(Color color, Color against, {double min = 4.5}) {
+    if (contrastRatio(color, against) >= min) return color;
+    final target = contrastRatio(Colors.white, against) >=
+            contrastRatio(Colors.black, against)
+        ? Colors.white
+        : Colors.black;
+    for (var step = 1; step < 20; step++) {
+      final moved = Color.lerp(color, target, step / 20)!;
+      if (contrastRatio(moved, against) >= min) return moved;
+    }
+    return target;
+  }
+
+  /// A saved surface color as it should appear in [brightness]: a light
+  /// header or navigation color chosen for the light theme becomes a calm
+  /// dark tone in the dark theme (and the reverse), instead of a light bar
+  /// on a dark page.
+  static Color forMode(Color color, Brightness brightness, Color page) {
+    final luminance = color.computeLuminance();
+    if (brightness == Brightness.dark && luminance > .42) return page;
+    if (brightness == Brightness.light && luminance < .18) return page;
+    return color;
+  }
 
   Future<void> reset() async {
     // Reset to the snow identity. Existing saved user themes stay untouched.
@@ -878,17 +910,46 @@ class Appearance extends ChangeNotifier {
             : rawSurface;
     final generated =
         ColorScheme.fromSeed(seedColor: Color(seed), brightness: brightness);
+    // Primary and accent colors are also used for text (links, text buttons,
+    // selected labels), so each keeps at least 4.5:1 on the page and on cards
+    // in this mode. A dark accent chosen for the light theme becomes a
+    // lighter tone of the same hue in the dark theme, and vice versa.
+    // 5:1 rather than the 4.5 minimum leaves room for the tinted containers
+    // these colors also sit on.
+    Color readable(Color color) =>
+        ensureContrast(ensureContrast(color, surfaceColor, min: 5), bg, min: 5);
+    // A saved text color that is not readable in this mode (navy chosen for
+    // the light theme, shown on a dark page) gives way to the clearest one.
+    Color text(int? saved, Color on) =>
+        saved == null || contrastRatio(Color(saved), on) < 4.5
+            ? contrastOn(on)
+            : Color(saved);
+    final secondary =
+        readable(accent == null ? generated.secondary : Color(accent!));
+    final primary = readable(generated.primary);
     final scheme = generated.copyWith(
-      secondary: accent == null ? generated.secondary : Color(accent!),
-      onSecondary:
-          accent == null ? generated.onSecondary : contrastOn(Color(accent!)),
+      primary: primary,
+      onPrimary: contrastOn(primary),
+      secondary: secondary,
+      onSecondary: contrastOn(secondary),
       surface: surfaceColor,
-      onSurface:
-          textColor == null ? contrastOn(surfaceColor) : Color(textColor!),
+      onSurface: text(textColor, surfaceColor),
+      onSurfaceVariant:
+          ensureContrast(generated.onSurfaceVariant, surfaceColor),
+      error: readable(generated.error),
+      onError: contrastOn(readable(generated.error)),
       outline: borderColor == null ? generated.outline : Color(borderColor!),
     );
-    final foreground = textColor == null ? contrastOn(bg) : Color(textColor!);
-    final heading = headingColor == null ? foreground : Color(headingColor!);
+    final foreground = text(textColor, bg);
+    final heading = headingColor == null ? foreground : text(headingColor, bg);
+    final header =
+        headerColor == null ? bg : forMode(Color(headerColor!), brightness, bg);
+    // Selected chips and segments are tinted with the primary color; their
+    // label keeps 4.5:1 on that tint, not only on a plain card.
+    final selectedTint =
+        Color.alphaBlend(scheme.primary.withValues(alpha: .25), surfaceColor);
+    final onSelected = ensureContrast(scheme.secondary, selectedTint);
+    final headerInk = text(headerTextColor, header);
     final baseText = ThemeData(
             useMaterial3: true,
             brightness: brightness,
@@ -1086,7 +1147,7 @@ class Appearance extends ChangeNotifier {
                       : surfaceColor),
               foregroundColor: WidgetStateProperty.resolveWith((states) =>
                   states.contains(WidgetState.selected)
-                      ? scheme.secondary
+                      ? onSelected
                       : foreground))),
       // V4.32: cards, contextual actions, section navigation and primary
       // creation buttons use one palette, radius scale and focus language.
@@ -1166,20 +1227,14 @@ class Appearance extends ChangeNotifier {
       iconTheme: IconThemeData(
           color: iconColor == null ? scheme.primary : Color(iconColor!)),
       appBarTheme: AppBarTheme(
-          backgroundColor: headerColor == null ? bg : Color(headerColor!),
-          foregroundColor: headerTextColor == null
-              ? contrastOn(headerColor == null ? bg : Color(headerColor!))
-              : Color(headerTextColor!),
+          backgroundColor: header,
+          foregroundColor: headerInk,
           centerTitle: false,
           scrolledUnderElevation: 0,
           elevation: 0,
           // One title weight and size for every top bar (V6.207 phase 6).
           titleTextStyle: typography.titleLarge?.copyWith(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: headerTextColor == null
-                  ? contrastOn(headerColor == null ? bg : Color(headerColor!))
-                  : Color(headerTextColor!))),
+              fontSize: 22, fontWeight: FontWeight.w700, color: headerInk)),
       dividerColor: borderColor == null ? null : Color(borderColor!),
       cardTheme: CardThemeData(
           elevation: components.cardStyle == CardStyle.soft && glass
@@ -1242,7 +1297,12 @@ class Appearance extends ChangeNotifier {
           trackColor: WidgetStateProperty.resolveWith((states) =>
               states.contains(WidgetState.selected)
                   ? scheme.primary
-                  : scheme.surfaceContainerHighest)),
+                  : scheme.surfaceContainerHighest),
+          // An off switch keeps a visible outline (non-text contrast, 3:1).
+          trackOutlineColor: WidgetStateProperty.resolveWith((states) =>
+              states.contains(WidgetState.selected)
+                  ? Colors.transparent
+                  : ensureContrast(scheme.outline, surfaceColor, min: 3))),
       checkboxTheme: CheckboxThemeData(
           fillColor: WidgetStateProperty.resolveWith((states) =>
               states.contains(WidgetState.selected) ? scheme.primary : null),
@@ -1251,7 +1311,13 @@ class Appearance extends ChangeNotifier {
       chipTheme: ChipThemeData(
           backgroundColor: scheme.primary.withValues(alpha: dark ? .11 : .055),
           selectedColor: scheme.primary.withValues(alpha: .25),
-          checkmarkColor: scheme.primary,
+          checkmarkColor: onSelected,
+          labelStyle: WidgetStateTextStyle.resolveWith((states) => TextStyle(
+              color: states.contains(WidgetState.disabled)
+                  ? scheme.onSurface.withValues(alpha: .38)
+                  : states.contains(WidgetState.selected)
+                      ? onSelected
+                      : scheme.onSurface)),
           side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .7)),
           shape: components.buttonShape == ButtonShape.rounded
               ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))

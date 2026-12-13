@@ -47,7 +47,7 @@ bool _pressable(Widget w) =>
 
 /// A file picker that behaves as if the user closed it without choosing:
 /// screens must handle that path, and native pickers do not exist in tests.
-class _CancelledPicker extends FilePicker {
+class CancelledPicker extends FilePicker {
   @override
   Future<FilePickerResult?> pickFiles(
           {String? dialogTitle,
@@ -85,7 +85,7 @@ class _CancelledPicker extends FilePicker {
 
 void main() {
   WidgetHive.register();
-  FilePicker.platform = _CancelledPicker();
+  FilePicker.platform = CancelledPicker();
   testWidgets('every visible button of every screen can be pressed',
       (tester) async {
     final dir = WidgetHive.tempDir('screen_interaction_');

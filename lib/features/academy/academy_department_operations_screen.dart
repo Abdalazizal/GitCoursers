@@ -6,6 +6,7 @@ import '../../app/widgets/academy_dropdown.dart';
 import '../../app/text_limits.dart';
 import 'widgets/academy_snow_scope.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/academy/academy_curriculum.dart';
@@ -188,14 +189,18 @@ class _AcademyDepartmentOperationsScreenState
     String? error;
     Widget input(String key, String label,
             {bool numeric = false, int lines = 1}) =>
-        TextField(
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(TextLimits.short)
-            ],
-            controller: ctrl(key),
-            keyboardType: numeric ? TextInputType.number : null,
-            maxLines: lines,
-            decoration: InputDecoration(labelText: label));
+        AcademyDateField.isDateLabel(label)
+            ? AcademyDateField(
+                controller: ctrl(key),
+                label: AcademyDateField.cleanLabel(label))
+            : TextField(
+                inputFormatters: [
+                    LengthLimitingTextInputFormatter(TextLimits.short)
+                  ],
+                controller: ctrl(key),
+                keyboardType: numeric ? TextInputType.number : null,
+                maxLines: lines,
+                decoration: InputDecoration(labelText: label));
     Widget choose(String label, String current, List<String> values,
             void Function(String) onChange,
             {Map<String, String> names = const {}}) =>

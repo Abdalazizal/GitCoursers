@@ -7,6 +7,7 @@ import '../../core/security/session_bound_callable.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 
 import '../../app/widgets/horizon_surfaces.dart';
 import '../../core/academy/academy_practice_quiz_cloud.dart';
@@ -629,7 +630,7 @@ class _QuizEditorDialogState extends State<_QuizEditorDialog> {
         !AcademyPracticeQuizCloud.validQuestions(rows)) {
       setState(() =>
           error = 'الاسم 3 أحرف على الأقل، كل سؤال 6 أحرف، 2-4 خيارات مختلفة، '
-              'وتاريخ صحيح YYYY-MM-DD أو فارغ.');
+              'وتاريخ صحيح من التقويم أو بدون موعد.');
       return;
     }
     Navigator.pop(context, {
@@ -663,12 +664,12 @@ class _QuizEditorDialogState extends State<_QuizEditorDialog> {
                       decoration: const InputDecoration(
                           labelText: 'وصف اختياري',
                           border: OutlineInputBorder())),
-                  TextField(
+                  AcademyDateField(
                       controller: dueOn,
-                      maxLength: 10,
-                      decoration: const InputDecoration(
-                          labelText: 'آخر موعد UTC (YYYY-MM-DD) أو فارغ',
-                          border: OutlineInputBorder())),
+                      label: 'آخر موعد (اختياري)',
+                      helperText: 'يُحفظ بتوقيت UTC',
+                      decoration:
+                          const InputDecoration(border: OutlineInputBorder())),
                   AcademyDropdownFormField<int>(
                       isExpanded: true,
                       initialValue: maxAttempts,

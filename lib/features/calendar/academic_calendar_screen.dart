@@ -1297,8 +1297,7 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                   onToday: () => setState(() {
                                         anchor = DateTime.now();
                                         tab = 0;
-                                      }),
-                                  onNew: () => _edit()),
+                                      })),
                               const SizedBox(height: 10),
                               _calendarRefreshStatus(scheme),
                               const SizedBox(height: 12),
@@ -1409,26 +1408,16 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                                                     setState(() => tab = i)),
                                         ])),
                               const SizedBox(height: 10),
+                              // Refresh lives in the top bar, «موعد جديد» in
+                              // the floating button and «اليوم» in the header:
+                              // each action appears once.
                               AcademyActionToolbar(children: [
-                                OutlinedButton.icon(
-                                    onPressed: _reload,
-                                    icon: const Icon(Icons.refresh_rounded),
-                                    label: const Text('تحديث')),
-                                FilledButton.tonalIcon(
-                                    onPressed: busy ? null : () => _edit(),
-                                    icon: const Icon(Icons.add_rounded),
-                                    label: const Text('موعد جديد')),
                                 OutlinedButton.icon(
                                     onPressed: busy
                                         ? null
                                         : () => _edit(null, false, 'study'),
                                     icon: const Icon(Icons.menu_book_outlined),
                                     label: const Text('جلسة دراسة')),
-                                OutlinedButton.icon(
-                                    onPressed: () =>
-                                        setState(() => anchor = DateTime.now()),
-                                    icon: const Icon(Icons.today_outlined),
-                                    label: const Text('تاريخ اليوم')),
                                 OutlinedButton.icon(
                                     onPressed:
                                         _displayBusy ? null : _toggleMiniMap,

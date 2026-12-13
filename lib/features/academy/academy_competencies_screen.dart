@@ -919,8 +919,8 @@ class _CompetenciesState extends State<AcademyCompetenciesScreen> {
                     child: Padding(
                         padding: const EdgeInsets.all(12),
                         child: Text(_error!,
-                            style: const TextStyle(
-                                color: AcademyProgramVisualIdentity.red)))),
+                            style: TextStyle(
+                                color: Theme.of(context).colorScheme.error)))),
               const SizedBox(height: 8),
               if (_busy) const LinearProgressIndicator(minHeight: 3),
               for (final row in _items.where((r) {
@@ -1186,8 +1186,8 @@ class _CompetencyEditorState extends State<_CompetencyEditor> {
               Padding(
                   padding: const EdgeInsets.all(8),
                   child: Text(_error!,
-                      style: const TextStyle(
-                          color: AcademyProgramVisualIdentity.red))),
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.error))),
             const SizedBox(height: 14),
             FilledButton.icon(
                 onPressed: _busy ? null : _save,

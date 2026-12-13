@@ -8,6 +8,7 @@ import '../../core/security/session_bound_callable.dart';
 import 'academy_attendance_insights_screen.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 
 import '../../core/errors/academy_error_text.dart';
 
@@ -310,13 +311,7 @@ class _AcademyAttendanceScreenState extends State<AcademyAttendanceScreen> {
                 controller: _session,
                 decoration: const InputDecoration(
                     labelText: 'معرّف الحصة الأسبوعية المعتمدة')),
-            TextField(
-                inputFormatters: [
-                  LengthLimitingTextInputFormatter(TextLimits.short)
-                ],
-                controller: _date,
-                decoration: const InputDecoration(
-                    labelText: 'تاريخ التنفيذ الفعلي YYYY-MM-DD')),
+            AcademyDateField(controller: _date, label: 'تاريخ التنفيذ الفعلي'),
             const SizedBox(height: 8),
             OutlinedButton.icon(
                 onPressed: _busy ? null : _prepare,

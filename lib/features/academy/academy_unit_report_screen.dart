@@ -10,6 +10,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 import 'package:flutter/services.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
@@ -499,22 +500,14 @@ class _AcademyUnitReportState extends State<AcademyUnitReportScreen> {
                               });
                             }
                           }),
-                TextField(
-                    inputFormatters: [
-                      LengthLimitingTextInputFormatter(TextLimits.short)
-                    ],
+                AcademyDateField(
                     controller: _from,
-                    enabled: !_busy && !_exporting,
-                    decoration: const InputDecoration(
-                        labelText: 'من تاريخ YYYY-MM-DD (اختياري)')),
-                TextField(
-                    inputFormatters: [
-                      LengthLimitingTextInputFormatter(TextLimits.short)
-                    ],
+                    label: 'من تاريخ (اختياري)',
+                    enabled: !_busy && !_exporting),
+                AcademyDateField(
                     controller: _to,
-                    enabled: !_busy && !_exporting,
-                    decoration: const InputDecoration(
-                        labelText: 'إلى تاريخ YYYY-MM-DD (اختياري)')),
+                    label: 'إلى تاريخ (اختياري)',
+                    enabled: !_busy && !_exporting),
               ],
               const SizedBox(height: 12),
               HorizonFlow(spacing: 8, runSpacing: 8, children: [

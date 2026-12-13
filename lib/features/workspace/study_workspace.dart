@@ -57,6 +57,8 @@ import '../../core/content/media_transcript.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../core/content/book_file_importer.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_file_transfer.dart';
+import '../../app/widgets/academy_date_field.dart';
 import '../../core/storage/local_store.dart';
 import '../../core/storage/backup_codec.dart';
 import '../../core/content/lesson_builder.dart';
@@ -510,16 +512,21 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
                       for (var i = 0; i < c.fields.length; i++)
                         Padding(
                             padding: const EdgeInsets.only(bottom: 12),
-                            child: TextField(
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                      TextLimits.short)
-                                ],
-                                controller: controllers[i],
-                                maxLines: i == 1 || i == 2 ? 4 : 1,
-                                decoration: InputDecoration(
-                                    labelText: c.fields[i],
-                                    border: const OutlineInputBorder())))
+                            child: AcademyDateField.isDateLabel(c.fields[i])
+                                ? AcademyDateField(
+                                    controller: controllers[i],
+                                    label: AcademyDateField.cleanLabel(
+                                        c.fields[i]))
+                                : TextField(
+                                    inputFormatters: [
+                                        LengthLimitingTextInputFormatter(
+                                            TextLimits.short)
+                                      ],
+                                    controller: controllers[i],
+                                    maxLines: i == 1 || i == 2 ? 4 : 1,
+                                    decoration: InputDecoration(
+                                        labelText: c.fields[i],
+                                        border: const OutlineInputBorder())))
                     ]))),
                 actions: [
                   TextButton(
@@ -538,7 +545,7 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
               c.key == 'stage3_study_schedule') &&
           controllers[3].text.trim().isNotEmpty &&
           !_validDate(controllers[3].text.trim())) {
-        _notify('اكتب الموعد بصيغة YYYY-MM-DD');
+        _notify('اختر موعدًا صحيحًا من التقويم');
         for (final controller in controllers) {
           controller.dispose();
         }
@@ -894,22 +901,11 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
         _notify('لم يُحفظ الملف المشفر؛ لم تُعرض نسخة نصية بديلة.');
         return;
       }
-      horizonShowDialog<void>(
-          context: context,
-          builder: (ctx) =>
-              AlertDialog(
-                  title:
-                      const Text('نسخة احتياطية محلية JSON — انسخ النص واحفظه'),
-                  content: SizedBox(
-                      width: 600,
-                      height: 320,
-                      child: SingleChildScrollView(
-                          child: SelectableText(payload))),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(ctx),
-                        child: const Text('إغلاق'))
-                  ]));
+      // No save dialog on this device: hand the same file content over via
+      // the clipboard instead of showing raw data on screen.
+      await Clipboard.setData(ClipboardData(text: payload));
+      _notify('لا تتوفر نافذة حفظ على هذا الجهاز؛ نُسخت النسخة الاحتياطية '
+          'إلى الحافظة. الصقها في ملف بامتداد .json واحتفظ به.');
     } catch (_) {
       if (mounted && widget.store.activeAccount == account) {
         _notify('تعذر إنشاء نسخة كاملة؛ لم تُصدر بيانات ناقصة.');
@@ -919,60 +915,12 @@ class _StudyWorkspaceState extends State<StudyWorkspace> {
 
   Future<void> _restore() async {
     final account = widget.store.activeAccount;
-    final controller = TextEditingController();
-    var payload = await horizonShowDialog<String>(
-        context: context,
-        builder: (ctx) => DiscardChangesGuard(
-            controllers: [controller],
-            child: AlertDialog(
-                title: const Text('استيراد نسخة احتياطية'),
-                content: SizedBox(
-                    width: 600,
-                    child: TextField(
-                        inputFormatters: [
-                          LengthLimitingTextInputFormatter(TextLimits.bulk)
-                        ],
-                        controller: controller,
-                        maxLines: 10,
-                        decoration: const InputDecoration(
-                            labelText: 'ألصق بيانات JSON',
-                            border: OutlineInputBorder()))),
-                actions: [
-                  TextButton(
-                      onPressed: () => Navigator.pop(ctx),
-                      child: const Text('إلغاء')),
-                  TextButton(
-                      onPressed: () async {
-                        try {
-                          final picked = await FilePicker.platform.pickFiles(
-                              type: FileType.custom,
-                              allowedExtensions: ['json', 'shcaenc'],
-                              withData: true);
-                          if (picked == null || picked.files.isEmpty) return;
-                          final file = picked.files.single;
-                          if (file.size > WorkspaceBackupCipher.maxFileBytes ||
-                              file.bytes == null) {
-                            throw const FormatException(
-                                'ملف كبير أو غير قابل للقراءة');
-                          }
-                          final content =
-                              utf8.decode(file.bytes!, allowMalformed: false);
-                          if (ctx.mounted) Navigator.pop(ctx, content);
-                        } catch (_) {
-                          if (ctx.mounted) {
-                            ScaffoldMessenger.of(ctx).showSnackBar(
-                                const SnackBar(
-                                    content: Text(
-                                        'تعذر قراءة ملف النسخة الاحتياطية')));
-                          }
-                        }
-                      },
-                      child: const Text('اختيار JSON أو نسخة مشفرة')),
-                  FilledButton(
-                      onPressed: () => Navigator.pop(ctx, controller.text),
-                      child: const Text('استيراد النص'))
-                ])));
-    controller.dispose();
+    var payload = await AcademyFileTransfer.importDialog(context,
+        title: 'استعادة نسخة احتياطية',
+        note: 'اختر ملف النسخة الذي حفظته (.json أو المشفر .shcaenc). '
+            'تُعرض المعاينة قبل استبدال أي بيانات.',
+        extensions: const ['json', 'shcaenc'],
+        maxBytes: WorkspaceBackupCipher.maxFileBytes);
     if (payload == null || !mounted || widget.store.activeAccount != account) {
       return;
     }

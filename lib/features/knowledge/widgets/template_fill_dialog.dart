@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../../app/text_limits.dart';
 import 'knowledge_editor_design.dart';
 import 'package:flutter/material.dart';
+import '../../../app/widgets/academy_date_field.dart';
 import '../../../core/knowledge/knowledge_templates.dart';
 import '../../../core/catalog/section_records.dart';
 import 'knowledge_account_fence.dart';
@@ -35,9 +36,28 @@ class _FillState extends State<TemplateFillDialog> {
   bool missingOnly = false, errorsOnly = false;
   Set<String> missingAtFilter = {};
   late final ruleMap = {for (final r in widget.rules) r.name: r};
+  final _dates = <String, TextEditingController>{};
+
+  @override
+  void dispose() {
+    for (final c in _dates.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
   Widget field(String name, Map<String, String> errors, Set<String> required) {
     final rule = ruleMap[name],
         label = required.contains(name) ? '$name *' : name;
+    if (rule?.kind == 'date') {
+      return AcademyDateField(
+          key: ValueKey(name),
+          controller: _dates.putIfAbsent(
+              name, () => TextEditingController(text: values[name] ?? '')),
+          label: label,
+          decoration: InputDecoration(errorText: errors[name]),
+          onChanged: (v) => setState(() => values[name] = v));
+    }
     if (rule?.kind == 'choice') {
       return AcademyDropdownFormField<String>(
           key: ValueKey(name),
@@ -61,10 +81,7 @@ class _FillState extends State<TemplateFillDialog> {
         keyboardType: rule?.kind == 'integer'
             ? const TextInputType.numberWithOptions(signed: true)
             : TextInputType.text,
-        decoration: InputDecoration(
-            labelText: label,
-            errorText: errors[name],
-            hintText: rule?.kind == 'date' ? 'YYYY-MM-DD' : null),
+        decoration: InputDecoration(labelText: label, errorText: errors[name]),
         onChanged: (v) => setState(() => values[name] = v));
   }
 

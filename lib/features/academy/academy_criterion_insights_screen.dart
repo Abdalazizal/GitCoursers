@@ -480,7 +480,8 @@ class _CriterionInsightsState extends State<AcademyCriterionInsightsScreen> {
                 Theme.of(context).extension<InstitutionVisualTheme>()?.mode ==
                         'snow'
                     ? Theme.of(context).scaffoldBackgroundColor
-                    : AcademyProgramVisualIdentity.mist,
+                    : AcademyProgramVisualIdentity.token(
+                        context, AcademyProgramVisualIdentity.mist),
             appBar: AcademyAppBar(
                 title: Text(
                     _titled('المعايير والفجوات', widget.competency['title']))),

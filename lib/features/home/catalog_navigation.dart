@@ -64,17 +64,25 @@ class _CatalogNavigationState extends State<CatalogNavigation> {
     } catch (_) {/* The catalog and content remain intact. */}
   }
 
+  // A navigation color saved for the light theme becomes the matching dark
+  // surface in the dark theme; its text keeps at least 4.5:1.
   Color _navSurface(ThemeData theme) => _variant == 'minimal'
       ? theme.colorScheme.surfaceContainerLowest
       : widget.appearance.navigationColor == null
           ? theme.colorScheme.surface
-          : Color(widget.appearance.navigationColor!);
+          : Appearance.forMode(Color(widget.appearance.navigationColor!),
+              theme.brightness, theme.colorScheme.surface);
 
   Color _navInk(ThemeData theme) => _variant == 'minimal'
       ? theme.colorScheme.onSurface
       : widget.appearance.navigationTextColor == null
           ? Appearance.contrastOn(_navSurface(theme))
-          : Color(widget.appearance.navigationTextColor!);
+          : Appearance.contrastRatio(
+                      Color(widget.appearance.navigationTextColor!),
+                      _navSurface(theme)) <
+                  4.5
+              ? Appearance.contrastOn(_navSurface(theme))
+              : Color(widget.appearance.navigationTextColor!);
 
   final Set<String> expanded = {};
   Set<String> favorites = {};

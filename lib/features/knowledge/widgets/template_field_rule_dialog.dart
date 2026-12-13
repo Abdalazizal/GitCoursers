@@ -111,7 +111,8 @@ class _RuleState extends State<TemplateFieldRuleDialog> {
                           decoration: const InputDecoration(
                               labelText:
                                   'خيار واحد في كل سطر (حتى 20 خيارًا)')),
-                    if (kind == 'date') const Text('تنسيق التاريخ YYYY-MM-DD.'),
+                    if (kind == 'date')
+                      const Text('يختار من يعبّئ القالب التاريخ من التقويم.'),
                     if (kind == 'integer')
                       const Text('عدد صحيح حتى 15 رقمًا دون أرقام عشرية.'),
                     const Divider(),

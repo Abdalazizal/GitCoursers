@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_date_field.dart';
 
 import '../../core/errors/academy_error_text.dart';
 
@@ -198,27 +199,17 @@ class _InsightsState extends State<AcademyAttendanceInsightsScreen> {
                             const SizedBox(height: 12),
                             Wrap(spacing: 12, runSpacing: 8, children: [
                               SizedBox(
-                                  width: 150,
-                                  child: TextField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
+                                  width: 220,
+                                  child: AcademyDateField(
                                       controller: _from,
-                                      onChanged: _invalidateFilters,
-                                      decoration: const InputDecoration(
-                                          labelText: 'من YYYY-MM-DD'))),
+                                      label: 'من تاريخ',
+                                      onChanged: _invalidateFilters)),
                               SizedBox(
-                                  width: 150,
-                                  child: TextField(
-                                      inputFormatters: [
-                                        LengthLimitingTextInputFormatter(
-                                            TextLimits.short)
-                                      ],
+                                  width: 220,
+                                  child: AcademyDateField(
                                       controller: _to,
-                                      onChanged: _invalidateFilters,
-                                      decoration: const InputDecoration(
-                                          labelText: 'إلى YYYY-MM-DD'))),
+                                      label: 'إلى تاريخ',
+                                      onChanged: _invalidateFilters)),
                               SizedBox(
                                   width: 165,
                                   child: TextField(

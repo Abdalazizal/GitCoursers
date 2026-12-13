@@ -12,6 +12,7 @@ import 'local_files_screen.dart';
 import '../../app/widgets/horizon_motion_list.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_file_transfer.dart';
 import 'package:flutter/services.dart';
 import '../../core/library/library_catalog.dart';
 import '../../core/storage/local_store.dart';
@@ -163,6 +164,15 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
     } finally {
       if (mounted) setState(() => busy = false);
     }
+  }
+
+  Future<void> _saveBackup() async {
+    final message = await AcademyFileTransfer.saveText(
+        text: LibraryCatalog.exportJson(items, annotations),
+        fileName:
+            'shca_library_${DateTime.now().toIso8601String().substring(0, 10)}.json',
+        title: 'حفظ نسخة المكتبة');
+    _toast(message);
   }
 
   Future<void> _copy(String data, String label) async {
@@ -655,38 +665,10 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
 
   Future<void> _import() async {
     if (busy || error != null) return;
-    final controller = TextEditingController();
-    String? source;
-    try {
-      source = await horizonShowDialog<String>(
-          context: context,
-          builder: (ctx) => DiscardChangesGuard(
-              controllers: [controller],
-              child: AlertDialog(
-                  title: const Text('استيراد مكتبة JSON — استبدال بعد معاينة'),
-                  content: SizedBox(
-                      width: 660,
-                      child: TextField(
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(TextLimits.bulk)
-                          ],
-                          controller: controller,
-                          maxLines: 9,
-                          decoration: const InputDecoration(
-                              labelText: 'الصق JSON تم تصديره من المكتبة',
-                              helperText:
-                                  'لا تنفذ الاستعادة قبل التأكد من النسخة؛ تحتفظ بنسخة أخرى أولاً'))),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(ctx),
-                        child: const Text('إلغاء')),
-                    FilledButton(
-                        onPressed: () => Navigator.pop(ctx, controller.text),
-                        child: const Text('فحص المحتوى'))
-                  ])));
-    } finally {
-      controller.dispose();
-    }
+    final source = await AcademyFileTransfer.importDialog(context,
+        title: 'استيراد نسخة المكتبة',
+        note: 'اختر ملف المكتبة الذي حفظته من هذا التطبيق. تُعرض المعاينة '
+            'وتأكيد الاستبدال قبل أي تغيير؛ احتفظ بنسخة أخرى أولًا.');
     if (source == null) return;
     try {
       final decoded = LibraryCatalog.decodeJson(source);
@@ -923,11 +905,8 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => LocalFilesScreen(store: widget.store)))),
             IconButton(
-                tooltip: 'نسخ نسخة المكتبة JSON',
-                onPressed: busy || error != null
-                    ? null
-                    : () => _copy(LibraryCatalog.exportJson(items, annotations),
-                        'نسخة المكتبة JSON'),
+                tooltip: 'حفظ نسخة المكتبة في ملف',
+                onPressed: busy || error != null ? null : _saveBackup,
                 icon: const Icon(Icons.file_download_outlined)),
             IconButton(
                 tooltip: 'استيراد نسخة المكتبة',
@@ -1118,10 +1097,7 @@ class _LibraryStudioScreenState extends State<LibraryStudioScreen> {
                                       'هذا لا يقيس الحجم الفعلي لقاعدة Hive أو أي وسائط خارجية.'),
                                   const SizedBox(height: 7),
                                   FilledButton.tonalIcon(
-                                      onPressed: () => _copy(
-                                          LibraryCatalog.exportJson(
-                                              items, annotations),
-                                          'النسخة الاحتياطية'),
+                                      onPressed: _saveBackup,
                                       icon: const Icon(Icons.save_alt),
                                       label: const Text(
                                           'نسخ بيانات المكتبة كاملة')),

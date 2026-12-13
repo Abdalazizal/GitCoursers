@@ -1,5 +1,6 @@
 import '../../../app/widgets/horizon_flow.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
+import '../../../app/appearance.dart';
 import '../../../app/horizon_theme_extension.dart';
 import 'package:flutter/material.dart';
 import '../../../app/widgets/horizon_surfaces.dart';
@@ -11,16 +12,19 @@ class CalendarProHero extends StatelessWidget {
       {super.key,
       required this.scheduled,
       required this.completed,
-      required this.onToday,
-      required this.onNew});
+      required this.onToday});
   final int scheduled, completed;
-  final VoidCallback onToday, onNew;
+  final VoidCallback onToday;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final main = theme.colorScheme.primary;
     final ext = HorizonThemeExtension.of(context);
+    // White text sits on this gradient in both modes, so every stop keeps at
+    // least 6:1 against white (4.5:1 is the minimum; the rest leaves room for
+    // the translucent count pills and the mountain art).
+    Color stop(Color c) => Appearance.ensureContrast(c, Colors.white, min: 6);
     return Container(
         padding: const EdgeInsets.all(22),
         decoration: BoxDecoration(
@@ -29,9 +33,10 @@ class CalendarProHero extends StatelessWidget {
                 begin: Alignment.topRight,
                 end: Alignment.bottomLeft,
                 colors: [
-                  Color.lerp(const Color(0xFF07172B), ext.heroStart, .79)!,
-                  Color.lerp(const Color(0xFF07172B), main, .65)!,
-                  Color.lerp(const Color(0xFF07172B), ext.heroEnd, .78)!,
+                  stop(
+                      Color.lerp(const Color(0xFF07172B), ext.heroStart, .79)!),
+                  stop(Color.lerp(const Color(0xFF07172B), main, .65)!),
+                  stop(Color.lerp(const Color(0xFF07172B), ext.heroEnd, .78)!),
                 ]),
             border: Border.all(
                 color: theme.colorScheme.secondary.withValues(alpha: .65)),
@@ -66,13 +71,9 @@ class CalendarProHero extends StatelessWidget {
                 _countPill('منجزة: $completed', Icons.check_circle_outline),
               ]),
             ]);
+            // «موعد جديد» is the screen's floating button only: one primary
+            // action per screen.
             final actions = HorizonFlow(spacing: 8, runSpacing: 8, children: [
-              FilledButton.icon(
-                  onPressed: onNew,
-                  icon: const Icon(Icons.add),
-                  label: const Text('موعد جديد'),
-                  style: FilledButton.styleFrom(
-                      backgroundColor: Colors.white, foregroundColor: main)),
               OutlinedButton.icon(
                   onPressed: onToday,
                   icon: const Icon(Icons.today_outlined),
@@ -97,7 +98,9 @@ class CalendarProHero extends StatelessWidget {
   Widget _countPill(String text, IconData icon) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: .14),
+          // A dark veil keeps the white count readable over the lighter
+          // parts of the mountain art.
+          color: Colors.black.withValues(alpha: .30),
           borderRadius: BorderRadius.circular(22)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(icon, color: Colors.white, size: 17),

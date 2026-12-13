@@ -13,6 +13,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../app/widgets/academy_file_transfer.dart';
+import '../../app/widgets/academy_date_field.dart';
 import 'package:flutter/services.dart';
 import '../../core/security/academy_firebase.dart';
 import 'widgets/academy_program_visual_identity.dart';
@@ -639,14 +641,9 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                             maxLines: 3,
                             decoration: const InputDecoration(
                                 labelText: 'سبب الإعفاء (12 حرفًا على الأقل)')),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.short)
-                            ],
+                        AcademyDateField(
                             controller: expires,
-                            decoration: const InputDecoration(
-                                labelText:
-                                    'تاريخ انتهاء الإعفاء YYYY-MM-DD (اختياري)')),
+                            label: 'تاريخ انتهاء الإعفاء (اختياري)'),
                       ])),
                   actions: [
                     TextButton(
@@ -839,41 +836,13 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
 
   Future<void> _importJson() async {
     if (_busy) return;
-    final clipboard = await Clipboard.getData('text/plain');
-    final controller = TextEditingController(text: clipboard?.text ?? '');
     try {
-      if (!mounted) return;
-      final raw = await showSettledDialog<String>(
-          context: context,
-          builder: (ctx) => DiscardChangesGuard(
-              controllers: [controller],
-              child: AlertDialog(
-                  title: const Text('استيراد السياسات بصيغة JSON'),
-                  content: SizedBox(
-                      width: 650,
-                      child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        const Text(
-                            'يُقسم الاستيراد إلى دفعات ذرية (حتى 8 سياسات للدفعة). '
-                            'قد تنجح دفعة وتُرفض أخرى؛ سيُعرض العدد بوضوح. تُنشأ مسودات فقط.'),
-                        const SizedBox(height: 12),
-                        TextField(
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(TextLimits.bulk)
-                            ],
-                            controller: controller,
-                            maxLines: 12,
-                            decoration: const InputDecoration(
-                                labelText: 'محتوى JSON',
-                                border: OutlineInputBorder())),
-                      ])),
-                  actions: [
-                    TextButton(
-                        onPressed: () => Navigator.pop(ctx),
-                        child: const Text('إلغاء')),
-                    FilledButton(
-                        onPressed: () => Navigator.pop(ctx, controller.text),
-                        child: const Text('فحص الملف على الخادم'))
-                  ])));
+      final raw = await AcademyFileTransfer.importDialog(context,
+          title: 'استيراد سياسات المتطلبات',
+          note: 'اختر ملف السياسات المُصدَّر لهذه الدورة. يُقسم الاستيراد إلى '
+              'دفعات (حتى 8 سياسات للدفعة)، وقد تنجح دفعة وتُرفض أخرى مع عرض '
+              'العدد بوضوح. تُنشأ مسودات فقط.',
+          maxBytes: 480000);
       if (raw == null) return;
       if (raw.length > 120000) {
         throw StateError('ملف ضخم؛ الحد الأقصى 120 ألف حرف');
@@ -983,7 +952,6 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
         setState(() => _error = 'رفض الاستيراد: ${describeError(e)}');
       }
     } finally {
-      controller.dispose();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -1143,14 +1111,19 @@ class _AcademyPrerequisitesState extends State<AcademyPrerequisitesScreen> {
                             Padding(
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 5),
-                                child: TextField(
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(
-                                          TextLimits.short)
-                                    ],
-                                    controller: pair.$1,
-                                    decoration:
-                                        InputDecoration(labelText: pair.$2))),
+                                child: AcademyDateField.isDateLabel(pair.$2)
+                                    ? AcademyDateField(
+                                        controller: pair.$1,
+                                        label: AcademyDateField.cleanLabel(
+                                            pair.$2))
+                                    : TextField(
+                                        inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                                TextLimits.short)
+                                          ],
+                                        controller: pair.$1,
+                                        decoration: InputDecoration(
+                                            labelText: pair.$2))),
                           if (problem.isNotEmpty)
                             Text(problem,
                                 style: TextStyle(
@@ -2105,12 +2078,19 @@ class _PrerequisiteEditorState extends State<_PrerequisiteEditor> {
   String _id(Map<String, dynamic> row) =>
       '${row['id'] ?? row['lessonId'] ?? row['recordId']}';
   Widget _field(TextEditingController ctrl, String label, {int maxLines = 1}) =>
-      TextField(
-          inputFormatters: [LengthLimitingTextInputFormatter(TextLimits.short)],
-          controller: ctrl,
-          maxLines: maxLines,
-          decoration: InputDecoration(
-              labelText: label, border: const OutlineInputBorder()));
+      AcademyDateField.isDateLabel(label)
+          ? AcademyDateField(
+              controller: ctrl,
+              label: AcademyDateField.cleanLabel(label),
+              decoration: const InputDecoration(border: OutlineInputBorder()))
+          : TextField(
+              inputFormatters: [
+                  LengthLimitingTextInputFormatter(TextLimits.short)
+                ],
+              controller: ctrl,
+              maxLines: maxLines,
+              decoration: InputDecoration(
+                  labelText: label, border: const OutlineInputBorder()));
   Widget _selector(String value, Map<String, String> choices,
           ValueChanged<String?> onChanged) =>
       AcademyDropdownFormField<String>(
