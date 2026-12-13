@@ -1,0 +1,2424 @@
+{
+ "dark": {
+  "AppearanceScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "اضغط على التصميم لتطبيقه فورًا على الثيم والقائمة والترويسة. التصميم المختار محفوظ بعد إعادة التشغيل.",
+     "needed": 4.5,
+     "found": 1.84
+    }
+   ]
+  },
+  "PerformanceDiagnosticsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyAttendanceInsightsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyAttendanceScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCalendarConnectScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCloudGovernanceScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCohortCompletionReportScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "سجلات الاعتماد",
+     "needed": 4.5,
+     "found": 2.59
+    }
+   ]
+  },
+  "AcademyCompetenciesScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "المهارات",
+     "needed": 4.5,
+     "found": 4.23
+    },
+    {
+     "text": "الكفاءات",
+     "needed": 4.5,
+     "found": 2.8
+    },
+    {
+     "text": "المراجعات",
+     "needed": 4.5,
+     "found": 4.23
+    }
+   ]
+  },
+  "AcademyCompetencyAssessmentScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCompetencyCohortRateScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCompetencyEvidenceScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCompetencyHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCompletionCertificateScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCompletionReviewQueueScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "بانتظار اعتماد الإدارة",
+     "needed": 4.5,
+     "found": 2.59
+    }
+   ]
+  },
+  "AcademyCourseDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCourseProgressScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCriterionInsightsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCrossCourseRecommendationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyDailyScheduleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyDepartmentEnterpriseScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyDepartmentOperationsScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تعذرت قراءة سجلات تشغيل القسم بأمان: القسم المطلوب غير موجود",
+     "needed": 4.5,
+     "found": 1.56
+    },
+    {
+     "text": "سجل إصدارات التشغيل: 0 (حتى 25 نسخة إجمالية لجميع الأقسام)",
+     "needed": 4.5,
+     "found": 1.9
+    },
+    {
+     "text": "الكادر والمسؤوليات",
+     "needed": 4.5,
+     "found": 4.23
+    }
+   ]
+  },
+  "AcademyDepartmentsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyImportedCorrectionsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningActivityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningCompletionScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningDeliverySettingsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningHallAssetsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningHallJournalScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningInboxScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLessonAssetsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLessonDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLessonStudioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLessonEditorScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyOfficialResultsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyParticipationWalletScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyPracticeQuizzesScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "لا توجد اختبارات قصيرة متاحة الآن",
+     "needed": 4.5,
+     "found": 1.78
+    }
+   ]
+  },
+  "AcademyPrerequisitesScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "السياسات",
+     "needed": 4.5,
+     "found": 4.25
+    },
+    {
+     "text": "السجل والتصدير",
+     "needed": 4.5,
+     "found": 4.23
+    },
+    {
+     "text": "بانتظار الاعتماد",
+     "needed": 4.5,
+     "found": 4.23
+    },
+    {
+     "text": "منشور",
+     "needed": 4.5,
+     "found": 1.51
+    }
+   ]
+  },
+  "AcademyProgramAdmissionsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyProgramWeekScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyRecognitionScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyRecommendationArchiveScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyRecommendationAutomationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyRecommendationWalkScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademySavedRecommendationsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyTrainingAssignmentsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyUnitAvailabilityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyUnitCohortRateScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyUnitLessonTransfersScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyUnitProofScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyUnitReportScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "هذه الوظيفة تتطلب حسابًا متصلًا بخدمة الحسابات. سجّل الدخول ثم أعد المحاولة.",
+     "needed": 4.5,
+     "found": 2.0
+    },
+    {
+     "text": "اعتماد داخلي: 0 — إثباتات صالحة: 0",
+     "needed": 4.5,
+     "found": 2.0
+    }
+   ]
+  },
+  "AcademyUnitsManagementScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyWeekControlScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AssistantHubScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AudioLessonScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "CurriculumImportCenterScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "الترحيل إلى الكتالوج ينشئ مسودات أو طلبات مستقلة؛ لا يمس البيانات المحلية ولا ينشر تلقائيًا.",
+     "needed": 4.5,
+     "found": 2.0
+    }
+   ]
+  },
+  "CurriculumLearningPathScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "ملاحظة: متطلبات المهارات يمكن استيفاؤها بتقييم موضوعي محلي مرتبط بإصدار المهارة والأسئلة. هذا إثبات تدريب على الجهاز، وليس اعتماداً أكاديمياً مؤسسياً.",
+     "needed": 4.5,
+     "found": 1.84
+    }
+   ]
+  },
+  "CurriculumQualityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "CurriculumStudioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "CurriculumWorkspaceSyncScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "DomainOperationsScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "الصيغة: [{",
+     "needed": 4.5,
+     "found": 1.9
+    },
+    {
+     "text": "إضافة حقل بصري",
+     "needed": 4.5,
+     "found": 1.37
+    }
+   ]
+  },
+  "LearningHallAssistantScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallCommunityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallControlCenterScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallInsightsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallPdfReaderScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallPrivacyScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallRetentionScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallStudentRightsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallStudyGuideScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LessonAttachmentsHubScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LessonAttachmentsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LessonPresentationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LessonReadingScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "MediaViewingHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "OfflineStudyScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "DelegatedPolicyBackupScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "DelegatedPolicyRestoreScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationAdminScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationAssistantControlScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationAssistantRetentionScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationAwardApprovalScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBackfillCleanupScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBackfillPlanScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBackupGrantDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBackupGrantHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBackupWriteGrantScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBundleAuditScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBundleCycleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBundleMigrationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBundleRehearsalScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBundleRetentionScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationCalendarDeliveryMonitorScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationCalendarPushPolicyScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationCertificateEmergencyScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationCertificateKeyRingScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationEnterpriseCycleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationEnterpriseReportScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationIdentityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationIncidentInboxScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationIncidentsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationInstitutionParticipationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationInstitutionPolicyBackupScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationInstitutionReadinessScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationLearningDeliveryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationMySecurityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationOperationsConsole": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationOperationsHealthScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationPolicyHistoryArchiveScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationPolicyRestoreDelegationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationPolicyRestoreDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationPolicyRestoreHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecognitionCatalogScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecognitionSecurityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecommendationControlScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecommendationHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecoveryBundleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecoveryCycleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecoveryInventoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecoveryOperationsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecoveryReplicaScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportAlertsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportArchiveScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportDelegationDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportDelegationHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportDelegationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportPolicyHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportScheduleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportTrashScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationWalletAuditJobScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationWalletBackfillScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationWalletReconciliationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyExamDeskScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "ادخل بحساب المؤسسة الموثّق لفتح اختباراتك.",
+     "needed": 4.5,
+     "found": 3.06
+    }
+   ]
+  },
+  "ObjectiveQuizScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "SignInScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademicCalendarScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "منجزة: 0",
+     "needed": 4.5,
+     "found": 1.82
+    }
+   ]
+  },
+  "CommunityHubScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "PrivateMessagesScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "EnterprisePlanScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "OfficialSystemOrderScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "10 مراحل · 15 نظامًا · 158 وظيفة",
+     "needed": 4.5,
+     "found": 1.9
+    }
+   ]
+  },
+  "ProjectControlScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "السجلات محلية على هذا الجهاز. الحالات الابتدائية تحتاج مطابقة وأدلة؛ لا تمثل حكماً بأن الكود غير موجود.",
+     "needed": 4.5,
+     "found": 1.37
+    }
+   ]
+  },
+  "EnterpriseFieldStudioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "EnterprisePortfolioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "EnterpriseWorkbenchScreen": {
+   "passed": true,
+   "onlyUnderFloatingButton": true,
+   "colors": [
+    {
+     "text": "0",
+     "needed": 4.5,
+     "found": 1.7,
+     "ink": "#ffffffff",
+     "behind": "#ff94cdf7",
+     "coveredBy": "FloatingActionButton"
+    }
+   ],
+   "guideline": true
+  },
+  "CatalogInsightsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "CatalogManagerScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "الأقسام المخفية",
+     "needed": 4.5,
+     "found": 4.25
+    }
+   ]
+  },
+  "HomeAlertsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeCoachScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeDoctorScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "التحذيرات",
+     "needed": 4.5,
+     "found": 2.8
+    },
+    {
+     "text": "22 نتائج مطابقة",
+     "needed": 4.5,
+     "found": 2.0
+    }
+   ]
+  },
+  "HomeFocusScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeGoalsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeJourneyScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeLayoutEditorScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeModuleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeResumeScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearnerDashboardScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "PerformanceIndicatorsScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تقييمات",
+     "needed": 4.5,
+     "found": 4.23
+    },
+    {
+     "text": "أولوية: الكل",
+     "needed": 4.5,
+     "found": 3.35
+    },
+    {
+     "text": "مصدر: كل المصادر",
+     "needed": 4.5,
+     "found": 2.04
+    },
+    {
+     "text": "المتوسط الحسابي",
+     "needed": 4.5,
+     "found": 4.25
+    }
+   ]
+  },
+  "ProgressTrackingScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "آخر 30 يوم",
+     "needed": 4.5,
+     "found": 1.68
+    }
+   ]
+  },
+  "SectionContentScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "جديد",
+     "needed": 4.5,
+     "found": 4.23
+    },
+    {
+     "text": "قيد العمل",
+     "needed": 4.5,
+     "found": 4.23
+    }
+   ]
+  },
+  "DashboardSettingsStudio": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "المظهر والإعدادات",
+     "needed": 4.5,
+     "found": 2.04
+    },
+    {
+     "text": "الصباح",
+     "needed": 4.5,
+     "found": 4.23
+    }
+   ]
+  },
+  "StudentCustomizationStudio": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تحديث بيانات لوحة الطالب",
+     "needed": 4.5,
+     "found": 1.2
+    }
+   ]
+  },
+  "StudentActivityLogScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "KnowledgePreferencesSyncScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "KnowledgeStudioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "DocumentSectionsWorkspace": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "H4",
+     "needed": 4.5,
+     "found": 3.22
+    },
+    {
+     "text": "H6",
+     "needed": 4.5,
+     "found": 4.23
+    }
+   ]
+  },
+  "InstitutionLabScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "المختبرات المؤسسية تتطلب خدمة الحسابات، وهي غير مهيأة أو أن التطبيق في الوضع المحلي. مختبراتك المحلية لم تتأثر.",
+     "needed": 4.5,
+     "found": 1.41
+    }
+   ]
+  },
+  "LabWorkspaceScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "النسخ الاحتياطية",
+     "needed": 4.5,
+     "found": 4.23
+    }
+   ]
+  },
+  "NetworkLinkLabScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "NetworkTopologyScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تحرير الطوبولوجيا (محلي)",
+     "needed": 4.5,
+     "found": 1.37
+    }
+   ]
+  },
+  "PythonTraceScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "ScienceLabScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "ContentLinksScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningGraphScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "1–90 يوم",
+     "needed": 4.5,
+     "found": 1.36
+    },
+    {
+     "text": "10–480 دقيقة",
+     "needed": 4.5,
+     "found": 1.36
+    }
+   ]
+  },
+  "LibraryStudioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LocalFilesScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "NotificationCenter": {
+   "passed": true,
+   "guideline": true
+  },
+  "ProjectTrackerScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "المشاريع",
+     "needed": 4.5,
+     "found": 2.04
+    }
+   ]
+  },
+  "AppLockScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AppInfoScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "PreferencesHubScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AssessmentInsightsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AssessmentScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "BookPublishingStudio": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تنسيق ومراجعة وتصدير الكتب دون تغيير المصدر الأصلي بصمت. النصوص العلمية تتطلب مراجعة بشرية.",
+     "needed": 4.5,
+     "found": 1.37
+    }
+   ]
+  },
+  "BookReaderScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "CloudSyncScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "MediaStudio": {
+   "passed": true,
+   "guideline": true
+  },
+  "ProgressDashboardScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "ملخص الأداء الدراسي",
+     "needed": 3.0,
+     "found": 1.25
+    }
+   ]
+  },
+  "SpacedReviewScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "StudyPlannerScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تعذر تفعيل إشعارات الهاتف: هذه الميزة غير متاحة على هذا النظام أو في هذه النسخة من التطبيق.",
+     "needed": 4.5,
+     "found": 1.37
+    }
+   ]
+  },
+  "StudyWorkspace": {
+   "passed": true,
+   "guideline": true
+  },
+  "UnifiedProgressScreen": {
+   "passed": true,
+   "guideline": true
+  }
+ },
+ "light": {
+  "AppearanceScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "مكتبة التصميمات",
+     "needed": 4.5,
+     "found": 1.46
+    },
+    {
+     "text": "الألوان والتخصيص",
+     "needed": 4.5,
+     "found": 1.32
+    },
+    {
+     "text": "المعاينة والتنقل",
+     "needed": 4.5,
+     "found": 1.32
+    },
+    {
+     "text": "اضغط على التصميم لتطبيقه فورًا على الثيم والقائمة والترويسة. التصميم المختار محفوظ بعد إعادة التشغيل.",
+     "needed": 4.5,
+     "found": 2.38
+    }
+   ]
+  },
+  "PerformanceDiagnosticsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyAttendanceInsightsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyAttendanceScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "القسم: smoke_id • صلاحيات: ",
+     "needed": 4.5,
+     "found": 1.58
+    }
+   ]
+  },
+  "AcademyCalendarConnectScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCloudGovernanceScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCohortCompletionReportScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "سجلات الاعتماد",
+     "needed": 4.5,
+     "found": 1.23
+    },
+    {
+     "text": "سجلات سحب الاعتماد",
+     "needed": 4.5,
+     "found": 2.73
+    }
+   ]
+  },
+  "AcademyCompetenciesScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "المهارات",
+     "needed": 4.5,
+     "found": 1.32
+    },
+    {
+     "text": "الكفاءات",
+     "needed": 4.5,
+     "found": 1.13
+    },
+    {
+     "text": "المعتمدة",
+     "needed": 4.5,
+     "found": 1.67
+    },
+    {
+     "text": "المراجعات",
+     "needed": 4.5,
+     "found": 1.32
+    }
+   ]
+  },
+  "AcademyCompetencyAssessmentScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCompetencyCohortRateScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCompetencyEvidenceScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCompetencyHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCompletionCertificateScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCompletionReviewQueueScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "بانتظار اعتماد الإدارة",
+     "needed": 4.5,
+     "found": 1.46
+    }
+   ]
+  },
+  "AcademyCourseDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCourseProgressScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCriterionInsightsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyCrossCourseRecommendationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyDailyScheduleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyDepartmentEnterpriseScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyDepartmentOperationsScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تعذرت قراءة سجلات تشغيل القسم بأمان: القسم المطلوب غير موجود",
+     "needed": 4.5,
+     "found": 1.26
+    },
+    {
+     "text": "سجل إصدارات التشغيل: 0 (حتى 25 نسخة إجمالية لجميع الأقسام)",
+     "needed": 4.5,
+     "found": 1.57
+    },
+    {
+     "text": "الكادر والمسؤوليات",
+     "needed": 4.5,
+     "found": 1.32
+    },
+    {
+     "text": "الموارد والقاعات",
+     "needed": 4.5,
+     "found": 1.67
+    },
+    {
+     "text": "لا توجد سجلات تشغيل مطابقة بعد.",
+     "needed": 4.5,
+     "found": 1.31
+    }
+   ]
+  },
+  "AcademyDepartmentsScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تحتاج استكمالاً: 0",
+     "needed": 4.5,
+     "found": 2.73
+    }
+   ]
+  },
+  "AcademyImportedCorrectionsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningActivityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningCompletionScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningDeliverySettingsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLearningHallAssetsScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [],
+   "reason": "SemanticsNode#3987(Rect.fromLTRB(16.0, 96.0, 395.0, 136.0), tags: [RenderViewport.twoPane], actions: [longPress], flags: [isTextField, isMultiline, isReadOnly, isFocusable], value: \"تعذر جلب الملفات: هذه الوظيفة تتطلب حسابًا متصلًا بخدمة الحسابات. سجّل الدخول ثم أعد المحاولة.\", textDirection: rtl, indexInParent: 1, inputType: text): Expected contrast ratio of at least 4.5 but found 1.29 for a font size of 14.0. The computed colors was: light - Color(alpha: 1.0000, red: 0.9412, green: 0.9686, blue: 0.9882, colorSpace: ColorSpace.sRGB), dark - Color(alpha: 1.0000, red: 0.9098, green: 0.8392, blue: 0.8549, colorSpace: ColorSpace.sRGB)"
+  },
+  "AcademyLearningHallJournalScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "مراجعة السحابة: 0",
+     "needed": 4.5,
+     "found": 1.13
+    }
+   ]
+  },
+  "AcademyLearningInboxScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLessonAssetsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLessonDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyLessonStudioScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "الصفحة 1",
+     "needed": 4.5,
+     "found": 1.36
+    },
+    {
+     "text": "مراجعة الدورة 0",
+     "needed": 4.5,
+     "found": 1.32
+    }
+   ]
+  },
+  "AcademyLessonEditorScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "فواصل عربية/إنجليزية؛ يجب أن تكون منشورة وأقدم ترتيبًا",
+     "needed": 4.5,
+     "found": 1.48
+    }
+   ]
+  },
+  "AcademyOfficialResultsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyParticipationWalletScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyPracticeQuizzesScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "هذه الوظيفة تتطلب حسابًا متصلًا بخدمة الحسابات. سجّل الدخول ثم أعد المحاولة.",
+     "needed": 4.5,
+     "found": 1.29
+    },
+    {
+     "text": "لا توجد اختبارات قصيرة متاحة الآن",
+     "needed": 4.5,
+     "found": 1.12
+    }
+   ]
+  },
+  "AcademyPrerequisitesScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "السياسات",
+     "needed": 4.5,
+     "found": 3.21
+    },
+    {
+     "text": "المراجعة",
+     "needed": 4.5,
+     "found": 2.73
+    },
+    {
+     "text": "السجل والتصدير",
+     "needed": 4.5,
+     "found": 1.32
+    },
+    {
+     "text": "التحليل الجماعي",
+     "needed": 4.5,
+     "found": 3.76
+    },
+    {
+     "text": "بانتظار الاعتماد",
+     "needed": 4.5,
+     "found": 1.32
+    },
+    {
+     "text": "معاد للتعديل",
+     "needed": 4.5,
+     "found": 1.32
+    }
+   ]
+  },
+  "AcademyProgramAdmissionsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyProgramWeekScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyRecognitionScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyRecommendationArchiveScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyRecommendationAutomationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyRecommendationWalkScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademySavedRecommendationsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyTrainingAssignmentsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyUnitAvailabilityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyUnitCohortRateScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyUnitLessonTransfersScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "نقل مدقّق بإذن المعلم واعتماد الإدارة، دون فقدان ملف الدرس أو أنشطته.",
+     "needed": 4.5,
+     "found": 1.33
+    }
+   ]
+  },
+  "AcademyUnitProofScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyUnitReportScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "هذه الوظيفة تتطلب حسابًا متصلًا بخدمة الحسابات. سجّل الدخول ثم أعد المحاولة.",
+     "needed": 4.5,
+     "found": 1.83
+    },
+    {
+     "text": "اعتماد داخلي: 0 — إثباتات صالحة: 0",
+     "needed": 4.5,
+     "found": 1.83
+    }
+   ]
+  },
+  "AcademyUnitsManagementScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyWeekControlScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AssistantHubScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AudioLessonScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "CurriculumImportCenterScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "الترحيل إلى الكتالوج ينشئ مسودات أو طلبات مستقلة؛ لا يمس البيانات المحلية ولا ينشر تلقائيًا.",
+     "needed": 4.5,
+     "found": 1.83
+    }
+   ]
+  },
+  "CurriculumLearningPathScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "كل الدروس",
+     "needed": 4.5,
+     "found": 4.18
+    },
+    {
+     "text": "قيد الدراسة",
+     "needed": 4.5,
+     "found": 1.67
+    },
+    {
+     "text": "دُرست سابقاً",
+     "needed": 4.5,
+     "found": 1.67
+    }
+   ]
+  },
+  "CurriculumQualityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "CurriculumStudioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "CurriculumWorkspaceSyncScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "يمكن نسخ معرف الدرس من استوديو المناهج",
+     "needed": 4.5,
+     "found": 1.12
+    }
+   ]
+  },
+  "DomainOperationsScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "إعدادات محلية قابلة للحفظ، وليست صلاحيات خادم أو نشرًا تلقائيًا.",
+     "needed": 4.5,
+     "found": 1.33
+    },
+    {
+     "text": "الصيغة: [{",
+     "needed": 4.5,
+     "found": 1.57
+    },
+    {
+     "text": "إضافة حقل بصري",
+     "needed": 4.5,
+     "found": 1.57
+    }
+   ]
+  },
+  "LearningHallAssistantScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallCommunityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallControlCenterScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallInsightsScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "إحصاءات تشغيلية للمناقشات والجلسات. لا تمثل حضورًا معتمدًا أو درجات أو إكمالًا.",
+     "needed": 4.5,
+     "found": 1.33
+    }
+   ]
+  },
+  "LearningHallPdfReaderScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallPrivacyScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "التصدير لا ينقل هذه الملاحظات تلقائيًا إلى الخادم. دفتر الدراسة السحابي الاختياري مستقل ويعمل بعد إثبات تسجيل الطالب.",
+     "needed": 4.5,
+     "found": 1.33
+    }
+   ]
+  },
+  "LearningHallRetentionScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningHallStudentRightsScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "الإعدادات التالية معتمدة مؤسسيًا وتُقرأ بعد التحقق من تسجيلك. لا تمنحك هذه الشاشة حقًا إضافيًا لفتح درس أو اجتياز اختبار.",
+     "needed": 4.5,
+     "found": 1.33
+    }
+   ]
+  },
+  "LearningHallStudyGuideScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LessonAttachmentsHubScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LessonAttachmentsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LessonPresentationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LessonReadingScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "MediaViewingHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "OfflineStudyScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "DelegatedPolicyBackupScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "DelegatedPolicyRestoreScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationAdminScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationAssistantControlScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationAssistantRetentionScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationAwardApprovalScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBackfillCleanupScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBackfillPlanScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBackupGrantDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBackupGrantHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBackupWriteGrantScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBundleAuditScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBundleCycleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBundleMigrationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBundleRehearsalScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationBundleRetentionScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationCalendarDeliveryMonitorScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationCalendarPushPolicyScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationCertificateEmergencyScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationCertificateKeyRingScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationEnterpriseCycleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationEnterpriseReportScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationIdentityScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تعذر الاتصال أو تنفيذ العملية.",
+     "needed": 4.5,
+     "found": 1.13
+    }
+   ]
+  },
+  "FoundationIncidentInboxScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationIncidentsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationInstitutionParticipationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationInstitutionPolicyBackupScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationInstitutionReadinessScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationLearningDeliveryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationMySecurityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationOperationsConsole": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationOperationsHealthScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationPolicyHistoryArchiveScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationPolicyRestoreDelegationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationPolicyRestoreDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationPolicyRestoreHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecognitionCatalogScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecognitionSecurityScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecommendationControlScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecommendationHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecoveryBundleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecoveryCycleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecoveryInventoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecoveryOperationsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationRecoveryReplicaScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportAlertsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportArchiveScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportDelegationDirectoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportDelegationHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportDelegationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportPolicyHistoryScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportScheduleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationReportTrashScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationWalletAuditJobScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationWalletBackfillScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "FoundationWalletReconciliationScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademyExamDeskScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "ادخل بحساب المؤسسة الموثّق لفتح اختباراتك.",
+     "needed": 4.5,
+     "found": 1.13
+    }
+   ]
+  },
+  "ObjectiveQuizScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "SignInScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AcademicCalendarScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "30 أيام",
+     "needed": 4.5,
+     "found": 2.73
+    }
+   ]
+  },
+  "CommunityHubScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "PrivateMessagesScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "EnterprisePlanScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "OfficialSystemOrderScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "10 مراحل · 15 نظامًا · 158 وظيفة",
+     "needed": 4.5,
+     "found": 1.57
+    }
+   ]
+  },
+  "ProjectControlScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "السجلات محلية على هذا الجهاز. الحالات الابتدائية تحتاج مطابقة وأدلة؛ لا تمثل حكماً بأن الكود غير موجود.",
+     "needed": 4.5,
+     "found": 1.57
+    }
+   ]
+  },
+  "EnterpriseFieldStudioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "EnterprisePortfolioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "EnterpriseWorkbenchScreen": {
+   "passed": true,
+   "onlyUnderFloatingButton": true,
+   "colors": [
+    {
+     "text": "0",
+     "needed": 4.5,
+     "found": 2.75,
+     "ink": "#ff111827",
+     "behind": "#ff246488",
+     "coveredBy": "FloatingActionButton"
+    }
+   ],
+   "guideline": true
+  },
+  "CatalogInsightsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "CatalogManagerScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "32 قسمًا رئيسيًا · المؤشرات",
+     "needed": 4.5,
+     "found": 1.13
+    },
+    {
+     "text": "الأقسام المخفية",
+     "needed": 4.5,
+     "found": 1.23
+    }
+   ]
+  },
+  "HomeAlertsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeCoachScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeDoctorScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "جميع النتائج",
+     "needed": 4.5,
+     "found": 4.31
+    },
+    {
+     "text": "التحذيرات",
+     "needed": 4.5,
+     "found": 1.13
+    },
+    {
+     "text": "22 نتائج مطابقة",
+     "needed": 4.5,
+     "found": 1.83
+    }
+   ]
+  },
+  "HomeFocusScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeGoalsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeJourneyScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeLayoutEditorScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeModuleScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "HomeResumeScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "محاضرة",
+     "needed": 4.5,
+     "found": 2.73
+    },
+    {
+     "text": "ملف PDF محلي",
+     "needed": 4.5,
+     "found": 2.03
+    }
+   ]
+  },
+  "HomeScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearnerDashboardScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "PerformanceIndicatorsScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "مهام",
+     "needed": 4.5,
+     "found": 2.03
+    },
+    {
+     "text": "تقييمات",
+     "needed": 4.5,
+     "found": 1.32
+    },
+    {
+     "text": "أولوية: الكل",
+     "needed": 4.5,
+     "found": 1.23
+    },
+    {
+     "text": "أولوية: عالية",
+     "needed": 4.5,
+     "found": 3.76
+    },
+    {
+     "text": "أولوية: عادية",
+     "needed": 4.5,
+     "found": 2.1
+    },
+    {
+     "text": "مصدر: كل المصادر",
+     "needed": 4.5,
+     "found": 1.23
+    },
+    {
+     "text": "مصدر: ذاتي",
+     "needed": 4.5,
+     "found": 2.03
+    },
+    {
+     "text": "المتوسط الحسابي",
+     "needed": 4.5,
+     "found": 1.23
+    },
+    {
+     "text": "الوسيط",
+     "needed": 4.5,
+     "found": 2.03
+    },
+    {
+     "text": "مخطط أعمدة",
+     "needed": 4.5,
+     "found": 1.23
+    }
+   ]
+  },
+  "ProgressTrackingScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "آخر 30 يوم",
+     "needed": 4.5,
+     "found": 1.7
+    }
+   ]
+  },
+  "SectionContentScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "جديد",
+     "needed": 4.5,
+     "found": 1.32
+    },
+    {
+     "text": "قيد العمل",
+     "needed": 4.5,
+     "found": 1.32
+    },
+    {
+     "text": "مكتمل",
+     "needed": 4.5,
+     "found": 1.9
+    },
+    {
+     "text": "الإجمالي 0",
+     "needed": 4.5,
+     "found": 2.73
+    }
+   ]
+  },
+  "DashboardSettingsStudio": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "المظهر والإعدادات",
+     "needed": 4.5,
+     "found": 1.23
+    },
+    {
+     "text": "ميزانية اليوم",
+     "needed": 4.5,
+     "found": 3.61
+    },
+    {
+     "text": "الصباح",
+     "needed": 4.5,
+     "found": 1.32
+    }
+   ]
+  },
+  "StudentCustomizationStudio": {
+   "passed": true,
+   "guideline": true
+  },
+  "StudentActivityLogScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "KnowledgePreferencesSyncScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "KnowledgeStudioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "DocumentSectionsWorkspace": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "H3",
+     "needed": 4.5,
+     "found": 3.61
+    },
+    {
+     "text": "H4",
+     "needed": 4.5,
+     "found": 1.18
+    },
+    {
+     "text": "H6",
+     "needed": 4.5,
+     "found": 1.32
+    }
+   ]
+  },
+  "InstitutionLabScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "المختبرات المؤسسية تتطلب خدمة الحسابات، وهي غير مهيأة أو أن التطبيق في الوضع المحلي. مختبراتك المحلية لم تتأثر.",
+     "needed": 4.5,
+     "found": 1.28
+    }
+   ]
+  },
+  "LabWorkspaceScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "النسخ الاحتياطية",
+     "needed": 4.5,
+     "found": 1.32
+    }
+   ]
+  },
+  "NetworkLinkLabScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "من دون ازدحام أو إعادة إرسال",
+     "needed": 4.5,
+     "found": 2.73
+    }
+   ]
+  },
+  "NetworkTopologyScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تحرير الطوبولوجيا (محلي)",
+     "needed": 4.5,
+     "found": 1.57
+    }
+   ]
+  },
+  "PythonTraceScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "ScienceLabScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "ContentLinksScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LearningGraphScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "1–90 يوم",
+     "needed": 4.5,
+     "found": 1.31
+    },
+    {
+     "text": "10–480 دقيقة",
+     "needed": 4.5,
+     "found": 1.31
+    }
+   ]
+  },
+  "LibraryStudioScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "LocalFilesScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "NotificationCenter": {
+   "passed": true,
+   "guideline": true
+  },
+  "ProjectTrackerScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "المشاريع",
+     "needed": 4.5,
+     "found": 1.23
+    },
+    {
+     "text": "لوحة المهام",
+     "needed": 4.5,
+     "found": 1.58
+    },
+    {
+     "text": "المواعيد",
+     "needed": 4.5,
+     "found": 1.13
+    }
+   ]
+  },
+  "AppLockScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AppInfoScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "PreferencesHubScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AssessmentInsightsScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "AssessmentScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "BookPublishingStudio": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تنسيق ومراجعة وتصدير الكتب دون تغيير المصدر الأصلي بصمت. النصوص العلمية تتطلب مراجعة بشرية.",
+     "needed": 4.5,
+     "found": 1.57
+    },
+    {
+     "text": "الأصل",
+     "needed": 4.5,
+     "found": 1.33
+    },
+    {
+     "text": "النسخة المنسقة",
+     "needed": 4.5,
+     "found": 3.66
+    }
+   ]
+  },
+  "BookReaderScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تعذر فتح الكتاب أو قراءة علامات المتابعة. لم تُحذف البيانات القديمة.",
+     "needed": 4.5,
+     "found": 1.33
+    }
+   ]
+  },
+  "CloudSyncScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "المزامنة اختيارية ولا تُرفع بياناتك تلقائياً.",
+     "needed": 4.5,
+     "found": 1.13
+    }
+   ]
+  },
+  "MediaStudio": {
+   "passed": true,
+   "guideline": true
+  },
+  "ProgressDashboardScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "SpacedReviewScreen": {
+   "passed": true,
+   "guideline": true
+  },
+  "StudyPlannerScreen": {
+   "passed": true,
+   "guideline": false,
+   "findings": [
+    {
+     "text": "تعذر تفعيل إشعارات الهاتف: هذه الميزة غير متاحة على هذا النظام أو في هذه النسخة من التطبيق.",
+     "needed": 4.5,
+     "found": 1.33
+    }
+   ]
+  },
+  "StudyWorkspace": {
+   "passed": true,
+   "guideline": true
+  },
+  "UnifiedProgressScreen": {
+   "passed": true,
+   "guideline": true
+  }
+ }
+}

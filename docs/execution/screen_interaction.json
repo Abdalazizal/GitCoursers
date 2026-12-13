@@ -10,7 +10,7 @@
   "errors": []
  },
  "AcademyAttendanceInsightsScreen": {
-  "presses": 4,
+  "presses": 10,
   "status": "ok",
   "errors": []
  },
@@ -250,7 +250,7 @@
   "errors": []
  },
  "AcademyUnitReportScreen": {
-  "presses": 3,
+  "presses": 7,
   "status": "ok",
   "errors": []
  },

@@ -21,7 +21,11 @@
 
 ## ما أُنجز في المرحلة 9
 
-1. **التباين في الوضعين الداكن والفاتح:** يضمن السمة العامة في `lib/app/appearance.dart` أن يبلغ تباين النص والأزرار والشرائح المختارة وشريط العنوان 4.5:1 على الأقل، أيًّا كان اللون الذي يحفظه المستخدم. الدوال `contrastOn` و`ensureContrast` و`forMode`. وأُصلحت ألوان ثابتة في استوديو تخصيص الطالب وإعدادات لوحة الطالب والتقويم والبطل الرئيسي وغيرها.
+1. **التباين في الوضعين الداكن والفاتح:**
+   - **الثيم العام** (`lib/app/appearance.dart`): يضمن أن يبلغ تباين النص والأزرار والرقائق المختارة وشريط العنوان 4.5:1 على الأقل، أيًّا كان اللون الذي يحفظه المستخدم. الدوال: `contrastOn` و`ensureContrast` و`forMode`.
+   - **اللافتات والتدرجات:** `DesignTokens.inkOn` يختار لون النص الأعلى تباينًا، و`DesignTokens.fitUnder` يحرك درجات التدرج حتى يبلغ النص 5:1. و`AcademyProgramVisualIdentity.navigationFor` يعتّم التدرج حتى 6:1 تحت النص الأبيض. و`AcademyProgramVisualIdentity.cardFor` يحدد خلفية البطاقة حسب الوضع.
+   - **ألوان ثابتة أُصلحت:** استوديو تخصيص الطالب، وإعدادات لوحة الطالب، والتقويم، والبطل الرئيسي، وبطاقات الكفاءات، ولافتات البرامج.
+   - **النتيجة:** 193/193 شاشة في كل وضع بالمقياس الأساسي.
 2. **منتقي التاريخ:** أصبحت حقول «YYYY-MM-DD» حقلًا موحدًا `AcademyDateField` (`lib/app/widgets/academy_date_field.dart`) يفتح التقويم ويحفظ التاريخ بنفس الصيغة، في نحو 25 شاشة.
 3. **ملفات بدل JSON الخام:** صار الحفظ والفتح عبر `AcademyFileTransfer` (`lib/app/widgets/academy_file_transfer.dart`): حفظ ملف، أو اختيار ملف مع لصق النص كخيار احتياطي. يشمل ذلك تصميم الرئيسية، وتصميم لوحة الطالب، والمكتبة، ومساحة الدراسة، والملخصات، والمتطلبات السابقة.
 4. **التكرار والترتيب:** أُزيلت الأزرار المكررة في التقويم ووحدات الرئيسية والملخصات. وتظهر بطاقة القسم في الرئيسية قبل خريطة الأنظمة. وتُطابق صيغ العدد قواعد العربية (`lib/core/text/arabic_count.dart`).
@@ -29,7 +33,8 @@
    - `test/design_standard_test.dart`
    - `test/screen_menus_test.dart`: يفتح القوائم في كل شاشة ويختار منها.
    - `test/arabic_count_test.dart`
-   - قياس «colors» في `test/contrast_audit_test.dart`: لون النص الحقيقي مقابل الخلفية المحيطة.
+   - قياس «colors» في `test/contrast_audit_test.dart`: لون النص الحقيقي مقابل الخلفية المحيطة. يشمل النص المدمج في عقدة دلالية واحدة، ولا يشمل الأيقونات.
+6. **التسليم:** حزمة أندرويد arm64-v8a وحدها، موقعة بمفتاح التصحيح.
 
 النتائج بالأرقام في `docs/execution/TEST_RESULTS.md`، القسم الأعلى (المرحلة 9).
 
@@ -93,10 +98,12 @@ flutter test test/contrast_audit_test.dart --dart-define=CONTRAST=ALL
 3. ابنِ أندرويد arm64 فقط:
 
    ```
-   flutter build apk --release --target-platform android-arm64
+   flutter build apk --release --split-per-abi --target-platform android-arm64
    ```
 
-   ثم تحقّق منه بـ `apksigner verify --print-certs`. الحزمة موقّعة بمفتاح التصحيح ما لم يوجد `android/key.properties`، فهي للتجربة فقط.
+   التقسيم ضروري حتى لو حُدِّد arm64. فالحزمة الواحدة تحمل `libdartjni.so` لمعماريات أخرى دون محرك Flutter، فتُثبَّت على الجهاز القديم ثم تتوقف. وإن فشل البناء برمز 429 من Maven Central، فأعِد المحاولة بعد دقيقة دون أي تغيير.
+
+   تحقق من الناتج `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk` بأمرين: `apksigner verify --print-certs`، و`aapt2 dump badging`. يجب أن يظهر في الثاني `native-code: 'arm64-v8a'` وحدها. الحزمة موقّعة بمفتاح التصحيح ما لم يوجد `android/key.properties`، فهي للتجربة فقط.
 4. احفظ السجلات في `delivery/v6206/phase10/`، ثم commit وpush إلى الفرع نفسه.
 
 ## قرار ما زال ينتظر صاحب المشروع

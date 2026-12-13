@@ -10,7 +10,7 @@
 - هاتف · إتاحة: **193 / 193** سليمة بلا خطأ تخطيط أو استثناء أو ملاحظة إتاحة.
 - هاتف · أكبر مكونات: **193 / 193** سليمة بلا خطأ تخطيط أو استثناء.
 
-اختبار ضغط الأزرار (`test/v6207_screen_interaction_test.dart`): 193 / 193 شاشة بلا خطأ بعد ضغط 508 زرًا (حتى 10 أزرار ظاهرة في كل شاشة، مع إغلاق ما يفتحه كل زر)
+اختبار ضغط الأزرار (`test/v6207_screen_interaction_test.dart`): 193 / 193 شاشة بلا خطأ بعد ضغط 518 زرًا (حتى 10 أزرار ظاهرة في كل شاشة، مع إغلاق ما يفتحه كل زر)
 
 الأعمدة: «ضغط الأزرار» عدد الأزرار التي ضُغطت والنتيجة · «حقول» حقول نص في ملف الشاشة · «منسدلة» كل أنواع القوائم المنسدلة · «أزرار» كل الأزرار · «حوارات محمية» حوارات عليها حارس التغييرات غير المحفوظة من إجمالي الحوارات · «ملاحظات» ما بقي من المراجعة الثابتة (`SCREEN_REVIEW.md`).
 
@@ -18,10 +18,10 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | AppearanceScreen | app/appearance.dart | — | سليم | سليم | سليم | سليم | 2 · سليم | 3 | 0 | 19 | 0/3 | 0 |
 | PerformanceDiagnosticsScreen | app/widgets/performance_diagnostics_screen.dart | — | سليم | سليم | سليم | سليم | 5 · سليم | 0 | 0 | 4 | 0/0 | 0 |
-| AcademyAttendanceInsightsScreen | features/academy/academy_attendance_insights_screen.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 4 | 0 | 5 | 0/0 | 0 |
-| AcademyAttendanceScreen | features/academy/academy_attendance_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 5 | 0 | 14 | 0/0 | 0 |
+| AcademyAttendanceInsightsScreen | features/academy/academy_attendance_insights_screen.dart | — | سليم | سليم | سليم | سليم | 10 · سليم | 2 | 0 | 5 | 0/0 | 0 |
+| AcademyAttendanceScreen | features/academy/academy_attendance_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 4 | 0 | 14 | 0/0 | 0 |
 | AcademyCalendarConnectScreen | features/academy/academy_calendar_connect_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 1 | 0 | 17 | 0/2 | 0 |
-| AcademyCloudGovernanceScreen | features/academy/academy_cloud_governance_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 33 | 0 | 10 | 0/0 | 0 |
+| AcademyCloudGovernanceScreen | features/academy/academy_cloud_governance_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 32 | 0 | 9 | 0/0 | 0 |
 | AcademyCohortCompletionReportScreen | features/academy/academy_cohort_completion_report_screen.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 0 | 0 | 2 | 0/0 | 0 |
 | AcademyCompetenciesScreen | features/academy/academy_competencies_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 3 | 0 | 32 | 1/6 | 0 |
 | AcademyCompetencyAssessmentScreen | features/academy/academy_competency_assessment_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 7 | 0 | 16 | 1/4 | 0 |
@@ -35,7 +35,7 @@
 | AcademyCriterionInsightsScreen | features/academy/academy_criterion_insights_screen.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 8 | 0 | 21 | 2/4 | 0 |
 | AcademyCrossCourseRecommendationScreen | features/academy/academy_cross_course_recommendation_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 2 | 0 | 6 | 0/0 | 0 |
 | AcademyDailyScheduleScreen | features/academy/academy_daily_schedule_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 21 | 0 | 49 | 6/14 | 0 |
-| AcademyDepartmentEnterpriseScreen | features/academy/academy_department_enterprise_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 14 | 0 | 42 | 0/0 | 0 |
+| AcademyDepartmentEnterpriseScreen | features/academy/academy_department_enterprise_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 12 | 0 | 42 | 0/0 | 0 |
 | AcademyDepartmentOperationsScreen | features/academy/academy_department_operations_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 4 | 0 | 15 | 0/5 | 0 |
 | AcademyDepartmentsScreen | features/academy/academy_departments_screen.dart | — | سليم | سليم | سليم | سليم | 8 · سليم | 12 | 0 | 18 | 2/3 | 0 |
 | AcademyImportedCorrectionsScreen | features/academy/academy_imported_corrections_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 3 | 0 | 9 | 0/2 | 0 |
@@ -48,12 +48,12 @@
 | AcademyLearningInboxScreen | features/academy/academy_learning_inbox_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 0 | 0 | 6 | 0/0 | 0 |
 | AcademyLessonAssetsScreen | features/academy/academy_lesson_assets_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 1 | 0 | 10 | 1/2 | 0 |
 | AcademyLessonDirectoryScreen | features/academy/academy_lesson_directory_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 0 | 0 | 6 | 0/1 | 0 |
-| AcademyLessonEditorScreen | features/academy/academy_lesson_studio_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 15 | 0 | 57 | 4/14 | 0 |
-| AcademyLessonStudioScreen | features/academy/academy_lesson_studio_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 15 | 0 | 57 | 4/14 | 0 |
+| AcademyLessonEditorScreen | features/academy/academy_lesson_studio_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 14 | 0 | 57 | 4/14 | 0 |
+| AcademyLessonStudioScreen | features/academy/academy_lesson_studio_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 14 | 0 | 57 | 4/14 | 0 |
 | AcademyOfficialResultsScreen | features/academy/academy_official_results_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 11 | 0 | 12 | 1/2 | 0 |
 | AcademyParticipationWalletScreen | features/academy/academy_participation_wallet_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 0 | 0 | 5 | 0/0 | 0 |
-| AcademyPracticeQuizzesScreen | features/academy/academy_practice_quizzes_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 6 | 0 | 21 | 1/5 | 0 |
-| AcademyPrerequisitesScreen | features/academy/academy_prerequisites_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 11 | 0 | 72 | 5/20 | 0 |
+| AcademyPracticeQuizzesScreen | features/academy/academy_practice_quizzes_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 5 | 0 | 21 | 1/5 | 0 |
+| AcademyPrerequisitesScreen | features/academy/academy_prerequisites_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 9 | 0 | 70 | 4/19 | 0 |
 | AcademyProgramAdmissionsScreen | features/academy/academy_program_admissions_screen.dart | — | سليم | سليم | سليم | سليم | 2 · سليم | 4 | 0 | 36 | 2/8 | 0 |
 | AcademyProgramWeekScreen | features/academy/academy_program_week_screen.dart | — | سليم | سليم | سليم | سليم | 6 · سليم | 0 | 0 | 4 | 0/0 | 0 |
 | AcademyRecognitionScreen | features/academy/academy_recognition_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 0 | 0 | 9 | 0/1 | 0 |
@@ -62,19 +62,19 @@
 | AcademyRecommendationWalkScreen | features/academy/academy_recommendation_walk_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 0 | 0 | 4 | 0/1 | 0 |
 | AcademySavedRecommendationsScreen | features/academy/academy_saved_recommendations_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 0 | 0 | 4 | 0/0 | 0 |
 | AcademyTrainingAssignmentsScreen | features/academy/academy_training_assignments_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 1 | 0 | 19 | 1/5 | 0 |
-| AcademyUnitAvailabilityScreen | features/academy/academy_unit_availability_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 4 | 0 | 9 | 1/2 | 0 |
+| AcademyUnitAvailabilityScreen | features/academy/academy_unit_availability_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 2 | 0 | 9 | 1/2 | 0 |
 | AcademyUnitCohortRateScreen | features/academy/academy_unit_cohort_rate_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 1 | 0 | 3 | 0/0 | 0 |
 | AcademyUnitLessonTransfersScreen | features/academy/academy_unit_lesson_transfers_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 3 | 0 | 9 | 1/2 | 0 |
 | AcademyUnitProofScreen | features/academy/academy_unit_proof_screen.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 0 | 0 | 3 | 0/1 | 0 |
-| AcademyUnitReportScreen | features/academy/academy_unit_report_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 4 | 0 | 5 | 0/0 | 0 |
+| AcademyUnitReportScreen | features/academy/academy_unit_report_screen.dart | — | سليم | سليم | سليم | سليم | 7 · سليم | 2 | 0 | 5 | 0/0 | 0 |
 | AcademyUnitsManagementScreen | features/academy/academy_units_management_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 8 | 0 | 18 | 2/4 | 0 |
-| AcademyWeekControlScreen | features/academy/academy_week_control_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 13 | 0 | 23 | 2/7 | 0 |
+| AcademyWeekControlScreen | features/academy/academy_week_control_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 12 | 0 | 23 | 2/7 | 0 |
 | AssistantHubScreen | features/academy/assistant/assistant_hub_screen.dart | نعم | سليم | سليم | سليم | سليم | 2 · سليم | 0 | 0 | 4 | 0/0 | 0 |
 | AudioLessonScreen | features/academy/audio_lesson_screen.dart | — | سليم | سليم | سليم | سليم | 2 · سليم | 1 | 0 | 5 | 0/0 | 0 |
 | CurriculumImportCenterScreen | features/academy/curriculum_import_center_screen.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 11 | 0 | 31 | 0/1 | 0 |
 | CurriculumLearningPathScreen | features/academy/curriculum_learning_path_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 1 | 0 | 3 | 0/0 | 0 |
 | CurriculumQualityScreen | features/academy/curriculum_quality_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 1 | 1 | 1 | 0/0 | 0 |
-| CurriculumStudioScreen | features/academy/curriculum_studio_screen.dart | — | سليم | سليم | سليم | سليم | 7 · سليم | 34 | 12 | 89 | 2/19 | 0 |
+| CurriculumStudioScreen | features/academy/curriculum_studio_screen.dart | — | سليم | سليم | سليم | سليم | 7 · سليم | 31 | 12 | 86 | 2/19 | 0 |
 | CurriculumWorkspaceSyncScreen | features/academy/curriculum_workspace_sync_screen.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 1 | 0 | 9 | 0/0 | 0 |
 | DomainOperationsScreen | features/academy/domain_operations_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 9 | 0 | 11 | 0/2 | 0 |
 | LearningHallAssistantScreen | features/academy/learning_hall_assistant_screen.dart | نعم | سليم | سليم | سليم | سليم | 1 · سليم | 1 | 0 | 2 | 0/0 | 0 |
@@ -154,7 +154,7 @@
 | ExamQuestionBankScreen | features/assessments/exam_question_bank_screen.dart | — | — | — | — | — | — | 1 | 0 | 16 | 0/4 | 0 |
 | ObjectiveQuizScreen | features/assessments/objective_quiz_screen.dart | — | سليم | سليم | سليم | سليم | 9 · سليم | 8 | 9 | 29 | 2/6 | 0 |
 | SignInScreen | features/auth/auth_gate.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 2 | 0 | 18 | 0/0 | 0 |
-| AcademicCalendarScreen | features/calendar/academic_calendar_screen.dart | — | سليم | سليم | سليم | سليم | 10 · سليم | 5 | 1 | 35 | 2/5 | 0 |
+| AcademicCalendarScreen | features/calendar/academic_calendar_screen.dart | — | سليم | سليم | سليم | سليم | 10 · سليم | 5 | 1 | 32 | 2/5 | 0 |
 | CommunityHubScreen | features/community/community_hub_screen.dart | نعم | سليم | سليم | سليم | سليم | 2 · سليم | 0 | 0 | 3 | 0/0 | 0 |
 | PrivateMessagesScreen | features/community/private_messages_screen.dart | — | سليم | سليم | سليم | سليم | 6 · سليم | 4 | 0 | 9 | 0/1 | 0 |
 | EnterprisePlanScreen | features/delivery/enterprise_plan_screen.dart | — | سليم | سليم | سليم | سليم | 5 · سليم | 2 | 4 | 6 | 0/2 | 0 |
@@ -171,8 +171,8 @@
 | HomeFocusScreen | features/home/home_focus_screen.dart | — | سليم | سليم | سليم | سليم | 2 · سليم | 3 | 1 | 14 | 1/3 | 0 |
 | HomeGoalsScreen | features/home/home_goals_screen.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 3 | 4 | 8 | 1/2 | 0 |
 | HomeJourneyScreen | features/home/home_journey_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 3 | 8 | 24 | 1/7 | 0 |
-| HomeLayoutEditorScreen | features/home/home_layout_editor_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 15 | 1 | 122 | 8/34 | 0 |
-| HomeModuleScreen | features/home/home_module_screen.dart | — | سليم | سليم | سليم | سليم | 6 · سليم | 7 | 5 | 110 | 5/21 | 0 |
+| HomeLayoutEditorScreen | features/home/home_layout_editor_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 12 | 1 | 120 | 7/33 | 0 |
+| HomeModuleScreen | features/home/home_module_screen.dart | — | سليم | سليم | سليم | سليم | 6 · سليم | 6 | 5 | 104 | 4/19 | 0 |
 | HomeResumeScreen | features/home/home_resume_screen.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 3 | 2 | 7 | 1/2 | 0 |
 | HomeScreen | features/home/home_screen.dart | — | سليم | سليم | سليم | سليم | 10 · سليم | 2 | 0 | 28 | 1/3 | 0 |
 | LearnerDashboardScreen | features/home/learner_dashboard_screen.dart | — | سليم | سليم | سليم | سليم | 10 · سليم | 1 | 4 | 28 | 0/5 | 0 |
@@ -180,7 +180,7 @@
 | ProgressTrackingScreen | features/home/progress_tracking_screen.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 0 | 0 | 8 | 0/1 | 0 |
 | SectionContentScreen | features/home/section_content_screen.dart | — | سليم | سليم | سليم | سليم | 10 · سليم | 7 | 4 | 29 | 3/6 | 0 |
 | DashboardSettingsStudio | features/home/widgets/dashboard_settings_studio.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 2 | 0 | 5 | 0/0 | 0 |
-| StudentCustomizationStudio | features/home/widgets/student_customization_studio.dart | — | سليم | سليم | سليم | سليم | 10 · سليم | 1 | 1 | 30 | 1/3 | 0 |
+| StudentCustomizationStudio | features/home/widgets/student_customization_studio.dart | — | سليم | سليم | سليم | سليم | 10 · سليم | 0 | 1 | 28 | 0/2 | 0 |
 | StudentActivityLogScreen | features/home/widgets/student_recent_activity.dart | — | سليم | سليم | سليم | سليم | 2 · سليم | 1 | 2 | 4 | 0/0 | 0 |
 | KnowledgeLocalDraftDirectoryScreen | features/knowledge/knowledge_local_draft_directory_screen.dart | — | — | — | — | — | — | 1 | 0 | 4 | 0/1 | 0 |
 | KnowledgePendingOperationsScreen | features/knowledge/knowledge_pending_operations_screen.dart | — | — | — | — | — | — | 1 | 0 | 5 | 0/1 | 0 |
@@ -198,10 +198,10 @@
 | ScienceLabScreen | features/labs/science_lab_screen.dart | — | سليم | سليم | سليم | سليم | 3 · سليم | 0 | 1 | 8 | 0/1 | 0 |
 | ContentLinksScreen | features/learning/content_links_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 0 | 3 | 3 | 0/1 | 0 |
 | LearningGraphScreen | features/learning/learning_graph_screen.dart | — | سليم | سليم | سليم | سليم | 2 · سليم | 6 | 6 | 19 | 1/5 | 0 |
-| LibraryStudioScreen | features/library/library_studio_screen.dart | — | سليم | سليم | سليم | سليم | 7 · سليم | 12 | 3 | 27 | 3/6 | 0 |
+| LibraryStudioScreen | features/library/library_studio_screen.dart | — | سليم | سليم | سليم | سليم | 7 · سليم | 11 | 3 | 25 | 2/5 | 0 |
 | LocalFilesScreen | features/library/local_files_screen.dart | — | سليم | سليم | سليم | سليم | 2 · سليم | 1 | 0 | 2 | 0/0 | 0 |
 | NotificationCenter | features/notifications/notification_center.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 3 | 0 | 4 | 1/1 | 0 |
-| ProjectTrackerScreen | features/projects/project_tracker_screen.dart | — | سليم | سليم | سليم | سليم | 7 · سليم | 20 | 4 | 32 | 8/8 | 0 |
+| ProjectTrackerScreen | features/projects/project_tracker_screen.dart | — | سليم | سليم | سليم | سليم | 7 · سليم | 19 | 4 | 32 | 8/8 | 0 |
 | AppLockScreen | features/security/app_lock_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 0 | 0 | 0 | 0/0 | 0 |
 | AppInfoScreen | features/settings/app_info_screen.dart | — | سليم | سليم | سليم | سليم | 2 · سليم | 0 | 0 | 3 | 0/0 | 0 |
 | PreferencesHubScreen | features/settings/preferences_hub_screen.dart | — | سليم | سليم | سليم | سليم | 1 · سليم | 0 | 0 | 0 | 0/0 | 0 |
@@ -214,5 +214,5 @@
 | ProgressDashboardScreen | features/workspace/progress_dashboard_screen.dart | — | سليم | سليم | سليم | سليم | 4 · سليم | 0 | 0 | 2 | 0/0 | 0 |
 | SpacedReviewScreen | features/workspace/spaced_review_screen.dart | — | سليم | سليم | سليم | سليم | 5 · سليم | 5 | 0 | 11 | 1/2 | 0 |
 | StudyPlannerScreen | features/workspace/study_planner_screen.dart | — | سليم | سليم | سليم | سليم | 9 · سليم | 10 | 3 | 18 | 3/4 | 0 |
-| StudyWorkspace | features/workspace/study_workspace.dart | — | سليم | سليم | سليم | سليم | 6 · سليم | 9 | 1 | 45 | 3/11 | 0 |
+| StudyWorkspace | features/workspace/study_workspace.dart | — | سليم | سليم | سليم | سليم | 6 · سليم | 8 | 1 | 41 | 2/9 | 0 |
 | UnifiedProgressScreen | features/workspace/unified_progress_screen.dart | — | سليم | سليم | سليم | سليم | 6 · سليم | 0 | 0 | 2 | 0/0 | 0 |
