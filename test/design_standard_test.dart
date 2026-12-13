@@ -10,9 +10,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:smart_horizons_academy/app/appearance.dart';
+import 'package:smart_horizons_academy/app/institution_visual_options.dart';
+import 'package:smart_horizons_academy/app/institution_visual_theme.dart';
 import 'package:smart_horizons_academy/app/widgets/academy_date_field.dart';
 import 'package:smart_horizons_academy/app/widgets/academy_file_transfer.dart';
 import 'package:smart_horizons_academy/core/storage/local_store.dart';
+import 'package:smart_horizons_academy/features/academy/widgets/academy_program_visual_identity.dart';
 
 import 'support/widget_hive.dart';
 import 'v6207_screen_interaction_test.dart' show CancelledPicker;
@@ -97,6 +100,38 @@ void main() {
         final filled = t.filledButtonTheme.style;
         pair('filled button', filled?.foregroundColor?.resolve({}),
             filled?.backgroundColor?.resolve({}));
+      }
+    }
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  testWidgets('program banners keep white text readable in every palette',
+      (tester) async {
+    final dir = WidgetHive.tempDir('design_banner_');
+    final store = (await tester.runAsync(() async {
+      Hive.init(dir.path);
+      return LocalStore.fromBox(await Hive.openBox<String>('banner'));
+    }))!;
+    final problems = <String>[];
+    for (final brightness in Brightness.values) {
+      final base = Appearance(store).theme(brightness);
+      for (final mode in InstitutionVisualTheme.modes) {
+        for (final palette in InstitutionVisualOptions.palettes.keys) {
+          final theme = base.copyWith(extensions: [
+            ...base.extensions.values,
+            InstitutionVisualTheme(mode, 18,
+                options: InstitutionVisualOptions(palette: palette)),
+          ]);
+          final stops =
+              AcademyProgramVisualIdentity.navigationFor(theme).colors;
+          for (final c in stops) {
+            final r = Appearance.contrastRatio(Colors.white, c);
+            if (r < 4.5) {
+              problems.add('${brightness.name}/$mode/$palette '
+                  '${r.toStringAsFixed(2)}');
+            }
+          }
+        }
       }
     }
     expect(problems, isEmpty, reason: problems.join('\n'));

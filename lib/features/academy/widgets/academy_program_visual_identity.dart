@@ -1,3 +1,4 @@
+import '../../../app/appearance.dart';
 import '../../../app/widgets/academy_design_metrics.dart';
 import 'package:flutter/material.dart';
 
@@ -89,15 +90,23 @@ abstract final class AcademyProgramVisualIdentity {
         ]);
   }
 
+  /// The banner gradient behind white titles and text. Colors taken from
+  /// the theme (which are lightened in dark mode so they read on a dark
+  /// page) are darkened here until white text on every stop reaches 6:1,
+  /// so the lightest corner still passes WCAG AA (4.5:1).
   static LinearGradient navigationFor(ThemeData parent) {
     final prefs = parent.extension<InstitutionVisualTheme>();
+    Color underWhite(Color c) =>
+        Appearance.ensureContrast(c, Colors.white, min: 6);
     if (prefs?.mode == 'application') {
       return LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            Color.lerp(Colors.black, parent.colorScheme.primary, .50)!,
-            Color.lerp(Colors.black, parent.colorScheme.primary, .62)!
+            underWhite(
+                Color.lerp(Colors.black, parent.colorScheme.primary, .50)!),
+            underWhite(
+                Color.lerp(Colors.black, parent.colorScheme.primary, .62)!)
           ]);
     }
     if (prefs?.mode != 'snow') return navGradient;
@@ -106,9 +115,9 @@ abstract final class AcademyProgramVisualIdentity {
         begin: Alignment.topRight,
         end: Alignment.bottomLeft,
         colors: [
-          Color.lerp(Colors.black, o.primary, .82)!,
-          o.primary,
-          o.secondary
+          underWhite(Color.lerp(Colors.black, o.primary, .82)!),
+          underWhite(o.primary),
+          underWhite(o.secondary)
         ]);
   }
 
