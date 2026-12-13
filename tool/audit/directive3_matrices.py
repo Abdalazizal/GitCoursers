@@ -306,6 +306,28 @@ for p in PASSES:
 labels = sum(count(s, r'semanticLabel:|semanticsLabel:|Semantics\(') for s in SRC.values())
 live = sum(count(s, r'liveRegion:\s*true') for s in SRC.values())
 rtl = sum(count(s, r'TextDirection\.rtl|EdgeInsetsDirectional|AlignmentDirectional') for s in SRC.values())
+# Contrast audit: counted from the saved report of the last full run
+# (test/contrast_audit_test.dart with --dart-define=CONTRAST=ALL).
+contrast_path = os.path.join(ROOT, 'delivery', 'v6206', 'phase9', 'contrast_audit_p9.json')
+if os.path.exists(contrast_path):
+    ca = json.load(open(contrast_path, encoding='utf-8'))
+    def _mode(name):
+        r = list(ca.get(name, {}).values())
+        return (len(r), sum(1 for x in r if x.get('passed')),
+                sum(1 for x in r if x.get('onlyUnderFloatingButton')),
+                sum(1 for x in r if x.get('guideline')))
+    dk, lt = _mode('dark'), _mode('light')
+    contrast_note = (
+        'يقيسه `test/contrast_audit_test.dart` (يُشغَّل بـ `--dart-define=CONTRAST=ALL`) بالخط العربي الحقيقي في الوضعين، بمعيار WCAG AA (4.5:1، و3:1 للنص الكبير). '
+        'المقياس الأساسي لون النص الحقيقي (لكل جزء من النص وبشفافيته) مقابل الخلفية المحيطة به. '
+        f'آخر تشغيل كامل (`delivery/v6206/phase9/contrast_audit_p9.json`): الداكن {dk[1]}/{dk[0]}، والفاتح {lt[1]}/{lt[0]}. '
+        f'منها شاشة واحدة في كل وضع ({dk[2]} و{lt[2]}) نتيجتها الوحيدة نص يمر تحت الزر العائم عند أول فتح، وهي مسجلة في التقرير بـ `coveredBy`. '
+        f'أداة Flutter الجاهزة `textContrastGuideline`: الداكن {dk[3]}/{dk[0]}، والفاتح {lt[3]}/{lt[0]}. '
+        'هذه الأداة تخطئ مع الحروف العربية الرفيعة، فلقطات الشاشات التي ترفضها تُراجع بالعين. ومع ذلك كشفت عيبًا حقيقيًا في المرحلة 9 (خط الرقائق)، فلا تُهمل. '
+        'في أول قياس قبل المرحلة 9 (2026-12-13، بأداة Flutter وحدها) نجحت 157 من 193 شاشة في كل وضع.')
+else:
+    contrast_note = 'لم يُحفظ تقرير قياس التباين الكامل بعد.'
+
 write('D3_ACCESSIBILITY_MATRIX.md', f"""# مصفوفة إمكانية الوصول (Accessibility Matrix)
 
 > من اختبار العرض الثلاثي (`test/v6207_screen_smoke_test.dart`) ومن المصدر.
@@ -333,7 +355,7 @@ write('D3_ACCESSIBILITY_MATRIX.md', f"""# مصفوفة إمكانية الوصو
 ## ما لا يغطيه هذا الاختبار (بصراحة)
 
 - يُفحص ما يظهر عند فتح الشاشة فقط، لا كل حالة بعد التمرير أو فتح حوار.
-- **تباين الألوان:** يقيسه `test/contrast_audit_test.dart` (يُشغَّل بـ `--dart-define=CONTRAST=ALL`) بالخط العربي الحقيقي في الوضعين الفاتح والداكن، بمعيار WCAG AA. في أول قياس (2026-12-13) نجحت 157 من 193 شاشة في كل وضع. المراجعة بالعين بيّنت أمرين: بعض النتائج خاطئة، لأن الفحص يخطئ مع حروف عربية رفيعة يسهل قراءتها؛ والمشكلات الحقيقية تتركز في الوضع الداكن: لون الترويسة الافتراضي فاتح (`0xFFF0F7FC`) ولا يتكيف مع الداكن، وعناوين وأزرار وروابط داكنة على خلفية داكنة في بعض الشاشات.
+- **تباين الألوان:** {contrast_note}
 - لم يُجرَّب قارئ شاشة حقيقي (TalkBack/VoiceOver) على جهاز، ولا تكبير النص إلى 200% (الاختبار يكبّره إلى 130%).
 """)
 
