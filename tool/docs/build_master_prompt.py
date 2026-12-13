@@ -10,6 +10,17 @@ card joins the official row, the current screen and the written target spec
 from master_systems_[a-e].py), sample data, verified numbers, remaining work,
 commentary, and an appendix describing every screen.
 
+Three further sources complete the map:
+  - master_design_ar.py / master_design_ext_ar.py: 14 screen archetypes and a
+    specific design line (archetype, primary action, components, states) for
+    every system;
+  - backend_exports.cjs + master_backend_ar.py: every exported Cloud Function,
+    loaded from backend/functions in Node, with an Arabic description, its
+    trigger, its module's collections and actions, and its Flutter callers;
+  - master_data_model.py: every firestore.rules path with its access and the
+    fields the rules check and the server writes and queries.
+The run fails if a system has no design line or a function no description.
+
 Everything that can drift — colours, designs, sections, routes, components,
 every screen with its titles, tabs, fields, actions, dialogs, data and test
 results — is read from the repository at generation time, never typed by
@@ -337,6 +348,11 @@ from master_systems_e import SECTIONS as SE, SYSTEMS as YE  # noqa: E402
 
 SPEC_SECTIONS = {**SA, **SB, **SC, **SD, **SE}
 SPEC = {**YA, **YB, **YC, **YD, **YE}
+from master_design_ar import ARCHETYPES, DESIGN as DESIGN_BASE  # noqa: E402
+from master_design_ext_ar import DESIGN_EXT  # noqa: E402
+from master_backend_ar import MODULE_AR, FN_AR  # noqa: E402
+import master_data_model  # noqa: E402
+DESIGN = {**DESIGN_BASE, **DESIGN_EXT}
 matrix = {row['معرّف الفرعي']: row for row in csv.DictReader(
     open(os.path.join(ROOT, 'docs/Smart_Horizons_134_Modules_Matrix_AR.csv'), encoding='utf-8-sig'))}
 first50 = {row['المعرّف']: row for row in csv.DictReader(
@@ -348,6 +364,21 @@ if extra:
     raise SystemExit('specs for unknown systems: ' + ', '.join(extra))
 if missing:
     raise SystemExit('systems without a written spec or matrix row: ' + ', '.join(missing))
+no_design = [c for c in all_children if c not in DESIGN or DESIGN[c][0] not in ARCHETYPES]
+if no_design or set(DESIGN) - set(all_children):
+    raise SystemExit('design lines missing or unknown: '
+                     + ', '.join(no_design + sorted(set(DESIGN) - set(all_children))))
+
+# Every exported Cloud Function, read by loading the backend in Node.
+exports = json.loads(subprocess.run(
+    ['node', os.path.join(ROOT, 'tool', 'docs', 'backend_exports.cjs')],
+    cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+undescribed = sorted(set(exports) - set(FN_AR)) + sorted(
+    {v['module'] for v in exports.values()} - set(MODULE_AR))
+if undescribed or set(FN_AR) - set(exports):
+    raise SystemExit('backend functions or modules without a description (or stale ones): '
+                     + ', '.join(undescribed + sorted(set(FN_AR) - set(exports))))
+export_kinds = collections.Counter(v['kind'] for v in exports.values())
 screen_file = {s[0]: s[1] for s in screens}
 
 DEP_PURPOSE = {
@@ -377,10 +408,6 @@ DEP_PURPOSE = {
 }
 deps = re.findall(r'^  ([a-z_]+):\s*[\^\d]', pubspec[pubspec.index('dependencies:'):pubspec.index('dev_dependencies:')], re.M)
 backend_files = [f for f in git('ls-files', 'backend/functions').split() if f.endswith('.cjs')]
-fn_kinds = collections.Counter()
-for f in backend_files:
-    for k in re.findall(r'\b(onCall|onSchedule|onRequest|onDocument\w+)\(', read(f)):
-        fn_kinds[k] += 1
 rules = read('firestore.rules')
 rule_collections = sorted(set(re.findall(r'match /([a-zA-Z_]+)/', rules)) - {'databases'})
 flutter_tests = [f for f in git('ls-files', 'test').split() if f.endswith('_test.dart')]
@@ -388,6 +415,69 @@ backend_tests = [f for f in git('ls-files', 'backend/test', 'backend/emulator-te
                  if f.endswith('.cjs') or f.endswith('.js')]
 lib_files = files('lib')
 lib_lines = sum(read(f).count('\n') for f in lib_files)
+
+# Who calls each Cloud Function: Dart files that name it as a string literal.
+screens_in_file = collections.defaultdict(list)
+for _name, _file, _pos in screens:
+    screens_in_file[_file].append(_name)
+fn_callers = collections.defaultdict(set)
+file_fns = collections.defaultdict(set)
+for f in lib_files:
+    for lit in set(re.findall(r"'([a-z][A-Za-z0-9]+)'", read(f))):
+        if lit in exports:
+            fn_callers[lit].add(f)
+            file_fns[f].add(lit)
+
+
+def caller_names(fn):
+    out = []
+    for f in sorted(fn_callers.get(fn, ())):
+        out += screens_in_file.get(f) or [f.replace('lib/', '', 1)]
+    return list(dict.fromkeys(out))
+
+
+def count_ar(n, one, two, few, many):
+    """Arabic number agreement: 1 دالة واحدة، 2 دالتان، 3-10 دوال، 11+ دالة."""
+    if n == 1:
+        return one
+    if n == 2:
+        return two
+    return f'{n} {few if 3 <= n % 100 <= 10 else many}'
+
+
+def fns_ar(n):
+    return count_ar(n, 'دالة واحدة', 'دالتان', 'دوال', 'دالة')
+
+
+BACKEND = os.path.join(ROOT, 'backend', 'functions')
+
+
+def module_family(mod):
+    """The module plus its own _logic/_transaction/... files."""
+    if '/' in mod:
+        d = os.path.dirname(mod)
+        return [os.path.join(d, f) for f in sorted(os.listdir(os.path.join(BACKEND, d))) if f.endswith('.cjs')]
+    stem = re.sub(r'(_callable)?\.cjs$', '', mod)
+    return sorted(f for f in os.listdir(BACKEND) if f.endswith('.cjs') and not f.endswith('.test.cjs')
+                  and (f == mod or f.startswith(stem + '_') or f.startswith(stem + '.')))
+
+
+module_info = {}
+for mod in sorted({v['module'] for v in exports.values()}):
+    fam = [mod] if mod == 'index.cjs' else module_family(mod)
+    cols, acts = set(), set()
+    for f in fam:
+        t = read(os.path.join('backend', 'functions', f))
+        cols |= set(re.findall(r"collection(?:Group)?\(\s*['\"]([\w-]+)['\"]", t))
+        acts |= set(re.findall(r"action\s*[!=]==?\s*'([\w-]+)'", t))
+        for g in re.findall(r"\[((?:\s*'[\w-]+'\s*,?)+)\]\s*\.includes\(\s*(?:[\w.?]*\.)?action\)", t):
+            acts |= set(re.findall(r"'([\w-]+)'", g))
+        for g in re.findall(r"ACTIONS\s*=\s*(?:new Set\()?\[([^\]]*)\]", t):
+            acts |= set(re.findall(r"'([\w-]+)'", g))
+    module_info[mod] = {'files': fam, 'collections': sorted(cols - {'institutions', 'users'}),
+                        'actions': sorted(acts - {'string'})}
+
+data_rows, data_server_only = master_data_model.build(ROOT, read, lib_files)
 
 
 def screen_of(route_text):
@@ -420,7 +510,7 @@ w(f'''
   الجزء 0   البرومبت الرئيسي: المهمة، والتنفيذ الواحد، والقيود، وطريقة العمل، وتعريف «مكتمل»
   الجزء 1   هوية المنتج وأرقامه
   الجزء 2   التقنيات والمعمارية
-  الجزء 3   نظام التصميم الموحّد بكل قيمه
+  الجزء 3   نظام التصميم الموحّد بكل قيمه، وأنماط الشاشات الأربعة عشر
   الجزء 4   المكوّنات المشتركة
   الجزء 5   هيكل التطبيق والتنقل
   الجزء 6   الأساسات المشتركة: البيانات، والأمان، والمساعد، وأنماط الاستخدام
@@ -430,6 +520,8 @@ w(f'''
   الجزء 10  العمل المعروف المتبقي
   الجزء 11  تعقيبات وإضافات
   الملحق أ  كل الشاشات ({len(screens)} شاشة) بعناوينها وحقولها وأزرارها وبياناتها ونتائج اختبارها
+  الملحق ب  كل دوال الخادم ({len(exports)} دالة) واحدة واحدة: النوع، والتشغيل، والوظيفة، ومن يستدعيها
+  الملحق ج  نموذج البيانات السحابي: كل مسار في القواعد بصلاحياته وحقوله
 
 كيف تستخدمه
 • أعطِ النموذج الجزء 0 كاملًا، وقل له إن الملف كله موجود في المستودع في
@@ -463,7 +555,8 @@ w(f'''
    د. ثم بناء حزمة أندرويد واحدة نهائية.
    هـ. ثم تقرير واحد.
 3. لكل نظام، نفّذ هذه الدورة كاملة، ولا تنتقل إلى النظام التالي قبل أن تكتمل:
-   أ. اقرأ بطاقة النظام في الجزء 7، ثم الشاشة الحالية وملفاتها. الملحق أ يصف عناصرها الموجودة.
+   أ. اقرأ بطاقة النظام في الجزء 7، ثم الشاشة الحالية وملفاتها. الملحق أ يصف عناصرها الموجودة،
+      والملحق ب دوال الخادم، والملحق ج نموذج البيانات السحابي.
    ب. قارن الموجود بقائمة «الوظائف المطلوبة» و«الخصائص والتحكم»، وسجّل الفرق.
    ج. ابنِ الناقص على الكود القائم:
       – لا تعيد كتابة ما يعمل.
@@ -601,8 +694,13 @@ w(f'''
 • حجم الكود الحالي:
   – Flutter: {len(lib_files)} ملف Dart في lib، فيها نحو {lib_lines:,} سطر.
   – الخادم: {len(backend_files)} ملف في backend/functions.
-• الدوال على الخادم: {fn_kinds.get("onCall", 0)} دالة onCall، و{fn_kinds.get("onSchedule", 0)} مجدولة،
-  و{fn_kinds.get("onRequest", 0)} HTTP، و{sum(v for k, v in fn_kinds.items() if k.startswith("onDocument"))} مشغّل على مستندات.
+• الدوال التي يصدّرها الخادم (backend/functions/index.cjs): {len(exports)}، منها:
+  – {fns_ar(export_kinds["callable"])} يستدعيها التطبيق (onCall)
+  – {count_ar(export_kinds["schedule"], "مهمة مجدولة واحدة", "مهمتان مجدولتان", "مهام مجدولة", "مهمة مجدولة")}
+  – {count_ar(export_kinds["event"], "مشغّل أحداث واحد", "مشغّلا أحداث", "مشغّلات أحداث", "مشغّلًا للأحداث")} (Firestore وStorage)
+  – {count_ar(export_kinds["https"], "نقطة HTTP واحدة", "نقطتا HTTP", "نقاط HTTP", "نقطة HTTP")}
+  – {count_ar(export_kinds["other"], "دالة مساعدة مصدّرة واحدة", "دالتان مساعدتان مصدّرتان", "دوال مساعدة مصدّرة", "دالة مساعدة مصدّرة")}، خارج الدوال السحابية
+  كلها موصوفة واحدة واحدة في الملحق ب.
 • الاختبارات: {len(flutter_tests)} ملف اختبار Flutter، و{len(backend_tests)} ملف اختبار للخادم
   (منها اختبارات القواعد والمحاكي في backend/emulator-tests).
 
@@ -764,6 +862,25 @@ w('''
   النتيجة الحالية: 193/193 في كل وضع، إلا رقم «0» تحت زر عائم في شاشة واحدة.
 • اختبار test/design_standard_test.dart يتحقّق من أن كل التصاميم الجاهزة مقروءة في الوضعين.
 ''')
+w('')
+w(f'3.11 أنماط الشاشات ({len(ARCHETYPES)} نمطًا). كل نظام في الجزء 7 يذكر نمطه بحرفه، ثم ما يخصه.')
+w('     النمط هيكل ثابت، والنظام يضيف إجراءه الرئيسي ومكوّناته وحالاته. والقياسات من 3.8.')
+for code, a in ARCHETYPES.items():
+    w('')
+    w(f"  النمط {code}: {a['name']}")
+    w(f"    • الاستخدام: {a['use']}")
+    w(f"    • الهاتف (تحت 850): {a['phone']}")
+    w(f"    • العرض الأوسع: {a['wide']}")
+    w(f"    • المكوّنات: {a['parts']}")
+    w(f"    • الحالات: {a['states']}")
+    w(f"    • مكان الإجراءات: {a['actions']}")
+w('''
+  قواعد مشتركة لكل الأنماط:
+    • AcademyAppBar بعنوان النظام، وزر رجوع، وإجراءات الأيقونات بتلميح عربي (الفائض في «المزيد»).
+    • كل حالة فراغ أو خطأ أو تحميل مرسومة، ولا شاشة بيضاء أبدًا.
+    • لمسة لا تقل عن 48×48، وتباين AA في الفاتح والداكن، ونص حتى 200% دون قص.
+    • الأرقام والتواريخ بصيغة عربية موحدة، والكود والمعادلات LTR داخل الصفحة RTL.''')
+
 section(f'الجزء 4) المكوّنات المشتركة (lib/app/widgets) — {len(components)} ملفًا')
 for f, items in components:
     w('')
@@ -885,6 +1002,8 @@ w(f'''
 • الموجود في الشاشة: مستخرج من الكود.
 • أدلة القبول السابقة: للأنظمة الخمسين الأولى (المرحلة 8).
 • البرامج المرجعية، والوظائف المطلوبة، والمثال، والاختبار: مواصفات التنفيذ.
+• التصميم: نمط الشاشة (الجزء 3.11)، ثم ما يخص النظام: إجراؤه الرئيسي، ومكوّناته، وحالاته.
+• دوال الخادم: ما تستدعيه الشاشة الحالية، وكل دالة موصوفة في الملحق ب.
 نفّذ البطاقات بالترتيب، ولا تتخطَّ بندًا. وما لا يمكن تنفيذه يُسجَّل بسببه.
 ''')
 for s in seed:
@@ -948,8 +1067,14 @@ for s in seed:
             w(f'  {i}. {item}')
         w(f"مثال يُنفَّذ ويصبح اختبارًا: {sp['e']}")
         w(f"الاختبار: {sp['t']}")
-        w('التصميم: AcademyAppBar بعنوان النظام، وبطاقة بطولية مختصرة عند الحاجة، ثم المحتوى بأعمدة'
-          ' HorizonResponsiveDesign، وحالة فراغ تشرح الخطوة الأولى، وأزرار الإجراء بالثيم الموحد.')
+        code, design = DESIGN[cid]
+        w(f"التصميم: النمط {code} ({ARCHETYPES[code]['name']}، الجزء 3.11). {design}")
+        if scr in screen_file:
+            fns = sorted(file_fns.get(screen_file[scr], ()))
+            if fns:
+                shown = fns[:14]
+                more = f' و{len(fns) - len(shown)} غيرها' if len(fns) > len(shown) else ''
+                w('دوال الخادم التي تستدعيها الشاشة (الملحق ب): ' + '، '.join(shown) + more)
 
 section('الجزء 8) بيانات المثال الموحدة (للتجربة والاختبار)')
 w('''
@@ -1175,9 +1300,198 @@ for folder in sorted(by_folder):
         w('  الاختبارات الآلية: ' + (' • '.join(results) if results
                                     else 'لا تُبنى آليًا (تحتاج معاملات حقيقية)؛ يغطيها اختبار خاص بها'))
 
+
+# ------------------------------------------------------------ appendix B
+def kind_ar(v):
+    if v['kind'] == 'callable':
+        return 'يستدعيها التطبيق (onCall)'
+    if v['kind'] == 'schedule':
+        m = re.match(r'every (\d+) (minutes?|hours?)', v['schedule'])
+        if m:
+            n, unit = int(m.group(1)), m.group(2)
+            unit_ar = ('دقيقة' if n in (1,) or n > 10 else 'دقائق') if unit.startswith('minute') \
+                else ('ساعة' if n in (1,) or n > 10 else 'ساعات')
+            return f'مهمة مجدولة: كل {"" if n == 1 else str(n) + " "}{unit_ar}'
+        return 'مهمة مجدولة: ' + v['schedule']
+    if v['kind'] == 'event':
+        if 'firestore' in v['event']:
+            doc = json.loads(v['filters'] or '{}').get('document', '')
+            return f'مشغّل: عند كتابة مستند في {doc}'
+        if 'storage' in v['event']:
+            return 'مشغّل: عند اكتمال رفع ملف إلى Storage (الحاوية الافتراضية)'
+        return 'مشغّل: ' + v['event']
+    if v['kind'] == 'https':
+        return 'نقطة HTTP (لا يستدعيها التطبيق؛ يعود إليها مزوّد خارجي)'
+    return 'دالة مساعدة مصدّرة من الوحدة، وليست دالة سحابية'
+
+
+uncalled = [n for n, v in exports.items() if v['kind'] == 'callable' and not fn_callers.get(n)]
+section(f'الملحق ب) دوال الخادم — {fns_ar(len(exports))} في {len(module_info)} وحدة')
+w(f'''
+المصدر: تحميل backend/functions/index.cjs في Node (tool/docs/backend_exports.cjs)، دون نشر أو اتصال.
+العدد: {fns_ar(export_kinds["callable"])} يستدعيها التطبيق، و{count_ar(export_kinds["schedule"], "مهمة مجدولة واحدة", "مهمتان مجدولتان", "مهام مجدولة", "مهمة مجدولة")}،
+و{count_ar(export_kinds["event"], "مشغّل أحداث واحد", "مشغّلا أحداث", "مشغّلات أحداث", "مشغّلًا للأحداث")}، و{count_ar(export_kinds["https"], "نقطة HTTP واحدة", "نقطتا HTTP", "نقاط HTTP", "نقطة HTTP")}، و{count_ar(export_kinds["other"], "دالة مساعدة واحدة", "دالتان مساعدتان", "دوال مساعدة", "دالة مساعدة")}.
+
+لكل وحدة: وصفها، وملفاتها، والمجموعات التي يلمسها كودها، والإجراءات التي تقبلها في input.action.
+ولكل دالة: نوعها وتشغيلها، ووظيفتها، والشاشات التي تستدعيها (من ذكر اسمها في كود Dart).
+• {fns_ar(len(uncalled))} مما يستدعيه التطبيق لم يُذكر اسمها في أي ملف Dart:
+  {"، ".join(uncalled)}.
+  لكل واحدة منها: أضف واجهة في النظام المناسب، أو اكتب سبب بقائها خادمية.
+• كل دوال onCall تفرض App Check (enforceAppCheck: true في كل وحدة)، وكل الدوال في المنطقة
+  us-central1. والصلاحية تُفحص على الخادم من الرمز الموثّق (المؤسسة والدور)، لا من مدخلات العميل.
+• الوصف مكتوب من اسم الدالة وملاحظة الفهرس وإجراءات الكود. قبل أي تعديل، اقرأ الوحدة نفسها.
+''')
+index_order = []
+for _n, _v in exports.items():
+    if _v['module'] not in index_order:
+        index_order.append(_v['module'])
+n = 0
+for mod in index_order:
+    info = module_info[mod]
+    fns = [k for k, v in exports.items() if v['module'] == mod]
+    note = next((exports[k]['note'] for k in fns if exports[k]['note']), '')
+    w('')
+    w(SUB)
+    w(f"الوحدة: backend/functions/{mod}" + (f"  (ملاحظة الفهرس: {note})" if note else '') + f" — {fns_ar(len(fns))}")
+    w(SUB)
+    w(f"الوصف: {MODULE_AR[mod]}")
+    if len(info['files']) > 1:
+        w('ملفاتها: ' + '، '.join(info['files']))
+    if info['collections']:
+        w('المجموعات في كودها: ' + '، '.join(info['collections']))
+    if info['actions']:
+        w('الإجراءات في input.action: ' + '، '.join(info['actions']))
+    for fn in fns:
+        n += 1
+        v = exports[fn]
+        w(f"  [{n}/{len(exports)}] {fn} — {kind_ar(v)}")
+        w(f"      الوظيفة: {FN_AR[fn]}")
+        if v['kind'] == 'callable':
+            callers = caller_names(fn)
+            w('      تستدعيها: ' + ('، '.join(callers[:10]) + (f' و{len(callers) - 10} غيرها' if len(callers) > 10 else '')
+                                   if callers else 'لا شاشة بعد (انظر مقدمة الملحق)'))
+        if v.get('timeout'):
+            w(f"      المهلة: {v['timeout']} ثانية")
+
+
+# ------------------------------------------------------------ appendix C
+def fmt_fields(fields, limit=40):
+    plain = [f for f in fields if not f.startswith(('…', '?'))]
+    optional = [f[1:] for f in fields if f.startswith('?') and f[1:] not in plain]
+    spread = [f[1:] for f in fields if f.startswith('…')]
+    parts = []
+    if plain:
+        parts.append('، '.join(plain[:limit]) + (f' (+{len(plain) - limit})' if len(plain) > limit else ''))
+    if optional:
+        parts.append('وفي حالات: ' + '، '.join(dict.fromkeys(optional)))
+    if spread:
+        parts.append('ويمتد من: ' + '، '.join(dict.fromkeys(spread)))
+    return ' • '.join(parts)
+
+
+with_fields = sum(1 for r in data_rows if r['write_fields'] or r['rule_fields'] or r['query_fields'])
+client_rows = [r for r in data_rows if r['client']]
+storage_src = read('storage.rules')
+storage_rules = [r for r in master_data_model.parse_rules(storage_src) if r['allows']]
+section(f'الملحق ج) نموذج البيانات السحابي — {len(data_rows)} مسارًا في firestore.rules')
+w(f'''
+المصدر: firestore.rules وكود الخادم، بمحلل في tool/docs/master_data_model.py.
+• {len(data_rows) - len(client_rows)} مسارًا للخادم وحده (allow read, write: if false). التطبيق يصل إليها عبر دوال الملحق ب فقط.
+• {count_ar(len(client_rows), 'مسار واحد', 'مساران', 'مسارات', 'مسارًا')} يصل إليها التطبيق مباشرة بشروط (مفصلة أدناه أولًا).
+• الحقول لكل مسار من ثلاثة مصادر:
+  – «حقول الكتابة»: مفاتيح الكائنات التي يكتبها الخادم بـ set وcreate وupdate وadd، مرتبة بعدد مرات الكتابة.
+    «في حالات» = حقل يُكتب بشرط. «يمتد من» = كائن يُنسخ كاملًا، وحقوله في الوحدة المذكورة.
+  – «حقول الاستعلام»: الحقول المستخدمة في where وorderBy، ولكل استعلام مركّب فهرس في firestore.indexes.json.
+  – «حقول القواعد»: الحقول التي تفحصها القاعدة (hasOnly والقيم).
+• الحقول المستخرجة حد أدنى لا الشكل الكامل: حقل يُبنى في دالة مساعدة ويُمرَّر باسمه قد لا يظهر.
+  للشكل الكامل اقرأ الوحدة المذكورة (خاصة *_logic.cjs و*_transaction.cjs).
+• وجد المحلل حقولًا لـ {with_fields} مسارًا من {len(data_rows)}. والباقي مذكورة وحداته لقراءتها.
+• المعرّفات: {{institutionId}} من رمز المستخدم الموثّق، و{{userId}} أو {{uid}} صاحب الحساب.
+''')
+
+
+def write_row(r, idx, total):
+    w(f"  [{idx}/{total}] {r['path']}")
+    w(f"      الوصول: {r['access']}")
+    if r['write_fields']:
+        w('      حقول الكتابة: ' + fmt_fields(r['write_fields']))
+    if r['query_fields']:
+        w('      حقول الاستعلام: ' + '، '.join(r['query_fields']))
+    if r['rule_fields']:
+        w('      حقول القواعد: ' + '، '.join(r['rule_fields']))
+    if not (r['write_fields'] or r['query_fields'] or r['rule_fields']):
+        w('      الحقول: لم يستخرجها المحلل؛ ' + ('اقرأ الوحدات أدناه.' if r['modules'] else 'لا يكتبها الخادم الحالي باسمها (مسار محجوز أو تكتبه أداة إدارية).'))
+    if r['modules']:
+        mods = r['modules']
+        w('      الوحدات: ' + '، '.join(mods[:8]) + (f' و{len(mods) - 8} غيرها' if len(mods) > 8 else ''))
+    if r['dart']:
+        w('      في التطبيق مباشرة: ' + '، '.join(f.replace('lib/', '', 1) for f in r['dart'][:6]))
+    if r['comment']:
+        w(f"      تعليق القاعدة: {r['comment'][:220]}")
+
+
+groups = [
+    ('مسارات يصل إليها التطبيق مباشرة', client_rows),
+    ('مسارات المؤسسة (institutions/{institutionId}/…) للخادم وحده',
+     [r for r in data_rows if not r['client'] and r['path'].startswith('/institutions/')]),
+    ('مسارات المستخدم (users/{userId}/…) للخادم وحده',
+     [r for r in data_rows if not r['client'] and r['path'].startswith('/users/')]),
+    ('مسارات على مستوى المنصة للخادم وحده',
+     [r for r in data_rows if not r['client'] and not r['path'].startswith(('/institutions/', '/users/'))]),
+]
+idx = 0
+for title, rows in groups:
+    w('')
+    w(SUB)
+    w(f'{title} — {len(rows)}')
+    w(SUB)
+    for r in rows:
+        idx += 1
+        write_row(r, idx, len(data_rows))
+w('')
+w(SUB)
+w(f'مجموعات يكتبها الخادم وليس لها مسار مستقل في القواعد — {len(data_server_only)}')
+w('(تحميها القاعدة الافتراضية: كل ما لا يطابق مسارًا مرفوض للعميل)')
+w(SUB)
+for r in data_server_only:
+    line = f"  • {r['name']}"
+    if r['write_fields']:
+        line += ' — حقول الكتابة: ' + fmt_fields(r['write_fields'], 25)
+    if r['query_fields']:
+        line += ' — الاستعلام: ' + '، '.join(r['query_fields'])
+    w(line)
+    if r['modules']:
+        w('      الوحدات: ' + '، '.join(r['modules'][:6]) + (f" و{len(r['modules']) - 6} غيرها" if len(r['modules']) > 6 else ''))
+w('')
+w(SUB)
+w(f"ملفات Storage (storage.rules) — {count_ar(len(storage_rules), 'مسار واحد', 'مساران', 'مسارات', 'مسارًا')}")
+w(SUB)
+for r in storage_rules:
+    w(f"  • {r['path']}")
+    w(f"      الوصول: {master_data_model.describe_access(r['allows'])}")
+    rel = r['path'].replace('/b/{bucket}/o', '', 1)
+    at = storage_src.find('match ' + rel + ' {')
+    block = storage_src[at:master_data_model._match_close(storage_src, storage_src.index('{', at + 6 + len(rel)))] if at >= 0 else ''
+    limits = []
+    for expr in re.findall(r'size\s*<=\s*([\d][\d\s*]*)', block):
+        value = 1
+        for factor in re.findall(r'\d+', expr):
+            value *= int(factor)
+        limits.append(f'{value / (1024 * 1024):g} م.ب' if value >= 1024 * 1024 else f'{value} بايت')
+    types = re.findall(r"contentType\s*==\s*'([^']+)'", block)
+    for group in re.findall(r'contentType\s+in\s*\[([^\]]*)\]', block):
+        types += re.findall(r"'([^']+)'", group)
+    if limits:
+        w('      الحد الأقصى للحجم: ' + '، '.join(dict.fromkeys(limits)))
+    if types:
+        w('      الأنواع المسموحة: ' + '، '.join(dict.fromkeys(types)))
+    if 'contentType == item.mimeType' in block or 'item.mimeType' in block:
+        w('      النوع والحجم: يطابقان سجل المرفق المحجوز على الخادم مسبقًا.')
+
 w('')
 w(HR)
-w(f'نهاية الملف • {n_sys} نظامًا • {len(screens)} شاشة • {len(components)} ملف مكوّنات • {len(designs)} تصميمًا جاهزًا')
+w(f'نهاية الملف • {n_sys} نظامًا • {len(screens)} شاشة • {len(components)} ملف مكوّنات • {len(designs)} تصميمًا جاهزًا'
+  f' • {len(ARCHETYPES)} نمطًا للشاشات • {fns_ar(len(exports))} للخادم • {len(data_rows)} مسارًا للبيانات')
 w(HR)
 
 os.makedirs(OUT_DIR, exist_ok=True)
