@@ -91,9 +91,8 @@ void main() {
             Color.alphaBlend(s.primary.withValues(alpha: .25), s.surface);
         pair(
             'selected chip label',
-            t.chipTheme.labelStyle?.color ??
-                WidgetStateProperty.resolveAs<TextStyle?>(
-                    t.chipTheme.labelStyle, {WidgetState.selected})?.color,
+            WidgetStateProperty.resolveAs<Color?>(
+                t.chipTheme.labelStyle?.color, {WidgetState.selected}),
             tint);
         final filled = t.filledButtonTheme.style;
         pair('filled button', filled?.foregroundColor?.resolve({}),
@@ -101,6 +100,53 @@ void main() {
       }
     }
     expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
+  testWidgets('chip labels keep the app typeface and change color by state',
+      (tester) async {
+    final dir = WidgetHive.tempDir('design_chip_');
+    final store = (await tester.runAsync(() async {
+      Hive.init(dir.path);
+      return LocalStore.fromBox(await Hive.openBox<String>('chip'));
+    }))!;
+    for (final brightness in Brightness.values) {
+      final theme = Appearance(store).theme(brightness);
+      await tester.pumpWidget(MaterialApp(
+          theme: theme,
+          // No fade between the two themes: each pass reads its own colors.
+          themeAnimationDuration: Duration.zero,
+          home: Scaffold(
+              body: Row(children: [
+            FilterChip(
+                label: const Text('مختار'), selected: true, onSelected: (_) {}),
+            FilterChip(
+                label: const Text('غير مختار'),
+                selected: false,
+                onSelected: (_) {}),
+          ]))));
+      TextStyle drawn(String label) => tester
+          .widget<RichText>(find
+              .descendant(
+                  of: find.widgetWithText(FilterChip, label),
+                  matching: find.byType(RichText))
+              .first)
+          .text
+          .style!;
+      final expected = theme.textTheme.labelLarge!;
+      for (final label in ['مختار', 'غير مختار']) {
+        final style = drawn(label);
+        // A WidgetStateTextStyle in the chip theme lost all of these.
+        expect(style.fontFamily, expected.fontFamily, reason: label);
+        expect(style.fontSize, expected.fontSize, reason: label);
+        expect(style.fontWeight, expected.fontWeight, reason: label);
+      }
+      final scheme = theme.colorScheme;
+      final tint = Color.alphaBlend(
+          scheme.primary.withValues(alpha: .25), scheme.surface);
+      expect(Appearance.contrastRatio(drawn('مختار').color!, tint),
+          greaterThanOrEqualTo(4.5));
+      expect(drawn('غير مختار').color, scheme.onSurface);
+    }
   });
 
   testWidgets('a date is picked from the calendar and stored as YYYY-MM-DD',

@@ -79,6 +79,15 @@ Future<List<Map<String, Object>>> _colorFindings(WidgetTester tester) async {
   });
   final findings = <Map<String, Object>>[];
   final seen = <Element>{};
+  // Floating buttons drawn over the page. Text they partly cover at the
+  // opening scroll position is measured against the button; such findings
+  // are kept but marked, and counted apart (the text scrolls out from under
+  // the button; whether the page leaves room for that is a layout check).
+  final fabs = [
+    for (final e in find.byType(FloatingActionButton).evaluate())
+      if (e.renderObject case final RenderBox b when b.attached && b.hasSize)
+        MatrixUtils.transformRect(b.getTransformTo(null), Offset.zero & b.size)
+  ];
 
   /// The colors just outside the text box: a ring two pixels out, which is
   /// background (button, chip, card, gradient) rather than the glyphs.
@@ -182,7 +191,12 @@ Future<List<Map<String, Object>>> _colorFindings(WidgetTester tester) async {
         : widget is RichText
             ? widget.text.toPlainText()
             : (widget as EditableText).controller.text;
-    findings.add({'text': text, ...worst});
+    findings.add({
+      'text': text,
+      ...worst,
+      if (fabs.any((f) => f.overlaps(rect)))
+        'coveredBy': 'FloatingActionButton',
+    });
   }
 
   void visit(SemanticsNode node) {
@@ -252,15 +266,21 @@ void main() {
               }
           ];
           final colors = await _colorFindings(tester);
+          final open = colors.where((c) => !c.containsKey('coveredBy'));
           results[name] = {
-            'passed': colors.isEmpty,
+            'passed': open.isEmpty,
+            if (open.isEmpty && colors.isNotEmpty)
+              'onlyUnderFloatingButton': true,
             if (colors.isNotEmpty) 'colors': colors,
             'guideline': evaluation.passed,
             if (!evaluation.passed) 'findings': found,
             if (!evaluation.passed && found.isEmpty)
               'reason': (evaluation.reason ?? '').split('\n').take(4).join(' '),
           };
-          if (colors.isNotEmpty && shotsDir.isNotEmpty) {
+          // Pictures of every screen with a finding of either kind, so a
+          // person can judge which measure is right.
+          if ((colors.isNotEmpty || !evaluation.passed) &&
+              shotsDir.isNotEmpty) {
             final boundary = key.currentContext!.findRenderObject()!
                 as RenderRepaintBoundary;
             final bytes = await tester.runAsync(() async {
@@ -283,13 +303,18 @@ void main() {
       report[brightness.name] = results;
     }
     semantics.dispose();
+    // Restored here, not only in the tear-down: the framework checks the
+    // painting debug flags before tear-downs run.
+    debugDisableShadows = true;
     File('build/contrast_audit.json')
       ..createSync(recursive: true)
       ..writeAsStringSync(const JsonEncoder.withIndent(' ').convert(report));
     for (final entry in report.entries) {
       final r = entry.value.values.cast<Map>();
       stdout.writeln('${entry.key}: screens ${r.length}, '
-          'colors passed ${r.where((x) => x['passed'] == true).length}, '
+          'colors passed ${r.where((x) => x['passed'] == true).length} '
+          '(of which only text under a floating button '
+          '${r.where((x) => x['onlyUnderFloatingButton'] == true).length}), '
           'guideline passed ${r.where((x) => x['guideline'] == true).length}, '
           'errors ${r.where((x) => x.containsKey('error')).length}');
     }

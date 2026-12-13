@@ -1312,12 +1312,16 @@ class Appearance extends ChangeNotifier {
           backgroundColor: scheme.primary.withValues(alpha: dark ? .11 : .055),
           selectedColor: scheme.primary.withValues(alpha: .25),
           checkmarkColor: onSelected,
-          labelStyle: WidgetStateTextStyle.resolveWith((states) => TextStyle(
-              color: states.contains(WidgetState.disabled)
-                  ? scheme.onSurface.withValues(alpha: .38)
-                  : states.contains(WidgetState.selected)
-                      ? onSelected
-                      : scheme.onSurface)),
+          // The chip resolves only the label's color by state and takes the
+          // rest of the style as it is, so the typeface and size come from
+          // the text theme and only the color is a WidgetStateColor.
+          labelStyle: typography.labelLarge?.copyWith(
+              color: WidgetStateColor.resolveWith(
+                  (states) => states.contains(WidgetState.disabled)
+                      ? scheme.onSurface.withValues(alpha: .38)
+                      : states.contains(WidgetState.selected)
+                          ? onSelected
+                          : scheme.onSurface)),
           side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .7)),
           shape: components.buttonShape == ButtonShape.rounded
               ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))
