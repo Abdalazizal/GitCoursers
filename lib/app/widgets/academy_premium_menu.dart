@@ -97,8 +97,11 @@ class AcademyPremiumMenu {
           enabled: false,
           height: 40,
           padding: const EdgeInsets.fromLTRB(18, 5, 16, 0),
+          // A heading, not a choice: read as a header by screen readers.
           child: Builder(
-              builder: (context) => Row(children: [
+              builder: (context) => Semantics(
+                  header: true,
+                  child: Row(children: [
                     Icon(icon,
                         size: 16, color: Theme.of(context).colorScheme.primary),
                     const SizedBox(width: 7),
@@ -109,5 +112,5 @@ class AcademyPremiumMenu {
                             ?.copyWith(
                                 color: Theme.of(context).colorScheme.primary,
                                 fontWeight: FontWeight.w800)),
-                  ])));
+                  ]))));
 }

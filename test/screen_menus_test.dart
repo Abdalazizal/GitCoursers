@@ -64,11 +64,13 @@ bool _menuTrigger(Element e) {
   return false;
 }
 
-/// The choices of whatever menu is open now.
+/// The choices of whatever menu is open now, enabled or not. A menu may
+/// rightly show only disabled choices (nothing to undo yet, a refresh while
+/// the screen is still loading); it then has items but none to choose.
 List<Element> _openItems() {
   final found = <Element>[
     ...find
-        .byWidgetPredicate((w) => w is PopupMenuItem && w.enabled)
+        .byWidgetPredicate((w) => w is PopupMenuItem)
         .hitTestable()
         .evaluate(),
     ...find
@@ -77,7 +79,7 @@ List<Element> _openItems() {
         .hitTestable()
         .evaluate(),
     ...find
-        .byWidgetPredicate((w) => w is MenuItemButton && w.onPressed != null)
+        .byWidgetPredicate((w) => w is MenuItemButton)
         .hitTestable()
         .evaluate(),
     ...find
@@ -88,6 +90,14 @@ List<Element> _openItems() {
         .evaluate(),
   ];
   return found;
+}
+
+bool _enabled(Element item) {
+  final w = item.widget;
+  if (w is PopupMenuItem) return w.enabled;
+  if (w is MenuItemButton) return w.onPressed != null;
+  if (w is ListTile) return w.enabled;
+  return true;
 }
 
 bool _hasLabel(Element item) {
@@ -131,12 +141,12 @@ void main() {
     });
     final results = <String, Map<String, Object>>{};
     final original = FlutterError.onError;
-    var totalMenus = 0, totalItems = 0, totalChoices = 0;
+    var totalMenus = 0, totalItems = 0, totalChoices = 0, totalDisabled = 0;
     for (final entry in smoke.screens.entries
         .where((e) => only.isEmpty || only.split(',').contains(e.key))) {
       final errors = <String>[];
       final problems = <String>[];
-      var menus = 0, items = 0, choices = 0;
+      var menus = 0, items = 0, choices = 0, disabledOnly = 0;
       FlutterError.onError = (details) {
         final where = RegExp(r'lib/[\w/]+\.dart:\d+')
             .firstMatch(details.toString())
@@ -206,14 +216,22 @@ void main() {
           for (final item in open) {
             final size =
                 tester.getSize(find.byElementPredicate((e) => e == item));
-            if (size.height < 47.5) {
+            // 48 dp applies to what can be tapped; a disabled section
+            // heading inside a menu (AcademyPremiumMenu.section) may be lower.
+            if (_enabled(item) && size.height < 47.5) {
               problems.add('$name #$i item height ${size.height}');
             }
             if (!_hasLabel(item)) problems.add('$name #$i item without label');
           }
           // Choose an item the way a user would (the second one when there
           // is a choice, so the value changes).
-          final choice = open.length > 1 ? open[1] : open.first;
+          final enabled = open.where(_enabled).toList();
+          if (enabled.isEmpty) {
+            disabledOnly++;
+            await backToScreen();
+            continue;
+          }
+          final choice = enabled.length > 1 ? enabled[1] : enabled.first;
           await tester.tap(find.byElementPredicate((e) => e == choice),
               warnIfMissed: false);
           choices++;
@@ -235,11 +253,13 @@ void main() {
       totalMenus += menus;
       totalItems += items;
       totalChoices += choices;
+      totalDisabled += disabledOnly;
       final kinds = {for (final e in errors) smoke.classify(e)};
       results[entry.key] = {
         'menus': menus,
         'items': items,
         'choices': choices,
+        if (disabledOnly > 0) 'menusWithOnlyDisabledItems': disabledOnly,
         'status': errors.isEmpty && problems.isEmpty
             ? 'ok'
             : (problems.isEmpty &&
@@ -261,10 +281,12 @@ void main() {
       'menus': totalMenus,
       'items': totalItems,
       'choices': totalChoices,
+      'menusWithOnlyDisabledItems': totalDisabled,
       'results': results,
     }));
     stdout.writeln('menus: screens ${results.length}, menus $totalMenus, '
-        'items $totalItems, choices $totalChoices, failed '
+        'items $totalItems, choices $totalChoices, '
+        'only-disabled $totalDisabled, failed '
         '${results.values.where((r) => r['status'] == 'fail').length}');
     final failed = results.entries
         .where((e) => e.value['status'] == 'fail')
